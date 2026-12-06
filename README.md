@@ -8,9 +8,13 @@ track does not replace this checkpoint.
 
 The browsable Git tree includes project source, generated code, vendored source,
 patches, documentation, build/test scripts, reports and profiles where practical.
-Large binaries, APKs, symbols, captures, build directories and original Git
-metadata are being preserved in a separate release archive. They are not all
-part of an ordinary `git clone`. Read [the backup guide](BACKUP/README.md).
+Large binaries, symbols, captures and build directories are being preserved in
+a separate release archive. Only the latest retained APK is published, in
+[release v159](https://github.com/XHYN-PH/adobo-launcher/releases/tag/v159).
+Historical APKs and their idsig sidecars are excluded at the owner's request.
+The original committed master history is saved as a Git bundle; Git object
+caches and internal task snapshots are excluded. These archives are not part
+of an ordinary `git clone`. Read [the backup guide](BACKUP/README.md).
 
 The last retained APK is v159 /0.159.0-performance-batch6,
 `com.xhyn.adobo.launcher`, SHA256
