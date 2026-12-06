@@ -4,14 +4,32 @@ This is the continuation record for another developer or coding agent opening
 this checkout. Read it with the current files; it is a dated snapshot, not proof
 that a later contributor or device has not changed state.
 
+## Legacy Adobo development stopped — December6
+
+The owner explicitly stopped development of this existing Adobo version for its
+public presentation. v159 is its final published APK. The public README and
+CHANGELOG_v159.md are separate from the historical developer journals. Do not
+resume legacy performance/native-renderer work automatically. The separately
+authorized source-built L4D2/SrcEng cloud feasibility track is not a new version
+of this APK and remains governed by its own five-item checkpoint.
+
+The working-file preservation release contains60 parts /14.80GiB compressed,
+with full archive parsing and independent original-file hash verification.
+Only the latest APK is retained in publication;334 older APK/idsig paths are
+excluded, along with the root Git object cache/internal task metadata. Original
+committed history and the earlier source checkpoint are separately preserved.
+Final public documentation/verification receipts were added after the archive
+snapshot and are also present in the GitHub source tree.
+
 ## GitHub preservation and approved cleanup — December6
 
 The owner requested a PUBLIC repository on XHYN-PH containing the Adobo project
 so local storage can eventually be reclaimed, then explicitly approved cleanup
 before upload. https://github.com/XHYN-PH/adobo-launcher was created public with
-verified owner push/admin permission. Publication/upload verification is still
-in progress; repository creation alone is NOT a complete backup or permission
-to delete the shared checkout.
+verified owner push/admin permission. Source, final v159 APK and preservation archive publication are verified
+complete. The original local checkout remains present; no whole-project deletion
+ran. See [the publication record](artifacts/github-preservation-2026-12-06/README.md)
+and [restoration guide](BACKUP/README.md) for coverage and exclusions.
 
 [Cleanup record](artifacts/storage-cleanup-2026-12-06/README.md): exactly 47
 audited old Git temporary packs plus 11 verified duplicate aligned APK staging
