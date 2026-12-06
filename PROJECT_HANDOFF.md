@@ -4,6 +4,21 @@ This is the continuation record for another developer or coding agent opening
 this checkout. Read it with the current files; it is a dated snapshot, not proof
 that a later contributor or device has not changed state.
 
+## Local checkout removed — December6
+
+After a fresh backup recheck found zero unbacked file payloads, the owner
+requested local cleanup. The legacy local checkout and task-owned temporary
+upload directories were removed. Actual filesystem free space increased65.18GiB,
+with90.42GiB available afterward. A small recovery record and core analysis /
+handoff notes remain outside the removed folder.
+
+[Local cleanup record](docs/LOCAL_STORAGE_CLEANUP_2026_12_06.md) owns the checks,
+scope and measured result. Earlier local paths and presence statements below are
+historical. Use [the restoration guide](BACKUP/README.md) before resuming work
+that needs the old checkout. GitHub sources, the final v159 APK, analysis and
+preservation release remain available. The separate cloud source-port track
+was outside this cleanup.
+
 ## Legacy Adobo development stopped — December6
 
 The owner explicitly stopped development of this existing Adobo version for its
