@@ -1,0 +1,1808 @@
+--- a/PROJECT_HANDOFF.md
++++ b/PROJECT_HANDOFF.md
+@@ -4,7 +4,108 @@
+ this checkout. Read it with the current files; it is a dated snapshot, not proof
+ that a later contributor or device has not changed state.
+ 
+-## Current checkpoint — v140 batch 6–10, December 3
++## Current checkpoint — v148 startup fix and CPU follow-up, December 3
++
++The owner resumed the pending phone work. [HITCH_STARTUP_FIX.md](docs/HITCH_STARTUP_FIX.md)
++records the implementation, tests, raw evidence and limits. **The startup crash
++is fixed; long CPU stalls remain open. Items 11–15 remain paused.** Do not read
++this checkpoint as permission for the next batch or native renderer work.
++
++Installed/stopped **v148 / 0.148.0-hitch-fixes**, `com.xhyn.adobo.launcher`.
++Signed APK: `artifacts/hitch-startup-fix-2026-12-03/Adobo-v148-hitch-fixes-arm64.apk`.
++SHA256 `92700a4ea1dd1d8091b02f5d23f3886d535d44aa9e9a9523f7cfed0421515c9a`;
++main BuildID `9b35fa988e8bdfabc66699a6cbee4b89438d7666`. Build/signing/CRC/ZIP
++alignment pass; all 13 DSOs retain >=16 KiB LOAD alignment. Only main differs
++from v140; other 12, including DXVK/proxy/SDL/DD, match. No dependency rebuild or
++Java replacement ran. Preserve all other-party source/input/HUD/LAN changes.
++
++Retained: exact 17-slot SteamMatchMakingServers002 argument pops fix the saved
++register corruption behind direct +playdemo startup. Native HDR16 quantizer,
++full symbol comparator, slash-consistent path-cache keys and **native shader
++pool lookup** reduce measured CPU bookkeeping. New header
++`runtime/shader_pool_lookup.h` preserves CPU/scratch-stack state, first-match
++semantics and guest wrap; strict-order/zero-length queries use the original
++body. 435,006 full-state differential cases pass host ASan/UBSan and physical
++ARM64, plus host strict fallback. ABI/cache/sampler/I/O writer regressions pass.
++Private signal-safe CPU sampling/I/O diagnostics are inert normally. Rejected
++NaN-state normal-packing candidate remains withdrawn; both original files match.
++
++Stock and DD-Turnip both pass direct startup, visible menu/video, live
++SGSR/FSR/CAS/Off and six-second Home/resume with the same PID. Both match
++26 menu CVars/four deferred, all 30 map CVars and all 12 DXVK options; GPL0 stock,
++GPL1 DD. Screenshots inspected. This is bounded Adreno750 smoke acceptance,
++not full-game, sustained combat, physical Mali/16KiB-page or zero-stall acceptance.
++
++**No reliable FPS or whole-pause gain.** Synthetic phone lookup costs fall
++27–89%, but repeated real-map late intervals are v147 3161/3108 ms versus v148
++2613/3151 ms. The first whole-frame gain did not reproduce. Shader leaf samples
++fall, while model/material, file/path and allocation work remain. Continue that
++finding before declaring CPU-stall work complete; do not hide the repeat.
++
++PGO uses the source-revalidated manifest
++`artifacts/hitch-startup-fix-2026-12-03/training-revalidated/manifest.json`, SHA256
++`eef209eab5dd7ac0b51467fa42f07794748bce16f0b149714fdac06afd95426f`.
++Original profile/order/manifest bytes are unchanged; changed client comparator
++is unprofiled and all 59 profiled functions in its unit are byte-identical.
++The old manifest correctly rejects changed client17. Keep this derived manifest
++and `--native-vulkan-probe`; DXVK-GPLALL2.6.9-1 stays default, legacy async off.
++
++All **21 restoration checks pass**: original preferences/config/driver marker/
++logging properties/four private test files restored; one owned cache and demo/
++CFG removed, production caches preserved. Exact **72-off add-on list** and
++installed APK SHA match; game stopped. Unbaselined diagnostic output is retained.
++Evidence/source snapshots/review patch/validation/restoration/matching debug
++ELF are under `artifacts/hitch-startup-fix-2026-12-03/`; v147 host source snapshots
++are separately preserved as `host-v147-*`. Verify current source/device state
++before another experiment. The older checkpoints below are historical.
++
++## Previous host checkpoint — CPU hitches and startup demo, December 3
++
++The owner authorized fixing both v140 findings, then explicitly chose **Finish
++host work for now** when ADB disconnected. [HITCH_STARTUP_FIX.md](docs/HITCH_STARTUP_FIX.md)
++owns the changes, exact evidence and resumption checklist. **11–15 remain paused.**
++v140 is still the last fully device-accepted checkpoint. Do not mistake the
++historical “installed/stopped/restored” section below for the current phone.
++
++Staged/signed **v147 / 0.147.0-hitch-fixes**, `com.xhyn.adobo.launcher`,
++`artifacts/hitch-startup-fix-2026-12-03/Adobo-v147-hitch-fixes-arm64.apk`.
++SHA256 `e2b40c0477bcb28977ad87609b43fb911d3095114273fed476939c3d86712b9d`;
++main BuildID `bb6bf2aa7ba2679efdd2689cdb4e2a75a654d0f0`. **Not installed or run.**
++Build/signing/CRC/alignment checks pass; only main differs among the 13 v140
++DSOs, all retaining >=16 KiB LOAD alignment. SDL/DXVK/DD/proxy/Java/input work is
++preserved. No renderer/driver rebuild ran. DXVK-GPLALL 2.6.9-1 remains default.
++
++Startup crash root fixed: missing SteamMatchMakingServers002 method argument
++pops corrupted the guest stack. All 17 real thunk slots and the actual browser
++getter pass host ASan/UBSan; the old imbalance reproduces. v144 direct startup
++passed a bounded DD-Turnip phone check. Temporary server-browser logs are gone
++and both generated files match baseline. Final v147/stock checks remain open.
++
++Retained CPU candidates: native HDR16 quantizer, bounded shader-pool lookup,
++native symbol comparator, slash-consistent path-cache keys. Full CPU/stack host
++comparisons and ABI/cache/sampler checks pass; final comparator physical ARM64
++execution remains pending. Earlier quantizer/shader versions passed physical
++ARM64 checks. Private CPU sampling and I/O span diagnostics are off normally.
++**Long CPU pauses remain unresolved**: v145 real-map capture still has a
++3,253 ms late interval. No reliable FPS/latency gain is claimed. Failed NaN-state
++normal-packing candidate was withdrawn; studiorender01/tool hashes restored.
++
++PGO now requires the **derived** source-revalidated manifest:
++`artifacts/hitch-startup-fix-2026-12-03/training-revalidated/manifest.json`, SHA256
++`eef209eab5dd7ac0b51467fa42f07794748bce16f0b149714fdac06afd95426f`.
++Original profile/order/manifest bytes are unchanged; changed comparator is
++unprofiled and all 59 profiled functions in its unit are byte-identical. The old
++manifest correctly rejects changed client17. Keep `--native-vulkan-probe`.
++
++Last observed device: diagnostic **v145**, DD-Turnip, temporary test settings,
++private renderer/stall/CPU configs and owned demo/CFG/cache still present.
++**Restoration has not run; current phone state is unverified.** Last add-on check
++was all 72 off. Inspect fresh state before resuming. Baseline settings/source
++hashes, ready restoration helper/plan, matching v147 debug symbols, review patch
++and host validation are under `artifacts/hitch-startup-fix-2026-12-03/`. Complete
++the report's phone tests and exact restoration before accepting this build.
++
++## Previous checkpoint — v140 batch 6–10, December 3
+ 
+ [PERFORMANCE_BATCH2.md](docs/PERFORMANCE_BATCH2.md) records the completed first
+ pass and essential checks for **6–10**. **Pause and ask before 11–15**. The owner
+--- a/android/app/build.gradle
++++ b/android/app/build.gradle
+@@ -13,8 +13,8 @@
+         applicationId "com.xhyn.adobo.launcher"
+         minSdk 31 // Android 12+ required
+         targetSdk 34
+-        versionCode 140
+-        versionName "0.140.0-performance-batch2"
++        versionCode 148
++        versionName "0.148.0-hitch-fixes"
+ 
+         ndk {
+             abiFilters 'arm64-v8a'
+--- a/docs/BUILD_GUIDE.md
++++ b/docs/BUILD_GUIDE.md
+@@ -1,6 +1,28 @@
+ # Build Guide: Clean-Environment Toolchain Setup
+ 
+-## Current batch build — December 3
++## Current verified build — December 3
++
++[CPU/startup follow-up](HITCH_STARTUP_FIX.md) records installed/stopped **v148**.
++Host/ARM64, stock/DD startup/menu/live-filter/resume/settings and restoration
++checks pass. The long CPU pause remains open; no reliable FPS gain is claimed. Use the source-revalidated PGO
++manifest for the changed client unit; original profile/order bytes are retained:
++
++```bash
++python3 tools/build_android.py \
++  --cpu-profile artifacts/hitch-startup-fix-2026-12-03/training-revalidated/manifest.json \
++  --native-vulkan-probe \
++  --output artifacts/hitch-startup-fix-2026-12-03/Adobo-v148-hitch-fixes-arm64.apk \
++  --log-dir artifacts/hitch-startup-fix-2026-12-03/build-v148
++```
++
++The original November 26 manifest now correctly rejects the changed client17
++fingerprint; do not disable validation or drop PGO to bypass it. See the report
++for the proof that all 59 profiled functions in that unit are unchanged and the
++one changed function is unprofiled. Retain the private native probe flag. No
++SDL/DXVK/driver rebuild is needed. Do not overwrite this artifact when making a
++later source change; assign its new build identity. **11–15 remain paused.**
++
++## Previous batch build — December 3
+ 
+ [Performance batch 2](PERFORMANCE_BATCH2.md) records installed/stopped Adobo
+ **v140**, retaining PGO and `--native-vulkan-probe`, v139 settings readiness and
+--- /dev/null
++++ b/docs/HITCH_STARTUP_FIX.md
+@@ -0,0 +1,181 @@
++# CPU-stall and startup follow-up — December 3, 2026
++
++The owner authorized resolving the two findings from batch 6–10 before starting
++11–15. **v148 passes bounded essential host/device checks. The startup crash is
++fixed; the long CPU pause is still open.** The shader lookup is faster in
++synthetic phone tests, but repeated map captures do not establish a reliable
++end-to-end latency or FPS gain. **11–15 remain paused.**
++
++Artifact root: `artifacts/hitch-startup-fix-2026-12-03/`.
++
++## Build and restored device
++
++- Installed, signed **v148 / 0.148.0-hitch-fixes**, package
++  `com.xhyn.adobo.launcher`, `Adobo-v148-hitch-fixes-arm64.apk` under the artifact.
++- APK SHA256: `92700a4ea1dd1d8091b02f5d23f3886d535d44aa9e9a9523f7cfed0421515c9a`.
++  Main BuildID: `9b35fa988e8bdfabc66699a6cbee4b89438d7666`.
++- Build/signature/ZIP CRC/ZIP alignment checks pass. All 13 packaged DSOs have
++  LOAD alignment >=16 KiB. Only `libmain.so` differs from accepted v140;
++  the other 12 DSOs, including DXVK, proxy, SDL3 and DD-Turnip, match bytewise.
++  No dependency rebuild, SDL Java replacement or native renderer change ran.
++- Stock and DD-Turnip pass direct `+playdemo`, visible menu/video, live
++  SGSR/FSR/CAS/Off and same-process Home/resume with a six-second Home dwell.
++  Each driver matches 26 menu CVars/four deferred, all 30 loaded-map CVars and
++  all 12 DXVK options. GPL is 0 on stock, 1 on DD. Screenshots were inspected.
++- Original preferences, graphics/config files, driver marker, logging properties
++  and four private diagnostic files are restored. All **21 restoration checks**
++  pass. The one owned tagged cache, test demo and CFG are removed. Exact
++  **72-off add-on list** and installed APK bytes match; the game is stopped.
++  Unbaselined diagnostic output is retained as documented in restoration JSON.
++- These are bounded checks on Adreno 750. No whole-game, sustained combat,
++  cross-device/Mali, visual-parity, zero-stall or 16 KiB-page hardware acceptance
++  follows from them. DXVK-GPLALL 2.6.9-1 and existing compiler/pacing defaults stay.
++
++## Startup crash: root cause and correction
++
++Direct `+playdemo` startup failed on both v139 and v140, even with tracing off.
++Temporary per-call ABI diagnostics isolated `f_2C02640` calling slot 10 of
++`SteamMatchMakingServers002`, `IsRefreshing(hRequest)`. The interface had no
++method table, so the generic zero-argument stub left `hRequest` on the guest
++stack. The unbalanced caller later restored the wrong ESI and dereferenced an
++invalid child in the server-browser UI. A null guard would hide the corruption.
++
++`runtime/shims/steam_api.c` now supplies the 17 methods with their exact argument
++counts. Offline queries retain empty/unavailable behavior; direct server queries
++return an invalid handle. No online browsing or networking feature was added.
++The order/signatures were checked against Valve's
++[public interface header](https://github.com/ValveSoftware/source-sdk-2013/blob/master/src/public/steam/isteammatchmaking.h)
++and [API documentation](https://partner.steamgames.com/doc/api/ISteamMatchmakingServers).
++
++The regression invokes the actual object constructor, thunk table and generated
++browser getter. It reproduces the original ESP `f000` versus required `f004`,
++then checks all 17 corrected methods, stack sentinels and saved registers under
++ASan/UBSan. v144 on DD-Turnip passed direct demo startup, map initialization and
++12 more seconds with the same PID; its roof screenshot was inspected. This is
++historical evidence. Final v148 repeats direct startup on **both stock and
++DD-Turnip**, with tracing/profiling off and the same PID for 12 seconds after
++map initialization; both pass. Final menu/filter/resume/settings checks pass too.
++
++All temporary logging in `gen/serverbrowser_00.c` and `_02.c` was removed by
++restoring this experiment's edits. Both files match the pre-experiment hashes,
++including the other contributor's existing guards.
++
++## CPU evidence and retained candidates
++
++External simpleperf recording is denied by the phone. No security setting was
++changed. A private opt-in sampler now records render-thread PC/LR/bounded frame
++chains through a targeted thread CPU-time timer. Its signal handler performs no
++allocation, stdio or locking; a bounded SPSC ring feeds a separate writer. It
++requires both debug logging and private `files/cpu-profile.conf` with `enabled=1`.
++With no config it allocates no ring and starts no worker or timer. Reserved or
++blocked SIGPROF is respected. Output-open failure is handled before installing
++the handler/timer; expiry and repeated stop are tested. Frame-pointer chains and
++sample counts are statistical, with overruns reported; they are not exact time
++attribution or GPU measurements.
++
++The existing stall recorder also distinguishes archive/demo/other small and
++bulk reads and times path resolution. Read behavior is unchanged. Recorded
++startup/map totals alone do not justify a new read cache or background reader.
++
++Three measured lifted routines have narrow native equivalents/fast paths:
++
++| Source | Change | Preserved behavior |
++| --- | --- | --- |
++| `gen/materialsystem_07.c`, `f_1B2F6D0` | HDR16 lightmap quantization | Rounded caller argument, physical x87 slots/TOP, stack, registers, NaN and boundary behavior |
++| `gen/shaderapidx9_09.c`, `f_1D2EC20` and `runtime/shader_pool_lookup.h` | Native pool search and comparisons | Exact CPU/scratch-stack state, failed hints, early-short entries, first-match-only behavior and wrapped addresses; original strict-order/zero-length path |
++| `gen/client_17.c`, `f_30D9A90` | Native symbol-pool comparator | Handle/hash/null ordering, unsigned strings, guest stack/registers, bool upper bits and original case-insensitive helper |
++
++The path-cache key comparator in `runtime/shims/kernel32.c` now folds slashes
++and ASCII case consistently with its existing hash. Previously slash aliases
++hashed alike but failed `strcasecmp` and caused redundant backing lookups. The
++test reproduces that miss and checks alias hits, invalidation, negative entries
++and mutable-file bypass. No broad new I/O cache was added.
++
++Final host ASan/UBSan and **physical ARM64** differential checks compare full
++CPU state and stack bytes for **300,000 quantizations, 35,002 shader lookups and
++100,004 symbol comparisons (435,006 total)**. Cases include repeated-byte
++patterns, early-short/negative counts, zero-length hints, unsigned strings,
++guest-address wrap and callback state. The actual retained header/function
++bodies are extracted/compiled by the harness. The host strict-order fallback
++also passes the full suite. Earlier partial candidates and the v147 source
++checkpoint remain preserved separately as `host-v147-*`.
++
++### The long pause remains open
++
++Two real-map runs per build use the same map, driver, resolution, settings,
++private cache tag and 250 Hz CPU sampler. See `cpu-comparison.json` and raw
++capture directories. Thermal/battery snapshots accompany all but the first run.
++
++| Capture | Selected late interval | Shader leaf samples in that interval |
++| --- | ---: | ---: |
++| v147 first | 3,160.87 ms | 93 |
++| v147 repeat | 3,107.86 ms | 70 |
++| v148 first | 2,612.99 ms | 41 |
++| v148 repeat | 3,151.04 ms | 42 |
++
++The first v148 end-to-end improvement **did not reproduce**. The lookup retains
++lower leaf counts, but samples are statistical, overruns are reported and CPU
++frequency/thermal conditions are not locked. These captures establish neither
++an FPS gain nor a reliable whole-pause reduction. The sampler ring dropped no
++samples; bounded host-call traces can still drop events. The post-map settings
++marker precedes late asset work, so it does not prove every interval was visible
++steady gameplay. The remaining interval includes model/material preparation,
++archive reads, path resolution and allocation work. Do not remove locks or add
++broad read caching from whole-run totals alone.
++
++A separate paired synthetic benchmark on the phone compares the native lookup
++with the actual v147 implementation. Across seven alternating-order trials per
++case, native median cost is 0.60x for a hint hit, 0.61x for a first-byte miss,
++0.73x for a short-prefix miss and 0.11x for a long-prefix match. These are **lookup
++microbenchmarks, not game FPS**, and justify retaining the verified CPU-cost
++optimization without calling the large stall fixed. No shader content, drawing,
++engine state or pipeline work is skipped. No async implementation was added.
++
++An attempted normal-packing SIMD-cache optimization failed a full CPU NaN-state
++comparison despite matching packed output. It was withdrawn before any APK
++contained it. `gen/studiorender_01.c` and `tools/cache_lifted_xmm.py` match their
++baseline hashes. The rejected candidate and failure evidence remain under
++`rejected-normal-cache/`; do not quietly re-enable it.
++
++## Retained PGO — required build input
++
++The original profile and symbol-order bytes are unchanged. The original
++manifest SHA256 remains
++`a0496c26334549397ca3fbb8e058d92d698d87a5e7c5159ee94c842bd74a64e6`.
++Changing `client_17.c` requires a new source fingerprint. The changed comparator
++has no context-free profile entry; **all 59 profiled functions in that unit are
++byte-identical**, and every other trained unit still matches. The proof is in
++`revalidate_training.py` and the derived manifest's provenance. This retains
++historical training; it is not fresh representative gameplay training.
++
++Use `training-revalidated/manifest.json` under this artifact root, SHA256
++`eef209eab5dd7ac0b51467fa42f07794748bce16f0b149714fdac06afd95426f`.
++The old manifest correctly rejects the changed unit. Builder validation was
++not weakened. Keep `--native-vulkan-probe`; native rendering remains on hold and
++DXVK remains the default.
++
++## Evidence and remaining work
++
++`build-v148/`, `package-verification.json`, `source-verification.json`, `final/`
++and `changes.patch` preserve this checkpoint. Matching compressed-DWARF symbols
++are in `symbols-v148/libmain.so`. Host/ARM64 tests are `hotpaths-v148-*`, with
++`hotpaths-v148-host/strict.log` for strict fallback. Other checks remain in
++`steam-final.log`, `path-cache-final.log`, `sampler-host-final/result.json`,
++`sampler-ndk-final.log`, `stall-io-test.log`. Synthetic results live under
++`shader-microbench/` and paired real-map traces under `v147-real-map*` and
++`v148-real-map*`.
++
++`essential-v148.json` summarizes both drivers; `v148-startup-*` and
++`v148-*-menu` contain logs, CVar/DXVK audits, live-mode results, resume focus/PID
++checks and screenshots. `device-final/restoration.json` verifies restoration,
++add-ons, installed bytes and stopped state. `restore_device.py` was executed
++successfully; its default remains a read-only plan. Production caches were
++preserved and only this experiment's `hf_...` cache was removed.
++
++The remaining finding is the long CPU interval. Before further source/device
++work, inspect fresh state, preserve the current checkpoint and keep add-ons off.
++Use the existing stacks and per-frame I/O spans to separate model preparation,
++file/path work and allocation cost, then test each proposed optimization against
++original semantics and repeated phone timings. Do not re-enable the rejected
++normal-packing patch or claim whole-game/Mali stability from this smoke suite.
++**11–15 and native renderer implementation remain paused.**
+--- a/docs/STABILITY_STATUS.md
++++ b/docs/STABILITY_STATUS.md
+@@ -9,7 +9,23 @@
+ isygold source audit is complete; experimental settings UI remains deferred.
+ Read that handoff before implementation or replacing the current build.
+ 
+-## Batch 2 first pass complete — December 3
++## CPU/startup follow-up: v148 verified, stalls open — December 3
++
++[HITCH_STARTUP_FIX.md](HITCH_STARTUP_FIX.md) records installed/stopped **v148**.
++Exact Steam server-method stack pops fix direct startup corruption. The native
++quantizer/symbol/shader-pool and path-key patches pass full-state/ABI/cache
++regressions; 435,006 host/physical ARM64 cases and host strict fallback pass.
++Stock/DD-Turnip startup/menu/video/live filters/Home-resume and all 30 map
++CVars/12 DXVK options pass. Original settings and 72-off add-ons are restored.
++
++**Long CPU stalls remain open.** Native lookup microbenchmarks improve, but
++repeated map late intervals v1473161/3108 ms versus v1482613/3151 ms do not
++establish a reliable whole-pause/FPS gain. The initial improvement did not
++reproduce; model/material/file/path/allocation work remains. No whole-game,
++sustained combat, physical Mali or zero-stall acceptance is claimed.
++**Pause before 11–15; do not treat the startup fix as CPU-stall completion.**
++
++## Previous batch 2 first pass complete — December 3
+ 
+ [Items 6–10](PERFORMANCE_BATCH2.md) are implemented/checked in installed, stopped
+ v140. Shared telemetry/HUD/visibility checks, host/build/package checks and
+--- a/gen/client_17.c
++++ b/gen/client_17.c
+@@ -67869,149 +67869,53 @@
+ }
+ 
+ void f_30D9A90(CPU *c) {
+-    uint32_t eax = c->r[0], ecx = c->r[1], edx = c->r[2], ebx = c->r[3], esp = c->r[4], ebp = c->r[5], esi = c->r[6], edi = c->r[7];
+-    Flags f = {0};
+-    uint32_t jt_ = 0;
+-    (void)f; (void)jt_;
+-L_30D9A90:
+-    { uint32_t v_ = ebp; esp -= 4; M32(esp) = v_; }
+-    ebp = (uint32_t)(esp);
+-    edx = (uint32_t)(M32((uint32_t)(ebp + 0x8u)));
+-    eax = (uint32_t)(TL16((uint32_t)(edx)));
+-    { uint32_t v_ = esi; esp -= 4; M32(esp) = v_; }
+-    esi = (uint32_t)((uint32_t)0xFFFFu);
+-    { uint32_t v_ = edi; esp -= 4; M32(esp) = v_; }
+-    (void)sub16(((uint16_t)eax), ((uint16_t)esi), &f);
+-    if (!f.zf) goto L_30D9AB4;
+-    goto L_30D9AA5;
+-L_30D9AA5:
+-    (void)sub16(TL16((uint32_t)(edx + 0x2u)), ((uint16_t)esi), &f);
+-    if (!f.zf) goto L_30D9AB4;
+-    goto L_30D9AAB;
+-L_30D9AAB:
+-    edx = (uint32_t)(TL32((uint32_t)(ecx + 0x20u)));
+-    edi = (uint32_t)(TL16((uint32_t)(ecx + 0x1Eu)));
+-    goto L_30D9ACA;
+-L_30D9AB4:
+-    edx = (uint32_t)(TL16((uint32_t)(edx + 0x2u)));
+-    esi = (uint32_t)(TL32((uint32_t)(ecx + 0x24u)));
+-    eax = (uint32_t)(TL32((uint32_t)(esi + eax*4)));
+-    edi = (uint32_t)(TL16((uint32_t)(eax + edx + 0x8u)));
+-    edx = (uint32_t)((uint32_t)(eax + edx + 0x8u));
+-    edx = (uint32_t)(add32(edx, (uint32_t)0x2u, &f));
+-L_30D9ACA:
+-    eax = (uint32_t)(M32((uint32_t)(ebp + 0xCu)));
+-    esi = (uint32_t)(TL16((uint32_t)(eax)));
+-    { uint32_t v_ = ebx; esp -= 4; M32(esp) = v_; }
+-    ebx = (uint32_t)((uint32_t)0xFFFFu);
+-    (void)sub16(((uint16_t)esi), ((uint16_t)ebx), &f);
+-    if (!f.zf) goto L_30D9AEA;
+-    goto L_30D9ADB;
+-L_30D9ADB:
+-    (void)sub16(TL16((uint32_t)(eax + 0x2u)), ((uint16_t)ebx), &f);
+-    if (!f.zf) goto L_30D9AEA;
+-    goto L_30D9AE1;
+-L_30D9AE1:
+-    eax = (uint32_t)(TL32((uint32_t)(ecx + 0x20u)));
+-    esi = (uint32_t)(TL16((uint32_t)(ecx + 0x1Eu)));
+-    goto L_30D9AFE;
+-L_30D9AEA:
+-    eax = (uint32_t)(TL16((uint32_t)(eax + 0x2u)));
+-    ebx = (uint32_t)(TL32((uint32_t)(ecx + 0x24u)));
+-    esi = (uint32_t)(TL32((uint32_t)(ebx + esi*4)));
+-    eax = (uint32_t)((uint32_t)(esi + eax + 0x8u));
+-    esi = (uint32_t)(TL16((uint32_t)(eax)));
+-    eax = (uint32_t)(add32(eax, (uint32_t)0x2u, &f));
+-L_30D9AFE:
+-    { uint32_t v_ = M32(esp); esp += 4; ebx = (uint32_t)(v_); }
+-    (void)sub16(((uint16_t)edi), ((uint16_t)esi), &f);
+-    if (!f.zf) goto L_30D9B78;
+-    goto L_30D9B04;
+-L_30D9B04:
+-    (void)logic32((uint32_t)(edx & edx), &f);
+-    if (!f.zf) goto L_30D9B10;
+-    goto L_30D9B08;
+-L_30D9B08:
+-    { uint32_t v_ = M32(esp); esp += 4; edi = (uint32_t)(v_); }
+-    eax = (eax & 0xFFFFFF00u) | (uint8_t)(logic8(0, &f));
+-    { uint32_t v_ = M32(esp); esp += 4; esi = (uint32_t)(v_); }
+-    { uint32_t v_ = M32(esp); esp += 4; ebp = (uint32_t)(v_); }
+-    esp += 12; SPILL(); return;
+-L_30D9B10:
+-    (void)logic32((uint32_t)(eax & eax), &f);
+-    if (!f.zf) goto L_30D9B1C;
+-    goto L_30D9B14;
+-L_30D9B14:
+-    { uint32_t v_ = M32(esp); esp += 4; edi = (uint32_t)(v_); }
+-    eax = (eax & 0xFFFFFF00u) | (uint8_t)((uint8_t)0x1u);
+-    { uint32_t v_ = M32(esp); esp += 4; esi = (uint32_t)(v_); }
+-    { uint32_t v_ = M32(esp); esp += 4; ebp = (uint32_t)(v_); }
+-    esp += 12; SPILL(); return;
+-L_30D9B1C:
+-    (void)sub8(TL8((uint32_t)(ecx + 0x1Cu)), (uint8_t)0x0u, &f);
+-    if (!f.zf) goto L_30D9B61;
+-    goto L_30D9B22;
+-L_30D9B22:
+-    ecx = (uint32_t)(edx);
+-L_30D9B24:
+-    edx = (edx & 0xFFFFFF00u) | (uint8_t)(TL8((uint32_t)(ecx)));
+-    (void)sub8(((uint8_t)edx), TL8((uint32_t)(eax)), &f);
+-    if (!f.zf) goto L_30D9B4F;
+-    goto L_30D9B2A;
+-L_30D9B2A:
+-    (void)logic8((uint8_t)(((uint8_t)edx) & ((uint8_t)edx)), &f);
+-    if (f.zf) goto L_30D9B40;
+-    goto L_30D9B2E;
+-L_30D9B2E:
+-    edx = (edx & 0xFFFFFF00u) | (uint8_t)(TL8((uint32_t)(ecx + 0x1u)));
+-    (void)sub8(((uint8_t)edx), TL8((uint32_t)(eax + 0x1u)), &f);
+-    if (!f.zf) goto L_30D9B4F;
+-    goto L_30D9B36;
+-L_30D9B36:
+-    ecx = (uint32_t)(add32(ecx, (uint32_t)0x2u, &f));
+-    eax = (uint32_t)(add32(eax, (uint32_t)0x2u, &f));
+-    (void)logic8((uint8_t)(((uint8_t)edx) & ((uint8_t)edx)), &f);
+-    if (!f.zf) goto L_30D9B24;
+-    goto L_30D9B40;
+-L_30D9B40:
+-    eax = (uint32_t)(logic32(0, &f));
+-    ecx = (uint32_t)(logic32(0, &f));
+-    (void)logic32((uint32_t)(eax & eax), &f);
+-    { uint32_t v_ = M32(esp); esp += 4; edi = (uint32_t)(v_); }
+-    eax = (eax & 0xFFFFFF00u) | (uint8_t)(f.sf);
+-    { uint32_t v_ = M32(esp); esp += 4; esi = (uint32_t)(v_); }
+-    { uint32_t v_ = M32(esp); esp += 4; ebp = (uint32_t)(v_); }
+-    esp += 12; SPILL(); return;
+-L_30D9B4F:
+-    eax = (uint32_t)(sbb32(eax, eax, &f));
+-    eax = (uint32_t)(sbb32(eax, (uint32_t)0xFFFFFFFFu, &f));
+-    ecx = (uint32_t)(logic32(0, &f));
+-    (void)logic32((uint32_t)(eax & eax), &f);
+-    { uint32_t v_ = M32(esp); esp += 4; edi = (uint32_t)(v_); }
+-    eax = (eax & 0xFFFFFF00u) | (uint8_t)(f.sf);
+-    { uint32_t v_ = M32(esp); esp += 4; esi = (uint32_t)(v_); }
+-    { uint32_t v_ = M32(esp); esp += 4; ebp = (uint32_t)(v_); }
+-    esp += 12; SPILL(); return;
+-L_30D9B61:
+-    { uint32_t v_ = eax; esp -= 4; M32(esp) = v_; }
+-    { uint32_t v_ = edx; esp -= 4; M32(esp) = v_; }
+-    esp -= 4; M32(esp) = 0x30D9B68u; SPILL(); f_30D17E0(c); RELOAD();
+-    esp = (uint32_t)(add32(esp, (uint32_t)0x8u, &f));
+-    edx = (uint32_t)(logic32(0, &f));
+-    (void)logic32((uint32_t)(eax & eax), &f);
+-    { uint32_t v_ = M32(esp); esp += 4; edi = (uint32_t)(v_); }
+-    eax = (eax & 0xFFFFFF00u) | (uint8_t)(f.sf);
+-    { uint32_t v_ = M32(esp); esp += 4; esi = (uint32_t)(v_); }
+-    { uint32_t v_ = M32(esp); esp += 4; ebp = (uint32_t)(v_); }
+-    esp += 12; SPILL(); return;
+-L_30D9B78:
+-    eax = (uint32_t)(sbb32(eax, eax, &f));
+-    { uint32_t v_ = M32(esp); esp += 4; edi = (uint32_t)(v_); }
+-    eax = (uint32_t)(neg32(eax, &f));
+-    { uint32_t v_ = M32(esp); esp += 4; esi = (uint32_t)(v_); }
+-    { uint32_t v_ = M32(esp); esp += 4; ebp = (uint32_t)(v_); }
+-    esp += 12; SPILL(); return;
+-}
++    /* Native equivalent of the measured symbol-pool comparator. Preserve the
++     * guest frame, bool return's upper bits and case-insensitive guest callback. */
++    uint32_t sp=c->r[R_ESP], object=c->r[R_ECX];
++    M32(sp-4)=c->r[R_EBP];
++    uint32_t handle=M32(sp+4), first=TL16(handle);
++    M32(sp-8)=c->r[R_ESI]; M32(sp-12)=c->r[R_EDI];
++    uint32_t left, right, left_hash, right_hash;
++    if (first==0xffff && TL16(handle+2)==0xffff) {
++        left=TL32(object+0x20); left_hash=TL16(object+0x1e);
++    } else {
++        uint32_t block=TL32(TL32(object+0x24)+first*4), offset=TL16(handle+2);
++        left_hash=TL16((uint32_t)(block+offset+8)); left=block+offset+10;
++    }
++    handle=M32(sp+8); first=TL16(handle); M32(sp-16)=c->r[R_EBX];
++    if (first==0xffff && TL16(handle+2)==0xffff) {
++        right=TL32(object+0x20); right_hash=TL16(object+0x1e);
++    } else {
++        uint32_t offset=TL16(handle+2), block=TL32(TL32(object+0x24)+first*4);
++        right_hash=TL16((uint32_t)(block+offset+8)); right=block+offset+10;
++    }
++    uint32_t result, result_ecx=object, result_edx=left;
++    if (left_hash!=right_hash) result=left_hash<right_hash;
++    else if (!left) result=right & 0xffffff00u;
++    else if (!right) result=1;
++    else if (!TL8(object+0x1c)) {
++        uint32_t a=left,b=right; uint8_t x,y;
++        do { x=TL8(a++); y=TL8(b++); } while (x && x==y);
++        result=x<y ? 0xffffff01u : 0;
++        result_ecx=0; result_edx=(left & 0xffffff00u)|x;
++    } else {
++        M32(sp-16)=right; M32(sp-20)=left; M32(sp-24)=0x30D9B68u;
++        c->r[R_EAX]=right; c->r[R_EDX]=left; c->r[R_ECX]=object;
++        c->r[R_ESI]=right_hash; c->r[R_EDI]=left_hash;
++        c->r[R_EBP]=sp-4; c->r[R_ESP]=sp-24;
++        f_30D17E0(c);
++        uint32_t ret_sp=c->r[R_ESP]+8;
++        c->r[R_EDX]=0;
++        c->r[R_EDI]=M32(ret_sp); ret_sp+=4;
++        c->r[R_EAX]=(c->r[R_EAX]&0xffffff00u)|(c->r[R_EAX]>>31);
++        c->r[R_ESI]=M32(ret_sp); ret_sp+=4;
++        c->r[R_EBP]=M32(ret_sp); c->r[R_ESP]=ret_sp+16;
++        return;
++    }
++    c->r[R_EAX]=result; c->r[R_ECX]=result_ecx; c->r[R_EDX]=result_edx;
++    c->r[R_ESP]=sp+12;
++}
++
+ 
+ void f_30D9B90(CPU *c) {
+     uint32_t eax = c->r[0], ecx = c->r[1], edx = c->r[2], ebx = c->r[3], esp = c->r[4], ebp = c->r[5], esi = c->r[6], edi = c->r[7];
+--- a/gen/materialsystem_07.c
++++ b/gen/materialsystem_07.c
+@@ -4444,39 +4444,22 @@
+ }
+ 
+ void f_1B2F6D0(CPU *c) {
+-    uint32_t eax = c->r[0], ecx = c->r[1], edx = c->r[2], ebx = c->r[3], esp = c->r[4], ebp = c->r[5], esi = c->r[6], edi = c->r[7];
+-    Flags f = {0};
+-    uint32_t jt_ = 0;
+-    (void)f; (void)jt_;
+-L_1B2F6D0:
+-    { uint32_t v_ = ebp; esp -= 4; M32(esp) = v_; }
+-    ebp = (uint32_t)(esp);
+-    fpush(c, (double)MF32((uint32_t)(ebp + 0x8u)));
+-    ST(0) = ST(0) * MF64((uint32_t)(0x1B9EF38u));
+-    fpush(c, MF64((uint32_t)(0x1B9EF30u)));
+-    { double a_ = ST(0), b_ = ST(1); if (a_ != a_ || b_ != b_) { f.zf = f.pf = f.cf = 1; } else { f.zf = a_ == b_; f.pf = 0; f.cf = a_ < b_; } f.of = f.sf = 0; }
+-    if ((f.cf || f.zf)) goto L_1B2F6EA;
+-    goto L_1B2F6E6;
+-L_1B2F6E6:
+-    ST(0) = ST(0); fpop(c);
+-    goto L_1B2F6EC;
+-L_1B2F6EA:
+-    ST(1) = ST(0); fpop(c);
+-L_1B2F6EC:
+-    MF32((uint32_t)(ebp + 0x8u)) = (float)ST(0);
+-    fpush(c, 0.0);
+-    eax = (uint32_t)((uint32_t)cvt_f2i(truncf(MF32((uint32_t)(ebp + 0x8u)))));
+-    { double v_ = ST(0); ST(0) = ST(1); ST(1) = v_; }
+-    { double a_ = ST(0), b_ = ST(1); if (a_ != a_ || b_ != b_) { f.zf = f.pf = f.cf = 1; } else { f.zf = a_ == b_; f.pf = 0; f.cf = a_ < b_; } f.of = f.sf = 0; fpop(c); }
+-    ST(0) = ST(0); fpop(c);
+-    if ((!f.cf && !f.zf)) goto L_1B2F706;
+-    goto L_1B2F6FE;
+-L_1B2F6FE:
+-    eax = (uint32_t)((uint32_t)cvt_f2i(truncf(MF32((uint32_t)(0x1B994D8u)))));
+-L_1B2F706:
+-    { uint32_t v_ = M32(esp); esp += 4; ebp = (uint32_t)(v_); }
+-    esp += 4; SPILL(); return;
+-}
++    /* Native equivalent: preserve the rounded argument, popped x87 slots,
++     * callee-saved registers and guest return stack, including NaN behavior. */
++    uint32_t sp=c->r[R_ESP];
++    M32(sp-4)=c->r[R_EBP];
++    double scaled=(double)MF32(sp+4)*MF64(0x1B9EF38u);
++    double upper=MF64(0x1B9EF30u);
++    double value=upper>scaled ? scaled : upper;
++    MF32(sp+4)=(float)value;
++    c->st[(c->top+6)&7]=value;
++    c->st[(c->top+7)&7]=0.0;
++    uint32_t result=(uint32_t)cvt_f2i(truncf(MF32(sp+4)));
++    if (!(value>0.0)) result=(uint32_t)cvt_f2i(truncf(MF32(0x1B994D8u)));
++    c->r[R_EAX]=result;
++    c->r[R_ESP]=sp+4;
++}
++
+ 
+ void f_1B2F710(CPU *c) {
+     uint32_t eax = c->r[0], ecx = c->r[1], edx = c->r[2], ebx = c->r[3], esp = c->r[4], ebp = c->r[5], esi = c->r[6], edi = c->r[7];
+--- a/gen/shaderapidx9_09.c
++++ b/gen/shaderapidx9_09.c
+@@ -1,5 +1,6 @@
+ #include "funcs_shaderapidx9.h"
+ #include "lift_prelude.h"
++#include "shader_pool_lookup.h"
+ static __thread Xmm g_ymm_hi[8];
+ 
+ void f_1D2B9A0(CPU *c) {
+@@ -6147,6 +6148,13 @@
+ }
+ 
+ void f_1D2EC20(CPU *c) {
++#ifndef LB_STRICT_ORDER
++    /* Zero-length queries retain the original guest path below. */
++    if (M16((uint32_t)(c->r[R_ESP]+8u))) {
++        native_shader_pool_lookup(c);
++        return;
++    }
++#endif
+     uint32_t eax = c->r[0], ecx = c->r[1], edx = c->r[2], ebx = c->r[3], esp = c->r[4], ebp = c->r[5], esi = c->r[6], edi = c->r[7];
+     Flags f = {0};
+     uint32_t jt_ = 0;
+@@ -6172,6 +6180,17 @@
+     if (f.cf) goto L_1D2EC64;
+     goto L_1D2EC4B;
+ L_1D2EC4B:
++#ifndef LB_STRICT_ORDER
++    /* Equal finalized byte runs can avoid the emulated four-byte flag loop.
++     * Match its final EDX remainder/byte exactly; saved registers unwind below. */
++    if ((uint64_t)esi+edx<=0x100000000ull && (uint64_t)edi+edx<=0x100000000ull &&
++        !memcmp(MEM+esi,MEM+edi,edx)) {
++        uint32_t remainder=edx & 3u;
++        edx=remainder==3 ? TL8((uint32_t)(edi+(edx & ~3u)+2u)) : remainder;
++        goto L_1D2ED76;
++    }
++#endif
++
+     goto L_1D2EC50;
+ L_1D2EC50:
+     ebx = (uint32_t)(TL32((uint32_t)(esi)));
+@@ -6245,6 +6264,16 @@
+     ebx = (ebx & 0xFFFFFF00u) | (uint8_t)(TL8((uint32_t)(edi + ebx)));
+     edi = (uint32_t)(edi);
+ L_1D2ECF0:
++#ifndef LB_STRICT_ORDER
++    /* The finalized byte-pool range can use the host's bounded vector scan.
++     * Wrapped guest ranges keep the original per-byte path below. */
++    if (eax<=edx && (uint64_t)edi+edx<0x100000000ull) {
++        const uint8_t *first=MEM+(uint32_t)(edi+eax);
++        const uint8_t *match=memchr(first,(uint8_t)ebx,(size_t)(edx-eax)+1);
++        if (match) { eax=(uint32_t)(match-(MEM+edi)); goto L_1D2ECFC; }
++        eax=edx+1; goto L_1D2ED5E;
++    }
++#endif
+     (void)sub8(TL8((uint32_t)(edi + eax)), ((uint8_t)ebx), &f);
+     if (f.zf) goto L_1D2ECFC;
+     goto L_1D2ECF5;
+@@ -6274,6 +6303,17 @@
+     if (f.cf) goto L_1D2ED37;
+     goto L_1D2ED23;
+ L_1D2ED23:
++#ifndef LB_STRICT_ORDER
++    /* Equal finalized byte runs can avoid the emulated four-byte flag loop.
++     * Match its final EDX remainder/byte exactly; saved registers unwind below. */
++    if ((uint64_t)esi+edx<=0x100000000ull && (uint64_t)edi+edx<=0x100000000ull &&
++        !memcmp(MEM+esi,MEM+edi,edx)) {
++        uint32_t remainder=edx & 3u;
++        edx=remainder==3 ? TL8((uint32_t)(edi+(edx & ~3u)+2u)) : remainder;
++        goto L_1D2ED76;
++    }
++#endif
++
+     ebx = (uint32_t)(TL32((uint32_t)(esi)));
+     (void)sub32(ebx, TL32((uint32_t)(edi)), &f);
+     if (!f.zf) goto L_1D2ED5B;
+--- /dev/null
++++ b/runtime/cpu_sampler.c
+@@ -0,0 +1,175 @@
++#define _GNU_SOURCE
++#include "cpu_sampler.h"
++#include <errno.h>
++#include <pthread.h>
++#include <signal.h>
++#include <stdatomic.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/syscall.h>
++#include <time.h>
++#include <ucontext.h>
++#include <unistd.h>
++
++#if defined(__linux__) && (defined(__aarch64__) || defined(__x86_64__))
++_Static_assert(ATOMIC_INT_LOCK_FREE == 2, "Signal sampler requires lock-free counters");
++#define CAPACITY 8192u
++#define CALLERS 6
++typedef struct {
++    uint64_t ns, pc, lr, callers[CALLERS];
++    unsigned overrun;
++} Sample;
++static Sample *ring;
++static atomic_uint head, tail, dropped, active, running;
++static uint64_t deadline;
++static uintptr_t stack_low, stack_high;
++static pid_t owner;
++static timer_t timer;
++static int timer_created, worker_created;
++static pthread_t worker;
++static pthread_mutex_t timer_lock = PTHREAD_MUTEX_INITIALIZER;
++static char output_dir[1200];
++
++static uint64_t now_ns(void) {
++    struct timespec ts;
++    clock_gettime(CLOCK_MONOTONIC, &ts);
++    return (uint64_t)ts.tv_sec * 1000000000ull + ts.tv_nsec;
++}
++
++/* One producer (the targeted render thread), one draining worker. No allocation,
++ * stdio, symbol lookup or mutex operation is permitted in this signal handler.
++ * Frame records are read only inside the interrupted thread's known stack and
++ * above its interrupted SP. Raw PAC return bits are retained for host analysis. */
++__attribute__((no_sanitize("address", "undefined")))
++static void take_sample(int signal, siginfo_t *info, void *context) {
++    (void)signal;
++    int saved_errno = errno;
++    if (!atomic_load_explicit(&active, memory_order_relaxed) ||
++        !info || info->si_code != SI_TIMER || info->si_value.sival_ptr != &timer) goto done;
++    unsigned write = atomic_load_explicit(&head, memory_order_relaxed);
++    if (write - atomic_load_explicit(&tail, memory_order_acquire) == CAPACITY) {
++        atomic_fetch_add_explicit(&dropped, 1, memory_order_relaxed); goto done;
++    }
++    Sample sample = {0};
++    sample.ns = now_ns();
++    if (sample.ns >= deadline) goto done;
++    ucontext_t *uc = context;
++    uintptr_t fp, sp;
++#if defined(__aarch64__)
++    sample.pc = uc->uc_mcontext.pc;
++    sample.lr = uc->uc_mcontext.regs[30];
++    fp = uc->uc_mcontext.regs[29]; sp = uc->uc_mcontext.sp;
++#else
++    sample.pc = uc->uc_mcontext.gregs[REG_RIP];
++    fp = uc->uc_mcontext.gregs[REG_RBP]; sp = uc->uc_mcontext.gregs[REG_RSP];
++#endif
++    uintptr_t bottom = sp > stack_low ? sp : stack_low;
++    for (unsigned i=0; i<CALLERS; ++i) {
++        if ((fp & (sizeof(uintptr_t)-1)) || fp < bottom || fp > stack_high - 2*sizeof(uintptr_t)) break;
++        uintptr_t *record = (uintptr_t *)fp;
++        uintptr_t next = record[0];
++        sample.callers[i] = record[1];
++        if (next <= fp) break;
++        bottom = fp + 2*sizeof(uintptr_t); fp = next;
++    }
++    sample.overrun = info->si_overrun > 0 ? (unsigned)info->si_overrun : 0;
++    ring[write % CAPACITY] = sample;
++    atomic_store_explicit(&head, write + 1, memory_order_release);
++done:
++    errno = saved_errno;
++}
++
++static void maps_snapshot(void) {
++    char path[1280]; snprintf(path, sizeof(path), "%s/cpu_maps.txt", output_dir);
++    FILE *in = fopen("/proc/self/maps", "r"), *out = fopen(path, "w");
++    if (in && out) { char buf[4096]; size_t n; while ((n=fread(buf,1,sizeof(buf),in))) fwrite(buf,1,n,out); }
++    if (in) fclose(in);
++    if (out) fclose(out);
++}
++
++static void *drain_samples(void *output) {
++    FILE *out = output;
++    setvbuf(out, NULL, _IOFBF, 262144);
++    fputs("monotonic_ns,tid,pc,lr,bt0,bt1,bt2,bt3,bt4,bt5,overrun,dropped\n", out);
++    uint64_t next_flush=0, next_maps=0;
++    while (atomic_load(&running) || atomic_load(&tail) != atomic_load(&head)) {
++        unsigned read = atomic_load_explicit(&tail, memory_order_relaxed);
++        unsigned end = atomic_load_explicit(&head, memory_order_acquire);
++        while (read != end) {
++            Sample s=ring[read % CAPACITY];
++            atomic_store_explicit(&tail, ++read, memory_order_release);
++            fprintf(out,"%llu,%d,%llx,%llx",(unsigned long long)s.ns,owner,(unsigned long long)s.pc,(unsigned long long)s.lr);
++            for (unsigned i=0;i<CALLERS;++i) fprintf(out,",%llx",(unsigned long long)s.callers[i]);
++            fprintf(out,",%u,%u\n",s.overrun,atomic_load(&dropped));
++        }
++        uint64_t now=now_ns();
++        if (now>=deadline && atomic_exchange(&active,0)) {
++            struct itimerspec off={0};
++            pthread_mutex_lock(&timer_lock);
++            if (timer_created) timer_settime(timer,0,&off,NULL);
++            pthread_mutex_unlock(&timer_lock);
++            atomic_store(&running,0);
++        }
++        if (now>=next_flush) { fflush(out); next_flush=now+1000000000ull; }
++        if (now>=next_maps) { maps_snapshot(); next_maps=now+5000000000ull; }
++        struct timespec pause={0,10000000}; nanosleep(&pause,NULL);
++    }
++    fclose(out); maps_snapshot(); return NULL;
++}
++
++void rt_cpu_sampler_stop(void) {
++    atomic_store(&active,0);
++    pthread_mutex_lock(&timer_lock);
++    if (timer_created) { timer_delete(timer); timer_created=0; }
++    pthread_mutex_unlock(&timer_lock);
++    atomic_store(&running,0);
++    if (worker_created) { pthread_join(worker,NULL); worker_created=0; }
++    /* Keep the inert handler and bounded ring until process exit: a deleted
++     * POSIX timer can have a pending signal. Never restore a fatal default or
++     * free storage under such a pending notification. */
++}
++
++void rt_cpu_sampler_start(const char *private_dir, const char *save_dir) {
++    const char *debug=getenv("L4D2_DEBUG_LOGGING");
++    if (ring || !private_dir || !save_dir || !debug || strcmp(debug,"1")) return;
++    char path[1280],line[128],tail_char; int enabled=0,hz=250,seconds=180,n;
++    snprintf(path,sizeof(path),"%s/cpu-profile.conf",private_dir);
++    FILE *config=fopen(path,"r"); if (!config) return;
++    while (fgets(line,sizeof(line),config)) {
++        if (sscanf(line,"enabled=%d %c",&n,&tail_char)==1 && (n==0 || n==1)) enabled=n;
++        if (sscanf(line,"frequency=%d %c",&n,&tail_char)==1 && n>=50 && n<=1000) hz=n;
++        if (sscanf(line,"seconds=%d %c",&n,&tail_char)==1 && n>=1 && n<=300) seconds=n;
++    }
++    fclose(config); if (!enabled) return;
++    struct sigaction old,action={0}; sigset_t mask;
++    if (sigaction(SIGPROF,NULL,&old) || old.sa_handler!=SIG_DFL || pthread_sigmask(SIG_SETMASK,NULL,&mask) || sigismember(&mask,SIGPROF)) return;
++    pthread_attr_t attr; void *base; size_t size;
++    if (pthread_getattr_np(pthread_self(),&attr)) return;
++    int result=pthread_attr_getstack(&attr,&base,&size); pthread_attr_destroy(&attr);
++    if (result || size<4096) return;
++    stack_low=(uintptr_t)base; stack_high=stack_low+size;
++    /* Resolve output failure before installing a handler or starting a timer.
++     * The worker owns this stream only after pthread_create succeeds. */
++    snprintf(path,sizeof(path),"%s/cpu_samples.csv",save_dir);
++    FILE *out=fopen(path,"w"); if (!out) return;
++    ring=calloc(CAPACITY,sizeof(*ring)); if (!ring) { fclose(out); return; }
++    owner=(pid_t)syscall(SYS_gettid); snprintf(output_dir,sizeof(output_dir),"%s",save_dir);
++    action.sa_sigaction=take_sample; action.sa_flags=SA_SIGINFO|SA_RESTART; sigemptyset(&action.sa_mask);
++    if (sigaction(SIGPROF,&action,NULL)) { fclose(out); free(ring); ring=NULL; return; }
++    struct sigevent event={0}; event.sigev_notify=SIGEV_THREAD_ID; event.sigev_signo=SIGPROF;
++    event._sigev_un._tid=owner; event.sigev_value.sival_ptr=&timer;
++    if (timer_create(CLOCK_THREAD_CPUTIME_ID,&event,&timer)) { fclose(out); return; }
++    timer_created=1; deadline=now_ns()+(uint64_t)seconds*1000000000ull;
++    atomic_store(&running,1);
++    if (pthread_create(&worker,NULL,drain_samples,out)) { fclose(out); atomic_store(&running,0); rt_cpu_sampler_stop(); return; }
++    worker_created=1; atomic_store(&active,1);
++    struct itimerspec rate={0}; rate.it_value.tv_nsec=rate.it_interval.tv_nsec=1000000000/hz;
++    if (timer_settime(timer,0,&rate,NULL)) { rt_cpu_sampler_stop(); return; }
++    atexit(rt_cpu_sampler_stop);
++}
++#else
++void rt_cpu_sampler_start(const char *private_dir,const char *save_dir) { (void)private_dir; (void)save_dir; }
++void rt_cpu_sampler_stop(void) {}
++#endif
+--- /dev/null
++++ b/runtime/cpu_sampler.h
+@@ -0,0 +1,4 @@
++#pragma once
++/* Explicit private diagnostic; inert without debug logging and cpu-profile.conf. */
++void rt_cpu_sampler_start(const char *private_dir, const char *save_dir);
++void rt_cpu_sampler_stop(void);
+--- a/runtime/perf.c
++++ b/runtime/perf.c
+@@ -2,6 +2,7 @@
+ #include "perf.h"
+ #include "renderer_backend.h"
+ #include "stall_trace.h"
++#include "cpu_sampler.h"
+ #include <time.h>
+ #include <sys/stat.h>
+ 
+@@ -40,6 +41,7 @@
+         fflush(perf.file);
+     }
+     perf.start = perf.window = rt_perf_now();
++    rt_cpu_sampler_start(getenv("L4D2_INTERNAL_DIR"), g_save_dir);
+ }
+ 
+ void rt_perf_display(unsigned width, unsigned height) {
+--- /dev/null
++++ b/runtime/shader_pool_lookup.h
+@@ -0,0 +1,75 @@
++#pragma once
++/* The finalized shader byte pool uses 32-bit offsets and ushort query lengths.
++ * Keep exact guest scratch-stack writes and return state, including failed
++ * hints and first-match-only searches. No cache or pool mutation is introduced.
++ * Strict-order diagnostics continue through the original lifted function. */
++#ifndef LB_STRICT_ORDER
++/* Bounded native equivalent; the strict-order build keeps the lifted body. */
++static int native_shader_pool_equal(uint32_t a, uint32_t b, uint32_t length, uint32_t *edx) {
++    if (length>=4 && (uint64_t)a+length<=0x100000000ull &&
++        (uint64_t)b+length<=0x100000000ull && !memcmp(MEM+a,MEM+b,length)) {
++        uint32_t remainder=length&3u;
++        *edx=remainder==3 ? TL8((uint32_t)(b+(length&~3u)+2u)) : remainder;
++        return 1;
++    }
++    while (length>=4) {
++        if (TL32(a)!=TL32(b)) { *edx=length; return 0; }
++        length-=4; a+=4; b+=4;
++    }
++    *edx=length;
++    if (!length) return 1;
++    if (TL8(b)!=TL8(a)) return 0;
++    if (length==1) return 1;
++    if (TL8((uint32_t)(b+1))!=TL8((uint32_t)(a+1))) return 0;
++    if (length==2) return 1;
++    *edx=TL8((uint32_t)(b+2));
++    return *edx==TL8((uint32_t)(a+2));
++}
++static void native_shader_pool_lookup(CPU *c) {
++    uint32_t sp=c->r[R_ESP], object=c->r[R_ECX];
++    M32(sp-4)=c->r[R_EBP];
++    uint32_t hint=M32(sp+12);
++    M32(sp-20)=c->r[R_EBX]; M32(sp-24)=c->r[R_ESI]; M32(sp-28)=c->r[R_EDI];
++    M32(sp-8)=object;
++    uint32_t edx=c->r[R_EDX], result=hint;
++    if (hint!=0xffffff) {
++        uint32_t base=TL32((uint32_t)(object+0xb8));
++        uint32_t length=M16(sp+8);
++        if (native_shader_pool_equal(base+M32(sp+4),base+hint,length,&edx)) goto done;
++    }
++    uint32_t count=TL32((uint32_t)(object+0xa8));
++    uint32_t base=TL32((uint32_t)(object+0xb8));
++    M32(sp-12)=base; M32(sp-16)=count; M32(sp+12)=0;
++    if ((int32_t)count<=0) { result=0xffffff; goto done; }
++    uint32_t entries=TL32((uint32_t)(object+0x9c));
++    c->r[R_ECX]=entries;
++    for (uint32_t index=0;;) {
++        uint32_t length=M16(sp+8), size=TL8((uint32_t)(entries+3));
++        edx=(edx&0xffffff00u)|size;
++        if (size<length) { result=0xffffff; break; }
++        uint32_t offset=TL32(entries)&0xffffffu;
++        edx=size-length+offset;
++        uint32_t at=offset;
++        uint8_t first=TL8((uint32_t)(base+M32(sp+4)));
++        if ((uint64_t)base+edx<0x100000000ull) {
++            const uint8_t *match=memchr(MEM+(uint32_t)(base+at),first,(size_t)(edx-at)+1);
++            at=match ? (uint32_t)(match-(MEM+base)) : edx+1;
++        } else {
++            while (at<=edx && TL8((uint32_t)(base+at))!=first) ++at;
++        }
++        if (at<=edx) {
++            if (length==1) { result=at; break; }
++            uint32_t compare_base=TL32((uint32_t)(object+0xb8));
++            if (native_shader_pool_equal(compare_base+M32(sp+4)+1,compare_base+at+1,length-1,&edx)) {
++                result=at; break;
++            }
++            base=M32(sp-12);
++        }
++        ++index; entries+=4; M32(sp+12)=index; c->r[R_ECX]=entries;
++        if ((int32_t)index>=(int32_t)M32(sp-16)) { result=0xffffff; break; }
++    }
++done:
++    c->r[R_EAX]=result; c->r[R_EDX]=edx; c->r[R_ESP]=sp+16;
++}
++
++#endif
+--- a/runtime/shims/kernel32.c
++++ b/runtime/shims/kernel32.c
+@@ -741,6 +741,20 @@
+     return h ? h : 1;
+ }
+ 
++/* Cache keys must use the same separator/case folding as fnv1a_ci and
++ * rt_host_path. Otherwise equivalent Windows paths evict each other's hits. */
++static int path_key_equal_ci(const char *a, const char *b) {
++    for (;;) {
++        unsigned char x=(unsigned char)*a++, y=(unsigned char)*b++;
++        if (x>='A' && x<='Z') x+='a'-'A';
++        if (y>='A' && y<='Z') y+='a'-'A';
++        if (x=='\\') x='/';
++        if (y=='\\') y='/';
++        if (x!=y) return 0;
++        if (!x) return 1;
++    }
++}
++
+ static int is_mutable_cache_skip(const char *win) {
+     if (!win || !win[0]) return 1;
+     if (strlen(win) >= 250) return 1;
+@@ -869,16 +883,18 @@
+ }
+ 
+ int rt_host_path(const char *win, char *out, size_t outsz) {
++    uint64_t path_begin = rt_stall_begin();
+     int can_cache = !is_mutable_cache_skip(win);
+     uint64_t pc_hash = can_cache ? fnv1a_ci(win) : 0;
+     if (can_cache) {
+         uint32_t idx = (uint32_t)(pc_hash & (PATHCACHE_SLOTS - 1));
+         pthread_mutex_lock(&g_pathcache_mu);
+         PathCacheSlot *s = &g_pathcache[idx];
+-        if (s->gen == g_pathcache_gen && s->hash == pc_hash && !strcasecmp(s->win, win)) {
++        if (s->gen == g_pathcache_gen && s->hash == pc_hash && path_key_equal_ci(s->win, win)) {
+             int ex = s->exists;
+             snprintf(out, outsz, "%s", s->host);
+             pthread_mutex_unlock(&g_pathcache_mu);
++            if (path_begin) rt_stall_finish(STALL_FILE_PATH, path_begin, ex);
+             return ex;
+         }
+         pthread_mutex_unlock(&g_pathcache_mu);
+@@ -932,6 +948,7 @@
+         snprintf(s->host, sizeof s->host, "%s", out);
+         pthread_mutex_unlock(&g_pathcache_mu);
+     }
++    if (path_begin) rt_stall_finish(STALL_FILE_PATH, path_begin, exists);
+     return exists;
+ }
+ 
+@@ -1009,15 +1026,27 @@
+ #define STD_OUT 0x14u
+ #define STD_ERR 0x18u
+ 
++static enum StallKind file_read_kind(const GFile *f, uint32_t n) {
++    enum StallKind kind = STALL_FILE_OTHER_SMALL;
++    if (f->shared) kind = STALL_FILE_ARCHIVE_SMALL;
++    else {
++        const char *ext = strrchr(f->path, '.');
++        if (ext && !strcasecmp(ext, ".dem")) kind = STALL_FILE_DEMO_SMALL;
++    }
++    return kind + (n > 16384);
++}
++
+ SHIM(ReadFile) {
+     GFile *f = h_get(ARG(0), H_FILE);
+     uint32_t buf = ARG(1), n = ARG(2), ov = ARG(4);
+     if (!f) { if (ARG(3)) M32(ARG(3)) = 0; rt_set_last_error(c, ERROR_INVALID_HANDLE); RET(0, 5); }
++    uint64_t read_begin = rt_stall_begin();
+     ssize_t r;
+     if (ov) r = pread(f->fd, MEM + buf, n, (off_t)M32(ov + 8) | ((off_t)M32(ov + 12) << 32));
+     else if (f->shared) { r = pread(f->fd, MEM + buf, n, f->pos); if (r > 0) f->pos += r; }
+     else r = read(f->fd, MEM + buf, n);
+     if (r < 0) r = 0;
++    if (read_begin) rt_stall_finish(file_read_kind(f, n), read_begin, n);
+     if (ARG(3)) M32(ARG(3)) = (uint32_t)r;
+     if (ov) {
+         M32(ov) = 0;
+@@ -1038,7 +1067,9 @@
+     uint32_t buf = ARG(1), n = ARG(2), ov = ARG(3), fn = ARG(4);
+     if (!f || !ov) { rt_set_last_error(c, ERROR_INVALID_HANDLE); return 0; }
+     off_t off = (off_t)M32(ov + 8) | ((off_t)M32(ov + 12) << 32);
++    uint64_t read_begin = !write ? rt_stall_begin() : 0;
+     ssize_t r = write ? pwrite(f->fd, MEM + buf, n, off) : pread(f->fd, MEM + buf, n, off);
++    if (read_begin) rt_stall_finish(file_read_kind(f, n), read_begin, n);
+     uint32_t err = r < 0 ? 30 /* ERROR_READ_FAULT */ : (!write && r == 0 && n) ? 38 /* ERROR_HANDLE_EOF */ : 0;
+     if (r < 0) r = 0;
+     M32(ov) = err ? 0xC0000011u : 0;
+--- a/runtime/shims/steam_api.c
++++ b/runtime/shims/steam_api.c
+@@ -1632,6 +1632,32 @@
+     /* 37: SetLinkedLobby */             match_SetLinkedLobby,
+ };
+ 
++/* SteamMatchMakingServers002: all methods must pop their real arguments,
++ * including inactive/empty requests. IsRefreshing's old generic zero-argument
++ * fallback left hRequest on the guest stack and corrupted saved UI registers.
++ * Online lists remain unavailable; direct server queries return an invalid handle.
++ * Method order/counts: Valve source-sdk-2013 public/steam/isteammatchmaking.h. */
++static void servers_query_unavailable(CPU *c) { RET(0xFFFFFFFFu, 3); }
++static const ShimFn k_matchmaking_servers[] = {
++    /* 0 RequestInternetServerList */ steam_stub_ret0_4,
++    /* 1 RequestLANServerList */ steam_stub_ret0_2,
++    /* 2 RequestFriendsServerList */ steam_stub_ret0_4,
++    /* 3 RequestFavoritesServerList */ steam_stub_ret0_4,
++    /* 4 RequestHistoryServerList */ steam_stub_ret0_4,
++    /* 5 RequestSpectatorServerList */ steam_stub_ret0_4,
++    /* 6 ReleaseRequest */ steam_stub_ret0_1,
++    /* 7 GetServerDetails */ steam_stub_ret0_2,
++    /* 8 CancelQuery */ steam_stub_ret0_1,
++    /* 9 RefreshQuery */ steam_stub_ret0_1,
++    /* 10 IsRefreshing */ steam_stub_ret0_1,
++    /* 11 GetServerCount */ steam_stub_ret0_1,
++    /* 12 RefreshServer */ steam_stub_ret0_2,
++    /* 13 PingServer */ servers_query_unavailable,
++    /* 14 PlayerDetails */ servers_query_unavailable,
++    /* 15 ServerRules */ servers_query_unavailable,
++    /* 16 CancelServerQuery */ steam_stub_ret0_1,
++};
++
+ static const ShimFn k_timeline[] = {
+     /* 0: SetTimelineTooltip */          steam_stub_ret0_2,
+     /* 1: ClearTimelineTooltip */        steam_stub_ret0_1,
+@@ -1663,6 +1689,7 @@
+     g_steam[STEAM_CLIENT].impl = k_client; g_steam[STEAM_CLIENT].nimpl = sizeof k_client / sizeof k_client[0];
+     g_steam[STEAM_NETWORKING].impl = k_net; g_steam[STEAM_NETWORKING].nimpl = sizeof k_net / sizeof k_net[0];
+     g_steam[STEAM_MATCHMAKING].impl = k_match; g_steam[STEAM_MATCHMAKING].nimpl = sizeof k_match / sizeof k_match[0];
++    g_steam[STEAM_MATCHMAKINGSERVERS].impl = k_matchmaking_servers; g_steam[STEAM_MATCHMAKINGSERVERS].nimpl = sizeof k_matchmaking_servers / sizeof k_matchmaking_servers[0];
+     g_steam[STEAM_UGC].impl = k_ugc; g_steam[STEAM_UGC].nimpl = sizeof k_ugc / sizeof k_ugc[0];
+     g_steam[STEAM_SCREENSHOTS].impl = k_screenshots; g_steam[STEAM_SCREENSHOTS].nimpl = sizeof k_screenshots / sizeof k_screenshots[0];
+     g_steam[STEAM_HTTP].impl = k_http; g_steam[STEAM_HTTP].nimpl = sizeof k_http / sizeof k_http[0];
+--- a/runtime/stall_trace.c
++++ b/runtime/stall_trace.c
+@@ -16,7 +16,9 @@
+     "vertex_create", "vertex_upload", "shadow_alloc", "shadow_metadata_alloc",
+     "heap_mutex", "guest_alloc", "critical_section", "wait_objects", "frame_interval", "present",
+     "draw_call", "shader_create", "shader_variant_mutex", "shader_variant",
+-    "vk_shader_module", "vk_graphics_pipeline", "vk_compute_pipeline", "vk_queue_submit", "vk_fence_wait"};
++    "vk_shader_module", "vk_graphics_pipeline", "vk_compute_pipeline", "vk_queue_submit", "vk_fence_wait",
++    "file_archive_small", "file_archive_bulk", "file_demo_small", "file_demo_bulk",
++    "file_other_small", "file_other_bulk", "file_path"};
+ static struct { atomic_uint_fast64_t calls, ns, maximum, value; } totals[STALL_KINDS];
+ struct Event { uint64_t end, frame, duration, value; uint32_t tid, kind; };
+ static struct Event events[2048];
+@@ -35,7 +37,8 @@
+     atomic_fetch_add_explicit(&totals[kind].ns, duration, memory_order_relaxed);
+     // Pointer identities are event values, not quantities to aggregate.
+     if (kind == STALL_VERTEX_CREATE || kind == STALL_VERTEX_UPLOAD ||
+-        kind == STALL_SHADOW_ALLOC || kind == STALL_SHADOW_METADATA || kind == STALL_HEAP_ALLOC)
++        kind == STALL_SHADOW_ALLOC || kind == STALL_SHADOW_METADATA || kind == STALL_HEAP_ALLOC ||
++        (kind >= STALL_FILE_ARCHIVE_SMALL && kind <= STALL_FILE_OTHER_BULK))
+         atomic_fetch_add_explicit(&totals[kind].value, value, memory_order_relaxed);
+     uint64_t maximum = atomic_load_explicit(&totals[kind].maximum, memory_order_relaxed);
+     while (maximum < duration && !atomic_compare_exchange_weak_explicit(
+--- a/runtime/stall_trace.h
++++ b/runtime/stall_trace.h
+@@ -12,7 +12,10 @@
+     STALL_CRITICAL_WAIT, STALL_OBJECT_WAIT, STALL_FRAME_INTERVAL, STALL_PRESENT,
+     STALL_DRAW, STALL_SHADER_CREATE, STALL_SHADER_VARIANT_WAIT, STALL_SHADER_VARIANT,
+     STALL_VK_SHADER, STALL_VK_GRAPHICS_PIPELINE, STALL_VK_COMPUTE_PIPELINE,
+-    STALL_VK_SUBMIT, STALL_VK_FENCE, STALL_KINDS
++    STALL_VK_SUBMIT, STALL_VK_FENCE,
++    STALL_FILE_ARCHIVE_SMALL, STALL_FILE_ARCHIVE_BULK,
++    STALL_FILE_DEMO_SMALL, STALL_FILE_DEMO_BULK,
++    STALL_FILE_OTHER_SMALL, STALL_FILE_OTHER_BULK, STALL_FILE_PATH, STALL_KINDS
+ };
+ extern int rt_stall_enabled, rt_vertex_ranges_enabled, rt_shadow_reuse_enabled;
+ void rt_stall_configure(void);
+--- /dev/null
++++ b/tools/tests/cpu_sampler_test.c
+@@ -0,0 +1,31 @@
++#define _GNU_SOURCE
++#include "cpu_sampler.h"
++#include <assert.h>
++#include <signal.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <time.h>
++#include <unistd.h>
++
++__attribute__((noinline)) static void busy(void) {
++    volatile unsigned long value=7;
++    for (unsigned i=0;i<100000;++i) value=value*1664525+1013904223;
++}
++int main(int argc,char **argv) {
++    if (argc!=3) return 2;
++    setenv("L4D2_DEBUG_LOGGING",strcmp(argv[2],"off") ? "1" : "0",1);
++    if (!strcmp(argv[2],"reserved")) signal(SIGPROF,SIG_IGN);
++    int unavailable=!strcmp(argv[2],"unavailable");
++    rt_cpu_sampler_start(argv[1],unavailable ? "/proc/adobo-no-such-directory" : argv[1]);
++    if (unavailable) {
++        struct sigaction action;
++        assert(!sigaction(SIGPROF,NULL,&action));
++        assert(action.sa_handler==SIG_DFL);
++    }
++    struct timespec start,now; clock_gettime(CLOCK_MONOTONIC,&start);
++    do { busy(); clock_gettime(CLOCK_MONOTONIC,&now); }
++    while ((now.tv_sec-start.tv_sec)+(now.tv_nsec-start.tv_nsec)/1e9<1.4);
++    rt_cpu_sampler_stop(); rt_cpu_sampler_stop();
++    puts("Sampler stopped cleanly"); return 0;
++}
+--- /dev/null
++++ b/tools/tests/fixtures/hitch_lightmap_reference.c
+@@ -0,0 +1,34 @@
++void reference_convert(CPU *c) {
++    uint32_t eax = c->r[0], ecx = c->r[1], edx = c->r[2], ebx = c->r[3], esp = c->r[4], ebp = c->r[5], esi = c->r[6], edi = c->r[7];
++    Flags f = {0};
++    uint32_t jt_ = 0;
++    (void)f; (void)jt_;
++L_1B2F6D0:
++    { uint32_t v_ = ebp; esp -= 4; M32(esp) = v_; }
++    ebp = (uint32_t)(esp);
++    fpush(c, (double)MF32((uint32_t)(ebp + 0x8u)));
++    ST(0) = ST(0) * MF64((uint32_t)(0x1B9EF38u));
++    fpush(c, MF64((uint32_t)(0x1B9EF30u)));
++    { double a_ = ST(0), b_ = ST(1); if (a_ != a_ || b_ != b_) { f.zf = f.pf = f.cf = 1; } else { f.zf = a_ == b_; f.pf = 0; f.cf = a_ < b_; } f.of = f.sf = 0; }
++    if ((f.cf || f.zf)) goto L_1B2F6EA;
++    goto L_1B2F6E6;
++L_1B2F6E6:
++    ST(0) = ST(0); fpop(c);
++    goto L_1B2F6EC;
++L_1B2F6EA:
++    ST(1) = ST(0); fpop(c);
++L_1B2F6EC:
++    MF32((uint32_t)(ebp + 0x8u)) = (float)ST(0);
++    fpush(c, 0.0);
++    eax = (uint32_t)((uint32_t)cvt_f2i(truncf(MF32((uint32_t)(ebp + 0x8u)))));
++    { double v_ = ST(0); ST(0) = ST(1); ST(1) = v_; }
++    { double a_ = ST(0), b_ = ST(1); if (a_ != a_ || b_ != b_) { f.zf = f.pf = f.cf = 1; } else { f.zf = a_ == b_; f.pf = 0; f.cf = a_ < b_; } f.of = f.sf = 0; fpop(c); }
++    ST(0) = ST(0); fpop(c);
++    if ((!f.cf && !f.zf)) goto L_1B2F706;
++    goto L_1B2F6FE;
++L_1B2F6FE:
++    eax = (uint32_t)((uint32_t)cvt_f2i(truncf(MF32((uint32_t)(0x1B994D8u)))));
++L_1B2F706:
++    { uint32_t v_ = M32(esp); esp += 4; ebp = (uint32_t)(v_); }
++    esp += 4; SPILL(); return;
++}
+--- /dev/null
++++ b/tools/tests/fixtures/hitch_shader_reference.c
+@@ -0,0 +1,186 @@
++void reference_lookup(CPU *c) {
++    uint32_t eax = c->r[0], ecx = c->r[1], edx = c->r[2], ebx = c->r[3], esp = c->r[4], ebp = c->r[5], esi = c->r[6], edi = c->r[7];
++    Flags f = {0};
++    uint32_t jt_ = 0;
++    (void)f; (void)jt_;
++L_1D2EC20:
++    { uint32_t v_ = ebp; esp -= 4; M32(esp) = v_; }
++    ebp = (uint32_t)(esp);
++    esp = (uint32_t)(sub32(esp, (uint32_t)0xCu, &f));
++    eax = (uint32_t)(M32((uint32_t)(ebp + 0x10u)));
++    { uint32_t v_ = ebx; esp -= 4; M32(esp) = v_; }
++    { uint32_t v_ = esi; esp -= 4; M32(esp) = v_; }
++    { uint32_t v_ = edi; esp -= 4; M32(esp) = v_; }
++    M32((uint32_t)(ebp + 0xFFFFFFFCu)) = (uint32_t)(ecx);
++    (void)sub32(eax, (uint32_t)0xFFFFFFu, &f);
++    if (f.zf) goto L_1D2EC98;
++    goto L_1D2EC36;
++L_1D2EC36:
++    esi = (uint32_t)(TL32((uint32_t)(ecx + 0xB8u)));
++    edx = (uint32_t)(M16((uint32_t)(ebp + 0xCu)));
++    edi = (uint32_t)((uint32_t)(esi + eax));
++    esi = (uint32_t)(add32(esi, M32((uint32_t)(ebp + 0x8u)), &f));
++    (void)sub32(edx, (uint32_t)0x4u, &f);
++    if (f.cf) goto L_1D2EC64;
++    goto L_1D2EC4B;
++L_1D2EC4B:
++    goto L_1D2EC50;
++L_1D2EC50:
++    ebx = (uint32_t)(TL32((uint32_t)(esi)));
++    (void)sub32(ebx, TL32((uint32_t)(edi)), &f);
++    if (!f.zf) goto L_1D2EC98;
++    goto L_1D2EC56;
++L_1D2EC56:
++    edx = (uint32_t)(sub32(edx, (uint32_t)0x4u, &f));
++    edi = (uint32_t)(add32(edi, (uint32_t)0x4u, &f));
++    esi = (uint32_t)(add32(esi, (uint32_t)0x4u, &f));
++    (void)sub32(edx, (uint32_t)0x4u, &f);
++    if (!f.cf) goto L_1D2EC50;
++    goto L_1D2EC64;
++L_1D2EC64:
++    (void)logic32((uint32_t)(edx & edx), &f);
++    if (f.zf) goto L_1D2ED76;
++    goto L_1D2EC6C;
++L_1D2EC6C:
++    ebx = (ebx & 0xFFFFFF00u) | (uint8_t)(TL8((uint32_t)(edi)));
++    (void)sub8(((uint8_t)ebx), TL8((uint32_t)(esi)), &f);
++    if (!f.zf) goto L_1D2EC98;
++    goto L_1D2EC72;
++L_1D2EC72:
++    (void)sub32(edx, (uint32_t)0x1u, &f);
++    if ((f.cf || f.zf)) goto L_1D2ED76;
++    goto L_1D2EC7B;
++L_1D2EC7B:
++    ebx = (ebx & 0xFFFFFF00u) | (uint8_t)(TL8((uint32_t)(edi + 0x1u)));
++    (void)sub8(((uint8_t)ebx), TL8((uint32_t)(esi + 0x1u)), &f);
++    if (!f.zf) goto L_1D2EC98;
++    goto L_1D2EC83;
++L_1D2EC83:
++    (void)sub32(edx, (uint32_t)0x2u, &f);
++    if ((f.cf || f.zf)) goto L_1D2ED76;
++    goto L_1D2EC8C;
++L_1D2EC8C:
++    edx = (edx & 0xFFFFFF00u) | (uint8_t)(TL8((uint32_t)(edi + 0x2u)));
++    (void)sub8(((uint8_t)edx), TL8((uint32_t)(esi + 0x2u)), &f);
++    if (f.zf) goto L_1D2ED76;
++    goto L_1D2EC98;
++L_1D2EC98:
++    eax = (uint32_t)(TL32((uint32_t)(ecx + 0xA8u)));
++    edi = (uint32_t)(TL32((uint32_t)(ecx + 0xB8u)));
++    M32((uint32_t)(ebp + 0xFFFFFFF8u)) = (uint32_t)(edi);
++    M32((uint32_t)(ebp + 0xFFFFFFF4u)) = (uint32_t)(eax);
++    M32((uint32_t)(ebp + 0x10u)) = (uint32_t)((uint32_t)0x0u);
++    (void)logic32((uint32_t)(eax & eax), &f);
++    if ((f.zf || f.sf != f.of)) goto L_1D2ED71;
++    goto L_1D2ECB9;
++L_1D2ECB9:
++    ecx = (uint32_t)(TL32((uint32_t)(ecx + 0x9Cu)));
++L_1D2ECC0:
++    edx = (edx & 0xFFFFFF00u) | (uint8_t)(TL8((uint32_t)(ecx + 0x3u)));
++    esi = (esi & 0xFFFF0000u) | (uint16_t)(M16((uint32_t)(ebp + 0xCu)));
++    eax = (uint32_t)(((uint8_t)edx));
++    (void)sub16(((uint16_t)eax), ((uint16_t)esi), &f);
++    if (f.cf) goto L_1D2ED71;
++    goto L_1D2ECD3;
++L_1D2ECD3:
++    eax = (uint32_t)(TL32((uint32_t)(ecx)));
++    edx = (uint32_t)(((uint8_t)edx));
++    esi = (uint32_t)(((uint16_t)esi));
++    eax = (uint32_t)(logic32((uint32_t)(eax & (uint32_t)0xFFFFFFu), &f));
++    edx = (uint32_t)(sub32(edx, esi, &f));
++    edx = (uint32_t)(add32(edx, eax, &f));
++    (void)sub32(eax, edx, &f);
++    if ((!f.zf && f.sf == f.of)) goto L_1D2ED5E;
++    goto L_1D2ECE8;
++L_1D2ECE8:
++    ebx = (uint32_t)(M32((uint32_t)(ebp + 0x8u)));
++    ebx = (ebx & 0xFFFFFF00u) | (uint8_t)(TL8((uint32_t)(edi + ebx)));
++    edi = (uint32_t)(edi);
++L_1D2ECF0:
++    (void)sub8(TL8((uint32_t)(edi + eax)), ((uint8_t)ebx), &f);
++    if (f.zf) goto L_1D2ECFC;
++    goto L_1D2ECF5;
++L_1D2ECF5:
++    eax = (uint32_t)(inc32(eax, &f));
++    (void)sub32(eax, edx, &f);
++    if ((f.zf || f.sf != f.of)) goto L_1D2ECF0;
++    goto L_1D2ECFA;
++L_1D2ECFA:
++    goto L_1D2ED5E;
++L_1D2ECFC:
++    (void)sub32(eax, edx, &f);
++    if ((!f.zf && f.sf == f.of)) goto L_1D2ED5E;
++    goto L_1D2ED00;
++L_1D2ED00:
++    (void)sub16(M16((uint32_t)(ebp + 0xCu)), (uint16_t)0x1u, &f);
++    if (f.zf) goto L_1D2ED76;
++    goto L_1D2ED07;
++L_1D2ED07:
++    ebx = (uint32_t)(M32((uint32_t)(ebp + 0x8u)));
++    edx = (uint32_t)((uint32_t)(esi + 0xFFFFFFFFu));
++    esi = (uint32_t)(M32((uint32_t)(ebp + 0xFFFFFFFCu)));
++    esi = (uint32_t)(TL32((uint32_t)(esi + 0xB8u)));
++    edi = (uint32_t)((uint32_t)(esi + eax + 0x1u));
++    esi = (uint32_t)((uint32_t)(esi + ebx + 0x1u));
++    (void)sub32(edx, (uint32_t)0x4u, &f);
++    if (f.cf) goto L_1D2ED37;
++    goto L_1D2ED23;
++L_1D2ED23:
++    ebx = (uint32_t)(TL32((uint32_t)(esi)));
++    (void)sub32(ebx, TL32((uint32_t)(edi)), &f);
++    if (!f.zf) goto L_1D2ED5B;
++    goto L_1D2ED29;
++L_1D2ED29:
++    edx = (uint32_t)(sub32(edx, (uint32_t)0x4u, &f));
++    edi = (uint32_t)(add32(edi, (uint32_t)0x4u, &f));
++    esi = (uint32_t)(add32(esi, (uint32_t)0x4u, &f));
++    (void)sub32(edx, (uint32_t)0x4u, &f);
++    if (!f.cf) goto L_1D2ED23;
++    goto L_1D2ED37;
++L_1D2ED37:
++    (void)logic32((uint32_t)(edx & edx), &f);
++    if (f.zf) goto L_1D2ED76;
++    goto L_1D2ED3B;
++L_1D2ED3B:
++    ebx = (ebx & 0xFFFFFF00u) | (uint8_t)(TL8((uint32_t)(edi)));
++    (void)sub8(((uint8_t)ebx), TL8((uint32_t)(esi)), &f);
++    if (!f.zf) goto L_1D2ED5B;
++    goto L_1D2ED41;
++L_1D2ED41:
++    (void)sub32(edx, (uint32_t)0x1u, &f);
++    if ((f.cf || f.zf)) goto L_1D2ED76;
++    goto L_1D2ED46;
++L_1D2ED46:
++    ebx = (ebx & 0xFFFFFF00u) | (uint8_t)(TL8((uint32_t)(edi + 0x1u)));
++    (void)sub8(((uint8_t)ebx), TL8((uint32_t)(esi + 0x1u)), &f);
++    if (!f.zf) goto L_1D2ED5B;
++    goto L_1D2ED4E;
++L_1D2ED4E:
++    (void)sub32(edx, (uint32_t)0x2u, &f);
++    if ((f.cf || f.zf)) goto L_1D2ED76;
++    goto L_1D2ED53;
++L_1D2ED53:
++    edx = (edx & 0xFFFFFF00u) | (uint8_t)(TL8((uint32_t)(edi + 0x2u)));
++    (void)sub8(((uint8_t)edx), TL8((uint32_t)(esi + 0x2u)), &f);
++    if (f.zf) goto L_1D2ED76;
++    goto L_1D2ED5B;
++L_1D2ED5B:
++    edi = (uint32_t)(M32((uint32_t)(ebp + 0xFFFFFFF8u)));
++L_1D2ED5E:
++    eax = (uint32_t)(M32((uint32_t)(ebp + 0x10u)));
++    eax = (uint32_t)(inc32(eax, &f));
++    ecx = (uint32_t)(add32(ecx, (uint32_t)0x4u, &f));
++    M32((uint32_t)(ebp + 0x10u)) = (uint32_t)(eax);
++    (void)sub32(eax, M32((uint32_t)(ebp + 0xFFFFFFF4u)), &f);
++    if ((f.sf != f.of)) goto L_1D2ECC0;
++    goto L_1D2ED71;
++L_1D2ED71:
++    eax = (uint32_t)((uint32_t)0xFFFFFFu);
++L_1D2ED76:
++    { uint32_t v_ = M32(esp); esp += 4; edi = (uint32_t)(v_); }
++    { uint32_t v_ = M32(esp); esp += 4; esi = (uint32_t)(v_); }
++    { uint32_t v_ = M32(esp); esp += 4; ebx = (uint32_t)(v_); }
++    esp = (uint32_t)(ebp);
++    { uint32_t v_ = M32(esp); esp += 4; ebp = (uint32_t)(v_); }
++    esp += 16; SPILL(); return;
++}
+--- /dev/null
++++ b/tools/tests/fixtures/hitch_symbol_reference.c
+@@ -0,0 +1,144 @@
++void reference_symbol(CPU *c) {
++    uint32_t eax = c->r[0], ecx = c->r[1], edx = c->r[2], ebx = c->r[3], esp = c->r[4], ebp = c->r[5], esi = c->r[6], edi = c->r[7];
++    Flags f = {0};
++    uint32_t jt_ = 0;
++    (void)f; (void)jt_;
++L_30D9A90:
++    { uint32_t v_ = ebp; esp -= 4; M32(esp) = v_; }
++    ebp = (uint32_t)(esp);
++    edx = (uint32_t)(M32((uint32_t)(ebp + 0x8u)));
++    eax = (uint32_t)(TL16((uint32_t)(edx)));
++    { uint32_t v_ = esi; esp -= 4; M32(esp) = v_; }
++    esi = (uint32_t)((uint32_t)0xFFFFu);
++    { uint32_t v_ = edi; esp -= 4; M32(esp) = v_; }
++    (void)sub16(((uint16_t)eax), ((uint16_t)esi), &f);
++    if (!f.zf) goto L_30D9AB4;
++    goto L_30D9AA5;
++L_30D9AA5:
++    (void)sub16(TL16((uint32_t)(edx + 0x2u)), ((uint16_t)esi), &f);
++    if (!f.zf) goto L_30D9AB4;
++    goto L_30D9AAB;
++L_30D9AAB:
++    edx = (uint32_t)(TL32((uint32_t)(ecx + 0x20u)));
++    edi = (uint32_t)(TL16((uint32_t)(ecx + 0x1Eu)));
++    goto L_30D9ACA;
++L_30D9AB4:
++    edx = (uint32_t)(TL16((uint32_t)(edx + 0x2u)));
++    esi = (uint32_t)(TL32((uint32_t)(ecx + 0x24u)));
++    eax = (uint32_t)(TL32((uint32_t)(esi + eax*4)));
++    edi = (uint32_t)(TL16((uint32_t)(eax + edx + 0x8u)));
++    edx = (uint32_t)((uint32_t)(eax + edx + 0x8u));
++    edx = (uint32_t)(add32(edx, (uint32_t)0x2u, &f));
++L_30D9ACA:
++    eax = (uint32_t)(M32((uint32_t)(ebp + 0xCu)));
++    esi = (uint32_t)(TL16((uint32_t)(eax)));
++    { uint32_t v_ = ebx; esp -= 4; M32(esp) = v_; }
++    ebx = (uint32_t)((uint32_t)0xFFFFu);
++    (void)sub16(((uint16_t)esi), ((uint16_t)ebx), &f);
++    if (!f.zf) goto L_30D9AEA;
++    goto L_30D9ADB;
++L_30D9ADB:
++    (void)sub16(TL16((uint32_t)(eax + 0x2u)), ((uint16_t)ebx), &f);
++    if (!f.zf) goto L_30D9AEA;
++    goto L_30D9AE1;
++L_30D9AE1:
++    eax = (uint32_t)(TL32((uint32_t)(ecx + 0x20u)));
++    esi = (uint32_t)(TL16((uint32_t)(ecx + 0x1Eu)));
++    goto L_30D9AFE;
++L_30D9AEA:
++    eax = (uint32_t)(TL16((uint32_t)(eax + 0x2u)));
++    ebx = (uint32_t)(TL32((uint32_t)(ecx + 0x24u)));
++    esi = (uint32_t)(TL32((uint32_t)(ebx + esi*4)));
++    eax = (uint32_t)((uint32_t)(esi + eax + 0x8u));
++    esi = (uint32_t)(TL16((uint32_t)(eax)));
++    eax = (uint32_t)(add32(eax, (uint32_t)0x2u, &f));
++L_30D9AFE:
++    { uint32_t v_ = M32(esp); esp += 4; ebx = (uint32_t)(v_); }
++    (void)sub16(((uint16_t)edi), ((uint16_t)esi), &f);
++    if (!f.zf) goto L_30D9B78;
++    goto L_30D9B04;
++L_30D9B04:
++    (void)logic32((uint32_t)(edx & edx), &f);
++    if (!f.zf) goto L_30D9B10;
++    goto L_30D9B08;
++L_30D9B08:
++    { uint32_t v_ = M32(esp); esp += 4; edi = (uint32_t)(v_); }
++    eax = (eax & 0xFFFFFF00u) | (uint8_t)(logic8(0, &f));
++    { uint32_t v_ = M32(esp); esp += 4; esi = (uint32_t)(v_); }
++    { uint32_t v_ = M32(esp); esp += 4; ebp = (uint32_t)(v_); }
++    esp += 12; SPILL(); return;
++L_30D9B10:
++    (void)logic32((uint32_t)(eax & eax), &f);
++    if (!f.zf) goto L_30D9B1C;
++    goto L_30D9B14;
++L_30D9B14:
++    { uint32_t v_ = M32(esp); esp += 4; edi = (uint32_t)(v_); }
++    eax = (eax & 0xFFFFFF00u) | (uint8_t)((uint8_t)0x1u);
++    { uint32_t v_ = M32(esp); esp += 4; esi = (uint32_t)(v_); }
++    { uint32_t v_ = M32(esp); esp += 4; ebp = (uint32_t)(v_); }
++    esp += 12; SPILL(); return;
++L_30D9B1C:
++    (void)sub8(TL8((uint32_t)(ecx + 0x1Cu)), (uint8_t)0x0u, &f);
++    if (!f.zf) goto L_30D9B61;
++    goto L_30D9B22;
++L_30D9B22:
++    ecx = (uint32_t)(edx);
++L_30D9B24:
++    edx = (edx & 0xFFFFFF00u) | (uint8_t)(TL8((uint32_t)(ecx)));
++    (void)sub8(((uint8_t)edx), TL8((uint32_t)(eax)), &f);
++    if (!f.zf) goto L_30D9B4F;
++    goto L_30D9B2A;
++L_30D9B2A:
++    (void)logic8((uint8_t)(((uint8_t)edx) & ((uint8_t)edx)), &f);
++    if (f.zf) goto L_30D9B40;
++    goto L_30D9B2E;
++L_30D9B2E:
++    edx = (edx & 0xFFFFFF00u) | (uint8_t)(TL8((uint32_t)(ecx + 0x1u)));
++    (void)sub8(((uint8_t)edx), TL8((uint32_t)(eax + 0x1u)), &f);
++    if (!f.zf) goto L_30D9B4F;
++    goto L_30D9B36;
++L_30D9B36:
++    ecx = (uint32_t)(add32(ecx, (uint32_t)0x2u, &f));
++    eax = (uint32_t)(add32(eax, (uint32_t)0x2u, &f));
++    (void)logic8((uint8_t)(((uint8_t)edx) & ((uint8_t)edx)), &f);
++    if (!f.zf) goto L_30D9B24;
++    goto L_30D9B40;
++L_30D9B40:
++    eax = (uint32_t)(logic32(0, &f));
++    ecx = (uint32_t)(logic32(0, &f));
++    (void)logic32((uint32_t)(eax & eax), &f);
++    { uint32_t v_ = M32(esp); esp += 4; edi = (uint32_t)(v_); }
++    eax = (eax & 0xFFFFFF00u) | (uint8_t)(f.sf);
++    { uint32_t v_ = M32(esp); esp += 4; esi = (uint32_t)(v_); }
++    { uint32_t v_ = M32(esp); esp += 4; ebp = (uint32_t)(v_); }
++    esp += 12; SPILL(); return;
++L_30D9B4F:
++    eax = (uint32_t)(sbb32(eax, eax, &f));
++    eax = (uint32_t)(sbb32(eax, (uint32_t)0xFFFFFFFFu, &f));
++    ecx = (uint32_t)(logic32(0, &f));
++    (void)logic32((uint32_t)(eax & eax), &f);
++    { uint32_t v_ = M32(esp); esp += 4; edi = (uint32_t)(v_); }
++    eax = (eax & 0xFFFFFF00u) | (uint8_t)(f.sf);
++    { uint32_t v_ = M32(esp); esp += 4; esi = (uint32_t)(v_); }
++    { uint32_t v_ = M32(esp); esp += 4; ebp = (uint32_t)(v_); }
++    esp += 12; SPILL(); return;
++L_30D9B61:
++    { uint32_t v_ = eax; esp -= 4; M32(esp) = v_; }
++    { uint32_t v_ = edx; esp -= 4; M32(esp) = v_; }
++    esp -= 4; M32(esp) = 0x30D9B68u; SPILL(); f_30D17E0(c); RELOAD();
++    esp = (uint32_t)(add32(esp, (uint32_t)0x8u, &f));
++    edx = (uint32_t)(logic32(0, &f));
++    (void)logic32((uint32_t)(eax & eax), &f);
++    { uint32_t v_ = M32(esp); esp += 4; edi = (uint32_t)(v_); }
++    eax = (eax & 0xFFFFFF00u) | (uint8_t)(f.sf);
++    { uint32_t v_ = M32(esp); esp += 4; esi = (uint32_t)(v_); }
++    { uint32_t v_ = M32(esp); esp += 4; ebp = (uint32_t)(v_); }
++    esp += 12; SPILL(); return;
++L_30D9B78:
++    eax = (uint32_t)(sbb32(eax, eax, &f));
++    { uint32_t v_ = M32(esp); esp += 4; edi = (uint32_t)(v_); }
++    eax = (uint32_t)(neg32(eax, &f));
++    { uint32_t v_ = M32(esp); esp += 4; esi = (uint32_t)(v_); }
++    { uint32_t v_ = M32(esp); esp += 4; ebp = (uint32_t)(v_); }
++    esp += 12; SPILL(); return;
++}
+--- /dev/null
++++ b/tools/tests/native_hotpaths_test.c
+@@ -0,0 +1,75 @@
++static uint32_t rng=0x1abed123;
++static uint32_t random_bits(void){rng^=rng<<13;rng^=rng>>17;rng^=rng<<5;return rng;}
++static CPU cpu(void){CPU c;unsigned char *p=(unsigned char*)&c;for(size_t k=0;k<sizeof(c);++k)p[k]=(unsigned char)random_bits();c.r[R_ESP]=0xf000;c.top=random_bits()%8;return c;}
++static void compare(CPU c,void(*reference)(CPU*),void(*actual)(CPU*),unsigned iteration){
++ unsigned char stack[128],expected[128];uint32_t start=c.r[R_ESP]-64;
++ uint32_t out_before=M32(0x8000);memcpy(stack,MEM+start,128);CPU a=c,b=c;
++ unsigned callback_before=symbol_callbacks;reference(&a);unsigned callback_expected=symbol_callbacks;symbol_callbacks=callback_before;uint32_t out_expected=M32(0x8000);memcpy(expected,MEM+start,128);memcpy(MEM+start,stack,128);M32(0x8000)=out_before;actual(&b);
++ if(memcmp(&a,&b,sizeof(a)) || memcmp(expected,MEM+start,128) || M32(0x8000)!=out_expected || symbol_callbacks!=callback_expected){fprintf(stderr,"Differential mismatch at %u (eax %08x/%08x edx %08x/%08x)\n",iteration,a.r[0],b.r[0],a.r[2],b.r[2]);abort();}
++}
++int main(void){
++ MEM=mmap(NULL,0x100000000ull,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS|MAP_NORESERVE,-1,0);assert(MEM!=MAP_FAILED);
++ MF64(0x1B9EF38)=4096.0;MF64(0x1B9EF30)=65535.0;MF32(0x1B994D8)=0;
++ for(unsigned i=0;i<300000;++i){CPU c=cpu();M32(c.r[4]+4)=i<10000 ? i : random_bits();if(i%3==0)MF32(c.r[4]+4)=(int32_t)random_bits()/268435456.0f;compare(c,reference_convert,f_1B2F6D0,i);}
++ puts("300000 lightmap conversions: full CPU/x87 state and stack bytes match");
++ for(unsigned i=0;i<5000;++i){
++  CPU c=cpu();c.r[R_ECX]=0x100;unsigned count=random_bits()%33,length=1+random_bits()%255;
++  M32(0x19c)=0x1000;M32(0x1a8)=count;M32(0x1b8)=0x2000;
++  for(unsigned j=0;j<16384;++j)M8(0x2000+j)=(unsigned char)random_bits();
++  for(unsigned j=0;j<count;++j){unsigned n=random_bits()%256,off=random_bits()%8192;M32(0x1000+4*j)=(n<<24)|off;if(j==count-1 && n>=length && i%2==0)memcpy(MEM+0x2000+off+n-length,MEM+0x2000+10000,length);}
++  M32(c.r[4]+4)=10000;M32(c.r[4]+8)=length;M32(c.r[4]+12)=i%3==0 ? random_bits()%8192 : 0xffffff;
++  if(i%7==0 && M32(c.r[4]+12)!=0xffffff)memcpy(MEM+0x2000+M32(c.r[4]+12),MEM+0x2000+10000,length);
++  compare(c,reference_lookup,f_1D2EC20,i);
++ }
++ /* The ushort-sized hint path also supports long identical runs. */
++ CPU hint=cpu();hint.r[R_ECX]=0x100;M32(0x19c)=0x1000;M32(0x1a8)=0;M32(0x1b8)=0x2000;
++ M32(hint.r[4]+4)=10000;M32(hint.r[4]+8)=65535;M32(hint.r[4]+12)=10000;compare(hint,reference_lookup,f_1D2EC20,5001);
++ /* Wrap-aware fallback: a one-byte match crosses the 32-bit arena boundary. */
++ CPU c=cpu();c.r[R_ECX]=0x100;M32(0x19c)=0x1000;M32(0x1a8)=1;M32(0x1b8)=0xfffffff0;
++ memset(MEM+0xfffffff0,1,16);memset(MEM,1,32);M8(4)=0x7e;M8(0x70)=0x7e;M32(0x1000)=(32u<<24)|8;
++ M32(c.r[4]+4)=0x80;M32(c.r[4]+8)=1;M32(c.r[4]+12)=0xffffff;compare(c,reference_lookup,f_1D2EC20,5000);
++ puts("5002 shader-pool searches: full CPU/stack match, hints, misses, byte patterns and guest-address wrap");
++ for(unsigned i=0;i<100000;++i){
++  CPU n=cpu();n.r[R_ECX]=0x100;M32(0x124)=0x1000;M32(0x1000)=0x12000;M32(0x1004)=0x14000;
++  M8(0x11c)=i%4==0;M16(0x11e)=1;M32(0x120)=i%13==0 ? 0 : 0x16000;strcpy((char*)MEM+0x16000,"fallback");
++  M16(0x500)=i%7==0 ? 0xffff : 0;M16(0x502)=i%7==0 ? 0xffff : 0x10;
++  M16(0x508)=i%11==0 ? 0xffff : 1;M16(0x50a)=i%11==0 ? 0xffff : 0x10;
++  uint16_t hash=(uint16_t)random_bits();M16(0x12018)=hash;M16(0x14018)=i%9==0 ? hash+1 : hash;
++  unsigned length=random_bits()%256;
++  for(unsigned k=0;k<length;++k){unsigned char x=1+random_bits()%255;M8(0x1201a+k)=x;M8(0x1401a+k)=x;}
++  M8(0x1201a+length)=M8(0x1401a+length)=0;
++  if(length && i%3==0)M8(0x1401a+length-1)=(unsigned char)random_bits();
++  M32(n.r[4]+4)=0x500;M32(n.r[4]+8)=0x508;
++  compare(n,reference_symbol,f_30D9A90,i);
++ }
++ /* Fallback strings can wrap through the end of the 32-bit guest arena. */
++ for(unsigned i=0;i<4;++i){
++  CPU n=cpu();n.r[R_ECX]=0x100;M32(0x124)=0x1000;M32(0x1004)=0x14000;
++  M8(0x11c)=i&1;M16(0x11e)=1;M32(0x120)=0xfffffffe;
++  M16(0x500)=M16(0x502)=0xffff;M16(0x508)=1;M16(0x50a)=0x10;M16(0x14018)=1;
++  M8(0xfffffffe)=0x80;M8(0xffffffff)='b';M8(0)=0;
++  M8(0x1401a)=0x80;M8(0x1401b)=i&2 ? 'c' : 'b';M8(0x1401c)=0;
++  M32(n.r[4]+4)=0x500;M32(n.r[4]+8)=0x508;
++  compare(n,reference_symbol,f_30D9A90,100000+i);
++ }
++ puts("100004 pooled symbol comparisons: full CPU/stack, unsigned bytes, empty/invalid handles, guest-address wrap and unchanged case-insensitive callbacks match");
++    for(unsigned i=0;i<30000;++i) {
++        CPU c=cpu();c.r[R_ECX]=0x100;
++        uint32_t count=i%17==0 ? 0x80000000u : random_bits()%129;
++        unsigned length=1+random_bits()%300;
++        M32(0x19c)=0x1000;M32(0x1a8)=count;M32(0x1b8)=0x4000;
++        for(unsigned k=0;k<16384;++k) M8(0x4000+k)=(i%3==0 ? (random_bits()&1) : random_bits());
++        for(unsigned k=0;k<(count<129 ? count : 0);++k) {
++            unsigned size=random_bits()%256,offset=random_bits()%8192;
++            M32(0x1000+4*k)=(size<<24)|offset;
++            if(k==0 && size>=length && i%4==0) memcpy(MEM+0x4000+offset,MEM+0x4000+12000,length);
++        }
++        M32(c.r[4]+4)=12000;M32(c.r[4]+8)=length;
++        M32(c.r[4]+12)=i%4==0 ? random_bits()%8192 : 0xffffff;
++        if(i%8==0) { M32(c.r[4]+12)=12000; if(i%16==0) M32(c.r[4]+8)=0; }
++        compare(c,reference_lookup,f_1D2EC20,1000000+i);
++    }
++    puts("30000 additional shader lookups: repeated-byte patterns, early-short entries, negative counts, zero-length hints and hint/search state match");
++
++ munmap(MEM,0x100000000ull);return 0;
++}
+--- /dev/null
++++ b/tools/tests/native_hotpaths_test.py
+@@ -0,0 +1,47 @@
++#!/usr/bin/env python3
++"""Differentially check measured native hot paths against pre-patch lifted bodies."""
++import argparse,subprocess,json,uuid
++from pathlib import Path
++p=argparse.ArgumentParser();p.add_argument('--cc',default='clang');p.add_argument('--android-serial');p.add_argument('--output',type=Path,required=True);a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
++repo=Path(__file__).resolve().parents[2]
++def body(file,name):
++ s=(repo/file).read_text();first=s.index('void '+name+'(CPU *c)');last=s.index('\nvoid ',first+1);return s[first:last]
++source='''#define _GNU_SOURCE
++#include "x86.h"
++#include <assert.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <sys/mman.h>
++uint8_t *MEM;
++#define RELOAD() do{eax=c->r[0];ecx=c->r[1];edx=c->r[2];ebx=c->r[3];esp=c->r[4];ebp=c->r[5];esi=c->r[6];edi=c->r[7];}while(0)
++#define SPILL() do {c->r[0]=eax;c->r[1]=ecx;c->r[2]=edx;c->r[3]=ebx;c->r[4]=esp;c->r[5]=ebp;c->r[6]=esi;c->r[7]=edi;}while(0)
++#define TL8(a) M8(a)
++#define TL16(a) M16(a)
++#define TL32(a) M32(a)
++#define TS32(a,v) (M32(a)=(v))
++'''
++source+=(repo/'tools/tests/fixtures/hitch_lightmap_reference.c').read_text()
++source+=body('gen/materialsystem_07.c','f_1B2F6D0')
++source+='#include "shader_pool_lookup.h"\n'
++source+=(repo/'tools/tests/fixtures/hitch_shader_reference.c').read_text()
++source+=body('gen/shaderapidx9_09.c','f_1D2EC20')
++source+='''static unsigned symbol_callbacks;
++static void f_30D17E0(CPU *c){
++ uint32_t a=M32(c->r[4]+4),b=M32(c->r[4]+8);unsigned x,y;
++ do{x=M8(a++);y=M8(b++);if(x>='A'&&x<='Z')x+=32;if(y>='A'&&y<='Z')y+=32;}while(x&&x==y);
++ c->r[0]=x-y;c->r[1]=0x12345678;c->r[2]=0x87654321;c->xmm[3].u[0]^=0x20202020;c->r[4]+=4;symbol_callbacks++;
++}\n'''
++source+=(repo/'tools/tests/fixtures/hitch_symbol_reference.c').read_text()
++source+=body('gen/client_17.c','f_30D9A90')
++source+=(repo/'tools/tests/native_hotpaths_test.c').read_text()
++file=a.output/'actual.c';file.write_text(source)
++subprocess.run([a.cc,'-O3','-g','-fno-strict-aliasing','-fwrapv',*(['-fsanitize=address,undefined','-fno-omit-frame-pointer'] if not a.android_serial else []),'-I'+str(repo/'runtime'),str(file),'-lm','-o',str(a.output/'test')],check=True)
++if a.android_serial:
++ remote='/data/local/tmp/adobo-hotpaths-'+uuid.uuid4().hex
++ adb=['adb','-s',a.android_serial]
++ try:
++  subprocess.run(adb+['push',str(a.output/'test'),remote],check=True)
++  subprocess.run(adb+['shell','chmod','700',remote],check=True)
++  subprocess.run(adb+['shell',remote],check=True,timeout=45)
++ finally:subprocess.run(adb+['shell','rm','-f',remote],check=False)
++else:subprocess.run([str((a.output/'test').resolve())],check=True)
+--- /dev/null
++++ b/tools/tests/path_key_cache_test.py
+@@ -0,0 +1,38 @@
++#!/usr/bin/env python3
++"""Run the actual resolver/cache with counted backing lookups and path aliases."""
++from pathlib import Path
++import argparse,subprocess
++p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
++r=Path(__file__).resolve().parents[2];s=(r/'runtime/shims/kernel32.c').read_text();first=s.index('typedef struct {\n    uint64_t hash;');last=s.index('static void dircache_forget',first);cache=s[first:last];first=s.index('int rt_host_path(');last=s.index('\nstatic void mkdirs_for',first);resolver=s[first:last]
++head=r'''#define _GNU_SOURCE
++#include <stdint.h>
++#include <stdio.h>
++#include <string.h>
++#include <strings.h>
++#include <pthread.h>
++#include <assert.h>
++static unsigned backing_calls;
++static char g_game_dir[1024]="/mock/game",g_save_dir[1024]="/mock/save";
++static const char *k_win_game_prefix="\\left4dead2\\",*k_win_user_prefix="\\users\\player\\";
++static uint64_t rt_stall_begin(void){return 0;}
++#define STALL_FILE_PATH 0
++static void rt_stall_finish(int k,uint64_t begin,uint64_t value){(void)k;(void)begin;(void)value;}
++static int resolve_ci(char *path){backing_calls++;return strstr(path,"missing")==NULL;}
++'''
++main=r'''int main(void){
++ const char *paths[]={"C:\\Left4Dead2\\Materials\\Wall.vmt","c:/left4dead2/materials/wall.vmt","C:\\LEFT4DEAD2/materials\\WALL.vmt"};
++ char out[1024],first[1024];
++ for(unsigned i=0;i<3;++i){assert(fnv1a_ci(paths[0])==fnv1a_ci(paths[i]));assert(rt_host_path(paths[i],out,sizeof(out)));if(!i)strcpy(first,out);else {if(backing_calls!=1){printf("Baseline alias cache misses reproduced: %u lookups instead of1\n",backing_calls);return 42;}assert(!strcmp(first,out));}}
++ if(backing_calls!=1){printf("Baseline alias cache misses reproduced: %u lookups instead of1\n",backing_calls);return 42;}
++ g_pathcache_gen++;assert(rt_host_path(paths[1],out,sizeof(out)));assert(backing_calls==2);
++ unsigned n=backing_calls;assert(!rt_host_path("C:\\Left4Dead2\\missing.vmt",out,sizeof(out)));unsigned miss=backing_calls;
++ assert(miss>n);assert(!rt_host_path("c:/left4dead2/MISSING.vmt",out,sizeof(out)));assert(backing_calls==miss);
++ n=backing_calls;assert(rt_host_path("C:\\Left4Dead2\\cfg\\test.cfg",out,sizeof(out)));assert(rt_host_path("c:/left4dead2/CFG/test.cfg",out,sizeof(out)));assert(backing_calls==n+2);
++ puts("Actual path cache: slash/case aliases, original fallback behavior, generation invalidation, negative cache and mutable bypass passed");return 0;}
++'''
++# The raw Python string above deliberately carries C backslash escapes.
++for old in (False,True):
++ body=head+cache+(resolver.replace('path_key_equal_ci(s->win, win)','!strcasecmp(s->win, win)') if old else resolver)+main
++ file=a.output/('old.c' if old else 'fixed.c');file.write_text(body);binary=file.with_suffix('')
++ subprocess.run(['clang','-O2','-g','-fsanitize=address,undefined',str(file),'-pthread','-o',str(binary)],check=True)
++ result=subprocess.run([str(binary.resolve())],capture_output=True,text=True);assert result.returncode==(42 if old else 0),result.stdout+result.stderr;print(result.stdout.strip())
+--- a/tools/tests/stall_trace_test.c
++++ b/tools/tests/stall_trace_test.c
+@@ -34,10 +34,13 @@
+     rt_stall_frame_span(100000, 200000, 100); /* retained below the event threshold */
+     rt_stall_vulkan(L4D2_VK_GRAPHICS_PIPELINE, 100000, 2100000, 2);
+     rt_stall_vulkan(999, 100000, 2100000, 2); /* invalid external kind ignored */
++    record(STALL_FILE_ARCHIVE_SMALL, 100000, 150000, 4096, 0);
+     trace_close();
+     assert(atomic_load(&totals[STALL_SHADOW_METADATA].calls) == 40000);
+     assert(atomic_load(&totals[STALL_SHADOW_METADATA].value) == 40000);
+     assert(atomic_load(&frame) == 40000);
++    assert(atomic_load(&totals[STALL_FILE_ARCHIVE_SMALL].calls) == 1);
++    assert(atomic_load(&totals[STALL_FILE_ARCHIVE_SMALL].value) == 4096);
+     FILE *events_file = fopen(path, "r");
+     assert(events_file);
+     unsigned recorded = 0;
+--- /dev/null
++++ b/tools/tests/steam_servers_abi_test.py
+@@ -0,0 +1,62 @@
++#!/usr/bin/env python3
++"""Exercise actual Steam object/thunks and the generated getter from the crash."""
++from pathlib import Path
++import argparse,subprocess,re
++p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
++r=Path(__file__).resolve().parents[2];s=(r/'runtime/shims/steam_api.c').read_text();g=(r/'gen/serverbrowser_00.c').read_text()
++common=s[s.index('static void steam_stub_ret0_n'):s.index('/* Interface Enum */')]
++interfaces=s[s.index('enum {\n    STEAM_USER'):s.index('static uint32_t steam_obj(int k);')]
++methods=s[s.index('static void servers_query_unavailable'):s.index('static const ShimFn k_timeline[]')]
++assign=next(x for x in s.splitlines() if 'g_steam[STEAM_MATCHMAKINGSERVERS].impl =' in x)
++construction=s[s.index('static uint32_t s_common_stubs'):s.index('static uint32_t steam_obj_for_version')]
++start=g.index('void f_2C02640(CPU *c)');end=g.index('\nvoid ',start+1);getter=g[start:end]
++head='''#define _GNU_SOURCE
++#include "x86.h"
++#include <assert.h>
++#include <stdio.h>
++#include <stdlib.h>
++uint8_t *MEM;
++typedef void(*ShimFn)(CPU*);
++#define STEAM_SLOTS 96
++#define LOG(...) ((void)0)
++#define SPILL() do {c->r[0]=eax;c->r[1]=ecx;c->r[2]=edx;c->r[3]=ebx;c->r[4]=esp;c->r[5]=ebp;c->r[6]=esi;c->r[7]=edi;}while(0)
++#define RELOAD() do{eax=c->r[0];ecx=c->r[1];edx=c->r[2];ebx=c->r[3];esp=c->r[4];ebp=c->r[5];esi=c->r[6];edi=c->r[7];}while(0)
++#define TL32(a) M32(a)
++static uint32_t allocation=0x1000;
++static uint32_t gmalloc(uint32_t n){uint32_t p=allocation;allocation+=(n+15)&~15u;assert(allocation<0x10000);return p;}
++static ShimFn thunks[128];static const char* names[128];static unsigned count;
++static uint32_t rt_thunk(ShimFn fn,const char *name){assert(count<128);thunks[count]=fn;names[count]=name;return 0xff000000u+4*count++;}
++static void rt_call_ic(CPU *c,uint32_t address,const void *cache){(void)cache;unsigned n=(address-0xff000000u)/4;assert(n<count);thunks[n](c);}
++typedef struct {uint32_t addr; ShimFn fn;} FnEntry;
++'''
++main='''int main(void){
++ MEM=calloc(1,0x2d00000);assert(MEM);uint32_t object=steam_obj(STEAM_MATCHMAKINGSERVERS);
++ M32(0x2cc15fc)=0x200;M32(0x220)=object;M32(0x30cc)=0x42424242;
++ CPU c={0};c.r[1]=0x3000;c.r[4]=0xf000;c.r[6]=0xabcdef01;M32(0xf000)=0xdeadbeef;
++ f_2C02640(&c);
++ if(c.r[4]!=0xf004){printf("Reproduced getter stack imbalance: expected f004, actual %x\\n",c.r[4]);for(unsigned i=0;i<count;++i)free((void*)names[i]);free(MEM);return 42;}
++ assert(c.r[0]==0 && c.r[6]==0xabcdef01);
++ const unsigned arguments[]={4,2,4,4,4,4,1,2,1,1,1,1,2,3,3,3,1};
++ assert(g_steam[STEAM_MATCHMAKINGSERVERS].nimpl==17);
++ for(unsigned i=0;i<17;++i){
++  CPU before={0};for(unsigned j=0;j<8;++j)before.r[j]=0x12345678+j;before.r[4]=0xe000;
++  for(unsigned j=0;j<8;++j)M32(0xe000+j*4)=0xaabbcc00+j;
++  c=before;uint32_t target=M32(M32(object)+4*i);rt_call_ic(&c,target,NULL);
++  assert(c.r[4]==before.r[4]+4+4*arguments[i]);assert(c.r[0]==(i>=13 && i<=15 ? 0xffffffffu : 0));
++  for(unsigned j=1;j<8;++j)if(j!=4)assert(c.r[j]==before.r[j]);
++  for(unsigned j=0;j<8;++j)assert(M32(0xe000+j*4)==0xaabbcc00+j);
++ }
++ for(unsigned i=0;i<count;++i)free((void*)names[i]);free(MEM);
++ puts("17 actual Steam server slots: stack, saved registers, sentinels and real browser getter passed");return 0;
++}
++'''
++for baseline in (False,True):
++ body=head+common+interfaces+methods+'static void steam_tables(void){'+('' if baseline else assign)+'}\n'+construction+getter+main
++ file=a.output/('baseline.c' if baseline else 'fixed.c');file.write_text(body);binary=file.with_suffix('')
++ subprocess.run(['clang','-O1','-g','-fsanitize=address,undefined','-Iruntime',str(file),'-lm','-o',str(binary)],cwd=r,check=True)
++ result=subprocess.run([str(binary.resolve())],capture_output=True,text=True)
++ if baseline:
++  assert result.returncode==42,(result.returncode,result.stderr)
++  print(result.stdout.strip())
++ else:
++  assert result.returncode==0,result.stdout+result.stderr;print(result.stdout.strip())

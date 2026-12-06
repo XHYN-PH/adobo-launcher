@@ -1,0 +1,129 @@
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          9108136 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         10
+  Size of section headers:           64 (bytes)
+  Number of section headers:         35
+  Section header string table index: 33
+There are 35 section headers, starting at offset 0x8afaa8:
+
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0
+  [ 1] .note.android.ident NOTE          0000000000000270 000270 000098 00   A  0   0  4
+  [ 2] .dynsym           DYNSYM          0000000000000308 000308 0181f8 18   A  6   1  8
+  [ 3] .gnu.version      VERSYM          0000000000018500 018500 00202a 02   A  2   0  2
+  [ 4] .gnu.version_r    VERNEED         000000000001a52c 01a52c 000060 00   A  6   2  4
+  [ 5] .gnu.hash         GNU_HASH        000000000001a590 01a590 006cf8 00   A  2   0  8
+  [ 6] .dynstr           STRTAB          0000000000021288 021288 03e14e 00   A  0   0  1
+  [ 7] .rela.dyn         RELA            000000000005f3d8 05f3d8 019f68 18   A  2   0  8
+  [ 8] .rela.plt         RELA            0000000000079340 079340 008bf8 18  AI  2  21  8
+  [ 9] .rodata           PROGBITS        0000000000081f40 081f40 026764 00 AMSR  0   0 16
+  [10] .gcc_except_table PROGBITS        00000000000a86a4 0a86a4 00b8d0 00   A  0   0  4
+  [11] .eh_frame_hdr     PROGBITS        00000000000b3f74 0b3f74 007a14 00   A  0   0  4
+  [12] .eh_frame         PROGBITS        00000000000bb988 0bb988 02fa18 00   A  0   0  8
+  [13] .text             PROGBITS        00000000000ef3a0 0eb3a0 11ba0c 00  AX  0   0 16
+  [14] __lcxx_override   PROGBITS        000000000020adac 206dac 00010c 00  AX  0   0  4
+  [15] .plt              PROGBITS        000000000020aec0 206ec0 005d70 00  AX  0   0 16
+  [16] .data.rel.ro      PROGBITS        0000000000214c30 20cc30 0096f8 00  WA  0   0  8
+  [17] .fini_array       FINI_ARRAY      000000000021e328 216328 000010 00  WA  0   0  8
+  [18] .init_array       INIT_ARRAY      000000000021e338 216338 000040 00  WA  0   0  8
+  [19] .dynamic          DYNAMIC         000000000021e378 216378 0001c0 10  WA  6   0  8
+  [20] .got              PROGBITS        000000000021e538 216538 000778 00  WA  0   0  8
+  [21] .got.plt          PROGBITS        000000000021ecb0 216cb0 002ec0 00  WA  0   0  8
+  [22] .relro_padding    NOBITS          0000000000221b70 219b70 000490 00  WA  0   0  1
+  [23] .data             PROGBITS        0000000000225b70 219b70 000260 00  WA  0   0  8
+  [24] .bss              NOBITS          0000000000225dd0 219dd0 007090 00  WA  0   0 16
+  [25] .comment          PROGBITS        0000000000000000 219dd0 00016a 01  MS  0   0  1
+  [26] .debug_loc        PROGBITS        0000000000000000 219f3a 1be784 00      0   0  1
+  [27] .debug_abbrev     PROGBITS        0000000000000000 3d86be 00eff1 00      0   0  1
+  [28] .debug_info       PROGBITS        0000000000000000 3e76af 213f0e 00      0   0  1
+  [29] .debug_ranges     PROGBITS        0000000000000000 5fb5bd 098480 00      0   0  1
+  [30] .debug_str        PROGBITS        0000000000000000 693a3d 0e0c25 01  MS  0   0  1
+  [31] .debug_line       PROGBITS        0000000000000000 774662 07c658 00      0   0  1
+  [32] .symtab           SYMTAB          0000000000000000 7f0cc0 04d6e8 18     34 9099  8
+  [33] .shstrtab         STRTAB          0000000000000000 83e3a8 00016f 00      0   0  1
+  [34] .strtab           STRTAB          0000000000000000 83e517 07158b 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  R (retain), p (processor specific)
+
+Elf file type is DYN (Shared object file)
+Entry point 0x0
+There are 10 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  PHDR           0x000040 0x0000000000000040 0x0000000000000040 0x000230 0x000230 R   0x8
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x0eb3a0 0x0eb3a0 R   0x4000
+  LOAD           0x0eb3a0 0x00000000000ef3a0 0x00000000000ef3a0 0x121890 0x121890 R E 0x4000
+  LOAD           0x20cc30 0x0000000000214c30 0x0000000000214c30 0x00cf40 0x00d3d0 RW  0x4000
+  LOAD           0x219b70 0x0000000000225b70 0x0000000000225b70 0x000260 0x0072f0 RW  0x4000
+  DYNAMIC        0x216378 0x000000000021e378 0x000000000021e378 0x0001c0 0x0001c0 RW  0x8
+  GNU_RELRO      0x20cc30 0x0000000000214c30 0x0000000000214c30 0x00cf40 0x00d3d0 R   0x1
+  GNU_EH_FRAME   0x0b3f74 0x00000000000b3f74 0x00000000000b3f74 0x007a14 0x007a14 R   0x4
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x0
+  NOTE           0x000270 0x0000000000000270 0x0000000000000270 0x000098 0x000098 R   0x4
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     
+   01     .note.android.ident .dynsym .gnu.version .gnu.version_r .gnu.hash .dynstr .rela.dyn .rela.plt .rodata .gcc_except_table .eh_frame_hdr .eh_frame 
+   02     .text __lcxx_override .plt 
+   03     .data.rel.ro .fini_array .init_array .dynamic .got .got.plt .relro_padding 
+   04     .data .bss 
+   05     .dynamic 
+   06     .data.rel.ro .fini_array .init_array .dynamic .got .got.plt .relro_padding 
+   07     .eh_frame_hdr 
+   08     
+   09     .note.android.ident 
+   None   .comment .debug_loc .debug_abbrev .debug_info .debug_ranges .debug_str .debug_line .symtab .shstrtab .strtab 
+Dynamic section at offset 0x216378 contains 28 entries:
+  Tag                Type           Name/Value
+  0x0000000000000001 (NEEDED)       Shared library: [libvulkan.so]
+  0x0000000000000001 (NEEDED)       Shared library: [libandroid.so]
+  0x0000000000000001 (NEEDED)       Shared library: [libdl.so]
+  0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+  0x000000000000000e (SONAME)       Library soname: [libdxvk_dxgi.so]
+  0x000000000000001e (FLAGS)        BIND_NOW 
+  0x000000006ffffffb (FLAGS_1)      NOW 
+  0x0000000000000007 (RELA)         0x5f3d8
+  0x0000000000000008 (RELASZ)       106344 (bytes)
+  0x0000000000000009 (RELAENT)      24 (bytes)
+  0x000000006ffffff9 (RELACOUNT)    1645
+  0x0000000000000017 (JMPREL)       0x79340
+  0x0000000000000002 (PLTRELSZ)     35832 (bytes)
+  0x0000000000000003 (PLTGOT)       0x21ecb0
+  0x0000000000000014 (PLTREL)       RELA
+  0x0000000000000006 (SYMTAB)       0x308
+  0x000000000000000b (SYMENT)       24 (bytes)
+  0x0000000000000005 (STRTAB)       0x21288
+  0x000000000000000a (STRSZ)        254286 (bytes)
+  0x000000006ffffef5 (GNU_HASH)     0x1a590
+  0x0000000000000019 (INIT_ARRAY)   0x21e338
+  0x000000000000001b (INIT_ARRAYSZ) 64 (bytes)
+  0x000000000000001a (FINI_ARRAY)   0x21e328
+  0x000000000000001c (FINI_ARRAYSZ) 16 (bytes)
+  0x000000006ffffff0 (VERSYM)       0x18500
+  0x000000006ffffffe (VERNEED)      0x1a52c
+  0x000000006fffffff (VERNEEDNUM)   2
+  0x0000000000000000 (NULL)         0x0
+Displaying notes found in: .note.android.ident
+  Owner                Data size 	Description
+  Android              0x00000084	NT_ANDROID_TYPE_IDENT
+   description data: 1e 00 00 00 72 32 38 63 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 31 33 36 37 36 33 35 38 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00

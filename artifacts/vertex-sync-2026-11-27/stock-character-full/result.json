@@ -1,0 +1,175 @@
+{
+  "mode": "stock-character-full",
+  "driver": "system",
+  "trace": 1,
+  "ranges": 0,
+  "reuse": 1,
+  "audio_ready_s": 60.846641391995945,
+  "pid": "21679",
+  "window_count": 6,
+  "fps_mean": 56.42333333333334,
+  "p99_mean_ms": 24.340166666666665,
+  "max_ms": 31.591,
+  "present_failures": 0,
+  "sample": [
+    {
+      "elapsed_s": "80.340",
+      "backend": "system",
+      "width": "1600",
+      "height": "720",
+      "frames": "279",
+      "fps": "55.664",
+      "p50_ms": "17.538",
+      "p95_ms": "23.377",
+      "p99_ms": "24.379",
+      "max_ms": "26.157",
+      "present_mean_ms": "1.371",
+      "present_failures": "0",
+      "audio_bytes": "12139848",
+      "audio_nonzero_samples": "2004555",
+      "audio_peak": "28678"
+    },
+    {
+      "elapsed_s": "85.345",
+      "backend": "system",
+      "width": "1600",
+      "height": "720",
+      "frames": "282",
+      "fps": "56.341",
+      "p50_ms": "17.351",
+      "p95_ms": "23.001",
+      "p99_ms": "24.044",
+      "max_ms": "25.874",
+      "present_mean_ms": "1.422",
+      "present_failures": "0",
+      "audio_bytes": "13021848",
+      "audio_nonzero_samples": "2445489",
+      "audio_peak": "29809"
+    },
+    {
+      "elapsed_s": "90.366",
+      "backend": "system",
+      "width": "1600",
+      "height": "720",
+      "frames": "272",
+      "fps": "54.176",
+      "p50_ms": "17.635",
+      "p95_ms": "23.203",
+      "p99_ms": "24.114",
+      "max_ms": "31.591",
+      "present_mean_ms": "1.366",
+      "present_failures": "0",
+      "audio_bytes": "13907376",
+      "audio_nonzero_samples": "2888189",
+      "audio_peak": "29551"
+    },
+    {
+      "elapsed_s": "95.367",
+      "backend": "system",
+      "width": "1600",
+      "height": "720",
+      "frames": "294",
+      "fps": "58.793",
+      "p50_ms": "16.667",
+      "p95_ms": "22.788",
+      "p99_ms": "24.486",
+      "max_ms": "25.332",
+      "present_mean_ms": "1.326",
+      "present_failures": "0",
+      "audio_bytes": "14789376",
+      "audio_nonzero_samples": "3329121",
+      "audio_peak": "18191"
+    },
+    {
+      "elapsed_s": "100.373",
+      "backend": "system",
+      "width": "1600",
+      "height": "720",
+      "frames": "280",
+      "fps": "55.923",
+      "p50_ms": "17.463",
+      "p95_ms": "22.906",
+      "p99_ms": "24.964",
+      "max_ms": "26.464",
+      "present_mean_ms": "1.377",
+      "present_failures": "0",
+      "audio_bytes": "15671376",
+      "audio_nonzero_samples": "3770038",
+      "audio_peak": "15279"
+    },
+    {
+      "elapsed_s": "105.387",
+      "backend": "system",
+      "width": "1600",
+      "height": "720",
+      "frames": "289",
+      "fps": "57.643",
+      "p50_ms": "16.895",
+      "p95_ms": "22.691",
+      "p99_ms": "24.054",
+      "max_ms": "25.657",
+      "present_mean_ms": "1.340",
+      "present_failures": "0",
+      "audio_bytes": "16556904",
+      "audio_nonzero_samples": "4212737",
+      "audio_peak": "16418"
+    }
+  ],
+  "trace_delta": {
+    "shadow_mutex": {
+      "calls": 973124,
+      "total_ns": 80519259,
+      "value": 0
+    },
+    "vertex_mutex": {
+      "calls": 565089,
+      "total_ns": 66649988,
+      "value": 0
+    },
+    "buffer_lock": {
+      "calls": 425534,
+      "total_ns": 99606462,
+      "value": 0
+    },
+    "vertex_create": {
+      "calls": 0,
+      "total_ns": 0,
+      "value": 0
+    },
+    "vertex_upload": {
+      "calls": 0,
+      "total_ns": 0,
+      "value": 0
+    },
+    "shadow_alloc": {
+      "calls": 0,
+      "total_ns": 0,
+      "value": 0
+    },
+    "shadow_metadata_alloc": {
+      "calls": 425532,
+      "total_ns": 63126665,
+      "value": 0
+    },
+    "heap_mutex": {
+      "calls": 0,
+      "total_ns": 0,
+      "value": 0
+    },
+    "guest_alloc": {
+      "calls": 0,
+      "total_ns": 0,
+      "value": 0
+    },
+    "critical_section": {
+      "calls": 39615,
+      "total_ns": 71347290,
+      "value": 0
+    },
+    "wait_objects": {
+      "calls": 15967,
+      "total_ns": 157857390978,
+      "value": 0
+    }
+  }
+}

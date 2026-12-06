@@ -1,0 +1,1525 @@
+========================================================================
+Adobo Launcher Pre-Release Debug Log — 2026-12-04 23:58:41 GMT+08:00
+App: 0.156.0-batch4-evaluation (versionCode=156, PID=4006)
+Device: vivo V2425A (PD2425 / pineapple)
+Android: API 37 (17), ABIs=arm64-v8a
+Hardware Audit: RAM=11195MB, Cores=8, API=37, ABI=arm64-v8a, SoC=QTI SM8650
+Game Dir: /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2
+Driver: DD-Turnip (Bundled) (libvulkan_freedreno.so) | Renderer: DXVK (D3D9 → Vulkan)
+Cmdline: -w 1600 -h 720 -novid -condebug +con_enable 1 +fps_max 60
+========================================================================
+--------- beginning of main
+12-04 23:58:41.534  4006  4006 I Zygote  : Process 4006 created for com.xhyn.adobo.launcher:game
+12-04 23:58:41.534  4006  4006 I o.launcher:game: Late-enabling -Xcheck:jni
+12-04 23:58:41.550  4006  4006 I o.launcher:game: Using generational CollectorTypeCC GC.
+12-04 23:58:41.556  4006  4006 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-04 23:58:41.559  4006  4006 E libbinder.Binder: BBinder_init Processname  <pre-initialized>  
+12-04 23:58:41.559  4006  4006 E libbinder.Binder: BBinder_init hasGetProcessName  <pre-initialized>
+12-04 23:58:41.576  4006  4006 D CompatChangeReporter: Compat change id reported: 242716250; UID 10337; state: ENABLED
+12-04 23:58:41.577  4006  4033 W VSPA    : Jni_setThreadSpeed write data pid = 4033, tid = 0, start = 1
+12-04 23:58:41.577  4006  4033 W VSPA    : Jni_setThreadSpeed write data pid = 4033, tid = 0, start = 0
+12-04 23:58:41.590  4006  4006 D nativeloader: Configuring clns-9 for other apk /data/app/~~xn2A_1P2EH8c-tODZK7U7g==/com.xhyn.adobo.launcher-JgR6wFSL5zsDz1YZoEqCAA==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~xn2A_1P2EH8c-tODZK7U7g==/com.xhyn.adobo.launcher-JgR6wFSL5zsDz1YZoEqCAA==/lib/arm64:/data/app/~~xn2A_1P2EH8c-tODZK7U7g==/com.xhyn.adobo.launcher-JgR6wFSL5zsDz1YZoEqCAA==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.xhyn.adobo.launcher
+12-04 23:58:41.596  4006  4006 V GraphicsEnvironment: Currently set values for:
+12-04 23:58:41.596  4006  4006 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[com.android.angle]
+12-04 23:58:41.596  4006  4006 V GraphicsEnvironment:   angle_gl_driver_selection_values=[angle]
+12-04 23:58:41.596  4006  4006 V GraphicsEnvironment: com.xhyn.adobo.launcher is not listed in per-application setting
+12-04 23:58:41.597  4006  4006 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+12-04 23:58:41.597  4006  4006 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+12-04 23:58:41.644  4006  4032 W VSPA    : Jni_setThreadSpeed write data pid = 4032, tid = 0, start = 1
+12-04 23:58:41.644  4006  4032 W VSPA    : Jni_setThreadSpeed write data pid = 4032, tid = 0, start = 0
+--------- beginning of system
+12-04 23:58:41.645  4006  4032 V ActivityThread: updateVmProcessStateForGc sceneId =1000 state=-2038431744
+12-04 23:58:41.645  4006  4032 I o.launcher:game: vart_impl, update=6800000, state=6800000
+12-04 23:58:41.647  4006  4047 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+12-04 23:58:41.648  4006  4047 I GameManager: __progname=com.xhyn.adobo.launcher:game
+12-04 23:58:41.649  4006  4047 I AdrenoGLES-0: QUALCOMM build                   : fbaa41a131, Ib9ac275061
+12-04 23:58:41.649  4006  4047 I AdrenoGLES-0: Build Date                       : 07/31/26
+12-04 23:58:41.649  4006  4047 I AdrenoGLES-0: OpenGL ES Shader Compiler Version: E031.45.02.43
+12-04 23:58:41.649  4006  4047 I AdrenoGLES-0: Local Branch                     : 
+12-04 23:58:41.649  4006  4047 I AdrenoGLES-0: Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.VENDOR.14.3.0.R1.00.00.00.000.225
+12-04 23:58:41.649  4006  4047 I AdrenoGLES-0: Remote Branch                    : NONE
+12-04 23:58:41.649  4006  4047 I AdrenoGLES-0: Reconstruct Branch               : NOTHING
+12-04 23:58:41.649  4006  4047 I AdrenoGLES-0: Build Config                     : S P 16.1.2 AArch64
+12-04 23:58:41.649  4006  4047 I AdrenoGLES-0: Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+12-04 23:58:41.649  4006  4047 I AdrenoGLES-0: Driver Version                   : 0762.49
+12-04 23:58:41.649  4006  4047 I AdrenoGLES-0: Process Name                     : com.xhyn.adobo.launcher:game
+12-04 23:58:41.652  4006  4047 I AdrenoGLES-0: PFP: 0x01520181, ME: 0x01520023
+12-04 23:58:41.653  4006  4006 V ActivityThread: ActivityRecord{9a4da40 token=android.os.BinderProxy@87c6e28 {com.xhyn.adobo.launcher/com.xhyn.adobo.launcher.L4D2Activity}}: app=android.app.Application@995d44b, activity=com.xhyn.adobo.launcher.L4D2Activity@3309d79, appName=com.xhyn.adobo.launcher, pkg=com.xhyn.adobo.launcher, comp={com.xhyn.adobo.launcher/com.xhyn.adobo.launcher.L4D2Activity}, dir=/data/app/~~xn2A_1P2EH8c-tODZK7U7g==/com.xhyn.adobo.launcher-JgR6wFSL5zsDz1YZoEqCAA==/base.apk
+12-04 23:58:41.655  4006  4047 I AdrenoUtils: <ReadGpuID:357>: Reading chip ID through GSL
+12-04 23:58:41.659  4006  4047 D HWUI    : DiskCache(/system/etc/shaders_cache/com.xhyn.adobo.launcher.shaders_cache) load in 0.038698 ms
+[I/L4D2-Native] [*] Working directory switched to: /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2
+[I/L4D2-Native] [*] Guest Memory Arena: 4 GB at 0x7164c00000 (size=0x100000000)
+[I/L4D2-Native] [*] Raised RLIMIT_NOFILE soft limit to 65536
+[I/L4D2-Native] font_gdi: scanning fonts directory /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2/platform/vgui/fonts
+[I/L4D2-Native] font_gdi: loaded TTF 'Trebuchet MS' (family 'Trebuchet MS') from /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2/platform/vgui/fonts/trebuc.ttf (134108 bytes)
+[I/L4D2-Native] font_gdi: loaded TTF 'Arial' (family 'Arial') from /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2/platform/vgui/fonts/arial.ttf (367112 bytes)
+[I/L4D2-Native] font_gdi: loaded TTF 'Arial Bold' (family 'Arial') from /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2/platform/vgui/fonts/arialbd.ttf (352224 bytes)
+[I/L4D2-Native] font_gdi: loaded TTF 'Arial Narrow' (family 'Arial Narrow') from /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2/platform/vgui/fonts/arialn.ttf (134188 bytes)
+[I/L4D2-Native] font_gdi: loaded TTF 'Tahoma' (family 'Tahoma') from /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2/platform/vgui/fonts/tahoma.ttf (383140 bytes)
+[I/L4D2-Native] font_gdi: loaded TTF 'Verdana' (family 'Verdana') from /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2/platform/vgui/fonts/verdana.ttf (171792 bytes)
+[I/L4D2-Native] font_gdi: loaded TTF 'Marlett' (family 'Marlett') from /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2/platform/vgui/fonts/marlett.ttf (24124 bytes)
+[I/L4D2-Native] font_gdi: loaded TTF 'Lucida Console' (family 'Lucida Console') from /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2/platform/vgui/fonts/lucon.ttf (115068 bytes)
+[I/L4D2-Native] font_gdi: loaded TTF 'Courier New' (family 'Courier New') from /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2/platform/vgui/fonts/cour.ttf (303296 bytes)
+[I/L4D2-Native] font_gdi: loaded TTF 'Times New Roman' (family 'Times New Roman') from /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2/platform/vgui/fonts/times.ttf (409280 bytes)
+[I/L4D2-Native] font_gdi: loaded TTF 'Arial Unicode MS' (family 'Arial Unicode MS') from /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2/platform/vgui/fonts/xarialuni.ttf (6608540 bytes)
+[I/L4D2-Native] font_gdi: initialized with 11 TTF fonts
+[I/L4D2-Native] [*] Initialized CommandLine: "C:\Left4Dead2\left4dead2.exe" -game left4dead2 -steam -condebug +exec l4d2_android -w 1600 -h 720 -novid -condebug +con_enable 1 +fps_max 60
+[I/L4D2-Native] vaudio: Native VAudio002 & vaudio_speex registered (instance=0x20000080)
+[I/L4D2-Native] dsound: initialized and registered DirectSound + Capture shims
+[I/L4D2-Native] Stall controls: trace=1 ranges=1 shadow_reuse=1 frame_only=1 model_detail=0
+[I/L4D2-Native] Renderer preparation: Mesa cache=1 tag='' autotune='prefer_sysmem' TU_DEBUG='noconform,sysmem,noubwc' post_upscaler=0 gamma=2.200 bright=1.000 vib=0.000
+[I/L4D2-Native] vulkan: probing DD-Turnip 1.0.0 for 'Adreno (TM) 750' (all supported Adreno models)
+[I/L4D2-Native] vulkan: backend=turnip GPU='Turnip Adreno (TM) 750' API=1.4.368 native_formats=1 GPL=1 fast_link=1 independent_interp=1 fp16_lin=1 u16_lin=1
+[I/L4D2-Native] Renderer: SDL3 / DXVK-GPLALL 2.6.9-1 / turnip async=0 GPL=Auto pace=max-frame-latency threads=4
+[I/L4D2-Native] Renderer selection: requested=dxvk mode=game selected=dxvk active=uninitialized driver=turnip reason=default-or-explicit-dxvk
+12-04 23:58:41.659  4006  4047 D HWUI    : ShaderCache, gpu fingerprint match[loadBuiltin=0, userCacheValid=1, builtinMatch=0]
+12-04 23:58:41.659  4006  4047 D HWUI    : ShaderCache, load builtin shaders from /system/etc/shaders_cache/com.xhyn.adobo.launcher.shaders_cache, builtInCnt=0, loadedCnt=0
+12-04 23:58:41.659  4006  4006 V SDL     : Manufacturer: vivo
+12-04 23:58:41.659  4006  4006 V SDL     : Device: PD2425
+12-04 23:58:41.659  4006  4006 V SDL     : Model: V2425A
+12-04 23:58:41.659  4006  4006 V SDL     : onCreate()
+12-04 23:58:41.661  4006  4006 D nativeloader: Load /data/app/~~xn2A_1P2EH8c-tODZK7U7g==/com.xhyn.adobo.launcher-JgR6wFSL5zsDz1YZoEqCAA==/lib/arm64/libSDL3.so using class loader ns clns-9 (caller=/data/app/~~xn2A_1P2EH8c-tODZK7U7g==/com.xhyn.adobo.launcher-JgR6wFSL5zsDz1YZoEqCAA==/base.apk!classes3.dex): ok
+12-04 23:58:41.661  4006  4006 D nativeloader: Load /data/app/~~xn2A_1P2EH8c-tODZK7U7g==/com.xhyn.adobo.launcher-JgR6wFSL5zsDz1YZoEqCAA==/lib/arm64/libdxvk_d3d9.so using class loader ns clns-9 (caller=/data/app/~~xn2A_1P2EH8c-tODZK7U7g==/com.xhyn.adobo.launcher-JgR6wFSL5zsDz1YZoEqCAA==/base.apk!classes3.dex): ok
+12-04 23:58:41.664  4006  4006 D nativeloader: Load /data/app/~~xn2A_1P2EH8c-tODZK7U7g==/com.xhyn.adobo.launcher-JgR6wFSL5zsDz1YZoEqCAA==/lib/arm64/libmain.so using class loader ns clns-9 (caller=/data/app/~~xn2A_1P2EH8c-tODZK7U7g==/com.xhyn.adobo.launcher-JgR6wFSL5zsDz1YZoEqCAA==/base.apk!classes3.dex): ok
+12-04 23:58:41.664  4006  4006 V SDL     : nativeSetupJNI()
+12-04 23:58:41.664  4006  4006 V SDL     : AUDIO nativeSetupJNI()
+12-04 23:58:41.664  4006  4006 V SDL     : CONTROLLER nativeSetupJNI()
+12-04 23:58:41.666  4006  4052 W VSPA    : Jni_setThreadSpeed write data pid = 4006, tid = 4052, start = 1
+12-04 23:58:41.666  4006  4006 W VSPA    : Jni_setThreadSpeed write data pid = 4006, tid = 4052, start = 1
+12-04 23:58:41.666  4006  4006 W VSPA    : Jni_setThreadSpeed write data pid = 4006, tid = 4052, start = 0
+12-04 23:58:41.678  4006  4006 W VSPA    : Jni_setThreadSpeed write data pid = 4006, tid = 0, start = 1
+12-04 23:58:41.678  4006  4006 W VSPA    : Jni_setThreadSpeed write data pid = 4006, tid = 0, start = 0
+12-04 23:58:41.678  4006  4006 W VSPA    : Jni_setThreadSpeed write data pid = 4006, tid = 0, start = 1
+12-04 23:58:41.678  4006  4006 W VSPA    : Jni_setThreadSpeed write data pid = 4006, tid = 0, start = 0
+12-04 23:58:41.688  4006  4006 W o.launcher:game: no hideres.xml
+12-04 23:58:41.688  4006  4006 W o.launcher:game: no hideres.xml
+12-04 23:58:41.688  4006  4006 W o.launcher:game: no hideres.xml
+12-04 23:58:41.688  4006  4006 W o.launcher:game: getRealid '26935303' failed, maps empty. return self
+12-04 23:58:41.692  4006  4006 W VSPA    : Jni_setThreadSpeed write data pid = 4006, tid = 0, start = 1
+12-04 23:58:41.692  4006  4006 W VSPA    : Jni_setThreadSpeed write data pid = 4006, tid = 0, start = 0
+12-04 23:58:41.693  4006  4052 W VSPA    : Jni_setThreadSpeed write data pid = 4006, tid = 4052, start = 1
+12-04 23:58:41.694  4006  4006 W VSPA    : Jni_setThreadSpeed write data pid = 4006, tid = 4052, start = 1
+12-04 23:58:41.699  4006  4006 W VSPA    : Jni_setThreadSpeed write data pid = 4006, tid = 4052, start = 0
+12-04 23:58:41.700  4006  4052 W VSPA    : Jni_setThreadSpeed write data pid = 4006, tid = 4052, start = 1
+12-04 23:58:41.735  4006  4064 I HWUI    : Using FreeType backend (prop=Auto)
+12-04 23:58:41.737  4006  4006 V SDL     : onStart()
+[I/L4D2-Native] platform: SDL 3004020, window 2400x1080, Vulkan=turnip
+[I/L4D2-Native] touch: menu=virtual-mouse joy_mode=2 btn_scale=1.04 win_aspect=2.384 perf_overlay=1
+[I/L4D2-Native] guest threads on the fast cores: 2 3 4 7 (3148800 kHz; save/allcores.txt uses all)
+[I/L4D2-Native] thread slot 0 taken (tid 260)
+[I/L4D2-Native] [*] Main thread TEB at 0x18000000, ESP at 0x103FFFC0
+[I/L4D2-Native] [*] Loading and relocating all 17 PE modules...
+[I/L4D2-Native] [LOADER] Loaded bin/tier0.dll at 0x01000000 (entry 0x010207EB, image 0x0007C000)
+[I/L4D2-Native] [LOADER] Loaded bin/vstdlib.dll at 0x01100000 (entry 0x01112EF4, image 0x0009A000)
+[I/L4D2-Native] [LOADER] Loaded bin/engine.dll at 0x01200000 (entry 0x01515C88, image 0x0073F000)
+[I/L4D2-Native] [LOADER] Loaded bin/filesystem_stdio.dll at 0x01A00000 (entry 0x01A343A7, image 0x0005E000)
+[I/L4D2-Native] [LOADER] Loaded bin/materialsystem.dll at 0x01B00000 (entry 0x01B85389, image 0x0013D000)
+[I/L4D2-Native] [LOADER] Loaded bin/shaderapidx9.dll at 0x01D00000 (entry 0x01D617E0, image 0x000FF000)
+[I/L4D2-Native] [LOADER] Loaded bin/vphysics.dll at 0x01F00000 (entry 0x02037CC1, image 0x001B5000)
+[I/L4D2-Native] [LOADER] Loaded bin/studiorender.dll at 0x02100000 (entry 0x0216F745, image 0x00453000)
+[I/L4D2-Native] [LOADER] Loaded bin/soundemittersystem.dll at 0x02600000 (entry 0x026102C6, image 0x0002A000)
+[I/L4D2-Native] [LOADER] Loaded bin/datacache.dll at 0x02700000 (entry 0x0271D5DB, image 0x00049000)
+[I/L4D2-Native] [LOADER] Loaded bin/vgui2.dll at 0x02800000 (entry 0x0282BD46, image 0x00064000)
+[I/L4D2-Native] [LOADER] Loaded bin/vguimatsurface.dll at 0x02900000 (entry 0x029A2B0B, image 0x00172000)
+[I/L4D2-Native] [LOADER] Loaded left4dead2/bin/matchmaking.dll at 0x02B00000 (entry 0x02B3A42B, image 0x0008A000)
+[I/L4D2-Native] [LOADER] Loaded bin/serverbrowser.dll at 0x02C00000 (entry 0x02C7E0D7, image 0x000F6000)
+[I/L4D2-Native] [LOADER] Loaded left4dead2/bin/client.dll at 0x02D00000 (entry 0x0318305B, image 0x00963000)
+[I/L4D2-Native] [LOADER] Loaded left4dead2/bin/server.dll at 0x03700000 (entry 0x03C606DE, image 0x00982000)
+[I/L4D2-Native] [LOADER] Loaded bin/launcher.dll at 0x00E00000 (entry 0x00E11D7A, image 0x00030000)
+[I/L4D2-Native] [LOADER] Loaded bin/inputsystem.dll at 0x00E40000 (entry 0x00E49070, image 0x00028000)
+[I/L4D2-Native] [SHIM] Import GDI32!SetDIBits has no shim registered yet
+[I/L4D2-Native] [SHIM] Import AVIFIL32!AVIStreamSetFormat has no shim registered yet
+[I/L4D2-Native] [SHIM] Import AVIFIL32!AVIFileExit has no shim registered yet
+[I/L4D2-Native] [SHIM] Import AVIFIL32!AVIFileInit has no shim registered yet
+[I/L4D2-Native] [SHIM] Import AVIFIL32!AVIStreamGetFrame has no shim registered yet
+[I/L4D2-Native] [SHIM] Import AVIFIL32!AVIFileInfoA has no shim registered yet
+[I/L4D2-Native] [SHIM] Import AVIFIL32!AVIStreamLength has no shim registered yet
+[I/L4D2-Native] [SHIM] Import AVIFIL32!AVIFileOpenA has no shim registered yet
+[I/L4D2-Native] [SHIM] Import AVIFIL32!AVIStreamGetFrameClose has no shim registered yet
+[I/L4D2-Native] [SHIM] Import AVIFIL32!AVIFileGetStream has no shim registered yet
+[I/L4D2-Native] [SHIM] Import AVIFIL32!AVIStreamStart has no shim registered yet
+[I/L4D2-Native] [SHIM] Import AVIFIL32!AVIStreamGetFrameOpen has no shim registered yet
+[I/L4D2-Native] [SHIM] Import AVIFIL32!AVIStreamWrite has no shim registered yet
+[I/L4D2-Native] [SHIM] Import AVIFIL32!AVIFileCreateStreamA has no shim registered yet
+[I/L4D2-Native] [SHIM] Import AVIFIL32!AVIFileRelease has no shim registered yet
+[I/L4D2-Native] [SHIM] Import AVIFIL32!AVIStreamRelease has no shim registered yet
+[I/L4D2-Native] [SHIM] Import AVIFIL32!AVIMakeCompressedStream has no shim registered yet
+[I/L4D2-Native] [SHIM] Import AVIFIL32!AVISaveOptions has no shim registered yet
+[I/L4D2-Native] [LOADER] Loaded bin/valve_avi.dll at 0x00E80000 (entry 0x00E8A8B5, image 0x00023000)
+[I/L4D2-Native] [LOADER] Loaded bin/unicode.dll at 0x00EC0000 (entry 0x00EC1C56, image 0x00013000)
+[I/L4D2-Native] [LOADER] Loaded bin/scenefilecache.dll at 0x00F00000 (entry 0x00F03D7E, image 0x00018000)
+[I/L4D2-Native] [SHIM] Import KERNEL32!WinExec has no shim registered yet
+[I/L4D2-Native] [LOADER] Loaded bin/vscript.dll at 0x00F30000 (entry 0x00F74891, image 0x00088000)
+[I/L4D2-Native] [LOADER] Loaded bin/stdshader_dx9.dll at 0x01E00000 (entry 0x01E4DD90, image 0x000BA000)
+[I/L4D2-Native] [LOADER] Loaded bin/gameui.dll at 0x04100000 (entry 0x0423E401, image 0x00263000)
+[I/L4D2-Native] [LOADER] Loaded left4dead2.exe at 0x00400000 (entry 0x00401841, image 0x0005E000)
+[I/L4D2-Native] [LOADER] Initializing bin/tier0.dll (base 0x01000000, entry 0x010207EB)...
+[I/L4D2-Native] VirtualAlloc(00000000, 83886080, 1000) = 60000000
+[I/L4D2-Native] [CONSOLE] CDynamicFunction: Loading library 'Kernel32.dll' (00001004)
+
+[I/L4D2-Native] [CONSOLE] CDynamicFunction: Lookup of 'TryEnterCriticalSection' in 'Kernel32.dll': FF0008D0
+
+[I/L4D2-Native] [CONSOLE] CDynamicFunction: Loading library 'psapi.dll' (00001008)
+
+[I/L4D2-Native] [CONSOLE] CDynamicFunction: Lookup of 'GetProcessMemoryInfo' in 'psapi.dll': 00000000
+
+[I/L4D2-Native] VirtualAlloc(00000000, 37814272, 3000) = 65010000
+[I/L4D2-Native] [LOADER] Initialized bin/tier0.dll (ret 1, ebp 0x00000000)
+[I/L4D2-Native] [LOADER] Initializing bin/vstdlib.dll (base 0x01100000, entry 0x01112EF4)...
+[I/L4D2-Native] VirtualAlloc(00000000, 4194304, 2000) = 67420000
+[I/L4D2-Native] [LOADER] Initialized bin/vstdlib.dll (ret 1, ebp 0x00000000)
+[I/L4D2-Native] [LOADER] Initializing bin/engine.dll (base 0x01200000, entry 0x01515C88)...
+[I/L4D2-Native] [LOADER] Initialized bin/engine.dll (ret 1, ebp 0x00000000)
+[I/L4D2-Native] [LOADER] Initializing bin/filesystem_stdio.dll (base 0x01A00000, entry 0x01A343A7)...
+[I/L4D2-Native] [LOADER] Initialized bin/filesystem_stdio.dll (ret 1, ebp 0x00000000)
+[I/L4D2-Native] [LOADER] Initializing bin/materialsystem.dll (base 0x01B00000, entry 0x01B85389)...
+[I/L4D2-Native] VirtualAlloc(00000000, 8388608, 2000) = 67dd0000
+[I/L4D2-Native] VirtualAlloc(00000000, 8388608, 2000) = 685d0000
+[I/L4D2-Native] [LOADER] Initialized bin/materialsystem.dll (ret 1, ebp 0x00000000)
+[I/L4D2-Native] [LOADER] Initializing bin/shaderapidx9.dll (base 0x01D00000, entry 0x01D617E0)...
+[I/L4D2-Native] [LOADER] Initialized bin/shaderapidx9.dll (ret 1, ebp 0x00000000)
+[I/L4D2-Native] [LOADER] Initializing bin/vphysics.dll (base 0x01F00000, entry 0x02037CC1)...
+[I/L4D2-Native] [LOADER] Initialized bin/vphysics.dll (ret 1, ebp 0x00000000)
+[I/L4D2-Native] [LOADER] Initializing bin/studiorender.dll (base 0x02100000, entry 0x0216F745)...
+[I/L4D2-Native] [LOADER] Initialized bin/studiorender.dll (ret 1, ebp 0x00000000)
+[I/L4D2-Native] [LOADER] Initializing bin/soundemittersystem.dll (base 0x02600000, entry 0x026102C6)...
+[I/L4D2-Native] [LOADER] Initialized bin/soundemittersystem.dll (ret 1, ebp 0x00000000)
+[I/L4D2-Native] [LOADER] Initializing bin/datacache.dll (base 0x02700000, entry 0x0271D5DB)...
+[I/L4D2-Native] [LOADER] Initialized bin/datacache.dll (ret 1, ebp 0x00000000)
+[I/L4D2-Native] [LOADER] Initializing bin/vgui2.dll (base 0x02800000, entry 0x0282BD46)...
+[I/L4D2-Native] RegisterClassA wndproc=02812540
+[I/L4D2-Native] RegisterWindowMessageA 'ShutdownValvePlatform' -> 0xC001
+[I/L4D2-Native] [LOADER] Initialized bin/vgui2.dll (ret 1, ebp 0x00000000)
+[I/L4D2-Native] [LOADER] Initializing bin/vguimatsurface.dll (base 0x02900000, entry 0x029A2B0B)...
+[I/L4D2-Native] [LOADER] Initialized bin/vguimatsurface.dll (ret 1, ebp 0x00000000)
+[I/L4D2-Native] [LOADER] Initializing left4dead2/bin/matchmaking.dll (base 0x02B00000, entry 0x02B3A42B)...
+[I/L4D2-Native] [LOADER] Initialized left4dead2/bin/matchmaking.dll (ret 1, ebp 0x00000000)
+[I/L4D2-Native] [LOADER] Initializing bin/serverbrowser.dll (base 0x02C00000, entry 0x02C7E0D7)...
+[I/L4D2-Native] [LOADER] Initialized bin/serverbrowser.dll (ret 1, ebp 0x00000000)
+[I/L4D2-Native] [LOADER] Initializing left4dead2/bin/client.dll (base 0x02D00000, entry 0x0318305B)...
+[I/L4D2-Native] VirtualAlloc(00000000, 15794176, 103000) = 68f60000
+[I/L4D2-Native] [LOADER] Initialized left4dead2/bin/client.dll (ret 1, ebp 0x00000000)
+[I/L4D2-Native] [LOADER] Initializing left4dead2/bin/server.dll (base 0x03700000, entry 0x03C606DE)...
+[I/L4D2-Native] [LOADER] Initialized left4dead2/bin/server.dll (ret 1, ebp 0x00000000)
+[I/L4D2-Native] [LOADER] Initializing bin/launcher.dll (base 0x00E00000, entry 0x00E11D7A)...
+[I/L4D2-Native] [LOADER] Initialized bin/launcher.dll (ret 1, ebp 0x00000000)
+[I/L4D2-Native] [LOADER] Initializing bin/inputsystem.dll (base 0x00E40000, entry 0x00E49070)...
+[I/L4D2-Native] [LOADER] Initialized bin/inputsystem.dll (ret 1, ebp 0x00000000)
+[I/L4D2-Native] [LOADER] Initializing bin/valve_avi.dll (base 0x00E80000, entry 0x00E8A8B5)...
+[I/L4D2-Native] [LOADER] Initialized bin/valve_avi.dll (ret 1, ebp 0x00000000)
+[I/L4D2-Native] [LOADER] Initializing bin/unicode.dll (base 0x00EC0000, entry 0x00EC1C56)...
+[I/L4D2-Native] [LOADER] Initialized bin/unicode.dll (ret 1, ebp 0x00000000)
+[I/L4D2-Native] [LOADER] Initializing bin/scenefilecache.dll (base 0x00F00000, entry 0x00F03D7E)...
+[I/L4D2-Native] [LOADER] Initialized bin/scenefilecache.dll (ret 1, ebp 0x00000000)
+[I/L4D2-Native] [LOADER] Initializing bin/vscript.dll (base 0x00F30000, entry 0x00F74891)...
+[I/L4D2-Native] [LOADER] Initialized bin/vscript.dll (ret 1, ebp 0x00000000)
+[I/L4D2-Native] [LOADER] Initializing bin/stdshader_dx9.dll (base 0x01E00000, entry 0x01E4DD90)...
+[I/L4D2-Native] [LOADER] Initialized bin/stdshader_dx9.dll (ret 1, ebp 0x00000000)
+[I/L4D2-Native] [LOADER] Initializing bin/gameui.dll (base 0x04100000, entry 0x0423E401)...
+[I/L4D2-Native] [LOADER] Initialized bin/gameui.dll (ret 1, ebp 0x00000000)
+[I/L4D2-Native] [*] Booting Left 4 Dead 2 guest entry at 0x00401841...
+[I/L4D2-Native] LoadLibraryExA C:\Left4Dead2\bin\launcher.dll flags=0x8
+[I/L4D2-Native] [CONSOLE] Can't find steam.dll relative to executable path: C:\Left4Dead2\bin.
+
+[I/L4D2-Native] LoadLibraryExA C:\Left4Dead2\bin\filesystem_stdio.dll flags=0x8
+[I/L4D2-Native] CreateThread start=0101face param=20004e00
+[I/L4D2-Native] thread slot 1 taken (tid 264)
+[I/L4D2-Native] CreateThread start=0101face param=20005080
+[I/L4D2-Native] thread slot 2 taken (tid 268)
+[I/L4D2-Native] CreateThread start=0101face param=20005320
+[I/L4D2-Native] thread slot 3 taken (tid 272)
+[I/L4D2-Native] CreateThread start=0101face param=200055c0
+[I/L4D2-Native] thread slot 4 taken (tid 276)
+[I/L4D2-Native] LoadLibraryExA c:\left4dead2\bin\engine.dll flags=0x8
+[I/L4D2-Native] LoadLibraryExA c:\left4dead2\bin\inputsystem.dll flags=0x8
+[I/L4D2-Native] LoadLibraryExA c:\left4dead2\bin\materialsystem.dll flags=0x8
+[I/L4D2-Native] LoadLibraryExA c:\left4dead2\bin\datacache.dll flags=0x8
+[I/L4D2-Native] LoadLibraryExA c:\left4dead2\bin\studiorender.dll flags=0x8
+[I/L4D2-Native] LoadLibraryExA c:\left4dead2\bin\vphysics.dll flags=0x8
+[I/L4D2-Native] LoadLibraryExA c:\left4dead2\bin\vscript.dll flags=0x8
+[I/L4D2-Native] LoadLibraryExA c:\left4dead2\bin\valve_avi.dll flags=0x8
+[I/L4D2-Native] LoadLibraryExA c:\left4dead2\bin\vguimatsurface.dll flags=0x8
+[I/L4D2-Native] LoadLibraryExA c:\left4dead2\bin\vgui2.dll flags=0x8
+[I/L4D2-Native] [CONSOLE] AppFramework : Unable to create system Physics2 Interface v0.5!
+
+[I/L4D2-Native] LoadLibraryExA c:\left4dead2\bin\vstdlib.dll flags=0x8
+[I/L4D2-Native] [CONSOLE] Using shader api: shaderapidx9
+
+[I/L4D2-Native] LoadLibraryExA C:\Left4Dead2\.\bin\shaderapidx9.dll flags=0x8
+[I/L4D2-Native] Direct3DCreate9(32)
+[I/L4D2-Native] Renderer factory: requested=dxvk active=dxvk driver=turnip result=ok
+[I/L4D2-Native] SteamInternal_CreateInterface(SteamClient020)
+[I/L4D2-Native] [STEAM] steam_obj(8: ISteamClient) -> obj=0x20005F40 vt=0x20005DB0 (slots=41)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamUser021)
+[I/L4D2-Native] [STEAM] steam_obj(0: ISteamUser) -> obj=0x200060F0 vt=0x20005F60 (slots=32)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamFriends017)
+[I/L4D2-Native] [STEAM] steam_obj(5: ISteamFriends) -> obj=0x200062A0 vt=0x20006110 (slots=70)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamUtils010)
+[I/L4D2-Native] [STEAM] steam_obj(2: ISteamUtils) -> obj=0x20006450 vt=0x200062C0 (slots=33)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamMatchMaking009)
+[I/L4D2-Native] [STEAM] steam_obj(10: ISteamMatchmaking) -> obj=0x20006600 vt=0x20006470 (slots=38)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamMatchGameSearch001)
+[I/L4D2-Native] [STEAM] steam_obj(12: ISteamMatchGameSearch) -> obj=0x200067B0 vt=0x20006620 (slots=0)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamMatchMakingServers002)
+[I/L4D2-Native] [STEAM] steam_obj(11: ISteamMatchMakingServers) -> obj=0x20006960 vt=0x200067D0 (slots=17)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMUSERSTATS_INTERFACE_VERSION012)
+[I/L4D2-Native] [STEAM] steam_obj(3: ISteamUserStats) -> obj=0x20006B10 vt=0x20006980 (slots=32)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMAPPS_INTERFACE_VERSION008)
+[I/L4D2-Native] [STEAM] steam_obj(1: ISteamApps) -> obj=0x20006CC0 vt=0x20006B30 (slots=25)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamNetworking006)
+[I/L4D2-Native] [STEAM] steam_obj(9: ISteamNetworking) -> obj=0x20006E70 vt=0x20006CE0 (slots=22)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMREMOTESTORAGE_INTERFACE_VERSION016)
+[I/L4D2-Native] [STEAM] steam_obj(4: ISteamRemoteStorage) -> obj=0x20007020 vt=0x20006E90 (slots=96)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMSCREENSHOTS_INTERFACE_VERSION003)
+[I/L4D2-Native] [STEAM] steam_obj(14: ISteamScreenshots) -> obj=0x200071D0 vt=0x20007040 (slots=8)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMHTTP_INTERFACE_VERSION003)
+[I/L4D2-Native] [STEAM] steam_obj(15: ISteamHTTP) -> obj=0x20007380 vt=0x200071F0 (slots=15)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamController008)
+[I/L4D2-Native] [STEAM] steam_obj(7: ISteamController) -> obj=0x20007530 vt=0x200073A0 (slots=41)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMUGC_INTERFACE_VERSION016)
+[I/L4D2-Native] [STEAM] steam_obj(13: ISteamUGC) -> obj=0x200076E0 vt=0x20007550 (slots=4)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMAPPLIST_INTERFACE_VERSION001)
+[I/L4D2-Native] [STEAM] steam_obj(16: ISteamAppList) -> obj=0x20007890 vt=0x20007700 (slots=0)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMMUSIC_INTERFACE_VERSION001)
+[I/L4D2-Native] [STEAM] steam_obj(21: ISteamMusic) -> obj=0x20007A40 vt=0x200078B0 (slots=0)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMMUSICREMOTE_INTERFACE_VERSION001)
+[I/L4D2-Native] [STEAM] steam_obj(22: ISteamMusicRemote) -> obj=0x20007BF0 vt=0x20007A60 (slots=0)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMHTMLSURFACE_INTERFACE_VERSION_005)
+[I/L4D2-Native] [STEAM] steam_obj(17: ISteamHTMLSurface) -> obj=0x20007DA0 vt=0x20007C10 (slots=0)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMINVENTORY_INTERFACE_V003)
+[I/L4D2-Native] [STEAM] steam_obj(18: ISteamInventory) -> obj=0x20007F50 vt=0x20007DC0 (slots=0)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMVIDEO_INTERFACE_V007)
+[I/L4D2-Native] [STEAM] steam_obj(19: ISteamVideo) -> obj=0x20008100 vt=0x20007F70 (slots=0)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMPARENTALSETTINGS_INTERFACE_VERSION001)
+[I/L4D2-Native] [STEAM] steam_obj(20: ISteamParentalSettings) -> obj=0x200082B0 vt=0x20008120 (slots=0)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamInput006)
+[I/L4D2-Native] [STEAM] steam_obj(6: ISteamInput) -> obj=0x20008460 vt=0x200082D0 (slots=41)
+[I/L4D2-Native] VirtualAlloc(00000000, 4259840, 103000) = 6a150000
+[I/L4D2-Native] RegisterWindowMessageA 'MSWHEEL_ROLLMSG' -> 0xC002
+[I/L4D2-Native] LoadLibraryExA C:\Left4Dead2\.\bin\XInput1_4.dll flags=0x8
+[I/L4D2-Native] SteamInternal_CreateInterface(SteamClient020)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamUser021)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamFriends017)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamUtils010)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamMatchMaking009)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamMatchGameSearch001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamMatchMakingServers002)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMUSERSTATS_INTERFACE_VERSION012)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMAPPS_INTERFACE_VERSION008)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamNetworking006)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMREMOTESTORAGE_INTERFACE_VERSION016)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMSCREENSHOTS_INTERFACE_VERSION003)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMHTTP_INTERFACE_VERSION003)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamController008)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMUGC_INTERFACE_VERSION016)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMAPPLIST_INTERFACE_VERSION001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMMUSIC_INTERFACE_VERSION001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMMUSICREMOTE_INTERFACE_VERSION001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMHTMLSURFACE_INTERFACE_VERSION_005)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMINVENTORY_INTERFACE_V003)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMVIDEO_INTERFACE_V007)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMPARENTALSETTINGS_INTERFACE_VERSION001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamInput006)
+[I/L4D2-Native] LoadLibraryExA C:\Left4Dead2\.\bin\USER32.dll flags=0x8
+[I/L4D2-Native] D3D9 adapter id: VendorId=0x1002 (4098) DeviceId=0x73df (29663) Desc='AMD Radeon RX 6700 XT'
+[I/L4D2-Native] CheckDeviceFormat(usage=0x10000 rtype=3 fmt=0x31545844) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x80001 rtype=3 fmt=0x71) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x80001 rtype=3 fmt=0x74) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x17) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x4c4c554e) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x2 rtype=3 fmt=0x50) -> 00000000
+[I/L4D2-Native] LoadLibraryExA c:\left4dead2\bin\stdshader_dbg.dll flags=0x8
+[I/L4D2-Native] LoadLibraryExA c:\left4dead2\bin\stdshader_dx9.dll flags=0x8
+[I/L4D2-Native] LoadLibraryExA c:\left4dead2\bin\stdshader_dx10.dll flags=0x8
+[I/L4D2-Native] VirtualAlloc(00000000, 6553600, 2000) = 6a5a0000
+[I/L4D2-Native] VirtualAlloc(00000000, 6553600, 2000) = 6abe0000
+[I/L4D2-Native] VirtualAlloc(00000000, 16777216, 2000) = 6b220000
+[I/L4D2-Native] VirtualAlloc(00000000, 16777216, 2000) = 6c220000
+[I/L4D2-Native] VirtualAlloc(00000000, 16777216, 2000) = 6d220000
+[I/L4D2-Native] VirtualAlloc(00000000, 16777216, 2000) = 6e220000
+[I/L4D2-Native] [WARN] unimplemented import AVIFIL32!AVIFileInit called from 0x00E82ED0 (returning 0)
+[I/L4D2-Native] LoadLibraryExA c:\left4dead2\bin\chromehtml.dll flags=0x8
+[I/L4D2-Native] [CONSOLE] Could not find factory interface in library chromehtml
+[I/L4D2-Native] VirtualAlloc(00000000, 4259840, 103000) = 6f220000
+[I/L4D2-Native] hud_icons: packed 43/43 VTF weapon icons into CPU 1024x1024 atlas (dir=/storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2)
+[I/L4D2-Native] display aspect 0:0
+[I/L4D2-Native] LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\game_shader_dx6.dll flags=0x8
+[I/L4D2-Native] LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\game_shader_dx7.dll flags=0x8
+[I/L4D2-Native] LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\game_shader_dx8.dll flags=0x8
+[I/L4D2-Native] LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\game_shader_dx9.dll flags=0x8
+[I/L4D2-Native] LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\game_shader_dx10.dll flags=0x8
+[I/L4D2-Native] [CONSOLE] Querying for subscribed files
+
+[I/L4D2-Native] [STEAM] ISteamRemoteStorage stub called with arg 0x00000000 (RET64 1)
+[I/L4D2-Native] LoadLibraryExA C:\Left4Dead2\.\bin\unicode.dll flags=0x8
+[I/L4D2-Native] [NET] gethostbyname('L4D2-Android') -> local LAN IP 192.168.1.101
+[I/L4D2-Native] [NET] bind(sock=1, fd=201, port=27015) SUCCESS
+[I/L4D2-Native] RegisterClassW wndproc=01404a10
+[I/L4D2-Native] CreateWindowExW 2400x1080
+[I/L4D2-Native] user32: SetWindowLong(GWL_WNDPROC, 0x014058a0) -> prev 0x01404a10
+[I/L4D2-Native] user32: SetWindowLong(GWL_WNDPROC, 0x00e42840) -> prev 0x014058a0
+[I/L4D2-Native] user32: SetWindowLong(GWL_WNDPROC, 0x029071b0) -> prev 0x00e42840
+[I/L4D2-Native] CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x15) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x15) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x15) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x15) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x0 rtype=3 fmt=0x14) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20000 rtype=3 fmt=0x14) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x14) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x16) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x14) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x16) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100000 rtype=3 fmt=0x14) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120000 rtype=3 fmt=0x14) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x14) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x16) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x14) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x16) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x17) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x17) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x17) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x32) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x32) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x32) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x32) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x33) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x33) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x33) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x33) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x1c) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x1c) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x1c) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x1c) -> 00000000
+[I/L4D2-Native] BC texture emulation off
+[I/L4D2-Native] CheckDeviceFormat(usage=0x0 rtype=3 fmt=0x31545844) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20000 rtype=3 fmt=0x31545844) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x31545844) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x31545844) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100000 rtype=3 fmt=0x31545844) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120000 rtype=3 fmt=0x31545844) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x31545844) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x31545844) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x0 rtype=3 fmt=0x33545844) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20000 rtype=3 fmt=0x33545844) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x33545844) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x33545844) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100000 rtype=3 fmt=0x33545844) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120000 rtype=3 fmt=0x33545844) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x33545844) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x33545844) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x0 rtype=3 fmt=0x35545844) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20000 rtype=3 fmt=0x35545844) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x35545844) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x35545844) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100000 rtype=3 fmt=0x35545844) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120000 rtype=3 fmt=0x35545844) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x35545844) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x35545844) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x18) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x18) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x18) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x18) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x1a) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x1a) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x1a) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x1a) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x19) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x19) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x19) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x19) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x3c) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x3c) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x3c) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x3c) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x3f) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x3f) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x3f) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x3f) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x71) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x71) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x71) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x71) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x24) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x24) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x24) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x24) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x3e) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x3e) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x3e) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x3e) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x72) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x72) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x72) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x72) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x74) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x74) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x74) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x74) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x2 rtype=3 fmt=0x4b) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x0 rtype=3 fmt=0x5a544e49) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x2 rtype=3 fmt=0x5a544e49) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100000 rtype=3 fmt=0x5a544e49) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x0 rtype=3 fmt=0x5a574152) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x2 rtype=3 fmt=0x5a574152) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100000 rtype=3 fmt=0x5a574152) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x0 rtype=3 fmt=0x36314644) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x2 rtype=3 fmt=0x36314644) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100000 rtype=3 fmt=0x36314644) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x0 rtype=3 fmt=0x34324644) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x2 rtype=3 fmt=0x34324644) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100000 rtype=3 fmt=0x34324644) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x0 rtype=3 fmt=0x4c4c554e) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100000 rtype=3 fmt=0x4c4c554e) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x4c4c554e) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x0 rtype=3 fmt=0x32495441) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20000 rtype=3 fmt=0x32495441) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x32495441) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x32495441) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100000 rtype=3 fmt=0x32495441) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120000 rtype=3 fmt=0x32495441) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x32495441) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x32495441) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x0 rtype=3 fmt=0x31495441) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20000 rtype=3 fmt=0x31495441) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x31495441) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x31495441) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100000 rtype=3 fmt=0x31495441) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120000 rtype=3 fmt=0x31495441) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x31495441) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x31495441) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x2 rtype=1 fmt=0x4b) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x2 rtype=1 fmt=0x4d) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x2 rtype=1 fmt=0x50) -> 00000000
+[I/L4D2-Native] CheckDeviceFormat(usage=0x2 rtype=1 fmt=0x4f) -> 8876086a
+[I/L4D2-Native] CheckDeviceFormat(usage=0x2 rtype=1 fmt=0x49) -> 8876086a
+[I/L4D2-Native] CreateDevice 1600x720 fmt=21 ds=1/75 windowed(guest)=1 flags=52 interval=1
+[I/L4D2-Native] CreateDevice -> 00000000
+[I/L4D2-Native] RegisterClassA ignored wndproc=01d28390 (locked to 0x029071b0)
+[I/L4D2-Native] CreateWindowExA 'shaderdx8' 0x0
+[I/L4D2-Native] CreateTexture 1x1 levels 0 usage 200 fmt 15 pool 0 -> 00000000
+[I/L4D2-Native] CreateTexture 1600x720 levels 1 usage 1 fmt 15 pool 0 -> 00000000
+[I/L4D2-Native] CreateTexture 512x512 levels 1 usage 1 fmt 71 pool 0 -> 00000000
+[I/L4D2-Native] CreateTexture 1x1 levels 1 usage 0 fmt 16 pool 1 -> 00000000
+[I/L4D2-Native] CreateTexture 1x1 levels 1 usage 0 fmt 15 pool 1 -> 00000000
+[I/L4D2-Native] CreateCubeTexture 32x32 levels 1 usage 0 fmt 3f pool 1 -> 00000000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 6f9b0000
+[I/L4D2-Native] CreateTexture 1024x1024 levels 1 usage 0 fmt 31545844 pool 1 -> 00000000
+[I/L4D2-Native] CreateTexture 128x64 levels 1 usage 0 fmt 35545844 pool 1 -> 00000000
+[I/L4D2-Native] Renderer first successful present: requested=dxvk active=dxvk driver=turnip
+[I/L4D2-Native] user32: SDL relative mouse = 0 (cursor_vis=1 radial=0 in_game=0)
+[I/L4D2-Native] [SCHED] foreground=1
+[I/L4D2-Native] Display surface size updated: 0x0 -> 2400x1080
+[I/L4D2-Native] [CVAR_AUDIT] begin phase=menu id=1165462030
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_monitorgamma=2.00 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_monitorgamma_tv_enabled=1 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] deferred cl_viewmodelfovsurvivor=68 reason=client_not_ready
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_picmip=0 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested r_rootlod=0 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested r_lod=0 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_reducefillrate=0 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_specular=1 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_bumpmap=1 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_phong=1 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] deferred cl_particle_fallback_base=0 reason=client_not_ready
+[I/L4D2-Native] [CVAR_AUDIT] requested r_decals=2048 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] deferred r_waterforceexpensive=1 reason=client_not_ready
+[I/L4D2-Native] [CVAR_AUDIT] deferred r_waterforcereflectentities=0 reason=client_not_ready
+[I/L4D2-Native] [CVAR_AUDIT] requested r_shadows=1 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested r_shadowrendertotexture=1 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested r_flashlightdepthtexture=1 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested r_flashlightrender=1 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_supportflashlight=1 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_queue_mode=2 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mem_level=2 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_colorcorrection=1 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_hdr_level=2 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_motion_blur_enabled=0 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_forceaniso=0 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_antialias=0 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_vsync=0 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_triplebuffered=0 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested r_dynamic=1 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_grain_scale_override=1.0 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] end phase=menu id=1165462030
+[I/L4D2-Native] input: applied 27 CVar(s) + synced video.txt (unlocked 22 dev-only)
+[I/L4D2-Native] input: synced adobo_graphics.cfg + video.txt post-client-init
+[I/L4D2-Native] LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\matchmaking.dll flags=0x8
+[I/L4D2-Native] [STEAM] CheckFileSignature(c:\left4dead2\left4dead2\bin\client.dll) -> valid signature callId=1
+[I/L4D2-Native] LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\client.dll flags=0x8
+[I/L4D2-Native] SteamInternal_CreateInterface(SteamClient020)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamUser021)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamFriends017)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamUtils010)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamMatchMaking009)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamMatchGameSearch001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamMatchMakingServers002)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMUSERSTATS_INTERFACE_VERSION012)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMAPPS_INTERFACE_VERSION008)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamNetworking006)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMREMOTESTORAGE_INTERFACE_VERSION016)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMSCREENSHOTS_INTERFACE_VERSION003)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMHTTP_INTERFACE_VERSION003)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamController008)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMUGC_INTERFACE_VERSION016)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMAPPLIST_INTERFACE_VERSION001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMMUSIC_INTERFACE_VERSION001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMMUSICREMOTE_INTERFACE_VERSION001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMHTMLSURFACE_INTERFACE_VERSION_005)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMINVENTORY_INTERFACE_V003)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMVIDEO_INTERFACE_V007)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMPARENTALSETTINGS_INTERFACE_VERSION001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamInput006)
+[I/L4D2-Native] [STEAM] CheckFileSignature(c:\left4dead2\left4dead2\bin\server.dll) -> valid signature callId=1
+[I/L4D2-Native] LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\server.dll flags=0x8
+[I/L4D2-Native] [CONSOLE] Game.dll loaded for "Left 4 Dead 2"
+
+[I/L4D2-Native] LoadLibraryExA C:\Left4Dead2\.\bin\soundemittersystem.dll flags=0x8
+[I/L4D2-Native] LoadLibraryExA C:\Left4Dead2\.\bin\scenefilecache.dll flags=0x8
+[I/L4D2-Native] LoadLibraryExA C:\Left4Dead2\.\bin\engine.dll flags=0x8
+[I/L4D2-Native] SteamInternal_CreateInterface(SteamClient020)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamUser021)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamFriends017)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamUtils010)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamMatchMaking009)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamMatchGameSearch001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamMatchMakingServers002)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMUSERSTATS_INTERFACE_VERSION012)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMAPPS_INTERFACE_VERSION008)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamNetworking006)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMREMOTESTORAGE_INTERFACE_VERSION016)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMSCREENSHOTS_INTERFACE_VERSION003)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMHTTP_INTERFACE_VERSION003)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamController008)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMUGC_INTERFACE_VERSION016)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMAPPLIST_INTERFACE_VERSION001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMMUSIC_INTERFACE_VERSION001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMMUSICREMOTE_INTERFACE_VERSION001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMHTMLSURFACE_INTERFACE_VERSION_005)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMINVENTORY_INTERFACE_V003)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMVIDEO_INTERFACE_V007)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMPARENTALSETTINGS_INTERFACE_VERSION001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamInput006)
+[I/L4D2-Native] steam: loaded persistent SteamID: 76561197976651410
+[I/L4D2-Native] VirtualAlloc(00000000, 4456448, 103000) = 6f990000
+[I/L4D2-Native] [STEAM] CheckFileSignature(c:\left4dead2\bin\engine.dll) -> valid signature callId=1
+[I/L4D2-Native] CreateThread start=0101face param=201ee350
+[I/L4D2-Native] thread slot 5 taken (tid 280)
+[I/L4D2-Native] VirtualAlloc(00000000, 62914560, 2000) = 6fdd0000
+[I/L4D2-Native] VirtualAlloc(6fdd0000, 33554432, 1000) = 6fdd0000
+[I/L4D2-Native] SteamInternal_CreateInterface(SteamClient020)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamUser021)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamFriends017)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamUtils010)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamMatchMaking009)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamMatchGameSearch001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamMatchMakingServers002)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMUSERSTATS_INTERFACE_VERSION012)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMAPPS_INTERFACE_VERSION008)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamNetworking006)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMREMOTESTORAGE_INTERFACE_VERSION016)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMSCREENSHOTS_INTERFACE_VERSION003)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMHTTP_INTERFACE_VERSION003)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamController008)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMUGC_INTERFACE_VERSION016)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMAPPLIST_INTERFACE_VERSION001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMMUSIC_INTERFACE_VERSION001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMMUSICREMOTE_INTERFACE_VERSION001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMHTMLSURFACE_INTERFACE_VERSION_005)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMINVENTORY_INTERFACE_V003)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMVIDEO_INTERFACE_V007)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMPARENTALSETTINGS_INTERFACE_VERSION001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamInput006)
+[I/L4D2-Native] SteamInternal_FindOrCreateGameServerInterface(SteamGameServer014)
+[I/L4D2-Native] [STEAM] Unknown interface version requested: SteamGameServer014 -> returning 0
+[I/L4D2-Native] SteamInternal_FindOrCreateGameServerInterface(SteamUtils010)
+[I/L4D2-Native] SteamInternal_FindOrCreateGameServerInterface(SteamNetworking006)
+[I/L4D2-Native] SteamInternal_FindOrCreateGameServerInterface(SteamGameServerStats001)
+[I/L4D2-Native] [STEAM] Unknown interface version requested: SteamGameServerStats001 -> returning 0
+[I/L4D2-Native] SteamInternal_FindOrCreateGameServerInterface(STEAMHTTP_INTERFACE_VERSION003)
+[I/L4D2-Native] SteamInternal_FindOrCreateGameServerInterface(STEAMINVENTORY_INTERFACE_V003)
+[I/L4D2-Native] SteamInternal_FindOrCreateGameServerInterface(STEAMUGC_INTERFACE_VERSION016)
+[I/L4D2-Native] CreateTexture 512x512 levels 1 usage 1 fmt 4c4c554e pool 0 -> 00000000
+[I/L4D2-Native] CreateTexture 512x512 levels 1 usage 2 fmt 50 pool 0 -> 00000000
+[I/L4D2-Native] LoadLibraryExA c:\left4dead2\bin\gameui.dll flags=0x8
+[I/L4D2-Native] font_gdi: AddFontMemResourceEx loaded 'HalfLife2' (family 'HalfLife2', 57972 bytes) -> handle 0x8900000c
+[I/L4D2-Native] font_gdi: AddFontMemResourceEx loaded 'HL2EP2' (family 'HL2EP2', 5032 bytes) -> handle 0x8900000d
+[I/L4D2-Native] font_gdi: AddFontMemResourceEx loaded 'Trade Gothic' (family 'TradeGothic', 62500 bytes) -> handle 0x8900000e
+[I/L4D2-Native] font_gdi: AddFontMemResourceEx loaded 'Trade Gothic Bold' (family 'Trade Gothic Bold', 58332 bytes) -> handle 0x8900000f
+[I/L4D2-Native] font_gdi: CreateFont 'Courier New' (matched 'Courier New') raw_h=10 sz=10.0 (h=10 asc=7 desc=3 aveW=5 maxW=5) -> 0x88000001
+[I/L4D2-Native] font_gdi: CreateDIBSection 5x-10 bpp=32 sz=200 handle=0x00020010 -> bits=0x2005e090
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=4 maxW=8) -> 0x88000002
+[I/L4D2-Native] font_gdi: CreateDIBSection 8x-10 bpp=32 sz=320 handle=0x00020011 -> bits=0x2005e160
+[I/L4D2-Native] font_gdi: CreateFont 'Courier New' (matched 'Courier New') raw_h=15 sz=15.0 (h=15 asc=11 desc=4 aveW=8 maxW=8) -> 0x88000003
+[I/L4D2-Native] font_gdi: CreateDIBSection 8x-15 bpp=32 sz=480 handle=0x00020012 -> bits=0x2005e2b0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=15 sz=15.0 (h=15 asc=12 desc=3 aveW=6 maxW=12) -> 0x88000004
+[I/L4D2-Native] font_gdi: CreateDIBSection 12x-15 bpp=32 sz=720 handle=0x00020013 -> bits=0x2005e4a0
+[I/L4D2-Native] font_gdi: CreateFont 'Courier New' (matched 'Courier New') raw_h=7 sz=7.0 (h=7 asc=5 desc=2 aveW=4 maxW=4) -> 0x88000005
+[I/L4D2-Native] font_gdi: CreateDIBSection 4x-7 bpp=32 sz=112 handle=0x00020014 -> bits=0x2005e780
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=7 sz=7.0 (h=7 asc=6 desc=1 aveW=3 maxW=6) -> 0x88000006
+[I/L4D2-Native] font_gdi: CreateDIBSection 6x-7 bpp=32 sz=168 handle=0x00020015 -> bits=0x2005e800
+[I/L4D2-Native] font_gdi: CreateFont 'Lucida Console' (matched 'Lucida Console') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=6 maxW=6) -> 0x88000007
+[I/L4D2-Native] font_gdi: CreateDIBSection 8x-12 bpp=32 sz=384 handle=0x00020016 -> bits=0x2005e8b0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=4 maxW=8) -> 0x88000008
+[I/L4D2-Native] font_gdi: CreateDIBSection 10x-12 bpp=32 sz=480 handle=0x00020017 -> bits=0x2005ea40
+[I/L4D2-Native] font_gdi: CreateFont 'Lucida Console' (matched 'Lucida Console') raw_h=15 sz=15.0 (h=15 asc=12 desc=3 aveW=9 maxW=9) -> 0x88000009
+[I/L4D2-Native] font_gdi: CreateDIBSection 11x-17 bpp=32 sz=748 handle=0x00020018 -> bits=0x2005ec30
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=15 sz=15.0 (h=15 asc=12 desc=3 aveW=6 maxW=12) -> 0x8800000a
+[I/L4D2-Native] font_gdi: CreateDIBSection 14x-17 bpp=32 sz=952 handle=0x00020019 -> bits=0x2005ef30
+[I/L4D2-Native] font_gdi: CreateFont 'Lucida Console' (matched 'Lucida Console') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=6 maxW=6) -> 0x8800000b
+[I/L4D2-Native] font_gdi: CreateDIBSection 6x-10 bpp=32 sz=240 handle=0x0002001a -> bits=0x2005f2f0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=4 maxW=8) -> 0x8800000c
+[I/L4D2-Native] font_gdi: CreateDIBSection 8x-10 bpp=32 sz=320 handle=0x0002001b -> bits=0x2005f3f0
+[I/L4D2-Native] font_gdi: CreateFont 'Lucida Console' (matched 'Lucida Console') raw_h=15 sz=15.0 (h=15 asc=12 desc=3 aveW=9 maxW=9) -> 0x8800000d
+[I/L4D2-Native] font_gdi: CreateDIBSection 9x-15 bpp=32 sz=540 handle=0x0002001c -> bits=0x2005f540
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=15 sz=15.0 (h=15 asc=12 desc=3 aveW=6 maxW=12) -> 0x8800000e
+[I/L4D2-Native] font_gdi: CreateDIBSection 12x-15 bpp=32 sz=720 handle=0x0002001d -> bits=0x2005f770
+[I/L4D2-Native] font_gdi: CreateFont 'Lucida Console' (matched 'Lucida Console') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=6 maxW=6) -> 0x8800000f
+[I/L4D2-Native] font_gdi: CreateDIBSection 6x-11 bpp=32 sz=264 handle=0x0002001e -> bits=0x2005fa50
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=4 maxW=8) -> 0x88000010
+[I/L4D2-Native] font_gdi: CreateDIBSection 8x-11 bpp=32 sz=352 handle=0x0002001f -> bits=0x2005fb60
+[I/L4D2-Native] font_gdi: CreateFont 'Lucida Console' (matched 'Lucida Console') raw_h=15 sz=15.0 (h=15 asc=12 desc=3 aveW=9 maxW=9) -> 0x88000011
+[I/L4D2-Native] font_gdi: CreateDIBSection 9x-16 bpp=32 sz=576 handle=0x00020020 -> bits=0x2005fcd0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=15 sz=15.0 (h=15 asc=12 desc=3 aveW=6 maxW=12) -> 0x88000012
+[I/L4D2-Native] font_gdi: CreateDIBSection 12x-16 bpp=32 sz=768 handle=0x00020021 -> bits=0x2005ff20
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=13) -> 0x88000013
+[I/L4D2-Native] font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x00020022 -> bits=0x20060230
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=24 sz=24.0 (h=24 asc=20 desc=4 aveW=10 maxW=19) -> 0x88000014
+[I/L4D2-Native] font_gdi: CreateDIBSection 19x-24 bpp=32 sz=1824 handle=0x00020023 -> bits=0x20060580
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=13) -> 0x88000015
+[I/L4D2-Native] font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x00020024 -> bits=0x20060cb0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=24 sz=24.0 (h=24 asc=20 desc=4 aveW=10 maxW=19) -> 0x88000016
+[I/L4D2-Native] font_gdi: CreateDIBSection 19x-24 bpp=32 sz=1824 handle=0x00020025 -> bits=0x20061000
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=13) -> 0x88000017
+[I/L4D2-Native] font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x00020026 -> bits=0x20061730
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=24 sz=24.0 (h=24 asc=20 desc=4 aveW=10 maxW=19) -> 0x88000018
+[I/L4D2-Native] font_gdi: CreateDIBSection 19x-24 bpp=32 sz=1824 handle=0x00020027 -> bits=0x20061a80
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=5 maxW=10) -> 0x88000019
+[I/L4D2-Native] font_gdi: CreateDIBSection 10x-12 bpp=32 sz=480 handle=0x00020028 -> bits=0x200621b0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=15) -> 0x8800001a
+[I/L4D2-Native] font_gdi: CreateDIBSection 15x-18 bpp=32 sz=1080 handle=0x00020029 -> bits=0x200623a0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=13 sz=13.0 (h=13 asc=11 desc=2 aveW=5 maxW=11) -> 0x8800001b
+[I/L4D2-Native] font_gdi: CreateDIBSection 11x-14 bpp=32 sz=616 handle=0x0002002a -> bits=0x200627e0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=19 sz=19.0 (h=19 asc=16 desc=3 aveW=8 maxW=15) -> 0x8800001c
+[I/L4D2-Native] font_gdi: CreateDIBSection 15x-20 bpp=32 sz=1200 handle=0x0002002b -> bits=0x20062a50
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=27 sz=27.0 (h=27 asc=22 desc=5 aveW=11 maxW=22) -> 0x8800001d
+[I/L4D2-Native] font_gdi: CreateDIBSection 22x-27 bpp=32 sz=2376 handle=0x0002002c -> bits=0x20062f10
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=5 maxW=10) -> 0x8800001e
+[I/L4D2-Native] font_gdi: CreateDIBSection 10x-12 bpp=32 sz=480 handle=0x0002002d -> bits=0x20063860
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=15) -> 0x8800001f
+[I/L4D2-Native] font_gdi: CreateDIBSection 15x-18 bpp=32 sz=1080 handle=0x0002002e -> bits=0x20063a50
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=24 sz=24.0 (h=24 asc=20 desc=4 aveW=10 maxW=19) -> 0x88000020
+[I/L4D2-Native] font_gdi: CreateDIBSection 19x-24 bpp=32 sz=1824 handle=0x0002002f -> bits=0x20063e90
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=36 sz=36.0 (h=36 asc=30 desc=6 aveW=15 maxW=29) -> 0x88000021
+[I/L4D2-Native] font_gdi: CreateDIBSection 29x-36 bpp=32 sz=4176 handle=0x00020030 -> bits=0x200645c0
+[I/L4D2-Native] font_gdi: CreateFont 'Verdana' (matched 'Verdana') raw_h=20 sz=20.0 (h=20 asc=17 desc=3 aveW=9 maxW=18) -> 0x88000022
+[I/L4D2-Native] font_gdi: CreateDIBSection 20x-22 bpp=32 sz=1760 handle=0x00020031 -> bits=0x20065620
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=20 sz=20.0 (h=20 asc=17 desc=3 aveW=8 maxW=16) -> 0x88000023
+[I/L4D2-Native] font_gdi: CreateDIBSection 18x-22 bpp=32 sz=1584 handle=0x00020032 -> bits=0x20065d10
+[I/L4D2-Native] font_gdi: CreateFont 'Verdana' (matched 'Verdana') raw_h=30 sz=30.0 (h=30 asc=25 desc=5 aveW=15 maxW=27) -> 0x88000024
+[I/L4D2-Native] font_gdi: CreateDIBSection 29x-32 bpp=32 sz=3712 handle=0x00020033 -> bits=0x20066350
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=30 sz=30.0 (h=30 asc=25 desc=5 aveW=13 maxW=24) -> 0x88000025
+[I/L4D2-Native] font_gdi: CreateDIBSection 26x-32 bpp=32 sz=3328 handle=0x00020034 -> bits=0x200671e0
+[I/L4D2-Native] font_gdi: CreateFont 'Verdana' (matched 'Verdana') raw_h=15 sz=15.0 (h=15 asc=12 desc=3 aveW=7 maxW=13) -> 0x88000026
+[I/L4D2-Native] font_gdi: CreateDIBSection 15x-17 bpp=32 sz=1020 handle=0x00020035 -> bits=0x20067ef0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=15 sz=15.0 (h=15 asc=12 desc=3 aveW=6 maxW=12) -> 0x88000027
+[I/L4D2-Native] font_gdi: CreateDIBSection 14x-17 bpp=32 sz=952 handle=0x00020036 -> bits=0x20068300
+[I/L4D2-Native] font_gdi: CreateFont 'Arial' (matched 'Arial') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=15) -> 0x88000028
+[I/L4D2-Native] font_gdi: CreateDIBSection 15x-16 bpp=32 sz=960 handle=0x00020037 -> bits=0x200686c0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=13) -> 0x88000029
+[I/L4D2-Native] font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x00020038 -> bits=0x20068a90
+[I/L4D2-Native] font_gdi: CreateFont 'Arial' (matched 'Arial') raw_h=24 sz=24.0 (h=24 asc=19 desc=5 aveW=11 maxW=22) -> 0x8800002a
+[I/L4D2-Native] font_gdi: CreateDIBSection 22x-24 bpp=32 sz=2112 handle=0x00020039 -> bits=0x20068de0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=24 sz=24.0 (h=24 asc=20 desc=4 aveW=10 maxW=19) -> 0x8800002b
+[I/L4D2-Native] font_gdi: CreateDIBSection 19x-24 bpp=32 sz=1824 handle=0x0002003a -> bits=0x20069630
+[I/L4D2-Native] font_gdi: CreateFont 'Arial' (matched 'Arial') raw_h=14 sz=14.0 (h=14 asc=11 desc=3 aveW=6 maxW=13) -> 0x8800002c
+[I/L4D2-Native] font_gdi: CreateDIBSection 13x-14 bpp=32 sz=728 handle=0x0002003b -> bits=0x20069d60
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=14 sz=14.0 (h=14 asc=12 desc=2 aveW=6 maxW=11) -> 0x8800002d
+[I/L4D2-Native] font_gdi: CreateDIBSection 11x-14 bpp=32 sz=616 handle=0x0002003c -> bits=0x2006a040
+[I/L4D2-Native] font_gdi: CreateFont 'Arial' (matched 'Arial') raw_h=21 sz=21.0 (h=21 asc=17 desc=4 aveW=9 maxW=19) -> 0x8800002e
+[I/L4D2-Native] font_gdi: CreateDIBSection 19x-21 bpp=32 sz=1596 handle=0x0002003d -> bits=0x2006a2b0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=21 sz=21.0 (h=21 asc=17 desc=4 aveW=9 maxW=17) -> 0x8800002f
+[I/L4D2-Native] font_gdi: CreateDIBSection 17x-21 bpp=32 sz=1428 handle=0x0002003e -> bits=0x2006a900
+[I/L4D2-Native] font_gdi: CreateFont 'Lucida Console' (matched 'Lucida Console') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=6 maxW=6) -> 0x88000030
+[I/L4D2-Native] font_gdi: CreateDIBSection 6x-10 bpp=32 sz=240 handle=0x0002003f -> bits=0x2006aea0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=4 maxW=8) -> 0x88000031
+[I/L4D2-Native] font_gdi: CreateDIBSection 8x-10 bpp=32 sz=320 handle=0x00020040 -> bits=0x2006afa0
+[I/L4D2-Native] font_gdi: CreateFont 'Lucida Console' (matched 'Lucida Console') raw_h=15 sz=15.0 (h=15 asc=12 desc=3 aveW=9 maxW=9) -> 0x88000032
+[I/L4D2-Native] font_gdi: CreateDIBSection 9x-15 bpp=32 sz=540 handle=0x00020041 -> bits=0x2006b0f0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=15 sz=15.0 (h=15 asc=12 desc=3 aveW=6 maxW=12) -> 0x88000033
+[I/L4D2-Native] font_gdi: CreateDIBSection 12x-15 bpp=32 sz=720 handle=0x00020042 -> bits=0x2006b320
+[I/L4D2-Native] font_gdi: CreateFont 'Marlett' (matched 'Marlett') raw_h=14 sz=14.0 (h=14 asc=14 desc=0 aveW=9 maxW=14) -> 0x88000034
+[I/L4D2-Native] font_gdi: CreateDIBSection 14x-14 bpp=32 sz=784 handle=0x00020043 -> bits=0x2006b600
+[I/L4D2-Native] font_gdi: CreateFont 'Marlett' (matched 'Marlett') raw_h=21 sz=21.0 (h=21 asc=21 desc=0 aveW=14 maxW=21) -> 0x88000035
+[I/L4D2-Native] font_gdi: CreateDIBSection 21x-21 bpp=32 sz=1764 handle=0x00020044 -> bits=0x2006b920
+[I/L4D2-Native] font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=24 sz=24.0 (h=24 asc=19 desc=5 aveW=10 maxW=18) -> 0x88000036
+[I/L4D2-Native] font_gdi: CreateDIBSection 18x-24 bpp=32 sz=1728 handle=0x00020045 -> bits=0x2006c010
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=24 sz=24.0 (h=24 asc=20 desc=4 aveW=10 maxW=19) -> 0x88000037
+[I/L4D2-Native] font_gdi: CreateDIBSection 19x-24 bpp=32 sz=1824 handle=0x00020046 -> bits=0x2006c6e0
+[I/L4D2-Native] font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=36 sz=36.0 (h=36 asc=29 desc=7 aveW=15 maxW=26) -> 0x88000038
+[I/L4D2-Native] font_gdi: CreateDIBSection 26x-36 bpp=32 sz=3744 handle=0x00020047 -> bits=0x2006ce10
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=36 sz=36.0 (h=36 asc=30 desc=6 aveW=15 maxW=29) -> 0x88000039
+[I/L4D2-Native] font_gdi: CreateDIBSection 29x-36 bpp=32 sz=4176 handle=0x00020048 -> bits=0x2006dcc0
+[I/L4D2-Native] font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=20 sz=20.0 (h=20 asc=16 desc=4 aveW=8 maxW=15) -> 0x8800003a
+[I/L4D2-Native] font_gdi: CreateDIBSection 15x-20 bpp=32 sz=1200 handle=0x00020049 -> bits=0x2006ed20
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=20 sz=20.0 (h=20 asc=17 desc=3 aveW=8 maxW=16) -> 0x8800003b
+[I/L4D2-Native] font_gdi: CreateDIBSection 16x-20 bpp=32 sz=1280 handle=0x0002004a -> bits=0x2006f1e0
+[I/L4D2-Native] font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=30 sz=30.0 (h=30 asc=24 desc=6 aveW=13 maxW=22) -> 0x8800003c
+[I/L4D2-Native] font_gdi: CreateDIBSection 22x-30 bpp=32 sz=2640 handle=0x0002004b -> bits=0x2006f6f0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=30 sz=30.0 (h=30 asc=25 desc=5 aveW=13 maxW=24) -> 0x8800003d
+[I/L4D2-Native] font_gdi: CreateDIBSection 24x-30 bpp=32 sz=2880 handle=0x0002004c -> bits=0x20070150
+[I/L4D2-Native] font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=13) -> 0x8800003e
+[I/L4D2-Native] font_gdi: CreateDIBSection 13x-18 bpp=32 sz=936 handle=0x0002004d -> bits=0x20070ca0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=15) -> 0x8800003f
+[I/L4D2-Native] font_gdi: CreateDIBSection 15x-18 bpp=32 sz=1080 handle=0x0002004e -> bits=0x20071050
+[I/L4D2-Native] font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=27 sz=27.0 (h=27 asc=22 desc=5 aveW=11 maxW=20) -> 0x88000040
+[I/L4D2-Native] font_gdi: CreateDIBSection 20x-27 bpp=32 sz=2160 handle=0x0002004f -> bits=0x20071490
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=27 sz=27.0 (h=27 asc=22 desc=5 aveW=11 maxW=22) -> 0x88000041
+[I/L4D2-Native] font_gdi: CreateDIBSection 22x-27 bpp=32 sz=2376 handle=0x00020050 -> bits=0x20071d10
+[I/L4D2-Native] font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=40 sz=40.0 (h=40 asc=32 desc=8 aveW=17 maxW=29) -> 0x88000042
+[I/L4D2-Native] font_gdi: CreateDIBSection 29x-40 bpp=32 sz=4640 handle=0x00020051 -> bits=0x20072660
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=40 sz=40.0 (h=40 asc=33 desc=7 aveW=17 maxW=32) -> 0x88000043
+[I/L4D2-Native] font_gdi: CreateDIBSection 32x-40 bpp=32 sz=5120 handle=0x00020052 -> bits=0x20073890
+[I/L4D2-Native] font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=60 sz=60.0 (h=60 asc=49 desc=11 aveW=26 maxW=44) -> 0x88000044
+[I/L4D2-Native] font_gdi: CreateDIBSection 44x-60 bpp=32 sz=10560 handle=0x00020053 -> bits=0x20074ca0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=60 sz=60.0 (h=60 asc=50 desc=10 aveW=26 maxW=49) -> 0x88000045
+[I/L4D2-Native] font_gdi: CreateDIBSection 49x-60 bpp=32 sz=11760 handle=0x00020054 -> bits=0x200775f0
+[I/L4D2-Native] font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=41 sz=41.0 (h=41 asc=33 desc=8 aveW=18 maxW=30) -> 0x88000046
+[I/L4D2-Native] font_gdi: CreateDIBSection 30x-41 bpp=32 sz=4920 handle=0x00020055 -> bits=0x2007a3f0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=41 sz=41.0 (h=41 asc=34 desc=7 aveW=18 maxW=33) -> 0x88000047
+[I/L4D2-Native] font_gdi: CreateDIBSection 33x-41 bpp=32 sz=5412 handle=0x00020056 -> bits=0x2007b730
+[I/L4D2-Native] font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=61 sz=61.0 (h=61 asc=49 desc=12 aveW=26 maxW=45) -> 0x88000048
+[I/L4D2-Native] font_gdi: CreateDIBSection 45x-61 bpp=32 sz=10980 handle=0x00020057 -> bits=0x2007cc60
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=61 sz=61.0 (h=61 asc=51 desc=10 aveW=27 maxW=49) -> 0x88000049
+[I/L4D2-Native] font_gdi: CreateDIBSection 49x-61 bpp=32 sz=11956 handle=0x00020058 -> bits=0x2007f750
+[I/L4D2-Native] font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=42 sz=42.0 (h=42 asc=34 desc=8 aveW=18 maxW=31) -> 0x8800004a
+[I/L4D2-Native] font_gdi: CreateDIBSection 31x-42 bpp=32 sz=5208 handle=0x00020059 -> bits=0x20082610
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=42 sz=42.0 (h=42 asc=35 desc=7 aveW=18 maxW=34) -> 0x8800004b
+[I/L4D2-Native] font_gdi: CreateDIBSection 34x-42 bpp=32 sz=5712 handle=0x0002005a -> bits=0x20083a70
+[I/L4D2-Native] font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=63 sz=63.0 (h=63 asc=51 desc=12 aveW=27 maxW=46) -> 0x8800004c
+[I/L4D2-Native] font_gdi: CreateDIBSection 46x-63 bpp=32 sz=11592 handle=0x0002005b -> bits=0x200850d0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=63 sz=63.0 (h=63 asc=52 desc=11 aveW=27 maxW=51) -> 0x8800004d
+[I/L4D2-Native] font_gdi: CreateDIBSection 51x-63 bpp=32 sz=12852 handle=0x0002005c -> bits=0x20087e20
+[I/L4D2-Native] font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=43 sz=43.0 (h=43 asc=35 desc=8 aveW=18 maxW=32) -> 0x8800004e
+[I/L4D2-Native] font_gdi: CreateDIBSection 32x-43 bpp=32 sz=5504 handle=0x0002005d -> bits=0x2008b060
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=43 sz=43.0 (h=43 asc=36 desc=7 aveW=19 maxW=35) -> 0x8800004f
+[I/L4D2-Native] font_gdi: CreateDIBSection 35x-43 bpp=32 sz=6020 handle=0x0002005e -> bits=0x2008c5f0
+[I/L4D2-Native] font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=64 sz=64.0 (h=64 asc=52 desc=12 aveW=27 maxW=47) -> 0x88000050
+[I/L4D2-Native] font_gdi: CreateDIBSection 47x-64 bpp=32 sz=12032 handle=0x0002005f -> bits=0x2008dd80
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=64 sz=64.0 (h=64 asc=53 desc=11 aveW=28 maxW=52) -> 0x88000051
+[I/L4D2-Native] font_gdi: CreateDIBSection 52x-64 bpp=32 sz=13312 handle=0x00020060 -> bits=0x20090c90
+[I/L4D2-Native] font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=44 sz=44.0 (h=44 asc=36 desc=8 aveW=19 maxW=32) -> 0x88000052
+[I/L4D2-Native] font_gdi: CreateDIBSection 32x-44 bpp=32 sz=5632 handle=0x00020061 -> bits=0x200940a0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=44 sz=44.0 (h=44 asc=36 desc=8 aveW=19 maxW=36) -> 0x88000053
+[I/L4D2-Native] font_gdi: CreateDIBSection 36x-44 bpp=32 sz=6336 handle=0x00020062 -> bits=0x200956b0
+[I/L4D2-Native] font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=66 sz=66.0 (h=66 asc=53 desc=13 aveW=28 maxW=48) -> 0x88000054
+[I/L4D2-Native] font_gdi: CreateDIBSection 48x-66 bpp=32 sz=12672 handle=0x00020063 -> bits=0x20096f80
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=66 sz=66.0 (h=66 asc=55 desc=11 aveW=29 maxW=53) -> 0x88000055
+[I/L4D2-Native] font_gdi: CreateDIBSection 53x-66 bpp=32 sz=13992 handle=0x00020064 -> bits=0x2009a110
+[I/L4D2-Native] font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=45 sz=45.0 (h=45 asc=36 desc=9 aveW=19 maxW=33) -> 0x88000056
+[I/L4D2-Native] font_gdi: CreateDIBSection 33x-45 bpp=32 sz=5940 handle=0x00020065 -> bits=0x2009d7c0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=45 sz=45.0 (h=45 asc=37 desc=8 aveW=19 maxW=36) -> 0x88000057
+[I/L4D2-Native] font_gdi: CreateDIBSection 36x-45 bpp=32 sz=6480 handle=0x00020066 -> bits=0x2009ef00
+[I/L4D2-Native] font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=67 sz=67.0 (h=67 asc=54 desc=13 aveW=29 maxW=49) -> 0x88000058
+[I/L4D2-Native] font_gdi: CreateDIBSection 49x-67 bpp=32 sz=13132 handle=0x00020067 -> bits=0x200a0860
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=67 sz=67.0 (h=67 asc=56 desc=11 aveW=29 maxW=54) -> 0x88000059
+[I/L4D2-Native] font_gdi: CreateDIBSection 54x-67 bpp=32 sz=14472 handle=0x00020068 -> bits=0x200a3bc0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=28 sz=28.0 (h=28 asc=23 desc=5 aveW=12 maxW=23) -> 0x8800005a
+[I/L4D2-Native] font_gdi: CreateDIBSection 23x-28 bpp=32 sz=2576 handle=0x00020069 -> bits=0x200a7450
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=13) -> 0x8800005b
+[I/L4D2-Native] font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x0002006a -> bits=0x200a7e70
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=24 sz=24.0 (h=24 asc=20 desc=4 aveW=10 maxW=19) -> 0x8800005c
+[I/L4D2-Native] font_gdi: CreateDIBSection 19x-24 bpp=32 sz=1824 handle=0x0002006b -> bits=0x200a81c0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=13) -> 0x8800005d
+[I/L4D2-Native] font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x0002006c -> bits=0x200a88f0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=13) -> 0x8800005e
+[I/L4D2-Native] font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x0002006d -> bits=0x200a8c40
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=24 sz=24.0 (h=24 asc=20 desc=4 aveW=10 maxW=19) -> 0x8800005f
+[I/L4D2-Native] font_gdi: CreateDIBSection 19x-24 bpp=32 sz=1824 handle=0x0002006e -> bits=0x200a8f90
+[I/L4D2-Native] font_gdi: CreateFont 'HalfLife2' (matched 'HalfLife2') raw_h=72 sz=72.0 (h=72 asc=63 desc=9 aveW=53 maxW=128) -> 0x88000060
+[I/L4D2-Native] font_gdi: CreateDIBSection 128x-72 bpp=32 sz=36864 handle=0x0002006f -> bits=0x200a96c0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=72 sz=72.0 (h=72 asc=60 desc=12 aveW=31 maxW=58) -> 0x88000061
+[I/L4D2-Native] font_gdi: CreateDIBSection 58x-72 bpp=32 sz=16704 handle=0x00020070 -> bits=0x200b26d0
+[I/L4D2-Native] font_gdi: CreateFont 'HalfLife2' (matched 'HalfLife2') raw_h=108 sz=108.0 (h=108 asc=94 desc=14 aveW=80 maxW=193) -> 0x88000062
+[I/L4D2-Native] font_gdi: CreateDIBSection 193x-108 bpp=32 sz=83376 handle=0x00020071 -> bits=0x200b6820
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=108 sz=108.0 (h=108 asc=90 desc=18 aveW=47 maxW=87) -> 0x88000063
+[I/L4D2-Native] font_gdi: CreateDIBSection 87x-108 bpp=32 sz=37584 handle=0x00020072 -> bits=0x200cade0
+[I/L4D2-Native] font_gdi: CreateFont 'HalfLife2' (matched 'HalfLife2') raw_h=120 sz=120.0 (h=120 asc=105 desc=15 aveW=89 maxW=214) -> 0x88000064
+[I/L4D2-Native] font_gdi: CreateDIBSection 214x-120 bpp=32 sz=102720 handle=0x00020073 -> bits=0x200d40c0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=120 sz=120.0 (h=120 asc=99 desc=21 aveW=53 maxW=97) -> 0x88000065
+[I/L4D2-Native] font_gdi: CreateDIBSection 97x-120 bpp=32 sz=46560 handle=0x00020074 -> bits=0x200ed210
+[I/L4D2-Native] font_gdi: CreateFont 'HalfLife2' (matched 'HalfLife2') raw_h=127 sz=127.0 (h=127 asc=111 desc=16 aveW=94 maxW=226) -> 0x88000066
+[I/L4D2-Native] font_gdi: CreateDIBSection 226x-127 bpp=32 sz=114808 handle=0x00020075 -> bits=0x200f8800
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=127 sz=127.0 (h=127 asc=105 desc=22 aveW=56 maxW=103) -> 0x88000067
+[I/L4D2-Native] font_gdi: CreateDIBSection 103x-127 bpp=32 sz=52324 handle=0x00020076 -> bits=0x20114880
+[I/L4D2-Native] user32: cursor visibility changed to 0 (in_game=0)
+[I/L4D2-Native] user32: cursor visibility changed to 1 (in_game=0)
+[I/L4D2-Native] SteamInternal_CreateInterface(SteamClient020)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamUser021)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamFriends017)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamUtils010)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamMatchMaking009)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamMatchGameSearch001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamMatchMakingServers002)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMUSERSTATS_INTERFACE_VERSION012)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMAPPS_INTERFACE_VERSION008)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamNetworking006)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMREMOTESTORAGE_INTERFACE_VERSION016)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMSCREENSHOTS_INTERFACE_VERSION003)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMHTTP_INTERFACE_VERSION003)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamController008)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMUGC_INTERFACE_VERSION016)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMAPPLIST_INTERFACE_VERSION001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMMUSIC_INTERFACE_VERSION001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMMUSICREMOTE_INTERFACE_VERSION001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMHTMLSURFACE_INTERFACE_VERSION_005)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMINVENTORY_INTERFACE_V003)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMVIDEO_INTERFACE_V007)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMPARENTALSETTINGS_INTERFACE_VERSION001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamInput006)
+[I/L4D2-Native] font_gdi: AddFontMemResourceEx loaded 'Stubble bold' (family 'Stubble bold', 449824 bytes) -> handle 0x89000010
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=14 sz=14.0 (h=14 asc=11 desc=3 aveW=6 maxW=11) -> 0x88000068
+[I/L4D2-Native] font_gdi: CreateDIBSection 11x-14 bpp=32 sz=616 handle=0x00020077 -> bits=0x20124ea0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=14 sz=14.0 (h=14 asc=12 desc=2 aveW=6 maxW=11) -> 0x88000069
+[I/L4D2-Native] font_gdi: CreateDIBSection 11x-14 bpp=32 sz=616 handle=0x00020078 -> bits=0x20125110
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=21 sz=21.0 (h=21 asc=16 desc=5 aveW=9 maxW=17) -> 0x8800006a
+[I/L4D2-Native] font_gdi: CreateDIBSection 17x-21 bpp=32 sz=1428 handle=0x00020079 -> bits=0x20125380
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=21 sz=21.0 (h=21 asc=17 desc=4 aveW=9 maxW=17) -> 0x8800006b
+[I/L4D2-Native] font_gdi: CreateDIBSection 17x-21 bpp=32 sz=1428 handle=0x0002007a -> bits=0x20125920
+[I/L4D2-Native] font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=4 maxW=9) -> 0x8800006c
+[I/L4D2-Native] font_gdi: CreateDIBSection 9x-12 bpp=32 sz=432 handle=0x0002007b -> bits=0x20125ec0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=5 maxW=10) -> 0x8800006d
+[I/L4D2-Native] font_gdi: CreateDIBSection 10x-12 bpp=32 sz=480 handle=0x0002007c -> bits=0x20126080
+[I/L4D2-Native] font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=13) -> 0x8800006e
+[I/L4D2-Native] font_gdi: CreateDIBSection 13x-18 bpp=32 sz=936 handle=0x0002007d -> bits=0x20126270
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=15) -> 0x8800006f
+[I/L4D2-Native] font_gdi: CreateDIBSection 15x-18 bpp=32 sz=1080 handle=0x0002007e -> bits=0x20126620
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=14 sz=14.0 (h=14 asc=11 desc=3 aveW=6 maxW=11) -> 0x88000070
+[I/L4D2-Native] font_gdi: CreateDIBSection 11x-14 bpp=32 sz=616 handle=0x0002007f -> bits=0x20126a60
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=14 sz=14.0 (h=14 asc=12 desc=2 aveW=6 maxW=11) -> 0x88000071
+[I/L4D2-Native] font_gdi: CreateDIBSection 11x-14 bpp=32 sz=616 handle=0x00020080 -> bits=0x20126cd0
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=21 sz=21.0 (h=21 asc=16 desc=5 aveW=9 maxW=17) -> 0x88000072
+[I/L4D2-Native] font_gdi: CreateDIBSection 17x-21 bpp=32 sz=1428 handle=0x00020081 -> bits=0x20126f40
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=21 sz=21.0 (h=21 asc=17 desc=4 aveW=9 maxW=17) -> 0x88000073
+[I/L4D2-Native] font_gdi: CreateDIBSection 17x-21 bpp=32 sz=1428 handle=0x00020082 -> bits=0x201274e0
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=16 sz=16.0 (h=16 asc=12 desc=4 aveW=6 maxW=13) -> 0x88000074
+[I/L4D2-Native] font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x00020083 -> bits=0x20127a80
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=13) -> 0x88000075
+[I/L4D2-Native] font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x00020084 -> bits=0x20127dd0
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=24 sz=24.0 (h=24 asc=18 desc=6 aveW=10 maxW=19) -> 0x88000076
+[I/L4D2-Native] font_gdi: CreateDIBSection 19x-24 bpp=32 sz=1824 handle=0x00020085 -> bits=0x20128120
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=24 sz=24.0 (h=24 asc=20 desc=4 aveW=10 maxW=19) -> 0x88000077
+[I/L4D2-Native] font_gdi: CreateDIBSection 19x-24 bpp=32 sz=1824 handle=0x00020086 -> bits=0x20128850
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=16 sz=16.0 (h=16 asc=12 desc=4 aveW=6 maxW=13) -> 0x88000078
+[I/L4D2-Native] font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x00020087 -> bits=0x20128f80
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=13) -> 0x88000079
+[I/L4D2-Native] font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x00020088 -> bits=0x201292d0
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=24 sz=24.0 (h=24 asc=18 desc=6 aveW=10 maxW=19) -> 0x8800007a
+[I/L4D2-Native] font_gdi: CreateDIBSection 19x-24 bpp=32 sz=1824 handle=0x00020089 -> bits=0x20129620
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=24 sz=24.0 (h=24 asc=20 desc=4 aveW=10 maxW=19) -> 0x8800007b
+[I/L4D2-Native] font_gdi: CreateDIBSection 19x-24 bpp=32 sz=1824 handle=0x0002008a -> bits=0x20129d50
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=18 sz=18.0 (h=18 asc=14 desc=4 aveW=7 maxW=15) -> 0x8800007c
+[I/L4D2-Native] font_gdi: CreateDIBSection 15x-18 bpp=32 sz=1080 handle=0x0002008b -> bits=0x2012a480
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=27 sz=27.0 (h=27 asc=21 desc=6 aveW=11 maxW=22) -> 0x8800007d
+[I/L4D2-Native] font_gdi: CreateDIBSection 22x-27 bpp=32 sz=2376 handle=0x0002008c -> bits=0x2012a8c0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=27 sz=27.0 (h=27 asc=22 desc=5 aveW=11 maxW=22) -> 0x8800007e
+[I/L4D2-Native] font_gdi: CreateDIBSection 22x-27 bpp=32 sz=2376 handle=0x0002008d -> bits=0x2012b210
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=36 sz=36.0 (h=36 asc=28 desc=8 aveW=15 maxW=29) -> 0x8800007f
+[I/L4D2-Native] font_gdi: CreateDIBSection 29x-36 bpp=32 sz=4176 handle=0x0002008e -> bits=0x2012bb60
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=36 sz=36.0 (h=36 asc=30 desc=6 aveW=15 maxW=29) -> 0x88000080
+[I/L4D2-Native] font_gdi: CreateDIBSection 29x-36 bpp=32 sz=4176 handle=0x0002008f -> bits=0x2012cbc0
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=24 sz=24.0 (h=24 asc=18 desc=6 aveW=10 maxW=19) -> 0x88000081
+[I/L4D2-Native] font_gdi: CreateDIBSection 19x-24 bpp=32 sz=1824 handle=0x00020090 -> bits=0x2012dc20
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=24 sz=24.0 (h=24 asc=20 desc=4 aveW=10 maxW=19) -> 0x88000082
+[I/L4D2-Native] font_gdi: CreateDIBSection 19x-24 bpp=32 sz=1824 handle=0x00020091 -> bits=0x2012e350
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=36 sz=36.0 (h=36 asc=28 desc=8 aveW=15 maxW=29) -> 0x88000083
+[I/L4D2-Native] font_gdi: CreateDIBSection 29x-36 bpp=32 sz=4176 handle=0x00020092 -> bits=0x2012ea80
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=36 sz=36.0 (h=36 asc=30 desc=6 aveW=15 maxW=29) -> 0x88000084
+[I/L4D2-Native] font_gdi: CreateDIBSection 29x-36 bpp=32 sz=4176 handle=0x00020093 -> bits=0x2012fae0
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=20 sz=20.0 (h=20 asc=15 desc=5 aveW=8 maxW=16) -> 0x88000085
+[I/L4D2-Native] font_gdi: CreateDIBSection 16x-20 bpp=32 sz=1280 handle=0x00020094 -> bits=0x20130b40
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=20 sz=20.0 (h=20 asc=17 desc=3 aveW=8 maxW=16) -> 0x88000086
+[I/L4D2-Native] font_gdi: CreateDIBSection 16x-20 bpp=32 sz=1280 handle=0x00020095 -> bits=0x20131050
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=30 sz=30.0 (h=30 asc=23 desc=7 aveW=13 maxW=24) -> 0x88000087
+[I/L4D2-Native] font_gdi: CreateDIBSection 24x-30 bpp=32 sz=2880 handle=0x00020096 -> bits=0x20131560
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=30 sz=30.0 (h=30 asc=25 desc=5 aveW=13 maxW=24) -> 0x88000088
+[I/L4D2-Native] font_gdi: CreateDIBSection 24x-30 bpp=32 sz=2880 handle=0x00020097 -> bits=0x201320b0
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=20 sz=20.0 (h=20 asc=15 desc=5 aveW=8 maxW=16) -> 0x88000089
+[I/L4D2-Native] font_gdi: CreateDIBSection 16x-20 bpp=32 sz=1280 handle=0x00020098 -> bits=0x20132c00
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=20 sz=20.0 (h=20 asc=17 desc=3 aveW=8 maxW=16) -> 0x8800008a
+[I/L4D2-Native] font_gdi: CreateDIBSection 16x-20 bpp=32 sz=1280 handle=0x00020099 -> bits=0x20133110
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=30 sz=30.0 (h=30 asc=23 desc=7 aveW=13 maxW=24) -> 0x8800008b
+[I/L4D2-Native] font_gdi: CreateDIBSection 24x-30 bpp=32 sz=2880 handle=0x0002009a -> bits=0x20133620
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=30 sz=30.0 (h=30 asc=25 desc=5 aveW=13 maxW=24) -> 0x8800008c
+[I/L4D2-Native] font_gdi: CreateDIBSection 24x-30 bpp=32 sz=2880 handle=0x0002009b -> bits=0x20134170
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=28 sz=28.0 (h=28 asc=22 desc=6 aveW=12 maxW=23) -> 0x8800008d
+[I/L4D2-Native] font_gdi: CreateDIBSection 23x-28 bpp=32 sz=2576 handle=0x0002009c -> bits=0x20134cc0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=28 sz=28.0 (h=28 asc=23 desc=5 aveW=12 maxW=23) -> 0x8800008e
+[I/L4D2-Native] font_gdi: CreateDIBSection 23x-28 bpp=32 sz=2576 handle=0x0002009d -> bits=0x201356e0
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=42 sz=42.0 (h=42 asc=32 desc=10 aveW=18 maxW=34) -> 0x8800008f
+[I/L4D2-Native] font_gdi: CreateDIBSection 34x-42 bpp=32 sz=5712 handle=0x0002009e -> bits=0x20136100
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=42 sz=42.0 (h=42 asc=35 desc=7 aveW=18 maxW=34) -> 0x88000090
+[I/L4D2-Native] font_gdi: CreateDIBSection 34x-42 bpp=32 sz=5712 handle=0x0002009f -> bits=0x20137760
+[I/L4D2-Native] font_gdi: CreateFont 'Marlett' (matched 'Marlett') raw_h=11 sz=11.0 (h=11 asc=11 desc=0 aveW=7 maxW=11) -> 0x88000091
+[I/L4D2-Native] font_gdi: CreateDIBSection 11x-11 bpp=32 sz=484 handle=0x000200a0 -> bits=0x20138dc0
+[I/L4D2-Native] font_gdi: CreateFont 'Marlett' (matched 'Marlett') raw_h=16 sz=16.0 (h=16 asc=16 desc=0 aveW=10 maxW=16) -> 0x88000092
+[I/L4D2-Native] font_gdi: CreateDIBSection 16x-16 bpp=32 sz=1024 handle=0x000200a1 -> bits=0x20138fb0
+[I/L4D2-Native] font_gdi: AddFontMemResourceEx loaded 'New' (family 'New', 14000 bytes) -> handle 0x89000011
+[I/L4D2-Native] font_gdi: AddFontMemResourceEx loaded 'ToolBox' (family 'ToolBox', 59728 bytes) -> handle 0x89000012
+[I/L4D2-Native] font_gdi: AddFontMemResourceEx loaded 'Trade Gothic' (family 'TradeGothic', 62500 bytes) -> handle 0x89000013
+[I/L4D2-Native] font_gdi: AddFontMemResourceEx loaded 'Trade Gothic Bold' (family 'Trade Gothic Bold', 58332 bytes) -> handle 0x89000014
+[I/L4D2-Native] font_gdi: AddFontMemResourceEx loaded 'HalfLife2' (family 'HalfLife2', 57972 bytes) -> handle 0x89000015
+[I/L4D2-Native] font_gdi: AddFontMemResourceEx loaded 'Stubble bold' (family 'Stubble bold', 449824 bytes) -> handle 0x89000016
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=12 sz=12.0 (h=12 asc=9 desc=3 aveW=5 maxW=10) -> 0x88000093
+[I/L4D2-Native] font_gdi: CreateDIBSection 10x-12 bpp=32 sz=480 handle=0x000200a2 -> bits=0x201394b0
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=12 sz=12.0 (h=12 asc=9 desc=3 aveW=5 maxW=10) -> 0x88000094
+[I/L4D2-Native] font_gdi: CreateDIBSection 10x-13 bpp=32 sz=520 handle=0x000200a3 -> bits=0x201396a0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=5 maxW=10) -> 0x88000095
+[I/L4D2-Native] font_gdi: CreateDIBSection 10x-13 bpp=32 sz=520 handle=0x000200a4 -> bits=0x201398b0
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=18 sz=18.0 (h=18 asc=14 desc=4 aveW=7 maxW=15) -> 0x88000096
+[I/L4D2-Native] font_gdi: CreateDIBSection 15x-19 bpp=32 sz=1140 handle=0x000200a5 -> bits=0x20139ac0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=15) -> 0x88000097
+[I/L4D2-Native] font_gdi: CreateDIBSection 15x-19 bpp=32 sz=1140 handle=0x000200a6 -> bits=0x20139f40
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=12 sz=12.0 (h=12 asc=9 desc=3 aveW=5 maxW=10) -> 0x88000098
+[I/L4D2-Native] font_gdi: CreateDIBSection 10x-12 bpp=32 sz=480 handle=0x000200a7 -> bits=0x2013a3c0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=5 maxW=10) -> 0x88000099
+[I/L4D2-Native] font_gdi: CreateDIBSection 10x-12 bpp=32 sz=480 handle=0x000200a8 -> bits=0x2013a5b0
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=18 sz=18.0 (h=18 asc=14 desc=4 aveW=7 maxW=15) -> 0x8800009a
+[I/L4D2-Native] font_gdi: CreateDIBSection 15x-18 bpp=32 sz=1080 handle=0x000200a9 -> bits=0x2013a7a0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=15) -> 0x8800009b
+[I/L4D2-Native] font_gdi: CreateDIBSection 15x-18 bpp=32 sz=1080 handle=0x000200aa -> bits=0x2013abe0
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=18 sz=18.0 (h=18 asc=14 desc=4 aveW=7 maxW=15) -> 0x8800009c
+[I/L4D2-Native] font_gdi: CreateDIBSection 15x-18 bpp=32 sz=1080 handle=0x000200ab -> bits=0x2013b020
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=15) -> 0x8800009d
+[I/L4D2-Native] font_gdi: CreateDIBSection 15x-18 bpp=32 sz=1080 handle=0x000200ac -> bits=0x2013b460
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=27 sz=27.0 (h=27 asc=21 desc=6 aveW=11 maxW=22) -> 0x8800009e
+[I/L4D2-Native] font_gdi: CreateDIBSection 22x-27 bpp=32 sz=2376 handle=0x000200ad -> bits=0x2013b8a0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=27 sz=27.0 (h=27 asc=22 desc=5 aveW=11 maxW=22) -> 0x8800009f
+[I/L4D2-Native] font_gdi: CreateDIBSection 22x-27 bpp=32 sz=2376 handle=0x000200ae -> bits=0x2013c1f0
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=18 sz=18.0 (h=18 asc=14 desc=4 aveW=7 maxW=15) -> 0x880000a0
+[I/L4D2-Native] font_gdi: CreateDIBSection 15x-19 bpp=32 sz=1140 handle=0x000200af -> bits=0x2013cb40
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=15) -> 0x880000a1
+[I/L4D2-Native] font_gdi: CreateDIBSection 15x-19 bpp=32 sz=1140 handle=0x000200b0 -> bits=0x2013cfc0
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=27 sz=27.0 (h=27 asc=21 desc=6 aveW=11 maxW=22) -> 0x880000a2
+[I/L4D2-Native] font_gdi: CreateDIBSection 22x-28 bpp=32 sz=2464 handle=0x000200b1 -> bits=0x2013d440
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=27 sz=27.0 (h=27 asc=22 desc=5 aveW=11 maxW=22) -> 0x880000a3
+[I/L4D2-Native] font_gdi: CreateDIBSection 22x-28 bpp=32 sz=2464 handle=0x000200b2 -> bits=0x2013ddf0
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=12 sz=12.0 (h=12 asc=9 desc=3 aveW=5 maxW=10) -> 0x880000a4
+[I/L4D2-Native] font_gdi: CreateDIBSection 10x-13 bpp=32 sz=520 handle=0x000200b3 -> bits=0x2013e7a0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=5 maxW=10) -> 0x880000a5
+[I/L4D2-Native] font_gdi: CreateDIBSection 10x-13 bpp=32 sz=520 handle=0x000200b4 -> bits=0x2013e9b0
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=4 maxW=8) -> 0x880000a6
+[I/L4D2-Native] font_gdi: CreateDIBSection 8x-10 bpp=32 sz=320 handle=0x000200b5 -> bits=0x2013ebc0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=4 maxW=8) -> 0x880000a7
+[I/L4D2-Native] font_gdi: CreateDIBSection 8x-10 bpp=32 sz=320 handle=0x000200b6 -> bits=0x2013ed10
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=15 sz=15.0 (h=15 asc=12 desc=3 aveW=6 maxW=12) -> 0x880000a8
+[I/L4D2-Native] font_gdi: CreateDIBSection 12x-15 bpp=32 sz=720 handle=0x000200b7 -> bits=0x2013ee60
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=15 sz=15.0 (h=15 asc=12 desc=3 aveW=6 maxW=12) -> 0x880000a9
+[I/L4D2-Native] font_gdi: CreateDIBSection 12x-15 bpp=32 sz=720 handle=0x000200b8 -> bits=0x2013f140
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=22 sz=22.0 (h=22 asc=17 desc=5 aveW=9 maxW=18) -> 0x880000aa
+[I/L4D2-Native] font_gdi: CreateDIBSection 18x-22 bpp=32 sz=1584 handle=0x000200b9 -> bits=0x2013f420
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=22 sz=22.0 (h=22 asc=18 desc=4 aveW=9 maxW=18) -> 0x880000ab
+[I/L4D2-Native] font_gdi: CreateDIBSection 18x-22 bpp=32 sz=1584 handle=0x000200ba -> bits=0x2013fa60
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=16 sz=16.0 (h=16 asc=12 desc=4 aveW=6 maxW=13) -> 0x880000ac
+[I/L4D2-Native] font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x000200bb -> bits=0x201400a0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=13) -> 0x880000ad
+[I/L4D2-Native] font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x000200bc -> bits=0x201403f0
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=24 sz=24.0 (h=24 asc=18 desc=6 aveW=10 maxW=19) -> 0x880000ae
+[I/L4D2-Native] font_gdi: CreateDIBSection 19x-24 bpp=32 sz=1824 handle=0x000200bd -> bits=0x20140740
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=24 sz=24.0 (h=24 asc=20 desc=4 aveW=10 maxW=19) -> 0x880000af
+[I/L4D2-Native] font_gdi: CreateDIBSection 19x-24 bpp=32 sz=1824 handle=0x000200be -> bits=0x20140e70
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=11 sz=11.0 (h=11 asc=8 desc=3 aveW=4 maxW=9) -> 0x880000b0
+[I/L4D2-Native] font_gdi: CreateDIBSection 9x-11 bpp=32 sz=396 handle=0x000200bf -> bits=0x201415a0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=11 sz=11.0 (h=11 asc=9 desc=2 aveW=4 maxW=9) -> 0x880000b1
+[I/L4D2-Native] font_gdi: CreateDIBSection 9x-11 bpp=32 sz=396 handle=0x000200c0 -> bits=0x20141740
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=16 sz=16.0 (h=16 asc=12 desc=4 aveW=6 maxW=13) -> 0x880000b2
+[I/L4D2-Native] font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x000200c1 -> bits=0x201418e0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=13) -> 0x880000b3
+[I/L4D2-Native] font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x000200c2 -> bits=0x20141c30
+[I/L4D2-Native] font_gdi: CreateFont 'Courier New' (matched 'Courier New') raw_h=14 sz=14.0 (h=14 asc=10 desc=4 aveW=7 maxW=7) -> 0x880000b4
+[I/L4D2-Native] font_gdi: CreateDIBSection 9x-16 bpp=32 sz=576 handle=0x000200c3 -> bits=0x20141f80
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=14 sz=14.0 (h=14 asc=12 desc=2 aveW=6 maxW=11) -> 0x880000b5
+[I/L4D2-Native] font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x000200c4 -> bits=0x201421d0
+[I/L4D2-Native] font_gdi: CreateFont 'Courier New' (matched 'Courier New') raw_h=21 sz=21.0 (h=21 asc=15 desc=6 aveW=11 maxW=11) -> 0x880000b6
+[I/L4D2-Native] font_gdi: CreateDIBSection 13x-23 bpp=32 sz=1196 handle=0x000200c5 -> bits=0x20142520
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=21 sz=21.0 (h=21 asc=17 desc=4 aveW=9 maxW=17) -> 0x880000b7
+[I/L4D2-Native] font_gdi: CreateDIBSection 19x-23 bpp=32 sz=1748 handle=0x000200c6 -> bits=0x201429e0
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=60 sz=60.0 (h=60 asc=46 desc=14 aveW=26 maxW=49) -> 0x880000b8
+[I/L4D2-Native] font_gdi: CreateDIBSection 49x-60 bpp=32 sz=11760 handle=0x000200c7 -> bits=0x201430c0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=60 sz=60.0 (h=60 asc=50 desc=10 aveW=26 maxW=49) -> 0x880000b9
+[I/L4D2-Native] font_gdi: CreateDIBSection 49x-60 bpp=32 sz=11760 handle=0x000200c8 -> bits=0x20145ec0
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=90 sz=90.0 (h=90 asc=69 desc=21 aveW=39 maxW=73) -> 0x880000ba
+[I/L4D2-Native] font_gdi: CreateDIBSection 73x-90 bpp=32 sz=26280 handle=0x000200c9 -> bits=0x20148cc0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=90 sz=90.0 (h=90 asc=75 desc=15 aveW=39 maxW=73) -> 0x880000bb
+[I/L4D2-Native] font_gdi: CreateDIBSection 73x-90 bpp=32 sz=26280 handle=0x000200ca -> bits=0x2014f370
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=28 sz=28.0 (h=28 asc=22 desc=6 aveW=12 maxW=23) -> 0x880000bc
+[I/L4D2-Native] font_gdi: CreateDIBSection 23x-28 bpp=32 sz=2576 handle=0x000200cb -> bits=0x20155a60
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=28 sz=28.0 (h=28 asc=23 desc=5 aveW=12 maxW=23) -> 0x880000bd
+[I/L4D2-Native] font_gdi: CreateDIBSection 23x-28 bpp=32 sz=2576 handle=0x000200cc -> bits=0x20156480
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=42 sz=42.0 (h=42 asc=32 desc=10 aveW=18 maxW=34) -> 0x880000be
+[I/L4D2-Native] font_gdi: CreateDIBSection 34x-42 bpp=32 sz=5712 handle=0x000200cd -> bits=0x20156ea0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=42 sz=42.0 (h=42 asc=35 desc=7 aveW=18 maxW=34) -> 0x880000bf
+[I/L4D2-Native] font_gdi: CreateDIBSection 34x-42 bpp=32 sz=5712 handle=0x000200ce -> bits=0x20158500
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=38 sz=38.0 (h=38 asc=29 desc=9 aveW=16 maxW=31) -> 0x880000c0
+[I/L4D2-Native] font_gdi: CreateDIBSection 31x-38 bpp=32 sz=4712 handle=0x000200cf -> bits=0x20159b60
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=38 sz=38.0 (h=38 asc=31 desc=7 aveW=16 maxW=31) -> 0x880000c1
+[I/L4D2-Native] font_gdi: CreateDIBSection 31x-38 bpp=32 sz=4712 handle=0x000200d0 -> bits=0x2015add0
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=57 sz=57.0 (h=57 asc=44 desc=13 aveW=24 maxW=46) -> 0x880000c2
+[I/L4D2-Native] font_gdi: CreateDIBSection 46x-57 bpp=32 sz=10488 handle=0x000200d1 -> bits=0x2015c040
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=57 sz=57.0 (h=57 asc=47 desc=10 aveW=25 maxW=46) -> 0x880000c3
+[I/L4D2-Native] font_gdi: CreateDIBSection 46x-57 bpp=32 sz=10488 handle=0x000200d2 -> bits=0x2015e940
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=18 sz=18.0 (h=18 asc=14 desc=4 aveW=7 maxW=15) -> 0x880000c4
+[I/L4D2-Native] font_gdi: CreateDIBSection 15x-18 bpp=32 sz=1080 handle=0x000200d3 -> bits=0x20161240
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=15) -> 0x880000c5
+[I/L4D2-Native] font_gdi: CreateDIBSection 15x-18 bpp=32 sz=1080 handle=0x000200d4 -> bits=0x20161680
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=27 sz=27.0 (h=27 asc=21 desc=6 aveW=11 maxW=22) -> 0x880000c6
+[I/L4D2-Native] font_gdi: CreateDIBSection 22x-27 bpp=32 sz=2376 handle=0x000200d5 -> bits=0x20161ac0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=27 sz=27.0 (h=27 asc=22 desc=5 aveW=11 maxW=22) -> 0x880000c7
+[I/L4D2-Native] font_gdi: CreateDIBSection 22x-27 bpp=32 sz=2376 handle=0x000200d6 -> bits=0x20162410
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=12 sz=12.0 (h=12 asc=9 desc=3 aveW=5 maxW=10) -> 0x880000c8
+[I/L4D2-Native] font_gdi: CreateDIBSection 10x-12 bpp=32 sz=480 handle=0x000200d7 -> bits=0x20162d60
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=5 maxW=10) -> 0x880000c9
+[I/L4D2-Native] font_gdi: CreateDIBSection 10x-12 bpp=32 sz=480 handle=0x000200d8 -> bits=0x20162f50
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=14 sz=14.0 (h=14 asc=11 desc=3 aveW=6 maxW=11) -> 0x880000ca
+[I/L4D2-Native] font_gdi: CreateDIBSection 11x-14 bpp=32 sz=616 handle=0x000200d9 -> bits=0x20163140
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=14 sz=14.0 (h=14 asc=12 desc=2 aveW=6 maxW=11) -> 0x880000cb
+[I/L4D2-Native] font_gdi: CreateDIBSection 11x-14 bpp=32 sz=616 handle=0x000200da -> bits=0x201633b0
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=21 sz=21.0 (h=21 asc=16 desc=5 aveW=9 maxW=17) -> 0x880000cc
+[I/L4D2-Native] font_gdi: CreateDIBSection 17x-21 bpp=32 sz=1428 handle=0x000200db -> bits=0x20163620
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=21 sz=21.0 (h=21 asc=17 desc=4 aveW=9 maxW=17) -> 0x880000cd
+[I/L4D2-Native] font_gdi: CreateDIBSection 17x-21 bpp=32 sz=1428 handle=0x000200dc -> bits=0x20163bc0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=26 sz=26.0 (h=26 asc=22 desc=4 aveW=11 maxW=21) -> 0x880000ce
+[I/L4D2-Native] font_gdi: CreateDIBSection 21x-26 bpp=32 sz=2184 handle=0x000200dd -> bits=0x20164160
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=26 sz=26.0 (h=26 asc=22 desc=4 aveW=11 maxW=21) -> 0x880000cf
+[I/L4D2-Native] font_gdi: CreateDIBSection 21x-26 bpp=32 sz=2184 handle=0x000200de -> bits=0x201649f0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=26 sz=26.0 (h=26 asc=22 desc=4 aveW=11 maxW=21) -> 0x880000d0
+[I/L4D2-Native] font_gdi: CreateDIBSection 21x-26 bpp=32 sz=2184 handle=0x000200df -> bits=0x20165280
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=26 sz=26.0 (h=26 asc=22 desc=4 aveW=11 maxW=21) -> 0x880000d1
+[I/L4D2-Native] font_gdi: CreateDIBSection 21x-26 bpp=32 sz=2184 handle=0x000200e0 -> bits=0x20165b10
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=15) -> 0x880000d2
+[I/L4D2-Native] font_gdi: CreateDIBSection 15x-18 bpp=32 sz=1080 handle=0x000200e1 -> bits=0x201663a0
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=18 sz=18.0 (h=18 asc=14 desc=4 aveW=7 maxW=15) -> 0x880000d3
+[I/L4D2-Native] font_gdi: CreateDIBSection 15x-19 bpp=32 sz=1140 handle=0x000200e2 -> bits=0x201667e0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=15) -> 0x880000d4
+[I/L4D2-Native] font_gdi: CreateDIBSection 15x-19 bpp=32 sz=1140 handle=0x000200e3 -> bits=0x20166c60
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=27 sz=27.0 (h=27 asc=21 desc=6 aveW=11 maxW=22) -> 0x880000d5
+[I/L4D2-Native] font_gdi: CreateDIBSection 22x-28 bpp=32 sz=2464 handle=0x000200e4 -> bits=0x201670e0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=27 sz=27.0 (h=27 asc=22 desc=5 aveW=11 maxW=22) -> 0x880000d6
+[I/L4D2-Native] font_gdi: CreateDIBSection 22x-28 bpp=32 sz=2464 handle=0x000200e5 -> bits=0x20167a90
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=11 sz=11.0 (h=11 asc=8 desc=3 aveW=4 maxW=9) -> 0x880000d7
+[I/L4D2-Native] font_gdi: CreateDIBSection 9x-11 bpp=32 sz=396 handle=0x000200e6 -> bits=0x20168440
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=11 sz=11.0 (h=11 asc=9 desc=2 aveW=4 maxW=9) -> 0x880000d8
+[I/L4D2-Native] font_gdi: CreateDIBSection 9x-11 bpp=32 sz=396 handle=0x000200e7 -> bits=0x201685e0
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=16 sz=16.0 (h=16 asc=12 desc=4 aveW=6 maxW=13) -> 0x880000d9
+[I/L4D2-Native] font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x000200e8 -> bits=0x20168780
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=13) -> 0x880000da
+[I/L4D2-Native] font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x000200e9 -> bits=0x20168ad0
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=14 sz=14.0 (h=14 asc=11 desc=3 aveW=6 maxW=11) -> 0x880000db
+[I/L4D2-Native] font_gdi: CreateDIBSection 11x-15 bpp=32 sz=660 handle=0x000200ea -> bits=0x20168e20
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=14 sz=14.0 (h=14 asc=12 desc=2 aveW=6 maxW=11) -> 0x880000dc
+[I/L4D2-Native] font_gdi: CreateDIBSection 11x-15 bpp=32 sz=660 handle=0x000200eb -> bits=0x201690c0
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=21 sz=21.0 (h=21 asc=16 desc=5 aveW=9 maxW=17) -> 0x880000dd
+[I/L4D2-Native] font_gdi: CreateDIBSection 17x-22 bpp=32 sz=1496 handle=0x000200ec -> bits=0x20169360
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=21 sz=21.0 (h=21 asc=17 desc=4 aveW=9 maxW=17) -> 0x880000de
+[I/L4D2-Native] font_gdi: CreateDIBSection 17x-22 bpp=32 sz=1496 handle=0x000200ed -> bits=0x20169940
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=16 sz=16.0 (h=16 asc=12 desc=4 aveW=6 maxW=13) -> 0x880000df
+[I/L4D2-Native] font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x000200ee -> bits=0x20169f20
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=13) -> 0x880000e0
+[I/L4D2-Native] font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x000200ef -> bits=0x2016a270
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=24 sz=24.0 (h=24 asc=18 desc=6 aveW=10 maxW=19) -> 0x880000e1
+[I/L4D2-Native] font_gdi: CreateDIBSection 19x-24 bpp=32 sz=1824 handle=0x000200f0 -> bits=0x2016a5c0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=24 sz=24.0 (h=24 asc=20 desc=4 aveW=10 maxW=19) -> 0x880000e2
+[I/L4D2-Native] font_gdi: CreateDIBSection 19x-24 bpp=32 sz=1824 handle=0x000200f1 -> bits=0x2016acf0
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=30 sz=30.0 (h=30 asc=23 desc=7 aveW=13 maxW=24) -> 0x880000e3
+[I/L4D2-Native] font_gdi: CreateDIBSection 24x-30 bpp=32 sz=2880 handle=0x000200f2 -> bits=0x2016b420
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=30 sz=30.0 (h=30 asc=25 desc=5 aveW=13 maxW=24) -> 0x880000e4
+[I/L4D2-Native] font_gdi: CreateDIBSection 24x-30 bpp=32 sz=2880 handle=0x000200f3 -> bits=0x2016bf70
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=45 sz=45.0 (h=45 asc=35 desc=10 aveW=19 maxW=37) -> 0x880000e5
+[I/L4D2-Native] font_gdi: CreateDIBSection 37x-45 bpp=32 sz=6660 handle=0x000200f4 -> bits=0x2016cac0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=45 sz=45.0 (h=45 asc=37 desc=8 aveW=19 maxW=36) -> 0x880000e6
+[I/L4D2-Native] font_gdi: CreateDIBSection 36x-45 bpp=32 sz=6480 handle=0x000200f5 -> bits=0x2016e4d0
+[I/L4D2-Native] font_gdi: CreateFont 'HalfLife2' (matched 'HalfLife2') raw_h=64 sz=64.0 (h=64 asc=56 desc=8 aveW=47 maxW=114) -> 0x880000e7
+[I/L4D2-Native] font_gdi: CreateDIBSection 114x-64 bpp=32 sz=29184 handle=0x000200f6 -> bits=0x2016fe30
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=64 sz=64.0 (h=64 asc=53 desc=11 aveW=28 maxW=52) -> 0x880000e8
+[I/L4D2-Native] font_gdi: CreateDIBSection 52x-64 bpp=32 sz=13312 handle=0x000200f7 -> bits=0x20177040
+[I/L4D2-Native] font_gdi: CreateFont 'HalfLife2' (matched 'HalfLife2') raw_h=96 sz=96.0 (h=96 asc=84 desc=12 aveW=71 maxW=171) -> 0x880000e9
+[I/L4D2-Native] font_gdi: CreateDIBSection 171x-96 bpp=32 sz=65664 handle=0x000200f8 -> bits=0x2017a450
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=96 sz=96.0 (h=96 asc=80 desc=16 aveW=42 maxW=78) -> 0x880000ea
+[I/L4D2-Native] font_gdi: CreateDIBSection 78x-96 bpp=32 sz=29952 handle=0x000200f9 -> bits=0x2018a4e0
+[I/L4D2-Native] font_gdi: CreateFont 'ToolBox' (matched 'ToolBox') raw_h=16 sz=16.0 (h=16 asc=14 desc=2 aveW=9 maxW=35) -> 0x880000eb
+[I/L4D2-Native] font_gdi: CreateDIBSection 35x-16 bpp=32 sz=2240 handle=0x000200fa -> bits=0x201919f0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=13) -> 0x880000ec
+[I/L4D2-Native] font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x000200fb -> bits=0x201922c0
+[I/L4D2-Native] font_gdi: CreateFont 'ToolBox' (matched 'ToolBox') raw_h=24 sz=24.0 (h=24 asc=21 desc=3 aveW=13 maxW=53) -> 0x880000ed
+[I/L4D2-Native] font_gdi: CreateDIBSection 53x-24 bpp=32 sz=5088 handle=0x000200fc -> bits=0x20192610
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=24 sz=24.0 (h=24 asc=20 desc=4 aveW=10 maxW=19) -> 0x880000ee
+[I/L4D2-Native] font_gdi: CreateDIBSection 19x-24 bpp=32 sz=1824 handle=0x000200fd -> bits=0x20193a00
+[I/L4D2-Native] font_gdi: CreateFont 'ToolBox' (matched 'ToolBox') raw_h=18 sz=18.0 (h=18 asc=16 desc=2 aveW=10 maxW=40) -> 0x880000ef
+[I/L4D2-Native] font_gdi: CreateDIBSection 40x-18 bpp=32 sz=2880 handle=0x000200fe -> bits=0x20194130
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=15) -> 0x880000f0
+[I/L4D2-Native] font_gdi: CreateDIBSection 15x-18 bpp=32 sz=1080 handle=0x000200ff -> bits=0x20194c80
+[I/L4D2-Native] font_gdi: CreateFont 'ToolBox' (matched 'ToolBox') raw_h=27 sz=27.0 (h=27 asc=24 desc=3 aveW=15 maxW=60) -> 0x880000f1
+[I/L4D2-Native] font_gdi: CreateDIBSection 60x-27 bpp=32 sz=6480 handle=0x00020100 -> bits=0x201950c0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=27 sz=27.0 (h=27 asc=22 desc=5 aveW=11 maxW=22) -> 0x880000f2
+[I/L4D2-Native] font_gdi: CreateDIBSection 22x-27 bpp=32 sz=2376 handle=0x00020101 -> bits=0x20196a20
+[I/L4D2-Native] font_gdi: CreateFont 'ToolBox' (matched 'ToolBox') raw_h=36 sz=36.0 (h=36 asc=31 desc=5 aveW=20 maxW=80) -> 0x880000f3
+[I/L4D2-Native] font_gdi: CreateDIBSection 80x-36 bpp=32 sz=11520 handle=0x00020102 -> bits=0x20197370
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=36 sz=36.0 (h=36 asc=30 desc=6 aveW=15 maxW=29) -> 0x880000f4
+[I/L4D2-Native] font_gdi: CreateDIBSection 29x-36 bpp=32 sz=4176 handle=0x00020103 -> bits=0x2019a080
+[I/L4D2-Native] font_gdi: CreateFont 'ToolBox' (matched 'ToolBox') raw_h=30 sz=30.0 (h=30 asc=26 desc=4 aveW=17 maxW=67) -> 0x880000f5
+[I/L4D2-Native] font_gdi: CreateDIBSection 67x-30 bpp=32 sz=8040 handle=0x00020104 -> bits=0x2019b0e0
+[I/L4D2-Native] font_gdi: CreateFont 'ToolBox' (matched 'ToolBox') raw_h=45 sz=45.0 (h=45 asc=39 desc=6 aveW=25 maxW=100) -> 0x880000f6
+[I/L4D2-Native] font_gdi: CreateDIBSection 100x-45 bpp=32 sz=18000 handle=0x00020105 -> bits=0x2019d050
+[I/L4D2-Native] font_gdi: CreateFont 'ToolBox' (matched 'ToolBox') raw_h=28 sz=28.0 (h=28 asc=24 desc=4 aveW=16 maxW=62) -> 0x880000f7
+[I/L4D2-Native] font_gdi: CreateDIBSection 62x-28 bpp=32 sz=6944 handle=0x00020106 -> bits=0x201a16b0
+[I/L4D2-Native] font_gdi: CreateFont 'ToolBox' (matched 'ToolBox') raw_h=42 sz=42.0 (h=42 asc=37 desc=5 aveW=24 maxW=93) -> 0x880000f8
+[I/L4D2-Native] font_gdi: CreateDIBSection 93x-42 bpp=32 sz=15624 handle=0x00020107 -> bits=0x201a31e0
+[I/L4D2-Native] font_gdi: CreateFont 'Verdana' (matched 'Verdana') raw_h=13 sz=13.0 (h=13 asc=11 desc=2 aveW=6 maxW=12) -> 0x880000f9
+[I/L4D2-Native] font_gdi: CreateDIBSection 12x-13 bpp=32 sz=624 handle=0x00020108 -> bits=0x201a6ef0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=13 sz=13.0 (h=13 asc=11 desc=2 aveW=5 maxW=11) -> 0x880000fa
+[I/L4D2-Native] font_gdi: CreateDIBSection 11x-13 bpp=32 sz=572 handle=0x00020109 -> bits=0x201a7170
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=20 sz=20.0 (h=20 asc=15 desc=5 aveW=8 maxW=16) -> 0x880000fb
+[I/L4D2-Native] font_gdi: CreateDIBSection 16x-20 bpp=32 sz=1280 handle=0x0002010a -> bits=0x201a73c0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=20 sz=20.0 (h=20 asc=17 desc=3 aveW=8 maxW=16) -> 0x880000fc
+[I/L4D2-Native] font_gdi: CreateDIBSection 16x-20 bpp=32 sz=1280 handle=0x0002010b -> bits=0x201a78d0
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=30 sz=30.0 (h=30 asc=23 desc=7 aveW=13 maxW=24) -> 0x880000fd
+[I/L4D2-Native] font_gdi: CreateDIBSection 24x-30 bpp=32 sz=2880 handle=0x0002010c -> bits=0x201a7de0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=30 sz=30.0 (h=30 asc=25 desc=5 aveW=13 maxW=24) -> 0x880000fe
+[I/L4D2-Native] font_gdi: CreateDIBSection 24x-30 bpp=32 sz=2880 handle=0x0002010d -> bits=0x201a8930
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=20 sz=20.0 (h=20 asc=15 desc=5 aveW=8 maxW=16) -> 0x880000ff
+[I/L4D2-Native] font_gdi: CreateDIBSection 16x-20 bpp=32 sz=1280 handle=0x0002010e -> bits=0x201a9480
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=20 sz=20.0 (h=20 asc=17 desc=3 aveW=8 maxW=16) -> 0x88000100
+[I/L4D2-Native] font_gdi: CreateDIBSection 16x-20 bpp=32 sz=1280 handle=0x0002010f -> bits=0x201a9990
+[I/L4D2-Native] font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=30 sz=30.0 (h=30 asc=23 desc=7 aveW=13 maxW=24) -> 0x88000101
+[I/L4D2-Native] font_gdi: CreateDIBSection 24x-30 bpp=32 sz=2880 handle=0x00020110 -> bits=0x201a9ea0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=30 sz=30.0 (h=30 asc=25 desc=5 aveW=13 maxW=24) -> 0x88000102
+[I/L4D2-Native] font_gdi: CreateDIBSection 24x-30 bpp=32 sz=2880 handle=0x00020111 -> bits=0x201aa9f0
+[I/L4D2-Native] font_gdi: AddFontMemResourceEx loaded 'HalfLife2' (family 'HalfLife2', 57972 bytes) -> handle 0x89000017
+[I/L4D2-Native] font_gdi: AddFontMemResourceEx loaded 'HL2EP2' (family 'HL2EP2', 5032 bytes) -> handle 0x89000018
+[I/L4D2-Native] font_gdi: AddFontMemResourceEx loaded 'Trade Gothic' (family 'TradeGothic', 62500 bytes) -> handle 0x89000019
+[I/L4D2-Native] font_gdi: AddFontMemResourceEx loaded 'Trade Gothic Bold' (family 'Trade Gothic Bold', 58332 bytes) -> handle 0x8900001a
+[I/L4D2-Native] font_gdi: CreateFont 'Trade Gothic' (matched 'Trade Gothic') raw_h=13 sz=13.0 (h=13 asc=11 desc=2 aveW=5 maxW=10) -> 0x88000103
+[I/L4D2-Native] font_gdi: CreateDIBSection 10x-13 bpp=32 sz=520 handle=0x00020112 -> bits=0x201ac080
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=13 sz=13.0 (h=13 asc=11 desc=2 aveW=5 maxW=11) -> 0x88000104
+[I/L4D2-Native] font_gdi: CreateDIBSection 11x-13 bpp=32 sz=572 handle=0x00020113 -> bits=0x201ac290
+[I/L4D2-Native] font_gdi: CreateFont 'Trade Gothic' (matched 'Trade Gothic') raw_h=9 sz=9.0 (h=9 asc=7 desc=2 aveW=4 maxW=7) -> 0x88000105
+[I/L4D2-Native] font_gdi: CreateDIBSection 7x-9 bpp=32 sz=252 handle=0x00020114 -> bits=0x201ac4e0
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=9 sz=9.0 (h=9 asc=7 desc=2 aveW=3 maxW=7) -> 0x88000106
+[I/L4D2-Native] font_gdi: CreateDIBSection 7x-9 bpp=32 sz=252 handle=0x00020115 -> bits=0x201ac5f0
+[I/L4D2-Native] font_gdi: CreateFont 'Trade Gothic' (matched 'Trade Gothic') raw_h=13 sz=13.0 (h=13 asc=11 desc=2 aveW=5 maxW=10) -> 0x88000107
+[I/L4D2-Native] font_gdi: CreateDIBSection 10x-13 bpp=32 sz=520 handle=0x00020116 -> bits=0x201ac700
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=13 sz=13.0 (h=13 asc=11 desc=2 aveW=5 maxW=11) -> 0x88000108
+[I/L4D2-Native] font_gdi: CreateDIBSection 11x-13 bpp=32 sz=572 handle=0x00020117 -> bits=0x201ac910
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=14 sz=14.0 (h=14 asc=12 desc=2 aveW=6 maxW=11) -> 0x88000109
+[I/L4D2-Native] font_gdi: CreateDIBSection 11x-15 bpp=32 sz=660 handle=0x00020118 -> bits=0x201acb60
+[I/L4D2-Native] font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=13 sz=13.0 (h=13 asc=11 desc=2 aveW=5 maxW=11) -> 0x8800010a
+[I/L4D2-Native] font_gdi: CreateDIBSection 11x-14 bpp=32 sz=616 handle=0x00020119 -> bits=0x201ace00
+[I/L4D2-Native] LoadLibraryExA C:\Left4Dead2\.\bin\gameui.dll flags=0x8
+[I/L4D2-Native] LoadLibraryExA C:\Left4Dead2\.\bin\gameui.dll flags=0x8
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMTIMELINE_INTERFACE_V001)
+[I/L4D2-Native] [STEAM] steam_obj(23: ISteamTimeline) -> obj=0x201ADBE0 vt=0x201ADA50 (slots=16)
+[I/L4D2-Native] user32: cursor visibility changed to 0 (in_game=0)
+[I/L4D2-Native] user32: cursor visibility changed to 1 (in_game=0)
+[I/L4D2-Native] user32: cursor visibility changed to 0 (in_game=0)
+[I/L4D2-Native] user32: cursor visibility changed to 1 (in_game=0)
+[I/L4D2-Native] user32: cursor visibility changed to 0 (in_game=0)
+[I/L4D2-Native] user32: cursor visibility changed to 1 (in_game=0)
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 743c0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74920000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 743c0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74920000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 743c0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74920000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 743c0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74920000
+[I/L4D2-Native] VirtualAlloc(00000000, 5701632, 103000) = 74570000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74ae0000
+[I/L4D2-Native] LoadLibraryExA c:\left4dead2\bin\vaudio_miles.dll flags=0x8
+[I/L4D2-Native] vaudio: CreateInterface('VAudio002')
+[I/L4D2-Native] dsound: DirectSoundCreate called
+[I/L4D2-Native] dsound: SDL3 stream opened dev 21: freq=44100 channels=2
+[I/L4D2-Native] dsound: SetCooperativeLevel hwnd=0x00010010 level=3
+[I/L4D2-Native] dsound: CreateSoundBuffer PRIMARY
+[I/L4D2-Native] dsound: buffer SetFormat rate=44100 ch=2 bits=16
+[I/L4D2-Native] dsound: CreateSoundBuffer SECONDARY rate=44100 ch=2 bits=16 sz=65536 (addr=0x201b0d00)
+[I/L4D2-Native] dsound: buffer Play started
+[I/L4D2-Native] dsound: buffer Stop
+[I/L4D2-Native] dsound: buffer Play started
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74410000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74970000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74410000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74970000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74410000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74970000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74410000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74970000
+[I/L4D2-Native] VirtualAlloc(00000000, 5701632, 103000) = 74570000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74ae0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74410000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74970000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74410000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74970000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74410000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74970000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74410000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74970000
+[I/L4D2-Native] VirtualAlloc(00000000, 5701632, 103000) = 74570000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74ae0000
+[I/L4D2-Native] input: posted WM_ACTIVATEAPP/WM_ACTIVATE/WM_SETFOCUS
+[I/L4D2-Native] input: XInputGetState(0) first call
+[I/L4D2-Native] input: XInputGetState(0) 1 calls in 11092 ms
+[I/L4D2-Native] input: SDL_GetJoysticks=0
+[I/L4D2-Native] input: XInputGetState(1) first call
+[I/L4D2-Native] input: XInputGetState(2) first call
+[I/L4D2-Native] input: XInputGetState(3) first call
+[I/L4D2-Native] [NET] gethostbyname('L4D2-Android') -> local LAN IP 192.168.1.101
+[I/L4D2-Native] [NET] bind(sock=1, fd=172, port=27015) SUCCESS
+[I/L4D2-Native] [NET] bind(sock=2, fd=208, port=27005) SUCCESS
+[I/L4D2-Native] CreateThread start=0101face param=201c1a50
+[I/L4D2-Native] thread slot 6 taken (tid 284)
+[I/L4D2-Native] vaudio: CreateMP3Stream called (pEvent=0x657E7BA0)
+[I/L4D2-Native] vaudio: CreateMP3Stream loaded 1554809 bytes from pEvent
+[I/L4D2-Native] vaudio: MP3 stream ready: 44100 Hz, 2 ch, 4285440 frames
+[I/L4D2-Native] vaudio: stream_GetOutputChannels -> 2
+[I/L4D2-Native] vaudio: stream_GetOutputRate -> 44100
+[I/L4D2-Native] Bink open: /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2/left4dead2/media/l4d2_background05.bik 1280x720 360 frames 24/1 fps audio_tracks=0
+[I/L4D2-Native] CreateTexture 1280x720 levels 1 usage 0 fmt 32 pool 1 -> 00000000
+[I/L4D2-Native] Bink frame: 1/360 audio_nonzero=0
+[I/L4D2-Native] [PERF] turnip 1600x720 0.1 fps p50=10724.18 p95=10724.18 p99=10724.18 ms present=0.07 failures=0 renderer=dxvk requested=dxvk
+[I/L4D2-Native] input: hybrid switched joystick 1 -> 0
+[I/L4D2-Native] vaudio: stream_Decode read 16384 bytes (frames=4096)
+[I/L4D2-Native] LoadLibraryExA c:\left4dead2\bin\serverbrowser.dll flags=0x8
+[I/L4D2-Native] SteamInternal_CreateInterface(SteamClient020)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamUser021)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamFriends017)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamUtils010)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamMatchMaking009)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamMatchGameSearch001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamMatchMakingServers002)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMUSERSTATS_INTERFACE_VERSION012)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMAPPS_INTERFACE_VERSION008)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamNetworking006)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMREMOTESTORAGE_INTERFACE_VERSION016)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMSCREENSHOTS_INTERFACE_VERSION003)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMHTTP_INTERFACE_VERSION003)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamController008)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMUGC_INTERFACE_VERSION016)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMAPPLIST_INTERFACE_VERSION001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMMUSIC_INTERFACE_VERSION001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMMUSICREMOTE_INTERFACE_VERSION001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMHTMLSURFACE_INTERFACE_VERSION_005)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMINVENTORY_INTERFACE_V003)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMVIDEO_INTERFACE_V007)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(STEAMPARENTALSETTINGS_INTERFACE_VERSION001)
+[I/L4D2-Native] SteamInternal_FindOrCreateUserInterface(SteamInput006)
+[I/L4D2-Native] [SCHED] hint session created, frame threads=3 target=60 fps
+[I/L4D2-Native] [SCHED] frame thread 0 tid=4086
+[I/L4D2-Native] [SCHED] frame thread 1 tid=4186
+[I/L4D2-Native] [SCHED] frame thread 2 tid=4188
+[I/L4D2-Native] CreateProcessA(, "C:\Left4Dead2\bin\addoninstaller.exe" /register) -> skipped cleanly (addoninstaller)
+[I/L4D2-Native] input: XInputGetState(0) 1021284 calls in 2001 ms
+[I/L4D2-Native] input: XInputGetState(0) 1946327 calls in 2001 ms
+[I/L4D2-Native] [PERF] turnip 1600x720 58.9 fps p50=16.46 p95=20.53 p99=22.15 ms present=0.82 failures=0 renderer=dxvk requested=dxvk
+[I/L4D2-Native] frame 300
+[I/L4D2-Native] input: XInputGetState(0) 1958394 calls in 2001 ms
+[I/L4D2-Native] input: XInputGetState(0) 2153012 calls in 2001 ms
+[I/L4D2-Native] vaudio: stream_Decode read 16384 bytes (frames=4096)
+[I/L4D2-Native] input: XInputGetState(0) 1608379 calls in 2001 ms
+[I/L4D2-Native] Bink work: frames=240 decode_mean=1.318 decode_max=3.636 copy_mean=0.065 ms over_budget=0
+[I/L4D2-Native] Bink frame: 240/360 audio_nonzero=0
+[I/L4D2-Native] [PERF] turnip 1600x720 59.6 fps p50=16.56 p95=20.31 p99=22.53 ms present=0.81 failures=0 renderer=dxvk requested=dxvk
+[I/L4D2-Native] frame 600
+[I/L4D2-Native] Bink work: frames=29 decode_mean=1.264 decode_max=1.633 copy_mean=0.052 ms over_budget=0
+[I/L4D2-Native] Bink close: frame=270/360 decoded=269 audio_nonzero=0
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74960000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74ec0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74960000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74ec0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74960000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74ec0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74960000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74ec0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5701632, 103000) = 74960000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 74ed0000
+[I/L4D2-Native] VirtualAlloc(00000000, 8781824, 103000) = 74740000
+[I/L4D2-Native] CreateCubeTexture 32x32 levels 1 usage 0 fmt 71 pool 1 -> 00000000
+[I/L4D2-Native] VirtualAlloc(00000000, 9043968, 103000) = 74a60000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78790000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78cf0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78790000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78cf0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78840000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78da0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78840000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78da0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5701632, 103000) = 789a0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78f10000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78840000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78da0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78840000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78da0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78840000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78840000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78da0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78da0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78840000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78da0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78da0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78da0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78da0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78840000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78840000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78da0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78840000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78840000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78840000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78840000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78840000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78840000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78bb0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 79110000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78840000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78bb0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 79110000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78840000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78840000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78af0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 79050000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78840000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78840000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78840000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78840000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78840000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78bb0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 79110000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78c50000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 791b0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78840000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78c50000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 791b0000
+[I/L4D2-Native] [PERF] turnip 1600x720 20.8 fps p50=16.48 p95=80.58 p99=140.99 ms present=0.94 failures=0 renderer=dxvk requested=dxvk
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78da0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 79300000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78cf0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 79250000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 78ef0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 79450000
+[I/L4D2-Native] CreateTexture 512x256 levels 1 usage 0 fmt 24 pool 1 -> 00000000
+[I/L4D2-Native] dsound: DirectSoundCaptureCreate called
+[I/L4D2-Native] dsound: CreateCaptureBuffer rate=11025 ch=1 bits=16 sz=22050
+[I/L4D2-Native] dsound: SDL3 capture started rate=11025 ch=1
+[I/L4D2-Native] LoadLibraryExA c:\left4dead2\bin\vaudio_speex.dll flags=0x8
+[I/L4D2-Native] vaudio: CreateInterface('vaudio_speex')
+[I/L4D2-Native] vaudio: IVoiceCodec::Init(quality=4)
+[I/L4D2-Native] vaudio: CreateInterface('vaudio_speex')
+[I/L4D2-Native] vaudio: IVoiceCodec::Init(quality=4)
+[I/L4D2-Native] vaudio: CreateInterface('vaudio_speex')
+[I/L4D2-Native] vaudio: IVoiceCodec::Init(quality=4)
+[I/L4D2-Native] vaudio: CreateInterface('vaudio_speex')
+[I/L4D2-Native] vaudio: IVoiceCodec::Init(quality=4)
+[I/L4D2-Native] vaudio: CreateInterface('vaudio_speex')
+[I/L4D2-Native] vaudio: IVoiceCodec::Init(quality=4)
+[I/L4D2-Native] vaudio: CreateInterface('vaudio_speex')
+[I/L4D2-Native] vaudio: IVoiceCodec::Init(quality=4)
+[I/L4D2-Native] [CVAR_AUDIT] begin phase=map id=29589031707
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_monitorgamma=2.00 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_monitorgamma_tv_enabled=1 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested cl_viewmodelfovsurvivor=68 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_picmip=0 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested r_rootlod=0 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested r_lod=0 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_reducefillrate=0 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_specular=1 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_bumpmap=1 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_phong=1 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested cl_particle_fallback_base=0 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested r_decals=2048 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested r_waterforceexpensive=1 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested r_waterforcereflectentities=0 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested r_shadows=1 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested r_shadowrendertotexture=1 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested r_flashlightdepthtexture=1 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested r_flashlightrender=1 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_supportflashlight=1 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_queue_mode=2 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mem_level=2 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_colorcorrection=1 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_hdr_level=2 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_motion_blur_enabled=0 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_forceaniso=0 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_antialias=0 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_vsync=0 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_triplebuffered=0 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested r_dynamic=1 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] requested mat_grain_scale_override=1.0 setter_called=1
+[I/L4D2-Native] [CVAR_AUDIT] end phase=map id=29589031707
+[I/L4D2-Native] input: applied 31 CVar(s) + synced video.txt (unlocked 3 dev-only)
+[I/L4D2-Native] input: synced adobo_graphics.cfg + video.txt post-map-load
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 7ba90000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 7b530000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 7b530000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 7ba90000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 7b690000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 7bbf0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 7b530000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 7ba90000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 7ba90000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 7b530000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 7b530000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 7ba90000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 7b530000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 7b530000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 7b530000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 7b530000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 7b690000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 7bbf0000
+[I/L4D2-Native] VirtualAlloc(00000000, 5701632, 103000) = 7b530000
+[I/L4D2-Native] VirtualAlloc(00000000, 5636096, 103000) = 7baa0000
+[I/L4D2-Native] user32: cursor visibility changed to 0 (in_game=1)
+[I/L4D2-Native] user32: SDL relative mouse = 1 (cursor_vis=0 radial=0 in_game=1)
+[I/L4D2-Native] CreateThread start=0101face param=22651ec0
+[I/L4D2-Native] thread slot 7 taken (tid 288)
+[I/L4D2-Native] Vertex compatibility: cached declaration 0xb400007387e3f9b0 normal_mask=48
+[I/L4D2-Native] Vertex compatibility: cached declaration 0xb400007387e44080 normal_mask=48
+[I/L4D2-Native] Skin declaration: stream=0 offset=12 type=6 usage=1 index=0 hr=00000000
+[I/L4D2-Native] Skin declaration: stream=0 offset=16 type=4 usage=2 index=0 hr=00000000
+[I/L4D2-Native] Vertex compatibility: cached declaration 0xb400007387e3f640 normal_mask=48
+[I/L4D2-Native] Vertex compatibility: cached declaration 0xb400007387e41110 normal_mask=48
+[I/L4D2-Native] Skin declaration: stream=0 offset=12 type=6 usage=1 index=0 hr=00000000
+[I/L4D2-Native] Skin declaration: stream=0 offset=16 type=4 usage=2 index=0 hr=00000000
+[I/L4D2-Native] Vertex compatibility: cached declaration 0xb400007387e45890 normal_mask=48
+[I/L4D2-Native] Skin declaration: stream=0 offset=12 type=6 usage=1 index=0 hr=00000000
+[I/L4D2-Native] Skin declaration: stream=0 offset=16 type=4 usage=2 index=0 hr=00000000
+[I/L4D2-Native] touch inv ok: lp=0x78dbff90 ent=0x0343a560 dict=0x62d7c000 cnt=43 act=1 [0:/-1 1:PISTL/0 0:/-1 0:/-1 0:/-1]
+[I/L4D2-Native] input: XInputGetState(0) 1656913 calls in 10050 ms
+[I/L4D2-Native] VirtualAlloc(00000000, 20971520, 103000) = 7f000000
+[I/L4D2-Native] input: applied preferred survivor 'rochelle' post-spawn
+[I/L4D2-Native] [PERF] turnip 1600x720 26.3 fps p50=16.85 p95=140.22 p99=301.74 ms present=0.93 failures=0 renderer=dxvk requested=dxvk
+[I/L4D2-Native] input: XInputGetState(0) 1311189 calls in 2001 ms
+[I/L4D2-Native] frame 900
+[I/L4D2-Native] input: XInputGetState(0) 1329439 calls in 2006 ms
+[I/L4D2-Native] input: XInputGetState(0) 1335242 calls in 2001 ms
+[I/L4D2-Native] [PERF] turnip 1600x720 60.0 fps p50=16.69 p95=19.80 p99=22.24 ms present=0.72 failures=0 renderer=dxvk requested=dxvk
+[I/L4D2-Native] frame 1200
+[I/L4D2-Native] input: XInputGetState(0) 1195439 calls in 2001 ms
+[I/L4D2-Native] Skin declaration: stream=0 offset=12 type=1 usage=1 index=0 hr=00000000
+[I/L4D2-Native] Skin declaration: stream=0 offset=20 type=4 usage=2 index=0 hr=00000000
+[I/L4D2-Native] Skin declaration: stream=0 offset=12 type=1 usage=1 index=0 hr=00000000
+[I/L4D2-Native] Skin declaration: stream=0 offset=20 type=4 usage=2 index=0 hr=00000000
+[I/L4D2-Native] input: XInputGetState(0) 809373 calls in 2010 ms
+[I/L4D2-Native] [PERF] turnip 1600x720 59.3 fps p50=16.84 p95=21.50 p99=22.80 ms present=0.83 failures=0 renderer=dxvk requested=dxvk
+[I/L4D2-Native] input: XInputGetState(0) 568005 calls in 2002 ms
+[I/L4D2-Native] frame 1500
+[I/L4D2-Native] input: XInputGetState(0) 329859 calls in 2014 ms
+[I/L4D2-Native] input: XInputGetState(0) 449720 calls in 2013 ms
+[I/L4D2-Native] [PERF] turnip 1600x720 59.2 fps p50=17.00 p95=21.99 p99=22.98 ms present=0.85 failures=0 renderer=dxvk requested=dxvk
+[I/L4D2-Native] frame 1800
+[I/L4D2-Native] input: XInputGetState(0) 490975 calls in 2003 ms
+[I/L4D2-Native] input: XInputGetState(0) 539095 calls in 2001 ms
+[I/L4D2-Native] [PERF] turnip 1600x720 59.9 fps p50=17.00 p95=21.95 p99=22.85 ms present=0.86 failures=0 renderer=dxvk requested=dxvk
+[I/L4D2-Native] input: XInputGetState(0) 545763 calls in 2001 ms
+[I/L4D2-Native] frame 2100
+[I/L4D2-Native] input: XInputGetState(0) 645439 calls in 2003 ms
+[I/L4D2-Native] input: XInputGetState(0) 673663 calls in 2001 ms
+[I/L4D2-Native] [PERF] turnip 1600x720 60.0 fps p50=16.90 p95=21.85 p99=22.99 ms present=0.85 failures=0 renderer=dxvk requested=dxvk
+[I/L4D2-Native] frame 2400
+[I/L4D2-Native] input: XInputGetState(0) 717378 calls in 2001 ms

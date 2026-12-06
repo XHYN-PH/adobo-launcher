@@ -1,0 +1,15 @@
+mode=replay renderer=native-vulkan driver=turnip warmup=120 attempts_per_class=24
+scope=scene
+NATIVE_COMPILER source=runtime version=vkd3d-2.2 profile=2 compilations=1 hits=0 offline_pack_reads=0
+NATIVE_INPUT file=fixture category=body vertices=4822 triangles=8088 shader_inputs=7 preview=0
+NATIVE_FLOAT_CONTROLS SignedZeroInfNanPreserveFloat32=1 core=1
+NATIVE_DEVICE driver=turnip GPU=Turnip Adreno (TM) 750 api=1.4 profile=reference-any-denorm-signed-zero validation=off
+NATIVE_REFERENCE samplerAnisotropy=4 BC_feature=1 anisotropy_feature=1
+NATIVE_TEXTURE id=5 format=827611204 VkFormat=134 BC=native
+NATIVE_TEXTURE id=6 format=894720068 VkFormat=137 BC=native
+NATIVE_TEXTURE id=7 format=22 VkFormat=44 BC=none
+NATIVE_TEXTURE id=7 format=22 VkFormat=50 BC=none
+NATIVE_READBACK pixel_pass=1 max_error=1 tolerance=2 coverage=5594
+NATIVE_BUFFERS allocations=24 updates=8 copied_bytes=492152 clean=0 busy=0 renames=0 submitted=1 retired=1 live=0 unsafe=0
+NATIVE_TEARDOWN created=99 destroyed=99 live=0 allocations=38 draws=1 completed=1
+NATIVE_COMPARE rendered=1 passed=1 max_error=1 tolerance=2 different_bytes=182 coverage=5594 DXVK_calls=0

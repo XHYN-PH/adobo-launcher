@@ -1,0 +1,469 @@
+--------- beginning of main
+11-24 00:25:58.269 19031 19031 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10500
+11-24 00:25:58.270 19031 19031 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10500/pid_19031
+11-24 00:25:58.274 19031 19031 I Zygote  : Process 19031 created for com.valvesoftware.l4d2
+11-24 00:25:58.274 19031 19031 I vesoftware.l4d2: Late-enabling -Xcheck:jni
+11-24 00:25:58.292 19031 19031 I vesoftware.l4d2: Using generational CollectorTypeCC GC.
+11-24 00:25:58.299 19031 19031 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-24 00:25:58.303 19031 19031 E libbinder.Binder: BBinder_init Processname  <pre-initialized>  
+11-24 00:25:58.303 19031 19031 E libbinder.Binder: BBinder_init hasGetProcessName  <pre-initialized>
+11-24 00:25:58.325 19031 19031 D CompatChangeReporter: Compat change id reported: 242716250; UID 10500; state: ENABLED
+11-24 00:25:58.364 19031 19031 D nativeloader: Configuring clns-9 for other apk /data/app/~~5fXEwHw0oMrtHYTPZI4X7Q==/com.valvesoftware.l4d2-SJhIYV8rsdCeEI3hYNQb1A==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~5fXEwHw0oMrtHYTPZI4X7Q==/com.valvesoftware.l4d2-SJhIYV8rsdCeEI3hYNQb1A==/lib/arm64:/data/app/~~5fXEwHw0oMrtHYTPZI4X7Q==/com.valvesoftware.l4d2-SJhIYV8rsdCeEI3hYNQb1A==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.valvesoftware.l4d2
+11-24 00:25:58.380 19031 19031 V GraphicsEnvironment: Currently set values for:
+11-24 00:25:58.380 19031 19031 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[com.android.angle]
+11-24 00:25:58.380 19031 19031 V GraphicsEnvironment:   angle_gl_driver_selection_values=[angle]
+11-24 00:25:58.380 19031 19031 V GraphicsEnvironment: com.valvesoftware.l4d2 is not listed in per-application setting
+11-24 00:25:58.380 19031 19031 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+11-24 00:25:58.381 19031 19031 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+--------- beginning of system
+11-24 00:25:58.421 19031 19031 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package com.valvesoftware.l4d2
+11-24 00:25:58.425 19031 19078 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+11-24 00:25:58.426 19031 19078 I GameManager: __progname=com.valvesoftware.l4d2
+11-24 00:25:58.427 19031 19078 I AdrenoGLES-0: QUALCOMM build                   : fbaa41a131, Ib9ac275061
+11-24 00:25:58.427 19031 19078 I AdrenoGLES-0: Build Date                       : 07/31/26
+11-24 00:25:58.427 19031 19078 I AdrenoGLES-0: OpenGL ES Shader Compiler Version: E031.45.02.43
+11-24 00:25:58.427 19031 19078 I AdrenoGLES-0: Local Branch                     : 
+11-24 00:25:58.427 19031 19078 I AdrenoGLES-0: Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.VENDOR.14.3.0.R1.00.00.00.000.225
+11-24 00:25:58.427 19031 19078 I AdrenoGLES-0: Remote Branch                    : NONE
+11-24 00:25:58.427 19031 19078 I AdrenoGLES-0: Reconstruct Branch               : NOTHING
+11-24 00:25:58.427 19031 19078 I AdrenoGLES-0: Build Config                     : S P 16.1.2 AArch64
+11-24 00:25:58.427 19031 19078 I AdrenoGLES-0: Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+11-24 00:25:58.427 19031 19078 I AdrenoGLES-0: Driver Version                   : 0762.49
+11-24 00:25:58.427 19031 19078 I AdrenoGLES-0: Process Name                     : com.valvesoftware.l4d2
+11-24 00:25:58.431 19031 19031 V ActivityThread: ActivityRecord{c0663b2 token=android.os.BinderProxy@d5c5705 {com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity}}: app=android.app.Application@e64927c, activity=com.valvesoftware.l4d2.L4D2Activity@ec4df03, appName=com.valvesoftware.l4d2, pkg=com.valvesoftware.l4d2, comp={com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity}, dir=/data/app/~~5fXEwHw0oMrtHYTPZI4X7Q==/com.valvesoftware.l4d2-SJhIYV8rsdCeEI3hYNQb1A==/base.apk
+11-24 00:25:58.431 19031 19078 I AdrenoGLES-0: PFP: 0x01520181, ME: 0x01520023
+11-24 00:25:58.440 19031 19078 I AdrenoUtils: <ReadGpuID:357>: Reading chip ID through GSL
+11-24 00:25:58.446 19031 19078 D HWUI    : DiskCache(/system/etc/shaders_cache/com.valvesoftware.l4d2.shaders_cache) load in 0.025312 ms
+11-24 00:25:58.446 19031 19078 D HWUI    : ShaderCache, gpu fingerprint match[loadBuiltin=0, userCacheValid=0, builtinMatch=0]
+11-24 00:25:58.446 19031 19078 D HWUI    : ShaderCache, load builtin shaders from /system/etc/shaders_cache/com.valvesoftware.l4d2.shaders_cache, builtInCnt=0, loadedCnt=0
+11-24 00:25:58.446 19031 19078 E ShaderCache: New GLES or Vulkan version 1852141647
+11-24 00:25:58.477 19031 19077 W VSPA    : Jni_setThreadSpeed write data pid = 19077, tid = 0, start = 1
+11-24 00:25:58.478 19031 19077 W VSPA    : Jni_setThreadSpeed write data pid = 19077, tid = 0, start = 0
+11-24 00:25:58.555 19031 19077 V ActivityThread: updateVmProcessStateForGc sceneId =1000 state=-2038431744
+11-24 00:25:58.555 19031 19077 I vesoftware.l4d2: vart_impl, update=6800000, state=6800000
+11-24 00:25:58.573 19031 19031 V SDL     : Device: PD2425
+11-24 00:25:58.573 19031 19031 V SDL     : Model: V2425A
+11-24 00:25:58.573 19031 19031 V SDL     : onCreate()
+11-24 00:25:58.590 19031 19031 D nativeloader: Load /data/app/~~5fXEwHw0oMrtHYTPZI4X7Q==/com.valvesoftware.l4d2-SJhIYV8rsdCeEI3hYNQb1A==/base.apk!/lib/arm64-v8a/libSDL2.so using class loader ns clns-9 (caller=/data/app/~~5fXEwHw0oMrtHYTPZI4X7Q==/com.valvesoftware.l4d2-SJhIYV8rsdCeEI3hYNQb1A==/base.apk!classes4.dex): ok
+11-24 00:25:58.592 19031 19031 D nativeloader: Load /data/app/~~5fXEwHw0oMrtHYTPZI4X7Q==/com.valvesoftware.l4d2-SJhIYV8rsdCeEI3hYNQb1A==/base.apk!/lib/arm64-v8a/libvulkan_freedreno.so using class loader ns clns-9 (caller=/data/app/~~5fXEwHw0oMrtHYTPZI4X7Q==/com.valvesoftware.l4d2-SJhIYV8rsdCeEI3hYNQb1A==/base.apk!classes4.dex): ok
+11-24 00:25:58.594 19031 19031 D nativeloader: Load /data/app/~~5fXEwHw0oMrtHYTPZI4X7Q==/com.valvesoftware.l4d2-SJhIYV8rsdCeEI3hYNQb1A==/base.apk!/lib/arm64-v8a/libdxvk_d3d9.so using class loader ns clns-9 (caller=/data/app/~~5fXEwHw0oMrtHYTPZI4X7Q==/com.valvesoftware.l4d2-SJhIYV8rsdCeEI3hYNQb1A==/base.apk!classes4.dex): ok
+11-24 00:25:58.611 19031 19031 D nativeloader: Load /data/app/~~5fXEwHw0oMrtHYTPZI4X7Q==/com.valvesoftware.l4d2-SJhIYV8rsdCeEI3hYNQb1A==/base.apk!/lib/arm64-v8a/libmain.so using class loader ns clns-9 (caller=/data/app/~~5fXEwHw0oMrtHYTPZI4X7Q==/com.valvesoftware.l4d2-SJhIYV8rsdCeEI3hYNQb1A==/base.apk!classes4.dex): ok
+11-24 00:25:58.612 19031 19031 I SDL     : SDL native version: 2.30.9, expected: 2.30.9
+11-24 00:25:58.612 19031 19031 V SDL     : nativeSetupJNI()
+11-24 00:25:58.612 19031 19031 V SDL     : AUDIO nativeSetupJNI()
+11-24 00:25:58.612 19031 19031 V SDL     : CONTROLLER nativeSetupJNI()
+11-24 00:25:58.614 19031 19031 W VSPA    : Jni_setThreadSpeed write data pid = 19031, tid = 0, start = 1
+11-24 00:25:58.614 19031 19031 W VSPA    : Jni_setThreadSpeed write data pid = 19031, tid = 0, start = 0
+11-24 00:25:58.614 19031 19031 D AudioSystem: onNewService: media.audio_policy service obtained 0xb4000073d8e98470
+11-24 00:25:58.614 19031 19031 D AudioSystem: getService: IAudioPolicyService retrieved: 0xb4000073d8e98470  cached: 0xb4000073d8e98470
+11-24 00:25:58.615 19031 19031 W AidlConversionCppNdk: aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
+11-24 00:25:58.621 19031 19133 W VSPA    : Jni_setThreadSpeed write data pid = 19031, tid = 19133, start = 1
+11-24 00:25:58.621 19031 19031 W VSPA    : Jni_setThreadSpeed write data pid = 19031, tid = 19133, start = 1
+11-24 00:25:58.621 19031 19031 W VSPA    : Jni_setThreadSpeed write data pid = 19031, tid = 19133, start = 0
+11-24 00:25:58.634 19031 19031 W VSPA    : Jni_setThreadSpeed write data pid = 19031, tid = 0, start = 1
+11-24 00:25:58.635 19031 19031 W VSPA    : Jni_setThreadSpeed write data pid = 19031, tid = 0, start = 0
+11-24 00:25:58.635 19031 19031 W VSPA    : Jni_setThreadSpeed write data pid = 19031, tid = 0, start = 1
+11-24 00:25:58.635 19031 19031 W VSPA    : Jni_setThreadSpeed write data pid = 19031, tid = 0, start = 0
+11-24 00:25:58.645 19031 19031 W vesoftware.l4d2: no hideres.xml
+11-24 00:25:58.645 19031 19031 W vesoftware.l4d2: no hideres.xml
+11-24 00:25:58.645 19031 19031 W vesoftware.l4d2: no hideres.xml
+11-24 00:25:58.645 19031 19031 W vesoftware.l4d2: getRealid '26935303' failed, maps empty. return self
+11-24 00:25:58.649 19031 19031 I L4D2Activity: Device Total RAM: 10.93 GB
+11-24 00:25:58.651 19031 19031 I L4D2Activity: Detected 8 CPU cores.
+11-24 00:25:58.653 19031 19031 I L4D2Activity: cpu7: max freq 3302400 kHz
+11-24 00:25:58.654 19031 19031 I L4D2Activity: cpu5: max freq 2956800 kHz
+11-24 00:25:58.654 19031 19031 I L4D2Activity: cpu3: max freq 3148800 kHz
+11-24 00:25:58.654 19031 19031 I L4D2Activity: cpu1: max freq 2265600 kHz
+11-24 00:25:58.654 19031 19031 I L4D2Activity: cpu6: max freq 2956800 kHz
+11-24 00:25:58.655 19031 19031 I L4D2Activity: cpu4: max freq 3148800 kHz
+11-24 00:25:58.655 19031 19031 I L4D2Activity: cpu2: max freq 3148800 kHz
+11-24 00:25:58.655 19031 19031 I L4D2Activity: cpu0: max freq 2265600 kHz
+11-24 00:25:58.657 19031 19031 V SDL     : onStart()
+11-24 00:25:58.658 19031 19031 V SDL     : onResume()
+11-24 00:25:58.666 19031 19031 I L4D2Activity: Auto-discovered game directory: /sdcard/Left4Dead2
+11-24 00:25:58.678 19031 19031 W libc    : Access denied finding property "persist.vivo.ltw.enabled"
+11-24 00:25:58.682 19031 19031 W vesoftware.l4d2: getRealid '26935303' failed, maps empty. return self
+11-24 00:25:58.686 19031 19031 D InsetsController: Setting requestedVisibleTypes to 1010 (was 1015)
+11-24 00:25:58.692 19031 19031 W VSPA    : Jni_setThreadSpeed write data pid = 19031, tid = 0, start = 1
+11-24 00:25:58.693 19031 19031 W VSPA    : Jni_setThreadSpeed write data pid = 19031, tid = 0, start = 0
+11-24 00:25:58.696 19031 19031 D InsetsController: Setting requestedVisibleTypes to 1015 (was 1010)
+11-24 00:25:58.699 19031 19031 D VRI[L4D2Activity]: WindowInsets changed: 2293x1080 statusBars:[0,118,0,0] mandatorySystemGestures:[0,118,0,54] 
+11-24 00:25:58.700 19031 19031 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ViewRootImpl$$ExternalSyntheticLambda14@ec8f441
+11-24 00:25:58.706 19031 19031 D ViewRootImpl: AppSizeAfterRelayout, size: Point(2293, 1080), rotation: ROTATION_90
+11-24 00:25:58.708 19031 19031 I Surface : Creating surface for consumer unnamed-19031-0 with slotExpansion=1 for 64 slots
+11-24 00:25:58.709 19031 19031 I Surface : Creating surface for consumer VRI[L4D2Activity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+11-24 00:25:58.713 19031 19031 I Surface : Creating surface for consumer unnamed-19031-1 with slotExpansion=1 for 64 slots
+11-24 00:25:58.720 19031 19031 I Surface : Creating surface for consumer af0af28 SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#1(BLAST Consumer)1 with slotExpansion=1 for 64 slots
+11-24 00:25:58.721 19031 19031 V SDL     : surfaceCreated()
+11-24 00:25:58.721 19031 19031 V SDL     : surfaceChanged()
+11-24 00:25:58.721 19031 19031 V SDL     : Window size: 2293x1080
+11-24 00:25:58.721 19031 19031 V SDL     : Device size: 2400x1080
+11-24 00:25:58.725 19031 19031 W VSPA    : Jni_setThreadSpeed write data pid = 19031, tid = 0, start = 1
+11-24 00:25:58.727 19031 19161 V SDL     : Running main function SDL_main from library /data/app/~~5fXEwHw0oMrtHYTPZI4X7Q==/com.valvesoftware.l4d2-SJhIYV8rsdCeEI3hYNQb1A==/lib/arm64/libmain.so
+11-24 00:25:58.727 19031 19161 V SDL     : nativeRunMain()
+11-24 00:25:58.742 19031 19161 I L4D2-Native: [*] Working directory switched to: /sdcard/Left4Dead2
+11-24 00:25:58.743 19031 19031 W VSPA    : Jni_setThreadSpeed write data pid = 19031, tid = 0, start = 0
+11-24 00:25:58.746 19031 19078 I vesoftware.l4d2: [LayerV4l2StateWatcher] init, enabled=0
+11-24 00:25:58.751 19031 19161 I L4D2-Native: font_gdi: scanning fonts directory /sdcard/Left4Dead2/platform/vgui/fonts
+11-24 00:25:58.761 19031 19161 I L4D2-Native: font_gdi: loaded TTF 'Trebuchet MS' (family 'Trebuchet MS') from /sdcard/Left4Dead2/platform/vgui/fonts/trebuc.ttf (134108 bytes)
+11-24 00:25:58.764 19031 19078 D HWUI    : /com.valvesoftware.l4d2: shader [3d295535890dd1d8cd2e5b52fcde284a] cache miss duration in 14 ms
+11-24 00:25:58.768 19031 19078 D HWUI    : /com.valvesoftware.l4d2: shader [a3c114e8e12c8d1fd66ca538ad4a5aad] cache miss duration in 3 ms
+11-24 00:25:58.772 19031 19078 D HWUI    : /com.valvesoftware.l4d2: shader [959d8cf498aaaf42e8d8c909cca36afb] cache miss duration in 3 ms
+11-24 00:25:58.773 19031 19078 E MEMCWrapper: MEMC_POST_PROCESSING_ENABLE_PROPERTY false.
+11-24 00:25:58.773 19031 19078 E LayerState: Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+11-24 00:25:58.859 19031 19031 I L4D2Activity: Using saved game directory: /sdcard/Left4Dead2
+11-24 00:25:58.861 19031 19031 V SDL     : onWindowFocusChanged(): true
+11-24 00:25:58.861 19031 19031 V ImeFocusController: onWindowFocus: org.libsdl.app.SDLSurface{af0af28 VFE...... .F...... 0,0-2293,1080} softInputMode=STATE_UNSPECIFIED|ADJUST_PAN|IS_FORWARD_NAVIGATION
+11-24 00:25:58.965 19031 19031 I ImeTracker: com.valvesoftware.l4d2:59b89218: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-24 00:25:59.083 19031 19161 I L4D2-Native: font_gdi: loaded TTF 'Arial' (family 'Arial') from /sdcard/Left4Dead2/platform/vgui/fonts/arial.ttf (367112 bytes)
+11-24 00:25:59.089 19031 19161 I L4D2-Native: font_gdi: loaded TTF 'Arial Bold' (family 'Arial') from /sdcard/Left4Dead2/platform/vgui/fonts/arialbd.ttf (352224 bytes)
+11-24 00:25:59.097 19031 19161 I L4D2-Native: font_gdi: loaded TTF 'Arial Narrow' (family 'Arial Narrow') from /sdcard/Left4Dead2/platform/vgui/fonts/arialn.ttf (134188 bytes)
+11-24 00:25:59.118 19031 19161 I L4D2-Native: font_gdi: loaded TTF 'Tahoma' (family 'Tahoma') from /sdcard/Left4Dead2/platform/vgui/fonts/tahoma.ttf (383140 bytes)
+11-24 00:25:59.126 19031 19161 I L4D2-Native: font_gdi: loaded TTF 'Verdana' (family 'Verdana') from /sdcard/Left4Dead2/platform/vgui/fonts/verdana.ttf (171792 bytes)
+11-24 00:25:59.138 19031 19161 I L4D2-Native: font_gdi: loaded TTF 'Marlett' (family 'Marlett') from /sdcard/Left4Dead2/platform/vgui/fonts/marlett.ttf (24124 bytes)
+11-24 00:25:59.140 19031 19161 I L4D2-Native: font_gdi: loaded TTF 'Lucida Console' (family 'Lucida Console') from /sdcard/Left4Dead2/platform/vgui/fonts/lucon.ttf (115068 bytes)
+11-24 00:25:59.148 19031 19161 I L4D2-Native: font_gdi: loaded TTF 'Courier New' (family 'Courier New') from /sdcard/Left4Dead2/platform/vgui/fonts/cour.ttf (303296 bytes)
+11-24 00:25:59.152 19031 19161 I L4D2-Native: font_gdi: loaded TTF 'Times New Roman' (family 'Times New Roman') from /sdcard/Left4Dead2/platform/vgui/fonts/times.ttf (409280 bytes)
+11-24 00:25:59.171 19031 19161 I L4D2-Native: font_gdi: loaded TTF 'Arial Unicode MS' (family 'Arial Unicode MS') from /sdcard/Left4Dead2/platform/vgui/fonts/xarialuni.ttf (6608540 bytes)
+11-24 00:25:59.171 19031 19161 I L4D2-Native: font_gdi: initialized with 11 TTF fonts
+11-24 00:25:59.182 19031 19161 I L4D2-Native: [*] Initialized CommandLine: "C:\Left4Dead2\left4dead2.exe" -game left4dead2 -steam -novid -condebug
+11-24 00:25:59.182 19031 19161 I L4D2-Native: dsound: initialized and registered DirectSound shims
+11-24 00:25:59.201 19031 19161 D AudioManager: getDevices, flags = 1
+11-24 00:25:59.201 19031 19161 I SDL/APP : Adding input device with name 19
+11-24 00:25:59.201 19031 19161 I SDL/APP : Adding input device with name 23
+11-24 00:25:59.201 19031 19161 I SDL/APP : Adding input device with name 20
+11-24 00:25:59.201 19031 19161 I SDL/APP : Adding input device with name 30
+11-24 00:25:59.201 19031 19161 I SDL/APP : Adding input device with name 21
+11-24 00:25:59.201 19031 19161 D AudioManager: getDevices, flags = 2
+11-24 00:25:59.201 19031 19161 I SDL/APP : Adding output device with name 2
+11-24 00:25:59.201 19031 19161 I SDL/APP : Adding output device with name 3
+11-24 00:25:59.201 19031 19161 I SDL/APP : Adding output device with name 10
+11-24 00:25:59.202 19031 19161 V hidapi  : initialize(true, false)
+11-24 00:25:59.210 19031 19031 D ViewRootImpl: AppSizeAfterRelayout, size: Point(2400, 1080), rotation: ROTATION_90
+11-24 00:25:59.211 19031 19031 D VRI[L4D2Activity]: WindowInsets changed: 2400x1080 
+11-24 00:25:59.220 19031 19078 D HWUI    : /com.valvesoftware.l4d2: shader [3a99edbf855820c2b733c588f1bf3fc7] cache miss duration in 4 ms
+11-24 00:25:59.228 19031 19078 E LayerState: Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+11-24 00:25:59.247 19031 19217 I HWUI    : Using FreeType backend (prop=Auto)
+11-24 00:25:59.267 19031 19161 D vulkan  : searching for layers in '/data/app/~~5fXEwHw0oMrtHYTPZI4X7Q==/com.valvesoftware.l4d2-SJhIYV8rsdCeEI3hYNQb1A==/lib/arm64'
+11-24 00:25:59.267 19031 19161 D vulkan  : searching for layers in '/data/app/~~5fXEwHw0oMrtHYTPZI4X7Q==/com.valvesoftware.l4d2-SJhIYV8rsdCeEI3hYNQb1A==/base.apk!/lib/arm64-v8a'
+11-24 00:25:59.267 19031 19161 V SDL     : setOrientation() requestedOrientation=6 width=2400 height=1080 resizable=false hint=
+11-24 00:25:59.269 19031 19031 D InsetsController: Setting requestedVisibleTypes to 752 (was 1015)
+11-24 00:25:59.272 19031 19031 D VRI[L4D2Activity]: WindowInsets changed: statusBars:null 
+11-24 00:25:59.274 19031 19031 V SDL     : surfaceChanged()
+11-24 00:25:59.274 19031 19031 V SDL     : Window size: 2400x1080
+11-24 00:25:59.274 19031 19031 V SDL     : Device size: 2400x1080
+11-24 00:25:59.274 19031 19161 I L4D2-Native: platform: window 2400x1080
+11-24 00:25:59.278 19031 19161 I L4D2-Native: touch: loaded custom button layout
+11-24 00:25:59.281 19031 19161 I L4D2-Native: guest threads on the fast cores: 2 3 4 7 (3148800 kHz; save/allcores.txt uses all)
+11-24 00:25:59.281 19031 19161 I L4D2-Native: thread slot 0 taken (tid 260)
+11-24 00:25:59.281 19031 19161 I L4D2-Native: [*] Main thread TEB at 0x18000000, ESP at 0x103FFFC0
+11-24 00:25:59.281 19031 19161 I L4D2-Native: [*] Loading and relocating all 17 PE modules...
+11-24 00:25:59.284 19031 19161 I L4D2-Native: [LOADER] Loaded bin/tier0.dll at 0x01000000 (entry 0x010207EB, image 0x0007C000)
+11-24 00:25:59.286 19031 19161 I L4D2-Native: [LOADER] Loaded bin/vstdlib.dll at 0x01100000 (entry 0x01112EF4, image 0x0009A000)
+11-24 00:25:59.300 19031 19161 I L4D2-Native: [LOADER] Loaded bin/engine.dll at 0x01200000 (entry 0x01515C88, image 0x0073F000)
+11-24 00:25:59.303 19031 19161 I L4D2-Native: [LOADER] Loaded bin/filesystem_stdio.dll at 0x01A00000 (entry 0x01A343A7, image 0x0005E000)
+11-24 00:25:59.308 19031 19161 I L4D2-Native: [LOADER] Loaded bin/materialsystem.dll at 0x01B00000 (entry 0x01B85389, image 0x0013D000)
+11-24 00:25:59.316 19031 19161 I L4D2-Native: [LOADER] Loaded bin/shaderapidx9.dll at 0x01D00000 (entry 0x01D617E0, image 0x000FF000)
+11-24 00:25:59.324 19031 19161 I L4D2-Native: [LOADER] Loaded bin/vphysics.dll at 0x01F00000 (entry 0x02037CC1, image 0x001B5000)
+11-24 00:25:59.327 19031 19180 E LayerState: Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+11-24 00:25:59.327 19031 19161 I L4D2-Native: [LOADER] Loaded bin/studiorender.dll at 0x02100000 (entry 0x0216F745, image 0x00453000)
+11-24 00:25:59.329 19031 19180 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-24 00:25:59.329 19031 19161 I L4D2-Native: [LOADER] Loaded bin/soundemittersystem.dll at 0x02600000 (entry 0x026102C6, image 0x0002A000)
+11-24 00:25:59.331 19031 19161 I L4D2-Native: [LOADER] Loaded bin/datacache.dll at 0x02700000 (entry 0x0271D5DB, image 0x00049000)
+11-24 00:25:59.335 19031 19161 I L4D2-Native: [LOADER] Loaded bin/vgui2.dll at 0x02800000 (entry 0x0282BD46, image 0x00064000)
+11-24 00:25:59.340 19031 19161 I L4D2-Native: [LOADER] Loaded bin/vguimatsurface.dll at 0x02900000 (entry 0x029A2B0B, image 0x00172000)
+11-24 00:25:59.343 19031 19161 I L4D2-Native: [LOADER] Loaded left4dead2/bin/matchmaking.dll at 0x02B00000 (entry 0x02B3A42B, image 0x0008A000)
+11-24 00:25:59.348 19031 19161 I L4D2-Native: [LOADER] Loaded bin/serverbrowser.dll at 0x02C00000 (entry 0x02C7E0D7, image 0x000F6000)
+11-24 00:25:59.366 19031 19161 I L4D2-Native: [LOADER] Loaded left4dead2/bin/client.dll at 0x02D00000 (entry 0x0318305B, image 0x00963000)
+11-24 00:25:59.383 19031 19161 I L4D2-Native: [LOADER] Loaded left4dead2/bin/server.dll at 0x03700000 (entry 0x03C606DE, image 0x00982000)
+11-24 00:25:59.385 19031 19161 I L4D2-Native: [LOADER] Loaded bin/launcher.dll at 0x00E00000 (entry 0x00E11D7A, image 0x00030000)
+11-24 00:25:59.387 19031 19161 I L4D2-Native: [LOADER] Loaded bin/inputsystem.dll at 0x00E40000 (entry 0x00E49070, image 0x00028000)
+11-24 00:25:59.389 19031 19161 I L4D2-Native: [SHIM] Import GDI32!SetDIBits has no shim registered yet
+11-24 00:25:59.389 19031 19161 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamSetFormat has no shim registered yet
+11-24 00:25:59.389 19031 19161 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileExit has no shim registered yet
+11-24 00:25:59.389 19031 19161 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileInit has no shim registered yet
+11-24 00:25:59.389 19031 19161 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamGetFrame has no shim registered yet
+11-24 00:25:59.389 19031 19161 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileInfoA has no shim registered yet
+11-24 00:25:59.389 19031 19161 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamLength has no shim registered yet
+11-24 00:25:59.389 19031 19161 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileOpenA has no shim registered yet
+11-24 00:25:59.389 19031 19161 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamGetFrameClose has no shim registered yet
+11-24 00:25:59.389 19031 19161 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileGetStream has no shim registered yet
+11-24 00:25:59.389 19031 19161 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamStart has no shim registered yet
+11-24 00:25:59.389 19031 19161 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamGetFrameOpen has no shim registered yet
+11-24 00:25:59.389 19031 19161 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamWrite has no shim registered yet
+11-24 00:25:59.389 19031 19161 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileCreateStreamA has no shim registered yet
+11-24 00:25:59.389 19031 19161 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileRelease has no shim registered yet
+11-24 00:25:59.389 19031 19161 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamRelease has no shim registered yet
+11-24 00:25:59.389 19031 19161 I L4D2-Native: [SHIM] Import AVIFIL32!AVIMakeCompressedStream has no shim registered yet
+11-24 00:25:59.389 19031 19161 I L4D2-Native: [SHIM] Import AVIFIL32!AVISaveOptions has no shim registered yet
+11-24 00:25:59.389 19031 19161 I L4D2-Native: [LOADER] Loaded bin/valve_avi.dll at 0x00E80000 (entry 0x00E8A8B5, image 0x00023000)
+11-24 00:25:59.391 19031 19161 I L4D2-Native: [LOADER] Loaded bin/unicode.dll at 0x00EC0000 (entry 0x00EC1C56, image 0x00013000)
+11-24 00:25:59.516 19031 19161 I L4D2-Native: [LOADER] Loaded bin/scenefilecache.dll at 0x00F00000 (entry 0x00F03D7E, image 0x00018000)
+11-24 00:25:59.528 19031 19235 D InsetsAnimationCtrlImpl: notify control request finished for types: 3
+11-24 00:25:59.529 19031 19235 I ANDR-VIVO-PERF: vivo inside perf_lock_rel of client
+11-24 00:25:59.530 19031 19235 W InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=false, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.valvesoftware.l4d2
+11-24 00:25:59.530 19031 19161 I L4D2-Native: [SHIM] Import KERNEL32!WinExec has no shim registered yet
+11-24 00:25:59.531 19031 19161 I L4D2-Native: [LOADER] Loaded bin/vscript.dll at 0x00F30000 (entry 0x00F74891, image 0x00088000)
+11-24 00:25:59.536 19031 19161 I L4D2-Native: [LOADER] Loaded bin/stdshader_dx9.dll at 0x01E00000 (entry 0x01E4DD90, image 0x000BA000)
+11-24 00:25:59.547 19031 19078 E LayerState: Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+11-24 00:25:59.548 19031 19161 I L4D2-Native: [SHIM] Import SHELL32!ShellExecuteExA has no shim registered yet
+11-24 00:25:59.549 19031 19161 I L4D2-Native: [LOADER] Loaded bin/gameui.dll at 0x04100000 (entry 0x0423E401, image 0x00263000)
+11-24 00:25:59.551 19031 19161 I L4D2-Native: [LOADER] Loaded left4dead2.exe at 0x00400000 (entry 0x00401841, image 0x0005E000)
+11-24 00:25:59.551 19031 19161 I L4D2-Native: [LOADER] Initializing bin/tier0.dll (base 0x01000000, entry 0x010207EB)...
+11-24 00:25:59.552 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsAlloc) = 00000000
+11-24 00:25:59.552 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsGetValue) = 00000000
+11-24 00:25:59.552 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsSetValue) = 00000000
+11-24 00:25:59.552 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsFree) = 00000000
+11-24 00:25:59.552 19031 19161 I L4D2-Native: VirtualAlloc(00000000, 83886080, 1000) = 60000000
+11-24 00:25:59.552 19031 19161 D L4D2-Native: LoadLibrary(Kernel32.dll)
+11-24 00:25:59.552 19031 19161 I L4D2-Native: [CONSOLE] CDynamicFunction: Loading library 'Kernel32.dll' (00001004)
+11-24 00:25:59.552 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, TryEnterCriticalSection) = ff000830
+11-24 00:25:59.552 19031 19161 I L4D2-Native: [CONSOLE] CDynamicFunction: Lookup of 'TryEnterCriticalSection' in 'Kernel32.dll': FF000830
+11-24 00:25:59.555 19031 19161 D L4D2-Native: CreateFileA \\.\GDPERF -> save//./GDPERF fd=-1
+11-24 00:25:59.555 19031 19161 I L4D2-Native: CreateFileA failed: \\.\GDPERF (save//./GDPERF)
+11-24 00:25:59.555 19031 19161 D L4D2-Native: LoadLibrary(psapi.dll)
+11-24 00:25:59.555 19031 19161 I L4D2-Native: [CONSOLE] CDynamicFunction: Loading library 'psapi.dll' (00001008)
+11-24 00:25:59.555 19031 19161 D L4D2-Native: GetProcAddress(psapi.dll, GetProcessMemoryInfo) = 00000000
+11-24 00:25:59.555 19031 19161 I L4D2-Native: [CONSOLE] CDynamicFunction: Lookup of 'GetProcessMemoryInfo' in 'psapi.dll': 00000000
+11-24 00:25:59.555 19031 19161 D L4D2-Native: LoadLibrary(Advapi32.dll)
+11-24 00:25:59.555 19031 19161 D L4D2-Native: GetProcAddress(Advapi32.dll, EventRegister) = 00000000
+11-24 00:25:59.555 19031 19161 D L4D2-Native: GetProcAddress(Advapi32.dll, EventWrite) = 00000000
+11-24 00:25:59.555 19031 19161 D L4D2-Native: GetProcAddress(Advapi32.dll, EventUnregister) = 00000000
+11-24 00:25:59.586 19031 19161 D L4D2-Native: GetProcAddress(kernel32, VerifyVersionInfoA) = ff000834
+11-24 00:25:59.586 19031 19161 D L4D2-Native: GetProcAddress(kernel32, VerSetConditionMask) = ff000838
+11-24 00:25:59.586 19031 19161 D L4D2-Native: GetProcAddress(kernel32, GetLogicalProcessorInformation) = 00000000
+11-24 00:25:59.588 19031 19161 I L4D2-Native: VirtualAlloc(00000000, 37814272, 3000) = 65010000
+11-24 00:25:59.588 19031 19161 I L4D2-Native: [LOADER] Initialized bin/tier0.dll (ret 1, ebp 0x00000000)
+11-24 00:25:59.588 19031 19161 I L4D2-Native: [LOADER] Initializing bin/vstdlib.dll (base 0x01100000, entry 0x01112EF4)...
+11-24 00:25:59.588 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsAlloc) = 00000000
+11-24 00:25:59.588 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsGetValue) = 00000000
+11-24 00:25:59.588 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsSetValue) = 00000000
+11-24 00:25:59.588 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsFree) = 00000000
+11-24 00:25:59.588 19031 19161 I L4D2-Native: VirtualAlloc(00000000, 4194304, 2000) = 67420000
+11-24 00:25:59.588 19031 19161 I L4D2-Native: [LOADER] Initialized bin/vstdlib.dll (ret 1, ebp 0x00000000)
+11-24 00:25:59.588 19031 19161 I L4D2-Native: [LOADER] Initializing bin/engine.dll (base 0x01200000, entry 0x01515C88)...
+11-24 00:25:59.588 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsAlloc) = 00000000
+11-24 00:25:59.588 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsGetValue) = 00000000
+11-24 00:25:59.588 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsSetValue) = 00000000
+11-24 00:25:59.588 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsFree) = 00000000
+11-24 00:25:59.592 19031 19161 I L4D2-Native: [LOADER] Initialized bin/engine.dll (ret 1, ebp 0x00000000)
+11-24 00:25:59.592 19031 19161 I L4D2-Native: [LOADER] Initializing bin/filesystem_stdio.dll (base 0x01A00000, entry 0x01A343A7)...
+11-24 00:25:59.592 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsAlloc) = 00000000
+11-24 00:25:59.592 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsGetValue) = 00000000
+11-24 00:25:59.592 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsSetValue) = 00000000
+11-24 00:25:59.592 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsFree) = 00000000
+11-24 00:25:59.593 19031 19161 I L4D2-Native: [LOADER] Initialized bin/filesystem_stdio.dll (ret 1, ebp 0x00000000)
+11-24 00:25:59.593 19031 19161 I L4D2-Native: [LOADER] Initializing bin/materialsystem.dll (base 0x01B00000, entry 0x01B85389)...
+11-24 00:25:59.593 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsAlloc) = 00000000
+11-24 00:25:59.593 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsGetValue) = 00000000
+11-24 00:25:59.593 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsSetValue) = 00000000
+11-24 00:25:59.593 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsFree) = 00000000
+11-24 00:25:59.594 19031 19161 I L4D2-Native: VirtualAlloc(00000000, 8388608, 2000) = 67dd0000
+11-24 00:25:59.594 19031 19161 I L4D2-Native: VirtualAlloc(00000000, 8388608, 2000) = 685d0000
+11-24 00:25:59.594 19031 19161 I L4D2-Native: [LOADER] Initialized bin/materialsystem.dll (ret 1, ebp 0x00000000)
+11-24 00:25:59.594 19031 19161 I L4D2-Native: [LOADER] Initializing bin/shaderapidx9.dll (base 0x01D00000, entry 0x01D617E0)...
+11-24 00:25:59.594 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsAlloc) = 00000000
+11-24 00:25:59.594 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsGetValue) = 00000000
+11-24 00:25:59.594 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsSetValue) = 00000000
+11-24 00:25:59.594 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsFree) = 00000000
+11-24 00:25:59.595 19031 19161 I L4D2-Native: [LOADER] Initialized bin/shaderapidx9.dll (ret 1, ebp 0x00000000)
+11-24 00:25:59.595 19031 19161 I L4D2-Native: [LOADER] Initializing bin/vphysics.dll (base 0x01F00000, entry 0x02037CC1)...
+11-24 00:25:59.595 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsAlloc) = 00000000
+11-24 00:25:59.595 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsGetValue) = 00000000
+11-24 00:25:59.595 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsSetValue) = 00000000
+11-24 00:25:59.595 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsFree) = 00000000
+11-24 00:25:59.597 19031 19161 I L4D2-Native: [LOADER] Initialized bin/vphysics.dll (ret 1, ebp 0x00000000)
+11-24 00:25:59.597 19031 19161 I L4D2-Native: [LOADER] Initializing bin/studiorender.dll (base 0x02100000, entry 0x0216F745)...
+11-24 00:25:59.597 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsAlloc) = 00000000
+11-24 00:25:59.597 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsGetValue) = 00000000
+11-24 00:25:59.597 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsSetValue) = 00000000
+11-24 00:25:59.597 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsFree) = 00000000
+11-24 00:25:59.597 19031 19161 I L4D2-Native: [LOADER] Initialized bin/studiorender.dll (ret 1, ebp 0x00000000)
+11-24 00:25:59.597 19031 19161 I L4D2-Native: [LOADER] Initializing bin/soundemittersystem.dll (base 0x02600000, entry 0x026102C6)...
+11-24 00:25:59.597 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsAlloc) = 00000000
+11-24 00:25:59.597 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsGetValue) = 00000000
+11-24 00:25:59.597 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsSetValue) = 00000000
+11-24 00:25:59.597 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsFree) = 00000000
+11-24 00:25:59.597 19031 19161 I L4D2-Native: [LOADER] Initialized bin/soundemittersystem.dll (ret 1, ebp 0x00000000)
+11-24 00:25:59.597 19031 19161 I L4D2-Native: [LOADER] Initializing bin/datacache.dll (base 0x02700000, entry 0x0271D5DB)...
+11-24 00:25:59.598 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsAlloc) = 00000000
+11-24 00:25:59.598 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsGetValue) = 00000000
+11-24 00:25:59.598 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsSetValue) = 00000000
+11-24 00:25:59.598 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsFree) = 00000000
+11-24 00:25:59.598 19031 19161 I L4D2-Native: [LOADER] Initialized bin/datacache.dll (ret 1, ebp 0x00000000)
+11-24 00:25:59.598 19031 19161 I L4D2-Native: [LOADER] Initializing bin/vgui2.dll (base 0x02800000, entry 0x0282BD46)...
+11-24 00:25:59.598 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsAlloc) = 00000000
+11-24 00:25:59.598 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsGetValue) = 00000000
+11-24 00:25:59.598 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsSetValue) = 00000000
+11-24 00:25:59.598 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsFree) = 00000000
+11-24 00:25:59.598 19031 19161 I L4D2-Native: RegisterClassA wndproc=02812540
+11-24 00:25:59.598 19031 19161 I L4D2-Native: RegisterWindowMessageA 'ShutdownValvePlatform' -> 0xC001
+11-24 00:25:59.598 19031 19161 I L4D2-Native: [LOADER] Initialized bin/vgui2.dll (ret 1, ebp 0x00000000)
+11-24 00:25:59.598 19031 19161 I L4D2-Native: [LOADER] Initializing bin/vguimatsurface.dll (base 0x02900000, entry 0x029A2B0B)...
+11-24 00:25:59.598 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsAlloc) = 00000000
+11-24 00:25:59.598 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsGetValue) = 00000000
+11-24 00:25:59.598 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsSetValue) = 00000000
+11-24 00:25:59.598 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsFree) = 00000000
+11-24 00:25:59.599 19031 19161 I L4D2-Native: [LOADER] Initialized bin/vguimatsurface.dll (ret 1, ebp 0x00000000)
+11-24 00:25:59.599 19031 19161 I L4D2-Native: [LOADER] Initializing left4dead2/bin/matchmaking.dll (base 0x02B00000, entry 0x02B3A42B)...
+11-24 00:25:59.599 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsAlloc) = 00000000
+11-24 00:25:59.599 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsGetValue) = 00000000
+11-24 00:25:59.599 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsSetValue) = 00000000
+11-24 00:25:59.599 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsFree) = 00000000
+11-24 00:25:59.600 19031 19161 I L4D2-Native: [LOADER] Initialized left4dead2/bin/matchmaking.dll (ret 1, ebp 0x00000000)
+11-24 00:25:59.600 19031 19161 I L4D2-Native: [LOADER] Initializing bin/serverbrowser.dll (base 0x02C00000, entry 0x02C7E0D7)...
+11-24 00:25:59.600 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsAlloc) = 00000000
+11-24 00:25:59.600 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsGetValue) = 00000000
+11-24 00:25:59.600 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsSetValue) = 00000000
+11-24 00:25:59.600 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsFree) = 00000000
+11-24 00:25:59.600 19031 19161 I L4D2-Native: [LOADER] Initialized bin/serverbrowser.dll (ret 1, ebp 0x00000000)
+11-24 00:25:59.600 19031 19161 I L4D2-Native: [LOADER] Initializing left4dead2/bin/client.dll (base 0x02D00000, entry 0x0318305B)...
+11-24 00:25:59.600 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsAlloc) = 00000000
+11-24 00:25:59.600 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsGetValue) = 00000000
+11-24 00:25:59.600 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsSetValue) = 00000000
+11-24 00:25:59.600 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsFree) = 00000000
+11-24 00:25:59.607 19031 19161 I L4D2-Native: VirtualAlloc(00000000, 15794176, 103000) = 68f60000
+11-24 00:25:59.614 19031 19161 I L4D2-Native: [LOADER] Initialized left4dead2/bin/client.dll (ret 1, ebp 0x00000000)
+11-24 00:25:59.615 19031 19161 I L4D2-Native: [LOADER] Initializing left4dead2/bin/server.dll (base 0x03700000, entry 0x03C606DE)...
+11-24 00:25:59.615 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsAlloc) = 00000000
+11-24 00:25:59.615 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsGetValue) = 00000000
+11-24 00:25:59.615 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsSetValue) = 00000000
+11-24 00:25:59.615 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsFree) = 00000000
+11-24 00:25:59.624 19031 19161 I L4D2-Native: [LOADER] Initialized left4dead2/bin/server.dll (ret 1, ebp 0x00000000)
+11-24 00:25:59.624 19031 19161 I L4D2-Native: [LOADER] Initializing bin/launcher.dll (base 0x00E00000, entry 0x00E11D7A)...
+11-24 00:25:59.625 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsAlloc) = 00000000
+11-24 00:25:59.625 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsGetValue) = 00000000
+11-24 00:25:59.625 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsSetValue) = 00000000
+11-24 00:25:59.625 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsFree) = 00000000
+11-24 00:25:59.625 19031 19161 I L4D2-Native: [LOADER] Initialized bin/launcher.dll (ret 1, ebp 0x00000000)
+11-24 00:25:59.625 19031 19161 I L4D2-Native: [LOADER] Initializing bin/inputsystem.dll (base 0x00E40000, entry 0x00E49070)...
+11-24 00:25:59.625 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsAlloc) = 00000000
+11-24 00:25:59.625 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsGetValue) = 00000000
+11-24 00:25:59.625 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsSetValue) = 00000000
+11-24 00:25:59.625 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsFree) = 00000000
+11-24 00:25:59.625 19031 19161 I L4D2-Native: [LOADER] Initialized bin/inputsystem.dll (ret 1, ebp 0x00000000)
+11-24 00:25:59.625 19031 19161 I L4D2-Native: [LOADER] Initializing bin/valve_avi.dll (base 0x00E80000, entry 0x00E8A8B5)...
+11-24 00:25:59.625 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsAlloc) = 00000000
+11-24 00:25:59.625 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsGetValue) = 00000000
+11-24 00:25:59.625 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsSetValue) = 00000000
+11-24 00:25:59.625 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsFree) = 00000000
+11-24 00:25:59.625 19031 19161 I L4D2-Native: [LOADER] Initialized bin/valve_avi.dll (ret 1, ebp 0x00000000)
+11-24 00:25:59.625 19031 19161 I L4D2-Native: [LOADER] Initializing bin/unicode.dll (base 0x00EC0000, entry 0x00EC1C56)...
+11-24 00:25:59.625 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsAlloc) = 00000000
+11-24 00:25:59.625 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsGetValue) = 00000000
+11-24 00:25:59.625 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsSetValue) = 00000000
+11-24 00:25:59.625 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsFree) = 00000000
+11-24 00:25:59.625 19031 19161 I L4D2-Native: [LOADER] Initialized bin/unicode.dll (ret 1, ebp 0x00000000)
+11-24 00:25:59.625 19031 19161 I L4D2-Native: [LOADER] Initializing bin/scenefilecache.dll (base 0x00F00000, entry 0x00F03D7E)...
+11-24 00:25:59.626 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsAlloc) = 00000000
+11-24 00:25:59.626 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsGetValue) = 00000000
+11-24 00:25:59.626 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsSetValue) = 00000000
+11-24 00:25:59.626 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsFree) = 00000000
+11-24 00:25:59.626 19031 19161 I L4D2-Native: [LOADER] Initialized bin/scenefilecache.dll (ret 1, ebp 0x00000000)
+11-24 00:25:59.626 19031 19161 I L4D2-Native: [LOADER] Initializing bin/vscript.dll (base 0x00F30000, entry 0x00F74891)...
+11-24 00:25:59.626 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsAlloc) = 00000000
+11-24 00:25:59.626 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsGetValue) = 00000000
+11-24 00:25:59.626 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsSetValue) = 00000000
+11-24 00:25:59.626 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsFree) = 00000000
+11-24 00:25:59.626 19031 19161 I L4D2-Native: [LOADER] Initialized bin/vscript.dll (ret 1, ebp 0x00000000)
+11-24 00:25:59.626 19031 19161 I L4D2-Native: [LOADER] Initializing bin/stdshader_dx9.dll (base 0x01E00000, entry 0x01E4DD90)...
+11-24 00:25:59.626 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsAlloc) = 00000000
+11-24 00:25:59.626 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsGetValue) = 00000000
+11-24 00:25:59.626 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsSetValue) = 00000000
+11-24 00:25:59.626 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsFree) = 00000000
+11-24 00:25:59.628 19031 19161 I L4D2-Native: [LOADER] Initialized bin/stdshader_dx9.dll (ret 1, ebp 0x00000000)
+11-24 00:25:59.628 19031 19161 I L4D2-Native: [LOADER] Initializing bin/gameui.dll (base 0x04100000, entry 0x0423E401)...
+11-24 00:25:59.628 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsAlloc) = 00000000
+11-24 00:25:59.628 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsGetValue) = 00000000
+11-24 00:25:59.628 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsSetValue) = 00000000
+11-24 00:25:59.628 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsFree) = 00000000
+11-24 00:25:59.629 19031 19161 I L4D2-Native: [LOADER] Initialized bin/gameui.dll (ret 1, ebp 0x00000000)
+11-24 00:25:59.629 19031 19161 I L4D2-Native: [*] Booting Left 4 Dead 2 guest entry at 0x00401841...
+11-24 00:25:59.629 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsAlloc) = 00000000
+11-24 00:25:59.629 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsGetValue) = 00000000
+11-24 00:25:59.629 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsSetValue) = 00000000
+11-24 00:25:59.629 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, FlsFree) = 00000000
+11-24 00:25:59.629 19031 19161 I L4D2-Native: LoadLibraryExA C:\Left4Dead2\bin\launcher.dll flags=0x8
+11-24 00:25:59.629 19031 19161 D L4D2-Native: GetProcAddress(launcher.dll, LauncherMain) = 00e05510
+11-24 00:25:59.629 19031 19161 D L4D2-Native: GetProcAddress(KERNEL32.DLL, SetDllDirectoryA) = 00000000
+11-24 00:25:59.629 19031 19161 I L4D2-Native: GetFileAttributesA ok: C:\Left4Dead2\bin\filesystem_stdio.dll -> /sdcard/Left4Dead2/bin/filesystem_stdio.dll
+11-24 00:25:59.637 19031 19161 I L4D2-Native: GetFileAttributesA failed: C:\Left4Dead2\bin\steam.dll -> /sdcard/Left4Dead2/bin/steam.dll
+11-24 00:25:59.640 19031 19161 I L4D2-Native: GetFileAttributesA failed: C:\Left4Dead2\steam.dll -> /sdcard/Left4Dead2/steam.dll
+11-24 00:25:59.642 19031 19161 I L4D2-Native: GetFileAttributesA failed: C:\steam.dll -> save/steam.dll
+11-24 00:25:59.643 19031 19161 I L4D2-Native: GetFileAttributesA failed: .\steam.dll -> /sdcard/Left4Dead2/steam.dll
+11-24 00:25:59.643 19031 19161 I L4D2-Native: [CONSOLE] Can't find steam.dll relative to executable path: C:\Left4Dead2\bin.
+11-24 00:25:59.644 19031 19161 I L4D2-Native: LoadLibraryExA C:\Left4Dead2\bin\filesystem_stdio.dll flags=0x8
+11-24 00:25:59.644 19031 19161 D L4D2-Native: GetProcAddress(filesystem_stdio.dll, BuiltDebug) = 00000000
+11-24 00:25:59.644 19031 19161 D L4D2-Native: GetProcAddress(filesystem_stdio.dll, CreateInterface) = 01a28d40
+11-24 00:25:59.645 19031 19161 I L4D2-Native: CreateThread start=0101face param=20004a60
+11-24 00:25:59.645 19031 19283 I L4D2-Native: thread slot 1 taken (tid 264)
+11-24 00:25:59.645 19031 19161 I L4D2-Native: CreateThread start=0101face param=20004d00
+11-24 00:25:59.645 19031 19284 I L4D2-Native: thread slot 2 taken (tid 268)
+11-24 00:25:59.645 19031 19161 I L4D2-Native: CreateThread start=0101face param=20004fa0
+11-24 00:25:59.645 19031 19285 I L4D2-Native: thread slot 3 taken (tid 272)
+11-24 00:25:59.646 19031 19161 I L4D2-Native: CreateThread start=0101face param=20005240
+11-24 00:25:59.646 19031 19286 I L4D2-Native: thread slot 4 taken (tid 276)
+11-24 00:25:59.647 19031 19161 D L4D2-Native: CreateFileA c:\left4dead2\bin\pak01_dir.vpk -> /sdcard/Left4Dead2/bin/pak01_dir.vpk fd=-1
+11-24 00:25:59.647 19031 19161 I L4D2-Native: CreateFileA failed: c:\left4dead2\bin\pak01_dir.vpk (/sdcard/Left4Dead2/bin/pak01_dir.vpk)
+11-24 00:25:59.647 19031 19161 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\engine.dll flags=0x8
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(engine.dll, BuiltDebug) = 00000000
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(engine.dll, CreateInterface) = 014860a0
+11-24 00:25:59.647 19031 19161 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\inputsystem.dll flags=0x8
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(inputsystem.dll, BuiltDebug) = 00000000
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(inputsystem.dll, CreateInterface) = 00e47ba0
+11-24 00:25:59.647 19031 19161 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\materialsystem.dll flags=0x8
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(materialsystem.dll, BuiltDebug) = 00000000
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(materialsystem.dll, CreateInterface) = 01b751d0
+11-24 00:25:59.647 19031 19161 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\datacache.dll flags=0x8
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(datacache.dll, BuiltDebug) = 00000000
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(datacache.dll, CreateInterface) = 02718d90
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(datacache.dll, CreateInterface) = 02718d90
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(datacache.dll, CreateInterface) = 02718d90
+11-24 00:25:59.647 19031 19161 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\studiorender.dll flags=0x8
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(studiorender.dll, BuiltDebug) = 00000000
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(studiorender.dll, CreateInterface) = 0216d5b0
+11-24 00:25:59.647 19031 19161 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\vphysics.dll flags=0x8
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(vphysics.dll, BuiltDebug) = 00000000
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(vphysics.dll, CreateInterface) = 020335c0
+11-24 00:25:59.647 19031 19161 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\vscript.dll flags=0x8
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(vscript.dll, BuiltDebug) = 00000000
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(vscript.dll, CreateInterface) = 00f715a0
+11-24 00:25:59.647 19031 19161 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\valve_avi.dll flags=0x8
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(valve_avi.dll, BuiltDebug) = 00000000
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(valve_avi.dll, CreateInterface) = 00e87d30
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(valve_avi.dll, CreateInterface) = 00e87d30
+11-24 00:25:59.647 19031 19161 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\vguimatsurface.dll flags=0x8
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(vguimatsurface.dll, BuiltDebug) = 00000000
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(vguimatsurface.dll, CreateInterface) = 02948130
+11-24 00:25:59.647 19031 19161 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\vgui2.dll flags=0x8
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(vgui2.dll, BuiltDebug) = 00000000
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(vgui2.dll, CreateInterface) = 02822430
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(engine.dll, CreateInterface) = 014860a0
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(engine.dll, CreateInterface) = 014860a0
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(vphysics.dll, CreateInterface) = 020335c0
+11-24 00:25:59.647 19031 19161 I L4D2-Native: [CONSOLE] AppFramework : Unable to create system Physics2 Interface v0.5!
+11-24 00:25:59.647 19031 19161 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\vstdlib.dll flags=0x8
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(vstdlib.dll, BuiltDebug) = 00000000
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(vstdlib.dll, CreateInterface) = 01110d30
+11-24 00:25:59.647 19031 19161 I L4D2-Native: [CONSOLE] Using shader api: shaderapidx9
+11-24 00:25:59.647 19031 19161 I L4D2-Native: LoadLibraryExA C:\Left4Dead2\.\bin\shaderapidx9.dll flags=0x8
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(shaderapidx9.dll, BuiltDebug) = 00000000
+11-24 00:25:59.647 19031 19161 D L4D2-Native: GetProcAddress(shaderapidx9.dll, CreateInterface) = 01d569b0
+11-24 00:25:59.648 19031 19161 I L4D2-Native: Direct3DCreate9(32)
+11-24 00:25:59.650 19031 19161 I L4D2-GPU: Kisak_GetVkGetInstanceProcAddr: /dev/kgsl-3d0 detected! Loading bundled Turnip driver (libvulkan_freedreno.so)...
+11-24 00:25:59.650 19031 19161 I L4D2-GPU: Kisak_GetVkGetInstanceProcAddr: Successfully initialized Turnip Freedreno! GetInstanceProcAddr = 0x72ada0e6cc
+11-24 00:25:59.651 19031 19161 I L4D2-Native: [D3D9] DxvkError on first Direct3DCreate9 — clearing Turnip pointer, retrying with system Vulkan
+11-24 00:25:59.653 19031 19161 I L4D2-Native: [D3D9] Direct3DCreate9 failed even with system Vulkan — aborting
+11-24 00:25:59.653 19031 19161 I L4D2-Native: [CONSOLE] Failed to create D3D9!
+11-24 00:25:59.653 19031 19161 I L4D2-Native: [CONSOLE] System (VMaterialSystem080) failed during stage CONNECTION
+11-24 00:25:59.653 19031 19283 I L4D2-Native: ExitThread(0)
+11-24 00:25:59.653 19031 19283 I L4D2-Native: thread slot 1 released
+11-24 00:25:59.653 19031 19284 I L4D2-Native: ExitThread(0)
+11-24 00:25:59.653 19031 19284 I L4D2-Native: thread slot 2 released
+11-24 00:25:59.653 19031 19285 I L4D2-Native: ExitThread(0)
+11-24 00:25:59.653 19031 19285 I L4D2-Native: thread slot 3 released
+11-24 00:25:59.653 19031 19286 I L4D2-Native: ExitThread(0)
+11-24 00:25:59.653 19031 19286 I L4D2-Native: thread slot 4 released
+11-24 00:25:59.654 19031 19161 D L4D2-Native: RegOpenKeyExA Software\Valve\Source
+11-24 00:25:59.654 19031 19161 D L4D2-Native: GetProcAddress(mscoree.dll, CorExitProcess) = 00000000
+11-24 00:25:59.654 19031 19161 I L4D2-Native: ExitProcess(0)

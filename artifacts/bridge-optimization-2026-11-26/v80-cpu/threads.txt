@@ -1,0 +1,14 @@
+Cmdline: /system/bin/simpleperf record --app com.valvesoftware.l4d2 --add-meta-info app_type=debuggable --in-app --tracepoint-events /data/local/tmp/tracepoint_events --out-fd 3 --stop-signal-fd 4 -e cpu-cycles:u -f 500 -g --duration 20
+Arch: arm64
+Event: cpu-cycles:u (type 0, config 0)
+Samples: 13734
+Event count: 49846492990
+
+Overhead  Command                 Tid
+79.42%    SDLThread               20337
+12.76%    dxvk-cs                 20443
+2.62%     dxvk-queue              20442
+2.53%     SDLThread               20461
+0.97%     dxvk-submit             20441
+0.64%     binder:20224_1          20262
+0.53%     com.valvesoftware.l4d2  20224

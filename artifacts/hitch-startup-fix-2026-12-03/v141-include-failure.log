@@ -1,0 +1,111 @@
+Starting a Gradle Daemon, 1 incompatible Daemon could not be reused, use --status for details
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+> Task :app:checkReleaseAarMetadata UP-TO-DATE
+> Task :app:generateReleaseResValues UP-TO-DATE
+> Task :app:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :app:generateReleaseResources UP-TO-DATE
+> Task :app:mergeReleaseResources UP-TO-DATE
+> Task :app:packageReleaseResources UP-TO-DATE
+> Task :app:parseReleaseLocalResources UP-TO-DATE
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease UP-TO-DATE
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:javaPreCompileRelease UP-TO-DATE
+> Task :app:mergeReleaseShaders UP-TO-DATE
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets UP-TO-DATE
+> Task :app:compressReleaseAssets UP-TO-DATE
+> Task :app:checkReleaseDuplicateClasses UP-TO-DATE
+> Task :app:desugarReleaseFileDependencies UP-TO-DATE
+> Task :app:mergeExtDexRelease UP-TO-DATE
+> Task :app:mergeLibDexRelease UP-TO-DATE
+> Task :app:processReleaseManifestForPackage
+
+> Task :app:configureCMakeRelWithDebInfo[arm64-v8a]
+[CXX5304] package.xml parsing problem. unexpected element (uri:"", local:"abis"). Expected elements are <{}vendor>,<{}codename>,<{}base-extension>,<{}abi>,<{}api-level>,<{}extension-level>,<{}tag>
+[CXX5304] package.xml parsing problem. unexpected element (uri:"", local:"abis"). Expected elements are <{}vendor>,<{}codename>,<{}base-extension>,<{}abi>,<{}api-level>,<{}extension-level>,<{}tag>
+[CXX5304] package.xml parsing problem. unexpected element (uri:"", local:"translatedAbis"). Expected elements are <{}vendor>,<{}codename>,<{}base-extension>,<{}abi>,<{}api-level>,<{}extension-level>,<{}tag>
+[CXX5304] package.xml parsing problem. unexpected element (uri:"", local:"translatedAbis"). Expected elements are <{}vendor>,<{}codename>,<{}base-extension>,<{}abi>,<{}api-level>,<{}extension-level>,<{}tag>
+
+> Task :app:processReleaseResources
+
+> Task :app:buildCMakeRelWithDebInfo[arm64-v8a] FAILED
+C/C++: -- GLOB mismatch!
+C/C++: ninja: Entering directory `/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/.cxx/RelWithDebInfo/416q6i38/arm64-v8a'
+C/C++: /home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android31 --sysroot=/home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DANDROID -DL4D2_RECOMP -D__ANDROID__ -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/gen -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/sdlinc -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/sdlinc/SDL2 -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/dxvk_include/native/directx -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/dxvk_include/native/windows -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/dxvk_include/native -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/dxvk_include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -O3 -fno-strict-aliasing -O2 -g -DNDEBUG -fPIC -O3 -fno-strict-aliasing -fwrapv -fsigned-char -fvisibility=hidden -fno-plt -w -fPIC -std=gnu11 -MD -MT CMakeFiles/l4d2_shards.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/gen/serverbrowser_02.c.o -MF CMakeFiles/l4d2_shards.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/gen/serverbrowser_02.c.o.d -o CMakeFiles/l4d2_shards.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/gen/serverbrowser_02.c.o -c /home/xhyn/.gemini/antigravity/scratch/l4d2-android/gen/serverbrowser_02.c
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/gen/serverbrowser_02.c:3620:13: error: use of undeclared identifier 'g_log_level'
+C/C++:  3620 |         if (g_log_level>0 && child>=GUEST_HEAP_BASE && child<GUEST_HEAP_END-32 && !TL32(child))
+C/C++:       |             ^
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/gen/serverbrowser_02.c:3620:62: error: use of undeclared identifier 'GUEST_HEAP_END'
+C/C++:  3620 |         if (g_log_level>0 && child>=GUEST_HEAP_BASE && child<GUEST_HEAP_END-32 && !TL32(child))
+C/C++:       |                                                              ^
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/gen/serverbrowser_02.c:3621:13: error: call to undeclared function 'LOG'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+C/C++:  3621 |             LOG("[BROWSER-DIAG] parent=%08x vt=%08x child1c4=%08x words=%08x,%08x,%08x,%08x flags=%u/%u",esi,TL32(esi),child,TL32(child),TL32(child+4),TL32(child+8),TL32(child+12),TL8(esi+0x341),TL8(esi+0x345));
+C/C++:       |             ^
+C/C++: 3 errors generated.
+
+[Incubating] Problems report is available at: file:///home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:buildCMakeRelWithDebInfo[arm64-v8a]'.
+> com.android.ide.common.process.ProcessException: ninja: Entering directory `/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/.cxx/RelWithDebInfo/416q6i38/arm64-v8a'
+  [0/2] Re-checking globbed directories...
+  [1/2] Re-running CMake...
+  -- Configuring done
+  -- Generating done
+  -- Build files have been written to: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/.cxx/RelWithDebInfo/416q6i38/arm64-v8a
+  [0/2] Re-checking globbed directories...
+  [1/4] Building C object CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/perf.c.o
+  [2/4] Building C object CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/cpu_sampler.c.o
+  [3/4] Building C object CMakeFiles/l4d2_shards.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/gen/serverbrowser_02.c.o
+  FAILED: CMakeFiles/l4d2_shards.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/gen/serverbrowser_02.c.o 
+  /home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android31 --sysroot=/home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DANDROID -DL4D2_RECOMP -D__ANDROID__ -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/gen -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/sdlinc -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/sdlinc/SDL2 -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/dxvk_include/native/directx -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/dxvk_include/native/windows -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/dxvk_include/native -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/dxvk_include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -O3 -fno-strict-aliasing -O2 -g -DNDEBUG -fPIC -O3 -fno-strict-aliasing -fwrapv -fsigned-char -fvisibility=hidden -fno-plt -w -fPIC -std=gnu11 -MD -MT CMakeFiles/l4d2_shards.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/gen/serverbrowser_02.c.o -MF CMakeFiles/l4d2_shards.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/gen/serverbrowser_02.c.o.d -o CMakeFiles/l4d2_shards.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/gen/serverbrowser_02.c.o -c /home/xhyn/.gemini/antigravity/scratch/l4d2-android/gen/serverbrowser_02.c
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/gen/serverbrowser_02.c:3620:13: error: use of undeclared identifier 'g_log_level'
+   3620 |         if (g_log_level>0 && child>=GUEST_HEAP_BASE && child<GUEST_HEAP_END-32 && !TL32(child))
+        |             ^
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/gen/serverbrowser_02.c:3620:62: error: use of undeclared identifier 'GUEST_HEAP_END'
+   3620 |         if (g_log_level>0 && child>=GUEST_HEAP_BASE && child<GUEST_HEAP_END-32 && !TL32(child))
+        |                                                              ^
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/gen/serverbrowser_02.c:3621:13: error: call to undeclared function 'LOG'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+   3621 |             LOG("[BROWSER-DIAG] parent=%08x vt=%08x child1c4=%08x words=%08x,%08x,%08x,%08x flags=%u/%u",esi,TL32(esi),child,TL32(child),TL32(child+4),TL32(child+8),TL32(child+12),TL8(esi+0x341),TL8(esi+0x345));
+        |             ^
+  3 errors generated.
+  ninja: build stopped: subcommand failed.
+  
+  C++ build system [build] failed while executing:
+      /home/xhyn/Android/Sdk/cmake/3.22.1/bin/ninja \
+        -C \
+        /home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/.cxx/RelWithDebInfo/416q6i38/arm64-v8a \
+        file_redirect_hook \
+        gsl_alloc_hook \
+        hook_impl \
+        l4d2_touchpreview \
+        l4d2_vkcheck \
+        l4d2_vulkan \
+        main \
+        main_hook
+    from /home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app
+  -- GLOB mismatch!
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.12/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 12s
+23 actionable tasks: 8 executed, 15 up-to-date

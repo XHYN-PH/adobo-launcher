@@ -1,0 +1,9 @@
+[
+  "clang++",
+  "-g",
+  "-fsanitize=address,undefined",
+  "artifacts/native-device-objects-2026-11-30/sdl-init-diagnostic/sdl-init.cpp",
+  "-lSDL3",
+  "-o",
+  "artifacts/native-device-objects-2026-11-30/sdl-init-diagnostic/sdl-init"
+]

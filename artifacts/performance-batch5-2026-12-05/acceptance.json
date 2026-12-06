@@ -1,0 +1,58 @@
+{
+  "first_pass_items": [
+    21,
+    22,
+    23,
+    25
+  ],
+  "dropped_by_owner": [
+    24
+  ],
+  "next_requires_continuation": 26,
+  "full_implementation_claim": false,
+  "retained_version_code": 158,
+  "apk_sha256": "fd18ba83f936bda08d8ba2ed80d173f3a1cd4fed2572144af41e36bc4bc5e425",
+  "driver_phone_tests": "DD-Turnip only",
+  "baseline_source_files": 308,
+  "expected_changed_source_files": [
+    "PROJECT_HANDOFF.md",
+    "android/app/build.gradle",
+    "docs/BUILD_GUIDE.md",
+    "docs/STABILITY_STATUS.md",
+    "runtime/dispatch.c",
+    "runtime/platform_sdl.c",
+    "runtime/shims/kernel32.c",
+    "runtime/stall_trace.c",
+    "runtime/stall_trace.h",
+    "tools/tests/directory_cache_oom_test.py",
+    "tools/tests/stall_trace_test.c"
+  ],
+  "new_source_files": [
+    "docs/PERFORMANCE_BATCH5.md",
+    "tools/tests/dispatch_lookup_test.py",
+    "tools/tests/memory_event_watch_test.py",
+    "tools/tests/fixtures/file_cache_trim_main.c"
+  ],
+  "shared_sources_preserved": true,
+  "checks": [
+    "package-v158-verification.json",
+    "symbols-v158/package-match.json",
+    "recipe-census.json",
+    "restoration.json",
+    "v158-warm-check/trim-result.json",
+    "v158-warm-check/live-result.json",
+    "v158-warm-check/resume-result.json",
+    "v158-warm-check/resolution-gate.json",
+    "v158-warm-check/settings-menu.json",
+    "v158-warm-check/settings-map.json",
+    "v158-debug-off/result.json"
+  ],
+  "limits": [
+    "No whole-game FPS gain established",
+    "No physical Mali/older Adreno/4GB/full-campaign acceptance",
+    "No additional async I/O or warmup scheduler implemented",
+    "Long resource/field/symbol/model pauses remain"
+  ],
+  "production_settings_restored": true,
+  "game_stopped": true
+}

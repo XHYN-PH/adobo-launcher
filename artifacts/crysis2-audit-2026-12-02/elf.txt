@@ -1,0 +1,103 @@
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          184428952 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         10
+  Size of section headers:           64 (bytes)
+  Number of section headers:         30
+  Section header string table index: 29
+There are 30 section headers, starting at offset 0xafe2998:
+
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0
+  [ 1] .note.android.ident NOTE          0000000000000270 000270 000098 00   A  0   0  4
+  [ 2] .note.gnu.build-id NOTE           0000000000000308 000308 000024 00   A  0   0  4
+  [ 3] .dynsym           DYNSYM          0000000000000330 000330 2d1f38 18   A  7   1  8
+  [ 4] .gnu.version      VERSYM          00000000002d2268 2d2268 03c29a 02   A  3   0  2
+  [ 5] .gnu.version_r    VERNEED         000000000030e504 30e504 000080 00   A  7   3  4
+  [ 6] .gnu.hash         GNU_HASH        000000000030e588 30e588 0d6068 00   A  3   0  8
+  [ 7] .dynstr           STRTAB          00000000003e45f0 3e45f0 2ae017 00   A  0   0  1
+  [ 8] .rela.dyn         RELA            0000000000692608 692608 00bbc8 18   A  3   0  8
+  [ 9] .relr.dyn         ANDROID_RELR    000000000069e1d0 69e1d0 007950 08   A  0   0  8
+  [10] .rela.plt         RELA            00000000006a5b20 6a5b20 001d58 18  AI  3  25  8
+  [11] .rodata           PROGBITS        00000000006a7880 6a7880 2df57c 00 AMSR  0   0 16
+  [12] .gcc_except_table PROGBITS        0000000000986dfc 986dfc 004e68 00   A  0   0  4
+  [13] .eh_frame_hdr     PROGBITS        000000000098bc64 98bc64 0f54c4 00   A  0   0  4
+  [14] .eh_frame         PROGBITS        0000000000a81128 a81128 68bc3c 00   A  0   0  8
+  [15] .text             PROGBITS        000000000110cd70 110cd70 9cf548c 00  AX  0   0 16
+  [16] __lcxx_override   PROGBITS        000000000ae021fc ae021fc 00010c 00  AX  0   0  4
+  [17] .plt              PROGBITS        000000000ae02310 ae02310 0013b0 00  AX  0   0 16
+  [18] .tdata            PROGBITS        000000000ae076c0 ae036c0 000010 00 WAT  0   0  8
+  [19] .tbss             NOBITS          000000000ae076d0 ae036d0 000148 00 WAT  0   0  8
+  [20] .data.rel.ro      PROGBITS        000000000ae076d0 ae036d0 1dc568 00  WA  0   0  8
+  [21] .fini_array       FINI_ARRAY      000000000afe3c38 afdfc38 000010 00  WA  0   0  8
+  [22] .init_array       INIT_ARRAY      000000000afe3c48 afdfc48 000128 00  WA  0   0  8
+  [23] .dynamic          DYNAMIC         000000000afe3d70 afdfd70 000210 10  WA  7   0  8
+  [24] .got              PROGBITS        000000000afe3f80 afdff80 000fb8 00  WA  0   0  8
+  [25] .got.plt          PROGBITS        000000000afe4f38 afe0f38 0009e0 00  WA  0   0  8
+  [26] .relro_padding    NOBITS          000000000afe5918 afe1918 0006e8 00  WA  0   0  1
+  [27] .data             PROGBITS        000000000afe9918 afe1918 000f48 00  WA  0   0  8
+  [28] .bss              NOBITS          000000000afea860 afe2860 454a18 00  WA  0   0 16
+  [29] .shstrtab         STRTAB          0000000000000000 afe2860 000131 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  R (retain), y (purecode), p (processor specific)
+Dynamic section at offset 0xafdfd70 contains 33 entries:
+  Tag                Type              Name/Value
+  0x0000000000000001 (NEEDED)          Shared library: [libandroid.so]
+  0x0000000000000001 (NEEDED)          Shared library: [liblog.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libaaudio.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libdl.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libz.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libm.so]
+  0x0000000000000001 (NEEDED)          Shared library: [libc.so]
+  0x000000000000000e (SONAME)          Library soname: [libcrysis2.so]
+  0x000000000000001e (FLAGS)           BIND_NOW 
+  0x000000006ffffffb (FLAGS_1)         NOW 
+  0x0000000000000007 (RELA)            0x692608
+  0x0000000000000008 (RELASZ)          48072 (bytes)
+  0x0000000000000009 (RELAENT)         24 (bytes)
+  0x000000006fffe000 (ANDROID_RELR)    0x69e1d0
+  0x000000006fffe001 (ANDROID_RELRSZ)  0x7950
+  0x000000006fffe003 (ANDROID_RELRENT) 0x8
+  0x0000000000000017 (JMPREL)          0x6a5b20
+  0x0000000000000002 (PLTRELSZ)        7512 (bytes)
+  0x0000000000000003 (PLTGOT)          0xafe4f38
+  0x0000000000000014 (PLTREL)          RELA
+  0x0000000000000006 (SYMTAB)          0x330
+  0x000000000000000b (SYMENT)          24 (bytes)
+  0x0000000000000005 (STRTAB)          0x3e45f0
+  0x000000000000000a (STRSZ)           2809879 (bytes)
+  0x000000006ffffef5 (GNU_HASH)        0x30e588
+  0x0000000000000019 (INIT_ARRAY)      0xafe3c48
+  0x000000000000001b (INIT_ARRAYSZ)    296 (bytes)
+  0x000000000000001a (FINI_ARRAY)      0xafe3c38
+  0x000000000000001c (FINI_ARRAYSZ)    16 (bytes)
+  0x000000006ffffff0 (VERSYM)          0x2d2268
+  0x000000006ffffffe (VERNEED)         0x30e504
+  0x000000006fffffff (VERNEEDNUM)      3
+  0x0000000000000000 (NULL)            0x0
+Displaying notes found in: .note.android.ident
+  Owner                Data size 	Description
+  Android              0x00000084	NT_ANDROID_TYPE_IDENT
+   description data: 1d 00 00 00 72 32 39 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 31 34 32 30 36 38 36 35 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+
+Displaying notes found in: .note.gnu.build-id
+  Owner                Data size 	Description
+  GNU                  0x00000014	NT_GNU_BUILD_ID (unique build ID bitstring)
+    Build ID: dd345dddc6680e8f5b22f53b410f692f2f3dc4d4

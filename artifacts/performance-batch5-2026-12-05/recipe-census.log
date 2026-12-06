@@ -1,0 +1,69 @@
+{
+  "format_version": 18,
+  "captures": {
+    "v157-cold-check": {
+      "menu": {
+        "sha256": "63f7ccbeb83f5c6324b2efd32a5c9a25995b2cec6f9cbae87e261b1278240756",
+        "bytes": 938,
+        "record_counts": {
+          "0": 5
+        },
+        "unique_records": 5,
+        "ignored_incomplete_final_append_bytes": 0,
+        "complete_record_checksums_valid": true
+      },
+      "map": {
+        "sha256": "41ac4ac6a5fd5ad486b400234bdc6734393c0393cb3c8799482ca0c2126d546e",
+        "bytes": 37926,
+        "record_counts": {
+          "0": 211
+        },
+        "unique_records": 211,
+        "ignored_incomplete_final_append_bytes": 0,
+        "complete_record_checksums_valid": true
+      },
+      "graphics_pipeline_calls": 1277,
+      "graphics_pipeline_sum_ns": 14154859304,
+      "graphics_pipeline_max_ns": 48825261,
+      "ex_mapping_calls": {
+        "read_file_ex": 0,
+        "write_file_ex": 0,
+        "file_mapping_read": 0
+      }
+    },
+    "v158-warm-check": {
+      "menu": {
+        "sha256": "48504b2b9d026ca8adc41c662371758bb918c894d080216679d5e19cc3d2f1bc",
+        "bytes": 42860,
+        "record_counts": {
+          "0": 238
+        },
+        "unique_records": 238,
+        "ignored_incomplete_final_append_bytes": 0,
+        "complete_record_checksums_valid": true
+      },
+      "map": {
+        "sha256": "44d9f52ffbf0067d12f5de7c743fa5afe6c5ff26f8ba1cb7988c2fad671c124e",
+        "bytes": 44470,
+        "record_counts": {
+          "0": 247
+        },
+        "unique_records": 247,
+        "ignored_incomplete_final_append_bytes": 0,
+        "complete_record_checksums_valid": true
+      },
+      "graphics_pipeline_calls": 1340,
+      "graphics_pipeline_sum_ns": 416286054,
+      "graphics_pipeline_max_ns": 50568229,
+      "ex_mapping_calls": {
+        "read_file_ex": 0,
+        "write_file_ex": 0,
+        "file_mapping_read": 0
+      }
+    }
+  },
+  "scope": "One observed c1m1_hotel startup/encounter; no full-map coverage or automatic prewarm policy. Recipes are existing DXVK state-cache records, not compiled GPU binary bundles.",
+  "comparison_limit": "Cold v157 and subsequent warm v158 share identical DXVK/driver but different libmain and uncontrolled encounter timing. Summed pipeline durations run across workers and are not wall time, stutter savings or an FPS comparison."
+}
+v157-cold-check {'map': 'c1m1_hotel', 'new_records_after_menu': 206, 'new_pipeline_recipes': 206, 'new_library_keys': 0}
+v158-warm-check {'map': 'c1m1_hotel', 'new_records_after_menu': 9, 'new_pipeline_recipes': 9, 'new_library_keys': 0}

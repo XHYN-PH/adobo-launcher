@@ -1,0 +1,175 @@
+{
+  "mode": "stock-full",
+  "driver": "system",
+  "trace": 1,
+  "ranges": 0,
+  "reuse": 1,
+  "audio_ready_s": 65.90946935399552,
+  "pid": "19922",
+  "window_count": 6,
+  "fps_mean": 64.1795,
+  "p99_mean_ms": 19.979166666666668,
+  "max_ms": 24.776,
+  "present_failures": 0,
+  "sample": [
+    {
+      "elapsed_s": "87.155",
+      "backend": "system",
+      "width": "1600",
+      "height": "720",
+      "frames": "322",
+      "fps": "64.387",
+      "p50_ms": "14.065",
+      "p95_ms": "19.152",
+      "p99_ms": "19.852",
+      "max_ms": "22.121",
+      "present_mean_ms": "1.227",
+      "present_failures": "0",
+      "audio_bytes": "13293504",
+      "audio_nonzero_samples": "2361096",
+      "audio_peak": "26814"
+    },
+    {
+      "elapsed_s": "92.174",
+      "backend": "system",
+      "width": "1600",
+      "height": "720",
+      "frames": "318",
+      "fps": "63.354",
+      "p50_ms": "14.477",
+      "p95_ms": "19.385",
+      "p99_ms": "19.938",
+      "max_ms": "22.633",
+      "present_mean_ms": "1.229",
+      "present_failures": "0",
+      "audio_bytes": "14179032",
+      "audio_nonzero_samples": "2803799",
+      "audio_peak": "23635"
+    },
+    {
+      "elapsed_s": "97.178",
+      "backend": "system",
+      "width": "1600",
+      "height": "720",
+      "frames": "322",
+      "fps": "64.357",
+      "p50_ms": "14.175",
+      "p95_ms": "19.338",
+      "p99_ms": "19.943",
+      "max_ms": "24.776",
+      "present_mean_ms": "1.296",
+      "present_failures": "0",
+      "audio_bytes": "15064560",
+      "audio_nonzero_samples": "3246463",
+      "audio_peak": "12775"
+    },
+    {
+      "elapsed_s": "102.188",
+      "backend": "system",
+      "width": "1600",
+      "height": "720",
+      "frames": "322",
+      "fps": "64.263",
+      "p50_ms": "14.071",
+      "p95_ms": "19.294",
+      "p99_ms": "19.922",
+      "max_ms": "20.890",
+      "present_mean_ms": "1.245",
+      "present_failures": "0",
+      "audio_bytes": "15946560",
+      "audio_nonzero_samples": "3687387",
+      "audio_peak": "13694"
+    },
+    {
+      "elapsed_s": "107.189",
+      "backend": "system",
+      "width": "1600",
+      "height": "720",
+      "frames": "321",
+      "fps": "64.195",
+      "p50_ms": "14.031",
+      "p95_ms": "19.046",
+      "p99_ms": "19.977",
+      "max_ms": "21.303",
+      "present_mean_ms": "1.225",
+      "present_failures": "0",
+      "audio_bytes": "16828560",
+      "audio_nonzero_samples": "4128308",
+      "audio_peak": "12535"
+    },
+    {
+      "elapsed_s": "112.195",
+      "backend": "system",
+      "width": "1600",
+      "height": "720",
+      "frames": "323",
+      "fps": "64.521",
+      "p50_ms": "14.024",
+      "p95_ms": "19.079",
+      "p99_ms": "20.243",
+      "max_ms": "20.901",
+      "present_mean_ms": "1.261",
+      "present_failures": "0",
+      "audio_bytes": "17710560",
+      "audio_nonzero_samples": "4569237",
+      "audio_peak": "13321"
+    }
+  ],
+  "trace_delta": {
+    "shadow_mutex": {
+      "calls": 931562,
+      "total_ns": 79658796,
+      "value": 0
+    },
+    "vertex_mutex": {
+      "calls": 518162,
+      "total_ns": 70689770,
+      "value": 0
+    },
+    "buffer_lock": {
+      "calls": 439200,
+      "total_ns": 115678446,
+      "value": 0
+    },
+    "vertex_create": {
+      "calls": 0,
+      "total_ns": 0,
+      "value": 0
+    },
+    "vertex_upload": {
+      "calls": 0,
+      "total_ns": 0,
+      "value": 0
+    },
+    "shadow_alloc": {
+      "calls": 0,
+      "total_ns": 0,
+      "value": 0
+    },
+    "shadow_metadata_alloc": {
+      "calls": 439200,
+      "total_ns": 98151567,
+      "value": 0
+    },
+    "heap_mutex": {
+      "calls": 0,
+      "total_ns": 0,
+      "value": 0
+    },
+    "guest_alloc": {
+      "calls": 0,
+      "total_ns": 0,
+      "value": 0
+    },
+    "critical_section": {
+      "calls": 43265,
+      "total_ns": 81360567,
+      "value": 0
+    },
+    "wait_objects": {
+      "calls": 17320,
+      "total_ns": 132071905577,
+      "value": 0
+    }
+  }
+}

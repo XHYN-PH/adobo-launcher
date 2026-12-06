@@ -1,0 +1,32 @@
+--- a/src/dxvk/dxvk_state_cache.cpp
++++ b/src/dxvk/dxvk_state_cache.cpp
+@@ -365,7 +365,8 @@
+     
+     // Add the shader so we can look it up by its key
+     std::unique_lock<dxvk::mutex> entryLock(m_entryLock);
+-    m_shaderMap.insert({ key, shader });
++    if (!m_shaderMap.insert({ key, shader }).second)
++      return; // The existing shader already queued all now-complete sets.
+ 
+     // Deferred lock, don't stall workers unless we have to
+     std::unique_lock<dxvk::mutex> workerLock;
+@@ -444,8 +445,17 @@
+   void DxvkStateCache::mapShaderToPipeline(
+     const DxvkShaderKey&            shader,
+     const DxvkStateCacheKey&        key) {
+-    if (!shader.eq(g_nullShaderKey))
+-      m_pipelineMap.insert({ shader, key });
++    if (shader.eq(g_nullShaderKey))
++      return;
++
++    // One worker item replays every state for this shader set. Mapping the
++    // same set once per state otherwise queues quadratic duplicate work.
++    auto entries = m_pipelineMap.equal_range(shader);
++    for (auto e = entries.first; e != entries.second; e++) {
++      if (e->second.eq(key))
++        return;
++    }
++    m_pipelineMap.insert({ shader, key });
+   }
+ 
+ 

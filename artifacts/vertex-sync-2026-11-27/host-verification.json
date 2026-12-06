@@ -1,0 +1,36 @@
+{
+  "bridge_asan_ubsan": {
+    "passed": true,
+    "fixture": "bridge-final-test/bridge-shadow.inc",
+    "binary": "bridge-final-test/buffer-test"
+  },
+  "bridge_gcc_tsan": {
+    "passed": true,
+    "binary": "bridge-final-test/buffer-test-tsan"
+  },
+  "draw_state_asan_ubsan": {
+    "passed": true,
+    "fixture": "draw-final-test/draw-range-test.cpp",
+    "binary": "draw-final-test/draw-range-test"
+  },
+  "old_draw_state_negative_control": {
+    "failed_as_expected": true,
+    "assertion": "initial companion allocation <= 64 vertices",
+    "fixture": "draw-old-regression-test/draw-range-test.cpp"
+  },
+  "packed_vertex_math_asan_ubsan": {
+    "passed": true,
+    "binary": "vertex-expand-test"
+  },
+  "device_acceptance": "See per-mode result.json and final-device-state.json; host mocks do not establish GPU correctness.",
+  "stall_trace_asan_ubsan": {
+    "passed": true,
+    "events_accounted": 40000,
+    "directory": "stall-trace-asan"
+  },
+  "stall_trace_gcc_tsan": {
+    "passed": true,
+    "events_accounted": 40000,
+    "directory": "stall-trace-tsan"
+  }
+}

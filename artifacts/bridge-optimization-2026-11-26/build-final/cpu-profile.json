@@ -1,0 +1,146 @@
+{
+  "format": "clang-context-free-sample-profile",
+  "elf_build_id": "11d008be6c8eb2c36eb0145ef028db244ed720ae",
+  "training_binary_sha256": "ef99421450d58d6791f97a84e7368e1fc44800b677f9d65bcfd533854e52a01a",
+  "inputs": {
+    "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cpu-optimization-2026-11-26/xmm-fixed/cpu.data": "7ea66ec5fe591e93b6a3fc9f4d6c142291879a27458538162f96b2830de90332",
+    "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cpu-optimization-2026-11-26/xmm-controlled/cpu.data": "8d7034ecd304e87c42e5e4abdf5c0e31a2409b0f634f7f33c27fa7b43f5dd0b3",
+    "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cpu-optimization-2026-11-26/xmm-normalized/cpu.data": "a16a03e1507f87498d53fb34a041bab25ec58ebbe859ebe2a8c56260db1e8bf3",
+    "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cpu-optimization-2026-11-26/xmm-active-training/cpu.data": "efaa09f7cf5908750ba797abb5cd9681268305b500ff8f26a271d8fd0cb8b91e"
+  },
+  "total_cpu_samples": 54547,
+  "lifted_samples": 31513,
+  "resolved_lifted_samples": 29657,
+  "functions": 4321,
+  "profile": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cpu-optimization-2026-11-26/training/game.profdata",
+  "profile_sha256": "bb3b5190743c7f2b2bed731a2064c0bd6abc5550b5241ca97b07588e4f46c70d",
+  "symbol_order": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cpu-optimization-2026-11-26/training/hot-symbols.order",
+  "symbol_order_sha256": "a24854574356d3eadf456e4fe716c4417684f2914597472139fd6f5b755e13d0",
+  "units": [
+    {
+      "path": "gen/client_15.c",
+      "samples": 2549,
+      "sha256": "81ac036d82adb552b1ec4c2d23014d495965aeed414687398ed58fa02716e929"
+    },
+    {
+      "path": "gen/client_03.c",
+      "samples": 1526,
+      "sha256": "f657f112a5741f29d6a33f1716ab41de24e2936372f9b69c2349abf2e915556e"
+    },
+    {
+      "path": "gen/engine_07.c",
+      "samples": 1481,
+      "sha256": "8a9aa96e2a7696ebb022a897ae80266cacbbf2220abcc61b51cfa75962c01003"
+    },
+    {
+      "path": "gen/engine_10.c",
+      "samples": 1230,
+      "sha256": "4fa7762e23602f370140e36002b53cb4cbfb76a6922a026c6770d73e23391c08"
+    },
+    {
+      "path": "gen/engine_05.c",
+      "samples": 978,
+      "sha256": "1d8dde0c5902cd2a971c63bdab36c8281cc06db675714e5d9b1133680266deb7"
+    },
+    {
+      "path": "gen/client_17.c",
+      "samples": 784,
+      "sha256": "05832cb59c398047c5b2602438d91e21bc2a4759dbf04d5796ddd6157a1b149e"
+    },
+    {
+      "path": "gen/client_01.c",
+      "samples": 702,
+      "sha256": "379866fe29eee60f8cd7f931023240e7ce61f63b84e1c0d8afd7bbe61c04365c"
+    },
+    {
+      "path": "gen/client_00.c",
+      "samples": 571,
+      "sha256": "510949b90ae492f14d2ee186ded74a244f11e3151106c6118a747e38eff2cdb8"
+    },
+    {
+      "path": "gen/shaderapidx9_01.c",
+      "samples": 520,
+      "sha256": "99f3bcbdd9981886db7d2229bd74539f4daa42cf7f4054b4227bb6fca98f6f58"
+    },
+    {
+      "path": "gen/engine_09.c",
+      "samples": 509,
+      "sha256": "782b14d4bc1b35e2368f6dba34d24b6361f28867445814ddb9d8c12a3f8474dc"
+    },
+    {
+      "path": "gen/engine_08.c",
+      "samples": 479,
+      "sha256": "eec82a961ad756ea21abac1d6e3733a2d0f4b3b1f53111c93b7d2b10cedd1e44"
+    },
+    {
+      "path": "gen/engine_14.c",
+      "samples": 436,
+      "sha256": "a6c8f696a5354c47e5a01ba7c291432bee27f5342ce75a3d15a291a718f33337"
+    },
+    {
+      "path": "gen/shaderapidx9_04.c",
+      "samples": 419,
+      "sha256": "67d688bbc445cfbe86bcfc0c9850d0c0e3a1340be5f78ba4655b9f53e73c7fe1"
+    },
+    {
+      "path": "gen/client_05.c",
+      "samples": 418,
+      "sha256": "5c01cef2b84ff39e9e947012729598e1d3f92be8c66e405a1c0eaf11ee9fe9e9"
+    },
+    {
+      "path": "gen/engine_06.c",
+      "samples": 411,
+      "sha256": "d4c046facbd1502651cdc3f8ad1cc1ba70f48531ed1fab48c5f8a561f9b8dd39"
+    },
+    {
+      "path": "gen/materialsystem_00.c",
+      "samples": 389,
+      "sha256": "588061613c49e6db62345916d50176372a221d535c29b4f2ebb216595a6b176a"
+    },
+    {
+      "path": "gen/client_08.c",
+      "samples": 385,
+      "sha256": "4c2693fe3f3c9727e9feb324d24562e71f13ce4e912d42185462d1dcfd8377a8"
+    },
+    {
+      "path": "gen/materialsystem_06.c",
+      "samples": 385,
+      "sha256": "032aa2f5dd16bf8f5f709d151d3b5366963e4ef2ca7a51c8315c130b786f49d3"
+    },
+    {
+      "path": "gen/shaderapidx9_06.c",
+      "samples": 372,
+      "sha256": "b76475a347f23f3ebd950c35faabe347d2a806b8fd6f850c1ff11a19a415b04c"
+    },
+    {
+      "path": "gen/engine_01.c",
+      "samples": 359,
+      "sha256": "3953d7a1ff38f0e2b9e40e117acf0af865c60482bc871f33424ff6d95700f2e8"
+    },
+    {
+      "path": "gen/client_07.c",
+      "samples": 354,
+      "sha256": "ac3a93540ec983af2c2f6881b635404626fc60786e2146c3b5b26a9d7a1383f1"
+    },
+    {
+      "path": "gen/engine_18.c",
+      "samples": 348,
+      "sha256": "e93e53b7998c626f8bf1d53c684e86687a3e191f6ef718a5f52f2cee32ef7c9e"
+    },
+    {
+      "path": "gen/client_06.c",
+      "samples": 339,
+      "sha256": "06e01edc7f8f2d234b77bb3c6fda7a021ccded869dc8cd5a87ca7e5f7375f55a"
+    },
+    {
+      "path": "gen/vgui2_10.c",
+      "samples": 327,
+      "sha256": "a0165066d982a76015fc0d205de5fa39b6ebf4cf313ef460f7599c6e2ef76528"
+    }
+  ],
+  "selected_sample_coverage": 0.5486394443133156,
+  "limitations": [
+    "Context-free line samples; no branch tracing or estimated entry counts",
+    "No invented discriminator values; validate performance on separate scenes"
+  ]
+}

@@ -1,0 +1,76 @@
+--- a/android/app/src/main/java/org/libsdl/app/SDLControllerManager.java
++++ b/android/app/src/main/java/org/libsdl/app/SDLControllerManager.java
+@@ -764,6 +764,31 @@
+     protected static final int SDL_PEN_DEVICE_TYPE_DIRECT = 1;
+     protected static final int SDL_PEN_DEVICE_TYPE_INDIRECT = 2;
+ 
++    private float mLastNonRelX = 0.0f;
++    private float mLastNonRelY = 0.0f;
++    private boolean mHaveNonRel = false;
++
++    void sendRelativeFromAbsolute(int buttonState, int action, float x, float y) {
++        if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL ||
++            action == MotionEvent.ACTION_HOVER_EXIT) {
++            mHaveNonRel = false;
++            SDLActivity.onNativeMouse(buttonState, action, 0.0f, 0.0f, true);
++            return;
++        }
++        if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_HOVER_ENTER || !mHaveNonRel) {
++            mLastNonRelX = x;
++            mLastNonRelY = y;
++            mHaveNonRel = true;
++            SDLActivity.onNativeMouse(buttonState, action, 0.0f, 0.0f, true);
++            return;
++        }
++        float dx = x - mLastNonRelX;
++        float dy = y - mLastNonRelY;
++        mLastNonRelX = x;
++        mLastNonRelY = y;
++        SDLActivity.onNativeMouse(buttonState, action, dx, dy, true);
++    }
++
+     // Generic Motion (mouse hover, joystick...) events go here
+     @Override
+     public boolean onGenericMotion(View v, MotionEvent event) {
+@@ -797,12 +822,20 @@
+                         x = getEventX(event, i);
+                         y = getEventY(event, i);
+ 
+-                        if (isRelative || (action != MotionEvent.ACTION_BUTTON_PRESS && action != MotionEvent.ACTION_BUTTON_RELEASE)) {
+-                            // In absolute mode, we get touch events alongside the mouse clicks, and handle those elsewhere. 
+-                            // In relative mode, we ONLY get the ACTION_BUTTON_PRESS/ACTION_BUTTON_RELEASE, so if we don't consume them they
+-                            // will be turned into key events for Enter or Select or Back or something similar.
+-                            SDLActivity.onNativeMouse(buttonState, action, x, y, isRelative);
+-                            consumed = true;                            
++                        if (inRelativeMode() && !isRelative) {
++                            sendRelativeFromAbsolute(buttonState, action, x, y);
++                            consumed = true;
++                        } else {
++                            if (!inRelativeMode()) {
++                                mHaveNonRel = false;
++                            }
++                            if (isRelative || (action != MotionEvent.ACTION_BUTTON_PRESS && action != MotionEvent.ACTION_BUTTON_RELEASE)) {
++                                // In absolute mode, we get touch events alongside the mouse clicks, and handle those elsewhere. 
++                                // In relative mode, we ONLY get the ACTION_BUTTON_PRESS/ACTION_BUTTON_RELEASE, so if we don't consume them they
++                                // will be turned into key events for Enter or Select or Back or something similar.
++                                SDLActivity.onNativeMouse(buttonState, action, x, y, isRelative);
++                                consumed = true;                            
++                            }
+                         }
+                         break;
+ 
+--- a/android/app/src/main/java/org/libsdl/app/SDLSurface.java
++++ b/android/app/src/main/java/org/libsdl/app/SDLSurface.java
+@@ -281,7 +281,11 @@
+                 y = motionListener.getEventY(event, i);
+                 relative = motionListener.inRelativeMode();
+ 
+-                SDLActivity.onNativeMouse(buttonState, action, x, y, relative);
++                if (relative && !motionListener.checkRelativeEvent(event)) {
++                    motionListener.sendRelativeFromAbsolute(buttonState, action, x, y);
++                } else {
++                    SDLActivity.onNativeMouse(buttonState, action, x, y, relative);
++                }
+             } else if (toolType == MotionEvent.TOOL_TYPE_STYLUS || toolType == MotionEvent.TOOL_TYPE_ERASER) {
+                 pointerId = event.getPointerId(i);
+                 x = event.getX(i);

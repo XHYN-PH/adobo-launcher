@@ -1,0 +1,920 @@
+--------- beginning of main
+I/libprocessgroup(31740): Created cgroup /sys/fs/cgroup/apps/uid_10500/pid_31740
+I/Zygote  (31740): Process 31740 created for com.valvesoftware.l4d2
+I/vesoftware.l4d2(31740): Late-enabling -Xcheck:jni
+I/vesoftware.l4d2(31740): Using generational CollectorTypeCC GC.
+D/nativeloader(31740): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+E/libbinder.Binder(31740): BBinder_init Processname  <pre-initialized>  
+E/libbinder.Binder(31740): BBinder_init hasGetProcessName  <pre-initialized>
+W/VSPA    (31740): Jni_setThreadSpeed write data pid = 31765, tid = 0, start = 1
+D/CompatChangeReporter(31740): Compat change id reported: 242716250; UID 10500; state: ENABLED
+W/VSPA    (31740): Jni_setThreadSpeed write data pid = 31765, tid = 0, start = 0
+D/nativeloader(31740): Configuring clns-9 for other apk /data/app/~~MF3xSk_3Ydc0vDir3qEkig==/com.valvesoftware.l4d2-wjg0rfCDg-Cv5sZkTZl8GA==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~MF3xSk_3Ydc0vDir3qEkig==/com.valvesoftware.l4d2-wjg0rfCDg-Cv5sZkTZl8GA==/lib/arm64:/data/app/~~MF3xSk_3Ydc0vDir3qEkig==/com.valvesoftware.l4d2-wjg0rfCDg-Cv5sZkTZl8GA==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.valvesoftware.l4d2
+V/GraphicsEnvironment(31740): Currently set values for:
+V/GraphicsEnvironment(31740):   angle_gl_driver_selection_pkgs=[com.android.angle]
+V/GraphicsEnvironment(31740):   angle_gl_driver_selection_values=[angle]
+V/GraphicsEnvironment(31740): com.valvesoftware.l4d2 is not listed in per-application setting
+V/GraphicsEnvironment(31740): No special selections for ANGLE, returning default driver choice
+V/GraphicsEnvironment(31740): Updatable production driver is not supported on the device.
+W/VSPA    (31740): Jni_setThreadSpeed write data pid = 31764, tid = 0, start = 1
+W/VSPA    (31740): Jni_setThreadSpeed write data pid = 31764, tid = 0, start = 0
+--------- beginning of system
+V/ActivityThread(31740): updateVmProcessStateForGc sceneId =1000 state=-2038431744
+I/vesoftware.l4d2(31740): vart_impl, update=6800000, state=6800000
+I/DisplayManager(31740): Choreographer implicitly registered for the refresh rate.
+I/GameManager(31740): __progname=com.valvesoftware.l4d2
+I/AdrenoGLES-0(31740): QUALCOMM build                   : fbaa41a131, Ib9ac275061
+I/AdrenoGLES-0(31740): Build Date                       : 07/31/26
+I/AdrenoGLES-0(31740): OpenGL ES Shader Compiler Version: E031.45.02.43
+I/AdrenoGLES-0(31740): Local Branch                     : 
+I/AdrenoGLES-0(31740): Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.VENDOR.14.3.0.R1.00.00.00.000.225
+I/AdrenoGLES-0(31740): Remote Branch                    : NONE
+I/AdrenoGLES-0(31740): Reconstruct Branch               : NOTHING
+I/AdrenoGLES-0(31740): Build Config                     : S P 16.1.2 AArch64
+I/AdrenoGLES-0(31740): Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+I/AdrenoGLES-0(31740): Driver Version                   : 0762.49
+I/AdrenoGLES-0(31740): Process Name                     : com.valvesoftware.l4d2
+V/ActivityThread(31740): ActivityRecord{2361bd token=android.os.BinderProxy@d5c5705 {com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity}}: app=android.app.Application@e64927c, activity=com.valvesoftware.l4d2.L4D2Activity@c0663b2, appName=com.valvesoftware.l4d2, pkg=com.valvesoftware.l4d2, comp={com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity}, dir=/data/app/~~MF3xSk_3Ydc0vDir3qEkig==/com.valvesoftware.l4d2-wjg0rfCDg-Cv5sZkTZl8GA==/base.apk
+I/AdrenoGLES-0(31740): PFP: 0x01520181, ME: 0x01520023
+I/AdrenoUtils(31740): <ReadGpuID:357>: Reading chip ID through GSL
+V/SDL     (31740): Device: PD2425
+V/SDL     (31740): Model: V2425A
+V/SDL     (31740): onCreate()
+D/nativeloader(31740): Load /data/app/~~MF3xSk_3Ydc0vDir3qEkig==/com.valvesoftware.l4d2-wjg0rfCDg-Cv5sZkTZl8GA==/lib/arm64/libSDL2.so using class loader ns clns-9 (caller=/data/app/~~MF3xSk_3Ydc0vDir3qEkig==/com.valvesoftware.l4d2-wjg0rfCDg-Cv5sZkTZl8GA==/base.apk!classes4.dex): ok
+D/nativeloader(31740): Load /data/app/~~MF3xSk_3Ydc0vDir3qEkig==/com.valvesoftware.l4d2-wjg0rfCDg-Cv5sZkTZl8GA==/lib/arm64/libdxvk_d3d9.so using class loader ns clns-9 (caller=/data/app/~~MF3xSk_3Ydc0vDir3qEkig==/com.valvesoftware.l4d2-wjg0rfCDg-Cv5sZkTZl8GA==/base.apk!classes4.dex): ok
+D/nativeloader(31740): Load /data/app/~~MF3xSk_3Ydc0vDir3qEkig==/com.valvesoftware.l4d2-wjg0rfCDg-Cv5sZkTZl8GA==/lib/arm64/libmain.so using class loader ns clns-9 (caller=/data/app/~~MF3xSk_3Ydc0vDir3qEkig==/com.valvesoftware.l4d2-wjg0rfCDg-Cv5sZkTZl8GA==/base.apk!classes4.dex): ok
+I/SDL     (31740): SDL native version: 2.30.9, expected: 2.30.9
+V/SDL     (31740): nativeSetupJNI()
+V/SDL     (31740): AUDIO nativeSetupJNI()
+V/SDL     (31740): CONTROLLER nativeSetupJNI()
+W/VSPA    (31740): Jni_setThreadSpeed write data pid = 31740, tid = 0, start = 1
+W/VSPA    (31740): Jni_setThreadSpeed write data pid = 31740, tid = 0, start = 0
+D/AudioSystem(31740): onNewService: media.audio_policy service obtained 0xb4000073d8e98010
+D/AudioSystem(31740): getService: IAudioPolicyService retrieved: 0xb4000073d8e98010  cached: 0xb4000073d8e98010
+D/HWUI    (31740): DiskCache(/system/etc/shaders_cache/com.valvesoftware.l4d2.shaders_cache) load in 0.019584 ms
+D/HWUI    (31740): ShaderCache, gpu fingerprint match[loadBuiltin=0, userCacheValid=1, builtinMatch=0]
+D/HWUI    (31740): ShaderCache, load builtin shaders from /system/etc/shaders_cache/com.valvesoftware.l4d2.shaders_cache, builtInCnt=0, loadedCnt=0
+W/AidlConversionCppNdk(31740): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
+W/VSPA    (31740): Jni_setThreadSpeed write data pid = 31740, tid = 31781, start = 1
+W/VSPA    (31740): Jni_setThreadSpeed write data pid = 31740, tid = 31781, start = 0
+W/VSPA    (31740): Jni_setThreadSpeed write data pid = 31740, tid = 0, start = 1
+W/VSPA    (31740): Jni_setThreadSpeed write data pid = 31740, tid = 0, start = 0
+W/VSPA    (31740): Jni_setThreadSpeed write data pid = 31740, tid = 0, start = 1
+W/VSPA    (31740): Jni_setThreadSpeed write data pid = 31740, tid = 0, start = 0
+W/vesoftware.l4d2(31740): no hideres.xml
+W/vesoftware.l4d2(31740): no hideres.xml
+W/vesoftware.l4d2(31740): no hideres.xml
+W/vesoftware.l4d2(31740): getRealid '26935303' failed, maps empty. return self
+I/L4D2Activity(31740): Device Total RAM: 10.93 GB
+I/L4D2Activity(31740): Detected 8 CPU cores.
+I/L4D2Activity(31740): cpu7: max freq 3302400 kHz
+I/L4D2Activity(31740): cpu5: max freq 2956800 kHz
+I/L4D2Activity(31740): cpu3: max freq 3148800 kHz
+I/L4D2Activity(31740): cpu1: max freq 2265600 kHz
+I/L4D2Activity(31740): cpu6: max freq 2956800 kHz
+I/L4D2Activity(31740): cpu4: max freq 3148800 kHz
+I/L4D2Activity(31740): cpu2: max freq 3148800 kHz
+I/L4D2Activity(31740): cpu0: max freq 2265600 kHz
+V/SDL     (31740): onStart()
+V/SDL     (31740): onResume()
+I/L4D2Activity(31740): Using saved game directory: /sdcard/Left4Dead2
+W/libc    (31740): Access denied finding property "persist.vivo.ltw.enabled"
+W/vesoftware.l4d2(31740): getRealid '26935303' failed, maps empty. return self
+D/InsetsController(31740): Setting requestedVisibleTypes to 1010 (was 1015)
+W/VSPA    (31740): Jni_setThreadSpeed write data pid = 31740, tid = 0, start = 1
+W/VSPA    (31740): Jni_setThreadSpeed write data pid = 31740, tid = 0, start = 0
+D/InsetsController(31740): Setting requestedVisibleTypes to 1015 (was 1010)
+D/VRI[L4D2Activity](31740): WindowInsets changed: 2293x1080 statusBars:[0,118,0,0] mandatorySystemGestures:[0,118,0,54] 
+D/WindowOnBackDispatcher(31740): setTopOnBackInvokedCallback (unwrapped): android.view.ViewRootImpl$$ExternalSyntheticLambda14@21e794b
+D/ViewRootImpl(31740): AppSizeAfterRelayout, size: Point(2293, 1080), rotation: ROTATION_90
+I/Surface (31740): Creating surface for consumer unnamed-31740-0 with slotExpansion=1 for 64 slots
+I/Surface (31740): Creating surface for consumer VRI[L4D2Activity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+I/Surface (31740): Creating surface for consumer unnamed-31740-1 with slotExpansion=1 for 64 slots
+I/Surface (31740): Creating surface for consumer d085a1a SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#1(BLAST Consumer)1 with slotExpansion=1 for 64 slots
+V/SDL     (31740): surfaceCreated()
+V/SDL     (31740): surfaceChanged()
+V/SDL     (31740): Window size: 2293x1080
+V/SDL     (31740): Device size: 2400x1080
+V/SDL     (31740): Running main function SDL_main from library /data/app/~~MF3xSk_3Ydc0vDir3qEkig==/com.valvesoftware.l4d2-wjg0rfCDg-Cv5sZkTZl8GA==/lib/arm64/libmain.so
+V/SDL     (31740): nativeRunMain()
+W/VSPA    (31740): Jni_setThreadSpeed write data pid = 31740, tid = 0, start = 1
+W/VSPA    (31740): Jni_setThreadSpeed write data pid = 31740, tid = 0, start = 0
+I/L4D2-Native(31740): [*] Working directory switched to: /sdcard/Left4Dead2
+I/vesoftware.l4d2(31740): [LayerV4l2StateWatcher] init, enabled=0
+E/MEMCWrapper(31740): MEMC_POST_PROCESSING_ENABLE_PROPERTY false.
+E/LayerState(31740): Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+I/L4D2Activity(31740): Using saved game directory: /sdcard/Left4Dead2
+I/L4D2-Native(31740): font_gdi: scanning fonts directory /sdcard/Left4Dead2/platform/vgui/fonts
+W/VSPA    (31740): Jni_setThreadSpeed write data pid = 31740, tid = 0, start = 1
+W/VSPA    (31740): Jni_setThreadSpeed write data pid = 31740, tid = 0, start = 0
+I/L4D2-Native(31740): font_gdi: loaded TTF 'Trebuchet MS' (family 'Trebuchet MS') from /sdcard/Left4Dead2/platform/vgui/fonts/trebuc.ttf (134108 bytes)
+I/L4D2-Native(31740): font_gdi: loaded TTF 'Arial' (family 'Arial') from /sdcard/Left4Dead2/platform/vgui/fonts/arial.ttf (367112 bytes)
+I/L4D2-Native(31740): font_gdi: loaded TTF 'Arial Bold' (family 'Arial') from /sdcard/Left4Dead2/platform/vgui/fonts/arialbd.ttf (352224 bytes)
+V/SDL     (31740): onWindowFocusChanged(): true
+V/ImeFocusController(31740): onWindowFocus: org.libsdl.app.SDLSurface{d085a1a VFE...... .F...... 0,0-2293,1080} softInputMode=STATE_UNSPECIFIED|ADJUST_PAN|IS_FORWARD_NAVIGATION
+I/L4D2-Native(31740): font_gdi: loaded TTF 'Arial Narrow' (family 'Arial Narrow') from /sdcard/Left4Dead2/platform/vgui/fonts/arialn.ttf (134188 bytes)
+I/L4D2-Native(31740): font_gdi: loaded TTF 'Tahoma' (family 'Tahoma') from /sdcard/Left4Dead2/platform/vgui/fonts/tahoma.ttf (383140 bytes)
+I/ImeTracker(31740): com.valvesoftware.l4d2:93e48b81: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+I/L4D2-Native(31740): font_gdi: loaded TTF 'Verdana' (family 'Verdana') from /sdcard/Left4Dead2/platform/vgui/fonts/verdana.ttf (171792 bytes)
+I/L4D2-Native(31740): font_gdi: loaded TTF 'Marlett' (family 'Marlett') from /sdcard/Left4Dead2/platform/vgui/fonts/marlett.ttf (24124 bytes)
+I/L4D2-Native(31740): font_gdi: loaded TTF 'Lucida Console' (family 'Lucida Console') from /sdcard/Left4Dead2/platform/vgui/fonts/lucon.ttf (115068 bytes)
+I/L4D2-Native(31740): font_gdi: loaded TTF 'Courier New' (family 'Courier New') from /sdcard/Left4Dead2/platform/vgui/fonts/cour.ttf (303296 bytes)
+I/L4D2-Native(31740): font_gdi: loaded TTF 'Times New Roman' (family 'Times New Roman') from /sdcard/Left4Dead2/platform/vgui/fonts/times.ttf (409280 bytes)
+I/L4D2-Native(31740): font_gdi: loaded TTF 'Arial Unicode MS' (family 'Arial Unicode MS') from /sdcard/Left4Dead2/platform/vgui/fonts/xarialuni.ttf (6608540 bytes)
+I/L4D2-Native(31740): font_gdi: initialized with 11 TTF fonts
+I/L4D2-Native(31740): [*] Initialized CommandLine: "C:\Left4Dead2\left4dead2.exe" -game left4dead2 -steam -condebug +exec l4d2_android -w 1600 -h 720 +con_enable 1
+I/L4D2-Native(31740): dsound: initialized and registered DirectSound shims
+D/AudioManager(31740): getDevices, flags = 1
+I/SDL/APP (31740): Adding input device with name 19
+I/SDL/APP (31740): Adding input device with name 23
+I/SDL/APP (31740): Adding input device with name 20
+I/SDL/APP (31740): Adding input device with name 30
+I/SDL/APP (31740): Adding input device with name 21
+D/AudioManager(31740): getDevices, flags = 2
+I/SDL/APP (31740): Adding output device with name 2
+I/SDL/APP (31740): Adding output device with name 3
+I/SDL/APP (31740): Adding output device with name 10
+V/hidapi  (31740): initialize(true, false)
+D/ViewRootImpl(31740): AppSizeAfterRelayout, size: Point(2400, 1080), rotation: ROTATION_90
+D/VRI[L4D2Activity](31740): WindowInsets changed: 2400x1080 
+E/LayerState(31740): Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+D/vulkan  (31740): searching for layers in '/data/app/~~MF3xSk_3Ydc0vDir3qEkig==/com.valvesoftware.l4d2-wjg0rfCDg-Cv5sZkTZl8GA==/lib/arm64'
+D/vulkan  (31740): searching for layers in '/data/app/~~MF3xSk_3Ydc0vDir3qEkig==/com.valvesoftware.l4d2-wjg0rfCDg-Cv5sZkTZl8GA==/base.apk!/lib/arm64-v8a'
+V/SDL     (31740): setOrientation() requestedOrientation=6 width=2400 height=1080 resizable=false hint=
+D/InsetsController(31740): Setting requestedVisibleTypes to 752 (was 1015)
+E/LayerState(31740): Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+D/VRI[L4D2Activity](31740): WindowInsets changed: statusBars:null 
+E/qdgralloc(31740): BufferManager::ReleaseBuffer ref_count = 1
+V/SDL     (31740): surfaceChanged()
+V/SDL     (31740): Window size: 2400x1080
+V/SDL     (31740): Device size: 2400x1080
+I/L4D2-Native(31740): platform: window 2400x1080
+I/L4D2-Native(31740): touch: loaded custom button layout
+I/L4D2-Native(31740): guest threads on the fast cores: 2 3 4 7 (3148800 kHz; save/allcores.txt uses all)
+I/L4D2-Native(31740): thread slot 0 taken (tid 260)
+I/L4D2-Native(31740): [*] Main thread TEB at 0x18000000, ESP at 0x103FFFC0
+I/L4D2-Native(31740): [*] Loading and relocating all 17 PE modules...
+I/L4D2-Native(31740): [LOADER] Loaded bin/tier0.dll at 0x01000000 (entry 0x010207EB, image 0x0007C000)
+I/L4D2-Native(31740): [LOADER] Loaded bin/vstdlib.dll at 0x01100000 (entry 0x01112EF4, image 0x0009A000)
+I/L4D2-Native(31740): [LOADER] Loaded bin/engine.dll at 0x01200000 (entry 0x01515C88, image 0x0073F000)
+I/L4D2-Native(31740): [LOADER] Loaded bin/filesystem_stdio.dll at 0x01A00000 (entry 0x01A343A7, image 0x0005E000)
+I/L4D2-Native(31740): [LOADER] Loaded bin/materialsystem.dll at 0x01B00000 (entry 0x01B85389, image 0x0013D000)
+I/L4D2-Native(31740): [LOADER] Loaded bin/shaderapidx9.dll at 0x01D00000 (entry 0x01D617E0, image 0x000FF000)
+I/L4D2-Native(31740): [LOADER] Loaded bin/vphysics.dll at 0x01F00000 (entry 0x02037CC1, image 0x001B5000)
+I/L4D2-Native(31740): [LOADER] Loaded bin/studiorender.dll at 0x02100000 (entry 0x0216F745, image 0x00453000)
+I/L4D2-Native(31740): [LOADER] Loaded bin/soundemittersystem.dll at 0x02600000 (entry 0x026102C6, image 0x0002A000)
+I/L4D2-Native(31740): [LOADER] Loaded bin/datacache.dll at 0x02700000 (entry 0x0271D5DB, image 0x00049000)
+I/L4D2-Native(31740): [LOADER] Loaded bin/vgui2.dll at 0x02800000 (entry 0x0282BD46, image 0x00064000)
+I/L4D2-Native(31740): [LOADER] Loaded bin/vguimatsurface.dll at 0x02900000 (entry 0x029A2B0B, image 0x00172000)
+I/L4D2-Native(31740): [LOADER] Loaded left4dead2/bin/matchmaking.dll at 0x02B00000 (entry 0x02B3A42B, image 0x0008A000)
+I/L4D2-Native(31740): [LOADER] Loaded bin/serverbrowser.dll at 0x02C00000 (entry 0x02C7E0D7, image 0x000F6000)
+I/L4D2-Native(31740): [LOADER] Loaded left4dead2/bin/client.dll at 0x02D00000 (entry 0x0318305B, image 0x00963000)
+I/L4D2-Native(31740): [LOADER] Loaded left4dead2/bin/server.dll at 0x03700000 (entry 0x03C606DE, image 0x00982000)
+I/L4D2-Native(31740): [LOADER] Loaded bin/launcher.dll at 0x00E00000 (entry 0x00E11D7A, image 0x00030000)
+I/L4D2-Native(31740): [LOADER] Loaded bin/inputsystem.dll at 0x00E40000 (entry 0x00E49070, image 0x00028000)
+I/L4D2-Native(31740): [SHIM] Import GDI32!SetDIBits has no shim registered yet
+I/L4D2-Native(31740): [SHIM] Import AVIFIL32!AVIStreamSetFormat has no shim registered yet
+I/L4D2-Native(31740): [SHIM] Import AVIFIL32!AVIFileExit has no shim registered yet
+I/L4D2-Native(31740): [SHIM] Import AVIFIL32!AVIFileInit has no shim registered yet
+I/L4D2-Native(31740): [SHIM] Import AVIFIL32!AVIStreamGetFrame has no shim registered yet
+I/L4D2-Native(31740): [SHIM] Import AVIFIL32!AVIFileInfoA has no shim registered yet
+I/L4D2-Native(31740): [SHIM] Import AVIFIL32!AVIStreamLength has no shim registered yet
+I/L4D2-Native(31740): [SHIM] Import AVIFIL32!AVIFileOpenA has no shim registered yet
+I/L4D2-Native(31740): [SHIM] Import AVIFIL32!AVIStreamGetFrameClose has no shim registered yet
+I/L4D2-Native(31740): [SHIM] Import AVIFIL32!AVIFileGetStream has no shim registered yet
+I/L4D2-Native(31740): [SHIM] Import AVIFIL32!AVIStreamStart has no shim registered yet
+I/L4D2-Native(31740): [SHIM] Import AVIFIL32!AVIStreamGetFrameOpen has no shim registered yet
+I/L4D2-Native(31740): [SHIM] Import AVIFIL32!AVIStreamWrite has no shim registered yet
+I/L4D2-Native(31740): [SHIM] Import AVIFIL32!AVIFileCreateStreamA has no shim registered yet
+I/L4D2-Native(31740): [SHIM] Import AVIFIL32!AVIFileRelease has no shim registered yet
+I/L4D2-Native(31740): [SHIM] Import AVIFIL32!AVIStreamRelease has no shim registered yet
+I/L4D2-Native(31740): [SHIM] Import AVIFIL32!AVIMakeCompressedStream has no shim registered yet
+I/L4D2-Native(31740): [SHIM] Import AVIFIL32!AVISaveOptions has no shim registered yet
+I/L4D2-Native(31740): [LOADER] Loaded bin/valve_avi.dll at 0x00E80000 (entry 0x00E8A8B5, image 0x00023000)
+I/L4D2-Native(31740): [LOADER] Loaded bin/unicode.dll at 0x00EC0000 (entry 0x00EC1C56, image 0x00013000)
+I/L4D2-Native(31740): [LOADER] Loaded bin/scenefilecache.dll at 0x00F00000 (entry 0x00F03D7E, image 0x00018000)
+I/L4D2-Native(31740): [SHIM] Import KERNEL32!WinExec has no shim registered yet
+I/L4D2-Native(31740): [LOADER] Loaded bin/vscript.dll at 0x00F30000 (entry 0x00F74891, image 0x00088000)
+I/L4D2-Native(31740): [LOADER] Loaded bin/stdshader_dx9.dll at 0x01E00000 (entry 0x01E4DD90, image 0x000BA000)
+I/L4D2-Native(31740): [SHIM] Import SHELL32!ShellExecuteExA has no shim registered yet
+I/L4D2-Native(31740): [LOADER] Loaded bin/gameui.dll at 0x04100000 (entry 0x0423E401, image 0x00263000)
+I/L4D2-Native(31740): [LOADER] Loaded left4dead2.exe at 0x00400000 (entry 0x00401841, image 0x0005E000)
+I/L4D2-Native(31740): [LOADER] Initializing bin/tier0.dll (base 0x01000000, entry 0x010207EB)...
+I/L4D2-Native(31740): VirtualAlloc(00000000, 83886080, 1000) = 60000000
+I/L4D2-Native(31740): [CONSOLE] CDynamicFunction: Loading library 'Kernel32.dll' (00001004)
+I/L4D2-Native(31740): [CONSOLE] CDynamicFunction: Lookup of 'TryEnterCriticalSection' in 'Kernel32.dll': FF000830
+I/L4D2-Native(31740): CreateFileA failed: \\.\GDPERF (save//./GDPERF)
+I/L4D2-Native(31740): [CONSOLE] CDynamicFunction: Loading library 'psapi.dll' (00001008)
+I/L4D2-Native(31740): [CONSOLE] CDynamicFunction: Lookup of 'GetProcessMemoryInfo' in 'psapi.dll': 00000000
+I/L4D2-Native(31740): VirtualAlloc(00000000, 37814272, 3000) = 65010000
+I/L4D2-Native(31740): [LOADER] Initialized bin/tier0.dll (ret 1, ebp 0x00000000)
+I/L4D2-Native(31740): [LOADER] Initializing bin/vstdlib.dll (base 0x01100000, entry 0x01112EF4)...
+I/L4D2-Native(31740): VirtualAlloc(00000000, 4194304, 2000) = 67420000
+I/L4D2-Native(31740): [LOADER] Initialized bin/vstdlib.dll (ret 1, ebp 0x00000000)
+I/L4D2-Native(31740): [LOADER] Initializing bin/engine.dll (base 0x01200000, entry 0x01515C88)...
+I/L4D2-Native(31740): [LOADER] Initialized bin/engine.dll (ret 1, ebp 0x00000000)
+I/L4D2-Native(31740): [LOADER] Initializing bin/filesystem_stdio.dll (base 0x01A00000, entry 0x01A343A7)...
+I/L4D2-Native(31740): [LOADER] Initialized bin/filesystem_stdio.dll (ret 1, ebp 0x00000000)
+I/L4D2-Native(31740): [LOADER] Initializing bin/materialsystem.dll (base 0x01B00000, entry 0x01B85389)...
+I/L4D2-Native(31740): VirtualAlloc(00000000, 8388608, 2000) = 67dd0000
+I/L4D2-Native(31740): VirtualAlloc(00000000, 8388608, 2000) = 685d0000
+I/L4D2-Native(31740): [LOADER] Initialized bin/materialsystem.dll (ret 1, ebp 0x00000000)
+I/L4D2-Native(31740): [LOADER] Initializing bin/shaderapidx9.dll (base 0x01D00000, entry 0x01D617E0)...
+I/L4D2-Native(31740): [LOADER] Initialized bin/shaderapidx9.dll (ret 1, ebp 0x00000000)
+I/L4D2-Native(31740): [LOADER] Initializing bin/vphysics.dll (base 0x01F00000, entry 0x02037CC1)...
+I/L4D2-Native(31740): [LOADER] Initialized bin/vphysics.dll (ret 1, ebp 0x00000000)
+I/L4D2-Native(31740): [LOADER] Initializing bin/studiorender.dll (base 0x02100000, entry 0x0216F745)...
+I/L4D2-Native(31740): [LOADER] Initialized bin/studiorender.dll (ret 1, ebp 0x00000000)
+I/L4D2-Native(31740): [LOADER] Initializing bin/soundemittersystem.dll (base 0x02600000, entry 0x026102C6)...
+I/L4D2-Native(31740): [LOADER] Initialized bin/soundemittersystem.dll (ret 1, ebp 0x00000000)
+I/L4D2-Native(31740): [LOADER] Initializing bin/datacache.dll (base 0x02700000, entry 0x0271D5DB)...
+I/L4D2-Native(31740): [LOADER] Initialized bin/datacache.dll (ret 1, ebp 0x00000000)
+I/L4D2-Native(31740): [LOADER] Initializing bin/vgui2.dll (base 0x02800000, entry 0x0282BD46)...
+I/L4D2-Native(31740): RegisterClassA wndproc=02812540
+I/L4D2-Native(31740): RegisterWindowMessageA 'ShutdownValvePlatform' -> 0xC001
+I/L4D2-Native(31740): [LOADER] Initialized bin/vgui2.dll (ret 1, ebp 0x00000000)
+I/L4D2-Native(31740): [LOADER] Initializing bin/vguimatsurface.dll (base 0x02900000, entry 0x029A2B0B)...
+I/L4D2-Native(31740): [LOADER] Initialized bin/vguimatsurface.dll (ret 1, ebp 0x00000000)
+I/L4D2-Native(31740): [LOADER] Initializing left4dead2/bin/matchmaking.dll (base 0x02B00000, entry 0x02B3A42B)...
+I/L4D2-Native(31740): [LOADER] Initialized left4dead2/bin/matchmaking.dll (ret 1, ebp 0x00000000)
+I/L4D2-Native(31740): [LOADER] Initializing bin/serverbrowser.dll (base 0x02C00000, entry 0x02C7E0D7)...
+I/L4D2-Native(31740): [LOADER] Initialized bin/serverbrowser.dll (ret 1, ebp 0x00000000)
+I/L4D2-Native(31740): [LOADER] Initializing left4dead2/bin/client.dll (base 0x02D00000, entry 0x0318305B)...
+I/L4D2-Native(31740): VirtualAlloc(00000000, 15794176, 103000) = 68f60000
+I/L4D2-Native(31740): [LOADER] Initialized left4dead2/bin/client.dll (ret 1, ebp 0x00000000)
+I/L4D2-Native(31740): [LOADER] Initializing left4dead2/bin/server.dll (base 0x03700000, entry 0x03C606DE)...
+D/InsetsAnimationCtrlImpl(31740): notify control request finished for types: 3
+I/ANDR-VIVO-PERF(31740): vivo inside perf_lock_rel of client
+I/L4D2-Native(31740): [LOADER] Initialized left4dead2/bin/server.dll (ret 1, ebp 0x00000000)
+I/L4D2-Native(31740): [LOADER] Initializing bin/launcher.dll (base 0x00E00000, entry 0x00E11D7A)...
+I/L4D2-Native(31740): [LOADER] Initialized bin/launcher.dll (ret 1, ebp 0x00000000)
+I/L4D2-Native(31740): [LOADER] Initializing bin/inputsystem.dll (base 0x00E40000, entry 0x00E49070)...
+W/InteractionJankMonitor(31740): Initializing without READ_DEVICE_CONFIG permission. enabled=false, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.valvesoftware.l4d2
+I/L4D2-Native(31740): [LOADER] Initialized bin/inputsystem.dll (ret 1, ebp 0x00000000)
+I/L4D2-Native(31740): [LOADER] Initializing bin/valve_avi.dll (base 0x00E80000, entry 0x00E8A8B5)...
+I/L4D2-Native(31740): [LOADER] Initialized bin/valve_avi.dll (ret 1, ebp 0x00000000)
+I/L4D2-Native(31740): [LOADER] Initializing bin/unicode.dll (base 0x00EC0000, entry 0x00EC1C56)...
+I/L4D2-Native(31740): [LOADER] Initialized bin/unicode.dll (ret 1, ebp 0x00000000)
+I/L4D2-Native(31740): [LOADER] Initializing bin/scenefilecache.dll (base 0x00F00000, entry 0x00F03D7E)...
+I/L4D2-Native(31740): [LOADER] Initialized bin/scenefilecache.dll (ret 1, ebp 0x00000000)
+I/L4D2-Native(31740): [LOADER] Initializing bin/vscript.dll (base 0x00F30000, entry 0x00F74891)...
+I/L4D2-Native(31740): [LOADER] Initialized bin/vscript.dll (ret 1, ebp 0x00000000)
+I/L4D2-Native(31740): [LOADER] Initializing bin/stdshader_dx9.dll (base 0x01E00000, entry 0x01E4DD90)...
+I/L4D2-Native(31740): [LOADER] Initialized bin/stdshader_dx9.dll (ret 1, ebp 0x00000000)
+I/L4D2-Native(31740): [LOADER] Initializing bin/gameui.dll (base 0x04100000, entry 0x0423E401)...
+I/L4D2-Native(31740): [LOADER] Initialized bin/gameui.dll (ret 1, ebp 0x00000000)
+I/L4D2-Native(31740): [*] Booting Left 4 Dead 2 guest entry at 0x00401841...
+I/L4D2-Native(31740): LoadLibraryExA C:\Left4Dead2\bin\launcher.dll flags=0x8
+I/L4D2-Native(31740): GetFileAttributesA ok: C:\Left4Dead2\bin\filesystem_stdio.dll -> /sdcard/Left4Dead2/bin/filesystem_stdio.dll
+I/L4D2-Native(31740): GetFileAttributesA failed: C:\Left4Dead2\bin\steam.dll -> /sdcard/Left4Dead2/bin/steam.dll
+E/LayerState(31740): Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+I/L4D2-Native(31740): GetFileAttributesA failed: C:\Left4Dead2\steam.dll -> /sdcard/Left4Dead2/steam.dll
+I/L4D2-Native(31740): GetFileAttributesA failed: C:\steam.dll -> save/steam.dll
+I/L4D2-Native(31740): GetFileAttributesA failed: .\steam.dll -> /sdcard/Left4Dead2/steam.dll
+I/L4D2-Native(31740): [CONSOLE] Can't find steam.dll relative to executable path: C:\Left4Dead2\bin.
+I/L4D2-Native(31740): LoadLibraryExA C:\Left4Dead2\bin\filesystem_stdio.dll flags=0x8
+I/L4D2-Native(31740): CreateThread start=0101face param=20004bd0
+I/L4D2-Native(31740): thread slot 1 taken (tid 264)
+I/L4D2-Native(31740): CreateThread start=0101face param=20004e70
+I/L4D2-Native(31740): thread slot 2 taken (tid 268)
+I/L4D2-Native(31740): CreateThread start=0101face param=20005110
+I/L4D2-Native(31740): thread slot 3 taken (tid 272)
+I/L4D2-Native(31740): CreateThread start=0101face param=200053b0
+I/L4D2-Native(31740): thread slot 4 taken (tid 276)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\bin\pak01_dir.vpk (/sdcard/Left4Dead2/bin/pak01_dir.vpk)
+I/L4D2-Native(31740): LoadLibraryExA c:\left4dead2\bin\engine.dll flags=0x8
+I/L4D2-Native(31740): LoadLibraryExA c:\left4dead2\bin\inputsystem.dll flags=0x8
+I/L4D2-Native(31740): LoadLibraryExA c:\left4dead2\bin\materialsystem.dll flags=0x8
+I/L4D2-Native(31740): LoadLibraryExA c:\left4dead2\bin\datacache.dll flags=0x8
+I/L4D2-Native(31740): LoadLibraryExA c:\left4dead2\bin\studiorender.dll flags=0x8
+I/L4D2-Native(31740): LoadLibraryExA c:\left4dead2\bin\vphysics.dll flags=0x8
+I/L4D2-Native(31740): LoadLibraryExA c:\left4dead2\bin\vscript.dll flags=0x8
+I/L4D2-Native(31740): LoadLibraryExA c:\left4dead2\bin\valve_avi.dll flags=0x8
+I/L4D2-Native(31740): LoadLibraryExA c:\left4dead2\bin\vguimatsurface.dll flags=0x8
+I/L4D2-Native(31740): LoadLibraryExA c:\left4dead2\bin\vgui2.dll flags=0x8
+I/L4D2-Native(31740): [CONSOLE] AppFramework : Unable to create system Physics2 Interface v0.5!
+I/L4D2-Native(31740): LoadLibraryExA c:\left4dead2\bin\vstdlib.dll flags=0x8
+I/L4D2-Native(31740): [CONSOLE] Using shader api: shaderapidx9
+I/L4D2-Native(31740): LoadLibraryExA C:\Left4Dead2\.\bin\shaderapidx9.dll flags=0x8
+I/L4D2-Native(31740): Direct3DCreate9(32)
+I/L4D2-GPU(31740): Loading DroidDeck Turnip v0.9.1 through AdrenoTools from /data/app/~~MF3xSk_3Ydc0vDir3qEkig==/com.valvesoftware.l4d2-wjg0rfCDg-Cv5sZkTZl8GA==/lib/arm64/
+I/hook_impl(31740): hook_android_load_sphal_library: filename: vulkan.adreno.so
+I/hook_impl(31740): hook_android_dlopen_ext: filename: vulkan.adreno.so
+I/hook_impl(31740): hook_android_dlopen_ext: loading custom driver: /data/app/~~MF3xSk_3Ydc0vDir3qEkig==/com.valvesoftware.l4d2-wjg0rfCDg-Cv5sZkTZl8GA==/lib/arm64/libvulkan_freedreno.so
+D/vulkan  (31740): searching for layers in '/data/app/~~MF3xSk_3Ydc0vDir3qEkig==/com.valvesoftware.l4d2-wjg0rfCDg-Cv5sZkTZl8GA==/lib/arm64'
+D/vulkan  (31740): searching for layers in '/data/app/~~MF3xSk_3Ydc0vDir3qEkig==/com.valvesoftware.l4d2-wjg0rfCDg-Cv5sZkTZl8GA==/base.apk!/lib/arm64-v8a'
+W/libc    (31740): Access denied finding property "vendor.mesa.fd.rd.dump"
+W/libc    (31740): Access denied finding property "vendor.mesa.fd.rd.dump.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.debug.file"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.trace"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.trace.per.submit"
+W/libc    (31740): Access denied finding property "vendor.mesa.gallium.print.options"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.trace.frame"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.trace.trigger"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.dont.care.as.load"
+W/libc    (31740): Access denied finding property "vendor.mesa.force.vk.vendor"
+W/libc    (31740): Access denied finding property "vendor.mesa.force.vk.devicename"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.wsi.force.bgra8.unorm.first"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.wsi.force.swapchain.to.current.extent"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.wsi.disable.unordered.submits"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.x11.ignore.suboptimal"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.x11.dedicated.event.connection"
+W/libc    (31740): Access denied finding property "vendor.mesa.disable.conservative.lrz"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.dont.reserve.descriptor.set"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.allow.oob.indirect.ubo.loads"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.enable.d24s8.border.color.workaround"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.enable.fast.border.color.for.undefined.formats"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.use.tex.coord.round.nearest.even.mode"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.ignore.frag.depth.direction"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.enable.softfloat32"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.emulate.alpha.to.coverage"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.override.uncached.as.cache.coherent"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.expose.device.local.only.memory.type"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.restrict.subgroup.size.64"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.emulate.second.queue"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.override.graphics.shader.version"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.override.compute.shader.version"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.enable.texel.buffer.emulation"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.enable.ssbo.emulation"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.disable.conservative.fdm.binning"
+W/libc    (31740): Access denied finding property "vendor.mesa.heap.memory.percent"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.allow.concurrent.binning"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.independent.icache.miss"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.autotune.algorithm"
+W/libc    (31740): Access denied finding property "vendor.mesa.adaptive.sync"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.x11.override.min.image.count"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.x11.strict.image.count"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.x11.ensure.min.image.count"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.google.display.timing"
+W/libc    (31740): Access denied finding property "vendor.mesa.driconf.executable.override"
+W/libc    (31740): Access denied finding property "vendor.mesa.process.name"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.gmem"
+W/libc    (31740): Access denied finding property "vendor.mesa.fd.dev.features"
+W/libc    (31740): Access denied finding property "vendor.mesa.log"
+W/libc    (31740): Access denied finding property "vendor.mesa.log.level"
+W/libc    (31740): Access denied finding property "vendor.mesa.log.prefix"
+W/libc    (31740): Access denied finding property "vendor.mesa.log.file.auto"
+W/libc    (31740): Access denied finding property "vendor.mesa.log.file"
+W/MESA    (31740): Gralloc doesn't support lock_ycbcr (video buffers won't be supported)
+I/MESA    (31740): Using fallback gralloc implementation
+W/libc    (31740): Access denied finding property "vendor.mesa.disk.cache.single.file"
+W/libc    (31740): Access denied finding property "vendor.mesa.disk.cache.database"
+W/libc    (31740): Access denied finding property "vendor.mesa.disk.cache.multi.file"
+W/libc    (31740): Access denied finding property "vendor.mesa.shader.cache.max.size"
+W/libc    (31740): Access denied finding property "vendor.mesa.glsl.cache.max.size"
+W/libc    (31740): Access denied finding property "vendor.mesa.shader.cache.disable"
+I/L4D2-GPU(31740): Custom Vulkan GPU: Turnip Adreno (TM) 750 driver=109457507 api=4211056 SSCALED=40 USCALED=40 native_packed_vertices=1
+I/L4D2-GPU(31740): Kisak_GetVkGetInstanceProcAddr: Successfully initialized Turnip Freedreno! GetInstanceProcAddr = 0x7322c61ec8
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.trace"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.trace.per.submit"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.trace.frame"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.trace.trigger"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.dont.care.as.load"
+W/libc    (31740): Access denied finding property "vendor.mesa.force.vk.vendor"
+W/libc    (31740): Access denied finding property "vendor.mesa.force.vk.devicename"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.wsi.force.bgra8.unorm.first"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.wsi.force.swapchain.to.current.extent"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.wsi.disable.unordered.submits"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.x11.ignore.suboptimal"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.x11.dedicated.event.connection"
+W/libc    (31740): Access denied finding property "vendor.mesa.disable.conservative.lrz"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.dont.reserve.descriptor.set"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.allow.oob.indirect.ubo.loads"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.enable.d24s8.border.color.workaround"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.enable.fast.border.color.for.undefined.formats"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.use.tex.coord.round.nearest.even.mode"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.ignore.frag.depth.direction"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.enable.softfloat32"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.emulate.alpha.to.coverage"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.override.uncached.as.cache.coherent"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.expose.device.local.only.memory.type"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.restrict.subgroup.size.64"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.emulate.second.queue"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.override.graphics.shader.version"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.override.compute.shader.version"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.enable.texel.buffer.emulation"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.enable.ssbo.emulation"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.disable.conservative.fdm.binning"
+W/libc    (31740): Access denied finding property "vendor.mesa.heap.memory.percent"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.allow.concurrent.binning"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.independent.icache.miss"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.autotune.algorithm"
+W/libc    (31740): Access denied finding property "vendor.mesa.adaptive.sync"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.x11.override.min.image.count"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.x11.strict.image.count"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.x11.ensure.min.image.count"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.google.display.timing"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.allow.oob.indirect.ubo.loads"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.enable.fast.border.color.for.undefined.formats"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.use.tex.coord.round.nearest.even.mode"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.emulate.alpha.to.coverage"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.autotune.algorithm"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.gmem"
+W/libc    (31740): Access denied finding property "vendor.mesa.fd.dev.features"
+W/libc    (31740): Access denied finding property "vendor.mesa.disk.cache.single.file"
+W/libc    (31740): Access denied finding property "vendor.mesa.disk.cache.database"
+W/libc    (31740): Access denied finding property "vendor.mesa.disk.cache.multi.file"
+W/libc    (31740): Access denied finding property "vendor.mesa.shader.cache.max.size"
+W/libc    (31740): Access denied finding property "vendor.mesa.glsl.cache.max.size"
+W/libc    (31740): Access denied finding property "vendor.mesa.shader.cache.disable"
+I/L4D2-Native(31740): GetFileAttributesA ok: left4dead2\gameinfo.txt -> /sdcard/Left4Dead2/left4dead2/gameinfo.txt
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\bin\pak01_dir.vpk (/sdcard/Left4Dead2/bin/pak01_dir.vpk)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\platform\pak01_dir.vpk (/sdcard/Left4Dead2/platform/pak01_dir.vpk)
+I/L4D2-Native(31740): SteamInternal_CreateInterface(SteamClient020)
+I/L4D2-Native(31740): [STEAM] steam_obj(8: ISteamClient) -> obj=0x20005D30 vt=0x20005BA0 (slots=41)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(SteamUser021)
+I/L4D2-Native(31740): [STEAM] steam_obj(0: ISteamUser) -> obj=0x20005EE0 vt=0x20005D50 (slots=32)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(SteamFriends017)
+I/L4D2-Native(31740): [STEAM] steam_obj(5: ISteamFriends) -> obj=0x20006090 vt=0x20005F00 (slots=70)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(SteamUtils010)
+I/L4D2-Native(31740): [STEAM] steam_obj(2: ISteamUtils) -> obj=0x20006240 vt=0x200060B0 (slots=33)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(SteamMatchMaking009)
+I/L4D2-Native(31740): [STEAM] steam_obj(10: ISteamMatchmaking) -> obj=0x200063F0 vt=0x20006260 (slots=38)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(SteamMatchGameSearch001)
+I/L4D2-Native(31740): [STEAM] steam_obj(12: ISteamMatchGameSearch) -> obj=0x200065A0 vt=0x20006410 (slots=0)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(SteamMatchMakingServers002)
+I/L4D2-Native(31740): [STEAM] steam_obj(11: ISteamMatchMakingServers) -> obj=0x20006750 vt=0x200065C0 (slots=0)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(STEAMUSERSTATS_INTERFACE_VERSION012)
+I/L4D2-Native(31740): [STEAM] steam_obj(3: ISteamUserStats) -> obj=0x20006900 vt=0x20006770 (slots=32)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(STEAMAPPS_INTERFACE_VERSION008)
+I/L4D2-Native(31740): [STEAM] steam_obj(1: ISteamApps) -> obj=0x20006AB0 vt=0x20006920 (slots=25)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(SteamNetworking006)
+I/L4D2-Native(31740): [STEAM] steam_obj(9: ISteamNetworking) -> obj=0x20006C60 vt=0x20006AD0 (slots=22)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(STEAMREMOTESTORAGE_INTERFACE_VERSION016)
+I/L4D2-Native(31740): [STEAM] steam_obj(4: ISteamRemoteStorage) -> obj=0x20006E10 vt=0x20006C80 (slots=96)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(STEAMSCREENSHOTS_INTERFACE_VERSION003)
+I/L4D2-Native(31740): [STEAM] steam_obj(14: ISteamScreenshots) -> obj=0x20006FC0 vt=0x20006E30 (slots=8)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(STEAMHTTP_INTERFACE_VERSION003)
+I/L4D2-Native(31740): [STEAM] steam_obj(15: ISteamHTTP) -> obj=0x20007170 vt=0x20006FE0 (slots=15)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(SteamController008)
+I/L4D2-Native(31740): [STEAM] steam_obj(7: ISteamController) -> obj=0x20007320 vt=0x20007190 (slots=41)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(STEAMUGC_INTERFACE_VERSION016)
+I/L4D2-Native(31740): [STEAM] steam_obj(13: ISteamUGC) -> obj=0x200074D0 vt=0x20007340 (slots=4)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(STEAMAPPLIST_INTERFACE_VERSION001)
+I/L4D2-Native(31740): [STEAM] steam_obj(16: ISteamAppList) -> obj=0x20007680 vt=0x200074F0 (slots=0)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(STEAMMUSIC_INTERFACE_VERSION001)
+I/L4D2-Native(31740): [STEAM] steam_obj(21: ISteamMusic) -> obj=0x20007830 vt=0x200076A0 (slots=0)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(STEAMMUSICREMOTE_INTERFACE_VERSION001)
+I/L4D2-Native(31740): [STEAM] steam_obj(22: ISteamMusicRemote) -> obj=0x200079E0 vt=0x20007850 (slots=0)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(STEAMHTMLSURFACE_INTERFACE_VERSION_005)
+I/L4D2-Native(31740): [STEAM] steam_obj(17: ISteamHTMLSurface) -> obj=0x20007B90 vt=0x20007A00 (slots=0)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(STEAMINVENTORY_INTERFACE_V003)
+I/L4D2-Native(31740): [STEAM] steam_obj(18: ISteamInventory) -> obj=0x20007D40 vt=0x20007BB0 (slots=0)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(STEAMVIDEO_INTERFACE_V007)
+I/L4D2-Native(31740): [STEAM] steam_obj(19: ISteamVideo) -> obj=0x20007EF0 vt=0x20007D60 (slots=0)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(STEAMPARENTALSETTINGS_INTERFACE_VERSION001)
+I/L4D2-Native(31740): [STEAM] steam_obj(20: ISteamParentalSettings) -> obj=0x200080A0 vt=0x20007F10 (slots=0)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(SteamInput006)
+I/L4D2-Native(31740): [STEAM] steam_obj(6: ISteamInput) -> obj=0x20008250 vt=0x200080C0 (slots=41)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc3\bin\pak01_dir.vpk (/sdcard/Left4Dead2/left4dead2_dlc3/bin/pak01_dir.vpk)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc2\bin\pak01_dir.vpk (/sdcard/Left4Dead2/left4dead2_dlc2/bin/pak01_dir.vpk)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc1\bin\pak01_dir.vpk (/sdcard/Left4Dead2/left4dead2_dlc1/bin/pak01_dir.vpk)
+I/L4D2-Native(31740): VirtualAlloc(00000000, 4259840, 103000) = 6a150000
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2\bin\pak01_dir.vpk (/sdcard/Left4Dead2/left4dead2/bin/pak01_dir.vpk)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\hl2\pak01_dir.vpk (/sdcard/Left4Dead2/hl2/pak01_dir.vpk)
+I/L4D2-Native(31740): RegisterWindowMessageA 'MSWHEEL_ROLLMSG' -> 0xC002
+I/L4D2-Native(31740): LoadLibraryExA C:\Left4Dead2\.\bin\XInput1_4.dll flags=0x8
+I/L4D2-Native(31740): SteamInternal_CreateInterface(SteamClient020)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(SteamUser021)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(SteamFriends017)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(SteamUtils010)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(SteamMatchMaking009)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(SteamMatchGameSearch001)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(SteamMatchMakingServers002)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(STEAMUSERSTATS_INTERFACE_VERSION012)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(STEAMAPPS_INTERFACE_VERSION008)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(SteamNetworking006)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(STEAMREMOTESTORAGE_INTERFACE_VERSION016)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(STEAMSCREENSHOTS_INTERFACE_VERSION003)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(STEAMHTTP_INTERFACE_VERSION003)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(SteamController008)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(STEAMUGC_INTERFACE_VERSION016)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(STEAMAPPLIST_INTERFACE_VERSION001)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(STEAMMUSIC_INTERFACE_VERSION001)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(STEAMMUSICREMOTE_INTERFACE_VERSION001)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(STEAMHTMLSURFACE_INTERFACE_VERSION_005)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(STEAMINVENTORY_INTERFACE_V003)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(STEAMVIDEO_INTERFACE_V007)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(STEAMPARENTALSETTINGS_INTERFACE_VERSION001)
+I/L4D2-Native(31740): SteamInternal_FindOrCreateUserInterface(SteamInput006)
+I/L4D2-Native(31740): LoadLibraryExA C:\Left4Dead2\.\bin\USER32.dll flags=0x8
+I/HWUI    (31740): Using FreeType backend (prop=Auto)
+I/L4D2-Native(31740): CreateFileA /sdcard/Left4Dead2/bin/dxsupport.cfg -> fd 192
+I/L4D2-Native(31740): LoadLibraryExA c:\left4dead2\bin\stdshader_dbg.dll flags=0x8
+I/L4D2-Native(31740): LoadLibraryExA c:\left4dead2\bin\stdshader_dx9.dll flags=0x8
+I/L4D2-Native(31740): VirtualAlloc(00000000, 6553600, 2000) = 6a5a0000
+I/L4D2-Native(31740): VirtualAlloc(00000000, 6553600, 2000) = 6abe0000
+I/L4D2-Native(31740): VirtualAlloc(00000000, 16777216, 2000) = 6b220000
+I/L4D2-Native(31740): VirtualAlloc(00000000, 16777216, 2000) = 6c220000
+I/L4D2-Native(31740): VirtualAlloc(00000000, 16777216, 2000) = 6d220000
+I/L4D2-Native(31740): VirtualAlloc(00000000, 16777216, 2000) = 6e220000
+I/L4D2-Native(31740): [WARN] unimplemented import AVIFIL32!AVIFileInit called from 0x00E82ED0 (returning 0)
+I/L4D2-Native(31740): LoadLibraryExA c:\left4dead2\bin\chromehtml.dll flags=0x8
+I/L4D2-Native(31740): [CONSOLE] Could not find factory interface in library chromehtml
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\pak01_dir.vpk (/sdcard/Left4Dead2/pak01_dir.vpk)
+I/vesoftware.l4d2(31740): Compiler allocated 7545KB to compile void android.view.ViewRootImpl.performTraversals(long)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\platform\left4dead2\pak02_dir.vpk (/sdcard/Left4Dead2/platform/left4dead2/pak02_dir.vpk)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\update\left4dead2\pak02_dir.vpk (/sdcard/Left4Dead2/update/left4dead2/pak02_dir.vpk)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc3\left4dead2\pak02_dir.vpk (/sdcard/Left4Dead2/left4dead2_dlc3/left4dead2/pak02_dir.vpk)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc2\left4dead2\pak02_dir.vpk (/sdcard/Left4Dead2/left4dead2_dlc2/left4dead2/pak02_dir.vpk)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc1\left4dead2\pak02_dir.vpk (/sdcard/Left4Dead2/left4dead2_dlc1/left4dead2/pak02_dir.vpk)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2\left4dead2\pak02_dir.vpk (/sdcard/Left4Dead2/left4dead2/left4dead2/pak02_dir.vpk)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\hl2\left4dead2\pak02_dir.vpk (/sdcard/Left4Dead2/hl2/left4dead2/pak02_dir.vpk)
+I/L4D2-Native(31740): display aspect 0:0
+I/L4D2-Native(31740): LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\game_shader_dx6.dll flags=0x8
+I/L4D2-Native(31740): LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\game_shader_dx7.dll flags=0x8
+I/L4D2-Native(31740): LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\game_shader_dx8.dll flags=0x8
+I/L4D2-Native(31740): LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\game_shader_dx9.dll flags=0x8
+I/L4D2-Native(31740): FindFirstFileA c:\left4dead2\left4dead2_dlc3\bin\game_shader_generic* -> /sdcard/Left4Dead2/left4dead2_dlc3/bin/game_shader_generic* (no such folder)
+I/L4D2-Native(31740): FindFirstFileA c:\left4dead2\left4dead2_dlc2\bin\game_shader_generic* -> /sdcard/Left4Dead2/left4dead2_dlc2/bin/game_shader_generic* (no such folder)
+I/L4D2-Native(31740): FindFirstFileA c:\left4dead2\left4dead2_dlc1\bin\game_shader_generic* -> /sdcard/Left4Dead2/left4dead2_dlc1/bin/game_shader_generic* (no such folder)
+I/L4D2-Native(31740): FindFirstFileA c:\left4dead2\left4dead2\bin\game_shader_generic* -> /sdcard/Left4Dead2/left4dead2/bin/game_shader_generic*
+I/L4D2-Native(31740): [CONSOLE] Querying for subscribed files
+I/L4D2-Native(31740): [STEAM] ISteamRemoteStorage stub called with arg 0x00000000 (RET64 1)
+I/L4D2-Native(31740): CreateFileA /sdcard/Left4Dead2/left4dead2/cfg/config.cfg -> fd 192
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\platform\gameinfo.txt (/sdcard/Left4Dead2/platform/gameinfo.txt)
+I/L4D2-Native(31740): LoadLibraryExA C:\Left4Dead2\.\bin\unicode.dll flags=0x8
+I/L4D2-Native(31740): [NET] bind(sock=1, fd=192, port=27015) SUCCESS
+I/L4D2-Native(31740): [NET] sendto(s=1, fd=192, len=1, to=127.0.0.1:27015) -> 1 (errno=22)
+I/L4D2-Native(31740): RegisterClassW wndproc=01404a10
+I/L4D2-Native(31740): CreateWindowExW 2400x1080
+I/L4D2-Native(31740): user32: SetWindowLong(GWL_WNDPROC, 0x014058a0) -> prev 0x01404a10
+I/L4D2-Native(31740): user32: SetWindowLong(GWL_WNDPROC, 0x00e42840) -> prev 0x014058a0
+I/L4D2-Native(31740): user32: SetWindowLong(GWL_WNDPROC, 0x029071b0) -> prev 0x00e42840
+I/L4D2-Native(31740): BC texture emulation off
+I/L4D2-Native(31740): CreateDevice 1600x720 fmt=21 ds=1/75 windowed(guest)=0 flags=52 interval=1
+I/DXVK_KISAK(31740): CSNO_MRTSS on (14 formats)
+W/libc    (31740): Access denied finding property "vendor.mesa.ir3.shader.debug"
+W/libc    (31740): Access denied finding property "vendor.mesa.ir3.shader.override.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.ir3.shader.bisect.dump.ids.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.ir3.shader.bisect.lo"
+W/libc    (31740): Access denied finding property "vendor.mesa.ir3.shader.bisect.hi"
+W/libc    (31740): Access denied finding property "vendor.mesa.ir3.shader.bisect.disasm"
+W/libc    (31740): Access denied finding property "vendor.mesa.gcm"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.enable.pipeline.cache"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.autotune.algo"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.autotune.flags"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.debug.stale.regs.range"
+W/libc    (31740): Access denied finding property "vendor.mesa.tu.gpu.tracepoint"
+W/libc    (31740): Access denied finding property "vendor.mesa.gpu.traces"
+W/libc    (31740): Access denied finding property "vendor.mesa.gpu.tracefile"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.enable.pipeline.cache"
+W/libc    (31740): Access denied finding property "vendor.mesa.vk.max.timeout"
+I/DXVK_KISAK(31740): CSNO_MRTSS5AE d3d9/dxvk cpu-fastpath active
+I/DXVK_KISAK(31740): R-DXVK-RACE: D3D9 CS context 0xb4000075e8ddde20 owns the kisak dxvk caches
+I/L4D2-Native(31740): CreateDevice -> 00000000
+I/L4D2-Native(31740): RegisterClassA ignored wndproc=01d28390 (locked to 0x029071b0)
+I/L4D2-Native(31740): CreateWindowExA 'shaderdx8' 0x0
+I/L4D2-Native(31740): CreateTexture 1x1 levels 0 usage 200 fmt 15 pool 0 -> 00000000
+I/L4D2-Native(31740): CreateTexture 1600x720 levels 1 usage 1 fmt 15 pool 0 -> 00000000
+I/L4D2-Native(31740): CreateTexture 1x1 levels 1 usage 0 fmt 16 pool 1 -> 00000000
+I/L4D2-Native(31740): CreateTexture 1x1 levels 1 usage 0 fmt 15 pool 1 -> 00000000
+I/L4D2-Native(31740): CreateCubeTexture 32x32 levels 1 usage 0 fmt 3f pool 1 -> 00000000
+I/DXVK_KISAK(31740): CSNO_DXVK_WAIT_EVENT #1 access=1 readOnly=0 flags=0x80000800 wait_us=789
+I/DXVK_KISAK(31740): CSNO_DXVK_WAIT_EVENT #2 access=1 readOnly=0 flags=0x80000800 wait_us=554
+I/DXVK_KISAK(31740): CSNO_DXVK_WAIT_EVENT #3 access=1 readOnly=0 flags=0x80000800 wait_us=248
+I/DXVK_KISAK(31740): CSNO_DXVK_WAIT_EVENT #4 access=1 readOnly=0 flags=0x80000800 wait_us=237
+I/DXVK_KISAK(31740): CSNO_DXVK_WAIT_EVENT #5 access=1 readOnly=0 flags=0x80000800 wait_us=566
+I/DXVK_KISAK(31740): CSNO_DXVK_WAIT_EVENT #6 access=1 readOnly=0 flags=0x80000800 wait_us=233
+I/DXVK_KISAK(31740): CSNO_DXVK_WAIT_EVENT #7 access=1 readOnly=0 flags=0x80000800 wait_us=264
+I/DXVK_KISAK(31740): CSNO_DXVK_WAIT_EVENT #8 access=1 readOnly=0 flags=0x80000800 wait_us=250
+I/DXVK_KISAK(31740): CSNO_DXVK_WAIT_EVENT #9 access=1 readOnly=0 flags=0x80000800 wait_us=257
+I/DXVK_KISAK(31740): CSNO_DXVK_WAIT_EVENT #10 access=1 readOnly=0 flags=0x80000800 wait_us=237
+I/DXVK_KISAK(31740): CSNO_DXVK_WAIT_EVENT #11 access=1 readOnly=0 flags=0x80000800 wait_us=575
+I/DXVK_KISAK(31740): CSNO_DXVK_WAIT_EVENT #12 access=1 readOnly=0 flags=0x80000800 wait_us=227
+I/L4D2-Native(31740): LoadLibraryExA c:\left4dead2\bin\vaudio_miles.dll flags=0x8
+I/L4D2-Native(31740): LoadLibraryExA C:\Left4Dead2\.\bin\vaudio_miles.dll flags=0x8
+I/L4D2-Native(31740): LoadLibraryExA vaudio_miles.dll flags=0x8
+I/L4D2-Native(31740): user32: cursor visibility changed to 0
+I/L4D2-Native(31740): [CONSOLE] BinkOpen( c:\left4dead2\left4dead2\media\valve.bik )
+I/AAudio  (31740): AAudioStreamBuilder_openStream() called ----------------------------------------
+I/AudioStreamBuilder(31740): rate   =  48000, channels  = 2, channelMask = 0x80000003, format   = 0x5, sharing = SH, dir = OUTPUT
+I/AudioStreamBuilder(31740): devices = AUDIO_PORT_HANDLE_NONE, sessionId = -1, perfMode = 10, callback: OFF with frames = 0
+I/AudioStreamBuilder(31740): usage  =      0, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+I/AudioStreamBuilder(31740): privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+D/AudioStreamBuilder(31740): build, global mmap policy is 0
+D/AudioStreamBuilder(31740): build, system mmap policy is 2
+D/AudioStreamBuilder(31740): build, final mmap policy is 2
+D/AudioStreamBuilder(31740): build, system mmap exclusive policy is 2
+D/AudioStreamBuilder(31740): build, final mmap exclusive policy is 2
+D/AudioSystem(31740): onNewServiceWithAdapter: media.audio_flinger service obtained 0xb400007458ea49d0
+D/AudioSystem(31740): getService: IAudioFlingerService retrieved: 0xb4000073d8e7d620  IAudioFlinger cached: 0xb400007458ea49d0
+D/AudioStreamBuilder(31740): build() MMAP not used because AAUDIO_PERFORMANCE_MODE_LOW_LATENCY or AAUDIO_PERFORMANCE_MODE_POWER_SAVING_OFFLOADED not requested.
+D/vesoftware.l4d2(31740): PlayerBase::PlayerBase()
+D/AudioStreamTrack(31740): open(), request notificationFrames = 0, frameCount = 0
+I/AudioTrack(31740): set(): streamType -1, sampleRate 48000, format 0x5, channelMask 0x3, frameCount 0, flags 0x2, notificationFrames 0, sessionId 0, transferType 3, uid -1, pid -1
+D/AudioSystem(31740): getPkgNameFromPid found client name com.valvesoftware.l4d2(31740)
+D/AudioTrack(31740): get APPSharePck NULL
+D/AudioSystem(31740): getPkgNameFromPid found client name com.valvesoftware.l4d2(31740)
+D/AudioSystem(31740): add vgclist = null clientPkg = com.valvesoftware.l4d2 vgcroname = ro.vivo.cust.incallmusic.whitelist.pkgs
+D/AudioSystem(31740): vgclist unavailable
+W/AudioSystem(31740): setParameters: PlaybackCaptureProtectSupport=com.valvesoftware.l4d2
+D/AudioTrack(31740): get APPSharePck NULL
+D/AudioSystem(31740): getPkgNameFromPid found client name com.valvesoftware.l4d2(31740)
+D/AudioSystem(31740): getPkgNameFromPid found client name com.valvesoftware.l4d2(31740)
+D/AAudioStream(31740): setState(s#1) from 0 to 2
+I/AAudio  (31740): AAudioStreamBuilder_openStream() got Legacy, devIds = [3], perf = NO, burst = 962
+I/AAudio  (31740): AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#1 ----------------
+D/AAudio  (31740): AAudioStream_requestStart(s#1) called --------------
+D/AAudioStream(31740): setState(s#1) from 2 to 3
+D/AudioSystem(31740): getPkgNameFromPid found client name com.valvesoftware.l4d2(31740)
+I/AudioTrack(31740): start(calling package is:com.valvesoftware.l4d2, portId:1899, sessionId:3207937): prior state:STATE_STOPPED
+D/AudioSystem(31740): getPkgNameFromPid found client name com.valvesoftware.l4d2(31740)
+W/AidlConversionCppNdk(31740): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
+D/AudioStreamTrack(31740): requestStart_l  deviceIds 3
+D/AudioStreamLegacy(31740): onAudioDeviceUpdate() devices 3 => 3
+D/AudioStreamLegacy(31740): onAudioDeviceUpdate, ignore device update as it is the same as the old one
+D/AAudio  (31740): AAudioStream_requestStart(s#1) returned 0 ---------
+I/L4D2-Native(31740): Bink open: /sdcard/Left4Dead2/left4dead2/media/valve.bik 1280x720 303 frames 181800/7807 fps audio_tracks=1
+I/L4D2-Native(31740): CreateTexture 1280x720 levels 1 usage 0 fmt 32 pool 1 -> 00000000
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\update\videomaterial.vmt (/sdcard/Left4Dead2/update/videomaterial.vmt)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc3\videomaterial.vmt (/sdcard/Left4Dead2/left4dead2_dlc3/videomaterial.vmt)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc2\videomaterial.vmt (/sdcard/Left4Dead2/left4dead2_dlc2/videomaterial.vmt)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc1\videomaterial.vmt (/sdcard/Left4Dead2/left4dead2_dlc1/videomaterial.vmt)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2\videomaterial.vmt (/sdcard/Left4Dead2/left4dead2/videomaterial.vmt)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\hl2\videomaterial.vmt (/sdcard/Left4Dead2/hl2/videomaterial.vmt)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\update\shaders\vsh\bik_vs20.vcs (/sdcard/Left4Dead2/update/shaders/vsh/bik_vs20.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc3\shaders\vsh\bik_vs20.vcs (/sdcard/Left4Dead2/left4dead2_dlc3/shaders/vsh/bik_vs20.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc2\shaders\vsh\bik_vs20.vcs (/sdcard/Left4Dead2/left4dead2_dlc2/shaders/vsh/bik_vs20.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc1\shaders\vsh\bik_vs20.vcs (/sdcard/Left4Dead2/left4dead2_dlc1/shaders/vsh/bik_vs20.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2\shaders\vsh\bik_vs20.vcs (/sdcard/Left4Dead2/left4dead2/shaders/vsh/bik_vs20.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\hl2\shaders\vsh\bik_vs20.vcs (/sdcard/Left4Dead2/hl2/shaders/vsh/bik_vs20.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\update\shaders\fxc\bik_vs20.vcs (/sdcard/Left4Dead2/update/shaders/fxc/bik_vs20.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc3\shaders\fxc\bik_vs20.vcs (/sdcard/Left4Dead2/left4dead2_dlc3/shaders/fxc/bik_vs20.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc2\shaders\fxc\bik_vs20.vcs (/sdcard/Left4Dead2/left4dead2_dlc2/shaders/fxc/bik_vs20.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc1\shaders\fxc\bik_vs20.vcs (/sdcard/Left4Dead2/left4dead2_dlc1/shaders/fxc/bik_vs20.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2\shaders\fxc\bik_vs20.vcs (/sdcard/Left4Dead2/left4dead2/shaders/fxc/bik_vs20.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\update\shaders\psh\bik_ps20b.vcs (/sdcard/Left4Dead2/update/shaders/psh/bik_ps20b.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc3\shaders\psh\bik_ps20b.vcs (/sdcard/Left4Dead2/left4dead2_dlc3/shaders/psh/bik_ps20b.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc2\shaders\psh\bik_ps20b.vcs (/sdcard/Left4Dead2/left4dead2_dlc2/shaders/psh/bik_ps20b.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc1\shaders\psh\bik_ps20b.vcs (/sdcard/Left4Dead2/left4dead2_dlc1/shaders/psh/bik_ps20b.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2\shaders\psh\bik_ps20b.vcs (/sdcard/Left4Dead2/left4dead2/shaders/psh/bik_ps20b.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\hl2\shaders\psh\bik_ps20b.vcs (/sdcard/Left4Dead2/hl2/shaders/psh/bik_ps20b.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\update\shaders\fxc\bik_ps20b.vcs (/sdcard/Left4Dead2/update/shaders/fxc/bik_ps20b.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc3\shaders\fxc\bik_ps20b.vcs (/sdcard/Left4Dead2/left4dead2_dlc3/shaders/fxc/bik_ps20b.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc2\shaders\fxc\bik_ps20b.vcs (/sdcard/Left4Dead2/left4dead2_dlc2/shaders/fxc/bik_ps20b.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc1\shaders\fxc\bik_ps20b.vcs (/sdcard/Left4Dead2/left4dead2_dlc1/shaders/fxc/bik_ps20b.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2\shaders\fxc\bik_ps20b.vcs (/sdcard/Left4Dead2/left4dead2/shaders/fxc/bik_ps20b.vcs)
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.debug"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.dump.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.read.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.force.unstructured"
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\update\shaders\fxc\bik_ps20b.vcs (/sdcard/Left4Dead2/update/shaders/fxc/bik_ps20b.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc3\shaders\fxc\bik_ps20b.vcs (/sdcard/Left4Dead2/left4dead2_dlc3/shaders/fxc/bik_ps20b.vcs)
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.dump.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.read.path"
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc2\shaders\fxc\bik_ps20b.vcs (/sdcard/Left4Dead2/left4dead2_dlc2/shaders/fxc/bik_ps20b.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc1\shaders\fxc\bik_ps20b.vcs (/sdcard/Left4Dead2/left4dead2_dlc1/shaders/fxc/bik_ps20b.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2\shaders\fxc\bik_ps20b.vcs (/sdcard/Left4Dead2/left4dead2/shaders/fxc/bik_ps20b.vcs)
+I/L4D2-Native(31740): input: XInputGetState(0) first call
+I/L4D2-Native(31740): input: XInputGetState(0) 1 calls in 2137 ms
+I/L4D2-Native(31740): input: SDL_NumJoysticks=1
+I/L4D2-Native(31740): input: XInputGetState(1) first call
+I/L4D2-Native(31740): input: XInputGetState(2) first call
+I/L4D2-Native(31740): input: XInputGetState(3) first call
+I/L4D2-Native(31740): input: posted WM_ACTIVATEAPP/WM_ACTIVATE/WM_SETFOCUS
+I/L4D2-Native(31740): Bink frame: 1/303 audio_nonzero=45821
+W/qdgralloc(31740): GetSize: Pixel format: 0x3b is not supported by gralloc
+W/qdgralloc(31740): gralloc failed to allocate buffer for size 0 format 59 AWxAH 1x1 usage 2816
+E/Gralloc4(31740): isSupported(1, 1, 59, 1, ...) failed with 7
+E/GraphicBufferAllocator(31740): Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 2
+E/AHardwareBuffer(31740): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -2), handle=0x0
+W/qdgralloc(31740): GetSize: Pixel format: 0x3b is not supported by gralloc
+W/qdgralloc(31740): gralloc failed to allocate buffer for size 0 format 59 AWxAH 1x1 usage 2816
+E/Gralloc4(31740): isSupported(1, 1, 59, 1, ...) failed with 7
+E/GraphicBufferAllocator(31740): Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 2
+E/AHardwareBuffer(31740): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -2), handle=0x0
+I/DXVK_KISAK(31740): CSNO_PREROTATE wanted 0 vendor 0x5143 currentTransform 0x2 rotation 0 image 2400x1080
+I/DXVK_KISAK(31740): CSNO_SWAPUSAGE requested 0x0 supported 0x9f applied 0x0 usage 0x12 vendor 0x5143
+D/AAudioStream(31740): setState(s#1) from 3 to 4
+I/DXVK_KISAK(31740): CSNO_SWAPIMAGES min 4 max 64 requested 4 actual 5 mode 1 fifo_extra 0 floor 0
+W/qdgralloc(31740): GetSize: Pixel format: 0x3b is not supported by gralloc
+W/qdgralloc(31740): gralloc failed to allocate buffer for size 0 format 59 AWxAH 1x1 usage 2816
+E/Gralloc4(31740): isSupported(1, 1, 59, 1, ...) failed with 7
+E/GraphicBufferAllocator(31740): Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 2
+E/AHardwareBuffer(31740): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -2), handle=0x0
+W/qdgralloc(31740): GetSize: Pixel format: 0x3b is not supported by gralloc
+W/qdgralloc(31740): gralloc failed to allocate buffer for size 0 format 59 AWxAH 1x1 usage 2816
+E/Gralloc4(31740): isSupported(1, 1, 59, 1, ...) failed with 7
+E/GraphicBufferAllocator(31740): Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 2
+E/AHardwareBuffer(31740): GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -2), handle=0x0
+I/DXVK_KISAK(31740): CSNO_PREROTATE wanted 0 vendor 0x5143 currentTransform 0x2 rotation 0 image 2400x1080
+I/DXVK_KISAK(31740): CSNO_SWAPUSAGE requested 0x0 supported 0x9f applied 0x0 usage 0x12 vendor 0x5143
+E/qdgralloc(31740): BufferManager::ReleaseBuffer ref_count = 1
+E/qdgralloc(31740): BufferManager::ReleaseBuffer ref_count = 1
+E/qdgralloc(31740): BufferManager::ReleaseBuffer ref_count = 1
+E/qdgralloc(31740): BufferManager::ReleaseBuffer ref_count = 1
+E/qdgralloc(31740): BufferManager::ReleaseBuffer ref_count = 1
+I/DXVK_KISAK(31740): CSNO_SWAPIMAGES min 5 max 64 requested 5 actual 5 mode 2 fifo_extra 0 floor 5
+I/DXVK_KISAK(31740): CSNO_SWAPIMAGES requery min 4 -> 4 (created 5) recreate 0
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.dump.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.read.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.dump.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.read.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.dump.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.read.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.dump.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.read.path"
+W/binder:31740_5(31740): type=1400 audit(0.0:77597381): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77597382): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77597384): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77597479): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77597480): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+I/L4D2-Native(31740): input: XInputGetState(0) 48 calls in 2039 ms
+W/binder:31740_5(31740): type=1400 audit(0.0:77597482): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77597551): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77597552): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77597554): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+D/ProfileInstaller(31740): Installing profile for com.valvesoftware.l4d2
+I/L4D2-Native(31740): input: XInputGetState(0) 47 calls in 2019 ms
+W/binder:31740_5(31740): type=1400 audit(0.0:77597623): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77597624): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77597626): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+I/L4D2-Native(31740): [PERF] turnip 1600x720 23.4 fps p50=42.94 p95=43.03 p99=43.05 ms present=0.12 failures=0
+W/binder:31740_5(31740): type=1400 audit(0.0:77597695): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77597696): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77597698): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+I/L4D2-Native(31740): input: XInputGetState(0) 47 calls in 2018 ms
+W/binder:31740_5(31740): type=1400 audit(0.0:77597767): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77597768): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77597770): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77597839): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77597840): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77597842): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+I/L4D2-Native(31740): input: XInputGetState(0) 47 calls in 2018 ms
+W/binder:31740_5(31740): type=1400 audit(0.0:77597911): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77597912): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77597914): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77597983): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77597984): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77597986): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+I/L4D2-Native(31740): [PERF] turnip 1600x720 23.3 fps p50=42.94 p95=43.02 p99=43.06 ms present=0.11 failures=0
+I/L4D2-Native(31740): input: XInputGetState(0) 47 calls in 2019 ms
+I/L4D2-Native(31740): Bink frame: 240/303 audio_nonzero=787690
+W/binder:31740_5(31740): type=1400 audit(0.0:77598055): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77598056): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77598058): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77598127): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77598128): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77598130): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+I/L4D2-Native(31740): input: XInputGetState(0) 47 calls in 2018 ms
+W/binder:31740_5(31740): type=1400 audit(0.0:77598199): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77598200): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_5(31740): type=1400 audit(0.0:77598202): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+I/L4D2-Native(31740): frame 300
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\update\shaders\vsh\vertexlit_and_unlit_generic_vs20.vcs (/sdcard/Left4Dead2/update/shaders/vsh/vertexlit_and_unlit_generic_vs20.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc3\shaders\vsh\vertexlit_and_unlit_generic_vs20.vcs (/sdcard/Left4Dead2/left4dead2_dlc3/shaders/vsh/vertexlit_and_unlit_generic_vs20.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc2\shaders\vsh\vertexlit_and_unlit_generic_vs20.vcs (/sdcard/Left4Dead2/left4dead2_dlc2/shaders/vsh/vertexlit_and_unlit_generic_vs20.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc1\shaders\vsh\vertexlit_and_unlit_generic_vs20.vcs (/sdcard/Left4Dead2/left4dead2_dlc1/shaders/vsh/vertexlit_and_unlit_generic_vs20.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2\shaders\vsh\vertexlit_and_unlit_generic_vs20.vcs (/sdcard/Left4Dead2/left4dead2/shaders/vsh/vertexlit_and_unlit_generic_vs20.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\hl2\shaders\vsh\vertexlit_and_unlit_generic_vs20.vcs (/sdcard/Left4Dead2/hl2/shaders/vsh/vertexlit_and_unlit_generic_vs20.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\update\shaders\fxc\vertexlit_and_unlit_generic_vs20.vcs (/sdcard/Left4Dead2/update/shaders/fxc/vertexlit_and_unlit_generic_vs20.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc3\shaders\fxc\vertexlit_and_unlit_generic_vs20.vcs (/sdcard/Left4Dead2/left4dead2_dlc3/shaders/fxc/vertexlit_and_unlit_generic_vs20.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc2\shaders\fxc\vertexlit_and_unlit_generic_vs20.vcs (/sdcard/Left4Dead2/left4dead2_dlc2/shaders/fxc/vertexlit_and_unlit_generic_vs20.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc1\shaders\fxc\vertexlit_and_unlit_generic_vs20.vcs (/sdcard/Left4Dead2/left4dead2_dlc1/shaders/fxc/vertexlit_and_unlit_generic_vs20.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2\shaders\fxc\vertexlit_and_unlit_generic_vs20.vcs (/sdcard/Left4Dead2/left4dead2/shaders/fxc/vertexlit_and_unlit_generic_vs20.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\update\shaders\psh\vertexlit_and_unlit_generic_ps20b.vcs (/sdcard/Left4Dead2/update/shaders/psh/vertexlit_and_unlit_generic_ps20b.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc3\shaders\psh\vertexlit_and_unlit_generic_ps20b.vcs (/sdcard/Left4Dead2/left4dead2_dlc3/shaders/psh/vertexlit_and_unlit_generic_ps20b.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc2\shaders\psh\vertexlit_and_unlit_generic_ps20b.vcs (/sdcard/Left4Dead2/left4dead2_dlc2/shaders/psh/vertexlit_and_unlit_generic_ps20b.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc1\shaders\psh\vertexlit_and_unlit_generic_ps20b.vcs (/sdcard/Left4Dead2/left4dead2_dlc1/shaders/psh/vertexlit_and_unlit_generic_ps20b.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2\shaders\psh\vertexlit_and_unlit_generic_ps20b.vcs (/sdcard/Left4Dead2/left4dead2/shaders/psh/vertexlit_and_unlit_generic_ps20b.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\hl2\shaders\psh\vertexlit_and_unlit_generic_ps20b.vcs (/sdcard/Left4Dead2/hl2/shaders/psh/vertexlit_and_unlit_generic_ps20b.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\update\shaders\fxc\vertexlit_and_unlit_generic_ps20b.vcs (/sdcard/Left4Dead2/update/shaders/fxc/vertexlit_and_unlit_generic_ps20b.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc3\shaders\fxc\vertexlit_and_unlit_generic_ps20b.vcs (/sdcard/Left4Dead2/left4dead2_dlc3/shaders/fxc/vertexlit_and_unlit_generic_ps20b.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc2\shaders\fxc\vertexlit_and_unlit_generic_ps20b.vcs (/sdcard/Left4Dead2/left4dead2_dlc2/shaders/fxc/vertexlit_and_unlit_generic_ps20b.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc1\shaders\fxc\vertexlit_and_unlit_generic_ps20b.vcs (/sdcard/Left4Dead2/left4dead2_dlc1/shaders/fxc/vertexlit_and_unlit_generic_ps20b.vcs)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2\shaders\fxc\vertexlit_and_unlit_generic_ps20b.vcs (/sdcard/Left4Dead2/left4dead2/shaders/fxc/vertexlit_and_unlit_generic_ps20b.vcs)
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.dump.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.read.path"
+I/L4D2-Native(31740): Bink close: frame=303/303 decoded=303 audio_nonzero=787690
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.dump.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.read.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.dump.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.read.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.dump.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.read.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.dump.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.read.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.dump.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.read.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.dump.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.read.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.dump.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.read.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.dump.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.read.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.dump.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.read.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.dump.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.read.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.dump.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.read.path"
+D/AAudio  (31740): AAudioStream_requestStop(s#1) called
+D/AAudioStream(31740): setState(s#1) from 4 to 9
+D/AudioSystem(31740): getPkgNameFromPid found client name com.valvesoftware.l4d2(31740)
+I/AudioTrack(31740): stop(calling package is:com.valvesoftware.l4d2, portId:1899, sessionId:3207937): prior state:STATE_ACTIVE
+D/AudioSystem(31740): getPkgNameFromPid found client name com.valvesoftware.l4d2(31740)
+D/AudioTrack(31740): stop(1899): called with 627712 frames delivered
+D/AAudio  (31740): AAudioStream_close(s#1) called ---------------
+D/AAudioStream(31740): setState(s#1) from 9 to 11
+D/AudioSystem(31740): getPkgNameFromPid found client name com.valvesoftware.l4d2(31740)
+I/AudioTrack(31740): stop(calling package is:com.valvesoftware.l4d2, portId:1899, sessionId:3207937): prior state:STATE_STOPPED
+D/AudioSystem(31740): getPkgNameFromPid found client name com.valvesoftware.l4d2(31740)
+I/AudioTrack(31740): stop(calling package is:com.valvesoftware.l4d2, portId:1899, sessionId:3207937): prior state:STATE_STOPPED
+D/AAudioStream(31740): setState(s#1) from 11 to 12
+D/AAudioStream(31740): ~AudioStream(s#1) mPlayerBase strongCount = 2
+D/AAudio  (31740): AAudioStream_close(s#1) returned 0 ---------
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.dump.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.read.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.dump.path"
+W/libc    (31740): Access denied finding property "vendor.mesa.spirv.read.path"
+I/L4D2-Native(31740): [CONSOLE] BinkOpen( c:\left4dead2\left4dead2\media\l4d2_intro.bik )
+I/AAudio  (31740): AAudioStreamBuilder_openStream() called ----------------------------------------
+I/AudioStreamBuilder(31740): rate   =  48000, channels  = 2, channelMask = 0x80000003, format   = 0x5, sharing = SH, dir = OUTPUT
+I/AudioStreamBuilder(31740): devices = AUDIO_PORT_HANDLE_NONE, sessionId = -1, perfMode = 10, callback: OFF with frames = 0
+I/AudioStreamBuilder(31740): usage  =      0, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+I/AudioStreamBuilder(31740): privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+D/AudioStreamBuilder(31740): build, global mmap policy is 0
+D/AudioStreamBuilder(31740): build, system mmap policy is 2
+D/AudioStreamBuilder(31740): build, final mmap policy is 2
+D/AudioStreamBuilder(31740): build, system mmap exclusive policy is 2
+D/AudioStreamBuilder(31740): build, final mmap exclusive policy is 2
+D/AudioStreamBuilder(31740): build() MMAP not used because AAUDIO_PERFORMANCE_MODE_LOW_LATENCY or AAUDIO_PERFORMANCE_MODE_POWER_SAVING_OFFLOADED not requested.
+D/vesoftware.l4d2(31740): PlayerBase::PlayerBase()
+D/AudioStreamTrack(31740): open(), request notificationFrames = 0, frameCount = 0
+I/AudioTrack(31740): set(): streamType -1, sampleRate 48000, format 0x5, channelMask 0x3, frameCount 0, flags 0x2, notificationFrames 0, sessionId 0, transferType 3, uid -1, pid -1
+D/AudioSystem(31740): getPkgNameFromPid found client name com.valvesoftware.l4d2(31740)
+D/AudioTrack(31740): get APPSharePck NULL
+D/AudioSystem(31740): getPkgNameFromPid found client name com.valvesoftware.l4d2(31740)
+D/AudioSystem(31740): add vgclist = null clientPkg = com.valvesoftware.l4d2 vgcroname = ro.vivo.cust.incallmusic.whitelist.pkgs
+D/AudioSystem(31740): vgclist unavailable
+W/AudioSystem(31740): setParameters: PlaybackCaptureProtectSupport=com.valvesoftware.l4d2
+D/AudioTrack(31740): get APPSharePck NULL
+D/AudioSystem(31740): getPkgNameFromPid found client name com.valvesoftware.l4d2(31740)
+D/AudioSystem(31740): getPkgNameFromPid found client name com.valvesoftware.l4d2(31740)
+D/AAudioStream(31740): setState(s#2) from 0 to 2
+I/AAudio  (31740): AAudioStreamBuilder_openStream() got Legacy, devIds = [3], perf = NO, burst = 962
+I/AAudio  (31740): AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#2 ----------------
+D/AAudio  (31740): AAudioStream_requestStart(s#2) called --------------
+D/AAudioStream(31740): setState(s#2) from 2 to 3
+D/AudioSystem(31740): getPkgNameFromPid found client name com.valvesoftware.l4d2(31740)
+I/AudioTrack(31740): start(calling package is:com.valvesoftware.l4d2, portId:1900, sessionId:3207945): prior state:STATE_STOPPED
+D/AudioSystem(31740): getPkgNameFromPid found client name com.valvesoftware.l4d2(31740)
+D/AudioStreamTrack(31740): requestStart_l  deviceIds 3
+D/AAudio  (31740): AAudioStream_requestStart(s#2) returned 0 ---------
+I/L4D2-Native(31740): Bink open: /sdcard/Left4Dead2/left4dead2/media/l4d2_intro.bik 1280x720 4175 frames 1199/50 fps audio_tracks=4
+I/vesoftware.l4d2(31740): vart_key_suspend, key_thread_suspend_list = 2
+I/vesoftware.l4d2(31740): vart_key_suspend, key_thread_suspend_list = 2
+I/vesoftware.l4d2(31740): vart_key_suspend, wait other thread over
+I/vesoftware.l4d2(31740): key_suspend: WaitForThreadCritical
+I/vesoftware.l4d2(31740): vart_key_suspend, key_thread_suspend_list = 2, pending_key_threads = 2
+I/vesoftware.l4d2(31740): vart_key_suspend, wait key_thread over, key_thread_num= 2
+D/AudioStreamLegacy(31740): onAudioDeviceUpdate() devices 3 => 3
+D/AudioStreamLegacy(31740): onAudioDeviceUpdate, ignore device update as it is the same as the old one
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\update\videomaterial.vmt (/sdcard/Left4Dead2/update/videomaterial.vmt)
+I/vesoftware.l4d2(31740): vart_key_suspend, key_thread_suspend_list = 2
+I/vesoftware.l4d2(31740): vart_key_suspend, key_thread_suspend_list = 2
+I/vesoftware.l4d2(31740): vart_key_suspend, wait other thread over
+I/vesoftware.l4d2(31740): key_suspend: WaitForThreadCritical
+I/vesoftware.l4d2(31740): vart_key_suspend, key_thread_suspend_list = 2, pending_key_threads = 2
+I/vesoftware.l4d2(31740): vart_key_suspend, wait key_thread over, key_thread_num= 2
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc3\videomaterial.vmt (/sdcard/Left4Dead2/left4dead2_dlc3/videomaterial.vmt)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc2\videomaterial.vmt (/sdcard/Left4Dead2/left4dead2_dlc2/videomaterial.vmt)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2_dlc1\videomaterial.vmt (/sdcard/Left4Dead2/left4dead2_dlc1/videomaterial.vmt)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\left4dead2\videomaterial.vmt (/sdcard/Left4Dead2/left4dead2/videomaterial.vmt)
+I/L4D2-Native(31740): CreateFileA failed: c:\left4dead2\hl2\videomaterial.vmt (/sdcard/Left4Dead2/hl2/videomaterial.vmt)
+I/vesoftware.l4d2(31740): vart_dgc, 8192KB,32MB,0.5
+I/vesoftware.l4d2(31740): Background concurrent copying GC freed 3508KB AllocSpace bytes, 11(216KB) LOS objects, 90% free, 2700KB(1660KB_104KB)/26MB, 2Fd, itvl 15.582s, cpu 22.631ms, paused 164us,122us total 22.851ms
+I/vesoftware.l4d2(31740): vart_bigdata, last_report_time=1795484818972
+I/L4D2-Native(31740): Bink frame: 1/4175 audio_nonzero=47992
+D/AAudioStream(31740): setState(s#2) from 3 to 4
+W/binder:31740_4(31740): type=1400 audit(0.0:77598265): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_4(31740): type=1400 audit(0.0:77598266): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_4(31740): type=1400 audit(0.0:77598268): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+I/L4D2-Native(31740): input: XInputGetState(0) 45 calls in 2021 ms
+W/binder:31740_4(31740): type=1400 audit(0.0:77598340): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_4(31740): type=1400 audit(0.0:77598341): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_4(31740): type=1400 audit(0.0:77598343): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+I/L4D2-Native(31740): [PERF] turnip 1600x720 22.8 fps p50=42.89 p95=43.01 p99=43.04 ms present=0.11 failures=0
+W/binder:31740_4(31740): type=1400 audit(0.0:77598415): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_4(31740): type=1400 audit(0.0:77598416): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_4(31740): type=1400 audit(0.0:77598418): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+I/L4D2-Native(31740): input: XInputGetState(0) 48 calls in 2002 ms
+W/binder:31740_4(31740): type=1400 audit(0.0:77598490): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_4(31740): type=1400 audit(0.0:77598491): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_4(31740): type=1400 audit(0.0:77598493): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_4(31740): type=1400 audit(0.0:77598562): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_4(31740): type=1400 audit(0.0:77598563): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_4(31740): type=1400 audit(0.0:77598565): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+I/L4D2-Native(31740): input: XInputGetState(0) 48 calls in 2002 ms
+W/binder:31740_4(31740): type=1400 audit(0.0:77598637): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_4(31740): type=1400 audit(0.0:77598638): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_4(31740): type=1400 audit(0.0:77598640): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_4(31740): type=1400 audit(0.0:77598712): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_4(31740): type=1400 audit(0.0:77598713): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_4(31740): type=1400 audit(0.0:77598715): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+I/L4D2-Native(31740): [PERF] turnip 1600x720 24.0 fps p50=41.70 p95=41.80 p99=41.81 ms present=0.11 failures=0
+I/L4D2-Native(31740): input: XInputGetState(0) 48 calls in 2001 ms
+W/binder:31740_4(31740): type=1400 audit(0.0:77598787): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_4(31740): type=1400 audit(0.0:77598788): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+W/binder:31740_4(31740): type=1400 audit(0.0:77598790): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2

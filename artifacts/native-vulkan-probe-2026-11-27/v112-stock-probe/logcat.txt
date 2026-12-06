@@ -1,0 +1,1149 @@
+--------- beginning of main
+11-27 22:47:33.194 25395 25395 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10500/pid_25395
+11-27 22:47:33.198 25395 25395 I Zygote  : Process 25395 created for com.valvesoftware.l4d2
+11-27 22:47:33.198 25395 25395 I vesoftware.l4d2: Late-enabling -Xcheck:jni
+11-27 22:47:33.215 25395 25395 I vesoftware.l4d2: Using generational CollectorTypeCC GC.
+11-27 22:47:33.220 25395 25395 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-27 22:47:33.224 25395 25395 E libbinder.Binder: BBinder_init Processname  <pre-initialized>  
+11-27 22:47:33.224 25395 25395 E libbinder.Binder: BBinder_init hasGetProcessName  <pre-initialized>
+11-27 22:47:33.235 25395 25426 W VSPA    : Jni_setThreadSpeed write data pid = 25426, tid = 0, start = 1
+11-27 22:47:33.235 25395 25395 D CompatChangeReporter: Compat change id reported: 242716250; UID 10500; state: ENABLED
+11-27 22:47:33.239 25395 25426 W VSPA    : Jni_setThreadSpeed write data pid = 25426, tid = 0, start = 0
+11-27 22:47:33.273 25395 25395 D nativeloader: Configuring clns-9 for other apk /data/app/~~ZN1J8dAHbivqi7jpEYugpg==/com.valvesoftware.l4d2-yPvTpSo9rLMZSfG9rdL86w==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~ZN1J8dAHbivqi7jpEYugpg==/com.valvesoftware.l4d2-yPvTpSo9rLMZSfG9rdL86w==/lib/arm64:/data/app/~~ZN1J8dAHbivqi7jpEYugpg==/com.valvesoftware.l4d2-yPvTpSo9rLMZSfG9rdL86w==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.valvesoftware.l4d2
+11-27 22:47:33.279 25395 25395 V GraphicsEnvironment: Currently set values for:
+11-27 22:47:33.279 25395 25395 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[com.android.angle]
+11-27 22:47:33.279 25395 25395 V GraphicsEnvironment:   angle_gl_driver_selection_values=[angle]
+11-27 22:47:33.279 25395 25395 V GraphicsEnvironment: com.valvesoftware.l4d2 is not listed in per-application setting
+11-27 22:47:33.279 25395 25395 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+11-27 22:47:33.280 25395 25395 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+11-27 22:47:33.288 25395 25426 W VSPA    : Jni_setThreadSpeed write data pid = 25426, tid = 0, start = 1
+11-27 22:47:33.289 25395 25426 W VSPA    : Jni_setThreadSpeed write data pid = 25426, tid = 0, start = 0
+--------- beginning of system
+11-27 22:47:33.289 25395 25426 V ActivityThread: updateVmProcessStateForGc sceneId =1000 state=-2038431744
+11-27 22:47:33.290 25395 25426 I vesoftware.l4d2: vart_impl, update=6800000, state=6800000
+11-27 22:47:33.303 25395 25437 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+11-27 22:47:33.304 25395 25437 I GameManager: __progname=com.valvesoftware.l4d2
+11-27 22:47:33.305 25395 25437 I AdrenoGLES-0: QUALCOMM build                   : fbaa41a131, Ib9ac275061
+11-27 22:47:33.305 25395 25437 I AdrenoGLES-0: Build Date                       : 07/31/26
+11-27 22:47:33.305 25395 25437 I AdrenoGLES-0: OpenGL ES Shader Compiler Version: E031.45.02.43
+11-27 22:47:33.305 25395 25437 I AdrenoGLES-0: Local Branch                     : 
+11-27 22:47:33.305 25395 25437 I AdrenoGLES-0: Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.VENDOR.14.3.0.R1.00.00.00.000.225
+11-27 22:47:33.305 25395 25437 I AdrenoGLES-0: Remote Branch                    : NONE
+11-27 22:47:33.305 25395 25437 I AdrenoGLES-0: Reconstruct Branch               : NOTHING
+11-27 22:47:33.305 25395 25437 I AdrenoGLES-0: Build Config                     : S P 16.1.2 AArch64
+11-27 22:47:33.305 25395 25437 I AdrenoGLES-0: Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+11-27 22:47:33.305 25395 25437 I AdrenoGLES-0: Driver Version                   : 0762.49
+11-27 22:47:33.305 25395 25437 I AdrenoGLES-0: Process Name                     : com.valvesoftware.l4d2
+11-27 22:47:33.308 25395 25395 V ActivityThread: ActivityRecord{2220963 token=android.os.BinderProxy@3ee87eb {com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity}}: app=android.app.Application@32aff3a, activity=com.valvesoftware.l4d2.L4D2Activity@cec5960, appName=com.valvesoftware.l4d2, pkg=com.valvesoftware.l4d2, comp={com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity}, dir=/data/app/~~ZN1J8dAHbivqi7jpEYugpg==/com.valvesoftware.l4d2-yPvTpSo9rLMZSfG9rdL86w==/base.apk
+11-27 22:47:33.308 25395 25437 I AdrenoGLES-0: PFP: 0x01520181, ME: 0x01520023
+11-27 22:47:33.313 25395 25395 V SDL     : Manufacturer: vivo
+11-27 22:47:33.313 25395 25395 V SDL     : Device: PD2425
+11-27 22:47:33.313 25395 25395 V SDL     : Model: V2425A
+11-27 22:47:33.313 25395 25395 V SDL     : onCreate()
+11-27 22:47:33.313 25395 25437 I AdrenoUtils: <ReadGpuID:357>: Reading chip ID through GSL
+11-27 22:47:33.314 25395 25395 D nativeloader: Load /data/app/~~ZN1J8dAHbivqi7jpEYugpg==/com.valvesoftware.l4d2-yPvTpSo9rLMZSfG9rdL86w==/lib/arm64/libSDL3.so using class loader ns clns-9 (caller=/data/app/~~ZN1J8dAHbivqi7jpEYugpg==/com.valvesoftware.l4d2-yPvTpSo9rLMZSfG9rdL86w==/base.apk!classes4.dex): ok
+11-27 22:47:33.316 25395 25395 D nativeloader: Load /data/app/~~ZN1J8dAHbivqi7jpEYugpg==/com.valvesoftware.l4d2-yPvTpSo9rLMZSfG9rdL86w==/lib/arm64/libdxvk_d3d9.so using class loader ns clns-9 (caller=/data/app/~~ZN1J8dAHbivqi7jpEYugpg==/com.valvesoftware.l4d2-yPvTpSo9rLMZSfG9rdL86w==/base.apk!classes4.dex): ok
+11-27 22:47:33.318 25395 25395 D nativeloader: Load /data/app/~~ZN1J8dAHbivqi7jpEYugpg==/com.valvesoftware.l4d2-yPvTpSo9rLMZSfG9rdL86w==/lib/arm64/libmain.so using class loader ns clns-9 (caller=/data/app/~~ZN1J8dAHbivqi7jpEYugpg==/com.valvesoftware.l4d2-yPvTpSo9rLMZSfG9rdL86w==/base.apk!classes4.dex): ok
+11-27 22:47:33.318 25395 25395 V SDL     : nativeSetupJNI()
+11-27 22:47:33.318 25395 25395 V SDL     : AUDIO nativeSetupJNI()
+11-27 22:47:33.318 25395 25395 V SDL     : CONTROLLER nativeSetupJNI()
+11-27 22:47:33.321 25395 25442 W VSPA    : Jni_setThreadSpeed write data pid = 25395, tid = 25442, start = 1
+11-27 22:47:33.321 25395 25395 W VSPA    : Jni_setThreadSpeed write data pid = 25395, tid = 25442, start = 1
+11-27 22:47:33.321 25395 25395 W VSPA    : Jni_setThreadSpeed write data pid = 25395, tid = 25442, start = 0
+11-27 22:47:33.321 25395 25437 D HWUI    : DiskCache(/system/etc/shaders_cache/com.valvesoftware.l4d2.shaders_cache) load in 0.014583 ms
+11-27 22:47:33.321 25395 25437 D HWUI    : ShaderCache, gpu fingerprint match[loadBuiltin=0, userCacheValid=1, builtinMatch=0]
+11-27 22:47:33.321 25395 25437 D HWUI    : ShaderCache, load builtin shaders from /system/etc/shaders_cache/com.valvesoftware.l4d2.shaders_cache, builtInCnt=0, loadedCnt=0
+11-27 22:47:33.333 25395 25395 W VSPA    : Jni_setThreadSpeed write data pid = 25395, tid = 0, start = 1
+11-27 22:47:33.333 25395 25395 W VSPA    : Jni_setThreadSpeed write data pid = 25395, tid = 0, start = 0
+11-27 22:47:33.334 25395 25395 W VSPA    : Jni_setThreadSpeed write data pid = 25395, tid = 0, start = 1
+11-27 22:47:33.334 25395 25395 W VSPA    : Jni_setThreadSpeed write data pid = 25395, tid = 0, start = 0
+11-27 22:47:33.344 25395 25395 W vesoftware.l4d2: no hideres.xml
+11-27 22:47:33.344 25395 25395 W vesoftware.l4d2: no hideres.xml
+11-27 22:47:33.344 25395 25395 W vesoftware.l4d2: no hideres.xml
+11-27 22:47:33.344 25395 25395 W vesoftware.l4d2: getRealid '26935303' failed, maps empty. return self
+11-27 22:47:33.348 25395 25395 I L4D2Activity: Device Total RAM: 10.93 GB
+11-27 22:47:33.349 25395 25395 I L4D2Activity: Detected 8 CPU cores.
+11-27 22:47:33.352 25395 25395 I L4D2Activity: cpu7: max freq 3302400 kHz
+11-27 22:47:33.352 25395 25395 I L4D2Activity: cpu5: max freq 2956800 kHz
+11-27 22:47:33.352 25395 25395 I L4D2Activity: cpu3: max freq 3148800 kHz
+11-27 22:47:33.352 25395 25395 I L4D2Activity: cpu1: max freq 2265600 kHz
+11-27 22:47:33.353 25395 25395 I L4D2Activity: cpu6: max freq 2956800 kHz
+11-27 22:47:33.353 25395 25395 I L4D2Activity: cpu4: max freq 3148800 kHz
+11-27 22:47:33.353 25395 25395 I L4D2Activity: cpu2: max freq 3148800 kHz
+11-27 22:47:33.353 25395 25395 I L4D2Activity: cpu0: max freq 2265600 kHz
+11-27 22:47:33.355 25395 25395 V SDL     : onStart()
+11-27 22:47:33.356 25395 25395 V SDL     : onResume()
+11-27 22:47:33.362 25395 25395 I L4D2Activity: Using saved game directory: /sdcard/Left4Dead2
+11-27 22:47:33.366 25395 25395 W libc    : Access denied finding property "persist.vivo.ltw.enabled"
+11-27 22:47:33.372 25395 25395 W vesoftware.l4d2: getRealid '26935303' failed, maps empty. return self
+11-27 22:47:33.373 25395 25395 D InsetsController: Setting requestedVisibleTypes to 1010 (was 1015)
+11-27 22:47:33.378 25395 25395 W VSPA    : Jni_setThreadSpeed write data pid = 25395, tid = 0, start = 1
+11-27 22:47:33.379 25395 25395 W VSPA    : Jni_setThreadSpeed write data pid = 25395, tid = 0, start = 0
+11-27 22:47:33.383 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: 2293x1080 statusBars:[0,118,0,0] mandatorySystemGestures:[0,118,0,54] 
+11-27 22:47:33.383 25395 25395 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ViewRootImpl$$ExternalSyntheticLambda14@65fde08
+11-27 22:47:33.384 25395 25395 D InsetsController: Setting requestedVisibleTypes to 1015 (was 1010)
+11-27 22:47:33.392 25395 25395 D ViewRootImpl: AppSizeAfterRelayout, size: Point(2293, 1080), rotation: ROTATION_90
+11-27 22:47:33.394 25395 25395 I Surface : Creating surface for consumer unnamed-25395-0 with slotExpansion=1 for 64 slots
+11-27 22:47:33.395 25395 25395 I Surface : Creating surface for consumer VRI[L4D2Activity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+11-27 22:47:33.399 25395 25395 I Surface : Creating surface for consumer unnamed-25395-1 with slotExpansion=1 for 64 slots
+11-27 22:47:33.402 25395 25395 I Surface : Creating surface for consumer 4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#1(BLAST Consumer)1 with slotExpansion=1 for 64 slots
+11-27 22:47:33.402 25395 25395 V SDL     : surfaceCreated()
+11-27 22:47:33.403 25395 25395 V SDL     : surfaceChanged()
+11-27 22:47:33.403 25395 25395 V SDL     : Window size: 2293x962
+11-27 22:47:33.403 25395 25395 V SDL     : Device size: 2400x1080
+11-27 22:47:33.407 25395 25451 V SDL     : nativeInitSDLThread() 1 time
+11-27 22:47:33.407 25395 25451 V SDL     : Running main function SDL_main from library /data/app/~~ZN1J8dAHbivqi7jpEYugpg==/com.valvesoftware.l4d2-yPvTpSo9rLMZSfG9rdL86w==/lib/arm64/libmain.so
+11-27 22:47:33.407 25395 25395 W VSPA    : Jni_setThreadSpeed write data pid = 25395, tid = 0, start = 1
+11-27 22:47:33.409 25395 25395 W VSPA    : Jni_setThreadSpeed write data pid = 25395, tid = 0, start = 0
+11-27 22:47:33.412 25395 25437 I vesoftware.l4d2: [LayerV4l2StateWatcher] init, enabled=0
+11-27 22:47:33.418 25395 25437 E MEMCWrapper: MEMC_POST_PROCESSING_ENABLE_PROPERTY false.
+11-27 22:47:33.418 25395 25437 E LayerState: Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+11-27 22:47:33.420 25395 25451 I L4D2-Native: [*] Working directory switched to: /sdcard/Left4Dead2
+11-27 22:47:33.422 25395 25395 I L4D2Activity: Using saved game directory: /sdcard/Left4Dead2
+11-27 22:47:33.423 25395 25395 W VSPA    : Jni_setThreadSpeed write data pid = 25395, tid = 0, start = 1
+11-27 22:47:33.427 25395 25451 I L4D2-Native: [*] Raised RLIMIT_NOFILE soft limit to 65536
+11-27 22:47:33.445 25395 25395 V SDL     : onWindowFocusChanged(): true
+11-27 22:47:33.445 25395 25395 V ImeFocusController: onWindowFocus: org.libsdl.app.SDLSurface{4e397ab VFE...... .F...... 0,0-2293,962} softInputMode=STATE_UNSPECIFIED|ADJUST_PAN|IS_FORWARD_NAVIGATION
+11-27 22:47:33.447 25395 25395 I ImeTracker: com.valvesoftware.l4d2:f98a54a9: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-27 22:47:33.458 25395 25451 I L4D2-Native: font_gdi: scanning fonts directory /sdcard/Left4Dead2/platform/vgui/fonts
+11-27 22:47:33.460 25395 25451 I L4D2-Native: font_gdi: loaded TTF 'Trebuchet MS' (family 'Trebuchet MS') from /sdcard/Left4Dead2/platform/vgui/fonts/trebuc.ttf (134108 bytes)
+11-27 22:47:33.463 25395 25451 I L4D2-Native: font_gdi: loaded TTF 'Arial' (family 'Arial') from /sdcard/Left4Dead2/platform/vgui/fonts/arial.ttf (367112 bytes)
+11-27 22:47:33.465 25395 25451 I L4D2-Native: font_gdi: loaded TTF 'Arial Bold' (family 'Arial') from /sdcard/Left4Dead2/platform/vgui/fonts/arialbd.ttf (352224 bytes)
+11-27 22:47:33.470 25395 25451 I L4D2-Native: font_gdi: loaded TTF 'Arial Narrow' (family 'Arial Narrow') from /sdcard/Left4Dead2/platform/vgui/fonts/arialn.ttf (134188 bytes)
+11-27 22:47:33.473 25395 25451 I L4D2-Native: font_gdi: loaded TTF 'Tahoma' (family 'Tahoma') from /sdcard/Left4Dead2/platform/vgui/fonts/tahoma.ttf (383140 bytes)
+11-27 22:47:33.475 25395 25451 I L4D2-Native: font_gdi: loaded TTF 'Verdana' (family 'Verdana') from /sdcard/Left4Dead2/platform/vgui/fonts/verdana.ttf (171792 bytes)
+11-27 22:47:33.477 25395 25451 I L4D2-Native: font_gdi: loaded TTF 'Marlett' (family 'Marlett') from /sdcard/Left4Dead2/platform/vgui/fonts/marlett.ttf (24124 bytes)
+11-27 22:47:33.480 25395 25451 I L4D2-Native: font_gdi: loaded TTF 'Lucida Console' (family 'Lucida Console') from /sdcard/Left4Dead2/platform/vgui/fonts/lucon.ttf (115068 bytes)
+11-27 22:47:33.481 25395 25451 I L4D2-Native: font_gdi: loaded TTF 'Courier New' (family 'Courier New') from /sdcard/Left4Dead2/platform/vgui/fonts/cour.ttf (303296 bytes)
+11-27 22:47:33.483 25395 25451 I L4D2-Native: font_gdi: loaded TTF 'Times New Roman' (family 'Times New Roman') from /sdcard/Left4Dead2/platform/vgui/fonts/times.ttf (409280 bytes)
+11-27 22:47:33.492 25395 25451 I L4D2-Native: font_gdi: loaded TTF 'Arial Unicode MS' (family 'Arial Unicode MS') from /sdcard/Left4Dead2/platform/vgui/fonts/xarialuni.ttf (6608540 bytes)
+11-27 22:47:33.492 25395 25451 I L4D2-Native: font_gdi: initialized with 11 TTF fonts
+11-27 22:47:33.493 25395 25451 I L4D2-Native: [*] Initialized CommandLine: "C:\Left4Dead2\left4dead2.exe" -game left4dead2 -steam -condebug +exec l4d2_android -w 1600 -h 720 +con_enable 1 +sv_allow_lobby_connect_only 0 +sv_lan 1
+11-27 22:47:33.493 25395 25451 I L4D2-Native: vaudio: Native VAudio002 registered (instance=0x20000060)
+11-27 22:47:33.493 25395 25451 I L4D2-Native: dsound: initialized and registered DirectSound shims
+11-27 22:47:33.500 25395 25451 I L4D2-Native: Stall controls: trace=0 ranges=1 shadow_reuse=1
+11-27 22:47:33.500 25395 25451 I L4D2-Native: Renderer preparation: Mesa cache=1 tag='' autotune='driver-default'
+11-27 22:47:33.512 25395 25451 D vulkan  : searching for layers in '/data/app/~~ZN1J8dAHbivqi7jpEYugpg==/com.valvesoftware.l4d2-yPvTpSo9rLMZSfG9rdL86w==/lib/arm64'
+11-27 22:47:33.512 25395 25451 D vulkan  : searching for layers in '/data/app/~~ZN1J8dAHbivqi7jpEYugpg==/com.valvesoftware.l4d2-yPvTpSo9rLMZSfG9rdL86w==/base.apk!/lib/arm64-v8a'
+11-27 22:47:33.518 25395 25451 I AdrenoVK-0: ===== BEGIN DUMP OF OVERRIDDEN SETTINGS =====
+11-27 22:47:33.518 25395 25451 I AdrenoVK-0: ===== END DUMP OF OVERRIDDEN SETTINGS =====
+11-27 22:47:33.521 25395 25451 I AdrenoVK-0: QUALCOMM build          : fbaa41a131, Ib9ac275061
+11-27 22:47:33.521 25395 25451 I AdrenoVK-0: Build Date              : 07/31/26
+11-27 22:47:33.521 25395 25451 I AdrenoVK-0: Shader Compiler Version : E031.45.02.43
+11-27 22:47:33.521 25395 25451 I AdrenoVK-0: Local Branch            : 
+11-27 22:47:33.521 25395 25451 I AdrenoVK-0: Remote Branch           : refs/tags/AU_LINUX_ANDROID_LA.VENDOR.14.3.0.R1.00.00.00.000.225
+11-27 22:47:33.521 25395 25451 I AdrenoVK-0: Remote Branch           : NONE
+11-27 22:47:33.521 25395 25451 I AdrenoVK-0: Reconstruct Branch      : NOTHING
+11-27 22:47:33.521 25395 25451 I AdrenoVK-0: Build Config            : S P 16.1.2 AArch64
+11-27 22:47:33.521 25395 25451 I AdrenoVK-0: Driver Path             : /vendor/lib64/hw/vulkan.adreno.so
+11-27 22:47:33.521 25395 25451 I AdrenoVK-0: Driver Version          : 0762.49
+11-27 22:47:33.521 25395 25451 I AdrenoVK-0: PFP                     : 0x01520181
+11-27 22:47:33.521 25395 25451 I AdrenoVK-0: ME                      : 0x01520023
+11-27 22:47:33.521 25395 25451 I AdrenoVK-0: Application Name    : L4D2 driver probe
+11-27 22:47:33.521 25395 25451 I AdrenoVK-0: Application Version : 0x00000000
+11-27 22:47:33.521 25395 25451 I AdrenoVK-0: Engine Name         : (null)
+11-27 22:47:33.521 25395 25451 I AdrenoVK-0: Engine Version      : 0x00000000
+11-27 22:47:33.521 25395 25451 I AdrenoVK-0: Api Version         : 0x00400000
+11-27 22:47:33.521 25395 25451 I L4D2-Native: vulkan: backend=system GPU='Adreno (TM) 750' API=1.3.128 native_formats=0 GPL=0 fast_link=0 independent_interp=0
+11-27 22:47:33.522 25395 25451 I L4D2-Native: Renderer: SDL3 / DXVK-GPLALL 2.6.9-1 / system legacy-async=off GPL=False
+11-27 22:47:33.522 25395 25451 I L4D2-Native: Renderer selection: requested=native-vulkan mode=renderer-probe selected=native-vulkan-probe active=uninitialized driver=system reason=native-presentation-probe
+11-27 22:47:33.529 25395 25451 V hidapi  : initialize(true, false)
+11-27 22:47:33.533 25395 25451 V SDL     : setOrientation() requestedOrientation=6 width=2400 height=1080 resizable=false hint=
+11-27 22:47:33.538 25395 25395 D ViewRootImpl: AppSizeAfterRelayout, size: Point(2400, 1080), rotation: ROTATION_90
+11-27 22:47:33.538 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: 2400x1080 
+11-27 22:47:33.543 25395 25437 E LayerState: Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+11-27 22:47:33.546 25395 25395 D InsetsController: Setting requestedVisibleTypes to 1008 (was 1015)
+11-27 22:47:33.548 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: statusBars:null 
+11-27 22:47:33.569 25395 25453 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:33.744 25395 25420 I vesoftware.l4d2: Compiler allocated 7545KB to compile void android.view.ViewRootImpl.performTraversals(long)
+11-27 22:47:33.813 25395 25474 D InsetsAnimationCtrlImpl: notify control request finished for types: 3
+11-27 22:47:33.813 25395 25474 I ANDR-VIVO-PERF: vivo inside perf_lock_rel of client
+11-27 22:47:33.829 25395 25474 W InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=false, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.valvesoftware.l4d2
+11-27 22:47:34.035 25395 25451 I L4D2-Native: platform: SDL 3004020, window 2400x1080, Vulkan=system
+11-27 22:47:34.035 25395 25395 V SDL     : surfaceChanged()
+11-27 22:47:34.035 25395 25395 V SDL     : Window size: 2400x1080
+11-27 22:47:34.035 25395 25395 V SDL     : Device size: 2400x1080
+11-27 22:47:34.036 25395 25395 I Choreographer: Skipped 58 frames!  The application may be doing too much work on its main thread.
+11-27 22:47:34.039 25395 25451 I L4D2-Native: touch: loaded custom button layout (20/20 buttons)
+11-27 22:47:34.043 25395 25437 E LayerState: Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+11-27 22:47:34.049 25395 25451 I AdrenoVK-0: QUALCOMM build          : fbaa41a131, Ib9ac275061
+11-27 22:47:34.049 25395 25451 I AdrenoVK-0: Build Date              : 07/31/26
+11-27 22:47:34.049 25395 25451 I AdrenoVK-0: Shader Compiler Version : E031.45.02.43
+11-27 22:47:34.049 25395 25451 I AdrenoVK-0: Local Branch            : 
+11-27 22:47:34.049 25395 25451 I AdrenoVK-0: Remote Branch           : refs/tags/AU_LINUX_ANDROID_LA.VENDOR.14.3.0.R1.00.00.00.000.225
+11-27 22:47:34.049 25395 25451 I AdrenoVK-0: Remote Branch           : NONE
+11-27 22:47:34.049 25395 25451 I AdrenoVK-0: Reconstruct Branch      : NOTHING
+11-27 22:47:34.049 25395 25451 I AdrenoVK-0: Build Config            : S P 16.1.2 AArch64
+11-27 22:47:34.049 25395 25451 I AdrenoVK-0: Driver Path             : /vendor/lib64/hw/vulkan.adreno.so
+11-27 22:47:34.049 25395 25451 I AdrenoVK-0: Driver Version          : 0762.49
+11-27 22:47:34.049 25395 25451 I AdrenoVK-0: PFP                     : 0x01520181
+11-27 22:47:34.049 25395 25451 I AdrenoVK-0: ME                      : 0x01520023
+11-27 22:47:34.049 25395 25451 I AdrenoVK-0: Application Name    : L4D2 native presentation probe
+11-27 22:47:34.049 25395 25451 I AdrenoVK-0: Application Version : 0x00000000
+11-27 22:47:34.049 25395 25451 I AdrenoVK-0: Engine Name         : (null)
+11-27 22:47:34.049 25395 25451 I AdrenoVK-0: Engine Version      : 0x00000000
+11-27 22:47:34.049 25395 25451 I AdrenoVK-0: Api Version         : 0x00401000
+11-27 22:47:34.056 25395 25451 I L4D2-Native: [NATIVE-VK] context driver=system GPU='Adreno (TM) 750' api=1.3.128 queues=0/0 frame_slots=2
+11-27 22:47:34.056 25395 25451 W qdgralloc: GetSize: Pixel format: 0x3b is not supported by gralloc
+11-27 22:47:34.056 25395 25451 W qdgralloc: gralloc failed to allocate buffer for size 0 format 59 AWxAH 1x1 usage 2816
+11-27 22:47:34.056 25395 25451 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 7
+11-27 22:47:34.057 25395 25451 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 2
+11-27 22:47:34.057 25395 25451 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -2), handle=0x0
+11-27 22:47:34.058 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:47:34.058 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:47:34.059 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:47:34.059 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:47:34.060 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:47:34.061 25395 25451 I L4D2-Native: [NATIVE-VK] swapchain reason=startup rebuild=1 extent=2400x1080 SDL=2400x1080 current_transform=2 selected_transform=1 format=37 images=5 content=240,0,1920,1080 rotation=compositor
+11-27 22:47:34.061 25395 25451 W qdgralloc: GetSize: Pixel format: 0x3b is not supported by gralloc
+11-27 22:47:34.061 25395 25451 W qdgralloc: gralloc failed to allocate buffer for size 0 format 59 AWxAH 1x1 usage 2816
+11-27 22:47:34.061 25395 25451 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 7
+11-27 22:47:34.061 25395 25451 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 2
+11-27 22:47:34.061 25395 25451 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -2), handle=0x0
+11-27 22:47:34.061 25395 25451 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:34.061 25395 25451 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:34.061 25395 25451 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:34.061 25395 25451 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:34.061 25395 25451 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:34.061 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:47:34.062 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:47:34.062 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:47:34.063 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:47:34.063 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:47:34.064 25395 25451 I L4D2-Native: [NATIVE-VK] swapchain reason=SDL-resize-or-resume rebuild=2 extent=2400x1080 SDL=2400x1080 current_transform=2 selected_transform=1 format=37 images=5 content=240,0,1920,1080 rotation=compositor
+11-27 22:47:34.066 25395 25498 I HWUI    : Using FreeType backend (prop=Auto)
+11-27 22:47:34.067 25395 25451 I L4D2-Native: Renderer first successful present: requested=native-vulkan active=native-vulkan driver=system mode=renderer-probe
+11-27 22:47:34.067 25395 25451 I L4D2-Native: Renderer first successful present: requested=native-vulkan active=native-vulkan driver=system mode=renderer-probe
+11-27 22:47:34.274 25395 25395 W SDLThread: type=1400 audit(0.0:27671001): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:34.274 25395 25395 W binder:25395_4: type=1400 audit(0.0:27671002): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:34.282 25395 25395 W SDLThread: type=1400 audit(0.0:27671004): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:35.290 25395 25395 W SDLThread: type=1400 audit(0.0:27671238): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:35.290 25395 25395 W binder:25395_4: type=1400 audit(0.0:27671239): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:35.302 25395 25453 V ActivityThread: updateVmProcessStateForGc sceneId =26 state=196608
+11-27 22:47:35.302 25395 25453 I vesoftware.l4d2: Close vivo delay for GC JIT .
+11-27 22:47:35.306 25395 25395 W SDLThread: type=1400 audit(0.0:27671241): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:36.302 25395 25395 W SDLThread: type=1400 audit(0.0:27671421): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:36.302 25395 25395 W binder:25395_2: type=1400 audit(0.0:27671422): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:36.318 25395 25395 W SDLThread: type=1400 audit(0.0:27671424): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:37.314 25395 25395 W SDLThread: type=1400 audit(0.0:27671624): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:37.314 25395 25395 W binder:25395_2: type=1400 audit(0.0:27671625): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:37.330 25395 25395 W SDLThread: type=1400 audit(0.0:27671627): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:38.326 25395 25395 W SDLThread: type=1400 audit(0.0:27671807): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:38.326 25395 25395 W binder:25395_2: type=1400 audit(0.0:27671808): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:38.342 25395 25395 W SDLThread: type=1400 audit(0.0:27671810): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:38.563 25395 25451 I L4D2-Native: [NATIVE-VK] sample presents=300 rebuilds=2 suboptimal=300 out_of_date=0 background=0 foreground=0 input=0 handles_created=43 handles_destroyed=17 live=26 idle_waits=2 app_vk_memory_allocations=0
+11-27 22:47:38.967 25395 25566 D ProfileInstaller: Installing profile for com.valvesoftware.l4d2
+11-27 22:47:39.078 25395 25451 I L4D2-Native: [PERF] system 2400x1080 65.9 fps p50=16.27 p95=18.43 p99=19.72 ms present=0.25 failures=0 renderer=native-vulkan requested=native-vulkan
+11-27 22:47:39.334 25395 25395 W SDLThread: type=1400 audit(0.0:27671992): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:39.334 25395 25395 W binder:25395_2: type=1400 audit(0.0:27671993): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:39.350 25395 25395 W SDLThread: type=1400 audit(0.0:27671995): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:39.634 25395 25395 D Choreographer: clearTouchStopVsyncGroup
+11-27 22:47:39.638 25395 25451 I L4D2-Native: [NATIVE-VK] input tap=1 content_x=0.500 content_y=0.500 in_content=1
+11-27 22:47:39.639 25395 25426 V ActivityThread: updateVmProcessStateForGc sceneId =26 state=197376
+11-27 22:47:39.639 25395 25426 I vesoftware.l4d2: Open vivo delay for GC JIT .
+11-27 22:47:39.642 25395 25443 W libc    : Access denied finding property "ro.vendor.vivo.software.ai.llm.disable"
+11-27 22:47:39.742 25395 25395 V SDL     : onPause()
+11-27 22:47:39.772 25395 25395 V SDL     : onWindowFocusChanged(): false
+11-27 22:47:39.772 25395 25395 V SDL     : nativeFocusChanged()
+11-27 22:47:39.807 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: mandatorySystemGestures:[0,118,0,0] 
+11-27 22:47:40.767 25395 25395 D VRI[L4D2Activity]: visibilityChanged oldVisibility=true newVisibility=false
+11-27 22:47:40.771 25395 25395 V SDL     : surfaceDestroyed()
+11-27 22:47:40.771 25395 25395 V SDL     : nativePause()
+11-27 22:47:40.772 25395 25437 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:40.772 25395 25437 I HWUI    : [destroy] CanvasContext will be destroyed.
+11-27 22:47:40.774 25395 25395 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:40.871 25395 25451 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:40.871 25395 25451 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:40.871 25395 25451 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:40.872 25395 25451 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:40.872 25395 25451 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:40.872 25395 25451 I L4D2-Native: [NATIVE-VK] background presents=501 rebuilds=2 suboptimal=501 out_of_date=0 background=1 foreground=0 input=1 handles_created=43 handles_destroyed=35 live=8 idle_waits=3 app_vk_memory_allocations=0
+11-27 22:47:40.887 25395 25437 I HWUI    : [setStopped] CanvasContext will be destroyed.
+11-27 22:47:40.887 25395 25395 V SDL     : onStop()
+11-27 22:47:40.896 25395 25395 V SDL     : onTrimMemory()
+11-27 22:47:40.958 25395 25426 V ActivityThread: updateVmProcessStateForGc sceneId =1001 state=-2080374784
+11-27 22:47:40.959 25395 25426 I vesoftware.l4d2: vart_impl, update=4000000, state=4800000
+11-27 22:47:41.017 25395 25395 D ViewRootImpl: Skipping stats log for color mode
+11-27 22:47:41.017 25395 25395 V SDL     : onStart()
+11-27 22:47:41.021 25395 25395 V SDL     : onResume()
+11-27 22:47:41.023 25395 25395 I L4D2Activity: Using saved game directory: /sdcard/Left4Dead2
+11-27 22:47:41.026 25395 25395 D ViewRootImpl: AppSizeAfterRelayout, size: Point(2400, 1080), rotation: ROTATION_90
+11-27 22:47:41.026 25395 25395 I Surface : Creating surface for consumer unnamed-25395-2 with slotExpansion=1 for 64 slots
+11-27 22:47:41.026 25395 25395 I Surface : Creating surface for consumer VRI[L4D2Activity]#2(BLAST Consumer)2 with slotExpansion=1 for 64 slots
+11-27 22:47:41.028 25395 25395 I Surface : Creating surface for consumer unnamed-25395-3 with slotExpansion=1 for 64 slots
+11-27 22:47:41.028 25395 25395 I Surface : Creating surface for consumer 4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#3(BLAST Consumer)3 with slotExpansion=1 for 64 slots
+11-27 22:47:41.028 25395 25395 V SDL     : surfaceCreated()
+11-27 22:47:41.028 25395 25395 V SDL     : surfaceChanged()
+11-27 22:47:41.028 25395 25395 V SDL     : Window size: 2400x1080
+11-27 22:47:41.028 25395 25395 V SDL     : Device size: 2400x1080
+11-27 22:47:41.028 25395 25395 V SDL     : nativeResume()
+11-27 22:47:41.028 25395 25451 W qdgralloc: GetSize: Pixel format: 0x3b is not supported by gralloc
+11-27 22:47:41.028 25395 25451 W qdgralloc: gralloc failed to allocate buffer for size 0 format 59 AWxAH 1x1 usage 2816
+11-27 22:47:41.028 25395 25451 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 7
+11-27 22:47:41.029 25395 25451 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 2
+11-27 22:47:41.029 25395 25451 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -2), handle=0x0
+11-27 22:47:41.029 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:47:41.030 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:47:41.031 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:47:41.033 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:47:41.034 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: statusBars:[0,118,0,0] mandatorySystemGestures:[0,118,0,54] 
+11-27 22:47:41.035 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:47:41.037 25395 25451 I L4D2-Native: [NATIVE-VK] swapchain reason=SDL-resize-or-resume rebuild=3 extent=2400x1080 SDL=2400x1080 current_transform=2 selected_transform=1 format=37 images=5 content=240,0,1920,1080 rotation=compositor
+11-27 22:47:41.040 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: statusBars:null 
+11-27 22:47:41.047 25395 25437 E LayerState: Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+11-27 22:47:41.056 25395 25426 V ActivityThread: updateVmProcessStateForGc sceneId =1000 state=-2038431744
+11-27 22:47:41.056 25395 25426 I vesoftware.l4d2: vart_impl, update=6800000, state=6800000
+11-27 22:47:41.061 25395 25395 V SDL     : onWindowFocusChanged(): true
+11-27 22:47:41.061 25395 25395 V SDL     : nativeFocusChanged()
+11-27 22:47:41.061 25395 25395 V ImeFocusController: onWindowFocus: org.libsdl.app.SDLSurface{4e397ab VFE...... .F...... 0,0-2400,1080 aid=1073741824} softInputMode=STATE_UNSPECIFIED|ADJUST_PAN|IS_FORWARD_NAVIGATION
+11-27 22:47:41.067 25395 25395 I ImeTracker: com.valvesoftware.l4d2:6a72c9dd: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-27 22:47:41.333 25395 25474 D InsetsAnimationCtrlImpl: notify control request finished for types: 3
+11-27 22:47:41.333 25395 25474 I ANDR-VIVO-PERF: vivo inside perf_lock_rel of client
+11-27 22:47:41.346 25395 25395 W SDLThread: type=1400 audit(0.0:27673929): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:41.346 25395 25395 W binder:25395_4: type=1400 audit(0.0:27673930): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:41.829 25395 25451 I L4D2-Native: [NATIVE-VK] sample presents=600 rebuilds=3 suboptimal=600 out_of_date=0 background=1 foreground=1 input=1 handles_created=61 handles_destroyed=35 live=26 idle_waits=4 app_vk_memory_allocations=0
+11-27 22:47:42.358 25395 25395 W binder:25395_3: type=1400 audit(0.0:27674989): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:42.358 25395 25395 W SDLThread: type=1400 audit(0.0:27674990): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:42.374 25395 25395 W SDLThread: type=1400 audit(0.0:27674992): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:43.366 25395 25395 W SDLThread: type=1400 audit(0.0:27675172): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:43.370 25395 25395 W binder:25395_3: type=1400 audit(0.0:27675173): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:43.386 25395 25395 W SDLThread: type=1400 audit(0.0:27675175): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:43.959 25395 25421 I vesoftware.l4d2: background compaction ignored due to jank perceptible process state
+11-27 22:47:44.086 25395 25451 I L4D2-Native: [PERF] system 2400x1080 84.5 fps p50=8.81 p95=17.80 p99=18.60 ms present=0.21 failures=0 renderer=native-vulkan requested=native-vulkan
+11-27 22:47:44.382 25395 25395 W SDLThread: type=1400 audit(0.0:27675357): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:44.382 25395 25395 W binder:25395_3: type=1400 audit(0.0:27675358): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:45.394 25395 25395 W SDLThread: type=1400 audit(0.0:27675558): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:45.394 25395 25395 W binder:25395_3: type=1400 audit(0.0:27675559): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:45.410 25395 25395 W SDLThread: type=1400 audit(0.0:27675561): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:46.406 25395 25395 W SDLThread: type=1400 audit(0.0:27675741): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:46.406 25395 25395 W binder:25395_3: type=1400 audit(0.0:27675742): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:46.422 25395 25395 W SDLThread: type=1400 audit(0.0:27675744): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:46.509 25395 25451 I L4D2-Native: [NATIVE-VK] sample presents=900 rebuilds=3 suboptimal=900 out_of_date=0 background=1 foreground=1 input=1 handles_created=61 handles_destroyed=35 live=26 idle_waits=4 app_vk_memory_allocations=0
+11-27 22:47:46.696 25395 25395 V SDL     : onPause()
+11-27 22:47:46.724 25395 25395 V SDL     : onWindowFocusChanged(): false
+11-27 22:47:46.724 25395 25395 V SDL     : nativeFocusChanged()
+11-27 22:47:46.808 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: statusBars:[0,118,0,0] mandatorySystemGestures:[0,118,0,0] 
+11-27 22:47:46.809 25395 25421 I vesoftware.l4d2: Delay GC, timout
+11-27 22:47:46.817 25395 25421 I vesoftware.l4d2: vart_key_suspend, key_thread_suspend_list = 2
+11-27 22:47:46.817 25395 25421 I vesoftware.l4d2: vart_key_suspend, key_thread_suspend_list = 2
+11-27 22:47:46.817 25395 25421 I vesoftware.l4d2: vart_key_suspend, wait other thread over
+11-27 22:47:46.817 25395 25421 I vesoftware.l4d2: key_suspend: WaitForThreadCritical
+11-27 22:47:46.817 25395 25421 I vesoftware.l4d2: vart_key_suspend, key_thread_suspend_list = 2, pending_key_threads = 2
+11-27 22:47:46.817 25395 25421 I vesoftware.l4d2: vart_key_suspend, wait key_thread over, key_thread_num= 2
+11-27 22:47:46.828 25395 25421 I vesoftware.l4d2: vart_key_suspend, key_thread_suspend_list = 2
+11-27 22:47:46.828 25395 25421 I vesoftware.l4d2: vart_key_suspend, key_thread_suspend_list = 2
+11-27 22:47:46.828 25395 25421 I vesoftware.l4d2: vart_key_suspend, wait other thread over
+11-27 22:47:46.828 25395 25421 I vesoftware.l4d2: key_suspend: WaitForThreadCritical
+11-27 22:47:46.828 25395 25421 I vesoftware.l4d2: vart_key_suspend, key_thread_suspend_list = 2, pending_key_threads = 2
+11-27 22:47:46.828 25395 25421 I vesoftware.l4d2: vart_key_suspend, wait key_thread over, key_thread_num= 2
+11-27 22:47:46.836 25395 25421 I vesoftware.l4d2: vart_dgc, 8192KB,32MB,0.5
+11-27 22:47:46.836 25395 25421 I vesoftware.l4d2: Background concurrent copying GC freed 12MB AllocSpace bytes, 13(252KB) LOS objects, 89% free, 2797KB(1660KB_100KB)/26MB, 2Fd, itvl 13.594s, cpu 21.351ms, paused 102us,76us total 27.225ms
+11-27 22:47:46.836 25395 25421 I vesoftware.l4d2: vart_bigdata, last_report_time=1795790866836
+11-27 22:47:47.406 25395 25395 W binder:25395_2: type=1400 audit(0.0:27676679): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:47.410 25395 25395 W SDLThread: type=1400 audit(0.0:27676680): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:47.414 25395 25395 W binder:25395_2: type=1400 audit(0.0:27676682): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:47.725 25395 25395 D VRI[L4D2Activity]: visibilityChanged oldVisibility=true newVisibility=false
+11-27 22:47:47.728 25395 25395 V SDL     : surfaceDestroyed()
+11-27 22:47:47.728 25395 25395 V SDL     : nativePause()
+11-27 22:47:47.730 25395 25437 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:47.730 25395 25437 I HWUI    : [destroy] CanvasContext will be destroyed.
+11-27 22:47:47.731 25395 25395 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:47.731 25395 25451 E BufferQueueProducer: [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#3(BLAST Consumer)3](id:633300000003,api:0,p:-1,c:25395) requestBuffer: BufferQueue has no connected producer
+11-27 22:47:47.731 25395 25451 E Surface : [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#3(BLAST Consumer)3-DISCONNECTED](id:0) dequeueBuffer: IGraphicBufferProducer::requestBuffer failed: -19
+11-27 22:47:47.731 25395 25451 E BufferQueueProducer: [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#3(BLAST Consumer)3](id:633300000003,api:0,p:-1,c:25395) cancelBuffer: BufferQueue has no connected producer
+11-27 22:47:47.731 25395 25451 E vulkan  : dequeueBuffer failed: No such device (-19)
+11-27 22:47:47.737 25395 25451 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:47.737 25395 25451 E BufferQueueProducer: [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#3(BLAST Consumer)3](id:633300000003,api:0,p:-1,c:25395) disconnect: not connected (req=1)
+11-27 22:47:47.737 25395 25451 E Surface : [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#3(BLAST Consumer)3-DISCONNECTED](id:0) Surface failed to disconnect. Cleaning up internals anyway. Error -19 (NO_INIT).
+11-27 22:47:47.737 25395 25451 I L4D2-Native: [NATIVE-VK] acquire surface lost; restore after SDL lifecycle pump
+11-27 22:47:47.744 25395 25426 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:47.752 25395 25426 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:47.759 25395 25426 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:47.759 25395 25426 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:47.759 25395 25426 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:47.798 25395 25437 I HWUI    : [setStopped] CanvasContext will be destroyed.
+11-27 22:47:47.798 25395 25395 V SDL     : onStop()
+11-27 22:47:47.819 25395 25395 V SDL     : onTrimMemory()
+11-27 22:47:47.873 25395 25426 V ActivityThread: updateVmProcessStateForGc sceneId =1001 state=-2080374784
+11-27 22:47:47.873 25395 25426 I vesoftware.l4d2: vart_impl, update=4000000, state=4800000
+11-27 22:47:47.928 25395 25451 I L4D2-Native: [NATIVE-VK] background presents=1035 rebuilds=3 suboptimal=1035 out_of_date=0 background=2 foreground=1 input=1 handles_created=61 handles_destroyed=53 live=8 idle_waits=6 app_vk_memory_allocations=0
+11-27 22:47:48.178 25395 25395 D ViewRootImpl: Skipping stats log for color mode
+11-27 22:47:48.178 25395 25395 V SDL     : onStart()
+11-27 22:47:48.179 25395 25395 V SDL     : onResume()
+11-27 22:47:48.180 25395 25395 I L4D2Activity: Using saved game directory: /sdcard/Left4Dead2
+11-27 22:47:48.184 25395 25395 D ViewRootImpl: AppSizeAfterRelayout, size: Point(2400, 1080), rotation: ROTATION_90
+11-27 22:47:48.184 25395 25395 I Surface : Creating surface for consumer unnamed-25395-4 with slotExpansion=1 for 64 slots
+11-27 22:47:48.185 25395 25395 I Surface : Creating surface for consumer VRI[L4D2Activity]#4(BLAST Consumer)4 with slotExpansion=1 for 64 slots
+11-27 22:47:48.186 25395 25395 I Surface : Creating surface for consumer unnamed-25395-5 with slotExpansion=1 for 64 slots
+11-27 22:47:48.186 25395 25395 I Surface : Creating surface for consumer 4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#5(BLAST Consumer)5 with slotExpansion=1 for 64 slots
+11-27 22:47:48.186 25395 25395 V SDL     : surfaceCreated()
+11-27 22:47:48.186 25395 25395 V SDL     : surfaceChanged()
+11-27 22:47:48.186 25395 25395 V SDL     : Window size: 2400x1080
+11-27 22:47:48.186 25395 25395 V SDL     : Device size: 2400x1080
+11-27 22:47:48.186 25395 25395 V SDL     : nativeResume()
+11-27 22:47:48.186 25395 25451 W qdgralloc: GetSize: Pixel format: 0x3b is not supported by gralloc
+11-27 22:47:48.186 25395 25451 W qdgralloc: gralloc failed to allocate buffer for size 0 format 59 AWxAH 1x1 usage 2816
+11-27 22:47:48.186 25395 25451 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 7
+11-27 22:47:48.186 25395 25451 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 2
+11-27 22:47:48.186 25395 25451 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -2), handle=0x0
+11-27 22:47:48.187 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:47:48.187 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:47:48.188 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:47:48.189 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:47:48.189 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:47:48.189 25395 25451 I L4D2-Native: [NATIVE-VK] swapchain reason=SDL-resize-or-resume rebuild=4 extent=2400x1080 SDL=2400x1080 current_transform=2 selected_transform=1 format=37 images=5 content=240,0,1920,1080 rotation=compositor
+11-27 22:47:48.201 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: mandatorySystemGestures:[0,118,0,54] 
+11-27 22:47:48.203 25395 25426 V ActivityThread: updateVmProcessStateForGc sceneId =1000 state=-2038431744
+11-27 22:47:48.203 25395 25426 I vesoftware.l4d2: vart_impl, update=6800000, state=6800000
+11-27 22:47:48.206 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: statusBars:null 
+11-27 22:47:48.215 25395 25437 E LayerState: Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+11-27 22:47:48.219 25395 25395 V SDL     : onWindowFocusChanged(): true
+11-27 22:47:48.219 25395 25395 V SDL     : nativeFocusChanged()
+11-27 22:47:48.219 25395 25395 V ImeFocusController: onWindowFocus: org.libsdl.app.SDLSurface{4e397ab VFE...... .F...... 0,0-2400,1080 aid=1073741824} softInputMode=STATE_UNSPECIFIED|ADJUST_PAN|IS_FORWARD_NAVIGATION
+11-27 22:47:48.223 25395 25395 I ImeTracker: com.valvesoftware.l4d2:6d81a9ec: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-27 22:47:48.410 25395 25395 W SDLThread: type=1400 audit(0.0:27677575): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:48.410 25395 25395 W binder:25395_2: type=1400 audit(0.0:27677576): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:48.484 25395 25474 D InsetsAnimationCtrlImpl: notify control request finished for types: 3
+11-27 22:47:48.484 25395 25474 I ANDR-VIVO-PERF: vivo inside perf_lock_rel of client
+11-27 22:47:49.089 25395 25451 I L4D2-Native: [PERF] system 2400x1080 78.4 fps p50=9.01 p95=17.94 p99=19.77 ms present=0.24 failures=0 renderer=native-vulkan requested=native-vulkan
+11-27 22:47:49.414 25395 25395 W binder:25395_1: type=1400 audit(0.0:27678685): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:49.414 25395 25395 W SDLThread: type=1400 audit(0.0:27678686): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:49.430 25395 25395 W binder:25395_1: type=1400 audit(0.0:27678688): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:49.785 25395 25451 I L4D2-Native: [NATIVE-VK] sample presents=1200 rebuilds=4 suboptimal=1200 out_of_date=0 background=2 foreground=2 input=1 handles_created=79 handles_destroyed=53 live=26 idle_waits=7 app_vk_memory_allocations=0
+11-27 22:47:50.430 25395 25395 W SDLThread: type=1400 audit(0.0:27678880): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:50.430 25395 25395 W binder:25395_1: type=1400 audit(0.0:27678881): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:50.446 25395 25395 W SDLThread: type=1400 audit(0.0:27678883): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:50.881 25395 25421 I vesoftware.l4d2: vart_dgc,  GetCoefficient 19
+11-27 22:47:51.442 25395 25395 W SDLThread: type=1400 audit(0.0:27679063): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:51.442 25395 25395 W binder:25395_1: type=1400 audit(0.0:27679064): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:51.458 25395 25395 W SDLThread: type=1400 audit(0.0:27679066): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:52.454 25395 25395 W SDLThread: type=1400 audit(0.0:27679266): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:52.454 25395 25395 W binder:25395_1: type=1400 audit(0.0:27679267): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:52.470 25395 25395 W SDLThread: type=1400 audit(0.0:27679269): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:53.462 25395 25395 W SDLThread: type=1400 audit(0.0:27679449): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:53.462 25395 25395 W binder:25395_2: type=1400 audit(0.0:27679450): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:53.478 25395 25395 W SDLThread: type=1400 audit(0.0:27679452): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:54.099 25395 25451 I L4D2-Native: [PERF] system 2400x1080 62.7 fps p50=16.32 p95=18.69 p99=19.23 ms present=0.28 failures=0 renderer=native-vulkan requested=native-vulkan
+11-27 22:47:54.478 25395 25395 W binder:25395_2: type=1400 audit(0.0:27679632): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:54.478 25395 25395 W SDLThread: type=1400 audit(0.0:27679633): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:54.494 25395 25395 W SDLThread: type=1400 audit(0.0:27679635): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:54.763 25395 25451 I L4D2-Native: [NATIVE-VK] sample presents=1500 rebuilds=4 suboptimal=1500 out_of_date=0 background=2 foreground=2 input=1 handles_created=79 handles_destroyed=53 live=26 idle_waits=7 app_vk_memory_allocations=0
+11-27 22:47:55.047 25395 25395 V SDL     : onPause()
+11-27 22:47:55.059 25395 25395 V SDL     : onWindowFocusChanged(): false
+11-27 22:47:55.059 25395 25395 V SDL     : nativeFocusChanged()
+11-27 22:47:55.135 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: statusBars:[0,118,0,0] mandatorySystemGestures:[0,118,0,0] 
+11-27 22:47:55.478 25395 25395 W binder:25395_2: type=1400 audit(0.0:27680331): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:55.478 25395 25395 W SDLThread: type=1400 audit(0.0:27680332): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:56.072 25395 25395 D VRI[L4D2Activity]: visibilityChanged oldVisibility=true newVisibility=false
+11-27 22:47:56.081 25395 25395 V SDL     : surfaceDestroyed()
+11-27 22:47:56.081 25395 25395 V SDL     : nativePause()
+11-27 22:47:56.083 25395 25437 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:56.083 25395 25437 I HWUI    : [destroy] CanvasContext will be destroyed.
+11-27 22:47:56.083 25395 25395 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:56.084 25395 25451 E BufferQueueProducer: [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#5(BLAST Consumer)5](id:633300000005,api:0,p:-1,c:25395) requestBuffer: BufferQueue has no connected producer
+11-27 22:47:56.084 25395 25451 E Surface : [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#5(BLAST Consumer)5-DISCONNECTED](id:0) dequeueBuffer: IGraphicBufferProducer::requestBuffer failed: -19
+11-27 22:47:56.084 25395 25451 E BufferQueueProducer: [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#5(BLAST Consumer)5](id:633300000005,api:0,p:-1,c:25395) cancelBuffer: BufferQueue has no connected producer
+11-27 22:47:56.084 25395 25451 E vulkan  : dequeueBuffer failed: No such device (-19)
+11-27 22:47:56.085 25395 25451 E BufferQueueProducer: [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#5(BLAST Consumer)5](id:633300000005,api:0,p:-1,c:25395) disconnect: not connected (req=1)
+11-27 22:47:56.085 25395 25451 E Surface : [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#5(BLAST Consumer)5-DISCONNECTED](id:0) Surface failed to disconnect. Cleaning up internals anyway. Error -19 (NO_INIT).
+11-27 22:47:56.085 25395 25451 I L4D2-Native: [NATIVE-VK] acquire surface lost; restore after SDL lifecycle pump
+11-27 22:47:56.088 25395 25426 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:56.097 25395 25426 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:56.104 25395 25426 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:56.113 25395 25426 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:56.114 25395 25426 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:56.114 25395 25426 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:47:56.130 25395 25437 I HWUI    : [setStopped] CanvasContext will be destroyed.
+11-27 22:47:56.131 25395 25395 V SDL     : onStop()
+11-27 22:47:56.155 25395 25395 V SDL     : onTrimMemory()
+11-27 22:47:56.217 25395 25426 V ActivityThread: updateVmProcessStateForGc sceneId =1001 state=-2080374784
+11-27 22:47:56.217 25395 25426 I vesoftware.l4d2: vart_impl, update=4000000, state=4800000
+11-27 22:47:56.265 25395 25451 I L4D2-Native: [NATIVE-VK] background presents=1642 rebuilds=4 suboptimal=1642 out_of_date=0 background=3 foreground=2 input=1 handles_created=79 handles_destroyed=71 live=8 idle_waits=9 app_vk_memory_allocations=0
+11-27 22:47:56.533 25395 25395 D ViewRootImpl: Skipping stats log for color mode
+11-27 22:47:56.533 25395 25395 V SDL     : onStart()
+11-27 22:47:56.533 25395 25395 V SDL     : onResume()
+11-27 22:47:56.534 25395 25395 I L4D2Activity: Using saved game directory: /sdcard/Left4Dead2
+11-27 22:47:56.537 25395 25395 D ViewRootImpl: AppSizeAfterRelayout, size: Point(2400, 1080), rotation: ROTATION_90
+11-27 22:47:56.537 25395 25395 I Surface : Creating surface for consumer unnamed-25395-6 with slotExpansion=1 for 64 slots
+11-27 22:47:56.537 25395 25395 I Surface : Creating surface for consumer VRI[L4D2Activity]#6(BLAST Consumer)6 with slotExpansion=1 for 64 slots
+11-27 22:47:56.538 25395 25395 I Surface : Creating surface for consumer unnamed-25395-7 with slotExpansion=1 for 64 slots
+11-27 22:47:56.538 25395 25395 I Surface : Creating surface for consumer 4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#7(BLAST Consumer)7 with slotExpansion=1 for 64 slots
+11-27 22:47:56.539 25395 25395 V SDL     : surfaceCreated()
+11-27 22:47:56.539 25395 25395 V SDL     : surfaceChanged()
+11-27 22:47:56.539 25395 25395 V SDL     : Window size: 2400x1080
+11-27 22:47:56.539 25395 25395 V SDL     : Device size: 2400x1080
+11-27 22:47:56.539 25395 25395 V SDL     : nativeResume()
+11-27 22:47:56.547 25395 25868 V ActivityThread: updateVmProcessStateForGc sceneId =1000 state=-2038431744
+11-27 22:47:56.547 25395 25868 I vesoftware.l4d2: vart_impl, update=6800000, state=6800000
+11-27 22:47:56.549 25395 25451 W qdgralloc: GetSize: Pixel format: 0x3b is not supported by gralloc
+11-27 22:47:56.549 25395 25451 W qdgralloc: gralloc failed to allocate buffer for size 0 format 59 AWxAH 1x1 usage 2816
+11-27 22:47:56.549 25395 25451 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 7
+11-27 22:47:56.551 25395 25451 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 2
+11-27 22:47:56.551 25395 25451 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -2), handle=0x0
+11-27 22:47:56.551 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:47:56.552 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:47:56.552 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:47:56.555 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:47:56.557 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:47:56.557 25395 25451 I L4D2-Native: [NATIVE-VK] swapchain reason=SDL-resize-or-resume rebuild=5 extent=2400x1080 SDL=2400x1080 current_transform=2 selected_transform=1 format=37 images=5 content=240,0,1920,1080 rotation=compositor
+11-27 22:47:56.561 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: mandatorySystemGestures:[0,118,0,54] 
+11-27 22:47:56.564 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: statusBars:null 
+11-27 22:47:56.570 25395 25437 E LayerState: Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+11-27 22:47:56.580 25395 25395 V SDL     : onWindowFocusChanged(): true
+11-27 22:47:56.580 25395 25395 V SDL     : nativeFocusChanged()
+11-27 22:47:56.580 25395 25395 V ImeFocusController: onWindowFocus: org.libsdl.app.SDLSurface{4e397ab VFE...... .F...... 0,0-2400,1080 aid=1073741824} softInputMode=STATE_UNSPECIFIED|ADJUST_PAN|IS_FORWARD_NAVIGATION
+11-27 22:47:56.582 25395 25395 I ImeTracker: com.valvesoftware.l4d2:a766023c: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-27 22:47:56.836 25395 25474 D InsetsAnimationCtrlImpl: notify control request finished for types: 3
+11-27 22:47:56.836 25395 25474 I ANDR-VIVO-PERF: vivo inside perf_lock_rel of client
+11-27 22:47:57.502 25395 25395 W SDLThread: type=1400 audit(0.0:27682387): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:57.506 25395 25395 W binder:25395_1: type=1400 audit(0.0:27682388): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:57.510 25395 25395 W binder:25395_1: type=1400 audit(0.0:27682390): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:58.030 25395 25451 I L4D2-Native: [NATIVE-VK] sample presents=1800 rebuilds=5 suboptimal=1800 out_of_date=0 background=3 foreground=3 input=1 handles_created=97 handles_destroyed=71 live=26 idle_waits=10 app_vk_memory_allocations=0
+11-27 22:47:58.506 25395 25395 W SDLThread: type=1400 audit(0.0:27682758): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:58.506 25395 25395 W binder:25395_1: type=1400 audit(0.0:27682759): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:58.522 25395 25395 W SDLThread: type=1400 audit(0.0:27682761): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:59.109 25395 25451 I L4D2-Native: [PERF] system 2400x1080 80.9 fps p50=8.73 p95=18.02 p99=18.84 ms present=0.27 failures=0 renderer=native-vulkan requested=native-vulkan
+11-27 22:47:59.218 25395 25421 I vesoftware.l4d2: vart_dgc,  GetCoefficient 19
+11-27 22:47:59.518 25395 25395 W SDLThread: type=1400 audit(0.0:27682941): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:59.518 25395 25395 W binder:25395_1: type=1400 audit(0.0:27682942): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:47:59.534 25395 25395 W SDLThread: type=1400 audit(0.0:27682944): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:00.530 25395 25395 W SDLThread: type=1400 audit(0.0:27683144): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:00.530 25395 25395 W binder:25395_1: type=1400 audit(0.0:27683145): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:00.546 25395 25395 W SDLThread: type=1400 audit(0.0:27683147): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:01.542 25395 25395 W binder:25395_1: type=1400 audit(0.0:27683327): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:01.542 25395 25395 W SDLThread: type=1400 audit(0.0:27683328): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:01.558 25395 25395 W binder:25395_1: type=1400 audit(0.0:27683330): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:02.554 25395 25395 W binder:25395_1: type=1400 audit(0.0:27683510): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:02.554 25395 25395 W SDLThread: type=1400 audit(0.0:27683511): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:02.570 25395 25395 W binder:25395_1: type=1400 audit(0.0:27683513): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:03.009 25395 25451 I L4D2-Native: [NATIVE-VK] sample presents=2100 rebuilds=5 suboptimal=2100 out_of_date=0 background=3 foreground=3 input=1 handles_created=97 handles_destroyed=71 live=26 idle_waits=10 app_vk_memory_allocations=0
+11-27 22:48:03.212 25395 25395 V SDL     : onPause()
+11-27 22:48:03.229 25395 25395 V SDL     : onWindowFocusChanged(): false
+11-27 22:48:03.229 25395 25395 V SDL     : nativeFocusChanged()
+11-27 22:48:03.309 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: statusBars:[0,118,0,0] mandatorySystemGestures:[0,118,0,0] 
+11-27 22:48:03.558 25395 25395 W SDLThread: type=1400 audit(0.0:27684016): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:03.558 25395 25395 W binder:25395_2: type=1400 audit(0.0:27684019): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:04.110 25395 25451 I L4D2-Native: [PERF] system 2400x1080 71.2 fps p50=15.86 p95=18.43 p99=19.25 ms present=0.24 failures=0 renderer=native-vulkan requested=native-vulkan
+11-27 22:48:04.234 25395 25395 D VRI[L4D2Activity]: visibilityChanged oldVisibility=true newVisibility=false
+11-27 22:48:04.261 25395 25395 V SDL     : surfaceDestroyed()
+11-27 22:48:04.261 25395 25395 V SDL     : nativePause()
+11-27 22:48:04.262 25395 25451 E BufferQueueProducer: [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#7(BLAST Consumer)7](id:633300000007,api:0,p:-1,c:25395) requestBuffer: BufferQueue has no connected producer
+11-27 22:48:04.262 25395 25451 E Surface : [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#7(BLAST Consumer)7-DISCONNECTED](id:0) dequeueBuffer: IGraphicBufferProducer::requestBuffer failed: -19
+11-27 22:48:04.262 25395 25451 E BufferQueueProducer: [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#7(BLAST Consumer)7](id:633300000007,api:0,p:-1,c:25395) cancelBuffer: BufferQueue has no connected producer
+11-27 22:48:04.262 25395 25451 E vulkan  : dequeueBuffer failed: No such device (-19)
+11-27 22:48:04.263 25395 25451 E BufferQueueProducer: [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#7(BLAST Consumer)7](id:633300000007,api:0,p:-1,c:25395) disconnect: not connected (req=1)
+11-27 22:48:04.263 25395 25451 E Surface : [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#7(BLAST Consumer)7-DISCONNECTED](id:0) Surface failed to disconnect. Cleaning up internals anyway. Error -19 (NO_INIT).
+11-27 22:48:04.263 25395 25451 I L4D2-Native: [NATIVE-VK] acquire surface lost; restore after SDL lifecycle pump
+11-27 22:48:04.265 25395 25437 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:04.265 25395 25437 I HWUI    : [destroy] CanvasContext will be destroyed.
+11-27 22:48:04.267 25395 25425 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:04.267 25395 25395 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:04.273 25395 25425 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:04.282 25395 25425 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:04.283 25395 25437 I HWUI    : [setStopped] CanvasContext will be destroyed.
+11-27 22:48:04.284 25395 25395 V SDL     : onStop()
+11-27 22:48:04.291 25395 25425 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:04.292 25395 25425 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:04.292 25395 25425 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:04.293 25395 25395 V SDL     : onTrimMemory()
+11-27 22:48:04.358 25395 25425 V ActivityThread: updateVmProcessStateForGc sceneId =1001 state=-2080374784
+11-27 22:48:04.359 25395 25425 I vesoftware.l4d2: vart_impl, update=4000000, state=4800000
+11-27 22:48:04.403 25395 25451 I L4D2-Native: [NATIVE-VK] background presents=2239 rebuilds=5 suboptimal=2239 out_of_date=0 background=4 foreground=3 input=1 handles_created=97 handles_destroyed=89 live=8 idle_waits=12 app_vk_memory_allocations=0
+11-27 22:48:04.517 25395 25395 D ViewRootImpl: Skipping stats log for color mode
+11-27 22:48:04.517 25395 25395 V SDL     : onStart()
+11-27 22:48:04.517 25395 25395 V SDL     : onResume()
+11-27 22:48:04.518 25395 25395 I L4D2Activity: Using saved game directory: /sdcard/Left4Dead2
+11-27 22:48:04.524 25395 25395 D ViewRootImpl: AppSizeAfterRelayout, size: Point(2400, 1080), rotation: ROTATION_90
+11-27 22:48:04.524 25395 25395 I Surface : Creating surface for consumer unnamed-25395-8 with slotExpansion=1 for 64 slots
+11-27 22:48:04.524 25395 25395 I Surface : Creating surface for consumer VRI[L4D2Activity]#8(BLAST Consumer)8 with slotExpansion=1 for 64 slots
+11-27 22:48:04.526 25395 25395 I Surface : Creating surface for consumer unnamed-25395-9 with slotExpansion=1 for 64 slots
+11-27 22:48:04.526 25395 25395 I Surface : Creating surface for consumer 4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#9(BLAST Consumer)9 with slotExpansion=1 for 64 slots
+11-27 22:48:04.526 25395 25395 V SDL     : surfaceCreated()
+11-27 22:48:04.526 25395 25395 V SDL     : surfaceChanged()
+11-27 22:48:04.526 25395 25395 V SDL     : Window size: 2400x1080
+11-27 22:48:04.526 25395 25395 V SDL     : Device size: 2400x1080
+11-27 22:48:04.526 25395 25395 V SDL     : nativeResume()
+11-27 22:48:04.526 25395 25451 W qdgralloc: GetSize: Pixel format: 0x3b is not supported by gralloc
+11-27 22:48:04.526 25395 25451 W qdgralloc: gralloc failed to allocate buffer for size 0 format 59 AWxAH 1x1 usage 2816
+11-27 22:48:04.526 25395 25451 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 7
+11-27 22:48:04.527 25395 25451 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 2
+11-27 22:48:04.527 25395 25451 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -2), handle=0x0
+11-27 22:48:04.527 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:04.528 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:04.529 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:04.530 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:04.532 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:04.534 25395 25451 I L4D2-Native: [NATIVE-VK] swapchain reason=SDL-resize-or-resume rebuild=6 extent=2400x1080 SDL=2400x1080 current_transform=2 selected_transform=1 format=37 images=5 content=240,0,1920,1080 rotation=compositor
+11-27 22:48:04.540 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: mandatorySystemGestures:[0,118,0,54] 
+11-27 22:48:04.541 25395 25426 V ActivityThread: updateVmProcessStateForGc sceneId =1000 state=-2038431744
+11-27 22:48:04.541 25395 25426 I vesoftware.l4d2: vart_impl, update=6800000, state=6800000
+11-27 22:48:04.542 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: statusBars:null 
+11-27 22:48:04.546 25395 25437 E LayerState: Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+11-27 22:48:04.567 25395 25395 V SDL     : onWindowFocusChanged(): true
+11-27 22:48:04.567 25395 25395 V SDL     : nativeFocusChanged()
+11-27 22:48:04.567 25395 25395 V ImeFocusController: onWindowFocus: org.libsdl.app.SDLSurface{4e397ab VFE...... .F...... 0,0-2400,1080 aid=1073741824} softInputMode=STATE_UNSPECIFIED|ADJUST_PAN|IS_FORWARD_NAVIGATION
+11-27 22:48:04.562 25395 25395 W SDLThread: type=1400 audit(0.0:27685044): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:04.569 25395 25395 I ImeTracker: com.valvesoftware.l4d2:cafe24a3: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-27 22:48:04.816 25395 25474 D InsetsAnimationCtrlImpl: notify control request finished for types: 3
+11-27 22:48:04.816 25395 25474 I ANDR-VIVO-PERF: vivo inside perf_lock_rel of client
+11-27 22:48:05.570 25395 25395 W binder:25395_2: type=1400 audit(0.0:27686466): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:05.574 25395 25395 W SDLThread: type=1400 audit(0.0:27686467): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:05.578 25395 25395 W SDLThread: type=1400 audit(0.0:27686469): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:06.042 25395 25451 I L4D2-Native: [NATIVE-VK] sample presents=2400 rebuilds=6 suboptimal=2398 out_of_date=0 background=4 foreground=4 input=1 handles_created=115 handles_destroyed=89 live=26 idle_waits=13 app_vk_memory_allocations=0
+11-27 22:48:06.582 25395 25395 W SDLThread: type=1400 audit(0.0:27686660): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:06.582 25395 25395 W binder:25395_5: type=1400 audit(0.0:27686661): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:06.598 25395 25395 W SDLThread: type=1400 audit(0.0:27686663): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:07.369 25395 25421 I vesoftware.l4d2: vart_dgc,  GetCoefficient 19
+11-27 22:48:07.598 25395 25395 W binder:25395_5: type=1400 audit(0.0:27686843): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:07.598 25395 25395 W SDLThread: type=1400 audit(0.0:27686844): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:07.614 25395 25395 W SDLThread: type=1400 audit(0.0:27686846): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:08.606 25395 25395 W SDLThread: type=1400 audit(0.0:27687046): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:08.606 25395 25395 W binder:25395_5: type=1400 audit(0.0:27687047): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:08.622 25395 25395 W SDLThread: type=1400 audit(0.0:27687049): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:09.128 25395 25451 I L4D2-Native: [PERF] system 2400x1080 72.7 fps p50=15.34 p95=18.34 p99=19.49 ms present=0.26 failures=0 renderer=native-vulkan requested=native-vulkan
+11-27 22:48:09.622 25395 25395 W SDLThread: type=1400 audit(0.0:27687229): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:09.622 25395 25395 W binder:25395_5: type=1400 audit(0.0:27687230): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:09.638 25395 25395 W SDLThread: type=1400 audit(0.0:27687232): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:10.634 25395 25395 W SDLThread: type=1400 audit(0.0:27687412): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:10.634 25395 25395 W binder:25395_5: type=1400 audit(0.0:27687413): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:10.650 25395 25395 W SDLThread: type=1400 audit(0.0:27687415): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:11.017 25395 25451 I L4D2-Native: [NATIVE-VK] sample presents=2700 rebuilds=6 suboptimal=2698 out_of_date=0 background=4 foreground=4 input=1 handles_created=115 handles_destroyed=89 live=26 idle_waits=13 app_vk_memory_allocations=0
+11-27 22:48:11.387 25395 25395 V SDL     : onPause()
+11-27 22:48:11.408 25395 25395 V SDL     : onWindowFocusChanged(): false
+11-27 22:48:11.408 25395 25395 V SDL     : nativeFocusChanged()
+11-27 22:48:11.488 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: statusBars:[0,118,0,0] mandatorySystemGestures:[0,118,0,0] 
+11-27 22:48:11.634 25395 25395 W SDLThread: type=1400 audit(0.0:27687879): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:11.634 25395 25395 W binder:25395_5: type=1400 audit(0.0:27687880): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:12.407 25395 25395 D VRI[L4D2Activity]: visibilityChanged oldVisibility=true newVisibility=false
+11-27 22:48:12.412 25395 25395 V SDL     : surfaceDestroyed()
+11-27 22:48:12.412 25395 25395 V SDL     : nativePause()
+11-27 22:48:12.414 25395 25437 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:12.414 25395 25437 I HWUI    : [destroy] CanvasContext will be destroyed.
+11-27 22:48:12.415 25395 25451 E BufferQueueProducer: [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#9(BLAST Consumer)9](id:633300000009,api:0,p:-1,c:25395) requestBuffer: BufferQueue has no connected producer
+11-27 22:48:12.415 25395 25451 E Surface : [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#9(BLAST Consumer)9-DISCONNECTED](id:0) dequeueBuffer: IGraphicBufferProducer::requestBuffer failed: -19
+11-27 22:48:12.415 25395 25451 E BufferQueueProducer: [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#9(BLAST Consumer)9](id:633300000009,api:0,p:-1,c:25395) cancelBuffer: BufferQueue has no connected producer
+11-27 22:48:12.415 25395 25451 E vulkan  : dequeueBuffer failed: No such device (-19)
+11-27 22:48:12.415 25395 25395 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:12.419 25395 25451 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:12.420 25395 25451 E BufferQueueProducer: [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#9(BLAST Consumer)9](id:633300000009,api:0,p:-1,c:25395) disconnect: not connected (req=1)
+11-27 22:48:12.420 25395 25451 E Surface : [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#9(BLAST Consumer)9-DISCONNECTED](id:0) Surface failed to disconnect. Cleaning up internals anyway. Error -19 (NO_INIT).
+11-27 22:48:12.420 25395 25451 I L4D2-Native: [NATIVE-VK] acquire surface lost; restore after SDL lifecycle pump
+11-27 22:48:12.427 25395 25868 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:12.435 25395 25868 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:12.443 25395 25868 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:12.443 25395 25868 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:12.443 25395 25868 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:12.459 25395 25437 I HWUI    : [setStopped] CanvasContext will be destroyed.
+11-27 22:48:12.467 25395 25395 V SDL     : onStop()
+11-27 22:48:12.476 25395 25395 V SDL     : onTrimMemory()
+11-27 22:48:12.532 25395 25425 V ActivityThread: updateVmProcessStateForGc sceneId =1001 state=-2080374784
+11-27 22:48:12.532 25395 25425 I vesoftware.l4d2: vart_impl, update=4000000, state=4800000
+11-27 22:48:12.585 25395 25451 I L4D2-Native: [NATIVE-VK] background presents=2846 rebuilds=6 suboptimal=2844 out_of_date=0 background=5 foreground=4 input=1 handles_created=115 handles_destroyed=107 live=8 idle_waits=15 app_vk_memory_allocations=0
+11-27 22:48:12.882 25395 25395 D ViewRootImpl: Skipping stats log for color mode
+11-27 22:48:12.882 25395 25395 V SDL     : onStart()
+11-27 22:48:12.882 25395 25395 V SDL     : onResume()
+11-27 22:48:12.883 25395 25395 I L4D2Activity: Using saved game directory: /sdcard/Left4Dead2
+11-27 22:48:12.885 25395 25395 D ViewRootImpl: AppSizeAfterRelayout, size: Point(2400, 1080), rotation: ROTATION_90
+11-27 22:48:12.885 25395 25395 I Surface : Creating surface for consumer unnamed-25395-10 with slotExpansion=1 for 64 slots
+11-27 22:48:12.885 25395 25395 I Surface : Creating surface for consumer VRI[L4D2Activity]#10(BLAST Consumer)10 with slotExpansion=1 for 64 slots
+11-27 22:48:12.886 25395 25395 I Surface : Creating surface for consumer unnamed-25395-11 with slotExpansion=1 for 64 slots
+11-27 22:48:12.887 25395 25395 I Surface : Creating surface for consumer 4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#11(BLAST Consumer)11 with slotExpansion=1 for 64 slots
+11-27 22:48:12.887 25395 25395 V SDL     : surfaceCreated()
+11-27 22:48:12.887 25395 25395 V SDL     : surfaceChanged()
+11-27 22:48:12.887 25395 25395 V SDL     : Window size: 2400x1080
+11-27 22:48:12.887 25395 25395 V SDL     : Device size: 2400x1080
+11-27 22:48:12.887 25395 25395 V SDL     : nativeResume()
+11-27 22:48:12.887 25395 25451 W qdgralloc: GetSize: Pixel format: 0x3b is not supported by gralloc
+11-27 22:48:12.887 25395 25451 W qdgralloc: gralloc failed to allocate buffer for size 0 format 59 AWxAH 1x1 usage 2816
+11-27 22:48:12.887 25395 25451 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 7
+11-27 22:48:12.887 25395 25451 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 2
+11-27 22:48:12.887 25395 25451 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -2), handle=0x0
+11-27 22:48:12.888 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:12.888 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:12.889 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:12.889 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:12.890 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:12.890 25395 25451 I L4D2-Native: [NATIVE-VK] swapchain reason=SDL-resize-or-resume rebuild=7 extent=2400x1080 SDL=2400x1080 current_transform=2 selected_transform=1 format=37 images=5 content=240,0,1920,1080 rotation=compositor
+11-27 22:48:12.909 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: mandatorySystemGestures:[0,118,0,54] 
+11-27 22:48:12.910 25395 25435 V ActivityThread: updateVmProcessStateForGc sceneId =1000 state=-2038431744
+11-27 22:48:12.911 25395 25435 I vesoftware.l4d2: vart_impl, update=6800000, state=6800000
+11-27 22:48:12.918 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: statusBars:null 
+11-27 22:48:12.923 25395 25437 E LayerState: Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+11-27 22:48:12.936 25395 25395 V SDL     : onWindowFocusChanged(): true
+11-27 22:48:12.936 25395 25395 V SDL     : nativeFocusChanged()
+11-27 22:48:12.936 25395 25395 V ImeFocusController: onWindowFocus: org.libsdl.app.SDLSurface{4e397ab VFE...... .F...... 0,0-2400,1080 aid=1073741824} softInputMode=STATE_UNSPECIFIED|ADJUST_PAN|IS_FORWARD_NAVIGATION
+11-27 22:48:12.941 25395 25395 I ImeTracker: com.valvesoftware.l4d2:6eebb6fe: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-27 22:48:13.193 25395 25474 D InsetsAnimationCtrlImpl: notify control request finished for types: 3
+11-27 22:48:13.193 25395 25474 I ANDR-VIVO-PERF: vivo inside perf_lock_rel of client
+11-27 22:48:13.658 25395 25395 W SDLThread: type=1400 audit(0.0:27689967): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:13.658 25395 25395 W binder:25395_3: type=1400 audit(0.0:27689968): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:13.666 25395 25395 W SDLThread: type=1400 audit(0.0:27689970): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:14.129 25395 25451 I L4D2-Native: [PERF] system 2400x1080 81.0 fps p50=8.83 p95=17.68 p99=18.61 ms present=0.25 failures=0 renderer=native-vulkan requested=native-vulkan
+11-27 22:48:14.276 25395 25451 I L4D2-Native: [NATIVE-VK] sample presents=3000 rebuilds=7 suboptimal=2997 out_of_date=0 background=5 foreground=5 input=1 handles_created=133 handles_destroyed=107 live=26 idle_waits=16 app_vk_memory_allocations=0
+11-27 22:48:14.674 25395 25395 W SDLThread: type=1400 audit(0.0:27690541): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:14.674 25395 25395 W binder:25395_5: type=1400 audit(0.0:27690542): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:14.686 25395 25395 W SDLThread: type=1400 audit(0.0:27690544): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:15.542 25395 25421 I vesoftware.l4d2: vart_dgc,  GetCoefficient 19
+11-27 22:48:15.686 25395 25395 W SDLThread: type=1400 audit(0.0:27690725): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:15.686 25395 25395 W binder:25395_5: type=1400 audit(0.0:27690726): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:15.698 25395 25395 W SDLThread: type=1400 audit(0.0:27690728): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:16.694 25395 25395 W SDLThread: type=1400 audit(0.0:27690929): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:16.694 25395 25395 W binder:25395_5: type=1400 audit(0.0:27690930): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:17.706 25395 25395 W SDLThread: type=1400 audit(0.0:27691115): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:17.706 25395 25395 W binder:25395_5: type=1400 audit(0.0:27691116): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:17.722 25395 25395 W SDLThread: type=1400 audit(0.0:27691118): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:18.718 25395 25395 W SDLThread: type=1400 audit(0.0:27691299): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:18.718 25395 25395 W binder:25395_5: type=1400 audit(0.0:27691300): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:18.738 25395 25395 W SDLThread: type=1400 audit(0.0:27691302): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:19.138 25395 25451 I L4D2-Native: [PERF] system 2400x1080 60.3 fps p50=16.57 p95=18.69 p99=19.50 ms present=0.30 failures=0 renderer=native-vulkan requested=native-vulkan
+11-27 22:48:19.254 25395 25451 I L4D2-Native: [NATIVE-VK] sample presents=3300 rebuilds=7 suboptimal=3297 out_of_date=0 background=5 foreground=5 input=1 handles_created=133 handles_destroyed=107 live=26 idle_waits=16 app_vk_memory_allocations=0
+11-27 22:48:19.528 25395 25395 V SDL     : onPause()
+11-27 22:48:19.552 25395 25395 V SDL     : onWindowFocusChanged(): false
+11-27 22:48:19.552 25395 25395 V SDL     : nativeFocusChanged()
+11-27 22:48:19.645 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: statusBars:[0,118,0,0] mandatorySystemGestures:[0,118,0,0] 
+11-27 22:48:19.722 25395 25395 W SDLThread: type=1400 audit(0.0:27691737): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:19.722 25395 25395 W binder:25395_5: type=1400 audit(0.0:27691738): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:20.554 25395 25395 D VRI[L4D2Activity]: visibilityChanged oldVisibility=true newVisibility=false
+11-27 22:48:20.557 25395 25395 V SDL     : surfaceDestroyed()
+11-27 22:48:20.557 25395 25395 V SDL     : nativePause()
+11-27 22:48:20.559 25395 25437 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:20.559 25395 25437 I HWUI    : [destroy] CanvasContext will be destroyed.
+11-27 22:48:20.568 25395 25395 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:20.594 25395 25437 I HWUI    : [setStopped] CanvasContext will be destroyed.
+11-27 22:48:20.595 25395 25395 V SDL     : onStop()
+11-27 22:48:20.614 25395 25395 V SDL     : onTrimMemory()
+11-27 22:48:20.662 25395 25868 V ActivityThread: updateVmProcessStateForGc sceneId =1001 state=-2080374784
+11-27 22:48:20.662 25395 25868 I vesoftware.l4d2: vart_impl, update=4000000, state=4800000
+11-27 22:48:20.722 25395 25451 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:20.723 25395 25451 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:20.723 25395 25451 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:20.724 25395 25451 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:20.724 25395 25451 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:20.725 25395 25451 I L4D2-Native: [NATIVE-VK] background presents=3440 rebuilds=7 suboptimal=3437 out_of_date=0 background=6 foreground=5 input=1 handles_created=133 handles_destroyed=125 live=8 idle_waits=17 app_vk_memory_allocations=0
+11-27 22:48:21.047 25395 25395 D ViewRootImpl: Skipping stats log for color mode
+11-27 22:48:21.047 25395 25395 V SDL     : onStart()
+11-27 22:48:21.048 25395 25395 V SDL     : onResume()
+11-27 22:48:21.049 25395 25395 I L4D2Activity: Using saved game directory: /sdcard/Left4Dead2
+11-27 22:48:21.054 25395 25395 D ViewRootImpl: AppSizeAfterRelayout, size: Point(2400, 1080), rotation: ROTATION_90
+11-27 22:48:21.054 25395 25395 I Surface : Creating surface for consumer unnamed-25395-12 with slotExpansion=1 for 64 slots
+11-27 22:48:21.054 25395 25395 I Surface : Creating surface for consumer VRI[L4D2Activity]#12(BLAST Consumer)12 with slotExpansion=1 for 64 slots
+11-27 22:48:21.056 25395 25395 I Surface : Creating surface for consumer unnamed-25395-13 with slotExpansion=1 for 64 slots
+11-27 22:48:21.056 25395 25395 I Surface : Creating surface for consumer 4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#13(BLAST Consumer)13 with slotExpansion=1 for 64 slots
+11-27 22:48:21.056 25395 25395 V SDL     : surfaceCreated()
+11-27 22:48:21.056 25395 25395 V SDL     : surfaceChanged()
+11-27 22:48:21.056 25395 25395 V SDL     : Window size: 2400x1080
+11-27 22:48:21.056 25395 25395 V SDL     : Device size: 2400x1080
+11-27 22:48:21.056 25395 25395 V SDL     : nativeResume()
+11-27 22:48:21.056 25395 25451 W qdgralloc: GetSize: Pixel format: 0x3b is not supported by gralloc
+11-27 22:48:21.056 25395 25451 W qdgralloc: gralloc failed to allocate buffer for size 0 format 59 AWxAH 1x1 usage 2816
+11-27 22:48:21.056 25395 25451 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 7
+11-27 22:48:21.057 25395 25451 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 2
+11-27 22:48:21.057 25395 25451 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -2), handle=0x0
+11-27 22:48:21.057 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:21.058 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:21.058 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:21.058 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:21.060 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:21.060 25395 25451 I L4D2-Native: [NATIVE-VK] swapchain reason=SDL-resize-or-resume rebuild=8 extent=2400x1080 SDL=2400x1080 current_transform=2 selected_transform=1 format=37 images=5 content=240,0,1920,1080 rotation=compositor
+11-27 22:48:21.070 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: mandatorySystemGestures:[0,118,0,54] 
+11-27 22:48:21.083 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: statusBars:null 
+11-27 22:48:21.087 25395 25437 E LayerState: Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+11-27 22:48:21.100 25395 25395 V SDL     : onWindowFocusChanged(): true
+11-27 22:48:21.100 25395 25395 V SDL     : nativeFocusChanged()
+11-27 22:48:21.100 25395 25395 V ImeFocusController: onWindowFocus: org.libsdl.app.SDLSurface{4e397ab VFE...... .F...... 0,0-2400,1080 aid=1073741824} softInputMode=STATE_UNSPECIFIED|ADJUST_PAN|IS_FORWARD_NAVIGATION
+11-27 22:48:21.102 25395 25395 I ImeTracker: com.valvesoftware.l4d2:d18ce2ca: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-27 22:48:21.115 25395 25435 V ActivityThread: updateVmProcessStateForGc sceneId =1000 state=-2038431744
+11-27 22:48:21.115 25395 25435 I vesoftware.l4d2: vart_impl, update=6800000, state=6800000
+11-27 22:48:21.362 25395 25474 D InsetsAnimationCtrlImpl: notify control request finished for types: 3
+11-27 22:48:21.362 25395 25474 I ANDR-VIVO-PERF: vivo inside perf_lock_rel of client
+11-27 22:48:21.862 25395 25395 W SDLThread: type=1400 audit(0.0:27693940): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:21.862 25395 25395 W binder:25395_1: type=1400 audit(0.0:27693941): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:22.563 25395 25451 I L4D2-Native: [NATIVE-VK] sample presents=3600 rebuilds=8 suboptimal=3597 out_of_date=0 background=6 foreground=6 input=1 handles_created=151 handles_destroyed=125 live=26 idle_waits=18 app_vk_memory_allocations=0
+11-27 22:48:22.874 25395 25395 W SDLThread: type=1400 audit(0.0:27694428): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:22.878 25395 25395 W binder:25395_2: type=1400 audit(0.0:27694429): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:22.890 25395 25395 W SDLThread: type=1400 audit(0.0:27694431): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:23.673 25395 25421 I vesoftware.l4d2: vart_dgc,  GetCoefficient 19
+11-27 22:48:23.673 25395 25421 I vesoftware.l4d2: background compaction ignored due to jank perceptible process state
+11-27 22:48:23.886 25395 25395 W SDLThread: type=1400 audit(0.0:27694612): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:23.886 25395 25395 W binder:25395_2: type=1400 audit(0.0:27694613): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:23.902 25395 25395 W SDLThread: type=1400 audit(0.0:27694615): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:24.139 25395 25451 I L4D2-Native: [PERF] system 2400x1080 80.4 fps p50=8.79 p95=17.75 p99=18.94 ms present=0.24 failures=0 renderer=native-vulkan requested=native-vulkan
+11-27 22:48:24.898 25395 25395 W SDLThread: type=1400 audit(0.0:27694817): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:24.898 25395 25395 W binder:25395_2: type=1400 audit(0.0:27694818): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:25.910 25395 25395 W SDLThread: type=1400 audit(0.0:27695002): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:25.910 25395 25395 W binder:25395_2: type=1400 audit(0.0:27695003): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:25.926 25395 25395 W SDLThread: type=1400 audit(0.0:27695005): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:26.922 25395 25395 W SDLThread: type=1400 audit(0.0:27695186): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:26.922 25395 25395 W binder:25395_2: type=1400 audit(0.0:27695187): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:26.938 25395 25395 W SDLThread: type=1400 audit(0.0:27695189): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:27.540 25395 25451 I L4D2-Native: [NATIVE-VK] sample presents=3900 rebuilds=8 suboptimal=3897 out_of_date=0 background=6 foreground=6 input=1 handles_created=151 handles_destroyed=125 live=26 idle_waits=18 app_vk_memory_allocations=0
+11-27 22:48:27.681 25395 25395 V SDL     : onPause()
+11-27 22:48:27.706 25395 25395 V SDL     : onWindowFocusChanged(): false
+11-27 22:48:27.706 25395 25395 V SDL     : nativeFocusChanged()
+11-27 22:48:27.789 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: statusBars:[0,118,0,0] mandatorySystemGestures:[0,118,0,0] 
+11-27 22:48:27.926 25395 25395 W SDLThread: type=1400 audit(0.0:27695648): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:27.926 25395 25395 W binder:25395_2: type=1400 audit(0.0:27695649): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:28.717 25395 25395 D VRI[L4D2Activity]: visibilityChanged oldVisibility=true newVisibility=false
+11-27 22:48:28.729 25395 25395 V SDL     : surfaceDestroyed()
+11-27 22:48:28.729 25395 25395 V SDL     : nativePause()
+11-27 22:48:28.734 25395 25451 E BufferQueueProducer: [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#13(BLAST Consumer)13](id:63330000000d,api:0,p:-1,c:25395) requestBuffer: BufferQueue has no connected producer
+11-27 22:48:28.734 25395 25451 E Surface : [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#13(BLAST Consumer)13-DISCONNECTED](id:0) dequeueBuffer: IGraphicBufferProducer::requestBuffer failed: -19
+11-27 22:48:28.734 25395 25451 E BufferQueueProducer: [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#13(BLAST Consumer)13](id:63330000000d,api:0,p:-1,c:25395) cancelBuffer: BufferQueue has no connected producer
+11-27 22:48:28.734 25395 25451 E vulkan  : dequeueBuffer failed: No such device (-19)
+11-27 22:48:28.734 25395 25451 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:28.734 25395 25451 E BufferQueueProducer: [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#13(BLAST Consumer)13](id:63330000000d,api:0,p:-1,c:25395) disconnect: not connected (req=1)
+11-27 22:48:28.734 25395 25451 E Surface : [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#13(BLAST Consumer)13-DISCONNECTED](id:0) Surface failed to disconnect. Cleaning up internals anyway. Error -19 (NO_INIT).
+11-27 22:48:28.734 25395 25451 I L4D2-Native: [NATIVE-VK] acquire surface lost; restore after SDL lifecycle pump
+11-27 22:48:28.738 25395 25437 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:28.739 25395 25437 I HWUI    : [destroy] CanvasContext will be destroyed.
+11-27 22:48:28.740 25395 25395 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:28.742 25395 25426 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:28.749 25395 25426 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:28.757 25395 25426 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:28.757 25395 25426 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:28.758 25395 25426 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:28.796 25395 25437 I HWUI    : [setStopped] CanvasContext will be destroyed.
+11-27 22:48:28.799 25395 25395 V SDL     : onStop()
+11-27 22:48:28.817 25395 25395 V SDL     : onTrimMemory()
+11-27 22:48:28.864 25395 25426 V ActivityThread: updateVmProcessStateForGc sceneId =1001 state=-2080374784
+11-27 22:48:28.865 25395 25426 I vesoftware.l4d2: vart_impl, update=4000000, state=4800000
+11-27 22:48:28.927 25395 25451 I L4D2-Native: [NATIVE-VK] background presents=4034 rebuilds=8 suboptimal=4031 out_of_date=0 background=7 foreground=6 input=1 handles_created=151 handles_destroyed=143 live=8 idle_waits=20 app_vk_memory_allocations=0
+11-27 22:48:29.177 25395 25395 D ViewRootImpl: Skipping stats log for color mode
+11-27 22:48:29.177 25395 25395 V SDL     : onStart()
+11-27 22:48:29.181 25395 25395 V SDL     : onResume()
+11-27 22:48:29.182 25395 25395 I L4D2Activity: Using saved game directory: /sdcard/Left4Dead2
+11-27 22:48:29.183 25395 25395 D ViewRootImpl: AppSizeAfterRelayout, size: Point(2400, 1080), rotation: ROTATION_90
+11-27 22:48:29.183 25395 25395 I Surface : Creating surface for consumer unnamed-25395-14 with slotExpansion=1 for 64 slots
+11-27 22:48:29.183 25395 25395 I Surface : Creating surface for consumer VRI[L4D2Activity]#14(BLAST Consumer)14 with slotExpansion=1 for 64 slots
+11-27 22:48:29.184 25395 25395 I Surface : Creating surface for consumer unnamed-25395-15 with slotExpansion=1 for 64 slots
+11-27 22:48:29.185 25395 25395 I Surface : Creating surface for consumer 4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#15(BLAST Consumer)15 with slotExpansion=1 for 64 slots
+11-27 22:48:29.185 25395 25395 V SDL     : surfaceCreated()
+11-27 22:48:29.185 25395 25395 V SDL     : surfaceChanged()
+11-27 22:48:29.185 25395 25395 V SDL     : Window size: 2400x1080
+11-27 22:48:29.185 25395 25395 V SDL     : Device size: 2400x1080
+11-27 22:48:29.185 25395 25395 V SDL     : nativeResume()
+11-27 22:48:29.185 25395 25451 W qdgralloc: GetSize: Pixel format: 0x3b is not supported by gralloc
+11-27 22:48:29.185 25395 25451 W qdgralloc: gralloc failed to allocate buffer for size 0 format 59 AWxAH 1x1 usage 2816
+11-27 22:48:29.185 25395 25451 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 7
+11-27 22:48:29.185 25395 25451 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 2
+11-27 22:48:29.185 25395 25451 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -2), handle=0x0
+11-27 22:48:29.186 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:29.186 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:29.187 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:29.190 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:29.191 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:29.191 25395 25451 I L4D2-Native: [NATIVE-VK] swapchain reason=SDL-resize-or-resume rebuild=9 extent=2400x1080 SDL=2400x1080 current_transform=2 selected_transform=1 format=37 images=5 content=240,0,1920,1080 rotation=compositor
+11-27 22:48:29.195 25395 25451 I L4D2-Native: [PERF] system 2400x1080 67.2 fps p50=15.63 p95=18.42 p99=19.64 ms present=0.25 failures=0 renderer=native-vulkan requested=native-vulkan
+11-27 22:48:29.198 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: mandatorySystemGestures:[0,118,0,54] 
+11-27 22:48:29.214 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: statusBars:null 
+11-27 22:48:29.220 25395 25437 E LayerState: Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+11-27 22:48:29.221 25395 25426 V ActivityThread: updateVmProcessStateForGc sceneId =1000 state=-2038431744
+11-27 22:48:29.221 25395 25426 I vesoftware.l4d2: vart_impl, update=6800000, state=6800000
+11-27 22:48:29.229 25395 25395 V SDL     : onWindowFocusChanged(): true
+11-27 22:48:29.229 25395 25395 V SDL     : nativeFocusChanged()
+11-27 22:48:29.229 25395 25395 V ImeFocusController: onWindowFocus: org.libsdl.app.SDLSurface{4e397ab VFE...... .F...... 0,0-2400,1080 aid=1073741824} softInputMode=STATE_UNSPECIFIED|ADJUST_PAN|IS_FORWARD_NAVIGATION
+11-27 22:48:29.236 25395 25395 I ImeTracker: com.valvesoftware.l4d2:d9eefc84: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-27 22:48:29.490 25395 25474 D InsetsAnimationCtrlImpl: notify control request finished for types: 3
+11-27 22:48:29.490 25395 25474 I ANDR-VIVO-PERF: vivo inside perf_lock_rel of client
+11-27 22:48:30.022 25395 25395 W SDLThread: type=1400 audit(0.0:27697913): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:30.022 25395 25395 W binder:25395_1: type=1400 audit(0.0:27697914): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:30.030 25395 25395 W SDLThread: type=1400 audit(0.0:27697916): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:30.774 25395 25451 I L4D2-Native: [NATIVE-VK] sample presents=4200 rebuilds=9 suboptimal=4196 out_of_date=0 background=7 foreground=7 input=1 handles_created=169 handles_destroyed=143 live=26 idle_waits=21 app_vk_memory_allocations=0
+11-27 22:48:31.038 25395 25395 W binder:25395_1: type=1400 audit(0.0:27698317): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:31.038 25395 25395 W SDLThread: type=1400 audit(0.0:27698318): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:31.050 25395 25395 W SDLThread: type=1400 audit(0.0:27698320): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:31.873 25395 25421 I vesoftware.l4d2: vart_dgc,  GetCoefficient 19
+11-27 22:48:31.873 25395 25421 I vesoftware.l4d2: background compaction ignored due to jank perceptible process state
+11-27 22:48:32.046 25395 25395 W SDLThread: type=1400 audit(0.0:27698501): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:32.046 25395 25395 W binder:25395_1: type=1400 audit(0.0:27698502): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:32.062 25395 25395 W SDLThread: type=1400 audit(0.0:27698504): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:33.058 25395 25395 W SDLThread: type=1400 audit(0.0:27698705): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:33.058 25395 25395 W binder:25395_1: type=1400 audit(0.0:27698706): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:33.074 25395 25395 W SDLThread: type=1400 audit(0.0:27698708): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:34.070 25395 25395 W SDLThread: type=1400 audit(0.0:27698889): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:34.070 25395 25395 W binder:25395_1: type=1400 audit(0.0:27698890): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:34.086 25395 25395 W SDLThread: type=1400 audit(0.0:27698892): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:34.208 25395 25451 I L4D2-Native: [PERF] system 2400x1080 74.2 fps p50=15.91 p95=18.00 p99=18.98 ms present=0.24 failures=0 renderer=native-vulkan requested=native-vulkan
+11-27 22:48:35.082 25395 25395 W SDLThread: type=1400 audit(0.0:27699073): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:35.082 25395 25395 W binder:25395_2: type=1400 audit(0.0:27699074): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:35.098 25395 25395 W SDLThread: type=1400 audit(0.0:27699076): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:35.751 25395 25451 I L4D2-Native: [NATIVE-VK] sample presents=4500 rebuilds=9 suboptimal=4496 out_of_date=0 background=7 foreground=7 input=1 handles_created=169 handles_destroyed=143 live=26 idle_waits=21 app_vk_memory_allocations=0
+11-27 22:48:36.051 25395 25395 V SDL     : onPause()
+11-27 22:48:36.065 25395 25395 V SDL     : onWindowFocusChanged(): false
+11-27 22:48:36.065 25395 25395 V SDL     : nativeFocusChanged()
+11-27 22:48:36.086 25395 25395 W binder:25395_1: type=1400 audit(0.0:27699273): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:36.086 25395 25395 W binder:25395_1: type=1400 audit(0.0:27699274): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:36.142 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: statusBars:[0,118,0,0] mandatorySystemGestures:[0,118,0,0] 
+11-27 22:48:37.069 25395 25395 D VRI[L4D2Activity]: visibilityChanged oldVisibility=true newVisibility=false
+11-27 22:48:37.071 25395 25395 V SDL     : surfaceDestroyed()
+11-27 22:48:37.071 25395 25395 V SDL     : nativePause()
+11-27 22:48:37.073 25395 25451 E BufferQueueProducer: [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#15(BLAST Consumer)15](id:63330000000f,api:0,p:-1,c:25395) requestBuffer: BufferQueue has no connected producer
+11-27 22:48:37.073 25395 25451 E Surface : [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#15(BLAST Consumer)15-DISCONNECTED](id:0) dequeueBuffer: IGraphicBufferProducer::requestBuffer failed: -19
+11-27 22:48:37.073 25395 25451 E BufferQueueProducer: [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#15(BLAST Consumer)15](id:63330000000f,api:0,p:-1,c:25395) cancelBuffer: BufferQueue has no connected producer
+11-27 22:48:37.073 25395 25451 E vulkan  : dequeueBuffer failed: No such device (-19)
+11-27 22:48:37.074 25395 25437 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:37.077 25395 25451 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:37.078 25395 25437 I HWUI    : [destroy] CanvasContext will be destroyed.
+11-27 22:48:37.078 25395 25451 E BufferQueueProducer: [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#15(BLAST Consumer)15](id:63330000000f,api:0,p:-1,c:25395) disconnect: not connected (req=1)
+11-27 22:48:37.078 25395 25451 E Surface : [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#15(BLAST Consumer)15-DISCONNECTED](id:0) Surface failed to disconnect. Cleaning up internals anyway. Error -19 (NO_INIT).
+11-27 22:48:37.078 25395 25451 I L4D2-Native: [NATIVE-VK] acquire surface lost; restore after SDL lifecycle pump
+11-27 22:48:37.086 25395 25395 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:37.086 25395 25425 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:37.094 25395 25425 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:37.090 25395 25395 W binder:25395_1: type=1400 audit(0.0:27700576): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:37.090 25395 25395 W binder:25395_1: type=1400 audit(0.0:27700577): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:37.102 25395 25425 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:37.102 25395 25425 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:37.102 25395 25425 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:37.129 25395 25437 I HWUI    : [setStopped] CanvasContext will be destroyed.
+11-27 22:48:37.129 25395 25395 V SDL     : onStop()
+11-27 22:48:37.137 25395 25395 V SDL     : onTrimMemory()
+11-27 22:48:37.192 25395 25425 V ActivityThread: updateVmProcessStateForGc sceneId =1001 state=-2080374784
+11-27 22:48:37.192 25395 25425 I vesoftware.l4d2: vart_impl, update=4000000, state=4800000
+11-27 22:48:37.245 25395 25451 I L4D2-Native: [NATIVE-VK] background presents=4641 rebuilds=9 suboptimal=4637 out_of_date=0 background=8 foreground=7 input=1 handles_created=169 handles_destroyed=161 live=8 idle_waits=23 app_vk_memory_allocations=0
+11-27 22:48:37.555 25395 25395 D ViewRootImpl: Skipping stats log for color mode
+11-27 22:48:37.555 25395 25395 V SDL     : onStart()
+11-27 22:48:37.557 25395 25395 V SDL     : onResume()
+11-27 22:48:37.558 25395 25395 I L4D2Activity: Using saved game directory: /sdcard/Left4Dead2
+11-27 22:48:37.559 25395 25395 D ViewRootImpl: AppSizeAfterRelayout, size: Point(2400, 1080), rotation: ROTATION_90
+11-27 22:48:37.559 25395 25395 I Surface : Creating surface for consumer unnamed-25395-16 with slotExpansion=1 for 64 slots
+11-27 22:48:37.559 25395 25395 I Surface : Creating surface for consumer VRI[L4D2Activity]#16(BLAST Consumer)16 with slotExpansion=1 for 64 slots
+11-27 22:48:37.560 25395 25395 I Surface : Creating surface for consumer unnamed-25395-17 with slotExpansion=1 for 64 slots
+11-27 22:48:37.561 25395 25395 I Surface : Creating surface for consumer 4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#17(BLAST Consumer)17 with slotExpansion=1 for 64 slots
+11-27 22:48:37.561 25395 25395 V SDL     : surfaceCreated()
+11-27 22:48:37.561 25395 25395 V SDL     : surfaceChanged()
+11-27 22:48:37.561 25395 25395 V SDL     : Window size: 2400x1080
+11-27 22:48:37.561 25395 25395 V SDL     : Device size: 2400x1080
+11-27 22:48:37.561 25395 25395 V SDL     : nativeResume()
+11-27 22:48:37.561 25395 25451 W qdgralloc: GetSize: Pixel format: 0x3b is not supported by gralloc
+11-27 22:48:37.561 25395 25451 W qdgralloc: gralloc failed to allocate buffer for size 0 format 59 AWxAH 1x1 usage 2816
+11-27 22:48:37.561 25395 25451 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 7
+11-27 22:48:37.561 25395 25451 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 2
+11-27 22:48:37.561 25395 25451 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -2), handle=0x0
+11-27 22:48:37.562 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:37.562 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:37.563 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:37.564 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:37.564 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:37.565 25395 25451 I L4D2-Native: [NATIVE-VK] swapchain reason=SDL-resize-or-resume rebuild=10 extent=2400x1080 SDL=2400x1080 current_transform=2 selected_transform=1 format=37 images=5 content=240,0,1920,1080 rotation=compositor
+11-27 22:48:37.578 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: mandatorySystemGestures:[0,118,0,54] 
+11-27 22:48:37.580 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: statusBars:null 
+11-27 22:48:37.583 25395 25437 E LayerState: Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+11-27 22:48:37.588 25395 25868 V ActivityThread: updateVmProcessStateForGc sceneId =1000 state=-2038431744
+11-27 22:48:37.588 25395 25868 I vesoftware.l4d2: vart_impl, update=6800000, state=6800000
+11-27 22:48:37.601 25395 25395 V SDL     : onWindowFocusChanged(): true
+11-27 22:48:37.601 25395 25395 V SDL     : nativeFocusChanged()
+11-27 22:48:37.601 25395 25395 V ImeFocusController: onWindowFocus: org.libsdl.app.SDLSurface{4e397ab VFE...... .F...... 0,0-2400,1080 aid=1073741824} softInputMode=STATE_UNSPECIFIED|ADJUST_PAN|IS_FORWARD_NAVIGATION
+11-27 22:48:37.604 25395 25395 I ImeTracker: com.valvesoftware.l4d2:c4940084: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-27 22:48:37.858 25395 25474 D InsetsAnimationCtrlImpl: notify control request finished for types: 3
+11-27 22:48:37.858 25395 25474 I ANDR-VIVO-PERF: vivo inside perf_lock_rel of client
+11-27 22:48:38.094 25395 25395 W SDLThread: type=1400 audit(0.0:27701365): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:38.094 25395 25395 W binder:25395_1: type=1400 audit(0.0:27701366): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:39.027 25395 25451 I L4D2-Native: [NATIVE-VK] sample presents=4800 rebuilds=10 suboptimal=4793 out_of_date=0 background=8 foreground=8 input=1 handles_created=187 handles_destroyed=161 live=26 idle_waits=24 app_vk_memory_allocations=0
+11-27 22:48:39.102 25395 25395 W SDLThread: type=1400 audit(0.0:27702174): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:39.102 25395 25395 W binder:25395_2: type=1400 audit(0.0:27702175): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:39.122 25395 25395 W SDLThread: type=1400 audit(0.0:27702177): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:39.209 25395 25451 I L4D2-Native: [PERF] system 2400x1080 80.8 fps p50=8.82 p95=17.69 p99=18.61 ms present=0.25 failures=0 renderer=native-vulkan requested=native-vulkan
+11-27 22:48:40.118 25395 25395 W SDLThread: type=1400 audit(0.0:27702366): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:40.118 25395 25395 W binder:25395_2: type=1400 audit(0.0:27702367): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:40.134 25395 25395 W SDLThread: type=1400 audit(0.0:27702369): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:40.201 25395 25421 I vesoftware.l4d2: vart_dgc,  GetCoefficient 19
+11-27 22:48:40.201 25395 25421 I vesoftware.l4d2: background compaction ignored due to jank perceptible process state
+11-27 22:48:41.130 25395 25395 W SDLThread: type=1400 audit(0.0:27702566): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:41.130 25395 25395 W binder:25395_2: type=1400 audit(0.0:27702567): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:42.142 25395 25395 W SDLThread: type=1400 audit(0.0:27702754): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:42.142 25395 25395 W binder:25395_2: type=1400 audit(0.0:27702755): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:42.158 25395 25395 W SDLThread: type=1400 audit(0.0:27702757): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:43.150 25395 25395 W SDLThread: type=1400 audit(0.0:27702938): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:43.150 25395 25395 W binder:25395_2: type=1400 audit(0.0:27702939): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:43.166 25395 25395 W SDLThread: type=1400 audit(0.0:27702941): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:44.003 25395 25451 I L4D2-Native: [NATIVE-VK] sample presents=5100 rebuilds=10 suboptimal=5093 out_of_date=0 background=8 foreground=8 input=1 handles_created=187 handles_destroyed=161 live=26 idle_waits=24 app_vk_memory_allocations=0
+11-27 22:48:44.162 25395 25395 W SDLThread: type=1400 audit(0.0:27703122): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:44.162 25395 25395 W binder:25395_2: type=1400 audit(0.0:27703123): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:44.178 25395 25395 W SDLThread: type=1400 audit(0.0:27703125): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:44.216 25395 25451 I L4D2-Native: [PERF] system 2400x1080 60.3 fps p50=16.59 p95=18.64 p99=19.26 ms present=0.30 failures=0 renderer=native-vulkan requested=native-vulkan
+11-27 22:48:44.262 25395 25395 V SDL     : onPause()
+11-27 22:48:44.275 25395 25395 V SDL     : onWindowFocusChanged(): false
+11-27 22:48:44.275 25395 25395 V SDL     : nativeFocusChanged()
+11-27 22:48:44.350 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: statusBars:[0,118,0,0] mandatorySystemGestures:[0,118,0,0] 
+11-27 22:48:45.166 25395 25395 W binder:25395_2: type=1400 audit(0.0:27704259): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:45.166 25395 25395 W SDLThread: type=1400 audit(0.0:27704260): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:45.174 25395 25395 W SDLThread: type=1400 audit(0.0:27704262): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:45.288 25395 25395 D VRI[L4D2Activity]: visibilityChanged oldVisibility=true newVisibility=false
+11-27 22:48:45.305 25395 25395 V SDL     : surfaceDestroyed()
+11-27 22:48:45.306 25395 25395 V SDL     : nativePause()
+11-27 22:48:45.308 25395 25451 E BufferQueueProducer: [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#17(BLAST Consumer)17](id:633300000011,api:0,p:-1,c:25395) requestBuffer: BufferQueue has no connected producer
+11-27 22:48:45.308 25395 25451 E Surface : [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#17(BLAST Consumer)17-DISCONNECTED](id:0) dequeueBuffer: IGraphicBufferProducer::requestBuffer failed: -19
+11-27 22:48:45.308 25395 25451 E BufferQueueProducer: [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#17(BLAST Consumer)17](id:633300000011,api:0,p:-1,c:25395) cancelBuffer: BufferQueue has no connected producer
+11-27 22:48:45.308 25395 25451 E vulkan  : dequeueBuffer failed: No such device (-19)
+11-27 22:48:45.308 25395 25451 E BufferQueueProducer: [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#17(BLAST Consumer)17](id:633300000011,api:0,p:-1,c:25395) disconnect: not connected (req=1)
+11-27 22:48:45.308 25395 25451 E Surface : [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#17(BLAST Consumer)17-DISCONNECTED](id:0) Surface failed to disconnect. Cleaning up internals anyway. Error -19 (NO_INIT).
+11-27 22:48:45.308 25395 25451 I L4D2-Native: [NATIVE-VK] acquire surface lost; restore after SDL lifecycle pump
+11-27 22:48:45.311 25395 25426 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:45.312 25395 25437 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:45.312 25395 25437 I HWUI    : [destroy] CanvasContext will be destroyed.
+11-27 22:48:45.314 25395 25395 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:45.319 25395 25426 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:45.330 25395 25426 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:45.336 25395 25426 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:45.337 25395 25426 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:45.337 25395 25426 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:45.358 25395 25437 I HWUI    : [setStopped] CanvasContext will be destroyed.
+11-27 22:48:45.360 25395 25395 V SDL     : onStop()
+11-27 22:48:45.363 25395 25395 V SDL     : onTrimMemory()
+11-27 22:48:45.423 25395 25868 V ActivityThread: updateVmProcessStateForGc sceneId =1001 state=-2080374784
+11-27 22:48:45.423 25395 25868 I vesoftware.l4d2: vart_impl, update=4000000, state=4800000
+11-27 22:48:45.474 25395 25451 I L4D2-Native: [NATIVE-VK] background presents=5241 rebuilds=10 suboptimal=5234 out_of_date=0 background=9 foreground=8 input=1 handles_created=187 handles_destroyed=179 live=8 idle_waits=26 app_vk_memory_allocations=0
+11-27 22:48:45.763 25395 25395 D ViewRootImpl: Skipping stats log for color mode
+11-27 22:48:45.763 25395 25395 V SDL     : onStart()
+11-27 22:48:45.763 25395 25395 V SDL     : onResume()
+11-27 22:48:45.764 25395 25395 I L4D2Activity: Using saved game directory: /sdcard/Left4Dead2
+11-27 22:48:45.769 25395 25395 D ViewRootImpl: AppSizeAfterRelayout, size: Point(2400, 1080), rotation: ROTATION_90
+11-27 22:48:45.769 25395 25395 I Surface : Creating surface for consumer unnamed-25395-18 with slotExpansion=1 for 64 slots
+11-27 22:48:45.769 25395 25395 I Surface : Creating surface for consumer VRI[L4D2Activity]#18(BLAST Consumer)18 with slotExpansion=1 for 64 slots
+11-27 22:48:45.771 25395 25395 I Surface : Creating surface for consumer unnamed-25395-19 with slotExpansion=1 for 64 slots
+11-27 22:48:45.771 25395 25395 I Surface : Creating surface for consumer 4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#19(BLAST Consumer)19 with slotExpansion=1 for 64 slots
+11-27 22:48:45.771 25395 25395 V SDL     : surfaceCreated()
+11-27 22:48:45.771 25395 25395 V SDL     : surfaceChanged()
+11-27 22:48:45.771 25395 25395 V SDL     : Window size: 2400x1080
+11-27 22:48:45.771 25395 25395 V SDL     : Device size: 2400x1080
+11-27 22:48:45.771 25395 25395 V SDL     : nativeResume()
+11-27 22:48:45.775 25395 25451 W qdgralloc: GetSize: Pixel format: 0x3b is not supported by gralloc
+11-27 22:48:45.775 25395 25451 W qdgralloc: gralloc failed to allocate buffer for size 0 format 59 AWxAH 1x1 usage 2816
+11-27 22:48:45.775 25395 25451 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 7
+11-27 22:48:45.776 25395 25451 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 2
+11-27 22:48:45.776 25395 25451 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -2), handle=0x0
+11-27 22:48:45.778 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:45.779 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:45.779 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: mandatorySystemGestures:[0,118,0,54] 
+11-27 22:48:45.779 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:45.780 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:45.781 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:45.781 25395 25451 I L4D2-Native: [NATIVE-VK] swapchain reason=SDL-resize-or-resume rebuild=11 extent=2400x1080 SDL=2400x1080 current_transform=2 selected_transform=1 format=37 images=5 content=240,0,1920,1080 rotation=compositor
+11-27 22:48:45.784 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: statusBars:null 
+11-27 22:48:45.788 25395 25437 E LayerState: Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+11-27 22:48:45.812 25395 25395 V SDL     : onWindowFocusChanged(): true
+11-27 22:48:45.812 25395 25395 V SDL     : nativeFocusChanged()
+11-27 22:48:45.812 25395 25395 V ImeFocusController: onWindowFocus: org.libsdl.app.SDLSurface{4e397ab VFE...... .F...... 0,0-2400,1080 aid=1073741824} softInputMode=STATE_UNSPECIFIED|ADJUST_PAN|IS_FORWARD_NAVIGATION
+11-27 22:48:45.815 25395 25395 I ImeTracker: com.valvesoftware.l4d2:980d0a5: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-27 22:48:45.826 25395 25426 V ActivityThread: updateVmProcessStateForGc sceneId =1000 state=-2038431744
+11-27 22:48:45.826 25395 25426 I vesoftware.l4d2: vart_impl, update=6800000, state=6800000
+11-27 22:48:46.061 25395 25474 D InsetsAnimationCtrlImpl: notify control request finished for types: 3
+11-27 22:48:46.061 25395 25474 I ANDR-VIVO-PERF: vivo inside perf_lock_rel of client
+11-27 22:48:46.170 25395 25395 W SDLThread: type=1400 audit(0.0:27705179): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:47.174 25395 25395 W SDLThread: type=1400 audit(0.0:27706039): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:47.174 25395 25395 W binder:25395_5: type=1400 audit(0.0:27706040): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:47.190 25395 25395 W binder:25395_5: type=1400 audit(0.0:27706042): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:47.263 25395 25451 I L4D2-Native: [NATIVE-VK] sample presents=5400 rebuilds=11 suboptimal=5392 out_of_date=0 background=9 foreground=9 input=1 handles_created=205 handles_destroyed=179 live=26 idle_waits=27 app_vk_memory_allocations=0
+11-27 22:48:48.186 25395 25395 W SDLThread: type=1400 audit(0.0:27706231): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:48.186 25395 25395 W binder:25395_5: type=1400 audit(0.0:27706232): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:48.202 25395 25395 W SDLThread: type=1400 audit(0.0:27706234): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:48.433 25395 25421 I vesoftware.l4d2: vart_dgc,  GetCoefficient 19
+11-27 22:48:48.433 25395 25421 I vesoftware.l4d2: background compaction ignored due to jank perceptible process state
+11-27 22:48:49.198 25395 25395 W SDLThread: type=1400 audit(0.0:27706423): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:49.198 25395 25395 W binder:25395_5: type=1400 audit(0.0:27706424): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:49.217 25395 25451 I L4D2-Native: [PERF] system 2400x1080 81.0 fps p50=8.79 p95=17.86 p99=18.96 ms present=0.22 failures=0 renderer=native-vulkan requested=native-vulkan
+11-27 22:48:50.210 25395 25395 W SDLThread: type=1400 audit(0.0:27706619): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:50.210 25395 25395 W binder:25395_5: type=1400 audit(0.0:27706620): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:50.230 25395 25395 W SDLThread: type=1400 audit(0.0:27706622): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:51.222 25395 25395 W SDLThread: type=1400 audit(0.0:27706803): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:51.222 25395 25395 W binder:25395_5: type=1400 audit(0.0:27706804): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:51.238 25395 25395 W SDLThread: type=1400 audit(0.0:27706806): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:52.234 25395 25395 W SDLThread: type=1400 audit(0.0:27706987): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:52.234 25395 25395 W binder:25395_5: type=1400 audit(0.0:27706988): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:52.240 25395 25451 I L4D2-Native: [NATIVE-VK] sample presents=5700 rebuilds=11 suboptimal=5692 out_of_date=0 background=9 foreground=9 input=1 handles_created=205 handles_destroyed=179 live=26 idle_waits=27 app_vk_memory_allocations=0
+11-27 22:48:52.250 25395 25395 W SDLThread: type=1400 audit(0.0:27706990): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:52.433 25395 25395 V SDL     : onPause()
+11-27 22:48:52.455 25395 25395 V SDL     : onWindowFocusChanged(): false
+11-27 22:48:52.455 25395 25395 V SDL     : nativeFocusChanged()
+11-27 22:48:52.521 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: statusBars:[0,118,0,0] mandatorySystemGestures:[0,118,0,0] 
+11-27 22:48:53.238 25395 25395 W SDLThread: type=1400 audit(0.0:27708065): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:53.465 25395 25395 D VRI[L4D2Activity]: visibilityChanged oldVisibility=true newVisibility=false
+11-27 22:48:53.466 25395 25395 V SDL     : surfaceDestroyed()
+11-27 22:48:53.466 25395 25395 V SDL     : nativePause()
+11-27 22:48:53.467 25395 25395 E Surface : [4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#19(BLAST Consumer)19](id:633300000013) clearBuffersForDisconnectLocked: 1 buffers were freed while being dequeued!
+11-27 22:48:53.467 25395 25437 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:53.468 25395 25437 I HWUI    : [destroy] CanvasContext will be destroyed.
+11-27 22:48:53.469 25395 25395 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:53.541 25395 25437 I HWUI    : [setStopped] CanvasContext will be destroyed.
+11-27 22:48:53.542 25395 25395 V SDL     : onStop()
+11-27 22:48:53.549 25395 25395 V SDL     : onTrimMemory()
+11-27 22:48:53.610 25395 25425 V ActivityThread: updateVmProcessStateForGc sceneId =1001 state=-2080374784
+11-27 22:48:53.610 25395 25425 I vesoftware.l4d2: vart_impl, update=4000000, state=4800000
+11-27 22:48:53.656 25395 25451 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:53.657 25395 25451 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:53.657 25395 25451 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:53.657 25395 25451 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:53.657 25395 25451 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:48:53.658 25395 25451 I L4D2-Native: [NATIVE-VK] background presents=5836 rebuilds=11 suboptimal=5828 out_of_date=0 background=10 foreground=9 input=1 handles_created=205 handles_destroyed=197 live=8 idle_waits=28 app_vk_memory_allocations=0
+11-27 22:48:53.918 25395 25395 D ViewRootImpl: Skipping stats log for color mode
+11-27 22:48:53.918 25395 25395 V SDL     : onStart()
+11-27 22:48:53.919 25395 25395 V SDL     : onResume()
+11-27 22:48:53.920 25395 25395 I L4D2Activity: Using saved game directory: /sdcard/Left4Dead2
+11-27 22:48:53.922 25395 25395 D ViewRootImpl: AppSizeAfterRelayout, size: Point(2400, 1080), rotation: ROTATION_90
+11-27 22:48:53.922 25395 25395 I Surface : Creating surface for consumer unnamed-25395-20 with slotExpansion=1 for 64 slots
+11-27 22:48:53.923 25395 25395 I Surface : Creating surface for consumer VRI[L4D2Activity]#20(BLAST Consumer)20 with slotExpansion=1 for 64 slots
+11-27 22:48:53.924 25395 25395 I Surface : Creating surface for consumer unnamed-25395-21 with slotExpansion=1 for 64 slots
+11-27 22:48:53.924 25395 25395 I Surface : Creating surface for consumer 4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#21(BLAST Consumer)21 with slotExpansion=1 for 64 slots
+11-27 22:48:53.925 25395 25395 V SDL     : surfaceCreated()
+11-27 22:48:53.925 25395 25395 V SDL     : surfaceChanged()
+11-27 22:48:53.925 25395 25395 V SDL     : Window size: 2400x1080
+11-27 22:48:53.925 25395 25395 V SDL     : Device size: 2400x1080
+11-27 22:48:53.925 25395 25395 V SDL     : nativeResume()
+11-27 22:48:53.925 25395 25451 W qdgralloc: GetSize: Pixel format: 0x3b is not supported by gralloc
+11-27 22:48:53.925 25395 25451 W qdgralloc: gralloc failed to allocate buffer for size 0 format 59 AWxAH 1x1 usage 2816
+11-27 22:48:53.925 25395 25451 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 7
+11-27 22:48:53.925 25395 25451 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 2
+11-27 22:48:53.925 25395 25451 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -2), handle=0x0
+11-27 22:48:53.926 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:53.928 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:53.929 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:53.930 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:53.931 25395 25451 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-27 22:48:53.931 25395 25451 I L4D2-Native: [NATIVE-VK] swapchain reason=SDL-resize-or-resume rebuild=12 extent=2400x1080 SDL=2400x1080 current_transform=2 selected_transform=1 format=37 images=5 content=240,0,1920,1080 rotation=compositor
+11-27 22:48:53.947 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: mandatorySystemGestures:[0,118,0,54] 
+11-27 22:48:53.958 25395 25395 D VRI[L4D2Activity]: WindowInsets changed: statusBars:null 
+11-27 22:48:53.963 25395 25437 E LayerState: Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+11-27 22:48:53.971 25395 25425 V ActivityThread: updateVmProcessStateForGc sceneId =1000 state=-2038431744
+11-27 22:48:53.971 25395 25425 I vesoftware.l4d2: vart_impl, update=6800000, state=6800000
+11-27 22:48:53.975 25395 25395 V SDL     : onWindowFocusChanged(): true
+11-27 22:48:53.975 25395 25395 V SDL     : nativeFocusChanged()
+11-27 22:48:53.975 25395 25395 V ImeFocusController: onWindowFocus: org.libsdl.app.SDLSurface{4e397ab VFE...... .F...... 0,0-2400,1080 aid=1073741824} softInputMode=STATE_UNSPECIFIED|ADJUST_PAN|IS_FORWARD_NAVIGATION
+11-27 22:48:53.978 25395 25395 I ImeTracker: com.valvesoftware.l4d2:a9abac24: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-27 22:48:54.221 25395 25451 I L4D2-Native: [PERF] system 2400x1080 71.1 fps p50=15.13 p95=18.30 p99=19.83 ms present=0.27 failures=0 renderer=native-vulkan requested=native-vulkan
+11-27 22:48:54.238 25395 25474 D InsetsAnimationCtrlImpl: notify control request finished for types: 3
+11-27 22:48:54.238 25395 25474 I ANDR-VIVO-PERF: vivo inside perf_lock_rel of client
+11-27 22:48:54.242 25395 25395 W SDLThread: type=1400 audit(0.0:27708846): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:54.242 25395 25395 W binder:25395_5: type=1400 audit(0.0:27708847): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:55.246 25395 25395 W SDLThread: type=1400 audit(0.0:27709911): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:55.246 25395 25395 W binder:25395_2: type=1400 audit(0.0:27709912): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:55.262 25395 25395 W SDLThread: type=1400 audit(0.0:27709914): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:55.498 25395 25451 I L4D2-Native: [NATIVE-VK] sample presents=6000 rebuilds=12 suboptimal=5992 out_of_date=0 background=10 foreground=10 input=1 handles_created=223 handles_destroyed=197 live=26 idle_waits=29 app_vk_memory_allocations=0
+11-27 22:48:56.258 25395 25395 W SDLThread: type=1400 audit(0.0:27710103): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:56.258 25395 25395 W binder:25395_2: type=1400 audit(0.0:27710104): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:56.274 25395 25395 W SDLThread: type=1400 audit(0.0:27710106): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:56.619 25395 25421 I vesoftware.l4d2: vart_dgc,  GetCoefficient 19
+11-27 22:48:56.619 25395 25421 I vesoftware.l4d2: background compaction ignored due to jank perceptible process state
+11-27 22:48:57.270 25395 25395 W SDLThread: type=1400 audit(0.0:27710287): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:57.270 25395 25395 W binder:25395_2: type=1400 audit(0.0:27710290): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:58.282 25395 25395 W SDLThread: type=1400 audit(0.0:27710491): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:58.282 25395 25395 W binder:25395_2: type=1400 audit(0.0:27710492): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:58.294 25395 25395 W SDLThread: type=1400 audit(0.0:27710494): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:59.232 25395 25451 I L4D2-Native: [PERF] system 2400x1080 70.1 fps p50=16.07 p95=18.20 p99=19.17 ms present=0.28 failures=0 renderer=native-vulkan requested=native-vulkan
+11-27 22:48:59.290 25395 25395 W SDLThread: type=1400 audit(0.0:27710675): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:59.290 25395 25395 W binder:25395_2: type=1400 audit(0.0:27710676): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:48:59.310 25395 25395 W SDLThread: type=1400 audit(0.0:27710678): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:49:00.306 25395 25395 W SDLThread: type=1400 audit(0.0:27710859): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:49:00.306 25395 25395 W binder:25395_2: type=1400 audit(0.0:27710860): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:49:00.322 25395 25395 W SDLThread: type=1400 audit(0.0:27710862): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:49:00.475 25395 25451 I L4D2-Native: [NATIVE-VK] sample presents=6300 rebuilds=12 suboptimal=6292 out_of_date=0 background=10 foreground=10 input=1 handles_created=223 handles_destroyed=197 live=26 idle_waits=29 app_vk_memory_allocations=0
+11-27 22:49:01.141 25395 25395 D Choreographer: clearTouchStopVsyncGroup
+11-27 22:49:01.154 25395 25451 I L4D2-Native: [NATIVE-VK] probe-complete presents=6341 rebuilds=12 suboptimal=6333 out_of_date=0 background=10 foreground=10 input=1 handles_created=223 handles_destroyed=197 live=26 idle_waits=29 app_vk_memory_allocations=0
+11-27 22:49:01.155 25395 25451 I L4D2-Native: [NATIVE-VK] teardown presents=6341 rebuilds=12 suboptimal=6333 out_of_date=0 background=10 foreground=10 input=1 handles_created=223 handles_destroyed=223 live=0 idle_waits=30 app_vk_memory_allocations=0
+11-27 22:49:01.156 25395 25451 V SDL     : Finished main function
+11-27 22:49:01.161 25395 25426 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:49:01.170 25395 25395 V SDL     : onPause()
+11-27 22:49:01.170 25395 25868 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:49:01.178 25395 25868 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:49:01.186 25395 25868 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:49:01.195 25395 25395 V SDL     : onWindowFocusChanged(): false

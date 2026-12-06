@@ -1,0 +1,732 @@
+{
+  "observed_frames": 5324,
+  "p50_ms": 16.871041,
+  "p95_ms": 24.954844,
+  "p99_ms": 43.48401,
+  "max_ms": 11863.035777,
+  "over_ms": {
+    "50": 50,
+    "100": 26,
+    "250": 10
+  },
+  "dropped_events": 29,
+  "missing_frame_ids": 1,
+  "slow_frames": [
+    {
+      "frame": 1,
+      "end_ns": 296219328896480,
+      "interval_ms": 11863.035777,
+      "present_ms": 0.046979,
+      "main_thread_kind_max_ms": {
+        "file_other_small": 3.018334,
+        "file_other_bulk": 3.738438,
+        "file_archive_bulk": 8.110677,
+        "file_archive_small": 3.47875,
+        "dir_lookup": 0.586615,
+        "file_path": 3.861614,
+        "client_setup": 16.971614,
+        "shadow_alloc": 1.427031,
+        "critical_section": 4.525781
+      },
+      "background_kind_max_ms": {
+        "vk_queue_submit": 0.861875,
+        "vk_fence_wait": 13.90125,
+        "wait_objects": 11805.903902,
+        "file_path": 0.758958,
+        "file_other_bulk": 2.034166
+      },
+      "covered_main_ms": 3692.478077,
+      "unattributed_ms": 8170.5577
+    },
+    {
+      "frame": 3261,
+      "end_ns": 296283996842809,
+      "interval_ms": 3017.628749,
+      "present_ms": 1.106614,
+      "main_thread_kind_max_ms": {
+        "file_other_bulk": 0.562448,
+        "client_setup": 16.706511,
+        "file_archive_bulk": 3.370417,
+        "shadow_alloc": 1.367084,
+        "file_archive_small": 2.34599,
+        "present": 1.103594
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 1.483073,
+        "wait_objects": 3017.628749
+      },
+      "covered_main_ms": 1699.571873,
+      "unattributed_ms": 1318.056876
+    },
+    {
+      "frame": 2758,
+      "end_ns": 296270092464950,
+      "interval_ms": 2615.133749,
+      "present_ms": 1.195313,
+      "main_thread_kind_max_ms": {
+        "file_other_bulk": 0.784114,
+        "client_setup": 16.708229,
+        "file_archive_bulk": 0.53375,
+        "present": 1.150573
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 1.303802,
+        "wait_objects": 2615.133749
+      },
+      "covered_main_ms": 1641.01657,
+      "unattributed_ms": 974.117179
+    },
+    {
+      "frame": 3303,
+      "end_ns": 296286273918277,
+      "interval_ms": 1326.575885,
+      "present_ms": 2.567083,
+      "main_thread_kind_max_ms": {
+        "file_archive_small": 2.3775,
+        "file_archive_bulk": 7.186146,
+        "file_other_small": 2.566823,
+        "present": 2.541406
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 1.37974,
+        "vk_graphics_pipeline": 2.323073,
+        "wait_objects": 1326.575885
+      },
+      "covered_main_ms": 153.711358,
+      "unattributed_ms": 1172.864527
+    },
+    {
+      "frame": 3,
+      "end_ns": 296220546996323,
+      "interval_ms": 640.919531,
+      "present_ms": 0.037813,
+      "main_thread_kind_max_ms": {
+        "file_archive_bulk": 3.733854,
+        "shadow_alloc": 0.669583,
+        "file_archive_small": 2.246094,
+        "file_path": 2.328906
+      },
+      "background_kind_max_ms": {
+        "vk_queue_submit": 6.380157,
+        "vk_fence_wait": 8.686875,
+        "wait_objects": 640.919531
+      },
+      "covered_main_ms": 25.031511,
+      "unattributed_ms": 615.88802
+    },
+    {
+      "frame": 3650,
+      "end_ns": 296292971319264,
+      "interval_ms": 595.643958,
+      "present_ms": 3.019531,
+      "main_thread_kind_max_ms": {
+        "file_archive_small": 2.211875,
+        "file_archive_bulk": 2.606042,
+        "model_batch": 25.474687,
+        "file_path": 2.569584,
+        "draw_call": 64.813593,
+        "present": 3.014583
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 8.655989,
+        "wait_objects": 503.825469,
+        "file_path": 2.274531,
+        "dir_lookup": 0.524115,
+        "file_other_bulk": 3.086823,
+        "vk_graphics_pipeline": 4.246771,
+        "vk_queue_submit": 0.575677
+      },
+      "covered_main_ms": 176.591299,
+      "unattributed_ms": 419.052659
+    },
+    {
+      "frame": 2,
+      "end_ns": 296219906076792,
+      "interval_ms": 577.180312,
+      "present_ms": 0.059115,
+      "main_thread_kind_max_ms": {
+        "file_path": 0.588125,
+        "draw_call": 0.579114
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 7.410417,
+        "wait_objects": 577.180312
+      },
+      "covered_main_ms": 1.167239,
+      "unattributed_ms": 576.013073
+    },
+    {
+      "frame": 2891,
+      "end_ns": 296274670550156,
+      "interval_ms": 557.329843,
+      "present_ms": 1.080885,
+      "main_thread_kind_max_ms": {
+        "model_batch": 2.513803,
+        "file_path": 2.978854,
+        "present": 1.076407
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 0.803542,
+        "vk_graphics_pipeline": 2.739479,
+        "wait_objects": 557.329843
+      },
+      "covered_main_ms": 7.079428,
+      "unattributed_ms": 550.250415
+    },
+    {
+      "frame": 3382,
+      "end_ns": 296289206998120,
+      "interval_ms": 493.892136,
+      "present_ms": 1.219479,
+      "main_thread_kind_max_ms": {
+        "file_archive_bulk": 4.269166,
+        "file_archive_small": 2.804323,
+        "model_batch": 1.877968,
+        "present": 1.211614
+      },
+      "background_kind_max_ms": {
+        "wait_objects": 493.892136,
+        "vk_fence_wait": 2.76125
+      },
+      "covered_main_ms": 47.083905,
+      "unattributed_ms": 446.808231
+    },
+    {
+      "frame": 3307,
+      "end_ns": 296286872937548,
+      "interval_ms": 356.489688,
+      "present_ms": 6.833959,
+      "main_thread_kind_max_ms": {
+        "present": 6.829479
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 6.329427,
+        "wait_objects": 356.489688,
+        "vk_queue_submit": 5.575781
+      },
+      "covered_main_ms": 6.829479,
+      "unattributed_ms": 349.660209
+    },
+    {
+      "frame": 2862,
+      "end_ns": 296273536902969,
+      "interval_ms": 231.120677,
+      "present_ms": 1.004791,
+      "main_thread_kind_max_ms": {
+        "file_archive_bulk": 0.816198,
+        "model_batch": 2.550417,
+        "present": 0.901198
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 1.212709,
+        "wait_objects": 231.120677
+      },
+      "covered_main_ms": 3.451615,
+      "unattributed_ms": 227.669062
+    },
+    {
+      "frame": 3355,
+      "end_ns": 296288237680568,
+      "interval_ms": 213.442604,
+      "present_ms": 1.530313,
+      "main_thread_kind_max_ms": {
+        "model_batch": 5.21875,
+        "file_archive_bulk": 1.695208,
+        "present": 1.462552
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 1.28151,
+        "wait_objects": 213.442604
+      },
+      "covered_main_ms": 94.691407,
+      "unattributed_ms": 118.751197
+    },
+    {
+      "frame": 3332,
+      "end_ns": 296287594559214,
+      "interval_ms": 206.361042,
+      "present_ms": 1.263542,
+      "main_thread_kind_max_ms": {
+        "file_archive_small": 0.532135,
+        "shader_create": 1.0325,
+        "present": 1.019791
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 0.6575,
+        "wait_objects": 206.361042,
+        "vk_graphics_pipeline": 1.794062
+      },
+      "covered_main_ms": 4.62927,
+      "unattributed_ms": 201.731772
+    },
+    {
+      "frame": 2774,
+      "end_ns": 296271030766929,
+      "interval_ms": 201.928542,
+      "present_ms": 1.121459,
+      "main_thread_kind_max_ms": {
+        "file_archive_bulk": 3.960365,
+        "file_archive_small": 2.604479,
+        "present": 1.043906
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 1.292344,
+        "wait_objects": 201.928542
+      },
+      "covered_main_ms": 18.048282,
+      "unattributed_ms": 183.88026
+    },
+    {
+      "frame": 3304,
+      "end_ns": 296286472238381,
+      "interval_ms": 198.320104,
+      "present_ms": 1.634062,
+      "main_thread_kind_max_ms": {
+        "present": 1.533958
+      },
+      "background_kind_max_ms": {
+        "wait_objects": 198.320104,
+        "vk_fence_wait": 18.186563
+      },
+      "covered_main_ms": 1.533958,
+      "unattributed_ms": 196.786146
+    },
+    {
+      "frame": 2827,
+      "end_ns": 296272444759741,
+      "interval_ms": 187.345365,
+      "present_ms": 6.148125,
+      "main_thread_kind_max_ms": {
+        "file_archive_bulk": 6.651927,
+        "model_batch": 168.55099,
+        "shadow_alloc": 1.679948,
+        "file_archive_small": 2.108281,
+        "present": 6.068333
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 5.719948,
+        "wait_objects": 187.345365,
+        "vk_queue_submit": 5.287656
+      },
+      "covered_main_ms": 178.857238,
+      "unattributed_ms": 8.488127
+    },
+    {
+      "frame": 2734,
+      "end_ns": 296266514556201,
+      "interval_ms": 175.898229,
+      "present_ms": 1.680677,
+      "main_thread_kind_max_ms": {
+        "file_archive_small": 0.849219,
+        "file_archive_bulk": 1.238594,
+        "shader_create": 0.596771,
+        "present": 1.126823
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 1.014427,
+        "vk_graphics_pipeline": 0.652083,
+        "wait_objects": 175.898229
+      },
+      "covered_main_ms": 18.639062,
+      "unattributed_ms": 157.259167
+    },
+    {
+      "frame": 2733,
+      "end_ns": 296266338657972,
+      "interval_ms": 172.296614,
+      "present_ms": 1.664583,
+      "main_thread_kind_max_ms": {
+        "file_archive_bulk": 3.617813,
+        "file_archive_small": 0.556407,
+        "present": 1.567448
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 1.734218,
+        "wait_objects": 172.296614
+      },
+      "covered_main_ms": 12.163438,
+      "unattributed_ms": 160.133176
+    },
+    {
+      "frame": 2859,
+      "end_ns": 296273272177761,
+      "interval_ms": 156.602239,
+      "present_ms": 1.209166,
+      "main_thread_kind_max_ms": {
+        "model_batch": 0.955416,
+        "present": 1.138645
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 1.203593,
+        "wait_objects": 156.602239
+      },
+      "covered_main_ms": 2.094061,
+      "unattributed_ms": 154.508178
+    },
+    {
+      "frame": 2761,
+      "end_ns": 296270332976721,
+      "interval_ms": 153.666459,
+      "present_ms": 1.392917,
+      "main_thread_kind_max_ms": {
+        "file_archive_bulk": 3.235261,
+        "shader_create": 0.645885,
+        "model_batch": 87.955834,
+        "present": 1.317657
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 0.649844,
+        "wait_objects": 153.666459,
+        "vk_graphics_pipeline": 1.028229
+      },
+      "covered_main_ms": 94.05771,
+      "unattributed_ms": 59.608749
+    },
+    {
+      "frame": 3384,
+      "end_ns": 296289358706453,
+      "interval_ms": 144.01625,
+      "present_ms": 7.025781,
+      "main_thread_kind_max_ms": {
+        "file_archive_small": 0.668906,
+        "present": 6.933958
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 6.588385,
+        "wait_objects": 144.01625,
+        "vk_queue_submit": 5.938281
+      },
+      "covered_main_ms": 7.602864,
+      "unattributed_ms": 136.413386
+    },
+    {
+      "frame": 3262,
+      "end_ns": 296284130339372,
+      "interval_ms": 133.496563,
+      "present_ms": 10.485782,
+      "main_thread_kind_max_ms": {
+        "present": 9.901615
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 9.410261,
+        "wait_objects": 133.496563,
+        "vk_queue_submit": 8.99625
+      },
+      "covered_main_ms": 9.901615,
+      "unattributed_ms": 123.594948
+    },
+    {
+      "frame": 2895,
+      "end_ns": 296274921373125,
+      "interval_ms": 127.851927,
+      "present_ms": 8.031875,
+      "main_thread_kind_max_ms": {
+        "present": 7.953178
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 7.514271,
+        "wait_objects": 127.851927,
+        "vk_queue_submit": 6.37724
+      },
+      "covered_main_ms": 7.953178,
+      "unattributed_ms": 119.898749
+    },
+    {
+      "frame": 2805,
+      "end_ns": 296271689466720,
+      "interval_ms": 125.577812,
+      "present_ms": 6.388177,
+      "main_thread_kind_max_ms": {
+        "file_archive_bulk": 4.091979,
+        "shader_create": 0.715417,
+        "model_batch": 75.199792,
+        "present": 6.291094
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 5.695937,
+        "wait_objects": 125.577812,
+        "vk_graphics_pipeline": 0.830886,
+        "vk_queue_submit": 5.413542
+      },
+      "covered_main_ms": 86.960781,
+      "unattributed_ms": 38.617031
+    },
+    {
+      "frame": 3263,
+      "end_ns": 296284251113590,
+      "interval_ms": 120.774218,
+      "present_ms": 8.898333,
+      "main_thread_kind_max_ms": {
+        "present": 8.788229
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 8.342187,
+        "wait_objects": 120.774218,
+        "vk_queue_submit": 7.221823
+      },
+      "covered_main_ms": 8.788229,
+      "unattributed_ms": 111.985989
+    },
+    {
+      "frame": 2735,
+      "end_ns": 296266624606045,
+      "interval_ms": 110.049844,
+      "present_ms": 5.82125,
+      "main_thread_kind_max_ms": {
+        "file_archive_bulk": 1.091875,
+        "present": 5.761042
+      },
+      "background_kind_max_ms": {
+        "wait_objects": 110.049844,
+        "vk_fence_wait": 7.126042,
+        "vk_queue_submit": 4.982135
+      },
+      "covered_main_ms": 6.852917,
+      "unattributed_ms": 103.196927
+    },
+    {
+      "frame": 3327,
+      "end_ns": 296287252660777,
+      "interval_ms": 89.412657,
+      "present_ms": 7.988854,
+      "main_thread_kind_max_ms": {
+        "present": 7.918542
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 7.609115,
+        "wait_objects": 89.412657,
+        "vk_queue_submit": 7.067917
+      },
+      "covered_main_ms": 7.918542,
+      "unattributed_ms": 81.494115
+    },
+    {
+      "frame": 2764,
+      "end_ns": 296270566304064,
+      "interval_ms": 88.542343,
+      "present_ms": 10.367239,
+      "main_thread_kind_max_ms": {
+        "file_archive_bulk": 1.773854,
+        "file_archive_small": 0.540521,
+        "model_batch": 35.284635,
+        "present": 10.16026
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 9.66125,
+        "wait_objects": 88.542343,
+        "vk_queue_submit": 8.613333
+      },
+      "covered_main_ms": 48.057134,
+      "unattributed_ms": 40.485209
+    },
+    {
+      "frame": 2754,
+      "end_ns": 296267386155263,
+      "interval_ms": 87.488906,
+      "present_ms": 0.975885,
+      "main_thread_kind_max_ms": {
+        "model_batch": 17.779375,
+        "file_archive_bulk": 3.964948,
+        "shader_create": 0.7775,
+        "file_archive_small": 0.655052,
+        "present": 0.910365
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 1.754636,
+        "wait_objects": 87.488906,
+        "vk_graphics_pipeline": 1.248229
+      },
+      "covered_main_ms": 45.442658,
+      "unattributed_ms": 42.046248
+    },
+    {
+      "frame": 2729,
+      "end_ns": 296266100514222,
+      "interval_ms": 81.361614,
+      "present_ms": 1.060937,
+      "main_thread_kind_max_ms": {
+        "file_other_small": 0.697864,
+        "file_archive_bulk": 2.326979,
+        "file_archive_small": 3.850365,
+        "file_other_bulk": 1.11224,
+        "present": 0.939687
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 1.342552,
+        "wait_objects": 81.361614
+      },
+      "covered_main_ms": 13.490366,
+      "unattributed_ms": 67.871248
+    },
+    {
+      "frame": 3766,
+      "end_ns": 296295099165565,
+      "interval_ms": 79.870416,
+      "present_ms": 0.662604,
+      "main_thread_kind_max_ms": {
+        "file_archive_bulk": 2.602604,
+        "model_batch": 17.793698,
+        "present": 0.598125
+      },
+      "background_kind_max_ms": {
+        "wait_objects": 79.870416,
+        "vk_fence_wait": 4.198177
+      },
+      "covered_main_ms": 48.512239,
+      "unattributed_ms": 31.358177
+    },
+    {
+      "frame": 2744,
+      "end_ns": 296266946581722,
+      "interval_ms": 78.358438,
+      "present_ms": 1.066146,
+      "main_thread_kind_max_ms": {
+        "model_batch": 42.081563,
+        "shader_create": 1.174531,
+        "file_archive_bulk": 4.849428,
+        "shadow_alloc": 1.000885,
+        "file_archive_small": 0.797604,
+        "present": 0.980989
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 1.202396,
+        "vk_graphics_pipeline": 2.027187,
+        "wait_objects": 78.358438
+      },
+      "covered_main_ms": 64.953489,
+      "unattributed_ms": 13.404949
+    },
+    {
+      "frame": 2746,
+      "end_ns": 296267059632972,
+      "interval_ms": 77.989479,
+      "present_ms": 1.351458,
+      "main_thread_kind_max_ms": {
+        "file_archive_bulk": 5.063906,
+        "shader_create": 0.836875,
+        "model_batch": 40.948438,
+        "present": 1.029271
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 1.63776,
+        "vk_graphics_pipeline": 4.306667,
+        "wait_objects": 77.989479
+      },
+      "covered_main_ms": 57.604739,
+      "unattributed_ms": 20.38474
+    },
+    {
+      "frame": 2762,
+      "end_ns": 296270409663596,
+      "interval_ms": 76.686875,
+      "present_ms": 1.173802,
+      "main_thread_kind_max_ms": {
+        "file_archive_bulk": 2.40625,
+        "model_batch": 25.86823,
+        "present": 1.093542
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 1.848593,
+        "wait_objects": 76.686875
+      },
+      "covered_main_ms": 31.348959,
+      "unattributed_ms": 45.337916
+    },
+    {
+      "frame": 2892,
+      "end_ns": 296274742981406,
+      "interval_ms": 72.43125,
+      "present_ms": 1.584895,
+      "main_thread_kind_max_ms": {
+        "file_archive_bulk": 0.568125,
+        "present": 1.472864
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 1.423803,
+        "wait_objects": 72.43125
+      },
+      "covered_main_ms": 2.040989,
+      "unattributed_ms": 70.390261
+    },
+    {
+      "frame": 3649,
+      "end_ns": 296292375675306,
+      "interval_ms": 70.258958,
+      "present_ms": 1.96401,
+      "main_thread_kind_max_ms": {
+        "present": 1.854115
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 1.441406,
+        "wait_objects": 70.258958
+      },
+      "covered_main_ms": 1.854115,
+      "unattributed_ms": 68.404843
+    },
+    {
+      "frame": 2759,
+      "end_ns": 296270161794585,
+      "interval_ms": 69.329635,
+      "present_ms": 0.938177,
+      "main_thread_kind_max_ms": {
+        "present": 0.867865
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 6.161927,
+        "wait_objects": 69.329635
+      },
+      "covered_main_ms": 0.867865,
+      "unattributed_ms": 68.46177
+    },
+    {
+      "frame": 2763,
+      "end_ns": 296270477761721,
+      "interval_ms": 68.098125,
+      "present_ms": 1.062396,
+      "main_thread_kind_max_ms": {
+        "file_archive_bulk": 1.817969,
+        "model_batch": 22.841823,
+        "present": 0.993802
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 1.867812,
+        "wait_objects": 68.098125
+      },
+      "covered_main_ms": 27.460208,
+      "unattributed_ms": 40.637917
+    },
+    {
+      "frame": 3686,
+      "end_ns": 296293662773847,
+      "interval_ms": 67.756562,
+      "present_ms": 1.265416,
+      "main_thread_kind_max_ms": {
+        "model_batch": 1.269375,
+        "present": 1.182865
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 2.863281,
+        "wait_objects": 67.756562
+      },
+      "covered_main_ms": 2.45224,
+      "unattributed_ms": 65.304322
+    },
+    {
+      "frame": 2736,
+      "end_ns": 296266692038545,
+      "interval_ms": 67.4325,
+      "present_ms": 0.895365,
+      "main_thread_kind_max_ms": {
+        "file_other_bulk": 0.800885,
+        "present": 0.823333
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 1.002865,
+        "wait_objects": 67.4325
+      },
+      "covered_main_ms": 1.624218,
+      "unattributed_ms": 65.808282
+    }
+  ],
+  "limits": "Host-call intervals only. Nested timings are not added; covered time is their union. Background overlap is correlation, not proof of blocking. Unattributed time can include guest work, pacing, scheduling, uninstrumented I/O or waits. Dropped rows limit coverage."
+}

@@ -1,0 +1,127 @@
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          42128 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         10
+  Size of section headers:           64 (bytes)
+  Number of section headers:         27
+  Section header string table index: 26
+There are 27 section headers, starting at offset 0xa490:
+
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0
+  [ 1] .note.android.ident NOTE          0000000000000270 000270 000098 00   A  0   0  4
+  [ 2] .note.gnu.build-id NOTE           0000000000000308 000308 000024 00   A  0   0  4
+  [ 3] .dynsym           DYNSYM          0000000000000330 000330 000810 18   A  7   1  8
+  [ 4] .gnu.version      VERSYM          0000000000000b40 000b40 0000ac 02   A  3   0  2
+  [ 5] .gnu.version_r    VERNEED         0000000000000bec 000bec 000050 00   A  7   2  4
+  [ 6] .gnu.hash         GNU_HASH        0000000000000c40 000c40 000050 00   A  3   0  8
+  [ 7] .dynstr           STRTAB          0000000000000c90 000c90 00080f 00   A  0   0  1
+  [ 8] .rela.dyn         RELA            00000000000014a0 0014a0 000378 18   A  3   0  8
+  [ 9] .rela.plt         RELA            0000000000001818 001818 000618 18  AI  3  21  8
+  [10] .gcc_except_table PROGBITS        0000000000001e30 001e30 000144 00   A  0   0  4
+  [11] .rodata           PROGBITS        0000000000001f78 001f78 000f5c 00 AMS  0   0  8
+  [12] .eh_frame_hdr     PROGBITS        0000000000002ed4 002ed4 000254 00   A  0   0  4
+  [13] .eh_frame         PROGBITS        0000000000003128 003128 000e14 00   A  0   0  8
+  [14] .text             PROGBITS        0000000000007f3c 003f3c 005970 00  AX  0   0  4
+  [15] .plt              PROGBITS        000000000000d8b0 0098b0 000430 00  AX  0   0 16
+  [16] .data.rel.ro      PROGBITS        0000000000011ce0 009ce0 000090 00  WA  0   0  8
+  [17] .fini_array       FINI_ARRAY      0000000000011d70 009d70 000010 00  WA  0   0  8
+  [18] .init_array       INIT_ARRAY      0000000000011d80 009d80 000008 00  WA  0   0  8
+  [19] .dynamic          DYNAMIC         0000000000011d88 009d88 0001d0 10  WA  7   0  8
+  [20] .got              PROGBITS        0000000000011f58 009f58 000070 00  WA  0   0  8
+  [21] .got.plt          PROGBITS        0000000000011fc8 009fc8 000220 00  WA  0   0  8
+  [22] .relro_padding    NOBITS          00000000000121e8 00a1e8 000e18 00  WA  0   0  1
+  [23] .data             PROGBITS        00000000000161e8 00a1e8 000020 00  WA  0   0  8
+  [24] .bss              NOBITS          0000000000016208 00a208 001880 00  WA  0   0  8
+  [25] .comment          PROGBITS        0000000000000000 00a208 00016a 01  MS  0   0  1
+  [26] .shstrtab         STRTAB          0000000000000000 00a372 000118 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  R (retain), p (processor specific)
+
+Elf file type is DYN (Shared object file)
+Entry point 0x0
+There are 10 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  PHDR           0x000040 0x0000000000000040 0x0000000000000040 0x000230 0x000230 R   0x8
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x003f3c 0x003f3c R   0x4000
+  LOAD           0x003f3c 0x0000000000007f3c 0x0000000000007f3c 0x005da4 0x005da4 R E 0x4000
+  LOAD           0x009ce0 0x0000000000011ce0 0x0000000000011ce0 0x000508 0x001320 RW  0x4000
+  LOAD           0x00a1e8 0x00000000000161e8 0x00000000000161e8 0x000020 0x0018a0 RW  0x4000
+  DYNAMIC        0x009d88 0x0000000000011d88 0x0000000000011d88 0x0001d0 0x0001d0 RW  0x8
+  GNU_RELRO      0x009ce0 0x0000000000011ce0 0x0000000000011ce0 0x000508 0x001320 R   0x1
+  GNU_EH_FRAME   0x002ed4 0x0000000000002ed4 0x0000000000002ed4 0x000254 0x000254 R   0x4
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x0
+  NOTE           0x000270 0x0000000000000270 0x0000000000000270 0x0000bc 0x0000bc R   0x4
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     
+   01     .note.android.ident .note.gnu.build-id .dynsym .gnu.version .gnu.version_r .gnu.hash .dynstr .rela.dyn .rela.plt .gcc_except_table .rodata .eh_frame_hdr .eh_frame 
+   02     .text .plt 
+   03     .data.rel.ro .fini_array .init_array .dynamic .got .got.plt .relro_padding 
+   04     .data .bss 
+   05     .dynamic 
+   06     .data.rel.ro .fini_array .init_array .dynamic .got .got.plt .relro_padding 
+   07     .eh_frame_hdr 
+   08     
+   09     .note.android.ident .note.gnu.build-id 
+   None   .comment .shstrtab 
+Dynamic section at offset 0x9d88 contains 29 entries:
+  Tag                Type           Name/Value
+  0x0000000000000001 (NEEDED)       Shared library: [libandroid.so]
+  0x0000000000000001 (NEEDED)       Shared library: [libdl.so]
+  0x0000000000000001 (NEEDED)       Shared library: [libm.so]
+  0x0000000000000001 (NEEDED)       Shared library: [libc++_shared.so]
+  0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+  0x000000000000000e (SONAME)       Library soname: [libadrenotools.so]
+  0x000000000000001e (FLAGS)        BIND_NOW 
+  0x000000006ffffffb (FLAGS_1)      NOW 
+  0x0000000000000007 (RELA)         0x14a0
+  0x0000000000000008 (RELASZ)       888 (bytes)
+  0x0000000000000009 (RELAENT)      24 (bytes)
+  0x000000006ffffff9 (RELACOUNT)    25
+  0x0000000000000017 (JMPREL)       0x1818
+  0x0000000000000002 (PLTRELSZ)     1560 (bytes)
+  0x0000000000000003 (PLTGOT)       0x11fc8
+  0x0000000000000014 (PLTREL)       RELA
+  0x0000000000000006 (SYMTAB)       0x330
+  0x000000000000000b (SYMENT)       24 (bytes)
+  0x0000000000000005 (STRTAB)       0xc90
+  0x000000000000000a (STRSZ)        2063 (bytes)
+  0x000000006ffffef5 (GNU_HASH)     0xc40
+  0x0000000000000019 (INIT_ARRAY)   0x11d80
+  0x000000000000001b (INIT_ARRAYSZ) 8 (bytes)
+  0x000000000000001a (FINI_ARRAY)   0x11d70
+  0x000000000000001c (FINI_ARRAYSZ) 16 (bytes)
+  0x000000006ffffff0 (VERSYM)       0xb40
+  0x000000006ffffffe (VERNEED)      0xbec
+  0x000000006fffffff (VERNEEDNUM)   2
+  0x0000000000000000 (NULL)         0x0
+Displaying notes found in: .note.android.ident
+  Owner                Data size 	Description
+  Android              0x00000084	NT_ANDROID_TYPE_IDENT
+   description data: 1e 00 00 00 72 32 37 63 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 31 32 34 37 39 30 31 38 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+
+Displaying notes found in: .note.gnu.build-id
+  Owner                Data size 	Description
+  GNU                  0x00000014	NT_GNU_BUILD_ID (unique build ID bitstring)
+    Build ID: 01650c05397dcd53f9b9808132c1e62838e1dc8d

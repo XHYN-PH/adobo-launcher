@@ -1,0 +1,54 @@
+/* Exercise the actual bounded trace queue/writer with concurrent producers. */
+#include "../../runtime/stall_trace.c"
+#include <assert.h>
+#include <sys/stat.h>
+
+char g_save_dir[1024];
+static void *produce(void *unused) {
+    (void)unused;
+    for (unsigned i = 0; i < 10000; ++i) {
+        uint64_t now = rt_stall_begin();
+        assert(now);
+        rt_stall_finish(STALL_SHADOW_METADATA, now - 1000000, 1);
+        rt_stall_frame();
+    }
+    return NULL;
+}
+
+int main(int argc, char **argv) {
+    assert(argc == 2);
+    assert(rt_stall_begin() == 0); /* normal launches do not read the clock */
+    snprintf(g_save_dir, sizeof(g_save_dir), "%s", argv[1]);
+    assert(mkdir(g_save_dir, 0700) == 0);
+    char path[1200];
+    snprintf(path, sizeof(path), "%s/events.csv", g_save_dir);
+    output = fopen(path, "w");
+    assert(output);
+    threshold = 100000;
+    rt_stall_enabled = 1;
+    assert(pthread_create(&writer, NULL, trace_writer, NULL) == 0);
+    pthread_t producers[4];
+    for (unsigned i = 0; i < 4; ++i)
+        assert(pthread_create(&producers[i], NULL, produce, NULL) == 0);
+    for (unsigned i = 0; i < 4; ++i) assert(pthread_join(producers[i], NULL) == 0);
+    trace_close();
+    assert(atomic_load(&totals[STALL_SHADOW_METADATA].calls) == 40000);
+    assert(atomic_load(&totals[STALL_SHADOW_METADATA].value) == 40000);
+    assert(atomic_load(&frame) == 40000);
+    FILE *events_file = fopen(path, "r");
+    assert(events_file);
+    unsigned recorded = 0;
+    char line[512];
+    while (fgets(line, sizeof(line), events_file)) ++recorded;
+    fclose(events_file);
+    assert(recorded + atomic_load(&dropped) == 40000);
+    snprintf(path, sizeof(path), "%s/stall_totals.csv", g_save_dir);
+    FILE *totals_file = fopen(path, "r");
+    assert(totals_file);
+    int found = 0;
+    while (fgets(line, sizeof(line), totals_file))
+        found |= strstr(line, "shadow_metadata_alloc,40000,") != NULL;
+    fclose(totals_file);
+    assert(found);
+    printf("Stall trace: 40000 concurrent events accounted for (%u written); totals and shutdown passed\n", recorded);
+}

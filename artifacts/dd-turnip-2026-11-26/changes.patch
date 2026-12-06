@@ -1,0 +1,726 @@
+--- a/runtime/turnip_env.c
++++ b/runtime/turnip_env.c
+@@ -1,106 +1,125 @@
++#define _GNU_SOURCE
++#include "rt.h"
++#include "turnip_policy.h"
++#include <adrenotools/driver.h>
+ #include <dlfcn.h>
+-#include <stdint.h>
+-#include <string.h>
+-#ifdef __ANDROID__
+-#include <android/log.h>
+-#define TVK_LOG(...) __android_log_print(ANDROID_LOG_INFO, "L4D2-Native", __VA_ARGS__)
+-#else
+-#include <stdio.h>
+-#define TVK_LOG(...) fprintf(stderr, __VA_ARGS__), fputc('\n', stderr)
+-#endif
++#include <stdlib.h>
++#include <unistd.h>
++#include <vulkan/vulkan.h>
++#include <SDL3/SDL_hints.h>
+ 
+-// System Vulkan only: reporting and portable runtime vertex compatibility probe.
+-const char *rt_vulkan_backend(void) { return "system"; }
++static PFN_vkGetInstanceProcAddr selected_proc;
++static const char *backend = "system";
++static int native_formats;
++/* Loader and namespace handles stay alive for all SDL/DXVK objects. */
++static void *system_loader, *custom_loader, *proxy_loader;
+ 
+-typedef void *(*PFN_vkGetInstanceProcAddr_p)(void *inst, const char *name);
+-typedef int32_t (*PFN_vkCreateInstance_p)(const void *info, const void *alloc, void **inst);
+-typedef void (*PFN_vkDestroyInstance_p)(void *inst, const void *alloc);
+-typedef int32_t (*PFN_vkEnumeratePhysicalDevices_p)(void *inst, uint32_t *count, void **devs);
+-typedef void (*PFN_vkGetPhysicalDeviceFormatProperties_p)(void *dev, uint32_t fmt, uint32_t props[3]);
+-typedef void (*PFN_vkGetPhysicalDeviceProperties_p)(void *dev, uint8_t props[1024]);
++struct DriverInfo {
++    uint32_t vendor, api;
++    char name[VK_MAX_PHYSICAL_DEVICE_NAME_SIZE];
++    int native_formats, gpl;
++    VkDriverId id;
++};
+ 
+-static int probe_vulkan_scaled_vertex_formats(void) {
+-    void *lib = dlopen("libvulkan.so", RTLD_LAZY | RTLD_LOCAL);
+-    if (!lib) lib = dlopen("libvulkan.so.1", RTLD_LAZY | RTLD_LOCAL);
+-    if (!lib) {
+-        TVK_LOG("vulkan: libvulkan not found, using portable expanded vertex formats");
+-        return 0;
++static int probe(PFN_vkGetInstanceProcAddr proc, struct DriverInfo *out, int custom) {
++    PFN_vkCreateInstance create = (PFN_vkCreateInstance)proc(VK_NULL_HANDLE, "vkCreateInstance");
++    if (!create) return 0;
++    VkApplicationInfo app = {.sType=VK_STRUCTURE_TYPE_APPLICATION_INFO,
++        .pApplicationName="L4D2 driver probe", .apiVersion=custom ? VK_API_VERSION_1_1 : VK_API_VERSION_1_0};
++    VkInstanceCreateInfo ci = {.sType=VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO, .pApplicationInfo=&app};
++    VkInstance inst = VK_NULL_HANDLE;
++    if (create(&ci, NULL, &inst) != VK_SUCCESS) return 0;
++    PFN_vkDestroyInstance destroy = (PFN_vkDestroyInstance)proc(inst, "vkDestroyInstance");
++    PFN_vkEnumeratePhysicalDevices enumerate = (PFN_vkEnumeratePhysicalDevices)proc(inst, "vkEnumeratePhysicalDevices");
++    PFN_vkGetPhysicalDeviceProperties properties = (PFN_vkGetPhysicalDeviceProperties)proc(inst, "vkGetPhysicalDeviceProperties");
++    PFN_vkGetPhysicalDeviceFormatProperties formats = (PFN_vkGetPhysicalDeviceFormatProperties)proc(inst, "vkGetPhysicalDeviceFormatProperties");
++    PFN_vkEnumerateDeviceExtensionProperties extensions = (PFN_vkEnumerateDeviceExtensionProperties)proc(inst, "vkEnumerateDeviceExtensionProperties");
++    VkPhysicalDevice gpu = VK_NULL_HANDLE;
++    uint32_t count = 1;
++    int ok = 0;
++    if (enumerate && properties && formats && enumerate(inst, &count, &gpu) >= 0 && count && gpu) {
++        VkPhysicalDeviceProperties p;
++        properties(gpu, &p);
++        out->vendor = p.vendorID; out->api = p.apiVersion;
++        snprintf(out->name, sizeof(out->name), "%s", p.deviceName);
++        VkFormatProperties weights, bytes;
++        formats(gpu, VK_FORMAT_R16G16_SSCALED, &weights);
++        formats(gpu, VK_FORMAT_R8G8B8A8_USCALED, &bytes);
++        out->native_formats = (weights.bufferFeatures & bytes.bufferFeatures & VK_FORMAT_FEATURE_VERTEX_BUFFER_BIT) != 0;
++        uint32_t n = 0;
++        if (extensions && extensions(gpu, NULL, &n, NULL) == VK_SUCCESS && n && n < 4096) {
++            VkExtensionProperties *list = calloc(n, sizeof(*list));
++            if (list && extensions(gpu, NULL, &n, list) >= 0)
++                for (uint32_t i=0; i<n; ++i)
++                    if (!strcmp(list[i].extensionName, VK_EXT_GRAPHICS_PIPELINE_LIBRARY_EXTENSION_NAME)) out->gpl=1;
++            free(list);
++        }
++        if (custom) {
++            PFN_vkGetPhysicalDeviceProperties2 props2 = (PFN_vkGetPhysicalDeviceProperties2)proc(inst, "vkGetPhysicalDeviceProperties2");
++            PFN_vkGetPhysicalDeviceFeatures2 feats2 = (PFN_vkGetPhysicalDeviceFeatures2)proc(inst, "vkGetPhysicalDeviceFeatures2");
++            if (props2 && p.apiVersion >= VK_API_VERSION_1_2) {
++                VkPhysicalDeviceDriverProperties driver = {.sType=VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DRIVER_PROPERTIES};
++                VkPhysicalDeviceProperties2 pp = {.sType=VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROPERTIES_2, .pNext=&driver};
++                props2(gpu, &pp); out->id = driver.driverID;
++            }
++            if (out->gpl && feats2) {
++                VkPhysicalDeviceGraphicsPipelineLibraryFeaturesEXT gpl = {.sType=VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GRAPHICS_PIPELINE_LIBRARY_FEATURES_EXT};
++                VkPhysicalDeviceFeatures2 ff = {.sType=VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2, .pNext=&gpl};
++                feats2(gpu, &ff); out->gpl = gpl.graphicsPipelineLibrary;
++            } else out->gpl=0;
++        }
++        ok = 1;
+     }
+-    PFN_vkGetInstanceProcAddr_p get_proc =
+-        (PFN_vkGetInstanceProcAddr_p)dlsym(lib, "vkGetInstanceProcAddr");
+-    if (!get_proc) return 0;
+-
+-    PFN_vkCreateInstance_p create_inst = (PFN_vkCreateInstance_p)get_proc(NULL, "vkCreateInstance");
+-    if (!create_inst) return 0;
+-
+-    struct {
+-        uint32_t sType;
+-        const void *pNext;
+-        const char *pAppName;
+-        uint32_t appVersion;
+-        const char *pEngineName;
+-        uint32_t engineVersion;
+-        uint32_t apiVersion;
+-    } app = { 0 /* VK_STRUCTURE_TYPE_APPLICATION_INFO */, NULL, "L4D2", 1, "Source", 1, (1u << 22) };
+-
+-    struct {
+-        uint32_t sType;
+-        const void *pNext;
+-        uint32_t flags;
+-        const void *pAppInfo;
+-        uint32_t enabledLayerCount;
+-        const char *const *ppEnabledLayerNames;
+-        uint32_t enabledExtensionCount;
+-        const char *const *ppEnabledExtensionNames;
+-    } ci = { 1 /* VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO */, NULL, 0, &app, 0, NULL, 0, NULL };
+-
+-    void *inst = NULL;
+-    if (create_inst(&ci, NULL, &inst) != 0 || !inst) {
+-        TVK_LOG("vulkan: vkCreateInstance probe failed, using expanded vertex formats");
+-        return 0;
+-    }
+-
+-    PFN_vkDestroyInstance_p destroy_inst = (PFN_vkDestroyInstance_p)get_proc(inst, "vkDestroyInstance");
+-    PFN_vkEnumeratePhysicalDevices_p enum_devs =
+-        (PFN_vkEnumeratePhysicalDevices_p)get_proc(inst, "vkEnumeratePhysicalDevices");
+-    PFN_vkGetPhysicalDeviceFormatProperties_p get_fmt =
+-        (PFN_vkGetPhysicalDeviceFormatProperties_p)get_proc(inst, "vkGetPhysicalDeviceFormatProperties");
+-    PFN_vkGetPhysicalDeviceProperties_p get_props =
+-        (PFN_vkGetPhysicalDeviceProperties_p)get_proc(inst, "vkGetPhysicalDeviceProperties");
+-
+-    int supported = 0;
+-    uint32_t n = 0;
+-    if (enum_devs && get_fmt && enum_devs(inst, &n, NULL) == 0 && n > 0) {
+-        void *devs[8];
+-        if (n > 8) n = 8;
+-        if (enum_devs(inst, &n, devs) == 0 && n > 0) {
+-            uint32_t p_sscaled[3] = {0}, p_uscaled[3] = {0};
+-            /* VK_FORMAT_R16G16_SSCALED = 104, VK_FORMAT_R8G8B8A8_USCALED = 40 */
+-            get_fmt(devs[0], 104, p_sscaled);
+-            get_fmt(devs[0], 40, p_uscaled);
+-            /* VK_FORMAT_FEATURE_VERTEX_BUFFER_BIT = 0x20 in props[2] (bufferFeatures) */
+-            const uint32_t VB_BIT = 0x20u;
+-            int has_16 = (p_sscaled[2] & VB_BIT) != 0;
+-            int has_8 = (p_uscaled[2] & VB_BIT) != 0;
+-            supported = has_16 && has_8;
+-            const char *dev_name = "unknown";
+-            uint8_t dev_props[1024];
+-            if (get_props) {
+-                memset(dev_props, 0, sizeof(dev_props));
+-                get_props(devs[0], dev_props);
+-                dev_name = (const char *)(dev_props + 20);
+-            }
+-            TVK_LOG("vulkan: GPU='%s' R16G16_SSCALED=%d R8G8B8A8_USCALED=%d -> native_formats=%d",
+-                    dev_name, has_16, has_8, supported);
+-        }
+-    }
+-
+-    if (destroy_inst) destroy_inst(inst, NULL);
+-    return supported;
++    if (destroy) destroy(inst, NULL);
++    return ok;
+ }
+ 
+-int rt_vertex_native_formats(void) {
+-    static int cached = -1;
+-    if (cached < 0) cached = probe_vulkan_scaled_vertex_formats();
+-    return cached;
++void rt_vulkan_init(void) {
++    system_loader = dlopen("libvulkan.so", RTLD_NOW | RTLD_LOCAL);
++    if (!system_loader) { LOG("vulkan: system loader unavailable: %s", dlerror()); return; }
++    selected_proc = (PFN_vkGetInstanceProcAddr)dlsym(system_loader, "vkGetInstanceProcAddr");
++    struct DriverInfo info = {0};
++    if (!selected_proc || !probe(selected_proc, &info, 0)) {
++        LOG("vulkan: system GPU probe failed; retaining system loader"); return;
++    }
++    native_formats = info.native_formats;
++    char marker[1200];
++    snprintf(marker, sizeof(marker), "%s/system_vulkan.txt", g_game_dir);
++    int force_system = access(marker, F_OK) == 0;
++    const char *libs = getenv("L4D2_NATIVE_LIB_DIR");
++    const char *internal = getenv("L4D2_INTERNAL_DIR");
++    if (rt_try_turnip(info.vendor, info.name, force_system) && libs && internal) {
++        LOG("vulkan: probing DD-Turnip 1.0.0 for '%s' (all supported Adreno models)", info.name);
++        char driver_dir[1200];
++        snprintf(driver_dir, sizeof(driver_dir), "%s/", libs);
++        custom_loader = adrenotools_open_libvulkan(RTLD_NOW | RTLD_LOCAL,
++            ADRENOTOOLS_DRIVER_CUSTOM, internal, driver_dir, driver_dir,
++            "libvulkan_freedreno.so", NULL, NULL);
++        if (!custom_loader) LOG("vulkan: AdrenoTools loader creation failed: %s", dlerror());
++        PFN_vkGetInstanceProcAddr proc = custom_loader ?
++            (PFN_vkGetInstanceProcAddr)dlsym(custom_loader, "vkGetInstanceProcAddr") : NULL;
++        struct DriverInfo custom = {0};
++        if (proc && probe(proc, &custom, 1) && custom.id == VK_DRIVER_ID_MESA_TURNIP &&
++            custom.vendor == info.vendor && custom.api >= VK_API_VERSION_1_3) {
++            char proxy[1200];
++            snprintf(proxy, sizeof(proxy), "%s/libl4d2_vulkan.so", libs);
++            proxy_loader = dlopen(proxy, RTLD_NOW | RTLD_LOCAL);
++            void (*set_proc)(PFN_vkGetInstanceProcAddr) = proxy_loader ? dlsym(proxy_loader, "l4d2_vulkan_set_proc") : NULL;
++            if (set_proc) {
++                set_proc(proc);
++                // SDL3 caches its environment; setting the C environment
++                // alone after JNI initialization does not update SDL hints.
++                if (SDL_SetHintWithPriority(SDL_HINT_VULKAN_LIBRARY, proxy, SDL_HINT_OVERRIDE)) {
++                    setenv("L4D2_VULKAN_LIBRARY", proxy, 1);
++                    selected_proc = proc; info = custom; native_formats = info.native_formats;
++                    backend = "turnip";
++                } else LOG("vulkan: SDL loader selection failed; retaining system driver");
++            } else LOG("vulkan: proxy unavailable; retaining system driver");
++        } else LOG("vulkan: DD-Turnip unavailable/unsupported; retaining system driver");
++    }
++    LOG("vulkan: backend=%s GPU='%s' API=%u.%u.%u native_formats=%d GPL=%d async=off",
++        backend, info.name, VK_API_VERSION_MAJOR(info.api), VK_API_VERSION_MINOR(info.api),
++        VK_API_VERSION_PATCH(info.api), native_formats, info.gpl);
+ }
++const char *rt_vulkan_backend(void) { return backend; }
++int rt_vertex_native_formats(void) { return native_formats; }
+--- a/runtime/turnip_policy.h
++++ b/runtime/turnip_policy.h
+@@ -0,0 +1,10 @@
++#ifndef L4D2_TURNIP_POLICY_H
++#define L4D2_TURNIP_POLICY_H
++#include <stdbool.h>
++#include <stdint.h>
++#include <string.h>
++/* No model whitelist: Mesa probes the actual supported Adreno chip IDs. */
++static inline bool rt_try_turnip(uint32_t vendor, const char *name, bool force_system) {
++    return !force_system && vendor == 0x5143 && name && strstr(name, "Adreno");
++}
++#endif
+--- a/runtime/entry.c
++++ b/runtime/entry.c
+@@ -74,7 +74,7 @@
+     mkdir(g_save_dir, 0777);
+     FILE *df = fopen(dxvk_cfg, "w");
+     if (df) {
+-        fputs("# L4D2 ARM64 / SDL3 / system Vulkan balanced profile\n"
++        fputs("# L4D2 ARM64 / SDL3 / selected Vulkan driver balanced profile\n"
+               "dxvk.enableAsync = False\n"
+               "dxvk.framePace = max-frame-latency\n"
+               "dxvk.numCompilerThreads = 4\n"
+@@ -92,7 +92,7 @@
+     setenv("DXVK_STATE_CACHE_PATH", g_save_dir, 1);
+     setenv("DXVK_LOG_PATH", g_save_dir, 1);
+     setenv("DXVK_LOG_LEVEL", "warn", 1);
+-    LOG("Renderer baseline: SDL3 / source DXVK-GPLALL 2.6.9-1 / system Vulkan / async off");
++    LOG("Renderer baseline: SDL3 / source DXVK-GPLALL 2.6.9-1 / async off");
+ }
+ 
+ int main(int argc, char **argv) {
+@@ -238,6 +238,8 @@
+     rt_install_mobile_config();
+     rt_init_shims();
+     rt_performance_configure();
++    extern void rt_vulkan_init(void);
++    rt_vulkan_init();
+     configure_dxvk_profile();
+     rt_perf_init();
+ 
+--- a/runtime/platform_sdl.c
++++ b/runtime/platform_sdl.c
+@@ -38,7 +38,8 @@
+     if (!g_window) rt_fatal("SDL_CreateWindow: %s", SDL_GetError());
+     extern void user32_set_screen(int, int);
+     user32_set_screen(w, h);
+-    LOG("platform: SDL %d, window %dx%d, system Vulkan", SDL_GetVersion(), w, h);
++    extern const char *rt_vulkan_backend(void);
++    LOG("platform: SDL %d, window %dx%d, Vulkan=%s", SDL_GetVersion(), w, h, rt_vulkan_backend());
+     extern void touch_init(void);
+     touch_init();
+     load_key_script();
+--- a/android/app/jni/CMakeLists.txt
++++ b/android/app/jni/CMakeLists.txt
+@@ -38,12 +38,14 @@
+ 
+ # 2. Main shared library
+ add_library(main SHARED ${RUNTIME_C} ${RUNTIME_CXX} ${GEN_CXX} $<TARGET_OBJECTS:l4d2_shards>)
++set_property(TARGET main PROPERTY JOB_POOL_COMPILE gen)
+ set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${PORT_ROOT}/runtime/mobile.cfg)
+ file(READ ${PORT_ROOT}/runtime/mobile.cfg L4D2_MOBILE_CONFIG)
+ configure_file(${PORT_ROOT}/runtime/mobile_config.h.in ${CMAKE_CURRENT_BINARY_DIR}/mobile_config_data.h @ONLY)
+ target_include_directories(main PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
+ target_include_directories(main PRIVATE ${INC_DIRS})
+ target_include_directories(main BEFORE PRIVATE
++    ${PORT_ROOT}/reference/dxvk-gplall/include/vulkan/include
+     ${PORT_ROOT}/reference/renderer/android-arm64/include
+     ${PORT_ROOT}/reference/dxvk-gplall/include/native/directx
+     ${PORT_ROOT}/reference/dxvk-gplall/include/native/windows
+@@ -65,8 +67,18 @@
+ target_link_libraries(main PRIVATE media_avformat media_avcodec media_swresample media_avutil)
+ target_link_options(main PRIVATE "-Wl,--exclude-libs,ALL")
+ 
++# The custom HAL is loaded through Android's Vulkan loader in an AdrenoTools
++# namespace. SDL3 and DXVK share the same proxy entry point and instance ABI.
++add_subdirectory(${PORT_ROOT}/reference/libadrenotools ${CMAKE_CURRENT_BINARY_DIR}/adrenotools)
++add_library(l4d2_vulkan SHARED ${CMAKE_CURRENT_SOURCE_DIR}/vulkan_proxy.c)
++foreach(target l4d2_vulkan main_hook hook_impl file_redirect_hook gsl_alloc_hook)
++    target_link_options(${target} PRIVATE "-Wl,-z,max-page-size=16384" "-Wl,-z,common-page-size=16384")
++endforeach()
++target_link_libraries(main PRIVATE adrenotools)
++add_dependencies(main l4d2_vulkan main_hook hook_impl file_redirect_hook gsl_alloc_hook)
++
+ # SDL3 and native D3D9 are source-built by tools/build_renderer.py.
+-# Vulkan is provided by Android's system driver.
++# Vulkan uses DD-Turnip on supported Adreno devices, otherwise the system driver.
+ set(RENDERER_ROOT ${PORT_ROOT}/reference/renderer/android-arm64)
+ add_library(SDL3 SHARED IMPORTED)
+ set_target_properties(SDL3 PROPERTIES IMPORTED_LOCATION ${RENDERER_ROOT}/lib/libSDL3.so)
+--- a/android/app/jni/vulkan_proxy.c
++++ b/android/app/jni/vulkan_proxy.c
+@@ -0,0 +1,14 @@
++/* Shared SDL3/DXVK entry point into the same AdrenoTools Vulkan loader.
++ * The Android loader supplies WSI; the Turnip HAL is never loaded as a loader. */
++#include <stdatomic.h>
++#include <vulkan/vulkan.h>
++static _Atomic(PFN_vkGetInstanceProcAddr) get_proc;
++__attribute__((visibility("default")))
++void l4d2_vulkan_set_proc(PFN_vkGetInstanceProcAddr proc) {
++    atomic_store_explicit(&get_proc, proc, memory_order_release);
++}
++VKAPI_ATTR __attribute__((visibility("default"))) PFN_vkVoidFunction VKAPI_CALL
++vkGetInstanceProcAddr(VkInstance instance, const char *name) {
++    PFN_vkGetInstanceProcAddr proc = atomic_load_explicit(&get_proc, memory_order_acquire);
++    return proc ? proc(instance, name) : 0;
++}
+--- a/android/app/src/main/java/com/valvesoftware/l4d2/L4D2Activity.kt
++++ b/android/app/src/main/java/com/valvesoftware/l4d2/L4D2Activity.kt
+@@ -34,6 +34,8 @@
+ 
+     override fun onCreate(savedInstanceState: Bundle?) {
+         super.onCreate(savedInstanceState)
++        SDLActivity.nativeSetenv("L4D2_NATIVE_LIB_DIR", applicationInfo.nativeLibraryDir)
++        SDLActivity.nativeSetenv("L4D2_INTERNAL_DIR", filesDir.absolutePath)
+         // Don't block SDL init — run checks after super.onCreate()
+         checkMemoryFloor()
+         auditCpuTopology()
+--- a/android/app/build.gradle
++++ b/android/app/build.gradle
+@@ -13,8 +13,8 @@
+         applicationId "com.valvesoftware.l4d2"
+         minSdk 31 // Android 12+ required
+         targetSdk 34
+-        versionCode 89
+-        versionName "0.89.0-video-frame-delivery"
++        versionCode 91
++        versionName "0.91.0-dd-turnip"
+ 
+         ndk {
+             abiFilters 'arm64-v8a'
+--- a/tools/setup_gpu.py
++++ b/tools/setup_gpu.py
+@@ -9,13 +9,13 @@
+ import zipfile
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+-VERSION = "0.9.1"
++VERSION = "1.0.0"
+ ADRENOTOOLS = "8fae8ce254dfc1344527e05301e43f37dea2df80"
+ ARCHIVES = {
+-    f"DD-Turnip-v{VERSION}.zip": "8819adfff307bd0a4022a9855aabb2e1cc55642b4f636e6bc09fd973b876d376",
+-    f"DD-Turnip-v{VERSION}-source.tar.xz": "289b18c8d0399c27d0f915aea358e08d2f12692b35424cf8ce31382e4a5a51f8",
++    f"DD-Turnip-v{VERSION}.zip": "50d80ae267617f425893ba6590c4b2a0a64957280ecb3eeef6138085a77b89f4",
++    f"DD-Turnip-v{VERSION}-source.tar.xz": "14fe1b5042916f75f23b992d7d2515007b29641cd49d78491e9c48341af632e5",
+ }
+-DRIVER_SHA256 = "b6f8fa0959440be9a87bbdb9e358fbc819eefb8cb6344105aac1e21b1a461f50"
++DRIVER_SHA256 = "14fbbab228d0183c95ddd906c3bd46cea5a327f86e441ef788acf4f24ec9cfb7"
+ 
+ 
+ def main():
+--- a/tools/build_turnip.py
++++ b/tools/build_turnip.py
+@@ -0,0 +1,128 @@
++#!/usr/bin/env python3
++"""Build the pinned DD-Turnip Android source with 4/16 KB ELF compatibility."""
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import shutil
++import subprocess
++import tarfile
++from setup_gpu import ROOT, VERSION, ARCHIVES
++
++
++def digest(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def tree_digest(path):
++    h = hashlib.sha256()
++    for f in sorted(path.rglob('*')):
++        rel = f.relative_to(path)
++        # Meson downloads wrap dependencies into the source tree. Their
++        # archives are independently checksum-pinned by the .wrap files.
++        if rel.parts[0] == 'subprojects' and len(rel.parts) > 1:
++            if rel.parts[1] != 'packagefiles' and not (len(rel.parts) == 2 and f.suffix == '.wrap'):
++                continue
++        if f.is_file() and not {'.git', '__pycache__'}.intersection(rel.parts):
++            h.update(str(rel).encode() + b'\0')
++            h.update(bytes.fromhex(digest(f)))
++    return h.hexdigest()
++
++
++def main():
++    ap = argparse.ArgumentParser(description=__doc__)
++    ap.add_argument('--jobs', type=int, default=3)
++    ap.add_argument('--ndk', type=Path, default=Path.home()/'Android/Sdk/ndk/27.2.12479018')
++    ap.add_argument('--log-dir', type=Path, default=ROOT/'artifacts/turnip-build')
++    args = ap.parse_args()
++    if not 1 <= args.jobs <= 4:
++        ap.error('--jobs must be 1–4')
++    logs = args.log_dir.resolve(); logs.mkdir(parents=True, exist_ok=True)
++    package = ROOT/f'reference/drivers/DD-Turnip-v{VERSION}'
++    archive = package/f'DD-Turnip-v{VERSION}-source.tar.xz'
++    if not archive.exists() or digest(archive) != ARCHIVES[archive.name]:
++        ap.error('Run tools/setup_gpu.py to obtain the checksum-pinned source archive')
++    work = ROOT/'build_turnip'; work.mkdir(exist_ok=True)
++    source = work/f'DD-Turnip-v{VERSION}-source'
++    state_file = work/'patched-source.json'
++    if not source.exists():
++        with tarfile.open(archive) as tar:
++            tar.extractall(work, filter='data')
++    mesa = source/'mesa'; recipe = source/'drivers'
++    def run(command, name, **kwargs):
++        print(name, flush=True)
++        env = os.environ.copy()
++        env['PATH'] = str(ROOT/'.venv/bin') + os.pathsep + env['PATH']
++        env['PYTHONDONTWRITEBYTECODE'] = '1'
++        env['MESA_GIT_SHA1_OVERRIDE'] = 'edce88a39ed49284ad18b2745eb1b592fd5d0440'
++        with (logs/name).open('w') as out:
++            subprocess.run([str(x) for x in command], stdout=out, stderr=subprocess.STDOUT,
++                           check=True, env=env, **kwargs)
++    if not state_file.exists():
++        # This is an isolated source copy, never the project or a caller's Mesa checkout.
++        run(['git','init','-q',mesa], 'source-init.log')
++        run([ROOT/'.venv/bin/python', recipe/'scripts/apply_patches.py','android',mesa], 'patches.log')
++        state = {'archive_sha256': digest(archive), 'patched_mesa_sha256': tree_digest(mesa)}
++        state_file.write_text(json.dumps(state, indent=2)+'\n')
++    state = json.loads(state_file.read_text())
++    if state['archive_sha256'] != digest(archive) or state['patched_mesa_sha256'] != tree_digest(mesa):
++        raise RuntimeError('Patched DD source changed; preserve it before preparing a fresh build')
++    llvm = args.ndk.resolve()/'toolchains/llvm/prebuilt/linux-x86_64/bin'
++    cross = work/'android-arm64.ini'
++    flags = "'-D__ANDROID__', '-Wno-error', '-Wno-deprecated-declarations', '-Wno-incompatible-pointer-types-discards-qualifiers', '-Wno-incompatible-pointer-types'"
++    cross.write_text(f"""[binaries]
++c = '{llvm}/aarch64-linux-android31-clang'
++cpp = ['{llvm}/aarch64-linux-android31-clang++', '-fno-exceptions', '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-static-libstdc++']
++ar = '{llvm}/llvm-ar'
++strip = '{llvm}/llvm-strip'
++pkg-config = ['env', 'PKG_CONFIG_LIBDIR={llvm}/pkg-config', '/usr/bin/pkg-config']
++[host_machine]
++system = 'android'
++cpu_family = 'aarch64'
++cpu = 'armv8'
++endian = 'little'
++[built-in options]
++c_args = [{flags}]
++cpp_args = [{flags}, '-Wno-c++11-narrowing']
++c_link_args = ['-Wl,-z,max-page-size=16384', '-Wl,-z,common-page-size=16384']
++cpp_link_args = ['-Wl,-z,max-page-size=16384', '-Wl,-z,common-page-size=16384']
++""")
++    meson = ROOT/'.venv/bin/meson'
++    build = work/'android'; prefix = work/'install'
++    command = [meson,'setup']
++    if (build/'meson-private/coredata.dat').exists():command += ['--reconfigure']
++    command += [build,mesa,'--cross-file',cross,'--prefix',prefix,
++        '-Dcpp_args='+json.dumps(['-D__ANDROID__','-Wno-error','-Wno-deprecated-declarations',
++            '-Wno-incompatible-pointer-types-discards-qualifiers','-Wno-incompatible-pointer-types',
++            '-Wno-c++11-narrowing']),
++        '-Dbuildtype=release','-Dstrip=true','-Dplatforms=android','-Dplatform-sdk-version=36',
++        '-Dandroid-stub=true','-Dandroid-libbacktrace=disabled','-Dgallium-drivers=',
++        '-Dvulkan-drivers=freedreno','-Dvulkan-beta=true','-Dfreedreno-kmds=kgsl',
++        '-Degl=disabled','-Dvideo-codecs=','-Dllvm=disabled']
++    run(command, 'configure.log')
++    # Refresh cached compiler options explicitly as well: existing Meson cross
++    # builds can retain the original cpp_args across setup --reconfigure.
++    run([meson,'configure',build,next(x for x in command if str(x).startswith('-Dcpp_args='))],
++        'compiler-options.log')
++    run([meson,'compile','-C',build,'-j',args.jobs], 'build.log')
++    run([meson,'install','-C',build,'--no-rebuild'], 'install.log')
++    driver = next(prefix.rglob('libvulkan_freedreno.so'))
++    elf = subprocess.check_output([llvm/'llvm-readelf','-lW',driver],text=True)
++    loads = [line for line in elf.splitlines() if line.strip().startswith('LOAD')]
++    if not loads or any(int(line.split()[-1],16)<16384 for line in loads):
++        raise RuntimeError('Turnip output is not 16 KB aligned')
++    manifest = {'driver':'DD-Turnip','version':VERSION,'mesa_commit':'edce88a39ed49284ad18b2745eb1b592fd5d0440',
++        **state, 'android_api':31,'ndk':(args.ndk/'source.properties').read_text(),
++        'driver_sha256':digest(driver),'elf_minimum_alignment':16384,'extra_driver_patches':[],
++        'recipe':'DD Android patch series; L4D2 API31/16KB build configuration',
++        'builder_sha256':digest(Path(__file__))}
++    for target in [ROOT/'reference/prebuilts/libvulkan_freedreno.so',
++                   ROOT/'android/app/src/main/jniLibs/arm64-v8a/libvulkan_freedreno.so']:
++        temporary=target.with_suffix('.so.new');shutil.copy2(driver,temporary);os.replace(temporary,target)
++    (logs/'build.json').write_text(json.dumps(manifest,indent=2)+'\n')
++    shutil.copy2(logs/'build.json',ROOT/'android/app/src/main/assets/licenses/turnip-build.json')
++    print(json.dumps(manifest,indent=2),flush=True)
++
++
++if __name__=='__main__':main()
+--- a/tools/build_renderer.py
++++ b/tools/build_renderer.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Build pinned SDL3 and DXVK Native D3D9 for Android ARM64, using system Vulkan."""
++"""Build pinned SDL3 and DXVK Native D3D9 with host-selected Vulkan loading."""
+ import argparse
+ import hashlib
+ import json
+@@ -124,23 +124,19 @@
+     # CMake imports the libraries from prefix; leave only additional libraries
+     # (e.g. the C++ runtime) in jniLibs to avoid duplicate AGP packaging inputs.
+     packaged = ROOT / "android/app/src/main/jniLibs/arm64-v8a"
+-    for old in ["libSDL2.so", "libdxvk_d3d9.so", "libvulkan_freedreno.so", "libhardware.so"]:
++    for old in ["libSDL2.so", "libdxvk_d3d9.so", "libhardware.so"]:
+         (packaged / old).unlink(missing_ok=True)
+     licenses = ROOT / "android/app/src/main/assets/licenses"
+     licenses.mkdir(parents=True, exist_ok=True)
+     shutil.copy2(sdl / "LICENSE.txt", licenses / "SDL3-zlib.txt")
+     shutil.copy2(dxvk / "LICENSE", licenses / "DXVK-zlib.txt")
+-    for old in ["AdrenoTools-BSD-2-Clause.txt", "LinkerNSBypass-BSD-2-Clause.txt"]:
+-        (licenses / old).unlink(missing_ok=True)
+-    if (licenses / "DroidDeck-Turnip").exists():
+-        shutil.rmtree(licenses / "DroidDeck-Turnip")
+     submodules = subprocess.check_output(["git", "submodule", "status", "--recursive"], cwd=dxvk, text=True)
+     manifest = {
+         "sdl": {"version": "3.4.20", "commit": SDL_COMMIT},
+         "dxvk": {"version": "GPLALL-2.6.9-1", "commit": DXVK_COMMIT,
+                  "submodules": submodules.strip().splitlines()},
+         "ndk": (args.ndk / "source.properties").read_text(),
+-        "android_api": 31, "abi": "arm64-v8a", "vulkan": "system", "default_async": False,
++        "android_api": 31, "abi": "arm64-v8a", "vulkan": "DD-Turnip 1.0.0 / system fallback", "default_async": False,
+         "patches": {str(p.relative_to(ROOT)): digest(p) for p in patches},
+         "libraries": {name: digest(prefix / "lib" / name) for name in ["libSDL3.so", "libdxvk_d3d9.so"]},
+     }
+--- a/tools/tests/turnip_policy_test.c
++++ b/tools/tests/turnip_policy_test.c
+@@ -0,0 +1,17 @@
++#include "turnip_policy.h"
++#include <assert.h>
++#include <stdio.h>
++int main(void) {
++    const char *adreno[] = {"Adreno (TM) 330", "Adreno (TM) 610", "Adreno (TM) 640",
++        "Adreno (TM) 660", "Adreno (TM) 710", "Adreno (TM) 722", "Adreno (TM) 730",
++        "Adreno (TM) 740", "Adreno (TM) 750", "Adreno (TM) 830", "Adreno (TM) 850"};
++    for (unsigned i=0; i<sizeof(adreno)/sizeof(*adreno); ++i) {
++        assert(rt_try_turnip(0x5143, adreno[i], false));
++        assert(!rt_try_turnip(0x5143, adreno[i], true));
++    }
++    assert(!rt_try_turnip(0x13b5, "Mali-G57", false));
++    assert(!rt_try_turnip(0x144d, "Xclipse", false));
++    assert(!rt_try_turnip(0x5143, "unknown", false));
++    assert(!rt_try_turnip(0x5143, NULL, false));
++    puts("Adreno candidate policy: generations, vendor, missing name and system override passed");
++}
+--- a/patches/dxvk-gplall/0008-selected-android-vulkan-loader.patch
++++ b/patches/dxvk-gplall/0008-selected-android-vulkan-loader.patch
+@@ -0,0 +1,37 @@
++diff --git a/src/vulkan/vulkan_loader.cpp b/src/vulkan/vulkan_loader.cpp
++index 9bf77e3..7c944f0 100644
++--- a/src/vulkan/vulkan_loader.cpp
+++++ b/src/vulkan/vulkan_loader.cpp
++@@ -1,4 +1,5 @@
++ #include <tuple>
+++#include <cstdlib>
++ 
++ #include "vulkan_loader.h"
++ 
++@@ -10,6 +11,19 @@
++ namespace dxvk::vk {
++ 
++   static std::pair<HMODULE, PFN_vkGetInstanceProcAddr> loadVulkanLibrary() {
+++#ifdef __ANDROID__
+++    // The host selects one loader for SDL WSI and DXVK. Never silently mix
+++    // system dispatch with instances created by an AdrenoTools namespace.
+++    if (const char* path = std::getenv("L4D2_VULKAN_LIBRARY"); path && path[0]) {
+++      HMODULE library = LoadLibraryA(path);
+++      auto proc = library ? GetProcAddress(library, "vkGetInstanceProcAddr") : nullptr;
+++      if (proc)
+++        return { library, reinterpret_cast<PFN_vkGetInstanceProcAddr>(proc) };
+++      if (library) FreeLibrary(library);
+++      Logger::err("Vulkan: selected Android loader is unavailable");
+++      return { };
+++    }
+++#endif
++     static const std::array<const char*, 2> dllNames = {{
++ #ifdef _WIN32
++       "winevulkan.dll",
++@@ -107,4 +121,4 @@ namespace dxvk::vk {
++       this->vkDestroyDevice(m_device, nullptr);
++   }
++   
++-}
++\ No newline at end of file
+++}
+--- a/docs/BUILD_GUIDE.md
++++ b/docs/BUILD_GUIDE.md
+@@ -250,3 +250,50 @@
+ 
+ The original intro is approximately 23.98 FPS and menu backgrounds are 24 FPS.
+ Faster decoding improves headroom without increasing the source frame rate.
++
++## DD-Turnip and system fallback
++
++The app uses DD-Turnip 1.0.0, Mesa `edce88a39ed49284ad18b2745eb1b592fd5d0440`,
++on supported Adreno devices. Selection checks the system GPU vendor/name,
++then verifies the custom driver's Mesa Turnip identity and Vulkan version.
++There is no Adreno 750 whitelist. Unsupported GPUs, non-Adreno devices, and
++custom-loader/probe failures retain system Vulkan. This is startup fallback;
++it does not recover transparently from a driver crash during gameplay.
++
++Create `system_vulkan.txt` in the game root and restart to force the system
++driver. Remove that marker and restart to restore automatic selection.
++The vertex-format compatibility path follows the selected driver's format
++properties. Graphics pipeline library availability is queried and logged;
++DXVK async stays disabled pending a separate correctness/performance A/B.
++
++SDL3 and DXVK both load `libl4d2_vulkan.so`, a small dispatch proxy initialized
++with AdrenoTools' isolated Android Vulkan loader. The Mesa HAL itself is not
++used as a Vulkan loader. The Kotlin activity supplies its actual private
++files directory and `applicationInfo.nativeLibraryDir` before SDL's main
++thread starts. AdrenoTools stays pinned at
++`8fae8ce254dfc1344527e05301e43f37dea2df80`.
++
++The upstream DD Android binary has 4 KB ELF LOAD alignment. Build its exact
++source and Android patch series with API 31 and 16 KB alignment for the app:
++
++```bash
++.venv/bin/pip install mako pyyaml packaging
++python3 tools/setup_gpu.py
++python3 tools/build_turnip.py --jobs 3 --log-dir artifacts/turnip-build
++python3 tools/build_renderer.py --jobs 3
++python3 tools/build_android.py --cpu-profile artifacts/cpu-optimization-2026-11-26/training/manifest.json \
++  --output artifacts/l4d2-turnip.apk --log-dir artifacts/turnip-apk-build
++```
++
++Finish library builds before building the APK. `setup_gpu.py` deliberately
++stages the official binary; rerun `build_turnip.py` afterward for the 16 KB
++source build. The Mesa builder verifies the source archive and patched core
++tree, preserves downloaded Meson wraps separately, and records its source,
++toolchain, script and output checksums. It uses the DD Android patch series
++without Faux123 patches or GPU-model-specific L4D2 tuning. Its build manifest
++is packaged as `assets/licenses/turnip-build.json`.
++
++All packaged native libraries must retain at least 16 KB ELF LOAD alignment.
++This also loads on 4 KB devices; static alignment checks do not replace an
++actual 16 KB hardware test. The available physical test device is Adreno 750;
++other Adreno generations require their own acceptance runs.
+--- a/docs/STABILITY_STATUS.md
++++ b/docs/STABILITY_STATUS.md
+@@ -1,7 +1,9 @@
+-# Single-player stability work — 2026-11-24
+-
+-Priority: stable, fast single-player play on the connected Snapdragon 8 Gen 3
+-(Adreno 750). LAN and multiplayer acceptance testing are deferred.
++# Single-player stability work
++
++Priority: stable, fast single-player play across supported Adreno devices,
++preserving system Vulkan for other GPUs. Physical evidence currently comes
++from the connected Snapdragon 8 Gen 3 (Adreno 750). LAN and multiplayer
++acceptance testing are deferred.
+ 
+ ## Verified so far
+ 
+@@ -599,6 +601,52 @@
+   per-hitch traces, confirmed streaming/upload work, waits/allocations, and
+   combat CPU profiling. LAN acceptance remains deferred.
+ 
++## DD-Turnip integration — v91 (November 26)
++
++- DD-Turnip only; no Faux123-specific patches were imported. The pinned base
++  is DD v1.0.0 / Mesa `edce88a39ed49284ad18b2745eb1b592fd5d0440`, with DD's
++  published Android patch series. `tools/setup_gpu.py` verifies the driver
++  bundle and complete source archive before staging.
++- `tools/build_turnip.py` rebuilds that source using NDK r27c/API 31 and
++  16 KB ELF alignment. The upstream Android binary is 4 KB aligned. Source
++  replay verified the core source against a fresh archive plus the DD patch
++  series; Meson's checksum-pinned downloaded wraps are excluded from that
++  core fingerprint. Build configuration differences are documented in
++  `assets/licenses/turnip-build.json`, including the compiler compatibility
++  option for NDK Clang narrowing diagnostics. This is a source rebuild, not
++  the byte-identical upstream binary.
++- Rebuilt driver SHA-256:
++  `f8944e289e6630ba3a1b7f82552b62ab7e949914530fde72ed67e3e3cbd232c1`.
++  Every packaged native library passes the >=16 KB ELF LOAD-alignment check,
++  and the APK passes ZIP alignment, signature and CRC validation. Actual
++  16 KB hardware is not available for a device test.
++- Startup selection has no 750-only whitelist. It recognizes the system's
++  Adreno vendor/name and tries the DD driver, then verifies its Mesa Turnip
++  identity and Vulkan API support. Unsupported GPUs and loader/probe failures
++  retain system Vulkan. `system_vulkan.txt` in the game root explicitly selects
++  system Vulkan at the next launch. This does not promise recovery from a
++  mid-game GPU fault or support for hardware outside the driver's capabilities.
++- SDL3 and DXVK use one shared Vulkan proxy backed by AdrenoTools' Android
++  Vulkan loader. `0008-selected-android-vulkan-loader.patch` makes DXVK honor
++  the host-selected loader instead of mixing namespace dispatch. The vertex
++  compatibility path queries the selected driver's format support.
++- The connected phone reports `Turnip Adreno (TM) 750`, Vulkan 1.4.368,
++  `native_formats=1`, `GPL=1`, with async still off. The hotel rooftop loaded;
++  survivors, hands, pistol, world shading and look controls were inspected.
++  Short foreground samples report no fatal, device-lost error, or failed
++  presentation. Cold map loading still has stalls; this is not a complete
++  gameplay-stability or performance-gain signoff.
++- The same v91 APK also passed a forced-system startup/presentation check,
++  followed by automatic Turnip selection after removing the override. Normal
++  intro startup was checked again. Available physical testing covers only the
++  Adreno 750; host policy cases cover different Adreno generations, non-Adreno
++  vendors, missing GPU names, and the system override under ASan/UBSan.
++- APK: `artifacts/dd-turnip-2026-11-26/Left4Dead2-v91-dd-turnip-arm64.apk`.
++  SHA-256 `c4513218636f56d768f37cfd5239ae5330b8aac886d1b658d510351fc4725363`.
++  Build logs, source provenance and device captures are under
++  `artifacts/dd-turnip-2026-11-26/`. PGO and prior movie fixes are retained;
++  DXVK async needs a separate correctness/performance A/B before enabling.
++
+ ## Remaining acceptance work
+ 
+ ### LAN Co-Op verification (paused)

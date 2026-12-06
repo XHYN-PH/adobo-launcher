@@ -1,0 +1,30 @@
+{
+  "baseline_files": 140,
+  "unchanged_baseline_files": 127,
+  "intentional_changes": {
+    "PROJECT_HANDOFF.md": "built v135/private native device and deferred phone continuation",
+    "android/app/build.gradle": "v135 identity",
+    "android/app/jni/CMakeLists.txt": "native device source in existing private build",
+    "docs/BUILD_GUIDE.md": "ABI/native CPU and compiler-link instructions",
+    "docs/NATIVE_VULKAN_ROADMAP.md": "private device progress and remaining live contracts",
+    "docs/NATIVE_VULKAN_STATUS.md": "current built-versus-installed state",
+    "docs/STABILITY_STATUS.md": "bounded host evidence and pending device tests",
+    "runtime/renderers/native_vulkan/fixture.cpp": "actual native COM factory/device/draw and shader path",
+    "runtime/renderers/native_vulkan/render_targets.cpp": "viewport getter for device interface",
+    "runtime/renderers/native_vulkan/render_targets.h": "viewport getter declaration",
+    "tools/tests/native_buffer_upload_test.py": "native device and standalone ARM64 CPU test selection",
+    "tools/tests/native_object_gpu_test.py": "device linkage/retirement checks and explicit compiler-only linkage",
+    "tools/tests/native_target_test.cpp": "selectable test main for combined contracts"
+  },
+  "new_files": [
+    "runtime/renderers/native_vulkan/device.h",
+    "runtime/renderers/native_vulkan/device.cpp",
+    "runtime/renderers/native_vulkan/device_unavailable.h",
+    "runtime/renderers/native_vulkan/fixture_device.h",
+    "tools/gen_native_device_abi.py",
+    "tools/tests/native_device_test.cpp",
+    "docs/NATIVE_COM_DEVICE.md"
+  ],
+  "unexpected_changes": [],
+  "runtime_sources_not_edited_during_or_after_APK_build": true
+}

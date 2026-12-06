@@ -1,0 +1,9 @@
+{"internal_dimensions": [1600, 720], "present_output_sizes": [["2400", "1080"]], "perf_rows": 2, "renderer": "dxvk", "present_failures": 0, "addons_off": 72}
+Traceback (most recent call last):
+  File "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/performance-batch6-2026-12-05/device_checks.py", line 35, in <module>
+    start=int(c.text('date','+%s'));c.launch('turnip','v159-production');out=r/'v159-production';settings(out,'menu');storage(out)
+                                                                                                                      ~~~~~~~^^^^^
+  File "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/performance-batch6-2026-12-05/device_checks.py", line 25, in storage
+    assert conf==c.GAME+'/save/renderer-backends/'+KEY+'/dxvk.conf' and state==c.GAME+'/save'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

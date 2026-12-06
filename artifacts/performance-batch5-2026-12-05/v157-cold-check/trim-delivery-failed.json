@@ -1,0 +1,6 @@
+{
+  "reason": "SDL_SendAppEvent directly calls event watchers for LOW_MEMORY; a poll-loop handler cannot receive it. Fixed in subsequent v158.",
+  "cold_map_and_io_capture_valid": true,
+  "memory_callback_acceptance": false,
+  "do_not_promote_v157": true
+}

@@ -1,0 +1,7 @@
+Preflight: 11 verified staging APKs; 3 owned debug ELF copies.
+Removed verified packaging duplicates; all signed final APKs retained.
+Traceback (most recent call last):
+  File "/tmp/l4d2-storage-cleanup.py", line 87, in <module>
+    assert elf_proof(temp)==proof,'Decoded ELF sections or normalized load segments changed'
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Decoded ELF sections or normalized load segments changed

@@ -1,0 +1,16 @@
+--- a/src/dxvk/dxvk_instance.cpp
++++ b/src/dxvk/dxvk_instance.cpp
+@@ -226,6 +226,13 @@
+ 
+     if (!instance) {
+       std::string appName = env::getExeName();
++#ifdef __ANDROID__
++      // Android hosts are app_process64; expose the actual title to driver
++      // profiles without replacing the DXVK engine identity/workarounds.
++      std::string hostAppName = env::getEnvVar("DXVK_APPLICATION_NAME");
++      if (!hostAppName.empty())
++        appName = std::move(hostAppName);
++#endif
+ 
+       std::vector<const char*> layerNames;
+       std::vector<const char*> extensionNames;

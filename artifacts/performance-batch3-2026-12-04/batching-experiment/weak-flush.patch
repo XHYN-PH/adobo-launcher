@@ -1,0 +1,26 @@
+--- a/src/util/util_flush.cpp
++++ b/src/util/util_flush.cpp
+@@ -1,4 +1,5 @@
+ #include "util_flush.h"
++#include <cstdlib>
+ 
+ namespace dxvk {
+ 
+@@ -46,9 +47,16 @@
+       }
+ 
+       case GpuFlushType::ImplicitWeakHint: {
++        // Private L4D2 comparison: only the weak-hint minimum changes. Strong
++        // readback hints, synchronization, pending work and max limits stay intact.
++        static const uint32_t testMinimum = [] {
++          const char* value = std::getenv("L4D2_TEST_WEAK_HINT_CHUNKS");
++          return value && (value[0] == '4' || value[0] == '6' || value[0] == '8') && !value[1]
++            ? uint32_t(value[0] - '0') : 0u;
++        }();
+         // Aim for a higher number of chunks per submission with
+         // a weak hint in order to avoid submitting too often.
+-        if (chunkCount < 2 * m_minChunkCount)
++        if (chunkCount < (testMinimum ? testMinimum : 2 * m_minChunkCount))
+           return false;
+ 
+         // Actual heuristic is shared with synchronization commands

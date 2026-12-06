@@ -1,0 +1,15 @@
+mode=replay renderer=dxvk driver=turnip warmup=120 attempts_per_class=24
+REPLAY class=opaque reference_crc=8298cf11 replay_crc=8298cf11 different_bytes=0
+REPLAY class=skinned reference_crc=7b8fb587 replay_crc=7b8fb587 different_bytes=0
+REPLAY_MATCH opaque=1 skinned=1 renderer=dxvk driver=turnip
+PREVIEW class=opaque
+PREVIEW class=skinned
+PREVIEW class=opaque
+PREVIEW class=skinned
+PREVIEW class=opaque
+PREVIEW class=skinned
+PREVIEW class=opaque
+PREVIEW class=skinned
+PREVIEW class=opaque
+PREVIEW class=skinned
+REPLAY_COMPLETE passed=1 frames=38743

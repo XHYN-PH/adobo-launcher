@@ -1,0 +1,9 @@
+{
+  "reproduced": true,
+  "returncode": 1,
+  "cause": "Directory-listing realloc failure overwrites the old pointer with NULL; following memcpy dereferences NULL.",
+  "preexisting_v150": true,
+  "production_source_modified": false,
+  "phone_used": false,
+  "evidence": "directory-oom-repro.log"
+}

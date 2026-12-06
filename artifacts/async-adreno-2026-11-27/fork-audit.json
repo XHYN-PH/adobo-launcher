@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-27",
+  "selected_base": {
+    "name": "DXVK-GPLALL 2.6.9-1",
+    "commit": "e9a8af02fa6412a4cd30d7abb7cc8c99c3c228b4"
+  },
+  "audited": [
+    {
+      "repository": "isygold/panDXVK",
+      "branch": "main",
+      "commit": "a70b8fbc6024c4b33ab4dc2f0b6bd8a16bf877c0"
+    },
+    {
+      "repository": "doitsujin/dxvk",
+      "branch": "master",
+      "commit": "1011dd97474a1c8c2608f3466429e4df45b36b7c"
+    },
+    {
+      "repository": "hiyorin0x0/dxvk-gplasync-lowlatency",
+      "branch": "GPLALL-master-2.7.1",
+      "commit": "11ed50ac56fb2fdc6c8c8a34180725ceb2eba611"
+    }
+  ],
+  "legacy_async": "Disabled per direction; never enabled in retained profile",
+  "findings": [
+    "GPLALL already integrates GPLAsync and LowLatency; layering whole forks duplicates changes and can require newer Vulkan features.",
+    "panDXVK fast-link capability probing is useful; default LTO linking and stale render-pass fallback pipelines are unsuitable for preserving L4D2 character rendering.",
+    "Upstream GPL publishes correct-state base pipelines and optimizes off-thread. Our state-cache prewarm used full compilation under the instance mutex; local patch fixes this.",
+    "hiyorin0x0 makes the cross-thread pipeline flag atomic. Imported equivalent scoped fix; compilation writes the flag even with legacy async disabled.",
+    "Sarek and historical Sporif async target older Vulkan/DXVK compatibility; no drop-in base migration.",
+    "Low-latency pacing is not enabled: retain measured max-frame-latency path. Mobile timestamp width must be handled before any new pacer experiment."
+  ],
+  "sources": [
+    "https://github.com/Digger1955/dxvk-gplall/releases/tag/DXVK-GPLALL-2.6.9-1",
+    "https://github.com/isygold/panDXVK/blob/a70b8fbc6024c4b33ab4dc2f0b6bd8a16bf877c0/docs/async-notes.md",
+    "https://github.com/hiyorin0x0/dxvk-gplasync-lowlatency/blob/11ed50ac56fb2fdc6c8c8a34180725ceb2eba611/src/dxvk/dxvk_graphics.cpp",
+    "https://github.com/doitsujin/dxvk/blob/1011dd97474a1c8c2608f3466429e4df45b36b7c/src/dxvk/dxvk_graphics.cpp",
+    "https://github.com/icyllite/DXVK-Sarek",
+    "https://github.com/Sporif/dxvk-async"
+  ]
+}

@@ -1,0 +1,208 @@
+--- a/runtime/bink_video.cpp
++++ b/runtime/bink_video.cpp
+@@ -35,6 +35,7 @@
+     AVCodecContext *codec = nullptr;
+     SwrContext *resample = nullptr;
+     std::array<float, 6> speakers{};
++    std::vector<float> pcm;
+     int64_t end = 0;
+     ~AudioTrack() { swr_free(&resample); avcodec_free_context(&codec); }
+ };
+@@ -49,6 +50,7 @@
+     AVPacket *packet = nullptr;
+     FrameBuffers buffers{};
+     bool registered = false, clockStarted = false, failed = false;
++    uint32_t registeredBuffers = 0;
+     bool fullscreen = false;
+     uint64_t start = 0, lastWait = 0, audioNonzero = 0;
+     SDL_AudioStream *sound = nullptr;
+@@ -56,8 +58,20 @@
+     int64_t audioBase = 0;
+     std::vector<float> mix;
+     size_t mixOffset = 0;
++    uint64_t decodeNs = 0, decodeMaxNs = 0, copyNs = 0;
++    unsigned decodeCount = 0, overBudget = 0;
++
++    void reportDecode() {
++        if (!decodeCount) return;
++        LOG("Bink work: frames=%u decode_mean=%.3f decode_max=%.3f copy_mean=%.3f ms over_budget=%u",
++            decodeCount, decodeNs / (1e6 * decodeCount), decodeMaxNs / 1e6,
++            copyNs / (1e6 * decodeCount), overBudget);
++        decodeNs = decodeMaxNs = copyNs = 0;
++        decodeCount = overBudget = 0;
++    }
+ 
+     ~Movie() {
++        reportDecode();
+         if (fullscreen) { platform_movie_closed(); --fullscreenMovies; }
+         LOG("Bink close: frame=%u/%u decoded=%u audio_nonzero=%llu", current, total,
+             decoded, (unsigned long long)audioNonzero);
+@@ -86,7 +100,6 @@
+         }
+         if (!SDL_PutAudioStreamData(sound, mix.data() + mixOffset, (int)(samples * 2 * sizeof(float))))
+             LOG("Bink audio queue: %s", SDL_GetError());
+-        if (clockStarted) SDL_ResumeAudioStreamDevice(sound);
+         mixOffset += samples * 2;
+         audioBase += samples;
+         if (mixOffset >= mix.size()) {
+@@ -103,8 +116,8 @@
+         while (avcodec_receive_frame(track.codec, audioFrame) == 0) {
+             int capacity = swr_get_out_samples(track.resample, audioFrame->nb_samples);
+             if (capacity <= 0) { av_frame_unref(audioFrame); continue; }
+-            std::vector<float> pcm((size_t)capacity * track.channels);
+-            uint8_t *out = reinterpret_cast<uint8_t *>(pcm.data());
++            track.pcm.resize((size_t)capacity * track.channels);
++            uint8_t *out = reinterpret_cast<uint8_t *>(track.pcm.data());
+             int count = swr_convert(track.resample, &out, capacity,
+                 (const uint8_t **)audioFrame->extended_data, audioFrame->nb_samples);
+             int64_t position = audioFrame->pts == AV_NOPTS_VALUE ? track.end :
+@@ -121,7 +134,7 @@
+                 for (int i = 0; i < count; ++i) {
+                     int64_t at = position + i - audioBase;
+                     if (at < 0) continue;
+-                    const float *sample = pcm.data() + (size_t)i * track.channels;
++                    const float *sample = track.pcm.data() + (size_t)i * track.channels;
+                     float left, right;
+                     if (track.channels == 1) {
+                         float gain = track.speakers[2] * 0.7071068f + track.speakers[3] * 0.5f;
+@@ -143,6 +156,7 @@
+ 
+     bool decode() {
+         if (decoded == current) return true;
++        uint64_t begin = SDL_GetTicksNS();
+         while (av_read_frame(format, packet) >= 0) {
+             if (packet->stream_index == stream) {
+                 int result = avcodec_send_packet(video, packet);
+@@ -153,6 +167,11 @@
+                     return false;
+                 }
+                 decoded = current;
++                uint64_t elapsed = SDL_GetTicksNS() - begin;
++                decodeNs += elapsed;
++                decodeMaxNs = std::max(decodeMaxNs, elapsed);
++                ++decodeCount;
++                overBudget += elapsed > 1000000000ULL * rate.den / rate.num;
+                 return true;
+             }
+             for (auto &track : tracks)
+@@ -209,6 +228,12 @@
+                 memcpy(MEM + plane.buffer + (size_t)row * plane.pitch,
+                     frame->data[k] + (ptrdiff_t)row * frame->linesize[k], w);
+         }
++        // The engine's texture regenerators read FrameNum from the original
++        // registered BINKFRAMEBUFFERS, not our native copy. Publish the selected
++        // buffer after writing its planes; leaving the guest index at zero
++        // displays only every other decoded frame (12 FPS from a 24 FPS movie).
++        if (registeredBuffers)
++            M32(registeredBuffers + offsetof(FrameBuffers, current)) = buffers.current;
+     }
+ };
+ 
+@@ -225,8 +250,9 @@
+     AVCodecContext *context = avcodec_alloc_context3(codec);
+     if (!context) return nullptr;
+     if (stream->codecpar->codec_type == AVMEDIA_TYPE_VIDEO) {
+-        context->thread_count = 4;
+-        context->thread_type = FF_THREAD_SLICE | FF_THREAD_FRAME;
++        // FFmpeg's Bink decoder has neither frame nor slice threading. Avoid
++        // suggesting otherwise; its inter-frame predictor is decoded serially.
++        context->thread_count = 1;
+     }
+     if (avcodec_parameters_to_context(context, stream->codecpar) < 0 || avcodec_open2(context, codec, nullptr) < 0)
+         avcodec_free_context(&context);
+@@ -307,8 +333,12 @@
+ SHIM(BinkClose) { movies.erase(ARG(0)); RET(0, 1); }
+ SHIM(BinkDoFrame) {
+     Movie *m = get(ARG(0));
+-    if (!m || m->failed || !m->decode()) RET(1, 1);
++    if (!m || m->failed) RET(1, 1);
++    if (!m->decode()) RET(1, 1);
++    uint64_t decodedAt = SDL_GetTicksNS();
+     m->copyPlanes();
++    m->copyNs += SDL_GetTicksNS() - decodedAt;
++    if (m->decodeCount >= 240) m->reportDecode();
+     M32(m->guest + 16) = m->current;
+     if (m->current == 1 || m->current % 240 == 0)
+         LOG("Bink frame: %u/%u audio_nonzero=%llu", m->current, m->total, (unsigned long long)m->audioNonzero);
+@@ -338,10 +368,21 @@
+         m->start = now - offset;
+     }
+     m->lastWait = now;
++    if (m->fullscreen && now - m->start < offset && m->decoded != m->current) {
++        // Decode into the native frame during the fullscreen loop's waiting
++        // time. Waiting until the deadline to start variable-cost Bink work
++        // makes presentation inherit each frame's decode time. Guest planes
++        // are still published only by DoFrame, with no extra thread or queue.
++        if (!m->decode()) RET(0, 1);
++        now = SDL_GetPerformanceCounter();
++    }
+     if (now - m->start < offset) {
+         uint64_t diff = offset - (now - m->start);
+         uint64_t us = (diff * 1000000ULL) / frequency;
+-        if (us > 500) {
++        // The menu polls once per UI frame. Its readiness query must not sleep
++        // the whole game thread while the 24 FPS background is waiting. Only
++        // the dedicated fullscreen playback loop needs a polling yield.
++        if (m->fullscreen && us > 500) {
+             usleep(us > 2000 ? 1500 : 500);
+         }
+         RET(1, 1);
+@@ -354,7 +395,16 @@
+     uint64_t now = SDL_GetPerformanceCounter();
+     uint64_t frequency = SDL_GetPerformanceFrequency();
+     uint64_t frame_duration = frequency * m->rate.den / m->rate.num;
+-    uint64_t offset = (uint64_t)(m->current - 1) * frame_duration;
++    uint64_t offset = (uint64_t)(m->current - 1) * frequency * m->rate.den / m->rate.num;
++    if (m->lastWait && now - m->lastWait > frequency * 2) {
++        // Android can pause in the render/event pump after Wait returned.
++        // The engine then calls ShouldSkip repeatedly before polling Wait
++        // again. Rebase here too, or that loop drops the entire paused span
++        // while SDL audio resumes from its unchanged position.
++        m->start = now - offset;
++        m->lastWait = now;
++        RET(0, 1);
++    }
+     // Allow a 3-frame buffer before skipping to prevent micro-stutter
+     int skip = (now > m->start + offset + frame_duration * 3) ? 1 : 0;
+     RET(skip, 1);
+@@ -374,7 +424,11 @@
+     if (m && ARG(1)) {
+         FrameBuffers buffers;
+         memcpy(&buffers, GPTR(ARG(1)), sizeof(buffers));
+-        if (buffers.count >= 1 && buffers.count <= 2) { m->buffers = buffers; m->registered = true; }
++        if (buffers.count >= 1 && buffers.count <= 2) {
++            m->buffers = buffers;
++            m->registeredBuffers = ARG(1);
++            m->registered = true;
++        }
+     }
+     RET(0, 2);
+ }
+--- a/tools/build_media.py
++++ b/tools/build_media.py
+@@ -49,7 +49,11 @@
+                "--disable-everything", "--disable-autodetect", "--disable-programs",
+                "--disable-doc", "--disable-network", "--disable-avdevice",
+                "--disable-avfilter", "--disable-swscale", "--disable-shared",
+-               "--enable-static", "--enable-pic", "--enable-small",
++               # Bink is a software decoder. Size optimization (-Oz) leaves
++               # its bit reader and IDCT helpers out of line on ARM64, spending
++               # frame time on calls in the hottest loops. Keep the same minimal
++               # codec set, but compile it for playback speed.
++               "--enable-static", "--enable-pic", "--disable-small", "--optflags=-O3",
+                "--enable-avformat", "--enable-avcodec", "--enable-avutil",
+                "--enable-swresample", "--enable-demuxer=bink",
+                "--enable-decoder=bink,binkaudio_dct,binkaudio_rdft", "--enable-protocol=file"]
+--- a/android/app/build.gradle
++++ b/android/app/build.gradle
+@@ -13,8 +13,8 @@
+         applicationId "com.valvesoftware.l4d2"
+         minSdk 31 // Android 12+ required
+         targetSdk 34
+-        versionCode 86
+-        versionName "0.86.0-cache-scheduling"
++        versionCode 89
++        versionName "0.89.0-video-frame-delivery"
+ 
+         ndk {
+             abiFilters 'arm64-v8a'

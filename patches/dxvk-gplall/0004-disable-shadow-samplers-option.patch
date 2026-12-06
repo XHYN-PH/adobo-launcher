@@ -1,0 +1,85 @@
+diff --git a/src/d3d9/d3d9_options.cpp b/src/d3d9/d3d9_options.cpp
+index 273b245..e57659e 100644
+--- a/src/d3d9/d3d9_options.cpp
++++ b/src/d3d9/d3d9_options.cpp
+@@ -80,6 +80,7 @@ namespace dxvk {
+     this->countLosableResources         = config.getOption<bool>        ("d3d9.countLosableResources",         true);
+     this->reproducibleCommandStream     = config.getOption<bool>        ("d3d9.reproducibleCommandStream",     false);
+     this->extraFrontbuffer              = config.getOption<bool>        ("d3d9.extraFrontbuffer",              false);
++    this->enableShadowSamplers          = config.getOption<bool>        ("d3d9.enableShadowSamplers",          false);
+ 
+     // D3D8 options
+     this->drefScaling                   = config.getOption<int32_t>     ("d3d8.scaleDref",                     0);
+diff --git a/src/d3d9/d3d9_options.h b/src/d3d9/d3d9_options.h
+index cd13e47..d6337dd 100644
+--- a/src/d3d9/d3d9_options.h
++++ b/src/d3d9/d3d9_options.h
+@@ -184,6 +184,9 @@ namespace dxvk {
+ 
+     /// Add an extra front buffer to make GetFrontBufferData() work correctly when the swapchain only has a single buffer
+     bool extraFrontbuffer;
++
++    /// Enable shadow comparison samplers on 2D texture samplers
++    bool enableShadowSamplers;
+   };
+ 
+ }
+diff --git a/src/dxso/dxso_compiler.cpp b/src/dxso/dxso_compiler.cpp
+index 30db40d..f65f624 100644
+--- a/src/dxso/dxso_compiler.cpp
++++ b/src/dxso/dxso_compiler.cpp
+@@ -762,7 +762,7 @@ namespace dxvk {
+ 
+       DclSampler(idx, binding, samplerType, false, implicit);
+ 
+-      if (samplerType != SamplerTypeTexture3D) {
++      if (samplerType != SamplerTypeTexture3D && m_moduleInfo.options.enableShadowSamplers) {
+         // We could also be depth compared!
+         DclSampler(idx, binding, samplerType, true, implicit);
+       }
+@@ -779,7 +779,7 @@ namespace dxvk {
+ 
+         DclSampler(idx, binding, samplerType, false, implicit);
+ 
+-        if (samplerType != SamplerTypeTexture3D)
++        if (samplerType != SamplerTypeTexture3D && m_moduleInfo.options.enableShadowSamplers)
+           DclSampler(idx, binding, samplerType, true, implicit);
+       }
+     }
+@@ -3011,8 +3011,8 @@ void DxsoCompiler::emitControlFlowGenericLoop(
+       isNull = m_module.opINotEqual(m_module.defBoolType(), isNull, m_module.constu32(0));
+ 
+       // Only do the check for depth comp. samplers
+-      // if we aren't a 3D texture
+-      if (samplerType != SamplerTypeTexture3D) {
++      // if we aren't a 3D texture and shadow samplers are enabled
++      if (samplerType != SamplerTypeTexture3D && m_moduleInfo.options.enableShadowSamplers) {
+         uint32_t colorLabel  = m_module.allocateId();
+         uint32_t depthLabel  = m_module.allocateId();
+         uint32_t endLabel    = m_module.allocateId();
+diff --git a/src/dxso/dxso_options.cpp b/src/dxso/dxso_options.cpp
+index 3db743c..911ba67 100644
+--- a/src/dxso/dxso_options.cpp
++++ b/src/dxso/dxso_options.cpp
+@@ -27,6 +27,7 @@ namespace dxvk {
+     robustness2Supported = devFeatures.extRobustness2.robustBufferAccess2;
+ 
+     sincosEmulation     = options.sincosEmulation;
++    enableShadowSamplers = options.enableShadowSamplers;
+   }
+ 
+ }
+diff --git a/src/dxso/dxso_options.h b/src/dxso/dxso_options.h
+index b51fb74..a8a3e72 100644
+--- a/src/dxso/dxso_options.h
++++ b/src/dxso/dxso_options.h
+@@ -44,6 +44,9 @@ namespace dxvk {
+ 
+     /// Whether or not we need to use custom sincos
+     bool sincosEmulation = false;
++
++    /// Whether shadow comparison samplers should be declared/emitted for 2D samplers
++    bool enableShadowSamplers = false;
+   };
+ 
+ }

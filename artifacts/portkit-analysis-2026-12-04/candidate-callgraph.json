@@ -1,0 +1,117 @@
+{
+  "limits": "Source-only work-unit candidates seeded by low-resolution loading diagnostics; not established normal-resolution gameplay bottleneck ranking. Macro counts do not measure generated machine instructions or runtime cost.",
+  "functions": [
+    {
+      "label_is_provisional": true,
+      "label": "client_setup",
+      "path": "gen/client_16.c",
+      "function": "f_3072450",
+      "line": 1833,
+      "body_lines": 153,
+      "spill_macros": 14,
+      "reload_macros": 12,
+      "direct_calls": [
+        "f_2D011D0",
+        "f_306CD10",
+        "f_306E800",
+        "f_306F1E0",
+        "f_306FC10",
+        "f_30703F0",
+        "f_30D16E0",
+        "f_30D17E0",
+        "f_30DAAA0",
+        "f_31EAAE0",
+        "f_31EB2C0",
+        "f_31EB870"
+      ]
+    },
+    {
+      "label_is_provisional": true,
+      "label": "client_fields",
+      "path": "gen/client_22.c",
+      "function": "f_31EB320",
+      "line": 89509,
+      "body_lines": 277,
+      "spill_macros": 26,
+      "reload_macros": 24,
+      "direct_calls": [
+        "f_30D16F0",
+        "f_30D1D50",
+        "f_30D8B20",
+        "f_30D8DB0",
+        "f_30DBAA0",
+        "f_317EF10",
+        "f_31EAB50",
+        "f_31EABC0",
+        "f_31EAC50",
+        "f_31EACF0",
+        "f_31EAD70",
+        "f_31EADF0",
+        "f_31EAF60",
+        "f_31EB120",
+        "f_31EB320",
+        "f_31EB9D0",
+        "f_31EDC50",
+        "f_31EDC90"
+      ]
+    },
+    {
+      "label_is_provisional": true,
+      "label": "symbol_constructor",
+      "path": "gen/client_22.c",
+      "function": "f_31EB9D0",
+      "line": 90166,
+      "body_lines": 33,
+      "spill_macros": 4,
+      "reload_macros": 3,
+      "direct_calls": [
+        "f_30DAAA0"
+      ]
+    },
+    {
+      "label_is_provisional": true,
+      "label": "symbol_intern",
+      "path": "gen/client_17.c",
+      "function": "f_30DAAA0",
+      "line": 69510,
+      "body_lines": 210,
+      "spill_macros": 12,
+      "reload_macros": 10,
+      "direct_calls": [
+        "f_30D16E0",
+        "f_30D9000",
+        "f_30D9040",
+        "f_30D9990",
+        "f_30D9F90",
+        "f_30DA9D0",
+        "f_317EF10"
+      ]
+    },
+    {
+      "label_is_provisional": true,
+      "label": "symbol_tree",
+      "path": "gen/client_17.c",
+      "function": "f_30D9F90",
+      "line": 68348,
+      "body_lines": 107,
+      "spill_macros": 4,
+      "reload_macros": 2,
+      "direct_calls": [
+        "f_30D9A90"
+      ]
+    },
+    {
+      "label_is_provisional": true,
+      "label": "symbol_compare_native",
+      "path": "gen/client_17.c",
+      "function": "f_30D9A90",
+      "line": 67871,
+      "body_lines": 47,
+      "spill_macros": 0,
+      "reload_macros": 0,
+      "direct_calls": [
+        "f_30D17E0"
+      ]
+    }
+  ]
+}

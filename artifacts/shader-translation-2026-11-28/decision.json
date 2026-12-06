@@ -1,0 +1,37 @@
+{
+  "candidate": "vkd3d-shader 2.2",
+  "status": "provisional for M2C captured-draw native prototype",
+  "normal_game_renderer": "DXVK-GPLALL 2.6.9-1",
+  "apk_changed": false,
+  "renderer_promoted": false,
+  "summary": {
+    "dxso": {
+      "valid": 5,
+      "spirv_total_bytes": 146788,
+      "sum_warm_cpu_medians_us": 931.7495
+    },
+    "vkd3d-portable": {
+      "valid": 5,
+      "spirv_total_bytes": 95924,
+      "sum_warm_cpu_medians_us": 509.55
+    },
+    "vkd3d-strict": {
+      "valid": 5,
+      "spirv_total_bytes": 96184,
+      "sum_warm_cpu_medians_us": 508.413
+    }
+  },
+  "reasons": [
+    "Five actual SM2/SM3 shader inputs compile and validate in both profiles",
+    "Explicit VS/PS signature maps and separate descriptor sets pass all twelve static pair checks",
+    "Portable modules require only Shader capability for this limited corpus",
+    "Smaller generated SPIR-V and lower host translation API cost in this limited sample"
+  ],
+  "required_gates": [
+    "Native Vulkan pixel comparisons against the four saved DXVK references",
+    "Device capability checks for float-control profile; no silent denormal relaxation",
+    "D3D9 render-state, sampling, constant packing and vertex input correctness",
+    "BC/sRGB/null-resource handling and driver fallback",
+    "Native pipeline/device validation, lifecycle and measured device performance"
+  ]
+}

@@ -1,0 +1,602 @@
+{
+  "runs": [
+    {
+      "capture": "v149-work-baseline",
+      "frame": 871,
+      "interval_ms": 3037.112968,
+      "frame_work": {
+        "guest_alloc": {
+          "end_ns": 233518551095763,
+          "frame": 871,
+          "tid": 5144,
+          "kind": "guest_alloc",
+          "calls": 16570,
+          "total_ns": 5551141,
+          "value": 299941312,
+          "dropped_frames": 0
+        },
+        "file_archive_small": {
+          "end_ns": 233518551095763,
+          "frame": 871,
+          "tid": 5144,
+          "kind": "file_archive_small",
+          "calls": 3825,
+          "total_ns": 21735805,
+          "value": 9312227,
+          "dropped_frames": 0
+        },
+        "file_archive_bulk": {
+          "end_ns": 233518551095763,
+          "frame": 871,
+          "tid": 5144,
+          "kind": "file_archive_bulk",
+          "calls": 2174,
+          "total_ns": 163816498,
+          "value": 317946502,
+          "dropped_frames": 0
+        },
+        "file_other_small": {
+          "end_ns": 233518551095763,
+          "frame": 871,
+          "tid": 5144,
+          "kind": "file_other_small",
+          "calls": 467,
+          "total_ns": 1609597,
+          "value": 405892,
+          "dropped_frames": 0
+        },
+        "file_other_bulk": {
+          "end_ns": 233518551095763,
+          "frame": 871,
+          "tid": 5144,
+          "kind": "file_other_bulk",
+          "calls": 9,
+          "total_ns": 461874,
+          "value": 1280256,
+          "dropped_frames": 0
+        },
+        "file_path": {
+          "end_ns": 233518551095763,
+          "frame": 871,
+          "tid": 5144,
+          "kind": "file_path",
+          "calls": 4604,
+          "total_ns": 175187600,
+          "value": 262,
+          "dropped_frames": 0
+        },
+        "va_alloc": {
+          "end_ns": 233518551095763,
+          "frame": 871,
+          "tid": 5144,
+          "kind": "va_alloc",
+          "calls": 711,
+          "total_ns": 145044542,
+          "value": 79301961,
+          "dropped_frames": 0
+        },
+        "model_normal": {
+          "end_ns": 233518551095763,
+          "frame": 871,
+          "tid": 5144,
+          "kind": "model_normal",
+          "calls": 1208098,
+          "total_ns": 141847791,
+          "value": 1208098,
+          "dropped_frames": 0
+        },
+        "model_vertex": {
+          "end_ns": 233518551095763,
+          "frame": 871,
+          "tid": 5144,
+          "kind": "model_vertex",
+          "calls": 1208098,
+          "total_ns": 515030014,
+          "value": 1208098,
+          "dropped_frames": 0
+        },
+        "path_hit": {
+          "end_ns": 233518551095763,
+          "frame": 871,
+          "tid": 5144,
+          "kind": "path_hit",
+          "calls": 2956,
+          "total_ns": 0,
+          "value": 2956,
+          "dropped_frames": 0
+        },
+        "path_miss": {
+          "end_ns": 233518551095763,
+          "frame": 871,
+          "tid": 5144,
+          "kind": "path_miss",
+          "calls": 1634,
+          "total_ns": 0,
+          "value": 1634,
+          "dropped_frames": 0
+        },
+        "path_replace": {
+          "end_ns": 233518551095763,
+          "frame": 871,
+          "tid": 5144,
+          "kind": "path_replace",
+          "calls": 354,
+          "total_ns": 0,
+          "value": 354,
+          "dropped_frames": 0
+        },
+        "dir_lookup": {
+          "end_ns": 233518551095763,
+          "frame": 871,
+          "tid": 5144,
+          "kind": "dir_lookup",
+          "calls": 3098,
+          "total_ns": 15901430,
+          "value": 155836,
+          "dropped_frames": 0
+        }
+      },
+      "summary_drops_at_frame": 0,
+      "summary_max_drops": 0,
+      "battery_celsius": {
+        "before": 33.8,
+        "after": 33.6
+      }
+    },
+    {
+      "capture": "v150-work",
+      "frame": 911,
+      "interval_ms": 3122.890208,
+      "frame_work": {
+        "guest_alloc": {
+          "end_ns": 235097592999067,
+          "frame": 911,
+          "tid": 8014,
+          "kind": "guest_alloc",
+          "calls": 16529,
+          "total_ns": 5881765,
+          "value": 299940656,
+          "dropped_frames": 1
+        },
+        "file_archive_small": {
+          "end_ns": 235097592999067,
+          "frame": 911,
+          "tid": 8014,
+          "kind": "file_archive_small",
+          "calls": 3825,
+          "total_ns": 26834593,
+          "value": 9312227,
+          "dropped_frames": 1
+        },
+        "file_archive_bulk": {
+          "end_ns": 235097592999067,
+          "frame": 911,
+          "tid": 8014,
+          "kind": "file_archive_bulk",
+          "calls": 2174,
+          "total_ns": 171482851,
+          "value": 317946502,
+          "dropped_frames": 1
+        },
+        "file_other_small": {
+          "end_ns": 235097592999067,
+          "frame": 911,
+          "tid": 8014,
+          "kind": "file_other_small",
+          "calls": 467,
+          "total_ns": 1538652,
+          "value": 405892,
+          "dropped_frames": 1
+        },
+        "file_other_bulk": {
+          "end_ns": 235097592999067,
+          "frame": 911,
+          "tid": 8014,
+          "kind": "file_other_bulk",
+          "calls": 9,
+          "total_ns": 356458,
+          "value": 1280256,
+          "dropped_frames": 1
+        },
+        "file_path": {
+          "end_ns": 235097592999067,
+          "frame": 911,
+          "tid": 8014,
+          "kind": "file_path",
+          "calls": 4604,
+          "total_ns": 88682146,
+          "value": 262,
+          "dropped_frames": 1
+        },
+        "va_alloc": {
+          "end_ns": 235097592999067,
+          "frame": 911,
+          "tid": 8014,
+          "kind": "va_alloc",
+          "calls": 702,
+          "total_ns": 1120065,
+          "value": 624735,
+          "dropped_frames": 1
+        },
+        "model_normal": {
+          "end_ns": 235097592999067,
+          "frame": 911,
+          "tid": 8014,
+          "kind": "model_normal",
+          "calls": 1208098,
+          "total_ns": 125669200,
+          "value": 1208098,
+          "dropped_frames": 1
+        },
+        "model_vertex": {
+          "end_ns": 235097592999067,
+          "frame": 911,
+          "tid": 8014,
+          "kind": "model_vertex",
+          "calls": 1208098,
+          "total_ns": 519364027,
+          "value": 1208098,
+          "dropped_frames": 1
+        },
+        "path_hit": {
+          "end_ns": 235097592999067,
+          "frame": 911,
+          "tid": 8014,
+          "kind": "path_hit",
+          "calls": 2956,
+          "total_ns": 0,
+          "value": 2956,
+          "dropped_frames": 1
+        },
+        "path_miss": {
+          "end_ns": 235097592999067,
+          "frame": 911,
+          "tid": 8014,
+          "kind": "path_miss",
+          "calls": 1634,
+          "total_ns": 0,
+          "value": 1634,
+          "dropped_frames": 1
+        },
+        "path_replace": {
+          "end_ns": 235097592999067,
+          "frame": 911,
+          "tid": 8014,
+          "kind": "path_replace",
+          "calls": 354,
+          "total_ns": 0,
+          "value": 354,
+          "dropped_frames": 1
+        },
+        "dir_lookup": {
+          "end_ns": 235097592999067,
+          "frame": 911,
+          "tid": 8014,
+          "kind": "dir_lookup",
+          "calls": 1142,
+          "total_ns": 7251981,
+          "value": 47876,
+          "dropped_frames": 1
+        },
+        "parent_hit": {
+          "end_ns": 235097592999067,
+          "frame": 911,
+          "tid": 8014,
+          "kind": "parent_hit",
+          "calls": 1956,
+          "total_ns": 0,
+          "value": 1956,
+          "dropped_frames": 1
+        }
+      },
+      "summary_drops_at_frame": 1,
+      "summary_max_drops": 1,
+      "battery_celsius": {
+        "before": 34.5,
+        "after": 34.5
+      }
+    },
+    {
+      "capture": "v149-work-repeat",
+      "frame": 899,
+      "interval_ms": 3476.3538,
+      "frame_work": {
+        "guest_alloc": {
+          "end_ns": 235411031184832,
+          "frame": 899,
+          "tid": 9905,
+          "kind": "guest_alloc",
+          "calls": 16534,
+          "total_ns": 5714672,
+          "value": 299940736,
+          "dropped_frames": 0
+        },
+        "file_archive_small": {
+          "end_ns": 235411031184832,
+          "frame": 899,
+          "tid": 9905,
+          "kind": "file_archive_small",
+          "calls": 3825,
+          "total_ns": 21151629,
+          "value": 9312227,
+          "dropped_frames": 0
+        },
+        "file_archive_bulk": {
+          "end_ns": 235411031184832,
+          "frame": 899,
+          "tid": 9905,
+          "kind": "file_archive_bulk",
+          "calls": 2174,
+          "total_ns": 158309002,
+          "value": 317946502,
+          "dropped_frames": 0
+        },
+        "file_other_small": {
+          "end_ns": 235411031184832,
+          "frame": 899,
+          "tid": 9905,
+          "kind": "file_other_small",
+          "calls": 467,
+          "total_ns": 1966421,
+          "value": 405892,
+          "dropped_frames": 0
+        },
+        "file_other_bulk": {
+          "end_ns": 235411031184832,
+          "frame": 899,
+          "tid": 9905,
+          "kind": "file_other_bulk",
+          "calls": 9,
+          "total_ns": 711562,
+          "value": 1280256,
+          "dropped_frames": 0
+        },
+        "file_path": {
+          "end_ns": 235411031184832,
+          "frame": 899,
+          "tid": 9905,
+          "kind": "file_path",
+          "calls": 4604,
+          "total_ns": 206332398,
+          "value": 262,
+          "dropped_frames": 0
+        },
+        "va_alloc": {
+          "end_ns": 235411031184832,
+          "frame": 899,
+          "tid": 9905,
+          "kind": "va_alloc",
+          "calls": 702,
+          "total_ns": 162911509,
+          "value": 79350790,
+          "dropped_frames": 0
+        },
+        "model_normal": {
+          "end_ns": 235411031184832,
+          "frame": 899,
+          "tid": 9905,
+          "kind": "model_normal",
+          "calls": 1208098,
+          "total_ns": 156145859,
+          "value": 1208098,
+          "dropped_frames": 0
+        },
+        "model_vertex": {
+          "end_ns": 235411031184832,
+          "frame": 899,
+          "tid": 9905,
+          "kind": "model_vertex",
+          "calls": 1208098,
+          "total_ns": 570090395,
+          "value": 1208098,
+          "dropped_frames": 0
+        },
+        "path_hit": {
+          "end_ns": 235411031184832,
+          "frame": 899,
+          "tid": 9905,
+          "kind": "path_hit",
+          "calls": 2956,
+          "total_ns": 0,
+          "value": 2956,
+          "dropped_frames": 0
+        },
+        "path_miss": {
+          "end_ns": 235411031184832,
+          "frame": 899,
+          "tid": 9905,
+          "kind": "path_miss",
+          "calls": 1634,
+          "total_ns": 0,
+          "value": 1634,
+          "dropped_frames": 0
+        },
+        "path_replace": {
+          "end_ns": 235411031184832,
+          "frame": 899,
+          "tid": 9905,
+          "kind": "path_replace",
+          "calls": 354,
+          "total_ns": 0,
+          "value": 354,
+          "dropped_frames": 0
+        },
+        "dir_lookup": {
+          "end_ns": 235411031184832,
+          "frame": 899,
+          "tid": 9905,
+          "kind": "dir_lookup",
+          "calls": 3098,
+          "total_ns": 18519132,
+          "value": 157538,
+          "dropped_frames": 0
+        }
+      },
+      "summary_drops_at_frame": 0,
+      "summary_max_drops": 0,
+      "battery_celsius": {
+        "before": 34.3,
+        "after": 34.2
+      }
+    },
+    {
+      "capture": "v150-work-repeat",
+      "frame": 890,
+      "interval_ms": 3127.025519,
+      "frame_work": {
+        "guest_alloc": {
+          "end_ns": 235587508604765,
+          "frame": 890,
+          "tid": 11653,
+          "kind": "guest_alloc",
+          "calls": 16583,
+          "total_ns": 5954945,
+          "value": 299941520,
+          "dropped_frames": 0
+        },
+        "file_archive_small": {
+          "end_ns": 235587508604765,
+          "frame": 890,
+          "tid": 11653,
+          "kind": "file_archive_small",
+          "calls": 3825,
+          "total_ns": 23187968,
+          "value": 9312227,
+          "dropped_frames": 0
+        },
+        "file_archive_bulk": {
+          "end_ns": 235587508604765,
+          "frame": 890,
+          "tid": 11653,
+          "kind": "file_archive_bulk",
+          "calls": 2174,
+          "total_ns": 143391995,
+          "value": 317946502,
+          "dropped_frames": 0
+        },
+        "file_other_small": {
+          "end_ns": 235587508604765,
+          "frame": 890,
+          "tid": 11653,
+          "kind": "file_other_small",
+          "calls": 467,
+          "total_ns": 1827189,
+          "value": 405892,
+          "dropped_frames": 0
+        },
+        "file_other_bulk": {
+          "end_ns": 235587508604765,
+          "frame": 890,
+          "tid": 11653,
+          "kind": "file_other_bulk",
+          "calls": 9,
+          "total_ns": 653386,
+          "value": 1280256,
+          "dropped_frames": 0
+        },
+        "file_path": {
+          "end_ns": 235587508604765,
+          "frame": 890,
+          "tid": 11653,
+          "kind": "file_path",
+          "calls": 4604,
+          "total_ns": 101872601,
+          "value": 262,
+          "dropped_frames": 0
+        },
+        "va_alloc": {
+          "end_ns": 235587508604765,
+          "frame": 890,
+          "tid": 11653,
+          "kind": "va_alloc",
+          "calls": 704,
+          "total_ns": 1217198,
+          "value": 639406,
+          "dropped_frames": 0
+        },
+        "model_normal": {
+          "end_ns": 235587508604765,
+          "frame": 890,
+          "tid": 11653,
+          "kind": "model_normal",
+          "calls": 1208098,
+          "total_ns": 129604839,
+          "value": 1208098,
+          "dropped_frames": 0
+        },
+        "model_vertex": {
+          "end_ns": 235587508604765,
+          "frame": 890,
+          "tid": 11653,
+          "kind": "model_vertex",
+          "calls": 1208098,
+          "total_ns": 511733203,
+          "value": 1208098,
+          "dropped_frames": 0
+        },
+        "path_hit": {
+          "end_ns": 235587508604765,
+          "frame": 890,
+          "tid": 11653,
+          "kind": "path_hit",
+          "calls": 2956,
+          "total_ns": 0,
+          "value": 2956,
+          "dropped_frames": 0
+        },
+        "path_miss": {
+          "end_ns": 235587508604765,
+          "frame": 890,
+          "tid": 11653,
+          "kind": "path_miss",
+          "calls": 1634,
+          "total_ns": 0,
+          "value": 1634,
+          "dropped_frames": 0
+        },
+        "path_replace": {
+          "end_ns": 235587508604765,
+          "frame": 890,
+          "tid": 11653,
+          "kind": "path_replace",
+          "calls": 354,
+          "total_ns": 0,
+          "value": 354,
+          "dropped_frames": 0
+        },
+        "dir_lookup": {
+          "end_ns": 235587508604765,
+          "frame": 890,
+          "tid": 11653,
+          "kind": "dir_lookup",
+          "calls": 1142,
+          "total_ns": 8115293,
+          "value": 47876,
+          "dropped_frames": 0
+        },
+        "parent_hit": {
+          "end_ns": 235587508604765,
+          "frame": 890,
+          "tid": 11653,
+          "kind": "parent_hit",
+          "calls": 1956,
+          "total_ns": 0,
+          "value": 1956,
+          "dropped_frames": 0
+        }
+      },
+      "summary_drops_at_frame": 0,
+      "summary_max_drops": 0,
+      "battery_celsius": {
+        "before": 34.3,
+        "after": 34.3
+      }
+    }
+  ],
+  "limitations": [
+    "Two captures per version on one Adreno750 phone, sequential, instrumented, uncontrolled clocks/temperature and I/O caching.",
+    "Model normal is nested within model_vertex; do not sum timings.",
+    "Late first-map resource work is not sustained-combat or general FPS acceptance.",
+    "The bounded nonblocking summary queue reports drops; selected frames are individually correlated by frame/tid/end_ns."
+  ]
+}

@@ -1,0 +1,174 @@
+[
+  {
+    "file": "scripts/gralloc_ubwc_detect.py",
+    "targets": [
+      "android"
+    ],
+    "summary": "Detect UBWC gralloc buffers without the legacy gmsm header newer Qualcomm gralloc no longer writes"
+  },
+  {
+    "file": "scripts/fix_a8xx_dev_info.py",
+    "targets": [
+      "android",
+      "linux"
+    ],
+    "summary": "Per-GPU disable_gmem property with a sysmem fallback for parts with broken GMEM"
+  },
+  {
+    "file": "scripts/apply_a8xx_gpus.py",
+    "targets": [
+      "android",
+      "linux"
+    ],
+    "summary": "A810 / A829 / A845 / A850 KGSL chip IDs, A810 / A829 disable_gmem, plus the A825 entry"
+  },
+  {
+    "file": "scripts/apply_a8xx_cat4_rpt.py",
+    "targets": [
+      "android",
+      "linux"
+    ],
+    "summary": "No category-4 repeat on A845 / A850, whose repeated SFU results otherwise turn DXVK and Unity 2D output grayscale (by misakayuuki)"
+  },
+  {
+    "file": "scripts/apply_a7xx_gen1_quirks.py",
+    "targets": [
+      "android",
+      "linux"
+    ],
+    "summary": "Disable early preamble and scalar predicates on A720 / A725 / A730"
+  },
+  {
+    "file": "scripts/add_aimapper_gralloc.py",
+    "targets": [
+      "android"
+    ],
+    "summary": "IMapper5 stable-C gralloc backend loaded as an SP-HAL (by Leb-Sun)"
+  },
+  {
+    "file": "scripts/add_ubwc_swapchain_usage.py",
+    "targets": [
+      "android"
+    ],
+    "summary": "Request UBWC-compressed swapchain buffers through the AHB usage answer (by Leb-Sun)"
+  },
+  {
+    "file": "scripts/a8xx_resolve_cr_cntl.py",
+    "targets": [
+      "android",
+      "linux"
+    ],
+    "summary": "A8XX preamble sets RB_RESOLVE_CR_CNTL to 1 as the proprietary driver does (Vauzi-17/710)"
+  },
+  {
+    "file": "scripts/a8xx_sp_hysteresis.py",
+    "targets": [
+      "android",
+      "linux"
+    ],
+    "summary": "A8XX preamble sets the VS and PS shader-processor hysteresis the proprietary driver uses (Vauzi-17/710)"
+  },
+  {
+    "file": "scripts/a8xx_lrz_color_mask.py",
+    "targets": [
+      "android",
+      "linux"
+    ],
+    "summary": "A8XX blend state emits GRAS_LRZ_COLOR_COMP_MASK from the per-MRT write masks (Vauzi-17/710)"
+  },
+  {
+    "file": "scripts/autotune_bandwidth.py",
+    "targets": [
+      "android",
+      "linux"
+    ],
+    "summary": "GMEM autotuner bandwidth multiplier 11 -> 10"
+  },
+  {
+    "file": "scripts/android_ndk_compat.py",
+    "targets": [
+      "android"
+    ],
+    "summary": "Android stub and warning adjustments for the NDK clang cross build"
+  },
+  {
+    "file": "scripts/linux_kgsl_wsi.py",
+    "targets": [
+      "linux"
+    ],
+    "summary": "KGSL dma-buf feedback device numbers"
+  },
+  {
+    "file": "linux/0001-tu-mesh-shader-emulation.patch",
+    "targets": [
+      "linux"
+    ],
+    "summary": "VK_EXT_mesh_shader emulated with compute"
+  },
+  {
+    "file": "linux/0002-ir3-half-wave-subgroups.patch",
+    "targets": [
+      "linux"
+    ],
+    "summary": "Required subgroup size of half a wave on A8XX"
+  },
+  {
+    "file": "linux/0003-ir3-a8xx-cube-direction-sanitize.patch",
+    "targets": [
+      "linux"
+    ],
+    "summary": "Sanitize cube map sampling directions on A8XX"
+  },
+  {
+    "file": "linux/0004-tu-a8xx-bindless-invalidate.patch",
+    "targets": [
+      "linux"
+    ],
+    "summary": "Invalidate bindless descriptors through the A8XX registers"
+  },
+  {
+    "file": "linux/0005-tu-kgsl-a8xx-ib-virtual-alias.patch",
+    "targets": [
+      "linux"
+    ],
+    "summary": "Fetch A8XX command streams through a KGSL virtual BO alias"
+  },
+  {
+    "file": "lrz/0001-tu-a8xx-lrz-reset-cntl-after-flush.patch",
+    "targets": [
+      "android",
+      "linux"
+    ],
+    "summary": "Reset the LRZ controls after the end-of-pass LRZ flush on A8XX, as freedreno does, so a large fast-cleared LRZ buffer no longer hangs the GPU"
+  },
+  {
+    "file": "linux/0006-ir3-shuffle-broadcast.patch",
+    "targets": [
+      "linux"
+    ],
+    "summary": "Lower subgroupShuffle with a uniform index to a broadcast and serve equal source indices together, instead of a loop over every relative offset"
+  },
+  {
+    "file": "nir/0001-nir-lower-explicit-io-keep-32bit-offset-wrap.patch",
+    "targets": [
+      "android",
+      "linux"
+    ],
+    "summary": "Keep the 32-bit wrap of SSBO byte offsets when NIR pre-shifts array strides, so vkd3d-proton's UE5 Nanite hardware-raster cluster stores are no longer dropped (by K11MCH1)"
+  },
+  {
+    "file": "tu/0001-tu-flush-before-suspended-render-pass-chain.patch",
+    "targets": [
+      "android",
+      "linux"
+    ],
+    "summary": "Emit the pending cache flushes where a suspended dynamic render pass chain starts, so indirect draws in vkd3d-proton render passes split across command buffers no longer read their arguments before the compute pass writes them (UE5 Nanite and virtual shadow maps, by K11MCH1)"
+  },
+  {
+    "file": "scripts/linux_gralloc_exports.py",
+    "targets": [
+      "linux"
+    ],
+    "summary": "Back exported compressed and linear colour images with display buffers from the DroidDeck compositor when its allocator socket is present, so their frames can go on a display layer without a copy"
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "returncode": 0,
+  "executed_all_with_resource_roundtrip": true,
+  "numeric_pass": true,
+  "bound": 2,
+  "sanitizers": "ASan/UBSan, uninstrumented driver",
+  "sanitizer_clean": true,
+  "gpu_validation_layer": false,
+  "video_driver": "offscreen",
+  "icd": "/usr/share/vulkan/icd.d/intel_icd.json",
+  "baseline": "artifacts/native-menu-draws-2026-11-29/host-gpu/final-source/result.json",
+  "baseline_outputs_match": true,
+  "rows": [
+    {
+      "fixture": "artifacts/native-menu-draws-2026-11-29/system-capture/native_menu_20261129_b/menu-001.l4draw",
+      "max_error": 1,
+      "different_bytes": 3770,
+      "coverage": 41530,
+      "rgba_fnv": "f0595fb2c5aaae95",
+      "pixel_pass": true,
+      "sha256": "0277737991016242b7a45572d02e372b1d1500227183233d2c36ecae9ec26d62",
+      "baseline_output_match": true
+    }
+  ],
+  "sources": {
+    "runtime/renderers/native_vulkan/context.cpp": "09275b2bcf2e9dbb670cfae47a43c11039f6e98727af42d5f10675ef11ac8b6d",
+    "runtime/renderers/native_vulkan/fixture_present.cpp": "4836bc3531c92e1f9d1c38ee466a79ae206448f0af40f5e34f9696e83af1ca59",
+    "runtime/renderers/native_vulkan/texture_resources.cpp": "67163fb2677eddba1dc9c78f42a91ea196e0eedc122630bd37ad76974efa3bf2",
+    "runtime/renderers/native_vulkan/ui_state.cpp": "9039039c32995d1c5430e5ce3173e0f2c84f1139e292e1c868ca629ceaf1ebc8",
+    "runtime/renderers/native_vulkan/device_state.cpp": "2347b0ef4e79fdc063c2739da3d0021136593e257da181d43059e2eebc1ba247",
+    "runtime/renderers/native_vulkan/object_resources.cpp": "803a0e96a89fd7c9544c5a4f8722d2b318bee4831127e68dd7b776e2c73dec7b",
+    "runtime/renderers/native_vulkan/buffer_upload.cpp": "c360b938c7d469c04381e02e82f84963a0e36364c73e1828d36f031492bfd6d7",
+    "runtime/renderers/native_vulkan/object_resources.h": "db0914581a83b3a5a5e53acc715af99dea1827216ecfed536216bc5a5bb82a5f",
+    "runtime/renderers/native_vulkan/device_state.h": "b81d7e861e0f3f633d29950e0d639aadd7603c1953c26b00c85ad1added45488",
+    "runtime/renderers/native_vulkan/fixture.cpp": "31a2731c017cc630d63139d85170e5188d5136f8e898426fad2ca26f19b4bafd",
+    "runtime/renderers/native_vulkan/fixture_data.h": "359ba55afe0e84700566b81485d48a4b646115d46806bd2de1c747f16633f6ac",
+    "runtime/renderers/native_vulkan/fixture_pipeline.h": "856bfd270f192c8045be42e652debd21d315adb67e6dad48676480b27bba9c4a",
+    "tools/tests/native_object_fixture.h": "0be9d65ae98305f902c823e4b80330bfed080912270efd95ae6205948c3adc45",
+    "tools/tests/native_object_gpu_test.py": "660e6740c51019d1074505bc1d889daa5fc32ce2ad90d64d9b68c25c18cde604",
+    "tools/tests/native_fixture_gpu_test.cpp": "435e1cc863aa1e3478fdfc2349bd21fbc96d4a091b4b9977ece96dc278118c0d",
+    "tools/tests/d3d9_test_device.py": "6a261506229f94b84cc8d8970e312aa3c277212e7223190e76c2488a8d84c4ce",
+    "runtime/draw_fixture.h": "e0a98a4bda473cb0e56cefb2b920cbb0c79ade0a391a2d8d0db3192f5f9da908",
+    "runtime/d3d9_bcemu.cpp": "a45e9100e72f810e371e7b3b9f041b98467f820742c74c5d6f69e602185f7287",
+    "runtime/renderers/native_vulkan/buffer_upload.h": "ac39b2111f46ab3d992de7fd21c9c1921e4c557e28615a29f3476549a271dbde"
+  },
+  "resident_buffers": false
+}

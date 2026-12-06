@@ -1,0 +1,77 @@
+Cmdline: /system/bin/simpleperf record --app com.valvesoftware.l4d2 --add-meta-info app_type=debuggable --in-app --tracepoint-events /data/local/tmp/tracepoint_events --out-fd 3 --stop-signal-fd 4 -e cpu-cycles:u -f 500 -g --duration 20
+Arch: arm64
+Event: cpu-cycles:u (type 0, config 0)
+Samples: 13303
+Event count: 50035297538
+
+Children  Self   Symbol
+99.09%    0.00%  __pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)
+99.09%    0.00%  __start_thread
+79.73%    0.03%  bool art::interpreter::DoCall<false>(art::ArtMethod*, art::Thread*, art::ShadowFrame&, art::Instruction const*, unsigned short, bool, art::JValue*)
+79.73%    0.03%  artQuickToInterpreterBridge
+79.73%    0.01%  art::interpreter::Execute(art::Thread*, art::CodeItemDataAccessor const&, art::ShadowFrame&, art::JValue, bool, bool) (.__uniq.112435418011751916792819755956732575238.llvm.10287617511623236656)
+79.73%    0.00%  art_quick_invoke_static_stub
+79.73%    0.00%  void art::interpreter::ExecuteSwitchImplCpp<false>(art::interpreter::SwitchImplContext*)
+79.73%    0.00%  ExecuteSwitchImplAsm
+79.73%    0.00%  art_quick_generic_jni_trampoline
+79.73%    0.00%  art_quick_invoke_stub
+79.73%    0.00%  art_quick_to_interpreter_bridge
+79.19%    0.02%  f_13FFA50
+79.19%    0.00%  Java_org_libsdl_app_SDLActivity_nativeRunMain
+79.19%    0.00%  SDL_main
+79.19%    0.00%  art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)
+79.19%    0.00%  art::Thread::CreateCallback(void*)
+79.19%    0.00%  f_13FFB80
+79.19%    0.00%  f_14005D0
+79.19%    0.00%  f_14011A0
+79.19%    0.00%  f_1434040
+79.19%    0.00%  f_4010B0
+79.19%    0.00%  f_401841
+79.19%    0.00%  f_E05510
+79.19%    0.00%  f_E08E30
+79.19%    0.00%  java.lang.Thread.run
+79.19%    0.00%  org.libsdl.app.SDLActivity.main
+79.19%    0.00%  org.libsdl.app.SDLMain.run
+79.14%    0.02%  f_1401500
+79.08%    0.00%  f_13A08F0
+79.08%    0.00%  f_13A0A70
+79.06%    0.01%  f_13A0810
+79.05%    0.01%  f_1391160
+79.05%    0.02%  f_1390670
+63.99%    0.01%  f_138E500
+63.94%    0.02%  f_12D35B0
+46.71%    0.00%  f_1316320
+46.60%    0.01%  f_2DA8BF0
+46.59%    0.02%  f_2EBB820
+44.83%    0.04%  f_2ED6D80
+33.45%    0.00%  f_2EC9DA0
+28.10%    0.02%  f_2ED1CA0
+27.25%    0.00%  f_2ED0F80
+27.22%    0.00%  f_2ED4A40
+25.85%    0.01%  f_2ED3520
+19.24%    0.07%  f_2ED23A0
+15.17%    0.01%  f_125EA20
+15.16%    0.00%  f_2DB1C70
+15.03%    0.02%  f_2DB1870
+14.72%    0.11%  f_1D24D00
+14.01%    0.03%  f_2D2BCE0
+13.85%    0.01%  f_2D30150
+13.67%    0.13%  f_1B04AB0
+13.44%    0.49%  f_1B3E840
+12.88%    0.02%  f_2D2FD60
+12.85%    0.03%  f_12E0600
+12.28%    0.00%  libdxvk_d3d9.so[+1c7094]
+12.11%    0.00%  f_2ECA2E0
+11.84%    0.00%  f_2DA9170
+11.79%    0.04%  f_1E4AAC0
+11.24%    0.02%  f_216A150
+11.14%    0.00%  f_2163080
+10.91%    0.02%  f_2F58570
+10.85%    0.01%  f_2D4D8C0
+10.80%    0.02%  f_2110B40
+10.78%    0.01%  f_2110AB0
+10.77%    0.01%  f_2F23360
+10.74%    0.00%  f_2D64000
+10.58%    0.04%  f_21108F0
+10.46%    0.10%  f_1D09D10
+10.39%    0.06%  f_2F5FE90

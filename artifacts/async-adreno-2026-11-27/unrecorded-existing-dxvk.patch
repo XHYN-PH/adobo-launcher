@@ -1,0 +1,127 @@
+--- a/src/dxvk/dxvk_cmdlist.h
++++ b/src/dxvk/dxvk_cmdlist.h
+@@ -574,9 +574,14 @@
+       const VkDeviceSize*           pOffsets,
+       const VkDeviceSize*           pSizes,
+       const VkDeviceSize*           pStrides) {
+-      m_vkd->vkCmdBindVertexBuffers2(getCmdBuffer(),
+-        firstBinding, bindingCount, pBuffers, pOffsets,
+-        pSizes, pStrides);
++      if (pStrides && m_vkd->vkCmdBindVertexBuffers2) {
++        m_vkd->vkCmdBindVertexBuffers2(getCmdBuffer(),
++          firstBinding, bindingCount, pBuffers, pOffsets,
++          pSizes, pStrides);
++      } else {
++        m_vkd->vkCmdBindVertexBuffers(getCmdBuffer(),
++          firstBinding, bindingCount, pBuffers, pOffsets);
++      }
+     }
+     
+     void cmdLaunchCuKernel(VkCuLaunchInfoNVX launchInfo) {
+--- a/src/dxvk/dxvk_context.cpp
++++ b/src/dxvk/dxvk_context.cpp
+@@ -6676,7 +6676,7 @@
+ 
+             m_cmd->track(slice.buffer(), DxvkAccess::Read);
+           } else {
+-            descriptorInfo.buffer.buffer = VK_NULL_HANDLE;
++            descriptorInfo.buffer.buffer = m_common->dummyResources().bufferHandle();
+             descriptorInfo.buffer.offset = 0;
+             descriptorInfo.buffer.range = VK_WHOLE_SIZE;
+           }
+@@ -6842,7 +6842,7 @@
+ 
+                 m_cmd->track(res.bufferView->buffer(), DxvkAccess::Read);
+               } else {
+-                descriptorInfo.buffer.buffer = VK_NULL_HANDLE;
++                descriptorInfo.buffer.buffer = m_common->dummyResources().bufferHandle();
+                 descriptorInfo.buffer.offset = 0;
+                 descriptorInfo.buffer.range = VK_WHOLE_SIZE;
+               }
+@@ -6862,7 +6862,7 @@
+                 m_cmd->track(res.bufferView->buffer(), (binding.getAccess() & vk::AccessWriteMask)
+                   ? DxvkAccess::Write : DxvkAccess::Read);
+               } else {
+-                descriptorInfo.buffer.buffer = VK_NULL_HANDLE;
++                descriptorInfo.buffer.buffer = m_common->dummyResources().bufferHandle();
+                 descriptorInfo.buffer.offset = 0;
+                 descriptorInfo.buffer.range = VK_WHOLE_SIZE;
+               }
+@@ -7256,9 +7256,9 @@
+ 
+         m_cmd->track(m_state.vi.vertexBuffers[binding].buffer(), DxvkAccess::Read);
+       } else {
+-        buffers[i] = VK_NULL_HANDLE;
++        buffers[i] = m_common->dummyResources().bufferHandle();
+         offsets[i] = 0;
+-        lengths[i] = 0;
++        lengths[i] = MaxUniformBufferSize;
+         strides[i] = 0;
+       }
+     }
+--- a/src/dxvk/dxvk_presenter.cpp
++++ b/src/dxvk/dxvk_presenter.cpp
+@@ -106,15 +106,14 @@
+         sync.acquire, VK_NULL_HANDLE, &m_imageIndex);
+     }
+ 
+-    // This is a normal occurence, but may be useful for
+-    // debugging purposes in case WSI goes wrong somehow.
+-    if (m_acquireStatus != VK_SUCCESS && m_swapchain)
+-      Logger::info(str::format("Presenter: Got ", m_acquireStatus, ", recreating swapchain"));
+-
+     // If the swap chain is out of date, recreate it and retry. It
+     // is possible that we do not get a new swap chain here, e.g.
+-    // because the window is minimized.
+-    if (m_acquireStatus != VK_SUCCESS || !m_swapchain) {
++    // because the window is minimized. Note: VK_SUBOPTIMAL_KHR is
++    // still usable and shouldn't trigger an endless recreate loop on Android.
++    if (m_acquireStatus < 0 || m_acquireStatus == VK_ERROR_OUT_OF_DATE_KHR || !m_swapchain) {
++      if (m_swapchain)
++        Logger::info(str::format("Presenter: Got ", m_acquireStatus, ", recreating swapchain"));
++
+       VkResult vr = recreateSwapChain();
+ 
+       if (vr == VK_NOT_READY && hasSwapchain)
+@@ -246,7 +245,7 @@
+ 
+     // On a successful present, acquire the next image early to hide
+     // potential delays from the application thread.
+-    if (status == VK_SUCCESS) {
++    if (status == VK_SUCCESS || status == VK_SUBOPTIMAL_KHR) {
+       PresenterSync& nextSync = m_semaphores.at(m_frameIndex);
+ 
+       // If fence reuse fails, leave acquisition to the application thread
+@@ -258,11 +257,9 @@
+       }
+     }
+ 
+-    // Recreate the swapchain on the next acquire, even if we get suboptimal.
+-    // There is no guarantee that suboptimal state is returned by both functions.
+     std::lock_guard lock(m_surfaceMutex);
+ 
+-    if (status != VK_SUCCESS) {
++    if (status < 0 || status == VK_ERROR_OUT_OF_DATE_KHR) {
+       Logger::info(str::format("Presenter: Got ", status, ", recreating swapchain"));
+ 
+       m_dirtySwapchain = true;
+--- a/src/util/util_singleton.h
++++ b/src/util/util_singleton.h
+@@ -20,8 +20,15 @@
+   Rc<T> acquire(Args... constantArgs) {
+     std::lock_guard lock(m_mutex);
+ 
+-    if (!(m_useCount++))
+-      m_object = new T(constantArgs...);
++    if (!(m_useCount++)) {
++      try {
++        m_object = new T(constantArgs...);
++      } catch (...) {
++        m_useCount--;
++        m_object = nullptr;
++        throw;
++      }
++    }
+ 
+     return m_object;
+   }

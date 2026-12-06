@@ -1,0 +1,245 @@
+NgfxD3D11CreateDevice
+ngfx: view of a texture without a GPU image (format %u)
+ngfx: self-test depth read (format %d, layout %d): Load = %g %g %g %g, SampleLevel = %g %g %g %g (expect 0.5)
+ngfx: deferred context created (recorded, replayed on the immediate context)
+ngfx: command stream thread started
+ngfx: watched texture %p (%ux%u f%u) CopyResource from %p | frame %llu deferred %d producer %d
+shaderClipDistance
+ngfx: completion thread: vkWaitForFences: %s
+ngfx: descriptor set layout (%zu bindings) failed
+ngfx: %s shader %016llx created (not supported: draws using it are skipped)
+ngfx: readback of an HDR target stored as B10G11R11 skipped
+ngfx: pre-rotation could not be set up: the compositor turns the frames
+ngfx: BUG: %s on a deferred pass command buffer (dropped)
+DXBC file size invalid: Got 
+ngfx: clip distances %s, null descriptors %s%s
+ngfx: pipeline cache %s: %zu KB loaded
+ngfx: colour-coded pixel shaders, hash bits %d-%d (color_ps)
+/failed_vs_%016llx.spv
+ngfx: frame %llu dumped (%u passes)
+ngfx: completion thread: vkWaitSemaphores: %s
+ngfx: descriptor set allocation failed
+ngfx: HDR targets %s
+/ps_%016llx%s.spv
+ngfx: link ps %016llx vs %016llx
+ngfx: test switch ngfx_pipe_sync (every pipeline built at its draw)
+ngfx: CreateQuery type %d
+ngfx: Present from thread %llu
+ngfx:   per frame pass ends: %s | %.0f passes merged into the open one, %.0f barriers moved in front of passes
+ (pixel position, dxbc-spirv as SPIR-V 1.0)
+ngfx: no memory for a %llu KB buffer slice
+ngfx: UAV dimension %d not supported
+ngfx: input layout: instance step rate %u not supported
+ngfx: pixel shader %016llx overridden (%zu words)
+ngfx:   per frame ms: draw prep %.2f (descriptors %.2f, pipelines %.2f), map %.2f, update %.2f (game thread buffers %.2f), GPU wait %.2f | %.0f descriptor sets written, %.0f reused (%.0f patched, %zu cached), %.0f pipeline binds
+ngfx: models reduced: %u (latest %u -> %u triangles)
+ngfx: validation requested but VK_LAYER_KHRONOS_validation is not installed
+ngfx: D24S8 textures use %s
+ngfx: 3D render targets are not supported yet
+ngfx: pipeline list: %u pipelines compiled in the background (%.1f s since the first was queued)
+ngfx: no depth-stencil format reads back correctly in shaders
+ngfx: texture %ux%u format %u, %u mips dumped to %s
+ngfx: watched texture %p (%ux%u f%u) UpdateSubresource sub %u box %d (%u,%u)-(%u,%u) pitch %u | frame %llu deferred %d producer %d
+ngfx: presenter: vkQueueSubmit failed: %s
+d3d10: native renderer (ngfx), DXGI factory %08x
+Failed to read DXBC header.
+ngfx: compute pipeline %016llx failed: %s
+ngfx: PS %016llx: dual-source blending not emulated (outputs not handled)
+ngfx: graphics pipeline (VS %016llx, PS %016llx) failed: %s (%d) - %zu vertex bindings, %zu attributes, topology %u, %u colour targets, depth %d
+ngfx: D24S8 textures use D32_SFLOAT_S8_UINT (d24_as_d32)
+ngfx: ID3D11Device::QueryInterface %08lx-%04x-%04x: not supported
+ngfx: nested D3D11/DXGI call during Vulkan start-up refused
+ngfx:   per frame ms: acquire %.2f, queue present %.2f | command stream: worker busy %.2f, idle %.2f, present slot wait %.2f | game thread syncs %.1f (%.2f ms)
+ngfx: the queue cannot present to this window
+ngfx: PS %016llx: float16 output clamp (mask %x)
+/failed_ps_%016llx.spv
+ngfx: descriptor set cache: %zu pools, %zu sets
+ngfx: D3D11 device created (native Vulkan renderer)
+ngfx: surface creation failed
+ngfx: GPU did not finish batch %llu in 5 s
+ngfx: dummy images failed
+ngfx: vkCreateImageView(format %d, type %d) failed: %s
+ngfx: shader %016llx: conversion failed
+ngfx: vertex attribute %s%u: format %d cannot be read by vertex fetch (skipped)
+ngfx: force_spv10 - shaders emitted as SPIR-V 1.0 (forced, keeping self-test variant %d)
+ngfx: BC upload without CPU data skipped
+ngfx: test switch %s
+ngfx: %u pipelines (%s)
+ngfx: slow pipeline %.1f ms (VS %016llx, PS %016llx)
+ngfx: shaders %s from now on (the self-test draw is right that way)
+ngfx: dump %s: wait %.1f ms, read %.1f ms, write %.1f ms
+ngfx: readback of a BC texture stored decoded skipped
+ngfx: present blocked %.0f ms (frame %llu)
+ngfx:   reduced models: large draws skipped:%s
+ngfx: vkQueueSubmit failed: %s
+ngfx: texture format %u is not supported
+ngfx: self-test draw %s: SV_Position read as (%g, %g) - wrong
+ngfx: presenter: presenter thread busy 3 s (stage %d)
+ngfx: converted texture cache: %llu textures, %llu MB (%s)
+ngfx: batch completion: %s (driver %s %s)
+ngfx: watched texture %p (%ux%u f%u) CopySubresourceRegion sub %u at (%u,%u) from %p sub %u box %d | frame %llu deferred %d producer %d
+ngfx: GetData query type %d
+hitch: render frame %llu took %.0f ms | worker busy %.1f, present slot wait %.1f, game syncs %.1f | draw prep %.1f (pipelines %.1f), updates %.1f, maps %.1f, GPU wait %.1f | %u draws, %u copies | textures on the render thread: %.1f ms converting (%llu blocks), %.1f ms cache reads, %.1f ms waiting | background conversion %.1f ms | shaders translated %u, pipelines built at draw %u, waited %u | GPU memory allocations %llu (%.1f ms)
+ngfx:   per frame calls: %.0f descriptor binds, %.0f vertex buffer binds, %.0f index buffer binds, %.0f pipeline binds, %.0f push constants, %.0f dynamic state updates | buffer updates %.0f (%.0f partial, %.0f in place, %.0f from the arena, %.0f KB copied) | %.0f redundant state calls dropped
+ngfx: Vulkan library loaded
+ngfx: Vulkan 1.3 required
+ngfx: pipeline cache saved (%zu KB, %u new pipelines)
+ngfx: vkCreateBufferView(format %d, %llu bytes) failed
+ngfx: input layout for vs bytecode %016llx:%s
+ngfx: D24S8 depth reads are broken on this GPU: D24S8 textures use D32_SFLOAT_S8_UINT
+ngfx: draws from thread %llu (frame %llu)
+%s/ps_%016llx.spv
+ngfx:   presenter thread: %llu frames presented since the last report, %llu generated
+ngfx: BC textures converted on the CPU (no BC formats on this GPU): BC1/2/3/7 -> %s%s, BC4 -> R8, BC5 -> RG8, BC6H -> RGBA16F
+ngfx: memory reclaimed for a %llu KB allocation (try %d)
+ngfx: shaderDrawParameters %d, multiDrawIndirect %d, drawIndirectFirstInstance %d
+ngfx: UAV %ux%u dxgi %d (vk %d): storage image %s
+ngfx: acquire failed: %s
+ngfx: present failed: %s
+/slow_%s_%016llx.spv
+ngfx: memory: %llu MB device-local, %llu MB of it host-visible%s
+ngfx: shader store off (shader_store_off)
+ngfx: presenter: acquire: %s - the swap chain is made again
+ngfx: parallel pass recording %s
+ngfx: no graphics+compute queue
+ngfx: dummy buffer memory failed
+ngfx: view type %d made for a type-%d view (shader declaration)
+ngfx: DSV dimension %d not supported
+ngfx: shader %016llx: %u OpBitFieldInsert lowered
+ngfx: watched texture %p (%ux%u f%u) Unmap sub %u | frame %llu deferred %d producer %d
+ngfx: %s
+ngfx: models %s
+ngfx: %ux%u HDR target stored as B10G11R11
+ngfx: render target view of a buffer is not supported
+shaders: %u loaded, %u translated
+ngfx: compute shader %016llx overridden (%zu words)
+ngfx: clip-only pixel shader failed
+ngfx: buffer readback copy %u bytes from a buffer of %u (usage %d, bind %x, cpu %x, host %d, GPU-written %d)
+ngfx: vkCreateSwapchainKHR %ux%u failed: %s
+ngfx:   BC textures from the cache: %llu (%.1f MB in %.0f ms; not in the background: %llu in %.0f ms)
+Invalid DXBC magic: '
+ngfx: BC conversion of large textures %s
+ngfx: shader store: %zu records (%s)
+ngfx: clip distance in a block: not emulated
+ngfx: depth buffer copy draws made as image copies (%ux%u)
+ngfx: loading Vulkan
+ngfx: shader %016llx: not DXBC
+/override_cs_%016llx.spv
+ngfx: trivial ps %016llx
+ngfx: dual-source blending %s
+ngfx: skip_ps: %zu pixel shaders left out
+ngfx: %d pass recorder threads started (render passes recorded in parallel)
+ngfx: vkAllocateMemory(%llu MB dedicated): %s
+ngfx: diagnosis switch ngfx_diag %d
+ngfx: HDR targets in RGBA16F (test switch)
+ngfx: link ps %016llx: from the store (%zu bytes)
+ngfx: link ps %016llx: rebuilt for the VS
+/linked_ps_%016llx.spv
+ngfx: trivial pixel shaders where (hash & %llx) %s %llx (triv_ps)
+ngfx: acquire: %s - swap chain recreated
+ngfx: frame %llu: %.1f fps | per frame: %u draws (%u skipped, %u cut by GRAPHICS), %u dispatches, %u passes (%u clears as load ops, %u clear cmds), %u copies, %u barriers, %u extra submits | %ux%u -> %ux%u
+ngfx: memory: %s
+ngfx: ResizeBuffers %ux%u format %u
+ngfx: render pass creation failed (%u colour, depth %d)
+Failed to read DXBC chunk offset.
+ngfx: vkCreateInstance (%u extensions, %u layers)
+ngfx: shader %016llx: %s
+/override_ps_%016llx.spv
+ngfx: vertex attribute %s%u: location %u used twice (skipped)
+ngfx: sync from nfsmw+%lx (%.2f ms)
+%s/%s%u.dxbc
+D3D10CompileShader(%s, %s, %u bytes): precompiled
+ngfx: out of GPU memory: %llu KB (use %d, type %u) | %s
+ngfx: no Vulkan library
+ngfx: CreateDXGIFactory
+ngfx:   reduced models: %u ready, %u being made, %u kept full | per frame %.0fk -> %.0fk triangles in reduced draws
+ngfx: display transform %d (supported %x): %s
+ngfx: swap chain %ux%u, %u images, format %d, present mode %d%s
+ (pixel position, dxbc-spirv)
+ngfx: %s, Vulkan %u.%u.%u, driver %08x
+ngfx: copy between a BC texture stored decoded and another format skipped
+ngfx: presenter: present failed: %s
+D3D10CompileShader(%s, %s, %u bytes): unknown source, no HLSL compiler on the phone:
+  missing for the native renderer: %s
+ngfx:   %s
+GPU check: %s: DXVK %s, native renderer %s
+ngfx: SRV dimension %d not supported
+ngfx: Map staging texture %ux%u fmt %u sub %u type %d flags %x (gpuWrite %llu, completed %llu)
+ngfx: BC textures native
+ngfx:   parallel recording: %u passes, %u chunks (%u recorded by the worker itself), %.1f ms of recording in all
+ngfx: graphics pipeline library %u (fast linking %u, independent interpolation decoration %u)
+ngfx: vkCreateImage(%ux%ux%u, format %d (dxgi %u), %u mips, %u layers, usage %x) failed: %s
+ngfx: Mali, no self-test variant right: shaders emitted as SPIR-V 1.0 (<data>/spv10_off turns this off)
+ngfx: frame copy images failed: the back buffer is shown directly
+ngfx: vkWaitSemaphores: %s
+ngfx: dummy buffer failed
+ngfx: link ps %016llx: compatible (widened %d, module %s)
+ngfx: self-test mode %d format %d: pixel (40,16) = %g %g %g %g, pixel (0,0) = %g %g %g %g
+ngfx: Dispatch(%u, %u, %u) skipped
+ngfx: Map staging buffer %u bytes type %d flags %x
+ngfx: occlusion query: %u segments, %llu samples
+ngfx: RTV dimension %d not supported
+ngfx: pipeline list: %zu shipped, %zu recorded on this device (%zu distinct), %u compile threads
+ngfx: test switch ngfx_split %d
+ngfx:   BC textures converted: %llu blocks (%llu direct to ASTC), %.1f MB -> %.1f MB in %.0f ms; not in the background: %llu blocks in %.0f ms
+ngfx: converted texture cache off (test switch)
+ngfx: no VK_EXT_robustness2: empty descriptor slots get dummy resources
+ngfx: dev_features %d
+ngfx: device ready (queue family %u, custom border colors %d, f32 denorm flush %d preserve %d, nan preserve %d)
+ngfx: dummy resources for empty descriptor slots ready
+ngfx: depth format %d: attachment %d sampled %d linear %d compare %d
+ngfx: pixel shader input widening off (widen_off)
+ngfx: CreateBuffer(%u bytes, bind %x, usage %d) failed
+ngfx: swap chain for %ux%u, format %u, %u buffers
+ngfx: %zu render passes
+ (pixel position, dxbc-spirv VS + FS)
+ngfx: vkAllocateMemory(block %zu, type %u): %s
+ngfx: %s failed: %s (%d)
+ngfx: instance created
+ngfx: no Vulkan device
+/vs_%016llx.spv
+ngfx: HDAO compute shader: the version without shared memory (Mali)
+ngfx: test switch ngfx_hitch (long render frames logged)
+native: renderer path on (<data>/native_on)
+ngfx: no memory type for bits %x use %d
+ngfx: vkCreateDescriptorPool failed
+ngfx: no shader variant draws the self-test right: the screen may stay black on this GPU
+ngfx: test switch ngfx_resend %d
+ (pixel position, dxbc-spirv VS + glslang FS)
+ngfx: dynamicRendering %u synchronization2 %u timelineSemaphore %u hostQueryReset %u - required
+ngfx: PS %016llx: %u texture reads clamped to the float16 range
+ngfx: shader rewrite %d (spv_fix)
+ngfx: %u shaders compiled, %.1f ms average
+ngfx: capturing frame %llu to %s
+ngfx: framebuffer creation failed (%ux%u, %u views)
+ngfx:   waits for background texture conversions: %llu (%.0f ms)
+DXBC
+Microsoft (R) HLSL Shader Compiler 10.1
+DXBC
+Microsoft (R) HLSL Shader Compiler 10.1
+DXBC
+Microsoft (R) HLSL Shader Compiler 10.1
+DXBC:
+Microsoft (R) HLSL Shader Compiler 10.1
+DXBC
+Microsoft (R) HLSL Shader Compiler 10.1
+DXBC
+Microsoft (R) HLSL Shader Compiler 10.1
+DXBC
+Microsoft (R) HLSL Shader Compiler 10.1
+DXBC
+Microsoft (R) HLSL Shader Compiler 10.1
+DXBC
+Microsoft (R) HLSL Shader Compiler 10.1
+DXBC
+Microsoft (R) HLSL Shader Compiler 10.1
+DXBC
+Microsoft (R) HLSL Shader Compiler 10.1
+NSt6__ndk120__shared_ptr_emplaceINS_5arrayIN8dxbc_spv2ir10OpMetadataELm4096EEENS_9allocatorIS5_EEEE
+NSt6__ndk120__shared_ptr_emplaceINS_5arrayIN8dxbc_spv2ir14DominanceGraph8NodeInfoELm4096EEENS_9allocatorIS6_EEEE
+NSt6__ndk120__shared_ptr_emplaceINS_5arrayIN8dxbc_spv2ir18DivergenceAnalysis8NodeInfoELm4096EEENS_9allocatorIS6_EEEE
+NSt6__ndk120__shared_ptr_emplaceINS_5arrayIN8dxbc_spv2ir6SsaDefELm4096EEENS_9allocatorIS5_EEEE
+NSt6__ndk120__shared_ptr_emplaceINS_5arrayIN8dxbc_spv2ir15SsaExitPhiStateELm4096EEENS_9allocatorIS5_EEEE
+N8dxbc_spv5spirv15ResourceMappingE
+N8dxbc_spv5spirv20BasicResourceMappingE
+N8dxbc_spv4util6LoggerE

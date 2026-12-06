@@ -1,0 +1,31 @@
+{
+  "full_intro_stream_checksums_match": true,
+  "streams": [
+    "stream=0 frames=4175 hash=b1270b1bbc06a233",
+    "stream=1 frames=4353 hash=f6b3e3cf54259c5f",
+    "stream=2 frames=4353 hash=be2194dce456895f",
+    "stream=3 frames=4353 hash=f01a73509693bf9e",
+    "stream=4 frames=4353 hash=fc3e47e2093e741a"
+  ],
+  "isolated_720_frames_prime_core_7_abba": {
+    "before": [
+      6.159,
+      6.124
+    ],
+    "after": [
+      5.173,
+      5.21
+    ]
+  },
+  "mean_decode_reduction_percent": 15.468533745827573,
+  "scope": "Software decode timing only; checksum work excluded. Does not measure GPU or whole-app FPS.",
+  "discarded_timing_files": [
+    "decode-before-intro-full.txt",
+    "decode-after-intro-full.txt",
+    "decode-before-menu-05.txt",
+    "decode-after-menu-05.txt",
+    "decode-before-prime-720.txt",
+    "decode-after-prime-720.txt"
+  ],
+  "discard_reason": "Concurrent standalone decoder runs overlapped. Full-stream hashes remain valid; timings not used."
+}

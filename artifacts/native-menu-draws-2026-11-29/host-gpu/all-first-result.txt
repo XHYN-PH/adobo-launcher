@@ -1,0 +1,23 @@
+NATIVE_DEVICE driver=host-system GPU=Intel(R) Iris(R) Xe Graphics (TGL GT2) api=1.4 profile=portable-any-denorm validation=off
+NATIVE_REFERENCE samplerAnisotropy=4 BC_feature=1 anisotropy_feature=1
+NATIVE_TEXTURE id=4 format=50 VkFormat=9 BC=none
+NATIVE_TEXTURE id=5 format=50 VkFormat=9 BC=none
+NATIVE_TEXTURE id=6 format=50 VkFormat=9 BC=none
+NATIVE_TEARDOWN created=51 destroyed=51 live=0 allocations=15 draws=1 completed=1
+FIXTURE file=artifacts/native-menu-draws-2026-11-29/turnip-capture/native_menu_20261129_a/menu-000.l4draw max_error=1 bound=2 different=24495 coverage=1149680 live=0 hash=6f07b4ad1352352c
+NATIVE_DEVICE driver=host-system GPU=Intel(R) Iris(R) Xe Graphics (TGL GT2) api=1.4 profile=portable-any-denorm validation=off
+NATIVE_REFERENCE samplerAnisotropy=4 BC_feature=1 anisotropy_feature=1
+NATIVE_TEXTURE id=4 format=894720068 VkFormat=138 BC=native
+NATIVE_TEARDOWN created=43 destroyed=43 live=0 allocations=13 draws=1 completed=1
+FIXTURE file=artifacts/native-menu-draws-2026-11-29/turnip-capture/native_menu_20261129_a/menu-001.l4draw max_error=1 bound=2 different=3372 coverage=41530 live=0 hash=f0595fb2c5aaae95
+NATIVE_DEVICE driver=host-system GPU=Intel(R) Iris(R) Xe Graphics (TGL GT2) api=1.4 profile=portable-any-denorm validation=off
+NATIVE_REFERENCE samplerAnisotropy=4 BC_feature=1 anisotropy_feature=1
+NATIVE_TEXTURE id=4 format=827611204 VkFormat=134 BC=native
+NATIVE_TEARDOWN created=43 destroyed=43 live=0 allocations=13 draws=1 completed=1
+FIXTURE file=artifacts/native-menu-draws-2026-11-29/turnip-capture/native_menu_20261129_a/menu-002.l4draw max_error=2 bound=2 different=23816 coverage=52326 live=0 hash=a83451a69d707a23
+NATIVE_DEVICE driver=host-system GPU=Intel(R) Iris(R) Xe Graphics (TGL GT2) api=1.4 profile=portable-any-denorm validation=off
+NATIVE_REFERENCE samplerAnisotropy=4 BC_feature=1 anisotropy_feature=1
+NATIVE_TEXTURE id=4 format=894720068 VkFormat=138 BC=native
+NATIVE_TEARDOWN created=43 destroyed=43 live=0 allocations=13 draws=1 completed=1
+FIXTURE file=artifacts/native-menu-draws-2026-11-29/turnip-capture/native_menu_20261129_a/menu-003.l4draw max_error=4 bound=2 different=11001 coverage=25814 live=0 hash=22407515bf136542
+fixture-gpu: tools/tests/native_fixture_gpu_test.cpp:91: int main(int, char **): Assertion `maximum <= 2 && coverage >= 64' failed.

@@ -1,0 +1,15 @@
+mode=replay renderer=dxvk driver=system warmup=120 attempts_per_class=24
+REPLAY class=opaque reference_crc=3e9a6a6f replay_crc=3e9a6a6f different_bytes=0
+REPLAY class=skinned reference_crc=f66b7952 replay_crc=f66b7952 different_bytes=0
+REPLAY_MATCH opaque=1 skinned=1 renderer=dxvk driver=system
+PREVIEW class=opaque
+PREVIEW class=skinned
+PREVIEW class=opaque
+PREVIEW class=skinned
+PREVIEW class=opaque
+PREVIEW class=skinned
+PREVIEW class=opaque
+PREVIEW class=skinned
+PREVIEW class=opaque
+PREVIEW class=skinned
+REPLAY_COMPLETE passed=1 frames=23471

@@ -1,0 +1,1309 @@
+--- before/PROJECT_HANDOFF.md
++++ PROJECT_HANDOFF.md
+@@ -3,6 +3,67 @@
+ This is the continuation record for another developer or coding agent opening
+ this checkout. Read it with the current files; it is a dated snapshot, not proof
+ that a later contributor or device has not changed state.
++
++## Current checkpoint — CPU/model, file/path and allocation v150, December 3
++
++The owner continued findings 1–3 before performance items 11–15.
++[CPU_IO_ALLOC.md](docs/CPU_IO_ALLOC.md) owns changes, measurements, tests and
++limits. **These three targeted changes are implemented and bounded checks pass;
++the long CPU pause remains. Items 11–15 remain paused.** Native Vulkan work and
++experimental settings UI remain held. DXVK-GPLALL 2.6.9-1 stays default, async off.
++
++Installed/stopped/restored **v150 / 0.150.0-cpu-io-alloc**,
++`com.xhyn.adobo.launcher`. Signed APK:
++`artifacts/cpu-io-alloc-2026-12-03/Adobo-v150-cpu-io-alloc-arm64.apk`.
++SHA256 `2e52ab191b75a64c5db5e859fdf867ff54406bfd8395764f319bd9428318eb64`;
++main BuildID `a3a849f78deef86a8822546994d943f812cdaf90`. Build/signing/CRC/alignment
++pass; all 13 DSOs retain >=16 KiB LOAD alignment, only main changes from v148.
++No renderer/driver/SDL Java rebuild or source regeneration ran. Preserve all
++other-party input/HUD/LAN work. Diagnostic v149 APK and compressed matching
++v149/v150 debug ELFs are retained in the same artifact.
++
++Retained: guarded finite normal packing at the measured caller, sorted VA search
++view preserving primary region order/exact addresses/free/commit/zeroing, and
++bounded generation-tagged immutable missing-parent caching. Physical Android
++regression exposed old global directory invalidation leaving stale case listings
++at equal mtimes: clear listings before advancing the generation, and invalidate
++newly-created parents. Mutable files bypass caching; positive/negative cache
++publication checks the captured generation. Original `gen/studiorender_01.c` and
++`tools/cache_lifted_xmm.py` are unchanged, including exceptional-state fallback.
++
++600,000 full CPU/XMM/stack/output normal cases and 180,000 exact allocator
++operations plus actual filesystem tests pass host ASan/UBSan and physical ARM64;
++strict-order host, existing 435,006 hot-path cases, path-generation races and
++40,000-event writer regressions pass. New opt-in `stall_frame_totals.csv` retains
++below-threshold presenting-thread work. Model-normal timing is nested within
++model-vertex timing: do not sum them. Tracing/sampling remain off normally.
++
++Two instrumented captures per version identify the same 1,208,098-vertex burst:
++v149 VA probes79.3M /145–163ms versus v1500.62–0.64M /1.12–1.22ms;
++path175–206ms versus89–102ms, with1,956 parent hits per interval. Normal helper
++142–156ms versus126–130ms; whole model time does not reliably improve.
++**Whole late intervals v1493037/3476ms versus v1503123/3127ms still do not show a
++reliable whole-pause/FPS gain.** Preserve both repetitions, raw sampling overruns
++and the first v150 summary-drop count. This is first-map resource/intro work on
++one phone, with uncontrolled clocks/temperature/I/O caches, not combat acceptance.
++
++Stock and DD-Turnip both pass direct startup/demo/map, visible menu/video, live
++SGSR/FSR/CAS/Off, and six-second Home/resume with the same PID. Screenshots were
++inspected. All30 map CVars/12 DXVK options match; menu26 match/four deferred;
++GPL0 stock/GPL1 DD. Bounded Adreno750 only: no full-game, sustained combat,
++physical Mali or 16KiB-page acceptance. All **21 restoration checks pass**:
++original preferences/config/driver marker/logging/four private files restored;
++one owned cache, demo and CFG removed; production caches preserved. Exact
++**72-off add-on list** and installed APK SHA match; game stopped. Unbaselined
++diagnostics retained. Recheck phone/source state before another experiment.
++
++Keep the source-revalidated PGO manifest
++`artifacts/hitch-startup-fix-2026-12-03/training-revalidated/manifest.json`, SHA256
++`eef209eab5dd7ac0b51467fa42f07794748bce16f0b149714fdac06afd95426f`, plus
++`--native-vulkan-probe`. No changed studiorender shard is among the24 trained
++units; original profile/order/manifest bytes remain unchanged. Do not weaken
++validation. Next work requires fresh attribution of the remaining pause, ideally
++with reduced/off diagnostics. Do not start11–15 without continuation.
+ 
+ ## Storage cleanup — December 3
+ 
+@@ -28,7 +89,7 @@
+ audit's pending-approval status is historical, superseded by its approved-scope
+ and execution records. Only this handoff documentation changes after verification.
+ 
+-## Current checkpoint — v148 startup fix and CPU follow-up, December 3
++## Previous checkpoint — v148 startup fix and CPU follow-up, December 3
+ 
+ The owner resumed the pending phone work. [HITCH_STARTUP_FIX.md](docs/HITCH_STARTUP_FIX.md)
+ records the implementation, tests, raw evidence and limits. **The startup crash
+--- before/android/app/build.gradle
++++ android/app/build.gradle
+@@ -13,8 +13,8 @@
+         applicationId "com.xhyn.adobo.launcher"
+         minSdk 31 // Android 12+ required
+         targetSdk 34
+-        versionCode 148
+-        versionName "0.148.0-hitch-fixes"
++        versionCode 150
++        versionName "0.150.0-cpu-io-alloc"
+ 
+         ndk {
+             abiFilters 'arm64-v8a'
+--- before/docs/BUILD_GUIDE.md
++++ docs/BUILD_GUIDE.md
+@@ -2,23 +2,26 @@
+ 
+ ## Current verified build — December 3
+ 
+-[CPU/startup follow-up](HITCH_STARTUP_FIX.md) records installed/stopped **v148**.
+-Host/ARM64, stock/DD startup/menu/live-filter/resume/settings and restoration
+-checks pass. The long CPU pause remains open; no reliable FPS gain is claimed. Use the source-revalidated PGO
+-manifest for the changed client unit; original profile/order bytes are retained:
++[CPU/model, path and allocation follow-up](CPU_IO_ALLOC.md) records installed,
++stopped and restored **v150 / 0.150.0-cpu-io-alloc**. Host/ARM64 correctness,
++stock/DD startup/menu/live-filter/resume/settings and restoration checks pass.
++VA scanning and path costs fall, but the roughly 3.1-second late first-map pause
++remains; no reliable FPS or whole-pause gain is claimed. Use the source-revalidated
++PGO manifest; original profile/order bytes are retained:
+ 
+ ```bash
+ python3 tools/build_android.py \
+   --cpu-profile artifacts/hitch-startup-fix-2026-12-03/training-revalidated/manifest.json \
+   --native-vulkan-probe \
+-  --output artifacts/hitch-startup-fix-2026-12-03/Adobo-v148-hitch-fixes-arm64.apk \
+-  --log-dir artifacts/hitch-startup-fix-2026-12-03/build-v148
++  --output artifacts/cpu-io-alloc-2026-12-03/Adobo-v150-cpu-io-alloc-arm64.apk \
++  --log-dir artifacts/cpu-io-alloc-2026-12-03/build-v150
+ ```
+ 
+ The original November 26 manifest now correctly rejects the changed client17
+ fingerprint; do not disable validation or drop PGO to bypass it. See the report
+ for the proof that all 59 profiled functions in that unit are unchanged and the
+-one changed function is unprofiled. Retain the private native probe flag. No
++one changed function is unprofiled. No changed studiorender shard is in the 24
++trained units. Retain the private native probe flag. No
+ SDL/DXVK/driver rebuild is needed. Do not overwrite this artifact when making a
+ later source change; assign its new build identity. **11–15 remain paused.**
+ 
+--- /dev/null
++++ docs/CPU_IO_ALLOC.md
+@@ -0,0 +1,164 @@
++# CPU model, path and allocation follow-up — December 3
++
++The owner continued the three measured findings before performance items 11–15:
++model preparation, file/path overhead and virtual-allocation scanning. This is
++that follow-up, not authorization for the next batch. Native Vulkan work remains
++on hold. DXVK-GPLALL 2.6.9-1, SDL3, DD-Turnip and legacy-async-off policy remain.
++
++Evidence and reproducible helpers: [cpu-io-alloc artifact](../artifacts/cpu-io-alloc-2026-12-03/).
++The previous accepted checkpoint is [v148](HITCH_STARTUP_FIX.md). All actual 72
++add-ons remain disabled; the older standing count of 73 is historical. LAN
++acceptance remains deferred.
++
++## Changes
++
++`gen/studiorender_19.c` calls a guarded normal-packing implementation from
++`runtime/native_normal_pack.h` at the measured model-preparation call site.
++It caches local SIMD state and writes the complete state back at the original
++guest return. Integer guards admit bounded finite normals with a non-tiny
++component only when all six constant words match. Zero/tiny, non-finite,
++out-of-range and changed-constant cases use the original callee. Strict-order
++builds also use the original. **`gen/studiorender_01.c` and
++`tools/cache_lifted_xmm.py` remain byte-identical to v148.** This guarded path is
++distinct from the rejected earlier broad SIMD change that failed NaN-state tests.
++
++`runtime/shims/heap.c` maintains an 8 KiB sorted index over the existing 4,096
++virtual regions. One ascending search replaces repeated unsorted overlap scans.
++The primary region array, exact first-fit addresses, commit/free behavior,
++zero-on-reuse, mutex, arena bounds and capacity remain. A full table fails
++after checking existing commits, without scanning for a reservation it cannot
++record. No memory budget, concurrency or allocation API changes were made.
++
++`runtime/shims/kernel32.c` adds a bounded 256-entry missing-parent cache for
++immutable asset paths, sharing the existing path-cache lock and generation.
++Sibling misses in an already-confirmed missing directory avoid repeated FUSE
++lookups. Existing-parent missing files still undergo resolution. Mutable
++configs, saves, logs and demos retain their bypass; overlong keys bypass too.
++Both negative-parent and complete-path publication check that the lookup's
++generation is still current.
++
++A physical Android regression test exposed an existing invalidation bug:
++`dircache_forget("")` advanced the path generation without clearing directory
++listings. Recreating a directory with the same/coarse mtime could leave a stale
++case-insensitive listing. Global invalidation now clears all listing keys before
++publishing the new generation. Successful intermediate directory creation also
++invalidates ancestors, including when a later file open fails. Existing create
++invalidation is retained; the proposed shortcut around it was withdrawn.
++
++Private opt-in stall diagnostics now write `save/stall_frame_totals.csv` in
++addition to existing events/totals. Thread-local counters retain below-threshold
++I/O/model/VA/path work and attach only the presenting thread's work to its frame.
++A bounded nonblocking queue reports dropped summaries; it never waits on the
++presentation mutex. Counter-only hits avoid clock reads. Normal packing is
++nested within model preparation: **do not add those two timings together.**
++Sampling and tracing remain off normally; the private configs are removed on
++restoration. Enabled per-vertex timing and atomics materially perturb execution.
++
++## Measured result
++
++Diagnostic v149 retains the original three algorithms; v150 adds the candidates.
++Both retain the same diagnostics, original PGO data and native-development flag.
++Two sequential captures per version load `c1m1_hotel` on one Vivo V2425A,
++Adreno 750, using DD-Turnip and the same owned test-cache root. The selected late
++first-map interval contains **1,208,098 model vertices** and identical asset-read
++counts/bytes in all four captures. It includes resource preparation and map intro
++work; it is not a warmed combat benchmark.
++
++| Main-thread work in that interval | v149 A | v150 A | v149 repeat | v150 repeat |
++| --- | ---: | ---: | ---: | ---: |
++| VA overlap probes | 79,301,961 | 624,735 | 79,350,790 | 639,406 |
++| VA allocation time | 145.04 ms | 1.12 ms | 162.91 ms | 1.22 ms |
++| File/path time, 4,604 calls | 175.19 ms | 88.68 ms | 206.33 ms | 101.87 ms |
++| Directory lookup calls | 3,098 | 1,142 | 3,098 | 1,142 |
++| Negative-parent cache hits | 0 | 1,956 | 0 | 1,956 |
++| Nested normal-packing time | 141.85 ms | 125.67 ms | 156.15 ms | 129.60 ms |
++| Total measured model preparation | 515.03 ms | 519.36 ms | 570.09 ms | 511.73 ms |
++| Entire interval | 3,037.11 ms | 3,122.89 ms | 3,476.35 ms | 3,127.03 ms |
++
++The allocator removes over 99% of the measured overlap probes and path time
++roughly halves in both comparisons. Normal-packing time decreases, but a
++repeatable improvement to total model preparation has not been established.
++**The long pause remains. No reliable whole-pause or FPS improvement is claimed.**
++Clocks, temperature, system activity and I/O cache state were not controlled.
++Battery temperatures are retained for each run (approximately 33.6–34.5 C).
++The first v150 capture reports one lost summary elsewhere; the selected frame's
++summary is present and matches its event by frame, thread and ending timestamp.
++The other captures report no summary drops. Sampling overruns and dropped-event
++counts remain in raw evidence rather than being hidden.
++
++An independent physical ARM64 synthetic test runs seven alternating-order trials
++of 200,000 calls per input class. Guarded finite/axis normals cost approximately
++0.696/0.694 times the original; NaN fallback costs 1.013 times. These are helper
++costs, not game FPS. [Comparison](../artifacts/cpu-io-alloc-2026-12-03/work-comparison.json),
++[normal microbenchmark](../artifacts/cpu-io-alloc-2026-12-03/normal-bench-summary.json).
++
++## Verification
++
++The new `tools/tests/cpu_io_alloc_test.py` extracts actual production bodies and
++runs against retained reference fixtures, on host ASan/UBSan and physical ARM64:
++
++- 600,000 normal cases compare full CPU/XMM, stack and output, including finite,
++  zero/tiny, NaN and modified constants. 200,026 take the guarded path; 399,974
++  fall back. Host strict-order repeats all 600,000 through the original.
++- 180,000 allocate/free/commit operations match exact addresses and primary
++  region state, checking fragmentation, sorted-index invariants, zero/overflow
++  sizes, capacity and zero-on-reuse.
++- Actual filesystem tests verify case aliases, eliminated sibling-miss syscalls,
++  existing-parent misses, mutable config discovery, and invalidation/recreation
++  with deliberately identical mtimes. The old invalidation body reproduces the
++  stale listing; the corrected implementation passes.
++
++The path-key regression also simulates generation changes during positive and
++negative resolution, rejecting stale publication. The actual stall writer passes
++40,000 concurrent-event accounting, below-threshold summaries, main/worker
++separation, frame/pipeline and shutdown checks under ASan/UBSan. Existing 435,006
++hot-path cases pass. Logs are retained as `contracts-final-host.log`,
++`contracts-strict-host.log`, `contracts-final-arm64.log`, `path-key-race-final.log`,
++`stall-test-final.log` and `existing-hotpaths-host.log` in the artifact.
++
++Stock Vulkan and DD-Turnip both pass direct startup demo/map load, visible menu
++video, live SGSR/FSR/CAS/Off switching, and six-second Home/resume with the same
++game PID. Screenshots of both drivers' loaded map and live menu were inspected;
++character silhouettes, world geometry and HUD are present without obvious
++stretching in these captures. All 30 map CVars and 12 DXVK options match; the
++menu has 26 matches/four deferred. GPL is 0 on stock and 1 on DD. CPU/stall
++diagnostics were disabled for these essential checks. This is bounded Adreno
++750 smoke acceptance, not full-game, sustained combat or cross-device stability.
++
++All **21 restoration checks pass**. Exact original preferences, game configs,
++driver marker, logging properties and four private diagnostic files are restored
++to their recorded states. The owned cache tag, CFG and demo are removed; production
++caches remain. Exact 72-off addonlist bytes and installed v150 APK SHA match.
++The game is stopped. Unbaselined diagnostic output remains for inspection.
++[Essential results](../artifacts/cpu-io-alloc-2026-12-03/essential-v150.json),
++[restoration](../artifacts/cpu-io-alloc-2026-12-03/device-final/restoration.json).
++
++## Package and continuation
++
++Signed **v150 / 0.150.0-cpu-io-alloc**, package `com.xhyn.adobo.launcher`:
++[Adobo-v150-cpu-io-alloc-arm64.apk](../artifacts/cpu-io-alloc-2026-12-03/Adobo-v150-cpu-io-alloc-arm64.apk).
++SHA256 `2e52ab191b75a64c5db5e859fdf867ff54406bfd8395764f319bd9428318eb64`;
++main BuildID `a3a849f78deef86a8822546994d943f812cdaf90`.
++Build, signing, ZIP CRC and alignment checks pass. All 13 DSOs retain at least
++16 KiB LOAD alignment; only `libmain.so` changes from v148. Matching compressed
++debug ELFs for v149/v150 and diagnostic v149 APK are retained. This is not a
++physical 16 KiB-page or Mali run. No SDL Java/dependency/driver rebuild ran.
++
++```bash
++python3 tools/build_android.py \
++  --cpu-profile artifacts/hitch-startup-fix-2026-12-03/training-revalidated/manifest.json \
++  --native-vulkan-probe \
++  --output artifacts/cpu-io-alloc-2026-12-03/Adobo-v150-cpu-io-alloc-arm64.apk \
++  --log-dir artifacts/cpu-io-alloc-2026-12-03/build-v150
++```
++
++Manifest SHA256 remains
++`eef209eab5dd7ac0b51467fa42f07794748bce16f0b149714fdac06afd95426f`.
++No studiorender shard belongs to the 24 trained units; these changes do not
++invalidate that profile. Preserve validation, original profile/order bytes and
++`--native-vulkan-probe`. Use a new artifact identity for a later source change.
++
++Remaining CPU work needs a fresh attribution pass with diagnostics disabled or
++reduced before another implementation. The 3.1-second late interval persists;
++neither this normal helper nor the allocator/path reductions explain all of it.
++Keep performance items 11–15 paused pending the owner's continuation.
+--- before/docs/STABILITY_STATUS.md
++++ docs/STABILITY_STATUS.md
+@@ -9,7 +9,27 @@
+ isygold source audit is complete; experimental settings UI remains deferred.
+ Read that handoff before implementation or replacing the current build.
+ 
+-## CPU/startup follow-up: v148 verified, stalls open — December 3
++## CPU/model, path and allocation: v150 verified, stalls open — December 3
++
++[CPU_IO_ALLOC.md](CPU_IO_ALLOC.md) records installed/stopped/restored **v150**.
++Guarded normal packing, sorted virtual-region search and bounded missing-parent
++caching pass full-state/reference/filesystem host ASan/UBSan and physical ARM64
++checks. Global directory invalidation now clears stale listings at equal mtimes;
++path-cache publication rejects generation changes during lookup. Original normal
++callee and global SIMD-cache tool remain unchanged.
++
++In the same 1.208M-vertex late first-map burst, VA overlap probes fall from about
++79M to 0.62–0.64M and path time roughly halves in two captures per version.
++Normal helper time falls, but total model preparation has no reliable improvement.
++**The long pause persists around 3.1 seconds; no reliable whole-pause/FPS gain.**
++Enabled diagnostics perturb timing; these are not sustained combat measurements.
++
++Stock/DD startup/map/menu video/live filters/Home-resume and settings pass on
++Adreno 750. All 21 restoration checks pass, exact 72-off addonlist and installed
++APK SHA match, and the game is stopped. No full-game, physical Mali, 16 KiB-page
++or cross-device stability acceptance is implied. **11–15 remain paused.**
++
++## Previous CPU/startup follow-up: v148 verified, stalls open — December 3
+ 
+ [HITCH_STARTUP_FIX.md](HITCH_STARTUP_FIX.md) records installed/stopped **v148**.
+ Exact Steam server-method stack pops fix direct startup corruption. The native
+--- before/gen/studiorender_19.c
++++ gen/studiorender_19.c
+@@ -1,5 +1,7 @@
+ #include "funcs_studiorender.h"
+ #include "lift_prelude.h"
++#include "stall_trace.h"
++#include "native_normal_pack.h"
+ static __thread Xmm g_ymm_hi[8];
+ 
+ void f_2163C20(CPU *c) {
+@@ -9360,6 +9362,7 @@
+ }
+ 
+ void f_2168890(CPU *c) {
++    uint64_t model_begin=rt_stall_begin();
+     uint32_t eax = c->r[0], ecx = c->r[1], edx = c->r[2], ebx = c->r[3], esp = c->r[4], ebp = c->r[5], esi = c->r[6], edi = c->r[7];
+     Flags f = {0};
+     uint32_t jt_ = 0;
+@@ -9412,7 +9415,7 @@
+     MF32((uint32_t)(esp + 0x4u)) = (float)ST(0); fpop(c);
+     fpush(c, (double)MF32((uint32_t)(edi + 0x1Cu)));
+     MF32((uint32_t)(esp)) = (float)ST(0); fpop(c);
+-    esp -= 4; M32(esp) = 0x2168923u; SPILL(); f_2109A70(c); RELOAD();
++    esp -= 4; M32(esp) = 0x2168923u; { uint64_t normal_begin=rt_stall_begin(); SPILL(); if (!native_normal_pack_try(c)) f_2109A70(c); RELOAD(); if(normal_begin) rt_stall_finish(STALL_MODEL_NORMAL,normal_begin,1); }
+     fpush(c, (double)MF32((uint32_t)(edi + 0x28u)));
+     { Xmm s_ = c->xmm[1]; c->xmm[1].q[0] ^= s_.q[0]; c->xmm[1].q[1] ^= s_.q[1]; }
+     c->xmm[2].u[0] = M32((uint32_t)(0x217E20Cu)); c->xmm[2].u[1] = c->xmm[2].u[2] = c->xmm[2].u[3] = 0;
+@@ -9832,7 +9835,7 @@
+     { uint32_t v_ = M32(esp); esp += 4; ebp = (uint32_t)(v_); }
+     esp = (uint32_t)(ebx);
+     { uint32_t v_ = M32(esp); esp += 4; ebx = (uint32_t)(v_); }
+-    esp += 32; SPILL(); return;
++    esp += 32; if(model_begin) rt_stall_finish(STALL_MODEL_VERTEX,model_begin,1); SPILL(); return;
+ L_2168E57:
+     edx = (uint32_t)(TL32((uint32_t)(esi + 0xFCu)));
+     { int64_t r_ = (int64_t)(int32_t)edx * (int32_t)TL32((uint32_t)(esi + 0x1A8u)); edx = (uint32_t)(r_); f.cf = f.of = r_ != (int32_t)r_; }
+--- /dev/null
++++ runtime/native_normal_pack.h
+@@ -0,0 +1,125 @@
++#pragma once
++/* Only the measured model-preparation caller uses this fast path. Its original
++ * f_2109A70 callee stays unchanged for zero/tiny/non-finite normals, modified
++ * constants and strict-order diagnostics. Integer guards do not evaluate NaNs.
++ * Finite bounded inputs with a non-tiny component keep every operation finite;
++ * local SIMD state is flushed completely at the unchanged guest return. */
++#ifndef LB_STRICT_ORDER
++static void native_normal_pack_cached(CPU *c) {
++#ifdef __clang__
++#pragma clang fp contract(off) exceptions(strict)
++#endif
++    Xmm normal_xmm_0=c->xmm[0];
++    Xmm normal_xmm_1=c->xmm[1];
++    Xmm normal_xmm_2=c->xmm[2];
++    Xmm normal_xmm_3=c->xmm[3];
++    Xmm normal_xmm_4=c->xmm[4];
++    Xmm normal_xmm_5=c->xmm[5];
++    Xmm normal_xmm_6=c->xmm[6];
++    Xmm normal_xmm_7=c->xmm[7];
++    uint32_t eax = c->r[0], ecx = c->r[1], edx = c->r[2], ebx = c->r[3], esp = c->r[4], ebp = c->r[5], esi = c->r[6], edi = c->r[7];
++    Flags f = {0};
++    uint32_t jt_ = 0;
++    (void)f; (void)jt_;
++L_2109A70:
++    { uint32_t v_ = ebp; esp -= 4; M32(esp) = v_; }
++    ebp = (uint32_t)(esp);
++    { Xmm s_ = normal_xmm_2; normal_xmm_2.q[0] ^= s_.q[0]; normal_xmm_2.q[1] ^= s_.q[1]; }
++    normal_xmm_3.u[0] = M32((uint32_t)(ebp + 0x8u)); normal_xmm_3.u[1] = normal_xmm_3.u[2] = normal_xmm_3.u[3] = 0;
++    { float a_ = normal_xmm_2.f[0], b_ = normal_xmm_3.f[0]; if (a_ != a_ || b_ != b_) { f.zf = f.pf = f.cf = 1; } else { f.zf = a_ == b_; f.pf = 0; f.cf = a_ < b_; } f.of = f.sf = 0; }
++    edx = (uint32_t)(TL32((uint32_t)(ecx + 0xBCu)));
++    normal_xmm_1.u[0] = M32((uint32_t)(0x217E20Cu)); normal_xmm_1.u[1] = normal_xmm_1.u[2] = normal_xmm_1.u[3] = 0;
++    normal_xmm_4.u[0] = M32((uint32_t)(0x217E208u)); normal_xmm_4.u[1] = normal_xmm_4.u[2] = normal_xmm_4.u[3] = 0;
++    if ((f.cf || f.zf)) goto L_2109A9B;
++    goto L_2109A96;
++L_2109A96:
++    normal_xmm_6 = normal_xmm_4;
++    goto L_2109A9E;
++L_2109A9B:
++    normal_xmm_6 = normal_xmm_1;
++L_2109A9E:
++    normal_xmm_0.u[0] = M32((uint32_t)(ebp + 0xCu)); normal_xmm_0.u[1] = normal_xmm_0.u[2] = normal_xmm_0.u[3] = 0;
++    { float a_ = normal_xmm_2.f[0], b_ = normal_xmm_0.f[0]; if (a_ != a_ || b_ != b_) { f.zf = f.pf = f.cf = 1; } else { f.zf = a_ == b_; f.pf = 0; f.cf = a_ < b_; } f.of = f.sf = 0; }
++    if ((f.cf || f.zf)) goto L_2109AAD;
++    goto L_2109AA8;
++L_2109AA8:
++    normal_xmm_5 = normal_xmm_4;
++    goto L_2109AB0;
++L_2109AAD:
++    normal_xmm_5 = normal_xmm_1;
++L_2109AB0:
++    normal_xmm_7.u[0] = M32((uint32_t)(ebp + 0x10u)); normal_xmm_7.u[1] = normal_xmm_7.u[2] = normal_xmm_7.u[3] = 0;
++    { float a_ = normal_xmm_2.f[0], b_ = normal_xmm_7.f[0]; if (a_ != a_ || b_ != b_) { f.zf = f.pf = f.cf = 1; } else { f.zf = a_ == b_; f.pf = 0; f.cf = a_ < b_; } f.of = f.sf = 0; }
++    if ((!f.cf && !f.zf)) goto L_2109ABD;
++    goto L_2109ABA;
++L_2109ABA:
++    normal_xmm_4 = normal_xmm_1;
++L_2109ABD:
++    normal_xmm_2 = normal_xmm_6;
++    normal_xmm_2.f[0] = normal_xmm_2.f[0] * normal_xmm_3.f[0];
++    normal_xmm_3 = normal_xmm_5;
++    normal_xmm_3.f[0] = normal_xmm_3.f[0] * normal_xmm_0.f[0];
++    normal_xmm_0 = normal_xmm_4;
++    normal_xmm_0.f[0] = normal_xmm_0.f[0] * normal_xmm_7.f[0];
++    normal_xmm_7 = normal_xmm_3;
++    normal_xmm_7.f[0] = normal_xmm_7.f[0] + normal_xmm_2.f[0];
++    normal_xmm_7.f[0] = normal_xmm_7.f[0] + normal_xmm_0.f[0];
++    normal_xmm_0 = normal_xmm_1;
++    normal_xmm_0.f[0] = normal_xmm_0.f[0] / normal_xmm_7.f[0];
++    normal_xmm_7 = normal_xmm_0;
++    normal_xmm_7.f[0] = normal_xmm_7.f[0] * normal_xmm_2.f[0];
++    normal_xmm_7.f[0] = normal_xmm_7.f[0] * MF32((uint32_t)(0x217E3BCu));
++    normal_xmm_7.f[0] = normal_xmm_7.f[0] * normal_xmm_6.f[0];
++    normal_xmm_2 = normal_xmm_1;
++    normal_xmm_2.f[0] = normal_xmm_2.f[0] - normal_xmm_6.f[0];
++    M32((uint32_t)(ebp + 0x8u)) = normal_xmm_2.u[0];
++    normal_xmm_2.u[0] = M32((uint32_t)(0x217E32Cu)); normal_xmm_2.u[1] = normal_xmm_2.u[2] = normal_xmm_2.u[3] = 0;
++    normal_xmm_6.u[0] = M32((uint32_t)(ebp + 0x8u)); normal_xmm_6.u[1] = normal_xmm_6.u[2] = normal_xmm_6.u[3] = 0;
++    normal_xmm_6.f[0] = normal_xmm_6.f[0] * normal_xmm_2.f[0];
++    normal_xmm_7.f[0] = normal_xmm_7.f[0] - normal_xmm_6.f[0];
++    normal_xmm_7.f[0] = normal_xmm_7.f[0] + MF32((uint32_t)(0x217E278u));
++    normal_xmm_0.f[0] = normal_xmm_0.f[0] * normal_xmm_3.f[0];
++    normal_xmm_0.f[0] = normal_xmm_0.f[0] * MF32((uint32_t)(0x217E3BCu));
++    normal_xmm_6 = normal_xmm_1;
++    normal_xmm_0.f[0] = normal_xmm_0.f[0] * normal_xmm_5.f[0];
++    normal_xmm_1.f[0] = normal_xmm_1.f[0] - normal_xmm_5.f[0];
++    normal_xmm_1.f[0] = normal_xmm_1.f[0] * normal_xmm_2.f[0];
++    normal_xmm_0.f[0] = normal_xmm_0.f[0] - normal_xmm_1.f[0];
++    normal_xmm_0.f[0] = normal_xmm_0.f[0] + MF32((uint32_t)(0x217E278u));
++    normal_xmm_0.f[0] = normal_xmm_0.f[0] + MF32((uint32_t)(0x217E290u));
++    normal_xmm_7.f[0] = normal_xmm_7.f[0] * normal_xmm_4.f[0];
++    normal_xmm_6.f[0] = normal_xmm_6.f[0] - normal_xmm_4.f[0];
++    normal_xmm_6.f[0] = normal_xmm_6.f[0] * normal_xmm_2.f[0];
++    normal_xmm_7.f[0] = normal_xmm_7.f[0] - normal_xmm_6.f[0];
++    normal_xmm_7.f[0] = normal_xmm_7.f[0] + MF32((uint32_t)(0x217E290u));
++    ecx = (uint32_t)((uint32_t)cvt_f2i(truncf(normal_xmm_0.f[0])));
++    ecx = (uint32_t)(((uint8_t)ecx));
++    eax = (uint32_t)((uint32_t)cvt_f2i(truncf(normal_xmm_7.f[0])));
++    eax = (uint32_t)(((uint8_t)eax));
++    ecx = (uint32_t)(shl32(ecx, (uint8_t)0x8u, &f));
++    ecx = (uint32_t)(logic32((uint32_t)(ecx | eax), &f));
++    TS32((uint32_t)(edx), (uint32_t)(ecx));
++    { uint32_t v_ = M32(esp); esp += 4; ebp = (uint32_t)(v_); }
++    esp += 16; c->xmm[0]=normal_xmm_0; c->xmm[1]=normal_xmm_1; c->xmm[2]=normal_xmm_2; c->xmm[3]=normal_xmm_3; c->xmm[4]=normal_xmm_4; c->xmm[5]=normal_xmm_5; c->xmm[6]=normal_xmm_6; c->xmm[7]=normal_xmm_7; SPILL(); return;
++}
++
++static inline int native_normal_pack_try(CPU *c) {
++    uint32_t sp=c->r[R_ESP], largest=0;
++    for (unsigned k=1;k<=3;++k) {
++        uint32_t magnitude=M32((uint32_t)(sp+4*k)) & 0x7fffffffu;
++        if (magnitude>0x3f800000u) return 0;
++        if (magnitude>largest) largest=magnitude;
++    }
++    if (largest<0x37800000u ||
++        M32(0x217e20cu)!=0x3f800000u ||
++        M32(0x217e208u)!=0xbf800000u ||
++        M32(0x217e3bcu)!=0x427c0000u ||
++        M32(0x217e32cu)!=0x3f000000u ||
++        M32(0x217e278u)!=0x42800000u ||
++        M32(0x217e290u)!=0x43000000u) return 0;
++    native_normal_pack_cached(c);
++    return 1;
++}
++#else
++static inline int native_normal_pack_try(CPU *c) { (void)c; return 0; }
++#endif
+--- before/runtime/shims/heap.c
++++ runtime/shims/heap.c
+@@ -168,8 +168,13 @@
+ static struct { uint32_t base, size; } g_regions[MAX_REGIONS];
+ static int g_nregions;
+ static pthread_mutex_t g_va_lock = PTHREAD_MUTEX_INITIALIZER;
++/* A sorted search view avoids repeated full-list passes. The primary array
++ * stays in its original order, preserving commit/free and duplicate handling. */
++static uint16_t g_va_order[MAX_REGIONS];
++
+ 
+ uint32_t gvalloc(uint32_t addr, uint32_t size) {
++    uint64_t alloc_begin=rt_stall_begin(), probes=0;
+     size = (size + 0xFFFF) & ~0xFFFFu;
+     pthread_mutex_lock(&g_va_lock);
+     if (addr) {
+@@ -177,17 +182,28 @@
+         for (int i = 0; i < g_nregions; i++)
+             if (addr >= g_regions[i].base && addr < g_regions[i].base + g_regions[i].size) {
+                 pthread_mutex_unlock(&g_va_lock);
++                if (alloc_begin) rt_stall_finish(STALL_VA_ALLOC,alloc_begin,(uint64_t)i+1);
+                 return addr;
+             }
++        probes+=g_nregions;
++    }
++    /* A full table cannot accept a new reservation. Existing commits above
++     * still succeed; avoid searching the entire address space just to fail. */
++    if (g_nregions==MAX_REGIONS) {
++        pthread_mutex_unlock(&g_va_lock);
++        if (alloc_begin) {
++            rt_stall_count(STALL_VA_FAIL,1);
++            rt_stall_finish(STALL_VA_ALLOC,alloc_begin,probes);
++        }
++        return 0;
+     }
+     uint32_t cand = GUEST_VA_BASE;
+-    for (;;) {
+-        int clash = 0;
+-        for (int i = 0; i < g_nregions; i++) {
+-            uint32_t b = g_regions[i].base, e = b + g_regions[i].size;
+-            if (cand < e && cand + size > b) { cand = e; clash = 1; }
+-        }
+-        if (!clash) break;
++    for (int p=0;p<g_nregions;++p) {
++        int i=g_va_order[p];
++        uint32_t b=g_regions[i].base, e=b+g_regions[i].size;
++        ++probes;
++        if (cand+size<=b) break;
++        if (cand<e && cand+size>b) cand=e;
+     }
+     extern size_t g_arena_size;
+     uint32_t va_limit = (g_arena_size > 0 && g_arena_size < GUEST_VA_END)
+@@ -195,12 +211,22 @@
+         : GUEST_VA_END;
+     if ((uint64_t)cand + size > va_limit || g_nregions == MAX_REGIONS) {
+         pthread_mutex_unlock(&g_va_lock);
++        if (alloc_begin) rt_stall_count(STALL_VA_FAIL,1);
++        if (alloc_begin) rt_stall_finish(STALL_VA_ALLOC,alloc_begin,probes);
+         return 0;
+     }
+     g_regions[g_nregions].base = cand;
+     g_regions[g_nregions].size = size;
++    int low=0,high=g_nregions;
++    while(low<high) {
++        int mid=low+(high-low)/2;
++        if(g_regions[g_va_order[mid]].base<=cand) low=mid+1; else high=mid;
++    }
++    memmove(g_va_order+low+1,g_va_order+low,(size_t)(g_nregions-low)*sizeof(*g_va_order));
++    g_va_order[low]=(uint16_t)g_nregions;
+     g_nregions++;
+     pthread_mutex_unlock(&g_va_lock);
++    if (alloc_begin) rt_stall_finish(STALL_VA_ALLOC,alloc_begin,probes);
+     return cand; /* pages are zero: never touched, or dropped by gvfree */
+ }
+ 
+@@ -209,7 +235,14 @@
+     for (int i = 0; i < g_nregions; i++)
+         if (g_regions[i].base == addr) {
+             madvise(MEM + addr, g_regions[i].size, MADV_DONTNEED);
++            for(int p=0;p<g_nregions;++p) if(g_va_order[p]==i) {
++                memmove(g_va_order+p,g_va_order+p+1,(size_t)(g_nregions-p-1)*sizeof(*g_va_order));
++                break;
++            }
+             g_regions[i] = g_regions[--g_nregions];
++            for(int p=0;p<g_nregions;++p) if(g_va_order[p]==g_nregions) {
++                g_va_order[p]=(uint16_t)i; break;
++            }
+             break;
+         }
+     pthread_mutex_unlock(&g_va_lock);
+--- before/runtime/shims/kernel32.c
++++ runtime/shims/kernel32.c
+@@ -728,6 +728,11 @@
+ static PathCacheSlot g_pathcache[PATHCACHE_SLOTS];
+ static uint32_t g_pathcache_gen = 1;
+ static pthread_mutex_t g_pathcache_mu = PTHREAD_MUTEX_INITIALIZER;
++/* Missing immutable asset parents often receive many sibling probes. Reuse
++ * their negative resolution only within the existing path-cache generation. */
++typedef struct { uint64_t hash; uint32_t gen; char parent[384]; } MissingParent;
++static MissingParent g_missing_parents[256];
++
+ 
+ static uint64_t fnv1a_ci(const char *s) {
+     uint64_t h = 14695981039346656037ULL;
+@@ -773,25 +778,27 @@
+ }
+ 
+ static void dircache_forget(const char *dir) {
++    /* Clear directory listings before publishing the new path generation, so
++     * a concurrent lookup cannot publish a stale negative under the new epoch. */
++    pthread_mutex_lock(&g_dircache_mu);
++    for (int i=0;i<DIRCACHE_SLOTS;++i)
++        if (g_dircache[i].names && (!dir || !dir[0] || !strcmp(g_dircache[i].dir,dir)))
++            g_dircache[i].dir[0]=0;
++    pthread_mutex_unlock(&g_dircache_mu);
+     pthread_mutex_lock(&g_pathcache_mu);
+-    g_pathcache_gen++;
++    ++g_pathcache_gen;
+     pthread_mutex_unlock(&g_pathcache_mu);
+-
+-    pthread_mutex_lock(&g_dircache_mu);
+-    if (dir && dir[0]) {
+-        for (int i = 0; i < DIRCACHE_SLOTS; i++)
+-            if (g_dircache[i].names && !strcmp(g_dircache[i].dir, dir)) g_dircache[i].dir[0] = 0;
+-    }
+-    pthread_mutex_unlock(&g_dircache_mu);
+ }
+ 
+ /* Finds `comp` in directory `dir` ignoring case; copies the real name into comp.
+    When `known_st` is non-NULL, skips redundant stat(dir) syscall across FUSE. */
+ static int dir_lookup_ci_st(const char *dir, const struct stat *known_st, char *comp, size_t compsz) {
++    uint64_t lookup_begin=rt_stall_begin(), comparisons=0;
+     struct stat st;
+     if (known_st) {
+         st = *known_st;
+     } else if (stat(dir, &st) != 0) {
++        if (lookup_begin) rt_stall_finish(STALL_DIR_LOOKUP,lookup_begin,0);
+         return 0;
+     }
+     pthread_mutex_lock(&g_dircache_mu);
+@@ -804,7 +811,11 @@
+         }
+     if (!dc) {
+         DIR *d = opendir(dir);
+-        if (!d) { pthread_mutex_unlock(&g_dircache_mu); return 0; }
++        if (!d) {
++            pthread_mutex_unlock(&g_dircache_mu);
++            if (lookup_begin) rt_stall_finish(STALL_DIR_LOOKUP,lookup_begin,0);
++            return 0;
++        }
+         dc = &g_dircache[g_dircache_next++ & (DIRCACHE_SLOTS - 1)];
+         free(dc->names);
+         dc->names = NULL; dc->len = 0;
+@@ -822,13 +833,16 @@
+         dc->mtime = st.st_mtim.tv_sec; dc->mtime_ns = st.st_mtim.tv_nsec;
+     }
+     int hit = 0;
+-    for (size_t o = 0; o < dc->len; o += strlen(dc->names + o) + 1)
++    for (size_t o = 0; o < dc->len; o += strlen(dc->names + o) + 1) {
++        if (lookup_begin) ++comparisons;
+         if (!strcasecmp(dc->names + o, comp)) {
+             snprintf(comp, compsz, "%s", dc->names + o);
+             hit = 1;
+             break;
+         }
++    }
+     pthread_mutex_unlock(&g_dircache_mu);
++    if (lookup_begin) rt_stall_finish(STALL_DIR_LOOKUP,lookup_begin,comparisons);
+     return hit;
+ }
+ 
+@@ -837,9 +851,10 @@
+ }
+ 
+ /* Resolve each path component case-insensitively under host directory `base`. */
+-static int resolve_ci(char *path) {
++static int resolve_ci_with_parent(char *path, int *parent_exists) {
++    *parent_exists=-1;
+     struct stat st;
+-    if (stat(path, &st) == 0) return 1;
++    if (stat(path, &st) == 0) { *parent_exists=1; return 1; }
+     /* Common miss: the directory exists with the right case, the file doesn't. */
+     char *slash = strrchr(path, '/');
+     if (slash && slash != path) {
+@@ -853,6 +868,7 @@
+         }
+         *slash = '/';
+         if (parent_ok) {
++            *parent_exists=1;
+             if (hit) strcpy(slash + 1, comp);
+             return hit;
+         }
+@@ -873,31 +889,71 @@
+         char probe[1024];
+         snprintf(probe, sizeof probe, "%s%s", on ? out : "./", comp);
+         if (stat(probe, &st) != 0) {
+-            if (!dir_lookup_ci(on ? out : ".", comp, sizeof comp)) return 0;
++            if (!dir_lookup_ci(on ? out : ".", comp, sizeof comp)) {
++                *parent_exists=e ? 0 : 1; return 0;
++            }
+         }
+         on += (size_t)snprintf(out + on, sizeof out - on, "%s%s", comp, e ? "/" : "");
+         p = e ? e + 1 : p + len;
+     }
++    *parent_exists=1;
+     strcpy(path, out);
+     return 1;
++}
++
++static int resolve_ci(char *path) {
++    int parent_exists; return resolve_ci_with_parent(path,&parent_exists);
++}
++static int resolve_asset_ci(char *path, int immutable) {
++    char parent[sizeof g_missing_parents[0].parent];
++    const char *slash=strrchr(path,'/');
++    size_t length=slash ? (size_t)(slash-path) : 0;
++    if (!immutable || !length || length>=sizeof parent) return resolve_ci(path);
++    memcpy(parent,path,length); parent[length]=0;
++    uint64_t hash=fnv1a_ci(parent); uint32_t generation;
++    unsigned index=(unsigned)hash & 255u;
++    pthread_mutex_lock(&g_pathcache_mu);
++    generation=g_pathcache_gen;
++    MissingParent *slot=&g_missing_parents[index];
++    int missing=slot->gen==generation && slot->hash==hash && path_key_equal_ci(slot->parent,parent);
++    pthread_mutex_unlock(&g_pathcache_mu);
++    if (missing) {
++        if (rt_stall_enabled) rt_stall_count(STALL_PARENT_HIT,1);
++        return 0;
++    }
++    int parent_exists;
++    int result=resolve_ci_with_parent(path,&parent_exists);
++    if (!result && parent_exists==0) {
++        pthread_mutex_lock(&g_pathcache_mu);
++        if (generation==g_pathcache_gen) {
++            slot=&g_missing_parents[index];
++            slot->hash=hash; slot->gen=generation; memcpy(slot->parent,parent,length+1);
++        }
++        pthread_mutex_unlock(&g_pathcache_mu);
++    }
++    return result;
+ }
+ 
+ int rt_host_path(const char *win, char *out, size_t outsz) {
+     uint64_t path_begin = rt_stall_begin();
+     int can_cache = !is_mutable_cache_skip(win);
+     uint64_t pc_hash = can_cache ? fnv1a_ci(win) : 0;
++    uint32_t lookup_generation=0;
+     if (can_cache) {
+         uint32_t idx = (uint32_t)(pc_hash & (PATHCACHE_SLOTS - 1));
+         pthread_mutex_lock(&g_pathcache_mu);
++        lookup_generation=g_pathcache_gen;
+         PathCacheSlot *s = &g_pathcache[idx];
+         if (s->gen == g_pathcache_gen && s->hash == pc_hash && path_key_equal_ci(s->win, win)) {
+             int ex = s->exists;
+             snprintf(out, outsz, "%s", s->host);
+             pthread_mutex_unlock(&g_pathcache_mu);
++            if (path_begin) rt_stall_count(STALL_PATH_HIT,1);
+             if (path_begin) rt_stall_finish(STALL_FILE_PATH, path_begin, ex);
+             return ex;
+         }
+         pthread_mutex_unlock(&g_pathcache_mu);
++        if (path_begin) rt_stall_count(STALL_PATH_MISS,1);
+     }
+ 
+     char tmp[1024];
+@@ -927,12 +983,12 @@
+     }
+     for (char *q = out; *q; q++) if (*q == '\\') *q = '/';
+     /* collapse "//" and "./" */
+-    int exists = resolve_ci(out);
++    int exists = resolve_asset_ci(out,can_cache);
+     if (!exists && root == g_game_dir) {
+         char probe[1024];
+         snprintf(probe, sizeof probe, "%s/left4dead2/%s", g_game_dir, rel);
+         for (char *q = probe; *q; q++) if (*q == '\\') *q = '/';
+-        if (resolve_ci(probe)) {
++        if (resolve_asset_ci(probe,can_cache)) {
+             snprintf(out, outsz, "%s", probe);
+             exists = 1;
+         }
+@@ -940,12 +996,16 @@
+     if (can_cache && strlen(out) < sizeof(g_pathcache[0].host)) {
+         uint32_t idx = (uint32_t)(pc_hash & (PATHCACHE_SLOTS - 1));
+         pthread_mutex_lock(&g_pathcache_mu);
++        if (lookup_generation==g_pathcache_gen) {
+         PathCacheSlot *s = &g_pathcache[idx];
++        if (path_begin && s->gen==g_pathcache_gen && s->hash &&
++            (s->hash!=pc_hash || !path_key_equal_ci(s->win,win))) rt_stall_count(STALL_PATH_REPLACE,1);
+         s->hash = pc_hash;
+         s->gen = g_pathcache_gen;
+         s->exists = exists;
+         snprintf(s->win, sizeof s->win, "%s", win);
+         snprintf(s->host, sizeof s->host, "%s", out);
++        }
+         pthread_mutex_unlock(&g_pathcache_mu);
+     }
+     if (path_begin) rt_stall_finish(STALL_FILE_PATH, path_begin, exists);
+@@ -956,7 +1016,7 @@
+     char tmp[1024];
+     snprintf(tmp, sizeof tmp, "%s", path);
+     for (char *q = tmp + 1; *q; q++)
+-        if (*q == '/') { *q = 0; mkdir(tmp, 0755); *q = '/'; }
++        if (*q == '/') { *q = 0; if (mkdir(tmp, 0755) == 0) dircache_forget(""); *q = '/'; }
+ }
+ 
+ SHIM(CreateFileA) {
+--- before/runtime/stall_trace.c
++++ runtime/stall_trace.c
+@@ -18,7 +18,8 @@
+     "draw_call", "shader_create", "shader_variant_mutex", "shader_variant",
+     "vk_shader_module", "vk_graphics_pipeline", "vk_compute_pipeline", "vk_queue_submit", "vk_fence_wait",
+     "file_archive_small", "file_archive_bulk", "file_demo_small", "file_demo_bulk",
+-    "file_other_small", "file_other_bulk", "file_path"};
++    "file_other_small", "file_other_bulk", "file_path", "va_alloc", "model_normal",
++    "model_vertex", "path_hit", "path_miss", "path_replace", "dir_lookup", "parent_hit", "va_fail"};
+ static struct { atomic_uint_fast64_t calls, ns, maximum, value; } totals[STALL_KINDS];
+ struct Event { uint64_t end, frame, duration, value; uint32_t tid, kind; };
+ static struct Event events[2048];
+@@ -28,17 +29,36 @@
+ static atomic_int stopping;
+ static pthread_t writer;
+ static FILE *output;
++struct WorkTotal { uint64_t calls, ns, value; };
++static __thread struct WorkTotal thread_work[STALL_KINDS];
++struct WorkFrame { uint64_t end, frame; uint32_t tid; struct WorkTotal work[STALL_KINDS]; };
++static struct WorkFrame work_frames[128];
++static unsigned work_count;
++static atomic_uint_fast64_t work_dropped;
++static FILE *frame_output;
+ static uint64_t threshold = 2000000;
++
++static int work_kind(enum StallKind kind) {
++    return kind == STALL_HEAP_ALLOC || kind >= STALL_FILE_ARCHIVE_SMALL;
++}
++
++static void work_add(enum StallKind kind, uint64_t duration, uint64_t value) {
++    if (work_kind(kind)) {
++        struct WorkTotal *w = &thread_work[kind];
++        ++w->calls; w->ns += duration; w->value += value;
++    }
++}
+ 
+ static void record(enum StallKind kind, uint64_t begin, uint64_t end, uint64_t value, int force) {
+     if ((unsigned)kind >= STALL_KINDS || end < begin) return;
+     uint64_t duration = end - begin;
++    work_add(kind, duration, value);
+     atomic_fetch_add_explicit(&totals[kind].calls, 1, memory_order_relaxed);
+     atomic_fetch_add_explicit(&totals[kind].ns, duration, memory_order_relaxed);
+     // Pointer identities are event values, not quantities to aggregate.
+     if (kind == STALL_VERTEX_CREATE || kind == STALL_VERTEX_UPLOAD ||
+         kind == STALL_SHADOW_ALLOC || kind == STALL_SHADOW_METADATA || kind == STALL_HEAP_ALLOC ||
+-        (kind >= STALL_FILE_ARCHIVE_SMALL && kind <= STALL_FILE_OTHER_BULK))
++        (kind >= STALL_FILE_ARCHIVE_SMALL && kind < STALL_KINDS))
+         atomic_fetch_add_explicit(&totals[kind].value, value, memory_order_relaxed);
+     uint64_t maximum = atomic_load_explicit(&totals[kind].maximum, memory_order_relaxed);
+     while (maximum < duration && !atomic_compare_exchange_weak_explicit(
+@@ -56,8 +76,27 @@
+ void rt_stall_finish(enum StallKind kind, uint64_t begin, uint64_t value) {
+     if (rt_stall_enabled) record(kind, begin, rt_stall_begin(), value, 0);
+ }
++void rt_stall_count(enum StallKind kind, uint64_t value) {
++    if (!rt_stall_enabled || (unsigned)kind >= STALL_KINDS) return;
++    atomic_fetch_add_explicit(&totals[kind].calls, 1, memory_order_relaxed);
++    atomic_fetch_add_explicit(&totals[kind].value, value, memory_order_relaxed);
++    work_add(kind, 0, value);
++}
+ void rt_stall_frame_span(uint64_t begin, uint64_t end, uint64_t present_ns) {
+-    if (rt_stall_enabled && begin) record(STALL_FRAME_INTERVAL, begin, end, present_ns, 1);
++    if (!rt_stall_enabled || !begin) return;
++    record(STALL_FRAME_INTERVAL, begin, end, present_ns, 1);
++    /* Only the presenting thread's work is attached to its interval. Worker
++     * counters never masquerade as time blocking this thread. Nested kinds
++     * (model_vertex/model_normal) must not be summed as independent time. */
++    if (!atomic_flag_test_and_set_explicit(&event_lock, memory_order_acquire)) {
++        if (work_count < 128) {
++            struct WorkFrame *f = &work_frames[work_count++];
++            f->end = end; f->frame = atomic_load(&frame); f->tid = (uint32_t)syscall(SYS_gettid);
++            memcpy(f->work, thread_work, sizeof thread_work);
++        } else atomic_fetch_add(&work_dropped, 1);
++        atomic_flag_clear_explicit(&event_lock, memory_order_release);
++    } else atomic_fetch_add(&work_dropped, 1);
++    memset(thread_work, 0, sizeof thread_work);
+ }
+ void rt_stall_vulkan(int kind, uint64_t begin, uint64_t end, uint64_t value) {
+     static const enum StallKind kinds[] = {STALL_VK_SHADER, STALL_VK_GRAPHICS_PIPELINE,
+@@ -71,11 +110,13 @@
+ static void *trace_writer(void *unused) {
+     (void)unused;
+     struct Event local[2048];
++    struct WorkFrame work_local[128];
+     unsigned tick = 0;
+     for (;;) {
+-        unsigned n = 0;
++        unsigned n = 0, wn = 0;
+         if (!atomic_flag_test_and_set_explicit(&event_lock, memory_order_acquire)) {
+             n = count; memcpy(local, events, n * sizeof(*events)); count = 0;
++            wn = work_count; memcpy(work_local, work_frames, wn * sizeof(*work_frames)); work_count = 0;
+             atomic_flag_clear_explicit(&event_lock, memory_order_release);
+         }
+         for (unsigned i = 0; i < n; ++i) {
+@@ -85,8 +126,19 @@
+                 (unsigned long long)e->duration, (unsigned long long)e->value,
+                 (unsigned long long)atomic_load(&dropped));
+         }
++        if (frame_output) for (unsigned i=0;i<wn;++i) {
++            struct WorkFrame *f=&work_local[i];
++            for (unsigned k=0;k<STALL_KINDS;++k) if (f->work[k].calls) {
++                struct WorkTotal *w=&f->work[k];
++                fprintf(frame_output,"%llu,%llu,%u,%s,%llu,%llu,%llu,%llu\n",
++                    (unsigned long long)f->end,(unsigned long long)f->frame,f->tid,names[k],
++                    (unsigned long long)w->calls,(unsigned long long)w->ns,
++                    (unsigned long long)w->value,(unsigned long long)atomic_load(&work_dropped));
++            }
++        }
+         if ((tick++ % 10) == 0 || atomic_load(&stopping)) {
+             fflush(output);
++            if (frame_output) fflush(frame_output);
+             char path[1200], temp[1200];
+             snprintf(path, sizeof(path), "%s/stall_totals.csv", g_save_dir);
+             snprintf(temp, sizeof(temp), "%s/stall_totals.tmp", g_save_dir);
+@@ -108,7 +160,10 @@
+     return NULL;
+ }
+ 
+-static void trace_close(void) { atomic_store(&stopping, 1); pthread_join(writer, NULL); fclose(output); }
++static void trace_close(void) {
++    atomic_store(&stopping, 1); pthread_join(writer, NULL); fclose(output);
++    if (frame_output) fclose(frame_output);
++}
+ 
+ void rt_stall_configure(void) {
+ #ifdef __ANDROID__
+@@ -135,7 +190,12 @@
+     output = fopen(path, "w");
+     if (!output) { rt_stall_enabled = 0; return; }
+     fputs("end_ns,frame,tid,kind,duration_ns,value,dropped\n", output); fflush(output);
+-    if (pthread_create(&writer, NULL, trace_writer, NULL)) { fclose(output); rt_stall_enabled = 0; return; }
++    snprintf(path, sizeof(path), "%s/stall_frame_totals.csv", g_save_dir);
++    frame_output=fopen(path,"w");
++    if (frame_output) fputs("end_ns,frame,tid,kind,calls,total_ns,value,dropped_frames\n",frame_output);
++    if (pthread_create(&writer, NULL, trace_writer, NULL)) {
++        fclose(output); if (frame_output) fclose(frame_output); rt_stall_enabled = 0; return;
++    }
+     atexit(trace_close);
+ #endif
+ }
+--- before/runtime/stall_trace.h
++++ runtime/stall_trace.h
+@@ -15,7 +15,10 @@
+     STALL_VK_SUBMIT, STALL_VK_FENCE,
+     STALL_FILE_ARCHIVE_SMALL, STALL_FILE_ARCHIVE_BULK,
+     STALL_FILE_DEMO_SMALL, STALL_FILE_DEMO_BULK,
+-    STALL_FILE_OTHER_SMALL, STALL_FILE_OTHER_BULK, STALL_FILE_PATH, STALL_KINDS
++    STALL_FILE_OTHER_SMALL, STALL_FILE_OTHER_BULK, STALL_FILE_PATH,
++    STALL_VA_ALLOC, STALL_MODEL_NORMAL, STALL_MODEL_VERTEX,
++    STALL_PATH_HIT, STALL_PATH_MISS, STALL_PATH_REPLACE, STALL_DIR_LOOKUP, STALL_PARENT_HIT,
++    STALL_VA_FAIL, STALL_KINDS
+ };
+ extern int rt_stall_enabled, rt_vertex_ranges_enabled, rt_shadow_reuse_enabled;
+ void rt_stall_configure(void);
+@@ -23,6 +26,8 @@
+ void rt_stall_frame_span(uint64_t begin, uint64_t end, uint64_t present_ns);
+ void rt_stall_vulkan(int kind, uint64_t begin, uint64_t end, uint64_t value);
+ void rt_stall_finish(enum StallKind kind, uint64_t begin, uint64_t value);
++/* Diagnostic counts without a clock read or per-call event. */
++void rt_stall_count(enum StallKind kind, uint64_t value);
+ static inline uint64_t rt_stall_begin(void) {
+     if (!rt_stall_enabled) return 0;
+     struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts);
+--- /dev/null
++++ tools/tests/cpu_io_alloc_test.py
+@@ -0,0 +1,81 @@
++#!/usr/bin/env python3
++"""Run actual CPU/path/VA implementations against their retained contracts."""
++from pathlib import Path
++import argparse,re,subprocess,uuid,shutil
++p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--cc',default='clang');p.add_argument('--android-serial');p.add_argument('--strict-normal',action='store_true');a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
++repo=Path(__file__).resolve().parents[2];fixtures=repo/'tools/tests/fixtures'
++def function(file,name):
++ s=(repo/file).read_text();first=s.index('void '+name+'(CPU *c)');last=s.index('\nvoid ',first+1);return s[first:last]
++normal='''#define _GNU_SOURCE
++#include "x86.h"
++#include <assert.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <sys/mman.h>
++uint8_t *MEM;
++#define SPILL() do {c->r[0]=eax;c->r[1]=ecx;c->r[2]=edx;c->r[3]=ebx;c->r[4]=esp;c->r[5]=ebp;c->r[6]=esi;c->r[7]=edi;}while(0)
++#define TL32(a) M32(a)
++#define TS32(a,v) (M32(a)=(v))
++#include "native_normal_pack.h"
++'''+function('gen/studiorender_01.c','f_2109A70')+(fixtures/'normal_pack_guard_main.c').read_text()
++assert 'if (!native_normal_pack_try(c)) f_2109A70(c);' in (repo/'gen/studiorender_19.c').read_text()
++va='''#define _GNU_SOURCE
++#include "rt.h"
++#include <assert.h>
++#include <sys/mman.h>
++#include <string.h>
++uint8_t *MEM;size_t g_arena_size;
++#define STALL_VA_ALLOC 0
++#define STALL_VA_FAIL 1
++static void rt_stall_count(int k,uint64_t v){(void)k;(void)v;}
++static uint64_t rt_stall_begin(void){return 0;}
++static void rt_stall_finish(int k,uint64_t b,uint64_t v){(void)k;(void)b;(void)v;}
++'''
++old=(fixtures/'va_regions_reference.c').read_text();old=re.sub(r'\b(g_regions|g_nregions|g_va_lock|gvalloc|gvfree)\b',lambda m:'old_'+m[1],old)
++source=(repo/'runtime/shims/heap.c').read_text();va+=old+source[source.index('/* ---- VirtualAlloc:'):]+(fixtures/'va_regions_main.c').read_text()
++source=(repo/'runtime/shims/kernel32.c').read_text();first=source.index('typedef struct { char dir[1024]');last=source.index('static void mkdirs_for',first)
++path='''#define _GNU_SOURCE
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <strings.h>
++#include <pthread.h>
++#include <assert.h>
++#include <dirent.h>
++#include <sys/stat.h>
++#include <unistd.h>
++#include <fcntl.h>
++#include "stall_trace.h"
++int rt_stall_enabled=1;static unsigned stat_calls,parent_hits;
++static int counted_stat(const char *p,struct stat *s){++stat_calls;return stat(p,s);}
++#define stat(...) counted_stat(__VA_ARGS__)
++void rt_stall_finish(enum StallKind k,uint64_t b,uint64_t v){(void)k;(void)b;(void)v;}
++void rt_stall_count(enum StallKind k,uint64_t v){if(k==STALL_PARENT_HIT)parent_hits+=v;}
++static char g_game_dir[1024],g_save_dir[1024];
++static const char *k_win_game_prefix="\\\\left4dead2\\\\",*k_win_user_prefix="\\\\users\\\\player\\\\";
++'''+source[first:last]+(fixtures/'missing_parent_main.c').read_text()
++for name,body in [('normal',normal),('va',va),('path',path)]:
++ if a.strict_normal and name!='normal':continue
++ file=a.output/(name+'.c');binary=file.with_suffix('');file.write_text(body)
++ flags=['-O3','-g','-fno-strict-aliasing','-fwrapv','-I'+str(repo/'runtime')]
++ if a.strict_normal:flags+=['-DLB_STRICT_ORDER']
++ if not a.android_serial:flags+=['-fsanitize=address,undefined','-fno-omit-frame-pointer']
++ subprocess.run([a.cc,*flags,str(file),'-lm','-pthread','-o',str(binary)],check=True)
++ if a.android_serial:
++  remote='/data/local/tmp/adobo-contract-'+uuid.uuid4().hex;adb=['adb','-s',a.android_serial]
++  try:
++   subprocess.run(adb+['push',str(binary),remote],check=True);subprocess.run(adb+['shell','chmod','700',remote],check=True)
++   subprocess.run(adb+['shell',remote],check=True,timeout=60)
++  finally:subprocess.run(adb+['shell','rm','-f',remote],check=False)
++ else:subprocess.run([str(binary.resolve())],check=True,timeout=90)
++# Deterministic old-bug reproduction: unchanged mtime with stale case listing.
++if not a.android_serial and not a.strict_normal:
++ old=(fixtures/'dircache_forget_reference.c').read_text();broken=re.sub(r'^static void dircache_forget\(.*?^\}',lambda m:old,path,count=1,flags=re.M|re.S)
++ file=a.output/'old-invalidation.c';file.write_text(broken);binary=file.with_suffix('')
++ subprocess.run([a.cc,'-O2','-I'+str(repo/'runtime'),str(file),'-lm','-pthread','-o',str(binary)],check=True)
++ result=subprocess.run([str(binary.resolve())],capture_output=True,text=True);(a.output/'old-invalidation.log').write_text(result.stdout+result.stderr)
++ assert result.returncode!=0 and 'rt_host_path' in result.stderr
++ root=re.search(r'test_root=(/tmp/adobo-path-[A-Za-z0-9]+)',result.stdout)
++ if root:shutil.rmtree(root[1])
++ print('Old invalidation reproduces stale listing at equal mtime; corrected path passes.')
+--- /dev/null
++++ tools/tests/fixtures/dircache_forget_reference.c
+@@ -0,0 +1,12 @@
++static void dircache_forget(const char *dir) {
++    pthread_mutex_lock(&g_pathcache_mu);
++    g_pathcache_gen++;
++    pthread_mutex_unlock(&g_pathcache_mu);
++
++    pthread_mutex_lock(&g_dircache_mu);
++    if (dir && dir[0]) {
++        for (int i = 0; i < DIRCACHE_SLOTS; i++)
++            if (g_dircache[i].names && !strcmp(g_dircache[i].dir, dir)) g_dircache[i].dir[0] = 0;
++    }
++    pthread_mutex_unlock(&g_dircache_mu);
++}
+--- /dev/null
++++ tools/tests/fixtures/missing_parent_main.c
+@@ -0,0 +1,26 @@
++int main(void){
++ char root[]=
++#ifdef __ANDROID__
++ "/data/local/tmp/adobo-path-XXXXXX";
++#else
++ "/tmp/adobo-path-XXXXXX";
++#endif
++assert(mkdtemp(root));printf("test_root=%s\n",root);fflush(stdout);snprintf(g_game_dir,sizeof g_game_dir,"%s",root);snprintf(g_save_dir,sizeof g_save_dir,"%s/save",root);
++ char dir[1024],file[1024],out[1024];snprintf(dir,sizeof dir,"%s/CaseAssets",root);assert(!mkdir(dir,0700));snprintf(file,sizeof file,"%s/Existing.vmt",dir);FILE *f=fopen(file,"w");assert(f);fclose(f);
++ assert(rt_host_path("C:\\Left4Dead2\\caseassets\\EXISTING.vmt",out,sizeof out));assert(!strcmp(out,file));
++ assert(!rt_host_path("C:\\Left4Dead2\\CaseAssets\\Absent\\a.vmt",out,sizeof out));unsigned before=stat_calls,old_parent_hits=parent_hits;
++ assert(!rt_host_path("C:\\Left4Dead2\\caseassets\\ABSENT\\b.vmt",out,sizeof out));assert(stat_calls==before && parent_hits>=old_parent_hits+1);
++ before=stat_calls;assert(!rt_host_path("C:\\Left4Dead2\\CaseAssets\\missing_file_a.vmt",out,sizeof out));assert(!rt_host_path("C:\\Left4Dead2\\CaseAssets\\missing_file_b.vmt",out,sizeof out));assert(stat_calls>before);
++ struct stat saved;snprintf(dir,sizeof dir,"%s/CaseAssets",root);assert(!stat(dir,&saved));
++ snprintf(dir,sizeof dir,"%s/CaseAssets/Absent",root);assert(!mkdir(dir,0700));snprintf(file,sizeof file,"%s/b.vmt",dir);f=fopen(file,"w");assert(f);fclose(f);
++ char parent_dir[1024];snprintf(parent_dir,sizeof parent_dir,"%s/CaseAssets",root);struct timespec times[2]={saved.st_atim,saved.st_mtim};assert(!utimensat(AT_FDCWD,parent_dir,times,0));dircache_forget("");
++ assert(rt_host_path("C:\\Left4Dead2\\caseassets\\absent\\B.vmt",out,sizeof out));assert(!strcmp(out,file));
++ before=stat_calls;old_parent_hits=parent_hits;
++ assert(!rt_host_path("C:\\Left4Dead2\\cfg\\Never\\a.cfg",out,sizeof out));assert(!rt_host_path("C:\\Left4Dead2\\cfg\\Never\\b.cfg",out,sizeof out));assert(stat_calls>before && parent_hits==old_parent_hits);
++ char cfg[1024];snprintf(cfg,sizeof cfg,"%s/cfg",root);assert(!mkdir(cfg,0700));strcat(cfg,"/Never");assert(!mkdir(cfg,0700));snprintf(file,sizeof file,"%s/b.cfg",cfg);f=fopen(file,"w");assert(f);fclose(f);
++ assert(rt_host_path("C:\\Left4Dead2\\cfg\\Never\\b.cfg",out,sizeof out));
++ assert(!unlink(file));assert(!rmdir(cfg));snprintf(cfg,sizeof cfg,"%s/cfg",root);assert(!rmdir(cfg));
++ snprintf(file,sizeof file,"%s/CaseAssets/Absent/b.vmt",root);assert(!unlink(file));snprintf(dir,sizeof dir,"%s/CaseAssets/Absent",root);assert(!rmdir(dir));snprintf(file,sizeof file,"%s/CaseAssets/Existing.vmt",root);assert(!unlink(file));snprintf(dir,sizeof dir,"%s/CaseAssets",root);assert(!rmdir(dir));assert(!rmdir(root));
++ for(unsigned i=0;i<DIRCACHE_SLOTS;++i)free(g_dircache[i].names);
++ puts("Actual filesystem: missing-parent sibling syscalls eliminated; case aliases, existing parents, invalidation/recreation and mutable configs pass");return 0;
++}
+--- /dev/null
++++ tools/tests/fixtures/normal_pack_guard_main.c
+@@ -0,0 +1,35 @@
++static uint32_t rng=0x9281abe3;
++static uint32_t random_bits(void){rng^=rng<<13;rng^=rng>>17;rng^=rng<<5;return rng;}
++static CPU random_cpu(void){CPU c;unsigned char *p=(void*)&c;for(size_t i=0;i<sizeof(c);++i)p[i]=(unsigned char)random_bits();c.r[R_ESP]=0xf000;c.r[R_ECX]=0x100;return c;}
++static void actual_normal(CPU *c){if(!native_normal_pack_try(c))f_2109A70(c);}
++int main(void){
++ MEM=mmap(NULL,0x100000000ull,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS|MAP_NORESERVE,-1,0);assert(MEM!=MAP_FAILED);
++ M32(0x1bc)=0x8000;
++ const uint32_t constants[]={0x3f800000,0xbf800000,0x427c0000,0x3f000000,0x42800000,0x43000000};
++ const uint32_t addresses[]={0x217e20c,0x217e208,0x217e3bc,0x217e32c,0x217e278,0x217e290};
++ unsigned fast=0,slow=0;
++ for(unsigned i=0;i<600000;++i){
++  for(unsigned k=0;k<6;++k)M32(addresses[k])=constants[k];
++  CPU c=random_cpu();unsigned char before[128],expected[128];
++  for(unsigned k=1;k<=3;++k){
++   M32(c.r[4]+4*k)=random_bits();
++   if(i%3==0)MF32(c.r[4]+4*k)=(int32_t)random_bits()/2147483648.0f;
++   if(i%19==0)M32(c.r[4]+4*k)=(i&1)?0x80000000u:0;
++   if(i%31==0)M32(c.r[4]+4*k)=0x7fc00000u|((i+k)&0x3fffff);
++   if(i%37==0)M32(c.r[4]+4*k)=0x37800000u+(k-1);
++  }
++  if(i%23==0)M32(addresses[i%6])^=1u;
++  memcpy(before,MEM+c.r[4]-64,128);uint32_t out=M32(0x8000);CPU a=c,b=c;
++  f_2109A70(&a);memcpy(expected,MEM+c.r[4]-64,128);uint32_t wanted=M32(0x8000);
++  memcpy(MEM+c.r[4]-64,before,128);M32(0x8000)=out;
++  if(native_normal_pack_try(&b))++fast;else{++slow;f_2109A70(&b);}
++  if(memcmp(&a,&b,sizeof(a)) || memcmp(expected,MEM+c.r[4]-64,128) || M32(0x8000)!=wanted){fprintf(stderr,"normal state mismatch case%u\n",i);abort();}
++ }
++#ifndef LB_STRICT_ORDER
++ assert(fast>100000 && slow>100000);
++#else
++ assert(fast==0 && slow==600000);
++#endif
++ printf("600000 normal pack cases: fullCPU/XMM/stack/output match; fast%u fallback%u\n",fast,slow);
++ munmap(MEM,0x100000000ull);return 0;
++}
+--- /dev/null
++++ tools/tests/fixtures/va_regions_main.c
+@@ -0,0 +1,32 @@
++static uint32_t seed=0xace01238;
++static uint32_t random_bits(void){seed^=seed<<13;seed^=seed>>17;seed^=seed<<5;return seed;}
++static void equal_regions(unsigned step){
++ if(g_nregions!=old_g_nregions || memcmp(g_regions,old_g_regions,g_nregions*sizeof(*g_regions))){fprintf(stderr,"region state mismatch at%u\n",step);abort();}
++ unsigned char seen[MAX_REGIONS]={0};for(int p=0;p<g_nregions;++p){unsigned i=g_va_order[p];assert(i<(unsigned)g_nregions && !seen[i]);seen[i]=1;if(p)assert(g_regions[g_va_order[p-1]].base<=g_regions[i].base);}
++}
++static void release_all(void){while(g_nregions){uint32_t p=g_regions[0].base;old_gvfree(p);gvfree(p);}equal_regions(0);}
++int main(void){
++ MEM=mmap(NULL,0x100000000ull,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS|MAP_NORESERVE,-1,0);assert(MEM!=MAP_FAILED);
++ for(unsigned i=0;i<180000;++i){
++  unsigned action=random_bits()%10;
++  if(action<7){
++   uint32_t n=(random_bits()%97)*65536u+(random_bits()&65535u),addr=0;
++   if(i%29==0)n=0;if(i%31==0)n=0xffff0001u;if(i%37==0)n=0x7fffffffu;
++   if(g_nregions && action==0){unsigned k=random_bits()%g_nregions;addr=g_regions[k].base+(g_regions[k].size ? random_bits()%g_regions[k].size : 0);}
++   uint32_t a=old_gvalloc(addr,n),b=gvalloc(addr,n);
++   if(a!=b){fprintf(stderr,"allocation mismatch step%u addr%x size%x: %x/%x\n",i,addr,n,a,b);abort();}
++  } else {
++   uint32_t addr=g_nregions && action!=9 ? g_regions[random_bits()%g_nregions].base : random_bits();
++   old_gvfree(addr);gvfree(addr);
++  }
++  equal_regions(i);
++  if(i%5000==4999)release_all();
++
++ }
++ release_all();
++ g_arena_size=GUEST_VA_BASE+4*65536;
++ for(unsigned i=0;i<8;++i){assert(old_gvalloc(0,65536)==gvalloc(0,65536));equal_regions(i);}release_all();g_arena_size=0;
++ for(unsigned i=0;i<MAX_REGIONS+2;++i){assert(old_gvalloc(0,0)==gvalloc(0,0));equal_regions(i);}release_all();
++ uint32_t p=gvalloc(0,65536);assert(p);memset(MEM+p,0xa5,65536);gvfree(p);assert(gvalloc(0,65536)==p);for(unsigned i=0;i<65536;++i)assert(!M8(p+i));gvfree(p);
++ puts("180000 exact allocation/free/commit operations match original addresses and region state; holes, zero/overflow sizes, region limit, sorted-view invariants and zero-on-reuse pass");return 0;
++}
+--- /dev/null
++++ tools/tests/fixtures/va_regions_reference.c
+@@ -0,0 +1,57 @@
++/* ---- VirtualAlloc: 64 KiB granularity, first-fit over a region list ---- */
++#define MAX_REGIONS 4096
++static struct { uint32_t base, size; } g_regions[MAX_REGIONS];
++static int g_nregions;
++static pthread_mutex_t g_va_lock = PTHREAD_MUTEX_INITIALIZER;
++
++uint32_t gvalloc(uint32_t addr, uint32_t size) {
++    uint64_t alloc_begin=rt_stall_begin(), probes=0;
++    size = (size + 0xFFFF) & ~0xFFFFu;
++    pthread_mutex_lock(&g_va_lock);
++    if (addr) {
++        /* commit inside an existing reservation: already backed */
++        for (int i = 0; i < g_nregions; i++)
++            if (addr >= g_regions[i].base && addr < g_regions[i].base + g_regions[i].size) {
++                pthread_mutex_unlock(&g_va_lock);
++                if (alloc_begin) rt_stall_finish(STALL_VA_ALLOC,alloc_begin,(uint64_t)i+1);
++                return addr;
++            }
++        probes+=g_nregions;
++    }
++    uint32_t cand = GUEST_VA_BASE;
++    for (;;) {
++        int clash = 0;
++        probes+=g_nregions;
++        for (int i = 0; i < g_nregions; i++) {
++            uint32_t b = g_regions[i].base, e = b + g_regions[i].size;
++            if (cand < e && cand + size > b) { cand = e; clash = 1; }
++        }
++        if (!clash) break;
++    }
++    extern size_t g_arena_size;
++    uint32_t va_limit = (g_arena_size > 0 && g_arena_size < GUEST_VA_END)
++        ? (uint32_t)g_arena_size
++        : GUEST_VA_END;
++    if ((uint64_t)cand + size > va_limit || g_nregions == MAX_REGIONS) {
++        pthread_mutex_unlock(&g_va_lock);
++        if (alloc_begin) rt_stall_finish(STALL_VA_ALLOC,alloc_begin,probes);
++        return 0;
++    }
++    g_regions[g_nregions].base = cand;
++    g_regions[g_nregions].size = size;
++    g_nregions++;
++    pthread_mutex_unlock(&g_va_lock);
++    if (alloc_begin) rt_stall_finish(STALL_VA_ALLOC,alloc_begin,probes);
++    return cand; /* pages are zero: never touched, or dropped by gvfree */
++}
++
++void gvfree(uint32_t addr) {
++    pthread_mutex_lock(&g_va_lock);
++    for (int i = 0; i < g_nregions; i++)
++        if (g_regions[i].base == addr) {
++            madvise(MEM + addr, g_regions[i].size, MADV_DONTNEED);
++            g_regions[i] = g_regions[--g_nregions];
++            break;
++        }
++    pthread_mutex_unlock(&g_va_lock);
++}
+--- before/tools/tests/path_key_cache_test.py
++++ tools/tests/path_key_cache_test.py
+@@ -12,14 +12,22 @@
+ #include <pthread.h>
+ #include <assert.h>
+ static unsigned backing_calls;
++static int trigger_epoch_change;
++static void change_epoch(void);
+ static char g_game_dir[1024]="/mock/game",g_save_dir[1024]="/mock/save";
+ static const char *k_win_game_prefix="\\left4dead2\\",*k_win_user_prefix="\\users\\player\\";
+ static uint64_t rt_stall_begin(void){return 0;}
+ #define STALL_FILE_PATH 0
++#define STALL_PATH_HIT 1
++#define STALL_PATH_MISS 2
++#define STALL_PATH_REPLACE 3
++static void rt_stall_count(int k,uint64_t v){(void)k;(void)v;}
+ static void rt_stall_finish(int k,uint64_t begin,uint64_t value){(void)k;(void)begin;(void)value;}
+-static int resolve_ci(char *path){backing_calls++;return strstr(path,"missing")==NULL;}
++static int resolve_ci(char *path){backing_calls++;if(trigger_epoch_change){trigger_epoch_change=0;change_epoch();}return strstr(path,"missing")==NULL;}
++static int resolve_asset_ci(char *path,int immutable){(void)immutable;return resolve_ci(path);}
+ '''
+-main=r'''int main(void){
++main=r'''static void change_epoch(void){++g_pathcache_gen;}
++int main(void){
+  const char *paths[]={"C:\\Left4Dead2\\Materials\\Wall.vmt","c:/left4dead2/materials/wall.vmt","C:\\LEFT4DEAD2/materials\\WALL.vmt"};
+  char out[1024],first[1024];
+  for(unsigned i=0;i<3;++i){assert(fnv1a_ci(paths[0])==fnv1a_ci(paths[i]));assert(rt_host_path(paths[i],out,sizeof(out)));if(!i)strcpy(first,out);else {if(backing_calls!=1){printf("Baseline alias cache misses reproduced: %u lookups instead of1\n",backing_calls);return 42;}assert(!strcmp(first,out));}}
+@@ -28,6 +36,8 @@
+  unsigned n=backing_calls;assert(!rt_host_path("C:\\Left4Dead2\\missing.vmt",out,sizeof(out)));unsigned miss=backing_calls;
+  assert(miss>n);assert(!rt_host_path("c:/left4dead2/MISSING.vmt",out,sizeof(out)));assert(backing_calls==miss);
+  n=backing_calls;assert(rt_host_path("C:\\Left4Dead2\\cfg\\test.cfg",out,sizeof(out)));assert(rt_host_path("c:/left4dead2/CFG/test.cfg",out,sizeof(out)));assert(backing_calls==n+2);
++ trigger_epoch_change=1;n=backing_calls;assert(rt_host_path("C:\\Left4Dead2\\race.vmt",out,sizeof(out)));unsigned after_race=backing_calls;assert(after_race>n);assert(rt_host_path("C:\\Left4Dead2\\race.vmt",out,sizeof(out)));assert(backing_calls>after_race);
++ trigger_epoch_change=1;n=backing_calls;assert(!rt_host_path("C:\\Left4Dead2\\missing_race.vmt",out,sizeof(out)));after_race=backing_calls;assert(after_race>n);assert(!rt_host_path("C:\\Left4Dead2\\missing_race.vmt",out,sizeof(out)));assert(backing_calls>after_race);
+  puts("Actual path cache: slash/case aliases, original fallback behavior, generation invalidation, negative cache and mutable bypass passed");return 0;}
+ '''
+ # The raw Python string above deliberately carries C backslash escapes.
+--- before/tools/tests/stall_trace_test.c
++++ tools/tests/stall_trace_test.c
+@@ -10,6 +10,7 @@
+         uint64_t now = rt_stall_begin();
+         assert(now);
+         rt_stall_finish(STALL_SHADOW_METADATA, now - 1000000, 1);
++        record(STALL_FILE_OTHER_SMALL,now,now,5,0);
+         rt_stall_frame();
+     }
+     return NULL;
+@@ -24,6 +25,8 @@
+     snprintf(path, sizeof(path), "%s/events.csv", g_save_dir);
+     output = fopen(path, "w");
+     assert(output);
++    snprintf(path,sizeof path,"%s/frame_totals.csv",g_save_dir);
++    frame_output=fopen(path,"w"); assert(frame_output);
+     threshold = 100000;
+     rt_stall_enabled = 1;
+     assert(pthread_create(&writer, NULL, trace_writer, NULL) == 0);
+@@ -31,16 +34,18 @@
+     for (unsigned i = 0; i < 4; ++i)
+         assert(pthread_create(&producers[i], NULL, produce, NULL) == 0);
+     for (unsigned i = 0; i < 4; ++i) assert(pthread_join(producers[i], NULL) == 0);
++    record(STALL_FILE_ARCHIVE_SMALL, 100000, 150000, 4096, 0);
++    rt_stall_count(STALL_PATH_HIT,1);
+     rt_stall_frame_span(100000, 200000, 100); /* retained below the event threshold */
+     rt_stall_vulkan(L4D2_VK_GRAPHICS_PIPELINE, 100000, 2100000, 2);
+     rt_stall_vulkan(999, 100000, 2100000, 2); /* invalid external kind ignored */
+-    record(STALL_FILE_ARCHIVE_SMALL, 100000, 150000, 4096, 0);
+     trace_close();
+     assert(atomic_load(&totals[STALL_SHADOW_METADATA].calls) == 40000);
+     assert(atomic_load(&totals[STALL_SHADOW_METADATA].value) == 40000);
+     assert(atomic_load(&frame) == 40000);
+     assert(atomic_load(&totals[STALL_FILE_ARCHIVE_SMALL].calls) == 1);
+     assert(atomic_load(&totals[STALL_FILE_ARCHIVE_SMALL].value) == 4096);
++    snprintf(path,sizeof path,"%s/events.csv",g_save_dir);
+     FILE *events_file = fopen(path, "r");
+     assert(events_file);
+     unsigned recorded = 0;
+@@ -58,5 +63,13 @@
+         found |= strstr(line, "shadow_metadata_alloc,40000,") != NULL;
+     fclose(totals_file);
+     assert(found);
++    snprintf(path,sizeof path,"%s/frame_totals.csv",g_save_dir);
++    FILE *summary=fopen(path,"r");assert(summary);int io=0,hit=0;
++    while(fgets(line,sizeof line,summary)) {
++        io |= strstr(line,",file_archive_small,1,50000,4096,")!=NULL;
++        hit |= strstr(line,",path_hit,1,0,1,")!=NULL;
++        assert(!strstr(line,",file_other_small,"));
++    }
++    fclose(summary);assert(io && hit);
+     printf("Stall trace: 40000 concurrent events plus frame/pipeline records accounted for (%u written); totals and shutdown passed\n", recorded);
+ }

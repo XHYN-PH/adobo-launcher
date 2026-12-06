@@ -1,0 +1,1606 @@
+--- a/runtime/entry.c
++++ b/runtime/entry.c
+@@ -7,6 +7,7 @@
+ #include "rt.h"
+ #include "rt_table.h"
+ #include "perf.h"
++#include "performance.h"
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+@@ -236,6 +237,7 @@
+     extern void rt_install_mobile_config(void);
+     rt_install_mobile_config();
+     rt_init_shims();
++    rt_performance_configure();
+     configure_dxvk_profile();
+     rt_perf_init();
+ 
+--- /dev/null
++++ b/runtime/performance.c
+@@ -0,0 +1,187 @@
++#define _GNU_SOURCE
++#include "rt.h"
++#include "perf.h"
++#include "performance.h"
++#include "frame_work.h"
++#include <errno.h>
++#include <stdatomic.h>
++#include <time.h>
++#include <unistd.h>
++#ifdef __ANDROID__
++#include <SDL3/SDL.h>
++#include <SDL3/SDL_system.h>
++#include <dlfcn.h>
++#include <dirent.h>
++#include <sys/stat.h>
++#include <sys/syscall.h>
++
++/* Resolve API 33 dynamically: the APK still loads on its API 31 minimum. */
++typedef struct APerformanceHintManager HintManager;
++typedef struct APerformanceHintSession HintSession;
++static HintManager *(*hint_manager)(void);
++static HintSession *(*hint_create)(HintManager *, const int32_t *, size_t, int64_t);
++static int (*hint_report)(HintSession *, int64_t);
++static void (*hint_close)(HintSession *);
++static HintManager *manager;
++static HintSession *session;
++static int enabled, target_fps = 60;
++static _Atomic int foreground = 1, failed;
++static int32_t render_tid;
++static FILE *metrics;
++static uint64_t reports, rejected, actual_sum, metric_start, start_time;
++static char override_path[1200];
++static uint64_t next_poll;
++static _Thread_local FrameWork work;
++
++typedef struct { int cache, hints, fps; } TestConfig;
++static TestConfig read_test_config(void) {
++    TestConfig config = {1, 0, 60};
++    FILE *f = override_path[0] ? fopen(override_path, "r") : NULL;
++    char line[128];
++    if (f) {
++        while (fgets(line, sizeof(line), f)) {
++            int n;
++            if (sscanf(line, "pipeline_cache=%d", &n) == 1 && (n == 0 || n == 1)) config.cache = n;
++            if (sscanf(line, "performance_hints=%d", &n) == 1 && (n == 0 || n == 1)) config.hints = n;
++            if (sscanf(line, "hint_target_fps=%d", &n) == 1 && n >= 30 && n <= 240) config.fps = n;
++        }
++        fclose(f);
++    }
++    return config;
++}
++
++static void close_hint(void) {
++    if (session) { hint_close(session); session = NULL; }
++    work.start = work.sleep = 0;
++}
++
++static size_t frame_threads(int32_t tids[8]) {
++    size_t count = 1;
++    tids[0] = render_tid;
++    DIR *dir = opendir("/proc/self/task");
++    if (!dir) return count;
++    struct dirent *entry;
++    while (count < 8 && (entry = readdir(dir))) {
++        char *end;
++        long tid = strtol(entry->d_name, &end, 10);
++        if (*end || tid <= 0 || tid > INT32_MAX || tid == render_tid) continue;
++        char path[128], name[32];
++        snprintf(path, sizeof(path), "/proc/self/task/%ld/comm", tid);
++        FILE *f = fopen(path, "r");
++        if (!f) continue;
++        int read = fgets(name, sizeof(name), f) != NULL;
++        fclose(f);
++        if (!read) continue;
++        name[strcspn(name, "\n")] = 0;
++        if (!strcmp(name, "dxvk-cs") || !strcmp(name, "dxvk-submit")) tids[count++] = (int32_t)tid;
++    }
++    closedir(dir);
++    return count;
++}
++
++void rt_performance_configure(void) {
++    /* A private diagnostic override configures the renderer at startup.
++     * Scheduling keys are also polled for controlled in-process comparisons.
++     * It is never bundled or created by normal gameplay. */
++    const char *files = SDL_GetAndroidInternalStoragePath();
++    char path[1200];
++    if (files) snprintf(override_path, sizeof(override_path), "%s/performance-test.conf", files);
++    TestConfig config = read_test_config();
++    enabled = config.hints; target_fps = config.fps;
++    const char *root = SDL_GetAndroidCachePath();
++    if (root) {
++        snprintf(path, sizeof(path), "%s/l4d2-pipelines", root);
++        if (!mkdir(path, 0700) || errno == EEXIST) setenv("DXVK_PIPELINE_CACHE_PATH", path, 1);
++    }
++    setenv("DXVK_PIPELINE_CACHE", config.cache ? "1" : "0", 1);
++    start_time = rt_perf_now();
++    render_tid = (int32_t)syscall(SYS_gettid);
++    void *lib = dlopen("libandroid.so", RTLD_NOW | RTLD_LOCAL);
++    if (lib) {
++        hint_manager = (void *)dlsym(lib, "APerformanceHint_getManager");
++        hint_create = (void *)dlsym(lib, "APerformanceHint_createSession");
++        hint_report = (void *)dlsym(lib, "APerformanceHint_reportActualWorkDuration");
++        hint_close = (void *)dlsym(lib, "APerformanceHint_closeSession");
++    }
++    if (!hint_manager || !hint_create || !hint_report || !hint_close || !(manager = hint_manager())) {
++        failed = 1;
++        LOG("[SCHED] Android performance hints unavailable; using system scheduling");
++    }
++    // Keep libandroid loaded while its resolved functions may be called.
++    snprintf(path, sizeof(path), "%s/scheduling.csv", g_save_dir);
++    metrics = fopen(path, "w");
++    if (metrics) {
++        fprintf(metrics, "# enabled=%d tid=%d target_fps=%d available=%d\n", enabled, render_tid, target_fps, !failed);
++        fputs("elapsed_s,reports,rejected,mean_work_ms\n", metrics); fflush(metrics);
++    }
++    atexit(close_hint);
++}
++
++void rt_performance_focus(int active) {
++    foreground = active;
++    close_hint();
++    LOG("[SCHED] foreground=%d", active);
++}
++
++void rt_performance_reset(void) { close_hint(); }
++
++void rt_performance_before_present(uint64_t now) {
++    if ((int32_t)syscall(SYS_gettid) != render_tid) return;
++    if (now >= next_poll) {
++        next_poll = now + 5000000000ull;
++        TestConfig config = read_test_config();
++        if (enabled != config.hints || target_fps != config.fps) {
++            close_hint(); enabled = config.hints; target_fps = config.fps;
++            failed = !manager;
++            reports = rejected = actual_sum = 0;
++            LOG("[SCHED] hints=%d target=%d fps", enabled, target_fps);
++            if (metrics) { fprintf(metrics, "# hints=%d target_fps=%d\n", enabled, target_fps); fflush(metrics); }
++        }
++    }
++    if (!enabled || failed || !foreground) return;
++    uint64_t actual = frame_work_end(&work, now);
++    if (!actual) { rejected++; return; }
++    if (!session) {
++        int32_t tids[8];
++        size_t count = frame_threads(tids);
++        session = hint_create(manager, tids, count, 1000000000ll / target_fps);
++        LOG("[SCHED] hint session %s, frame threads=%zu target=%d fps", session ? "created" : "unavailable", count, target_fps);
++        for (size_t i = 0; i < count; i++) LOG("[SCHED] frame thread %zu tid=%d", i, tids[i]);
++        if (!session) { failed = 1; return; }
++    }
++    int error = hint_report(session, actual);
++    if (error) {
++        LOG("[SCHED] hint report failed: %d; using system scheduling", error);
++        close_hint(); failed = 1; return;
++    }
++    reports++; actual_sum += actual;
++    if (!metric_start) metric_start = now;
++    if (metrics && now - metric_start >= 5000000000ull) {
++        fprintf(metrics, "%.3f,%llu,%llu,%.3f\n", (now - start_time) / 1e9,
++            (unsigned long long)reports, (unsigned long long)rejected,
++            reports ? actual_sum / (reports * 1e6) : 0.0);
++        fflush(metrics); metric_start = now;
++    }
++}
++
++void rt_performance_after_present(void) {
++    if (!enabled || failed || !foreground || (int32_t)syscall(SYS_gettid) != render_tid) return;
++    work = (FrameWork){rt_perf_now(), 0};
++}
++
++uint64_t rt_performance_sleep_begin(void) {
++    return work.start && enabled && !failed && foreground ? rt_perf_now() : 0;
++}
++
++void rt_performance_sleep_end(uint64_t begin) {
++    if (begin && work.start) work.sleep += rt_perf_now() - begin;
++}
++#else
++void rt_performance_configure(void) {}
++void rt_performance_focus(int active) { (void)active; }
++void rt_performance_reset(void) {}
++void rt_performance_before_present(uint64_t now) { (void)now; }
++void rt_performance_after_present(void) {}
++uint64_t rt_performance_sleep_begin(void) { return 0; }
++void rt_performance_sleep_end(uint64_t begin) { (void)begin; }
++#endif
+--- /dev/null
++++ b/runtime/performance.h
+@@ -0,0 +1,15 @@
++#pragma once
++#include <stdint.h>
++#ifdef __cplusplus
++extern "C" {
++#endif
++void rt_performance_configure(void);
++void rt_performance_before_present(uint64_t now);
++void rt_performance_after_present(void);
++void rt_performance_focus(int foreground);
++void rt_performance_reset(void);
++uint64_t rt_performance_sleep_begin(void);
++void rt_performance_sleep_end(uint64_t begin);
++#ifdef __cplusplus
++}
++#endif
+--- /dev/null
++++ b/runtime/frame_work.h
+@@ -0,0 +1,12 @@
++#pragma once
++#include <stdint.h>
++
++/* Track only completed foreground work, excluding presentation and explicit
++ * guest pacing sleeps. A long gap is a load/resume, not a steady frame. */
++typedef struct { uint64_t start, sleep; } FrameWork;
++static inline uint64_t frame_work_end(FrameWork *w, uint64_t now) {
++    uint64_t span = w->start && now > w->start ? now - w->start : 0;
++    uint64_t actual = span > w->sleep ? span - w->sleep : 0;
++    w->start = w->sleep = 0;
++    return span <= 250000000ull ? actual : 0;
++}
+--- a/runtime/platform_sdl.c
++++ b/runtime/platform_sdl.c
+@@ -2,6 +2,7 @@
+  * The same code runs on desktop Linux and on Android. */
+ #include "game.h"
+ #include "rt.h"
++#include "performance.h"
+ #include <SDL3/SDL.h>
+ #ifndef __ANDROID__
+ #include <fcntl.h>
+@@ -338,11 +339,14 @@
+         }
+         if (e.type == SDL_EVENT_WINDOW_FOCUS_LOST ||
+             e.type == SDL_EVENT_WILL_ENTER_BACKGROUND) {
++            rt_performance_focus(0);
+             extern void touch_cancel_input(void);
+             extern void user32_release_inputs(void);
+             touch_cancel_input();
+             user32_release_inputs();
+         }
++        if (e.type == SDL_EVENT_WINDOW_FOCUS_GAINED ||
++            e.type == SDL_EVENT_DID_ENTER_FOREGROUND) rt_performance_focus(1);
+         if (e.type == SDL_EVENT_QUIT) {
+             LOG("quit requested");
+             fflush(NULL);
+--- a/runtime/shims/kernel32.c
++++ b/runtime/shims/kernel32.c
+@@ -2,6 +2,7 @@
+ #define _GNU_SOURCE
+ #include "game.h"
+ #include "rt.h"
++#include "performance.h"
+ #include <ctype.h>
+ #include <dirent.h>
+ #include <errno.h>
+@@ -465,8 +466,10 @@
+ SHIM(SetThreadExecutionState) { RET(0x80000000u, 1); }
+ SHIM(Sleep) {
+     uint32_t ms = ARG(0);
++    uint64_t sleep_begin = rt_performance_sleep_begin();
+     if (ms == 0) { usleep(100); sched_yield(); }
+     else usleep(ms * 1000);
++    rt_performance_sleep_end(sleep_begin);
+     RET(0, 1);
+ }
+ 
+@@ -936,7 +939,9 @@
+     uint32_t ms = ARG(0), alertable = ARG(1);
+     if (alertable && run_apcs(c)) RET(0xC0, 2);  /* WAIT_IO_COMPLETION */
+     if (ms == 0xFFFFFFFFu) ms = 1;  /* nothing else can queue an APC for us */
++    uint64_t sleep_begin = rt_performance_sleep_begin();
+     if (ms == 0) sched_yield(); else usleep(ms * 1000u);
++    rt_performance_sleep_end(sleep_begin);
+     RET(0, 2);
+ }
+ 
+--- a/runtime/d3d9_bridge.cpp
++++ b/runtime/d3d9_bridge.cpp
+@@ -9,6 +9,7 @@
+ void shadow_forget(void *obj);
+ #include "d3d9_bridge.h"
+ #include "perf.h"
++#include "performance.h"
+ #include "bridge_object_slots.h"
+ extern "C" int touch_available(void);
+ extern "C" void touch_draw(IDirect3DDevice9 *d);
+@@ -416,6 +417,7 @@
+ }
+ 
+ void B_IDirect3D9_CreateDevice(CPU *c) {
++    rt_performance_reset();
+     auto *d3d = (IDirect3D9 *)com_host(ARG(0));
+     D3DPRESENT_PARAMETERS pp;
+     pp_from_guest(ARG(5), &pp);
+@@ -464,6 +466,7 @@
+ }
+ 
+ void B_IDirect3DDevice9_Reset(CPU *c) {
++    rt_performance_reset();
+     auto *d = (IDirect3DDevice9 *)com_host(ARG(0));
+     D3DPRESENT_PARAMETERS pp;
+     pp_from_guest(ARG(1), &pp);
+@@ -543,9 +546,11 @@
+     RECT vr = view_rect();
+     const RECT *dst = ARG(2) ? (const RECT *)GPTR(ARG(2)) : (vr.left || vr.top) ? &vr : nullptr;
+     uint64_t present_begin = rt_perf_now();
++    rt_performance_before_present(present_begin);
+     HRESULT hr = d->Present((const RECT *)GPTR(ARG(1)), dst, nullptr, (const RGNDATA *)GPTR(ARG(4)));
+     rt_perf_frame(present_begin, (int32_t)hr);
+     platform_present_hook();
++    rt_performance_after_present();
+     rt_hybrid_sync_cpu(c);
+     bisect_present();
+     RET(hr, 5);
+@@ -567,9 +572,11 @@
+     RECT vr = view_rect();
+     const RECT *dst = ARG(2) ? (const RECT *)GPTR(ARG(2)) : (vr.left || vr.top) ? &vr : nullptr;
+     uint64_t present_begin = rt_perf_now();
++    rt_performance_before_present(present_begin);
+     HRESULT hr = s->Present((const RECT *)GPTR(ARG(1)), dst, nullptr, (const RGNDATA *)GPTR(ARG(4)), ARG(5));
+     rt_perf_frame(present_begin, (int32_t)hr);
+     platform_present_hook();
++    rt_performance_after_present();
+     rt_hybrid_sync_cpu(c);
+     RET(hr, 6);
+ }
+--- a/android/app/build.gradle
++++ b/android/app/build.gradle
+@@ -13,8 +13,8 @@
+         applicationId "com.valvesoftware.l4d2"
+         minSdk 31 // Android 12+ required
+         targetSdk 34
+-        versionCode 81
+-        versionName "0.81.0-bridge-opt"
++        versionCode 86
++        versionName "0.86.0-cache-scheduling"
+ 
+         ndk {
+             abiFilters 'arm64-v8a'
+--- a/android/app/src/main/assets/licenses/renderer-build.json
++++ b/android/app/src/main/assets/licenses/renderer-build.json
+@@ -23,10 +23,12 @@
+     "patches/dxvk-gplall/0002-preserve-sdr-swapchain-bit-depth.patch": "b857790e35755ad3e119ab2058fdb5e3881e4ce617f330ef081383f76fcd0604",
+     "patches/dxvk-gplall/0003-portable-builtin-shader-modules.patch": "85e7fa7709e9925c75c67ac44a37d3ad2eb5efa0b990ae13d745cce8eadfce7e",
+     "patches/dxvk-gplall/0004-disable-shadow-samplers-option.patch": "3f74259714682305495df2af754458d49428dd10cfa1cc057adfd59f02b70984",
+-    "patches/dxvk-gplall/0005-qualcomm-single-queue-transfer.patch": "36f6f809ce3d48ce5d211920a0142f679d7175d738141315c971c05d248d9d47"
++    "patches/dxvk-gplall/0005-qualcomm-single-queue-transfer.patch": "36f6f809ce3d48ce5d211920a0142f679d7175d738141315c971c05d248d9d47",
++    "patches/dxvk-gplall/0006-persistent-vulkan-pipeline-cache.patch": "45c246fc3ce610b11a1ef5b11912dd125327897e662e2a903e858c3ec5ab7f18",
++    "patches/dxvk-gplall/0007-deduplicate-state-cache-prewarm.patch": "de05a7cf4ef5636736a61b8744bdeb72d42c0ca4f32dea0dd2e86a78ce3bd775"
+   },
+   "libraries": {
+-    "libSDL3.so": "e37b8a47261bf2b41a98ed87cefdaea9db214fa8d7479886bc661e1d1bf11bb3",
+-    "libdxvk_d3d9.so": "70caa77050ce9e734b02d2a9cca85212307f1f38d6b1762846b1a2023beef4ea"
++    "libSDL3.so": "8d68be521020bfded8f6fd06def1652c52cbbdcd749d966c06af73f94c1f352e",
++    "libdxvk_d3d9.so": "5881027847e30cd0f344dd16f4a0ebc0d148e3fbae20f8571fec53cfe44730fa"
+   }
+ }
+--- a/docs/BUILD_GUIDE.md
++++ b/docs/BUILD_GUIDE.md
+@@ -106,3 +106,77 @@
+ require normal COM ownership; they do not make a released object valid.
+ Buffer generations share the mirror's existing mutex, and required guest/host
+ copies and D3D state calls remain intact.
++
++## Vulkan cache and Android scheduling
++
++The pinned renderer now applies `0006-persistent-vulkan-pipeline-cache.patch`
++and `0007-deduplicate-state-cache-prewarm.patch`. Finish the renderer build
++before building the APK so Gradle packages the updated imported library:
++
++```bash
++python3 tools/build_renderer.py --jobs 3
++python3 tools/build_android.py --cpu-profile artifacts/cpu-profile/manifest.json \
++  --output artifacts/optimized.apk --log-dir artifacts/optimized-build
++```
++
++The Vulkan binary cache lives in the app's private cache directory under
++`l4d2-pipelines/`. Filenames include GPU vendor/device, driver version, and
++pipeline-cache UUID. Loading validates a size limit, checksum, and Vulkan
++header before passing opaque data to the driver. Invalid data or a rejected
++cache falls back to ordinary compilation. Snapshots run on a background
++thread after compilation has been quiet, without a GPU-idle wait; atomic
++replacement preserves the previous complete file. Identical warm blobs are
++not rewritten. Each file is limited to 64 MiB. Android may evict app cache.
++
++The existing DXVK state cache remains in the save directory. Prewarming
++queues each shader set once and still compiles every recorded state. Async
++draw skipping stays disabled. `*.metrics.csv` in the private cache directory
++records pipeline-call durations and snapshots. Pipeline-call durations can
++overlap across threads; their sum is not elapsed load time or GPU time.
++
++```bash
++python3 tools/tests/pipeline_cache_test.py --output artifacts/cache-tests/api
++python3 tools/tests/state_cache_prewarm_test.py --output artifacts/cache-tests/prewarm
++python3 tools/tests/frame_threads_test.py --output artifacts/cache-tests/frame-threads
++mkdir -p artifacts/cache-tests
++clang -O2 -c reference/dxvk-gplall/src/util/sha1/sha1.c \
++  -o artifacts/cache-tests/sha1.o
++clang++ -std=c++17 -O2 -g -pthread -fsanitize=address,undefined \
++  -Ireference/dxvk-gplall/src/dxvk tools/tests/pipeline_cache_file_test.cpp \
++  reference/dxvk-gplall/src/util/sha1/sha1_util.cpp artifacts/cache-tests/sha1.o \
++  -o artifacts/cache-tests/files
++artifacts/cache-tests/files
++clang -std=c11 -O2 -g -fsanitize=address,undefined -Iruntime \
++  tools/tests/frame_work_test.c -o artifacts/cache-tests/frame-work
++artifacts/cache-tests/frame-work
++```
++
++The API fixture compiles the actual cache implementation with fault-injecting
++Vulkan callbacks. It covers rejected seeds, unavailable caches, incomplete and
++allocation-failed snapshots, concurrent compilation, unchanged data, and
++periodic persistence without destructor execution. The prewarm fixture
++extracts the actual queue methods. Both Python runners accept `--cc` pointing
++to the NDK's `aarch64-linux-android31-clang++` plus `--android-serial SERIAL`.
++The frame-thread fixture checks actual procfs IDs, excludes background shader
++workers, and checks worker teardown. Its native run uses the NDK C compiler.
++
++Native Android performance hints resolve API 33 functions dynamically. The
++API 31 minimum is retained; unavailable services leave ordinary scheduling
++in place. Hint sessions include the main guest/render caller and DXVK's
++command/submission threads, exclude the caller's
++presentation wait and explicit guest pacing sleeps from reported work, and
++close on focus loss and device reset. Durations are estimates of wall work, not measured CPU
++or GPU execution time. Long loading/resume gaps are discarded.
++
++For development comparisons, an optional app-private
++`files/performance-test.conf` accepts `pipeline_cache=0|1`,
++`performance_hints=0|1`, and `hint_target_fps=30..240`. Cache selection applies
++at startup; scheduling keys are re-read every five seconds. A hint target
++does not change the game's FPS cap. Remove the diagnostic file after testing.
++Normal launches do not create it. Production code retains the pre-existing
++guest/host affinity policy; the v84 placement overrides used for measurement
++are retained only with the experiment artifacts.
++
++References: [Vulkan cache data](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPipelineCacheData.html),
++[Vulkan cache identity](https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineCacheHeaderVersionOne.html),
++[Android performance hints](https://developer.android.com/ndk/reference/group/a-performance-hint).
+--- a/docs/STABILITY_STATUS.md
++++ b/docs/STABILITY_STATUS.md
+@@ -428,6 +428,110 @@
+   is restored, temporary scripts removed, the game stopped, and all 73 addon
+   entries remain disabled. See `final-device-state.json`.
+ 
++## Pipeline cache and scheduling — 2026-11-26
++
++- `v86` retains SDL 3.4.20, DXVK-GPLALL 2.6.9-1
++  (`e9a8af02fa6412a4cd30d7abb7cc8c99c3c228b4`), system Vulkan, async disabled,
++  and the v78 sampled CPU profile. This work adds local patches 0006 and 0007;
++  no renderer/driver version, precision, draw-skipping, or resolution change.
++- DXVK previously passed `VK_NULL_HANDLE` as the Vulkan pipeline cache.
++  Pipeline creation now shares a native cache, seeded from app-private disk
++  storage before the existing state-cache precompiler runs. Files are keyed
++  by GPU vendor/device, driver version, and pipeline-cache UUID, with size,
++  checksum, and Vulkan-header checks. Invalid or rejected data falls back to
++  ordinary compilation. Quiet background snapshots use atomic replacement;
++  unchanged blobs are not rewritten. Bulk-allocation/saver failures are handled
++  without turning optional cache persistence into a fatal renderer error.
++- State-cache replay now maps each shader set once and ignores duplicate
++  registrations. Every recorded state remains eligible for compilation. The
++  captured cache has 1,452 valid entries across 515 shader sets; if all shaders
++  register, the old mapping could visit 7,342 state entries versus 1,452 after
++  deduplication. These are replay visits, not counts of Vulkan compiler calls.
++- Stock `c1m1_hotel`, `1600x720`, system Qualcomm Vulkan 0.762.49 on
++  V2425A/SM8650/Adreno 750, all addons off, named survivor positions and SMG:
++
++  | Run | Pipeline calls | Sum of call durations | Calls over 16 ms |
++  | --- | ---: | ---: | ---: |
++  | v84 cache disabled | 552 | 62.809 s | 542 |
++  | v84 first cache fill | 549 | 28.159 s | 328 |
++  | v85 cache disabled repeat | 549 | 65.930 s | 539 |
++  | v86 warm cache | 559 | 0.676 s | 3 |
++
++  Calls can overlap on different threads. The sum is neither elapsed loading
++  time nor CPU/GPU execution time. Idle poses and pipeline variants differ
++  slightly between launches; this is not an exact per-pipeline key comparison.
++  The repeated disabled control confirms that warming the device alone did
++  not remove the compilation cost. v86 loaded 7,009,822 bytes of binary data;
++  unchanged warm snapshots report zero rewritten bytes. Snapshot extraction
++  reached 12.267 ms in this run, after two seconds of compilation quiet.
++  Other loading/gameplay hitches remain; no campaign-wide FPS gain is claimed.
++- Cache file and API fixtures pass host ASan/UBSan and native ARM64 runs:
++  corrupt/truncated/wrong-GPU data, bounds, concurrent atomic replacement,
++  rejected/unsupported caches, graphics/compute routing, incomplete and
++  allocation-failed snapshots, concurrent compilation, unchanged data, and
++  periodic persistence without destructor execution. The API fixture uses
++  actual cache code with fault-injecting Vulkan callbacks; real driver reuse
++  is separately established by APK relaunches above. Actual prewarm methods
++  pass host/ARM64 regression cases; the original methods fail the duplicate-job
++  assertion. Frame-work and real procfs thread-selection tests also pass on
++  host and ARM64. Commands are in [BUILD_GUIDE.md](BUILD_GUIDE.md#vulkan-cache-and-android-scheduling).
++- Native Android performance-hint support resolves API 33 functions at runtime,
++  with no hard hint-API ELF imports in the API 31 APK. A session includes the
++  main guest/render caller plus `dxvk-cs` and `dxvk-submit`, excluding background
++  compiler workers. Work estimates exclude presentation and explicit guest
++  sleep intervals; long gaps are discarded. Sessions close on focus loss and
++  device reset. Older Android hardware was not available for runtime testing.
++  The phone reports a preferred update rate of 16,666,666 ns; real three-thread
++  sessions and successful reports are confirmed in logs.
++- v86's held scene, four-core guest policy, 60-second samples per phase with
++  ten seconds to settle; the no-hint result averages the bracketing controls:
++
++  | Hint mode | Mean FPS | Mean window p99 interval |
++  | --- | ---: | ---: |
++  | Disabled controls | 52.235 | 25.800 ms |
++  | Three-thread session, 60 FPS target | 52.525 | 25.876 ms |
++  | Three-thread session, 120 FPS target | 52.529 | 25.850 ms |
++
++  This does not establish a useful sustained gain, so hints remain disabled
++  by default. Earlier main-thread-only tests also showed no clear gain.
++- An earlier v84 in-process placement matrix covered 11 ninety-second phases.
++  The original main-thread mask `2-4,7` averaged roughly 57 FPS; requesting
++  `2-7` gave 50.964 FPS and prime-only `7` gave 58.256 FPS. A request to restore
++  `0-7` returned success but subsequent procfs readback still showed `7`;
++  later phases are classified as prime-only, not accepted all-core tests.
++  Its cause was not established. The experimental override was removed from
++  final code. A fresh v85 launch using the existing `allcores.txt` option
++  verified `0-7` and gave 51.528 FPS, or 51.302 with hints. A later default
++  four-core control gave 50.599 FPS. Cross-run drift prevents treating the
++  earlier 57-to-51 gap as a repeatable improvement. The existing guest/host
++  policy is retained; the temporary all-core flag is removed.
++- Evidence, full raw windows, masks, cache files, shader replay analysis,
++  rejected experiments, and regression logs:
++  `artifacts/cache-scheduling-2026-11-26/`.
++- v86 APK SHA-256:
++  `7635a9eb1bb0ef069d1c3f409d128daf7d856f382062d9de9c8e52406572bf9e`.
++  Packaged main ELF build ID matches the current unstripped output
++  (`c747381206aea44521978743d376e6bb9cc6e85e`); packaged renderer bytes match the
++  stripped source-built library. CRC, signature, and 16 KB ZIP alignment checks
++  pass. This is bounded scene testing, not full campaign/thermal acceptance.
++
++- Live v86 checks retain PID 14136 through Home/resume, successful D3D9 resets
++  to `1280x576` and back to `1600x720`, and two 30-second active-AI/mob captures.
++  Three-thread hint sessions recreate after resume and both resets; CSV
++  dimensions update after the mode settles. Input returned through the stock
++  pause menu after the mode change. Hands, weapon, survivors, blood and infected
++  ragdolls remain visible. No native fatal, renderer error or failed present
++  is detected. Combat still contains a 822.093 ms interval;
++  this is a stability smoke check, not a paired combat-speed comparison.
++- A final normal-command-line launch survives the bounded 40-second observation
++  while loading. Logs show both intro decoders producing frames and nonzero
++  audio; the main-menu background video is not re-accepted by that short run.
++  Installed APK checksum matches the file above. Normal startup is restored,
++  benchmark scripts/config removed, both temporary affinity markers absent,
++  all 73 addon entries disabled, and the game stopped. The retained private
++  binary cache passes its envelope checksum and Vulkan-header checks. See
++  `final-device-state.json`, `cache-integrity-final.json`, and `experiment.json`.
++
+ ## Remaining acceptance work
+ 
+ ### LAN Co-Op verification (paused)
+--- /dev/null
++++ b/patches/dxvk-gplall/0006-persistent-vulkan-pipeline-cache.patch
+@@ -0,0 +1,441 @@
++--- a/src/dxvk/dxvk_compute.cpp
+++++ b/src/dxvk/dxvk_compute.cpp
++@@ -111,8 +111,7 @@
++     info.basePipelineIndex    = -1;
++ 
++     VkPipeline pipeline = VK_NULL_HANDLE;
++-    VkResult vr = vk->vkCreateComputePipelines(vk->device(),
++-          VK_NULL_HANDLE, 1, &info, nullptr, &pipeline);
+++    VkResult vr = m_device->pipelineCache().compute(&info, &pipeline);
++ 
++     if (vr != VK_SUCCESS) {
++       Logger::err(str::format("DxvkComputePipeline: Failed to compile pipeline: ", vr));
++--- a/src/dxvk/dxvk_device.cpp
+++++ b/src/dxvk/dxvk_device.cpp
++@@ -22,6 +22,7 @@
++     m_features          (caps.getFeatures()),
++     m_properties        (caps.getProperties()),
++     m_perfHints         (getPerfHints()),
+++    m_pipelineCache     (vkd, m_properties.core.properties),
++     m_objects           (this),
++     m_submissionQueue   (this, queueCallback) {
++ 
++@@ -312,8 +313,7 @@
++ 
++     VkPipeline pipeline = VK_NULL_HANDLE;
++ 
++-    VkResult vr = m_vkd->vkCreateComputePipelines(m_vkd->device(),
++-      VK_NULL_HANDLE, 1, &pipelineInfo, nullptr, &pipeline);
+++    VkResult vr = m_pipelineCache.compute(&pipelineInfo, &pipeline);
++ 
++     if (vr)
++       throw DxvkError(str::format("Failed to create built-in compute pipeline: ", vr));
++@@ -448,8 +448,7 @@
++ 
++     VkPipeline pipeline = VK_NULL_HANDLE;
++ 
++-    VkResult vr = m_vkd->vkCreateGraphicsPipelines(m_vkd->device(),
++-      VK_NULL_HANDLE, 1, &pipelineInfo, nullptr, &pipeline);
+++    VkResult vr = m_pipelineCache.graphics(&pipelineInfo, &pipeline);
++ 
++     if (vr)
++       throw DxvkError(str::format("Failed to create built-in graphics pipeline: ", vr));
++--- a/src/dxvk/dxvk_device.h
+++++ b/src/dxvk/dxvk_device.h
++@@ -14,6 +14,7 @@
++ #include "dxvk_meta_clear.h"
++ #include "dxvk_objects.h"
++ #include "dxvk_options.h"
+++#include "dxvk_pipeline_cache.h"
++ #include "dxvk_pipemanager.h"
++ #include "dxvk_presenter.h"
++ #include "dxvk_queue.h"
++@@ -188,6 +189,8 @@
++      * device has been created for.
++      * \returns Adapter
++      */
+++    DxvkPipelineCache& pipelineCache() const { return m_pipelineCache; }
+++
++     Rc<DxvkAdapter> adapter() const {
++       return m_adapter;
++     }
++@@ -667,6 +670,7 @@
++     DxvkDeviceInfo              m_properties;
++     
++     DxvkDevicePerfHints         m_perfHints;
+++    mutable DxvkPipelineCache   m_pipelineCache;
++     DxvkObjects                 m_objects;
++ 
++     sync::Spinlock              m_statLock;
++--- a/src/dxvk/dxvk_graphics.cpp
+++++ b/src/dxvk/dxvk_graphics.cpp
++@@ -244,8 +244,7 @@
++     info.pDynamicState        = &dyInfo;
++     info.basePipelineIndex    = -1;
++ 
++-    VkResult vr = vk->vkCreateGraphicsPipelines(vk->device(),
++-      VK_NULL_HANDLE, 1, &info, nullptr, &m_pipeline);
+++    VkResult vr = m_device->pipelineCache().graphics(&info, &m_pipeline);
++ 
++     if (vr)
++       throw DxvkError("Failed to create vertex input pipeline library");
++@@ -536,8 +535,7 @@
++     info.pDynamicState        = &dyInfo;
++     info.basePipelineIndex    = -1;
++ 
++-    VkResult vr = vk->vkCreateGraphicsPipelines(vk->device(),
++-      VK_NULL_HANDLE, 1, &info, nullptr, &m_pipeline);
+++    VkResult vr = m_device->pipelineCache().graphics(&info, &m_pipeline);
++ 
++     if (vr)
++       throw DxvkError("Failed to create vertex input pipeline library");
++@@ -1398,7 +1396,7 @@
++     info.basePipelineIndex  = -1;
++ 
++     VkPipeline pipeline = VK_NULL_HANDLE;
++-    VkResult vr = vk->vkCreateGraphicsPipelines(vk->device(), VK_NULL_HANDLE, 1, &info, nullptr, &pipeline);
+++    VkResult vr = m_device->pipelineCache().graphics(&info, &pipeline);
++ 
++     if (vr && vr != VK_PIPELINE_COMPILE_REQUIRED_EXT)
++       Logger::err(str::format("DxvkGraphicsPipeline: Failed to create base pipeline: ", vr));
++@@ -1493,7 +1491,7 @@
++     }
++ 
++     VkPipeline pipeline = VK_NULL_HANDLE;
++-    VkResult vr = vk->vkCreateGraphicsPipelines(vk->device(), VK_NULL_HANDLE, 1, &info, nullptr, &pipeline);
+++    VkResult vr = m_device->pipelineCache().graphics(&info, &pipeline);
++ 
++     if (vr != VK_SUCCESS) {
++       Logger::err(str::format("DxvkGraphicsPipeline: Failed to compile pipeline: ", vr));
++--- a/src/dxvk/dxvk_shader.cpp
+++++ b/src/dxvk/dxvk_shader.cpp
++@@ -1550,7 +1550,7 @@
++     info.basePipelineIndex    = -1;
++ 
++     VkPipeline pipeline = VK_NULL_HANDLE;
++-    VkResult vr = vk->vkCreateGraphicsPipelines(vk->device(), VK_NULL_HANDLE, 1, &info, nullptr, &pipeline);
+++    VkResult vr = m_device->pipelineCache().graphics(&info, &pipeline);
++ 
++     if (vr && vr != VK_PIPELINE_COMPILE_REQUIRED_EXT)
++       Logger::err(str::format("DxvkShaderPipelineLibrary: Failed to create vertex shader pipeline: ", vr));
++@@ -1644,7 +1644,7 @@
++       info.pMultisampleState  = &msInfo;
++ 
++     VkPipeline pipeline = VK_NULL_HANDLE;
++-    VkResult vr = vk->vkCreateGraphicsPipelines(vk->device(), VK_NULL_HANDLE, 1, &info, nullptr, &pipeline);
+++    VkResult vr = m_device->pipelineCache().graphics(&info, &pipeline);
++ 
++     if (vr && !(flags & VK_PIPELINE_CREATE_FAIL_ON_PIPELINE_COMPILE_REQUIRED_BIT))
++       Logger::err(str::format("DxvkShaderPipelineLibrary: Failed to create fragment shader pipeline: ", vr));
++@@ -1666,7 +1666,7 @@
++     info.basePipelineIndex = -1;
++ 
++     VkPipeline pipeline = VK_NULL_HANDLE;
++-    VkResult vr = vk->vkCreateComputePipelines(vk->device(), VK_NULL_HANDLE, 1, &info, nullptr, &pipeline);
+++    VkResult vr = m_device->pipelineCache().compute(&info, &pipeline);
++ 
++     if (vr && vr != VK_PIPELINE_COMPILE_REQUIRED_EXT)
++       Logger::err(str::format("DxvkShaderPipelineLibrary: Failed to create compute shader pipeline: ", vr));
++--- a/src/dxvk/meson.build
+++++ b/src/dxvk/meson.build
++@@ -103,6 +103,7 @@
++   'dxvk_options.cpp',
++   'dxvk_pipelayout.cpp',
++   'dxvk_pipemanager.cpp',
+++  'dxvk_pipeline_cache.cpp',
++   'dxvk_platform_exts.cpp',
++   'dxvk_presenter.cpp',
++   'dxvk_queue.cpp',
++--- /dev/null
+++++ b/src/dxvk/dxvk_pipeline_cache.cpp
++@@ -0,0 +1,149 @@
+++#include "dxvk_pipeline_cache.h"
+++#include "dxvk_pipeline_cache_file.h"
+++#include "../util/util_env.h"
+++#include "../util/log/log.h"
+++#include "../util/util_string.h"
+++
+++namespace dxvk {
+++
+++  DxvkPipelineCache::DxvkPipelineCache(const Rc<vk::DeviceFn>& vk,
+++      const VkPhysicalDeviceProperties& p) : m_vk(vk) {
+++    std::string directory = env::getEnvVar("DXVK_PIPELINE_CACHE_PATH");
+++    if (directory.empty()) return;
+++    std::string uuid;
+++    constexpr char hex[] = "0123456789abcdef";
+++    for (auto b : p.pipelineCacheUUID) {
+++      uuid += hex[b >> 4]; uuid += hex[b & 15];
+++    }
+++    m_path = directory + "/l4d2-v1-" + std::to_string(p.vendorID) + "-" +
+++      std::to_string(p.deviceID) + "-" + std::to_string(p.driverVersion) + "-" + uuid;
+++    bool enabled = env::getEnvVar("DXVK_PIPELINE_CACHE") != "0";
+++    std::vector<char> data;
+++    if (enabled) {
+++      data = pipeline_cache_file::load(m_path + ".vkcache", p.vendorID,
+++                                      p.deviceID, p.pipelineCacheUUID);
+++      VkPipelineCacheCreateInfo info = {VK_STRUCTURE_TYPE_PIPELINE_CACHE_CREATE_INFO};
+++      info.initialDataSize = data.size();
+++      info.pInitialData = data.data();
+++      VkResult result = m_vk->vkCreatePipelineCache(m_vk->device(), &info, nullptr, &m_cache);
+++      if (result && !data.empty()) {
+++        data.clear(); info.initialDataSize = 0; info.pInitialData = nullptr;
+++        result = m_vk->vkCreatePipelineCache(m_vk->device(), &info, nullptr, &m_cache);
+++      }
+++      if (result) {
+++        m_cache = VK_NULL_HANDLE;
+++        Logger::warn(str::format("DXVK pipeline cache unavailable: ", result));
+++      }
+++      if (!data.empty()) {
+++        m_savedHash = Sha1Hash::compute(data.data(), data.size());
+++        m_haveHash = true;
+++      }
+++    }
+++    // A small diagnostic file gives on-device evidence even at warn log level.
+++    if (FILE* f = std::fopen((m_path + ".metrics.csv").c_str(), "w")) {
+++      std::fprintf(f, "# enabled=%u loaded_bytes=%zu\n", unsigned(m_cache != VK_NULL_HANDLE), data.size());
+++      std::fputs("elapsed_s,calls,compile_ms,calls_over_16ms,saved_bytes,snapshot_ms\n", f);
+++      std::fclose(f);
+++    }
+++    try { m_worker = std::thread([this] {
+++      env::setThreadName("dxvk-cache-save");
+++      auto lastSave = Clock::now() - std::chrono::seconds(30);
+++      std::unique_lock lock(m_workerLock);
+++      while (!m_cond.wait_for(lock, std::chrono::seconds(2), [this] { return m_stop; })) {
+++        auto now = Clock::now();
+++        auto lastCompile = Clock::time_point(std::chrono::nanoseconds(m_lastCompile.load()));
+++        if (now - lastSave < std::chrono::seconds(30) ||
+++            now - lastCompile < std::chrono::seconds(2)) continue;
+++        lock.unlock();
+++        try { checkpoint(false); }
+++        catch (const std::exception& e) {
+++          Logger::warn(str::format("DXVK pipeline cache checkpoint skipped: ", e.what()));
+++        }
+++        lock.lock();
+++        lastSave = now;
+++      }
+++    }); } catch (const std::system_error& e) {
+++      Logger::warn(str::format("DXVK pipeline cache saver unavailable: ", e.what()));
+++    }
+++  }
+++
+++  DxvkPipelineCache::~DxvkPipelineCache() {
+++    { std::lock_guard lock(m_workerLock); m_stop = true; }
+++    m_cond.notify_one();
+++    if (m_worker.joinable()) m_worker.join();
+++    try { checkpoint(true); }
+++    catch (const std::exception& e) {
+++      Logger::warn(str::format("DXVK pipeline cache final checkpoint skipped: ", e.what()));
+++    }
+++    if (m_cache) m_vk->vkDestroyPipelineCache(m_vk->device(), m_cache, nullptr);
+++  }
+++
+++  void DxvkPipelineCache::completed(Clock::time_point start, VkResult result) {
+++    auto end = Clock::now();
+++    auto ns = std::chrono::duration_cast<std::chrono::nanoseconds>(end - start).count();
+++    m_calls.fetch_add(1, std::memory_order_relaxed);
+++    m_nanoseconds.fetch_add(ns, std::memory_order_relaxed);
+++    if (ns > 16000000) m_slow.fetch_add(1, std::memory_order_relaxed);
+++    m_lastCompile.store(std::chrono::duration_cast<std::chrono::nanoseconds>(end.time_since_epoch()).count());
+++    if (result == VK_SUCCESS) m_dirty.fetch_add(1);
+++  }
+++
+++  VkResult DxvkPipelineCache::graphics(const VkGraphicsPipelineCreateInfo* info, VkPipeline* out) {
+++    std::shared_lock lock(m_cacheLock);
+++    auto start = Clock::now();
+++    VkResult result = m_vk->vkCreateGraphicsPipelines(m_vk->device(), m_cache, 1, info, nullptr, out);
+++    completed(start, result);
+++    return result;
+++  }
+++
+++  VkResult DxvkPipelineCache::compute(const VkComputePipelineCreateInfo* info, VkPipeline* out) {
+++    std::shared_lock lock(m_cacheLock);
+++    auto start = Clock::now();
+++    VkResult result = m_vk->vkCreateComputePipelines(m_vk->device(), m_cache, 1, info, nullptr, out);
+++    completed(start, result);
+++    return result;
+++  }
+++
+++  void DxvkPipelineCache::checkpoint(bool final) {
+++    if (m_path.empty()) return;
+++    auto generation = m_dirty.load();
+++    if (!final && generation == m_saved) return;
+++    auto start = Clock::now();
+++    std::vector<char> data;
+++    {
+++      // Do not wait behind active compiler jobs or take a GPU-idle wait.
+++      std::unique_lock lock(m_cacheLock, std::try_to_lock);
+++      if (!lock) return;
+++      if (m_cache && generation != m_saved) {
+++        size_t size = 0;
+++        if (m_vk->vkGetPipelineCacheData(m_vk->device(), m_cache, &size, nullptr) == VK_SUCCESS &&
+++            size >= 32 && size <= pipeline_cache_file::MaxSize) {
+++          data.resize(size);
+++          if (m_vk->vkGetPipelineCacheData(m_vk->device(), m_cache, &size, data.data()) != VK_SUCCESS)
+++            data.clear();
+++          else data.resize(size);
+++        }
+++      }
+++    }
+++    double snapshotMs = std::chrono::duration<double, std::milli>(Clock::now() - start).count();
+++    size_t saved = 0;
+++    if (!data.empty()) {
+++      auto hash = Sha1Hash::compute(data.data(), data.size());
+++      // A successful cache hit does not imply new binary data. Avoid rewriting
+++      // the entire warm cache when the driver returns the identical blob.
+++      if (m_haveHash && hash == m_savedHash) {
+++        m_saved = generation;
+++      } else if (pipeline_cache_file::store(m_path + ".vkcache", data)) {
+++        m_saved = generation; saved = data.size();
+++        m_savedHash = hash; m_haveHash = true;
+++      }
+++    }
+++    if (FILE* f = std::fopen((m_path + ".metrics.csv").c_str(), "a")) {
+++      std::fprintf(f, "%.3f,%llu,%.3f,%llu,%zu,%.3f\n",
+++        std::chrono::duration<double>(Clock::now() - m_start).count(),
+++        (unsigned long long)m_calls.load(), m_nanoseconds.load() / 1e6,
+++        (unsigned long long)m_slow.load(), saved, snapshotMs);
+++      std::fclose(f);
+++    }
+++  }
+++}
++--- /dev/null
+++++ b/src/dxvk/dxvk_pipeline_cache.h
++@@ -0,0 +1,47 @@
+++#pragma once
+++
+++#include <atomic>
+++#include <chrono>
+++#include <condition_variable>
+++#include <mutex>
+++#include <shared_mutex>
+++#include <string>
+++#include <thread>
+++#include "../vulkan/vulkan_loader.h"
+++#include "../util/sha1/sha1_util.h"
+++
+++namespace dxvk {
+++
+++  // Optional on-disk Vulkan cache. Ordinary Vulkan internal synchronization
+++  // permits concurrent compiles; snapshots exclude them with a shared mutex.
+++  // No draw is skipped and the DXVK state-cache precompiler remains unchanged.
+++  class DxvkPipelineCache {
+++  public:
+++    DxvkPipelineCache(const Rc<vk::DeviceFn>& vk,
+++                      const VkPhysicalDeviceProperties& properties);
+++    ~DxvkPipelineCache();
+++
+++    VkResult graphics(const VkGraphicsPipelineCreateInfo* info, VkPipeline* out);
+++    VkResult compute(const VkComputePipelineCreateInfo* info, VkPipeline* out);
+++
+++  private:
+++    using Clock = std::chrono::steady_clock;
+++    Rc<vk::DeviceFn> m_vk;
+++    VkPipelineCache m_cache = VK_NULL_HANDLE;
+++    std::string m_path;
+++    std::shared_mutex m_cacheLock;
+++    std::mutex m_workerLock;
+++    std::condition_variable m_cond;
+++    std::thread m_worker;
+++    bool m_stop = false;
+++    bool m_haveHash = false;
+++    Sha1Hash m_savedHash;
+++    uint64_t m_saved = 0;
+++    std::atomic<uint64_t> m_dirty{0}, m_calls{0}, m_nanoseconds{0}, m_slow{0};
+++    std::atomic<int64_t> m_lastCompile{0};
+++    Clock::time_point m_start = Clock::now();
+++
+++    void completed(Clock::time_point start, VkResult result);
+++    void checkpoint(bool final);
+++  };
+++}
++--- /dev/null
+++++ b/src/dxvk/dxvk_pipeline_cache_file.h
++@@ -0,0 +1,88 @@
+++#pragma once
+++
+++#include <cstdio>
+++#include <cstdint>
+++#include <cstdlib>
+++#include <cstring>
+++#include <new>
+++#include <string>
+++#include <vector>
+++#include <unistd.h>
+++#include "../util/sha1/sha1_util.h"
+++
+++namespace dxvk::pipeline_cache_file {
+++
+++  // The envelope detects truncated/corrupted opaque driver data before it
+++  // reaches Vulkan. It is independent of compiler struct padding/endian.
+++  constexpr size_t MaxSize = 64u * 1024u * 1024u;
+++  constexpr size_t HeaderSize = 32;
+++
+++  inline uint32_t read32(const char* p) {
+++    auto b = reinterpret_cast<const unsigned char*>(p);
+++    return uint32_t(b[0]) | uint32_t(b[1]) << 8 |
+++           uint32_t(b[2]) << 16 | uint32_t(b[3]) << 24;
+++  }
+++
+++  inline void write32(char* p, uint32_t n) {
+++    for (unsigned i = 0; i < 4; i++) p[i] = char(n >> (8 * i));
+++  }
+++
+++  inline bool compatible(const std::vector<char>& data, uint32_t vendor,
+++                         uint32_t device, const uint8_t* uuid) {
+++    return data.size() >= 32 && data.size() <= MaxSize &&
+++      read32(data.data()) == 32 && read32(data.data() + 4) == 1 &&
+++      read32(data.data() + 8) == vendor && read32(data.data() + 12) == device &&
+++      !std::memcmp(data.data() + 16, uuid, 16);
+++  }
+++
+++  inline std::vector<char> load(const std::string& path, uint32_t vendor,
+++                               uint32_t device, const uint8_t* uuid) {
+++    FILE* f = std::fopen(path.c_str(), "rb");
+++    if (!f) return {};
+++    char header[HeaderSize];
+++    std::vector<char> data;
+++    if (std::fread(header, 1, sizeof(header), f) == sizeof(header) &&
+++        !std::memcmp(header, "DXVKPC1\0", 8)) {
+++      size_t size = read32(header + 8);
+++      if (size >= 32 && size <= MaxSize) {
+++        // Check the physical length before allocating from a file header.
+++        if (!std::fseek(f, 0, SEEK_END) &&
+++            std::ftell(f) == long(HeaderSize + size) &&
+++            !std::fseek(f, HeaderSize, SEEK_SET)) {
+++          try { data.resize(size); }
+++          catch (const std::bad_alloc&) { std::fclose(f); return {}; }
+++          bool ok = std::fread(data.data(), 1, size, f) == size;
+++          if (ok) {
+++            auto hash = Sha1Hash::compute(data.data(), data.size()).digest();
+++            ok = !std::memcmp(header + 12, hash.data(), hash.size()) &&
+++                 compatible(data, vendor, device, uuid);
+++          }
+++          if (!ok) data.clear();
+++        }
+++      }
+++    }
+++    std::fclose(f);
+++    return data;
+++  }
+++
+++  inline bool store(const std::string& path, const std::vector<char>& data) {
+++    if (data.size() < 32 || data.size() > MaxSize) return false;
+++    char header[HeaderSize] = {'D','X','V','K','P','C','1',0};
+++    write32(header + 8, uint32_t(data.size()));
+++    auto hash = Sha1Hash::compute(data.data(), data.size()).digest();
+++    std::memcpy(header + 12, hash.data(), hash.size());
+++    // mkstemp prevents two devices/processes from sharing a partial file.
+++    std::string temp = path + ".tmp-XXXXXX";
+++    int fd = mkstemp(temp.data());
+++    if (fd < 0) return false;
+++    FILE* f = fdopen(fd, "wb");
+++    if (!f) { close(fd); unlink(temp.c_str()); return false; }
+++    bool ok = std::fwrite(header, 1, sizeof(header), f) == sizeof(header) &&
+++              std::fwrite(data.data(), 1, data.size(), f) == data.size() &&
+++              !std::fflush(f) && !fsync(fd);
+++    if (std::fclose(f)) ok = false;
+++    if (ok) ok = !std::rename(temp.c_str(), path.c_str());
+++    if (!ok) unlink(temp.c_str());
+++    return ok;
+++  }
+++}
+--- /dev/null
++++ b/patches/dxvk-gplall/0007-deduplicate-state-cache-prewarm.patch
+@@ -0,0 +1,32 @@
++--- a/src/dxvk/dxvk_state_cache.cpp
+++++ b/src/dxvk/dxvk_state_cache.cpp
++@@ -365,7 +365,8 @@
++     
++     // Add the shader so we can look it up by its key
++     std::unique_lock<dxvk::mutex> entryLock(m_entryLock);
++-    m_shaderMap.insert({ key, shader });
+++    if (!m_shaderMap.insert({ key, shader }).second)
+++      return; // The existing shader already queued all now-complete sets.
++ 
++     // Deferred lock, don't stall workers unless we have to
++     std::unique_lock<dxvk::mutex> workerLock;
++@@ -444,8 +445,17 @@
++   void DxvkStateCache::mapShaderToPipeline(
++     const DxvkShaderKey&            shader,
++     const DxvkStateCacheKey&        key) {
++-    if (!shader.eq(g_nullShaderKey))
++-      m_pipelineMap.insert({ shader, key });
+++    if (shader.eq(g_nullShaderKey))
+++      return;
+++
+++    // One worker item replays every state for this shader set. Mapping the
+++    // same set once per state otherwise queues quadratic duplicate work.
+++    auto entries = m_pipelineMap.equal_range(shader);
+++    for (auto e = entries.first; e != entries.second; e++) {
+++      if (e->second.eq(key))
+++        return;
+++    }
+++    m_pipelineMap.insert({ shader, key });
++   }
++ 
++ 
+--- /dev/null
++++ b/tools/tests/pipeline_cache_file_test.cpp
+@@ -0,0 +1,77 @@
++#include <cassert>
++#include <atomic>
++#include <filesystem>
++#include <fstream>
++#include <iostream>
++#include <thread>
++#include "dxvk_pipeline_cache_file.h"
++using namespace dxvk;
++
++int main() {
++    namespace fs = std::filesystem;
++    char temp[] = "/tmp/l4d2-vkcache-test-XXXXXX";
++    // Android's shell cannot write /tmp.
++#ifdef __ANDROID__
++    char androidTemp[] = "/data/local/tmp/l4d2-vkcache-test-XXXXXX";
++    char* dir = mkdtemp(androidTemp);
++#else
++    char* dir = mkdtemp(temp);
++#endif
++    assert(dir);
++    fs::path root(dir);
++    std::string file = (root / "pipeline.bin").string();
++    uint8_t uuid[16] = {1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16};
++    std::vector<char> data(2048, 42);
++    pipeline_cache_file::write32(data.data(), 32);
++    pipeline_cache_file::write32(data.data() + 4, 1);
++    pipeline_cache_file::write32(data.data() + 8, 0x5143);
++    pipeline_cache_file::write32(data.data() + 12, 0x750);
++    std::memcpy(data.data() + 16, uuid, 16);
++    auto load = [&] { return pipeline_cache_file::load(file, 0x5143, 0x750, uuid); };
++    assert(load().empty());
++    assert(pipeline_cache_file::store(file, data));
++    assert(load() == data);
++    assert(pipeline_cache_file::load(file, 0x1234, 0x750, uuid).empty());
++    assert(pipeline_cache_file::load(file, 0x5143, 0x1234, uuid).empty());
++    uuid[15] ^= 1; assert(load().empty()); uuid[15] ^= 1;
++    for (size_t size : {size_t(0), size_t(1), size_t(31), size_t(32), size_t(100)}) {
++        assert(pipeline_cache_file::store(file, data));
++        fs::resize_file(file, size); assert(load().empty());
++    }
++    // A valid envelope must still contain a matching Vulkan header.
++    for (unsigned offset : {0u,4u,8u,12u,16u}) {
++        auto bad = data; bad[offset] ^= 1;
++        assert(pipeline_cache_file::store(file, bad)); assert(load().empty());
++    }
++    for (size_t offset : {size_t(0), size_t(8), size_t(12), size_t(700)}) {
++        assert(pipeline_cache_file::store(file, data));
++        std::fstream f(file, std::ios::in | std::ios::out | std::ios::binary);
++        f.seekp(offset); f.put(char(255)); f.close(); assert(load().empty());
++    }
++    assert(pipeline_cache_file::store(file, data));
++    { std::ofstream f(file, std::ios::app | std::ios::binary); f.put(0); }
++    assert(load().empty());
++    // An absurd length in a small file must be rejected before allocating.
++    assert(pipeline_cache_file::store(file, data));
++    { std::fstream f(file, std::ios::in | std::ios::out | std::ios::binary);
++      f.seekp(8); char length[4]; pipeline_cache_file::write32(length, 0xffffffff);
++      f.write(length, 4); }
++    assert(load().empty());
++    assert(pipeline_cache_file::store(file, data));
++    auto changed = data; changed[1024] = 7;
++    assert(pipeline_cache_file::store(file, changed)); assert(load() == changed);
++    // A failed replacement leaves the last valid file intact.
++    assert(!pipeline_cache_file::store(file, {})); assert(load() == changed);
++    assert(!pipeline_cache_file::store((root / "missing" / "cache").string(), data));
++    std::atomic<int> running{2};
++    auto writer = [&](const std::vector<char>& value) {
++        for (int i = 0; i < 50; i++) assert(pipeline_cache_file::store(file, value));
++        running.fetch_sub(1);
++    };
++    std::thread a(writer, std::cref(data)), b(writer, std::cref(changed));
++    do { auto value = load(); assert(value == data || value == changed); } while (running.load());
++    a.join(); b.join();
++    for (auto& entry : fs::directory_iterator(root)) assert(entry.path().filename() == "pipeline.bin");
++    fs::remove_all(root);
++    std::cout << "pipeline cache: roundtrip, corruption, truncation, identity, bounds, atomic replacement PASS\n";
++}
+--- /dev/null
++++ b/tools/tests/pipeline_cache_test.py
+@@ -0,0 +1,83 @@
++#!/usr/bin/env python3
++"""Build the real DXVK cache implementation against a fault-injecting Vulkan fixture."""
++import argparse
++from pathlib import Path
++import shutil
++import subprocess
++
++ROOT = Path(__file__).resolve().parents[2]
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--output", required=True, type=Path)
++    parser.add_argument("--cc", default="clang++")
++    parser.add_argument("--android-serial")
++    args = parser.parse_args()
++    out = args.output.resolve()
++    for folder in ("dxvk", "vulkan", "util/log", "util/sha1"):
++        (out / folder).mkdir(parents=True, exist_ok=True)
++    source = ROOT / "reference/dxvk-gplall/src"
++    for name in ("dxvk_pipeline_cache.cpp", "dxvk_pipeline_cache.h", "dxvk_pipeline_cache_file.h"):
++        shutil.copy2(source / "dxvk" / name, out / "dxvk" / name)
++    for name in ("sha1_util.h", "sha1.h"):
++        shutil.copy2(source / "util/sha1" / name, out / "util/sha1" / name)
++    (out / "vulkan/vulkan_loader.h").write_text('''#pragma once
++#include <memory>
++#include <vulkan/vulkan.h>
++namespace dxvk {
++template<class T> using Rc = std::shared_ptr<T>;
++namespace vk {
++struct DeviceFn {
++  VkDevice device() const { return reinterpret_cast<VkDevice>(1); }
++  PFN_vkCreatePipelineCache vkCreatePipelineCache;
++  PFN_vkDestroyPipelineCache vkDestroyPipelineCache;
++  PFN_vkGetPipelineCacheData vkGetPipelineCacheData;
++  PFN_vkCreateGraphicsPipelines vkCreateGraphicsPipelines;
++  PFN_vkCreateComputePipelines vkCreateComputePipelines;
++};
++}}
++''')
++    (out / "util/util_env.h").write_text('''#pragma once
++#include <cstdlib>
++#include <string>
++namespace dxvk::env {
++inline std::string getEnvVar(const char* n) { const char* v = getenv(n); return v ? v : ""; }
++inline void setThreadName(const std::string&) {}
++}
++''')
++    (out / "util/util_string.h").write_text('''#pragma once
++#include <sstream>
++namespace dxvk::str {
++template<class... T> std::string format(const T&... args) { std::ostringstream s; (s << ... << args); return s.str(); }
++}
++''')
++    (out / "util/log/log.h").write_text('''#pragma once
++#include <iostream>
++namespace dxvk { struct Logger { static void warn(const std::string& s) { std::cerr << s << "\\n"; } }; }
++''')
++    cc = args.cc.removesuffix("++")
++    subprocess.run([cc, "-O2", "-c", str(source / "util/sha1/sha1.c"), "-o", str(out / "sha1.o")], check=True)
++    flags = ["-static-libstdc++"] if args.android_serial else ["-fsanitize=address,undefined"]
++    subprocess.run([args.cc, "-std=c++17", "-O2", "-g", "-pthread", *flags,
++                    "-I" + str(out / "dxvk"),
++                    "-I" + str(ROOT / "reference/dxvk-gplall/include/vulkan/include"),
++                    str(ROOT / "tools/tests/pipeline_cache_test.cpp"),
++                    str(out / "dxvk/dxvk_pipeline_cache.cpp"), str(source / "util/sha1/sha1_util.cpp"),
++                    str(out / "sha1.o"), "-o", str(out / "pipeline-cache-test")], check=True)
++    if args.android_serial:
++        import uuid
++        remote = "/data/local/tmp/l4d2-pipeline-api-" + uuid.uuid4().hex
++        adb = ["adb", "-s", args.android_serial]
++        try:
++            subprocess.run(adb + ["push", str(out / "pipeline-cache-test"), remote], check=True)
++            subprocess.run(adb + ["shell", "chmod", "700", remote], check=True)
++            subprocess.run(adb + ["shell", remote], check=True)
++        finally:
++            subprocess.run(adb + ["shell", "rm", "-f", remote], check=True)
++    else:
++        subprocess.run([str(out / "pipeline-cache-test")], check=True)
++
++
++if __name__ == "__main__":
++    main()
+--- /dev/null
++++ b/tools/tests/pipeline_cache_test.cpp
+@@ -0,0 +1,160 @@
++#include "dxvk_pipeline_cache.h"
++#include "dxvk_pipeline_cache_file.h"
++#include <cassert>
++#include <filesystem>
++#include <fstream>
++#include <iostream>
++#include <sys/wait.h>
++using namespace dxvk;
++namespace fs = std::filesystem;
++
++struct Backend {
++    std::vector<char> data;
++    bool rejectSeed = false, failCreate = false, incomplete = false, throwSnapshot = false;
++    bool expectCache = true;
++    unsigned creates = 0, destroys = 0, snapshots = 0;
++    size_t initialBytes = 0;
++    std::atomic<unsigned> calls{0}, active{0}, maxActive{0};
++};
++static Backend* backend;
++static VkPipelineCache handle() { return reinterpret_cast<VkPipelineCache>(17); }
++static VkResult VKAPI_CALL createCache(VkDevice, const VkPipelineCacheCreateInfo* info,
++        const VkAllocationCallbacks*, VkPipelineCache* out) {
++    backend->creates++; backend->initialBytes = info->initialDataSize;
++    assert(!info->flags); // Concurrent compiles use Vulkan internal synchronization.
++    if (backend->failCreate || (backend->rejectSeed && info->initialDataSize)) {
++        *out = VK_NULL_HANDLE; return VK_ERROR_UNKNOWN;
++    }
++    *out = handle(); return VK_SUCCESS;
++}
++static void VKAPI_CALL destroyCache(VkDevice, VkPipelineCache cache, const VkAllocationCallbacks*) {
++    assert(cache == handle()); backend->destroys++;
++}
++static VkResult VKAPI_CALL getData(VkDevice, VkPipelineCache cache, size_t* size, void* data) {
++    assert(cache == handle() && !backend->active.load());
++    backend->snapshots++;
++    if (backend->throwSnapshot) throw std::bad_alloc();
++    if (data) {
++        assert(*size >= backend->data.size());
++        std::memcpy(data, backend->data.data(), backend->data.size());
++    }
++    *size = backend->data.size();
++    return data && backend->incomplete ? VK_INCOMPLETE : VK_SUCCESS;
++}
++static VkResult createPipeline(VkPipelineCache cache, VkPipeline* out) {
++    assert(cache == (backend->expectCache ? handle() : VK_NULL_HANDLE));
++    auto active = backend->active.fetch_add(1) + 1;
++    auto maximum = backend->maxActive.load();
++    while (maximum < active && !backend->maxActive.compare_exchange_weak(maximum, active)) {}
++    std::this_thread::sleep_for(std::chrono::milliseconds(1));
++    backend->active.fetch_sub(1); backend->calls.fetch_add(1);
++    *out = reinterpret_cast<VkPipeline>(23); return VK_SUCCESS;
++}
++static VkResult VKAPI_CALL graphics(VkDevice, VkPipelineCache cache, uint32_t count,
++        const VkGraphicsPipelineCreateInfo*, const VkAllocationCallbacks*, VkPipeline* out) {
++    assert(count == 1); return createPipeline(cache, out);
++}
++static VkResult VKAPI_CALL compute(VkDevice, VkPipelineCache cache, uint32_t count,
++        const VkComputePipelineCreateInfo*, const VkAllocationCallbacks*, VkPipeline* out) {
++    assert(count == 1); return createPipeline(cache, out);
++}
++static auto api() {
++    auto vk = std::make_shared<vk::DeviceFn>();
++    vk->vkCreatePipelineCache = createCache; vk->vkDestroyPipelineCache = destroyCache;
++    vk->vkGetPipelineCacheData = getData; vk->vkCreateGraphicsPipelines = graphics;
++    vk->vkCreateComputePipelines = compute; return vk;
++}
++static void draw(DxvkPipelineCache& cache) {
++    VkPipeline out;
++    VkGraphicsPipelineCreateInfo info{VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO};
++    assert(cache.graphics(&info, &out) == VK_SUCCESS && out);
++}
++int main() {
++#ifdef __ANDROID__
++    char temp[] = "/data/local/tmp/l4d2-pipeline-api-XXXXXX";
++#else
++    char temp[] = "/tmp/l4d2-pipeline-api-XXXXXX";
++#endif
++    char* folder = mkdtemp(temp); assert(folder);
++    fs::path root(folder);
++    VkPhysicalDeviceProperties p{};
++    p.vendorID = 0x5143; p.deviceID = 0x750; p.driverVersion = 1;
++    std::string uuid;
++    constexpr char hex[] = "0123456789abcdef";
++    for (unsigned i = 0; i < 16; i++) {
++        auto v = p.pipelineCacheUUID[i] = i + 1;
++        uuid += hex[v >> 4]; uuid += hex[v & 15];
++    }
++    std::string path = std::string(folder) + "/l4d2-v1-20803-1872-1-" + uuid + ".vkcache";
++    std::vector<char> blob(2048, 42);
++    pipeline_cache_file::write32(blob.data(), 32); pipeline_cache_file::write32(blob.data() + 4, 1);
++    pipeline_cache_file::write32(blob.data() + 8, p.vendorID);
++    pipeline_cache_file::write32(blob.data() + 12, p.deviceID);
++    std::memcpy(blob.data() + 16, p.pipelineCacheUUID, 16);
++    auto load = [&] { return pipeline_cache_file::load(path, p.vendorID, p.deviceID, p.pipelineCacheUUID); };
++    auto seed = [&] { assert(pipeline_cache_file::store(path, blob)); };
++    setenv("DXVK_PIPELINE_CACHE_PATH", "", 1);
++    {
++        Backend b; backend = &b; b.expectCache = false;
++        { DxvkPipelineCache c(api(), p); draw(c); }
++        assert(b.creates == 0 && b.destroys == 0);
++    }
++    setenv("DXVK_PIPELINE_CACHE_PATH", folder, 1); setenv("DXVK_PIPELINE_CACHE", "1", 1);
++    {
++        Backend b; backend = &b; b.data = blob;
++        { DxvkPipelineCache c(api(), p); draw(c);
++          VkComputePipelineCreateInfo info{VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO};
++          VkPipeline out; assert(c.compute(&info, &out) == VK_SUCCESS && out); }
++        assert(b.creates == 1 && b.initialBytes == 0 && b.destroys == 1 && load() == blob);
++    }
++    {
++        seed(); auto timestamp = fs::file_time_type::clock::now() - std::chrono::hours(2);
++        fs::last_write_time(path, timestamp);
++        Backend b; backend = &b; b.data = blob;
++        { DxvkPipelineCache c(api(), p); draw(c); }
++        assert(b.initialBytes == blob.size() && fs::last_write_time(path) == timestamp);
++    }
++    {
++        Backend b; backend = &b; b.data = blob; b.rejectSeed = true;
++        { DxvkPipelineCache c(api(), p); draw(c); }
++        assert(b.creates == 2 && b.initialBytes == 0 && b.destroys == 1);
++    }
++    {
++        Backend b; backend = &b; b.data = blob; b.failCreate = true; b.expectCache = false;
++        { DxvkPipelineCache c(api(), p); draw(c); }
++        assert(b.creates == 2 && !b.destroys && load() == blob);
++    }
++    {
++        { std::ofstream file(path); file << "corrupt"; }
++        Backend b; backend = &b; b.data = blob;
++        { DxvkPipelineCache c(api(), p); draw(c); }
++        assert(!b.initialBytes && load() == blob);
++    }
++    for (bool allocationFailure : {false, true}) {
++        Backend b; backend = &b; b.data = blob; b.data[100] ^= 1;
++        b.throwSnapshot = allocationFailure; b.incomplete = !allocationFailure;
++        { DxvkPipelineCache c(api(), p); draw(c); }
++        assert(b.destroys == 1 && load() == blob);
++    }
++    {
++        Backend b; backend = &b; b.data = blob;
++        { DxvkPipelineCache c(api(), p);
++          std::vector<std::thread> threads;
++          for (int i = 0; i < 8; i++) threads.emplace_back([&] { for (int j = 0; j < 50; j++) draw(c); });
++          for (auto& t : threads) t.join(); }
++        assert(b.calls == 400 && b.maxActive > 1 && b.destroys == 1);
++    }
++    // Prove periodic saving survives process termination without destructors.
++    fs::remove(path);
++    pid_t child = fork(); assert(child >= 0);
++    if (!child) {
++        Backend b; backend = &b; b.data = blob;
++        auto* c = new DxvkPipelineCache(api(), p); draw(*c);
++        std::this_thread::sleep_for(std::chrono::seconds(6));
++        _exit(0);
++    }
++    int status; assert(waitpid(child, &status, 0) == child && WIFEXITED(status) && !WEXITSTATUS(status));
++    assert(load() == blob);
++    fs::remove_all(root);
++    std::cout << "pipeline cache API: seed/reject/fallback, graphics/compute, unchanged data, incomplete/OOM snapshot, concurrent compiles, periodic persistence PASS\n";
++}
+--- /dev/null
++++ b/tools/tests/state_cache_prewarm_test.py
+@@ -0,0 +1,45 @@
++#!/usr/bin/env python3
++"""Exercise actual DXVK prewarm queue methods with a small shader fixture."""
++import argparse
++from pathlib import Path
++import subprocess
++
++ROOT = Path(__file__).resolve().parents[2]
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--output", type=Path, required=True)
++    parser.add_argument("--cc", default="clang++")
++    parser.add_argument("--source", type=Path, default=ROOT / "reference/dxvk-gplall/src/dxvk/dxvk_state_cache.cpp")
++    parser.add_argument("--android-serial")
++    args = parser.parse_args()
++    args.output.mkdir(parents=True, exist_ok=True)
++    source = args.source.read_text()
++    methods = []
++    for name in ("registerShader", "mapShaderToPipeline"):
++        start = source.index("  void DxvkStateCache::" + name + "(")
++        end = source.index("\n  }", start) + len("\n  }")
++        methods.append(source[start:end])
++    (args.output / "prewarm-methods.inc").write_text("\n".join(methods))
++    binary = args.output / "prewarm-test"
++    command = [args.cc, "-std=c++17", "-O2", "-g", "-pthread", "-I" + str(args.output.resolve()),
++               str(ROOT / "tools/tests/state_cache_prewarm_test.cpp"), "-o", str(binary)]
++    command += ["-static-libstdc++"] if args.android_serial else ["-fsanitize=address,undefined"]
++    subprocess.run(command, check=True)
++    if args.android_serial:
++        import uuid
++        remote = "/data/local/tmp/l4d2-prewarm-test-" + uuid.uuid4().hex
++        adb = ["adb", "-s", args.android_serial]
++        try:
++            subprocess.run(adb + ["push", str(binary), remote], check=True)
++            subprocess.run(adb + ["shell", "chmod", "700", remote], check=True)
++            subprocess.run(adb + ["shell", remote], check=True)
++        finally:
++            subprocess.run(adb + ["shell", "rm", "-f", remote], check=True)
++    else:
++        subprocess.run([str(binary)], check=True)
++
++
++if __name__ == "__main__":
++    main()
+--- /dev/null
++++ b/tools/tests/state_cache_prewarm_test.cpp
+@@ -0,0 +1,70 @@
++#include <cassert>
++#include <condition_variable>
++#include <iostream>
++#include <map>
++#include <memory>
++#include <mutex>
++#include <queue>
++namespace dxvk { using mutex = std::mutex; }
++struct DxvkShaderKey {
++    int id = 0;
++    bool eq(const DxvkShaderKey& k) const { return id == k.id; }
++    bool operator<(const DxvkShaderKey& k) const { return id < k.id; }
++};
++static const DxvkShaderKey g_nullShaderKey;
++struct DxvkStateCacheKey {
++    DxvkShaderKey vs, tcs, tes, gs, fs;
++    bool eq(const DxvkStateCacheKey& k) const {
++        return vs.eq(k.vs) && tcs.eq(k.tcs) && tes.eq(k.tes) && gs.eq(k.gs) && fs.eq(k.fs);
++    }
++};
++struct DxvkShader {
++    DxvkShaderKey key;
++    DxvkShaderKey getShaderKey() const { return key; }
++};
++template<class T> using Rc = std::shared_ptr<T>;
++struct WorkerItem { struct { Rc<DxvkShader> vs, tcs, tes, gs, fs; } gp; };
++class DxvkStateCache {
++public:
++    bool m_enable = true;
++    std::mutex m_entryLock, m_workerLock;
++    std::condition_variable m_workerCond;
++    std::map<DxvkShaderKey, Rc<DxvkShader>> m_shaderMap;
++    std::multimap<DxvkShaderKey, DxvkStateCacheKey> m_pipelineMap;
++    std::queue<WorkerItem> m_workerQueue;
++    void createWorker() {}
++    bool getShaderByKey(const DxvkShaderKey& key, Rc<DxvkShader>& out) {
++        if (key.eq(g_nullShaderKey)) return true;
++        auto it = m_shaderMap.find(key);
++        if (it == m_shaderMap.end()) return false;
++        out = it->second; return true;
++    }
++    void registerShader(const Rc<DxvkShader>& shader);
++    void mapShaderToPipeline(const DxvkShaderKey&, const DxvkStateCacheKey&);
++};
++#include "prewarm-methods.inc"
++static auto shader(int id) { return std::make_shared<DxvkShader>(DxvkShader{{id}}); }
++int main() {
++    DxvkStateCache cache;
++    DxvkStateCacheKey a{{1},{},{},{},{2}}, b{{1},{},{},{},{3}};
++    for (int state = 0; state < 100; state++) {
++        cache.mapShaderToPipeline(a.vs, a); cache.mapShaderToPipeline(a.fs, a);
++    }
++    for (int state = 0; state < 20; state++) {
++        cache.mapShaderToPipeline(b.vs, b); cache.mapShaderToPipeline(b.fs, b);
++    }
++    cache.mapShaderToPipeline(g_nullShaderKey, a);
++    assert(cache.m_pipelineMap.size() == 4);
++    cache.registerShader(shader(1)); assert(cache.m_workerQueue.empty());
++    cache.registerShader(shader(2)); assert(cache.m_workerQueue.size() == 1);
++    for (int duplicate = 0; duplicate < 1000; duplicate++) cache.registerShader(shader(2));
++    assert(cache.m_workerQueue.size() == 1);
++    cache.registerShader(shader(3)); assert(cache.m_workerQueue.size() == 2);
++    cache.registerShader(shader(0)); assert(cache.m_workerQueue.size() == 2);
++    assert(cache.m_workerQueue.front().gp.vs->key.id == 1);
++    assert(cache.m_workerQueue.front().gp.fs->key.id == 2);
++    cache.m_workerQueue.pop(); assert(cache.m_workerQueue.front().gp.fs->key.id == 3);
++    DxvkStateCache disabled; disabled.m_enable = false;
++    disabled.registerShader(shader(1)); assert(disabled.m_shaderMap.empty());
++    std::cout << "prewarm: 120 states -> 2 shader-set jobs, complete-only, duplicate registrations, null/disabled PASS\n";
++}
+--- /dev/null
++++ b/tools/tests/frame_work_test.c
+@@ -0,0 +1,15 @@
++#include <assert.h>
++#include <stdio.h>
++#include "frame_work.h"
++int main(void) {
++    FrameWork w = {0};
++    assert(frame_work_end(&w, 100) == 0);
++    w = (FrameWork){100, 0}; assert(frame_work_end(&w, 15100100) == 15100000);
++    assert(w.start == 0 && w.sleep == 0);
++    w = (FrameWork){100, 5000000}; assert(frame_work_end(&w, 15100100) == 10100000);
++    w = (FrameWork){100, 20000000}; assert(frame_work_end(&w, 15100100) == 0);
++    w = (FrameWork){100, 0}; assert(frame_work_end(&w, 250000100) == 250000000);
++    w = (FrameWork){100, 0}; assert(frame_work_end(&w, 250000101) == 0);
++    w = (FrameWork){100, 0}; assert(frame_work_end(&w, 99) == 0);
++    puts("frame work: first frame, pacing, stale resume/load, bounds, reset PASS");
++}
+--- /dev/null
++++ b/tools/tests/frame_threads_test.c
+@@ -0,0 +1,41 @@
++#define _GNU_SOURCE
++#include <assert.h>
++#include <dirent.h>
++#include <pthread.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <stdatomic.h>
++#include <string.h>
++#include <sys/syscall.h>
++#include <unistd.h>
++static int32_t render_tid;
++#include "frame-threads.inc"
++typedef struct { const char *name; int32_t tid; } Worker;
++static _Atomic int ready, done;
++static void *worker(void *arg) {
++    Worker *w = arg;
++    assert(!pthread_setname_np(pthread_self(), w->name));
++    w->tid = (int32_t)syscall(SYS_gettid);
++    atomic_fetch_add(&ready, 1);
++    while (!atomic_load(&done)) usleep(1000);
++    return NULL;
++}
++int main(void) {
++    render_tid = (int32_t)syscall(SYS_gettid);
++    Worker workers[] = {{"dxvk-cs",0}, {"dxvk-submit",0}, {"dxvk-shader-n",0}};
++    pthread_t threads[3];
++    for (int i = 0; i < 3; i++) assert(!pthread_create(&threads[i], NULL, worker, &workers[i]));
++    while (atomic_load(&ready) != 3) usleep(1000);
++    for (int sample = 0; sample < 100; sample++) {
++        int32_t tids[8] = {0};
++        size_t count = frame_threads(tids);
++        assert(count == 3 && tids[0] == render_tid);
++        assert((tids[1] == workers[0].tid && tids[2] == workers[1].tid) ||
++               (tids[2] == workers[0].tid && tids[1] == workers[1].tid));
++    }
++    atomic_store(&done, 1);
++    for (int i = 0; i < 3; i++) assert(!pthread_join(threads[i], NULL));
++    int32_t tids[8]; assert(frame_threads(tids) == 1 && tids[0] == render_tid);
++    puts("frame threads: actual procfs IDs, main/CS/submit, background exclusion, worker teardown PASS");
++}
+--- /dev/null
++++ b/tools/tests/frame_threads_test.py
+@@ -0,0 +1,41 @@
++#!/usr/bin/env python3
++"""Verify the actual hint-group selector against live procfs worker threads."""
++import argparse
++from pathlib import Path
++import subprocess
++import uuid
++
++ROOT = Path(__file__).resolve().parents[2]
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--output", type=Path, required=True)
++    parser.add_argument("--cc", default="clang")
++    parser.add_argument("--android-serial")
++    args = parser.parse_args()
++    args.output.mkdir(parents=True, exist_ok=True)
++    source = (ROOT / "runtime/performance.c").read_text()
++    start = source.index("static size_t frame_threads(")
++    end = source.index("\n}\n", start) + 3
++    (args.output / "frame-threads.inc").write_text(source[start:end])
++    binary = args.output / "frame-threads-test"
++    flags = [] if args.android_serial else ["-fsanitize=address,undefined"]
++    subprocess.run([args.cc, "-std=c11", "-O2", "-g", "-pthread", *flags,
++                    "-I" + str(args.output.resolve()), str(ROOT / "tools/tests/frame_threads_test.c"),
++                    "-o", str(binary)], check=True)
++    if args.android_serial:
++        adb = ["adb", "-s", args.android_serial]
++        remote = "/data/local/tmp/l4d2-frame-threads-" + uuid.uuid4().hex
++        try:
++            subprocess.run(adb + ["push", str(binary), remote], check=True)
++            subprocess.run(adb + ["shell", "chmod", "700", remote], check=True)
++            subprocess.run(adb + ["shell", remote], check=True)
++        finally:
++            subprocess.run(adb + ["shell", "rm", "-f", remote], check=True)
++    else:
++        subprocess.run([str(binary)], check=True)
++
++
++if __name__ == "__main__":
++    main()

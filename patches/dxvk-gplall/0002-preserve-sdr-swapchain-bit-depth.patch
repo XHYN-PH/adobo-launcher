@@ -1,0 +1,48 @@
+diff --git a/src/dxvk/dxvk_presenter.cpp b/src/dxvk/dxvk_presenter.cpp
+index 0356db8..c501e8e 100644
+--- a/src/dxvk/dxvk_presenter.cpp
++++ b/src/dxvk/dxvk_presenter.cpp
+@@ -768,6 +768,19 @@ namespace dxvk {
+     swapInfo.imageSharingMode       = VK_SHARING_MODE_EXCLUSIVE;
+     swapInfo.preTransform           = VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR;
+     swapInfo.compositeAlpha         = VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR;
++    if (!(caps.surfaceCapabilities.supportedCompositeAlpha & swapInfo.compositeAlpha)) {
++      const VkCompositeAlphaFlagBitsKHR modes[] = {
++        VK_COMPOSITE_ALPHA_INHERIT_BIT_KHR,
++        VK_COMPOSITE_ALPHA_PRE_MULTIPLIED_BIT_KHR,
++        VK_COMPOSITE_ALPHA_POST_MULTIPLIED_BIT_KHR,
++      };
++      for (auto mode : modes) {
++        if (caps.surfaceCapabilities.supportedCompositeAlpha & mode) {
++          swapInfo.compositeAlpha = mode;
++          break;
++        }
++      }
++    }
+     swapInfo.presentMode            = m_presentMode;
+     swapInfo.clipped                = VK_TRUE;
+ 
+@@ -1116,6 +1129,23 @@ namespace dxvk {
+       }
+     }
+ 
++    // Android commonly exposes RGBA8 but not BGRA8. Preserve the requested
++    // bit depth before considering higher-precision presentation formats.
++    // The ordered compatibility list below would otherwise skip RGBA8 when
++    // looking for a BGRA8 fallback and choose a 10-bit swapchain instead.
++    VkFormat channelFallback = VK_FORMAT_UNDEFINED;
++    if (format == VK_FORMAT_B8G8R8A8_UNORM)
++      channelFallback = VK_FORMAT_R8G8B8A8_UNORM;
++    else if (format == VK_FORMAT_R8G8B8A8_UNORM)
++      channelFallback = VK_FORMAT_B8G8R8A8_UNORM;
++
++    if (channelFallback) {
++      for (uint32_t i = 0; i < numSupported; i++) {
++        if (pSupported[i].colorSpace == colorSpace && pSupported[i].format == channelFallback)
++          return channelFallback;
++      }
++    }
++
+     // Otherwise, find a supported format for the color space
+     const PresenterFormatList* compatList = nullptr;
+ 

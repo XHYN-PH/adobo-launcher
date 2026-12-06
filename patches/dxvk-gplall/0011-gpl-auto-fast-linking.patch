@@ -1,0 +1,15 @@
+--- a/src/dxvk/dxvk_device.cpp
++++ b/src/dxvk/dxvk_device.cpp
+@@ -128,7 +128,11 @@
+     // interpoation qualifiers in vertex shaders.
+     return m_features.extGraphicsPipelineLibrary.graphicsPipelineLibrary
+         && m_properties.extGraphicsPipelineLibrary.graphicsPipelineLibraryIndependentInterpolationDecoration
+-        && m_options.enableGraphicsPipelineLibrary != Tristate::False;
++        && m_options.enableGraphicsPipelineLibrary != Tristate::False
++        // Auto must not turn first-use links into another full compile.
++        // Explicit True remains available for diagnostics on unusual drivers.
++        && (m_properties.extGraphicsPipelineLibrary.graphicsPipelineLibraryFastLinking
++         || m_options.enableGraphicsPipelineLibrary == Tristate::True);
+   }
+ 
+ 

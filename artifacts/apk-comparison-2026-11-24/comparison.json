@@ -1,0 +1,89 @@
+{
+  "inspection": "Static APK/ELF/manifest analysis; neither game was executed",
+  "apks": [
+    {
+      "file": "Prototype2-V1.0.7.apk",
+      "sha256": "137f2651d3fc8baae2ff09d1eda5c71d578a28c1dfbab517a9101696e0043e36",
+      "bytes": 45764809,
+      "entry_activity": "android.app.NativeActivity",
+      "native_library": "libp2re.so",
+      "abi": "arm64-v8a",
+      "audio": "Direct AAudio imports",
+      "renderer": "vkpddi + ngfx custom Vulkan backend; Direct3D9-related interface symbols",
+      "direct_sdl_dependency": false,
+      "bundled_dxvk_library": false,
+      "vulkan_1_3_requirement_markers": true,
+      "renderer_symbol_counts": {
+        "other": 8,
+        "ngfx": 250,
+        "vkpddi": 106
+      },
+      "precompiled_spirv_files": 770,
+      "precompiled_spirv_bytes": 23635836,
+      "observed_compatibility_logic": [
+        "BC texture conversion fallback",
+        "GPU feature checks",
+        "Optional custom Vulkan driver selection"
+      ],
+      "evidence_files": [
+        "artifacts/apk-comparison-2026-11-24/Prototype2-V1.0.7/manifest.txt",
+        "artifacts/apk-comparison-2026-11-24/Prototype2-V1.0.7/libp2re.so.dynamic.txt",
+        "artifacts/apk-comparison-2026-11-24/Prototype2-V1.0.7/renderer-symbols-demangled.txt",
+        "artifacts/apk-comparison-2026-11-24/Prototype2-V1.0.7/renderer-markers.txt"
+      ]
+    },
+    {
+      "file": "JustCause2-Android-v1.0.8-beta.apk",
+      "sha256": "6140c65776a2277ac8c3affac015cec59399422fd212ce1efe327aca082691ac",
+      "bytes": 45926713,
+      "entry_activity": "android.app.NativeActivity",
+      "native_library": "libjc2re.so",
+      "abi": "arm64-v8a",
+      "audio": "Direct AAudio imports",
+      "renderer": "ngfx custom Direct3D11/DXGI-to-Vulkan backend",
+      "direct_sdl_dependency": false,
+      "bundled_dxvk_library": false,
+      "vulkan_1_3_requirement_markers": true,
+      "renderer_symbol_counts": {
+        "ngfx": 1224,
+        "other": 10
+      },
+      "precompiled_spirv_files": 0,
+      "precompiled_spirv_bytes": 0,
+      "observed_compatibility_logic": [
+        "BC texture conversion fallback",
+        "GPU feature checks",
+        "Optional custom Vulkan driver selection",
+        "Shader/depth self-test paths",
+        "Mali SPIR-V 1.0 fallback marker",
+        "D24S8 to D32_SFLOAT_S8_UINT fallback marker"
+      ],
+      "evidence_files": [
+        "artifacts/apk-comparison-2026-11-24/JustCause2-Android-v1.0.8-beta/manifest.txt",
+        "artifacts/apk-comparison-2026-11-24/JustCause2-Android-v1.0.8-beta/libjc2re.so.dynamic.txt",
+        "artifacts/apk-comparison-2026-11-24/JustCause2-Android-v1.0.8-beta/renderer-symbols-demangled.txt",
+        "artifacts/apk-comparison-2026-11-24/JustCause2-Android-v1.0.8-beta/renderer-markers.txt"
+      ]
+    }
+  ],
+  "limits": [
+    "No on-device frame time or stability measurements",
+    "Absence of a separate library alone does not prove absence of statically linked code",
+    "APK strings identify implemented paths, not which settings were active during play",
+    "These renderers do not provide a demonstrated drop-in L4D2 backend"
+  ],
+  "recommendation": {
+    "baseline": "Native ARM64 game code, system Vulkan, capability-based graphics fallbacks",
+    "platform": "Finish SDL3 migration without conflating it with graphics-backend replacement",
+    "renderer": "Source-built DXVK Native with SDL3 WSI, selecting Vulkan requirements for target devices; retain v32 only as a comparison baseline",
+    "native_backend": "A game-specific D3D9-to-Vulkan renderer is a separate incremental project if profiling demonstrates a need",
+    "borrowed_design_lessons": [
+      "GPU shader/depth self-tests",
+      "Packed vertex format fallbacks",
+      "BC texture fallback and cache",
+      "Shader and pipeline prewarming",
+      "Explicit memory and frame pacing measurements"
+    ],
+    "qualification": "No APK was installed or benchmarked, and no renderer or migration change was resumed during this review"
+  }
+}

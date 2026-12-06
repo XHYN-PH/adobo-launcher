@@ -1,0 +1,28 @@
+ninja: Entering directory `/home/xhyn/.gemini/antigravity/scratch/l4d2-android/build_renderer/dxvk'
+[1/8] Generating version.h with a custom command
+fatal: No annotated tags can describe 'e9a8af02fa6412a4cd30d7abb7cc8c99c3c228b4'.
+However, there were unannotated tags: try --tags.
+[2/6] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_device.cpp.o
+FAILED: [code=1] src/dxvk/libdxvk.a.p/dxvk_device.cpp.o 
+/home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang++ -Isrc/dxvk/libdxvk.a.p -Isrc/dxvk -I../../reference/dxvk-gplall/src/dxvk -Iinclude -I../../reference/dxvk-gplall/include -I../../reference/dxvk-gplall/include/vulkan/include -I../../reference/dxvk-gplall/include/spirv/include -Iinclude/native -I../../reference/dxvk-gplall/include/native -I../../reference/dxvk-gplall/include/native/windows -I../../reference/dxvk-gplall/include/native/directx -I. -fdiagnostics-color=always -DNDEBUG -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=c++17 -O3 -O3 -pipe -mstackrealign -fwrapv -fno-strict-aliasing -fno-semantic-interposition -flto=auto -ffunction-sections -fdata-sections -Wimplicit-fallthrough -Wno-deprecated -Wno-switch -Wno-missing-field-initializers -Wno-unused-parameter -Wno-misleading-indentation -Wno-cast-function-type -Wno-unused-private-field -Wno-microsoft-exception-spec -Wno-extern-c-compat -Wno-unused-const-variable -Wno-missing-braces -DDXVK_WSI_SDL3 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -fPIC -pthread -MD -MQ src/dxvk/libdxvk.a.p/dxvk_device.cpp.o -MF src/dxvk/libdxvk.a.p/dxvk_device.cpp.o.d -o src/dxvk/libdxvk.a.p/dxvk_device.cpp.o -c ../../reference/dxvk-gplall/src/dxvk/dxvk_device.cpp
+../../reference/dxvk-gplall/src/dxvk/dxvk_device.cpp:338:28: error: invalid range expression of type 'small_vector<std::pair<VkShaderStageFlagBits, util::DxvkBuiltInShaderStage>, MaxStages>' (aka 'small_vector<pair<VkShaderStageFlagBits, dxvk::util::DxvkBuiltInShaderStage>, MaxStages>'); no viable 'begin' function available
+  338 |     for (const auto& stage : stages)
+      |                            ^ ~~~~~~
+/home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/c++/v1/initializer_list:86:71: note: candidate template ignored: could not match 'initializer_list' against 'small_vector'
+   86 | inline _LIBCPP_HIDE_FROM_ABI _LIBCPP_CONSTEXPR_SINCE_CXX14 const _Ep* begin(initializer_list<_Ep> __il) _NOEXCEPT {
+      |                                                                       ^
+/home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/c++/v1/__iterator/access.h:23:46: note: candidate template ignored: could not match '_Tp[_Np]' against 'small_vector<std::pair<VkShaderStageFlagBits, util::DxvkBuiltInShaderStage>, MaxStages>' (aka 'small_vector<pair<VkShaderStageFlagBits, dxvk::util::DxvkBuiltInShaderStage>, MaxStages>')
+   23 | _LIBCPP_HIDE_FROM_ABI _LIBCPP_CONSTEXPR _Tp* begin(_Tp (&__array)[_Np]) _NOEXCEPT {
+      |                                              ^
+/home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/c++/v1/__iterator/access.h:35:58: note: candidate template ignored: substitution failure [with _Cp = small_vector<std::pair<VkShaderStageFlagBits, util::DxvkBuiltInShaderStage>, MaxStages>]: no member named 'begin' in 'dxvk::small_vector<std::pair<VkShaderStageFlagBits, dxvk::util::DxvkBuiltInShaderStage>, 3>'
+   35 | _LIBCPP_HIDE_FROM_ABI _LIBCPP_CONSTEXPR_SINCE_CXX17 auto begin(_Cp& __c) -> decltype(__c.begin()) {
+      |                                                          ^                               ~~~~~
+/home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/../sysroot/usr/include/c++/v1/__iterator/access.h:40:58: note: candidate template ignored: substitution failure [with _Cp = small_vector<std::pair<VkShaderStageFlagBits, util::DxvkBuiltInShaderStage>, MaxStages>]: no member named 'begin' in 'dxvk::small_vector<std::pair<VkShaderStageFlagBits, dxvk::util::DxvkBuiltInShaderStage>, 3>'
+   40 | _LIBCPP_HIDE_FROM_ABI _LIBCPP_CONSTEXPR_SINCE_CXX17 auto begin(const _Cp& __c) -> decltype(__c.begin()) {
+      |                                                          ^                                     ~~~~~
+1 error generated.
+[3/6] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_presenter.cpp.o
+[4/6] Compiling C++ object src/dxvk/libdxvk.a.p/dxvk_shader.cpp.o
+ninja: build stopped: subcommand failed.
+INFO: autodetecting backend as ninja
+INFO: calculating backend command to run: /usr/bin/ninja -C /home/xhyn/.gemini/antigravity/scratch/l4d2-android/build_renderer/dxvk -j 3

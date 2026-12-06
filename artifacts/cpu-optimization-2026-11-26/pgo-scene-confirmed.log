@@ -1,0 +1,53 @@
+BENCH_adc659083b5a
+BENCH_adc659083b5a 
+CPU_SCENE_PLAYER 1 models/survivors/survivor_gambler.mdl
+CPU_SCENE_PLAYER 2 models/survivors/survivor_mechanic.mdl
+CPU_SCENE_PLAYER 3 models/survivors/survivor_coach.mdl
+CPU_SCENE_PLAYER 4 models/survivors/survivor_producer.mdl
+SCRIPT PERF WARNING --- "main" ran long at 64.744323ms
+
+
+BENCH_4f77b3675f85
+BENCH_4f77b3675f85 
+
+
+BENCH_b20001280b1b
+BENCH_b20001280b1b 
+1: (vector : (517.995972, 5631.930176, 2849.722656)
+2: (vector : (300.000000, 5700.000000, 2849.719971)
+3: (vector : (400.000000, 5680.000000, 2849.719971)
+4: (vector : (350.000000, 5650.000000, 2848.031250)
+SCRIPT PERF WARNING --- "main" ran long at 69.258281ms
+
+
+BENCH_a099938cb869
+BENCH_a099938cb869 
+
+
+BENCH_f47ad8da0973
+BENCH_f47ad8da0973 
+1: (vector : (517.995972, 5631.930176, 2849.722656)
+2: (vector : (300.000000, 5700.000000, 2849.719971)
+3: (vector : (400.000000, 5680.000000, 2849.719971)
+4: (vector : (350.000000, 5650.000000, 2848.031250)
+SCRIPT PERF WARNING --- "main" ran long at 66.634062ms
+
+
+BENCH_5628a0452630
+BENCH_5628a0452630 
+
+
+BENCH_0310cd5cc19b
+BENCH_0310cd5cc19b 
+1: (vector : (517.995972, 5631.930176, 2849.722656)
+2: (vector : (300.000000, 5700.000000, 2849.719971)
+3: (vector : (400.000000, 5680.000000, 2849.719971)
+4: (vector : (350.000000, 5650.000000, 2848.031250)
+SCRIPT PERF WARNING --- "main" ran long at 63.408645ms
+
+
+Traceback (most recent call last):
+  File "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cpu-optimization-2026-11-26/apply_comparison_scene.py", line 22, in <module>
+    else: raise RuntimeError("Survivor positions did not remain fixed after settling")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Survivor positions did not remain fixed after settling

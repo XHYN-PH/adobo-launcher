@@ -1,0 +1,14 @@
+mode=capture renderer=dxvk driver=system warmup=120 attempts_per_class=64
+scope=menu
+SAVED class=menu file=menu-000.l4draw frame=120 primitives=2 shaders=156/203 textures=3 bytes=7772680 coverage=1149681 different_bytes=0
+SAVED class=menu file=menu-001.l4draw frame=145 primitives=2 shaders=230/226 textures=1 bytes=6914860 coverage=41647 different_bytes=0
+REJECT class=menu candidate=3 reason=menu draw has insufficient visible pixels (minimum 64)
+REJECT class=menu candidate=4 reason=menu draw has insufficient visible pixels (minimum 64)
+REJECT class=menu candidate=5 reason=menu draw has insufficient visible pixels (minimum 64)
+SAVED class=menu file=menu-002.l4draw frame=261 primitives=2 shaders=230/226 textures=1 bytes=6423340 coverage=52339 different_bytes=0
+SAVED class=menu file=menu-003.l4draw frame=287 primitives=2 shaders=230/226 textures=1 bytes=6456108 coverage=25866 different_bytes=0
+SAVED class=menu file=menu-004.l4draw frame=313 primitives=2 shaders=230/226 textures=1 bytes=6423340 coverage=16560 different_bytes=0
+SAVED class=menu file=menu-005.l4draw frame=340 primitives=16 shaders=230/226 textures=1 bytes=6652716 coverage=721 different_bytes=0
+SAVED class=menu file=menu-006.l4draw frame=367 primitives=2 shaders=230/226 textures=1 bytes=6423340 coverage=16403 different_bytes=0
+SAVED class=menu file=menu-007.l4draw frame=394 primitives=2 shaders=230/226 textures=1 bytes=6423340 coverage=16630 different_bytes=0
+CAPTURE_COMPLETE menu=8 candidates=11

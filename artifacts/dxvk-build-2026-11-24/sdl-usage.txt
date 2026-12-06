@@ -1,0 +1,71 @@
+runtime/d3d9_vertex.cpp:46:    uint64_t now = SDL_GetTicks();
+runtime/dsound.c:100:    g_audio_stream = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &want, sdl_stream_callback, NULL);
+runtime/dsound.c:102:        LOG("dsound: SDL_OpenAudioDeviceStream failed: %s", SDL_GetError());
+runtime/dsound.c:104:        g_audio_dev = SDL_GetAudioStreamDevice(g_audio_stream);
+runtime/dsound.c:105:        SDL_ResumeAudioStreamDevice(g_audio_stream);
+runtime/dsound.c:277:        if (g_audio_stream) SDL_ResumeAudioStreamDevice(g_audio_stream);
+runtime/bink_video.cpp:62:        if (sound) SDL_DestroyAudioStream(sound);
+runtime/bink_video.cpp:83:            LOG("Bink audio queue: %s", SDL_GetError());
+runtime/bink_video.cpp:84:        if (clockStarted) SDL_ResumeAudioStreamDevice(sound);
+runtime/bink_video.cpp:166:        if (sound) { SDL_ClearAudioStream(sound); SDL_PauseAudioStreamDevice(sound); }
+runtime/bink_video.cpp:262:        movie->sound = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &want, nullptr, nullptr);
+runtime/bink_video.cpp:263:        if (!movie->sound) LOG("Bink audio device: %s", SDL_GetError());
+runtime/bink_video.cpp:312:    uint64_t now = SDL_GetPerformanceCounter();
+runtime/bink_video.cpp:313:    uint64_t frequency = SDL_GetPerformanceFrequency();
+runtime/bink_video.cpp:318:        if (m->sound) SDL_ResumeAudioStreamDevice(m->sound);
+runtime/platform_sdl.c:24:    SDL_SetHint(SDL_HINT_TOUCH_MOUSE_EVENTS, "0");
+runtime/platform_sdl.c:25:    if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_GAMEPAD | SDL_INIT_EVENTS))
+runtime/platform_sdl.c:26:        rt_fatal("SDL_Init: %s", SDL_GetError());
+runtime/platform_sdl.c:32:    const SDL_DisplayMode *dm = SDL_GetDesktopDisplayMode(SDL_GetPrimaryDisplay());
+runtime/platform_sdl.c:35:    g_window = SDL_CreateWindow(GAME_TITLE, w, h, flags);
+runtime/platform_sdl.c:36:    if (!g_window) rt_fatal("SDL_CreateWindow: %s", SDL_GetError());
+runtime/platform_sdl.c:39:    LOG("platform: SDL %d, window %dx%d, system Vulkan", SDL_GetVersion(), w, h);
+runtime/platform_sdl.c:64:        SDL_Scancode sc = SDL_GetScancodeFromName(name);
+runtime/platform_sdl.c:134:                e.key.key = SDL_GetKeyFromScancode(sc, SDL_KMOD_NONE, false);
+runtime/platform_sdl.c:211:        return special || SDL_GetKeyFromScancode(sc, SDL_KMOD_NONE, false) < 0x80 || sc == SDL_SCANCODE_LSHIFT || sc == SDL_SCANCODE_RSHIFT;
+runtime/platform_sdl.c:224:    const bool *ks = SDL_GetKeyboardState(&nk);
+runtime/platform_sdl.c:260:        SDL_Scancode sc = SDL_GetScancodeFromName(name);
+runtime/platform_sdl.c:271:    if (g_movie_skip_release && SDL_GetTicks() >= g_movie_skip_release) platform_movie_closed();
+runtime/platform_sdl.c:273:    while (SDL_PollEvent(&e)) {
+runtime/platform_sdl.c:281:            g_movie_skip_release = SDL_GetTicks() + 200;
+runtime/platform_sdl.c:308:            SDL_GetWindowSize(g_window, &ww, &wh);
+runtime/platform_sdl.c:317:            SDL_GetWindowSize(g_window, &ww, &wh);
+runtime/platform_sdl.c:324:            SDL_GetMouseState(&mx, &my);
+runtime/platform_sdl.c:357:void platform_window_size(int *w, int *h) { if (g_window) SDL_GetWindowSize(g_window, w, h); }
+runtime/shims/input.c:34:    uint32_t t = SDL_GetTicks() % 300;  /* Start at 0-60 ms, A at 150-210 ms */
+runtime/shims/input.c:112:            if (!g_pads[i]) { g_pads[i] = SDL_OpenGamepad(e->gdevice.which); break; }
+runtime/shims/input.c:116:            if (g_pads[i] && SDL_GetJoystickID(SDL_GetGamepadJoystick(g_pads[i])) == e->gdevice.which) {
+runtime/shims/input.c:117:                SDL_CloseGamepad(g_pads[i]);
+runtime/shims/input.c:149:    uint32_t now = SDL_GetTicks();
+runtime/shims/input.c:153:    SDL_JoystickID *ids = SDL_GetJoysticks(&n);
+runtime/shims/input.c:155:    if (n != lastn) { lastn = n; LOG("input: SDL_GetJoysticks=%d", n); }
+runtime/shims/input.c:157:        SDL_JoystickID jid = ids[j];
+runtime/shims/input.c:162:                SDL_Joystick *joy = SDL_GetGamepadJoystick(g_pads[i]);
+runtime/shims/input.c:163:                if (joy && SDL_GetJoystickID(joy) == jid) {
+runtime/shims/input.c:176:            SDL_Gamepad *gc = SDL_OpenGamepad(jid);
+runtime/shims/input.c:179:                LOG("input: controller %d opened in slot %d: %s", j, slot, SDL_GetGamepadName(gc));
+runtime/shims/input.c:199:            if (SDL_GetGamepadButton(p, m[i].b)) b |= m[i].bit;
+runtime/shims/input.c:221:            if (SDL_GetGamepadButton(p, map[i].b)) b |= map[i].bit;
+runtime/shims/input.c:225:        int16_t raw_lt = SDL_GetGamepadAxis(p, SDL_GAMEPAD_AXIS_LEFT_TRIGGER);
+runtime/shims/input.c:226:        int16_t raw_rt = SDL_GetGamepadAxis(p, SDL_GAMEPAD_AXIS_RIGHT_TRIGGER);
+runtime/shims/input.c:229:        int16_t raw_lx = SDL_GetGamepadAxis(p, SDL_GAMEPAD_AXIS_LEFTX);
+runtime/shims/input.c:230:        int16_t raw_ly = SDL_GetGamepadAxis(p, SDL_GAMEPAD_AXIS_LEFTY);
+runtime/shims/input.c:231:        int16_t raw_rx = SDL_GetGamepadAxis(p, SDL_GAMEPAD_AXIS_RIGHTX);
+runtime/shims/input.c:232:        int16_t raw_ry = SDL_GetGamepadAxis(p, SDL_GAMEPAD_AXIS_RIGHTY);
+runtime/shims/input.c:277:    JNIEnv *env = (JNIEnv *)SDL_GetAndroidJNIEnv();
+runtime/shims/input.c:279:    jobject act = (jobject)SDL_GetAndroidActivity();
+runtime/shims/input.c:308:    { static uint32_t n0, t0; if (i == 0) { n0++; uint32_t t = SDL_GetTicks(); if (t - t0 > 2000) { LOG("input: XInputGetState(0) %u calls in %u ms", n0, t - t0); n0 = 0; t0 = t; } } }
+runtime/shims/steam_api.c:753:            g_call_results[i].ready_ticks = delay_ms ? (SDL_GetTicks() + delay_ms) : 0;
+runtime/shims/steam_api.c:847:            g_peers[i].last_seen = SDL_GetTicks();
+runtime/shims/steam_api.c:855:            g_peers[i].last_seen = SDL_GetTicks();
+runtime/shims/steam_api.c:1065:    g_lobby_query_start_ticks = SDL_GetTicks();
+runtime/shims/steam_api.c:1443:        uint32_t elapsed = SDL_GetTicks() - g_lobby_query_start_ticks;
+runtime/shims/user32.c:89:        SDL_SetWindowRelativeMouseMode((SDL_Window *)platform_window(), !g_cursor_visible);
+runtime/shims/user32.c:178:    if (!g_cursor_visible && (SDL_GetWindowRelativeMouseMode((SDL_Window *)platform_window()) || xrel != 0 || yrel != 0)) {
+runtime/shims/user32.c:202:    if (g_cursor_visible || !SDL_GetWindowRelativeMouseMode((SDL_Window *)platform_window())) {
+runtime/shims/user32.c:303:    M32(m + 16) = SDL_GetTicks();
+runtime/shims/user32.c:576:    { static uint32_t n, t0; n++; uint32_t t = SDL_GetTicks(); if (t - t0 > 2000) { LOG("input: GetAsyncKeyState %u calls in %u ms", n, t - t0); n = 0; t0 = t; } }
+runtime/d3d9_bridge.cpp:315:    SDL_GetWindowSize((SDL_Window *)platform_window(), ww, wh);
+runtime/d3d9_bridge.cpp:343:    SDL_GetWindowSize((SDL_Window *)platform_window(), &ww, &wh);
+runtime/d3d9_bridge.cpp:359:    SDL_GetWindowSize((SDL_Window *)platform_window(), &ww, &wh);
+runtime/d3d9_bridge.cpp:387:        SDL_GetWindowSize((SDL_Window *)platform_window(), &w, &h);

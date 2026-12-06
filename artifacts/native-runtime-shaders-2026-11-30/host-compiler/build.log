@@ -1,0 +1,40 @@
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-checksum.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-d3d_asm.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-d3dbc.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-dxbc.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-dxil.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-fx.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-glsl.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-hlsl.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-hlsl_codegen.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-hlsl_constant_ops.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-ir.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-msl.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-spirv.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-tpf.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-vkd3d_shader_main.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-hlsl.tab.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-hlsl.yy.lo
+libs/vkd3d-shader/hlsl.tab.c:10218:9: warning: variable 'hlsl_yynerrs' set but not used [-Wunused-but-set-variable]
+ 10218 |     int yynerrs = 0;
+       |         ^
+libs/vkd3d-shader/hlsl.tab.c:74:25: note: expanded from macro 'yynerrs'
+   74 | #define yynerrs         hlsl_yynerrs
+      |                         ^
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-preproc.tab.lo
+libs/vkd3d-shader/preproc.tab.c:1520:9: warning: variable 'preproc_yynerrs' set but not used [-Wunused-but-set-variable]
+ 1520 |     int yynerrs = 0;
+      |         ^
+libs/vkd3d-shader/preproc.tab.c:74:25: note: expanded from macro 'yynerrs'
+   74 | #define yynerrs         preproc_yynerrs
+      |                         ^
+1 warning generated.
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-preproc.yy.lo
+  CC       libs/vkd3d-common/blob.lo
+  CC       libs/vkd3d-common/debug.lo
+  CC       libs/vkd3d-common/error.lo
+  CC       libs/vkd3d-common/memory.lo
+  CC       libs/vkd3d-common/string.lo
+  CCLD     libvkd3d-common.la
+1 warning generated.
+  CCLD     libvkd3d-shader.la

@@ -1,0 +1,15 @@
+OBJECT_ROUNDTRIP file=/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-swapchain-2026-11-30/host-draw/inputs/000/menu-000.l4draw byte_exact=1 live=0
+RUNTIME_COMPILE file=/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-swapchain-2026-11-30/host-draw/inputs/000/menu-000.l4draw offline_byte_exact=1
+NATIVE_DEVICE driver=host-system GPU=Intel(R) Iris(R) Xe Graphics (TGL GT2) api=1.4 profile=portable-any-denorm validation=off
+NATIVE_COM_CLEAR_FAILED submit clear result=-3
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  native device HRESULT=2289436778
+
+Traceback (most recent call last):
+  File "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_object_gpu_test.py", line 106, in <module>
+    main()
+    ~~~~^^
+  File "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_object_gpu_test.py", line 88, in main
+    assert metadata['all_runtime_compiles_byte_exact']
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

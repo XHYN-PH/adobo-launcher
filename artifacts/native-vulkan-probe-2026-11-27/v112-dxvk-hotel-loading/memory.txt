@@ -1,0 +1,66 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 189433491 Realtime: 263673962
+
+** MEMINFO in pid 27657 [com.valvesoftware.l4d2] **
+                   Pss  Private  Private  SwapPss      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap   166910   166884        0     5604   168580   197728   177926    15691
+  Dalvik Heap     7106     2460     4356      140     8992    27399     2823    24576
+ Dalvik Other     9782     1028       44      647    18692                           
+        Stack     1032     1032        0      440     1040                           
+       Ashmem       30        0        0        0      744                           
+      Gfx dev   482572   482572        0        0   482576                           
+    Other dev      184        4       12        0     1180                           
+     .so mmap    92780     3596    86132       63   151556                           
+    .jar mmap     1757        0       64        0    61804                           
+    .apk mmap    10207        0     9884        0    12204                           
+    .ttf mmap       80        0       36        0      364                           
+    .dex mmap       31        0        0        0     1308                           
+    .oat mmap       45        0        0        0     2088                           
+    .art mmap     6400     4600     1144     4864    20880                           
+   Other mmap       12        4        4        0      952                           
+   EGL mtrack    72492    72492        0        0    72492                           
+    GL mtrack   508532   508532        0        0   508532                           
+      Unknown   378619   378564       36       99   379404                           
+        TOTAL  1750428  1621768   101712    11857  1893388   225127   180749    40267
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:     8204                          29872
+         Native Heap:   166884                         168580
+                Code:    99788                         246808
+               Stack:     1032                           1040
+            Graphics:  1063596                        1063600
+       Private Other:   383976
+              System:    26948
+             Unknown:                                  383488
+ 
+           TOTAL PSS:  1750428            TOTAL RSS:  1893388       TOTAL SWAP PSS:    11857
+ 
+ Objects
+               Views:        7         ViewRootImpl:        1
+         AppContexts:        5           Activities:        1
+              Assets:       16        AssetManagers:        0
+       Local Binders:       25        Proxy Binders:       89
+       Parcel memory:       12         Parcel count:       47
+    Death Recipients:        0             WebViews:        0
+ 
+ Native Allocations
+                         Count                       Total(kB)
+                        ------                         ------
+    Other (malloced):      386                             35
+ Other (nonmalloced):      129                             92
+ 
+ Mapped Bitmaps
+                         Count                       Size(KB)
+                        ------                         ------
+              Mapped:        0                              0
+              Unique:        0                              0
+ 
+ SQL
+         MEMORY_USED:        0
+  PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0
+ 
+ 

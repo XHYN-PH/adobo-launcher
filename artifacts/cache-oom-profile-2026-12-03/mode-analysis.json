@@ -1,0 +1,3519 @@
+{
+  "selection": "Five largest presentation intervals with frame number>500, excluding initial menu/startup; same scripted first-map c1m1_hotel load. Diagnostic-off runs cannot prove identical per-call workload.",
+  "limits": [
+    "One physical Adreno750; sequential loads with uncontrolled clocks, caches, temperature and system scheduling.",
+    "Samples are statistical, stack walks can be incomplete, libc uses its retained full symbol table and bounded symbol ranges; no names guessed across symbol gaps.",
+    "Fine trace and sampling are private opt-in and off in normal play.",
+    "No FPS or production speedup inferred from switching diagnostic modes."
+  ],
+  "captures": [
+    {
+      "capture": "v151-full",
+      "pid": "28996",
+      "mode": "full",
+      "frequency": 250,
+      "post_map_dwell_s": 12,
+      "battery_celsius": {
+        "before": 32.3,
+        "after": 32.2
+      },
+      "late_frames": [
+        {
+          "frame": 895,
+          "interval_ms": 2794.059426,
+          "present_ms": 2.326615,
+          "event_dropped": 4,
+          "samples": 680,
+          "overruns": 9,
+          "leaf": [
+            [
+              "[vdso]",
+              114
+            ],
+            [
+              "libc.so:pread64",
+              44
+            ],
+            [
+              "libmain.so:f_2168890",
+              33
+            ],
+            [
+              "libmain.so:f_1D2EC20",
+              28
+            ],
+            [
+              "libmain.so:f_1B2F6D0",
+              24
+            ],
+            [
+              "libmain.so:f_1B21090",
+              23
+            ],
+            [
+              "libc.so:__openat",
+              21
+            ],
+            [
+              "libmain.so:f_1B731D0",
+              17
+            ],
+            [
+              "libmain.so:f_1B1F320",
+              15
+            ],
+            [
+              "libmain.so:f_1D5DC00",
+              13
+            ],
+            [
+              "libmain.so:f_1B1E580",
+              13
+            ],
+            [
+              "libc.so:__memset_aarch64",
+              12
+            ],
+            [
+              "libc.so:fstatat64",
+              12
+            ],
+            [
+              "libc.so:__memchr_aarch64",
+              12
+            ],
+            [
+              "libmain.so:f_1B83450",
+              11
+            ]
+          ],
+          "inclusive": [
+            [
+              "libmain.so:f_2169560",
+              173
+            ],
+            [
+              "libmain.so:f_2169CD0",
+              169
+            ],
+            [
+              "libmain.so:f_2169950",
+              169
+            ],
+            [
+              "libmain.so:f_2169B00",
+              168
+            ],
+            [
+              "[unmapped]",
+              166
+            ],
+            [
+              "libmain.so:f_2706330",
+              122
+            ],
+            [
+              "[vdso]",
+              114
+            ],
+            [
+              "libc.so:clock_gettime",
+              114
+            ],
+            [
+              "libmain.so:f_2168890",
+              90
+            ],
+            [
+              "libmain.so:f_12BCB00",
+              72
+            ],
+            [
+              "libmain.so:f_12BD0E0",
+              72
+            ],
+            [
+              "libmain.so:f_12BD210",
+              72
+            ],
+            [
+              "libmain.so:f_1B347D0",
+              70
+            ],
+            [
+              "libmain.so:f_12BC9C0",
+              69
+            ],
+            [
+              "libmain.so:f_1B215F0",
+              69
+            ]
+          ],
+          "chains": [
+            [
+              "[vdso] > libc.so:clock_gettime > [unmapped] > libmain.so:f_2169560 > libmain.so:f_2169950 > libmain.so:f_2169B00",
+              59
+            ],
+            [
+              "[vdso] > libc.so:clock_gettime > [unmapped] > libmain.so:f_2168890 > libmain.so:f_2169560 > libmain.so:f_2169950",
+              47
+            ],
+            [
+              "libmain.so:f_2168890 > libmain.so:f_2168890 > libmain.so:f_2169560 > libmain.so:f_2169950 > libmain.so:f_2169B00 > libmain.so:f_2169CD0",
+              33
+            ],
+            [
+              "libmain.so:f_1D2EC20 > libmain.so:f_1D2EC20 > libmain.so:f_1D30260 > libmain.so:f_1D30B80 > libmain.so:f_1B3E090 > libmain.so:f_1E4B780",
+              28
+            ],
+            [
+              "libc.so:pread64 > libmain.so:shim_ReadFile > libmain.so:f_1A2DBC0 > libmain.so:f_1A02070 > libmain.so:f_1A03060 > libmain.so:f_1B342C0",
+              23
+            ],
+            [
+              "libmain.so:f_1B21090 > libmain.so:f_1B21090 > libmain.so:f_1B215F0 > libmain.so:f_1B0CC70 > libmain.so:f_12BC9C0 > libmain.so:f_12BCB00",
+              23
+            ],
+            [
+              "libc.so:pread64 > libmain.so:shim_ReadFile > libmain.so:f_1A2DBC0 > libmain.so:f_1A02070 > libmain.so:f_1A03060 > libmain.so:f_1A15390",
+              21
+            ],
+            [
+              "libc.so:__openat > libc.so:open64 > [unmapped] > libmain.so:f_1A16690 > libmain.so:f_1A16860 > libmain.so:f_1A0A010",
+              21
+            ]
+          ]
+        },
+        {
+          "frame": 808,
+          "interval_ms": 2252.772239,
+          "present_ms": 1.054792,
+          "event_dropped": 2,
+          "samples": 546,
+          "overruns": 4,
+          "leaf": [
+            [
+              "libmain.so:f_30D9A90",
+              48
+            ],
+            [
+              "libmain.so:f_30DAAA0",
+              28
+            ],
+            [
+              "libmain.so:f_30D9F90",
+              23
+            ],
+            [
+              "libc.so:pread64",
+              20
+            ],
+            [
+              "libmain.so:f_31EAF60",
+              17
+            ],
+            [
+              "libmain.so:f_30DAFE0",
+              14
+            ],
+            [
+              "libmain.so:f_100C430",
+              14
+            ],
+            [
+              "libmain.so:__aarch64_cas8_acq_rel",
+              14
+            ],
+            [
+              "libmain.so:f_30DC110",
+              13
+            ],
+            [
+              "libmain.so:__aarch64_ldadd4_acq_rel",
+              13
+            ],
+            [
+              "libmain.so:f_31EB320",
+              13
+            ],
+            [
+              "libmain.so:f_30D17E0",
+              13
+            ],
+            [
+              "libmain.so:f_100D070",
+              12
+            ],
+            [
+              "libmain.so:f_318A378",
+              11
+            ],
+            [
+              "libmain.so:f_100C400",
+              10
+            ]
+          ],
+          "inclusive": [
+            [
+              "libmain.so:f_30703F0",
+              249
+            ],
+            [
+              "libmain.so:f_31EB320",
+              227
+            ],
+            [
+              "libmain.so:f_3072450",
+              221
+            ],
+            [
+              "libmain.so:f_31EB9D0",
+              163
+            ],
+            [
+              "libmain.so:f_3072B40",
+              118
+            ],
+            [
+              "libmain.so:f_306F400",
+              101
+            ],
+            [
+              "libmain.so:f_30DC110",
+              99
+            ],
+            [
+              "libmain.so:f_30DAAA0",
+              98
+            ],
+            [
+              "libmain.so:f_30DC3D0",
+              93
+            ],
+            [
+              "libmain.so:f_3070210",
+              83
+            ],
+            [
+              "libmain.so:f_3072CC0",
+              82
+            ],
+            [
+              "libmain.so:f_30D9F90",
+              71
+            ],
+            [
+              "libmain.so:f_31EDC90",
+              64
+            ],
+            [
+              "libmain.so:f_3184C19",
+              63
+            ],
+            [
+              "libmain.so:f_3184D3C",
+              63
+            ]
+          ],
+          "chains": [
+            [
+              "libmain.so:f_30D9A90 > libmain.so:f_30D9F90 > libmain.so:f_30D9F90 > libmain.so:f_30DAAA0 > libmain.so:f_31EB9D0 > libmain.so:f_31EB320",
+              35
+            ],
+            [
+              "libmain.so:f_30DAAA0 > libmain.so:f_31EB9D0 > libmain.so:f_31EB9D0 > libmain.so:f_31EB320 > libmain.so:f_306F400 > libmain.so:f_30703F0",
+              12
+            ],
+            [
+              "libmain.so:f_30D9F90 > libmain.so:f_30D9F90 > libmain.so:f_30DAAA0 > libmain.so:f_31EB9D0 > libmain.so:f_31EB320 > libmain.so:f_30703F0",
+              9
+            ],
+            [
+              "libmain.so:f_30DAAA0 > libmain.so:f_31EB9D0 > libmain.so:f_31EB9D0 > libmain.so:f_31EB320 > libmain.so:f_30703F0 > libmain.so:f_3072450",
+              8
+            ],
+            [
+              "libmain.so:f_31A148B > [anon:dalvik-non moving space] > libmain.so:f_318A219 > libmain.so:f_3184C19 > libmain.so:f_3184D3C > libmain.so:f_30DC110",
+              8
+            ],
+            [
+              "libmain.so:f_31EAF60 > libmain.so:f_31EB320 > libmain.so:f_31EB320 > libmain.so:f_30703F0 > libmain.so:f_3072450 > libmain.so:f_3070210",
+              8
+            ],
+            [
+              "libc.so:pread64 > libmain.so:shim_ReadFile > libmain.so:f_1A2DBC0 > libmain.so:f_1A02070 > libmain.so:f_1A03060 > libmain.so:f_1A025B0",
+              8
+            ],
+            [
+              "libmain.so:f_318A378 > [anon:stack_and_tls:29201] > libmain.so:f_318A219 > libmain.so:f_3184C19 > libmain.so:f_3184D3C > libmain.so:f_30DC110",
+              7
+            ]
+          ]
+        },
+        {
+          "frame": 846,
+          "interval_ms": 952.122604,
+          "present_ms": 1.883281,
+          "event_dropped": 2,
+          "samples": 219,
+          "overruns": 9,
+          "leaf": [
+            [
+              "libmain.so:f_1B1E580",
+              23
+            ],
+            [
+              "libc.so:__openat",
+              10
+            ],
+            [
+              "libc.so:pread64",
+              10
+            ],
+            [
+              "libmain.so:f_1D5DC00",
+              10
+            ],
+            [
+              "libmain.so:f_1B731D0",
+              9
+            ],
+            [
+              "libmain.so:f_1B83450",
+              6
+            ],
+            [
+              "libc.so:__memcpy_aarch64_simd",
+              6
+            ],
+            [
+              "libmain.so:f_1B77DC0",
+              5
+            ],
+            [
+              "libmain.so:f_1D2EC20",
+              4
+            ],
+            [
+              "libmain.so:f_1B86F62",
+              4
+            ],
+            [
+              "libmain.so:f_1B72EC0",
+              4
+            ],
+            [
+              "libmain.so:gvfree",
+              3
+            ],
+            [
+              "libmain.so:__aarch64_cas8_acq_rel",
+              3
+            ],
+            [
+              "libmain.so:f_1B74E30",
+              3
+            ],
+            [
+              "libc.so:fstatat64",
+              3
+            ]
+          ],
+          "inclusive": [
+            [
+              "libmain.so:f_1292FE0",
+              57
+            ],
+            [
+              "libmain.so:f_1B076A0",
+              41
+            ],
+            [
+              "libmain.so:f_1B05B00",
+              40
+            ],
+            [
+              "libmain.so:f_12C5830",
+              39
+            ],
+            [
+              "libmain.so:f_1B071F0",
+              37
+            ],
+            [
+              "libmain.so:f_1B03F90",
+              37
+            ],
+            [
+              "libmain.so:f_1B10EA0",
+              34
+            ],
+            [
+              "libmain.so:f_1B347D0",
+              33
+            ],
+            [
+              "libmain.so:f_12BFE60",
+              31
+            ],
+            [
+              "[unmapped]",
+              26
+            ],
+            [
+              "libmain.so:f_1B1E580",
+              26
+            ],
+            [
+              "libmain.so:f_1B221F0",
+              26
+            ],
+            [
+              "libmain.so:f_1B227C0",
+              26
+            ],
+            [
+              "libmain.so:f_1B18970",
+              25
+            ],
+            [
+              "libmain.so:f_1B34C30",
+              24
+            ]
+          ],
+          "chains": [
+            [
+              "libmain.so:f_1B1E580 > libmain.so:f_1B1E580 > libmain.so:f_1B221F0 > libmain.so:f_1B227C0 > libmain.so:f_1B18970 > libmain.so:f_12BFE60",
+              23
+            ],
+            [
+              "libc.so:pread64 > libmain.so:shim_ReadFile > libmain.so:f_1A2DBC0 > libmain.so:f_1A02070 > libmain.so:f_1A03060 > libmain.so:f_1B342C0",
+              10
+            ],
+            [
+              "libc.so:__openat > libc.so:open64 > [unmapped] > libmain.so:f_1A16690 > libmain.so:f_1A16860 > libmain.so:f_1A0A010",
+              9
+            ],
+            [
+              "libmain.so:f_1D5DC00 > [anon:dalvik-non moving space] > libmain.so:f_1D5E4E0 > libmain.so:f_1D359C0 > libmain.so:f_1D36140 > libmain.so:f_1D36C60",
+              9
+            ],
+            [
+              "libmain.so:f_1B731D0 > libmain.so:f_1B02F30 > libmain.so:f_1B05B00 > libmain.so:f_1B071F0 > libmain.so:f_1B076A0 > libmain.so:f_1B03F90",
+              5
+            ],
+            [
+              "libmain.so:f_1D2EC20 > libmain.so:f_1D2EC20 > libmain.so:f_1D30260 > libmain.so:f_1D30B80 > libmain.so:f_1B3E090 > libmain.so:f_1E4B780",
+              4
+            ],
+            [
+              "libmain.so:f_1B731D0 > libmain.so:f_1B03470 > libmain.so:f_1B03520 > libmain.so:f_1B05B00 > libmain.so:f_1B071F0 > libmain.so:f_1B076A0",
+              4
+            ],
+            [
+              "libmain.so:f_1B86F62 > libmain.so:f_1B7B770 > libmain.so:f_1B7B770 > libmain.so:f_1B78D80 > libmain.so:f_1B195D0 > libmain.so:f_1B19AC0",
+              4
+            ]
+          ]
+        },
+        {
+          "frame": 1189,
+          "interval_ms": 692.534844,
+          "present_ms": 2.931979,
+          "event_dropped": 16,
+          "samples": 159,
+          "overruns": 5,
+          "leaf": [
+            [
+              "libmain.so:f_1B2F6D0",
+              26
+            ],
+            [
+              "libmain.so:f_1B1F320",
+              16
+            ],
+            [
+              "libmain.so:f_213B2B0",
+              15
+            ],
+            [
+              "libmain.so:f_1B21090",
+              14
+            ],
+            [
+              "libmain.so:f_12DB390",
+              11
+            ],
+            [
+              "libmain.so:f_14789E0",
+              6
+            ],
+            [
+              "libmain.so:f_213B440",
+              6
+            ],
+            [
+              "libc.so:pread64",
+              4
+            ],
+            [
+              "libc.so:fstatat64",
+              4
+            ],
+            [
+              "libc.so:__memcpy_aarch64_simd",
+              4
+            ],
+            [
+              "libmain.so:f_1B82E90",
+              4
+            ],
+            [
+              "libmain.so:f_211EB90",
+              4
+            ],
+            [
+              "libmain.so:f_12BC600",
+              3
+            ],
+            [
+              "libmain.so:f_125EB90",
+              3
+            ],
+            [
+              "libmain.so:f_1478B30",
+              3
+            ]
+          ],
+          "inclusive": [
+            [
+              "libmain.so:f_12BD0E0",
+              68
+            ],
+            [
+              "libmain.so:f_12BD210",
+              68
+            ],
+            [
+              "libmain.so:f_12BCB00",
+              67
+            ],
+            [
+              "libmain.so:f_1B215F0",
+              62
+            ],
+            [
+              "libmain.so:f_1B0CC70",
+              61
+            ],
+            [
+              "libmain.so:f_12DDB00",
+              61
+            ],
+            [
+              "libmain.so:f_12DD170",
+              61
+            ],
+            [
+              "libmain.so:f_12BC9C0",
+              60
+            ],
+            [
+              "libmain.so:f_13F6410",
+              60
+            ],
+            [
+              "libmain.so:f_12DB390",
+              56
+            ],
+            [
+              "libmain.so:f_12C21B0",
+              50
+            ],
+            [
+              "libmain.so:f_1316320",
+              36
+            ],
+            [
+              "libmain.so:f_213B580",
+              36
+            ],
+            [
+              "libmain.so:f_12D35B0",
+              34
+            ],
+            [
+              "libmain.so:f_1B21090",
+              32
+            ]
+          ],
+          "chains": [
+            [
+              "libmain.so:f_1B1F320 > libmain.so:f_1B1F320 > libmain.so:f_1B215F0 > libmain.so:f_1B0CC70 > libmain.so:f_12BC9C0 > libmain.so:f_12BCB00",
+              16
+            ],
+            [
+              "libmain.so:f_1B2F6D0 > libmain.so:f_1B21090 > libmain.so:f_1B215F0 > libmain.so:f_1B0CC70 > libmain.so:f_12BC9C0 > libmain.so:f_12BCB00",
+              16
+            ],
+            [
+              "libmain.so:f_213B2B0 > libmain.so:f_213B2B0 > libmain.so:f_213B440 > libmain.so:f_213B580 > libmain.so:f_12DB390 > libmain.so:f_12DD170",
+              14
+            ],
+            [
+              "libmain.so:f_1B21090 > libmain.so:f_1B21090 > libmain.so:f_1B215F0 > libmain.so:f_1B0CC70 > libmain.so:f_12BC9C0 > libmain.so:f_12BCB00",
+              13
+            ],
+            [
+              "libmain.so:f_12DB390 > libmain.so:f_12DB390 > libmain.so:f_12DD170 > libmain.so:f_12DDB00 > libmain.so:f_13F6410 > libmain.so:f_12C21B0",
+              11
+            ],
+            [
+              "libmain.so:f_1B2F6D0 > libmain.so:f_1B1F320 > libmain.so:f_1B215F0 > libmain.so:f_1B0CC70 > libmain.so:f_12BC9C0 > libmain.so:f_12BCB00",
+              10
+            ],
+            [
+              "libmain.so:f_14789E0 > libmain.so:f_12DB390 > libmain.so:f_12DD170 > libmain.so:f_12DDB00 > libmain.so:f_13F6410 > libmain.so:f_12C21B0",
+              6
+            ],
+            [
+              "libc.so:fstatat64 > libmain.so:resolve_ci_with_parent > libmain.so:resolve_asset_ci > libmain.so:rt_host_path > libmain.so:shim_CreateFileA > libmain.so:f_1A16690",
+              4
+            ]
+          ]
+        },
+        {
+          "frame": 850,
+          "interval_ms": 308.797916,
+          "present_ms": 1.658645,
+          "event_dropped": 2,
+          "samples": 73,
+          "overruns": 1,
+          "leaf": [
+            [
+              "libmain.so:f_28205F0",
+              4
+            ],
+            [
+              "libmain.so:f_28233B0",
+              3
+            ],
+            [
+              "libmain.so:f_30DAF80",
+              3
+            ],
+            [
+              "libmain.so:f_100D070",
+              3
+            ],
+            [
+              "libmain.so:f_30DBEE0",
+              3
+            ],
+            [
+              "libmain.so:f_282EE5D",
+              3
+            ],
+            [
+              "libmain.so:f_2D062F0",
+              3
+            ],
+            [
+              "libmain.so:f_281EDF0",
+              2
+            ],
+            [
+              "libmain.so:f_281F150",
+              2
+            ],
+            [
+              "libmain.so:f_1A241B0",
+              2
+            ],
+            [
+              "libmain.so:f_110EE70",
+              2
+            ],
+            [
+              "libmain.so:f_30DBFA0",
+              2
+            ],
+            [
+              "libmain.so:f_110B990",
+              2
+            ],
+            [
+              "libmain.so:f_282BD80",
+              2
+            ],
+            [
+              "libmain.so:f_30D5990",
+              2
+            ]
+          ],
+          "inclusive": [
+            [
+              "libmain.so:f_280B990",
+              16
+            ],
+            [
+              "libmain.so:f_31465D0",
+              14
+            ],
+            [
+              "libmain.so:f_30D6D90",
+              13
+            ],
+            [
+              "libmain.so:f_30F2DA0",
+              13
+            ],
+            [
+              "libmain.so:f_30F2E10",
+              12
+            ],
+            [
+              "libmain.so:f_280B7D0",
+              11
+            ],
+            [
+              "libmain.so:f_30D4B80",
+              11
+            ],
+            [
+              "libmain.so:f_30F1230",
+              10
+            ],
+            [
+              "libmain.so:f_282EE5D",
+              10
+            ],
+            [
+              "libmain.so:f_2829FC4",
+              10
+            ],
+            [
+              "libmain.so:f_282A032",
+              10
+            ],
+            [
+              "libmain.so:f_2821290",
+              10
+            ],
+            [
+              "libmain.so:f_28205F0",
+              10
+            ],
+            [
+              "libmain.so:f_30E9470",
+              10
+            ],
+            [
+              "libmain.so:f_30D7640",
+              10
+            ]
+          ],
+          "chains": [
+            [
+              "libmain.so:f_28205F0 > libmain.so:f_28205F0 > libmain.so:f_2821290 > libmain.so:f_280B7D0 > libmain.so:f_280B990 > libmain.so:f_30E9470",
+              2
+            ],
+            [
+              "libmain.so:f_1A241B0 > libmain.so:f_1A2D390 > libmain.so:f_1A2D9E0 > libmain.so:f_1A2DAC0 > libmain.so:f_1A0AF70 > libmain.so:f_1A0D1C0",
+              2
+            ],
+            [
+              "libmain.so:f_30DBFA0 > libmain.so:f_30DBFA0 > libmain.so:f_30D4B80 > libmain.so:f_30D6D90 > libmain.so:f_30D6D90 > libmain.so:f_30D7640",
+              2
+            ],
+            [
+              "libmain.so:f_30DBEE0 > libmain.so:f_30DBEE0 > libmain.so:f_30DBFA0 > libmain.so:f_30D4B80 > libmain.so:f_30D6D90 > libmain.so:f_30D6D90",
+              2
+            ],
+            [
+              "libmain.so:f_282EE5D > libmain.so:f_282EE5D > libmain.so:f_2829FC4 > libmain.so:f_282A032 > libmain.so:f_280B990 > libmain.so:f_30E9470",
+              2
+            ],
+            [
+              "libmain.so:f_110B990 > libmain.so:f_110B990 > libmain.so:f_110BF50 > libmain.so:f_28205F0 > libmain.so:f_2821290 > libmain.so:f_280B7D0",
+              2
+            ],
+            [
+              "libmain.so:f_100D070 > libmain.so:f_100D070 > libmain.so:f_28233B0 > libmain.so:f_28238B0 > libmain.so:f_280C750 > libmain.so:f_280C810",
+              2
+            ],
+            [
+              "libmain.so:f_100CE40 > libmain.so:f_100CE40 > libmain.so:f_2942B10 > libmain.so:f_29430A0 > libmain.so:f_2918EA0 > libmain.so:f_29168D0",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "capture": "v151-frames-sampled",
+      "pid": "29865",
+      "mode": "frames",
+      "frequency": 250,
+      "post_map_dwell_s": 12,
+      "battery_celsius": {
+        "before": 32.2,
+        "after": 32.2
+      },
+      "late_frames": [
+        {
+          "frame": 876,
+          "interval_ms": 2526.535104,
+          "present_ms": 4.577032,
+          "event_dropped": 0,
+          "samples": 615,
+          "overruns": 6,
+          "leaf": [
+            [
+              "libmain.so:f_2168890",
+              54
+            ],
+            [
+              "libc.so:pread64",
+              33
+            ],
+            [
+              "libmain.so:f_1D2EC20",
+              32
+            ],
+            [
+              "libmain.so:f_1B731D0",
+              25
+            ],
+            [
+              "libmain.so:f_1B1E580",
+              18
+            ],
+            [
+              "libc.so:__openat",
+              16
+            ],
+            [
+              "libmain.so:f_2168EC0",
+              16
+            ],
+            [
+              "libc.so:fstatat64",
+              15
+            ],
+            [
+              "libc.so:__memcpy_aarch64_simd",
+              15
+            ],
+            [
+              "libmain.so:f_1D5DC00",
+              13
+            ],
+            [
+              "libmain.so:f_1B82E90",
+              13
+            ],
+            [
+              "libmain.so:f_1B1F320",
+              13
+            ],
+            [
+              "libmain.so:f_1B21090",
+              13
+            ],
+            [
+              "libdxvk_d3d9.so",
+              10
+            ],
+            [
+              "libmain.so:f_1B83450",
+              10
+            ]
+          ],
+          "inclusive": [
+            [
+              "libmain.so:f_2169560",
+              99
+            ],
+            [
+              "libmain.so:f_270F700",
+              96
+            ],
+            [
+              "libmain.so:f_2169B00",
+              94
+            ],
+            [
+              "libmain.so:f_2706330",
+              94
+            ],
+            [
+              "libmain.so:f_2169950",
+              94
+            ],
+            [
+              "libmain.so:f_2169CD0",
+              93
+            ],
+            [
+              "libmain.so:f_1B05B00",
+              69
+            ],
+            [
+              "libmain.so:f_1B071F0",
+              67
+            ],
+            [
+              "libmain.so:f_2168890",
+              65
+            ],
+            [
+              "libmain.so:f_1B076A0",
+              65
+            ],
+            [
+              "libmain.so:f_1B347D0",
+              63
+            ],
+            [
+              "libmain.so:f_1B03F90",
+              61
+            ],
+            [
+              "[unmapped]",
+              54
+            ],
+            [
+              "libmain.so:f_1B34C30",
+              49
+            ],
+            [
+              "libmain.so:f_1B342C0",
+              48
+            ]
+          ],
+          "chains": [
+            [
+              "libmain.so:f_2168890 > libmain.so:f_2168890 > libmain.so:f_2169560 > libmain.so:f_2169950 > libmain.so:f_2169B00 > libmain.so:f_2169CD0",
+              47
+            ],
+            [
+              "libmain.so:f_1D2EC20 > libmain.so:f_1D2EC20 > libmain.so:f_1D30260 > libmain.so:f_1D30B80 > libmain.so:f_1B3E090 > libmain.so:f_1E4B780",
+              32
+            ],
+            [
+              "libmain.so:f_1B1E580 > libmain.so:f_1B1E580 > libmain.so:f_1B221F0 > libmain.so:f_1B227C0 > libmain.so:f_1B18970 > libmain.so:f_12BFE60",
+              18
+            ],
+            [
+              "libc.so:pread64 > libmain.so:shim_ReadFile > libmain.so:f_1A2DBC0 > libmain.so:f_1A02070 > libmain.so:f_1A03060 > libmain.so:f_1A15390",
+              16
+            ],
+            [
+              "libc.so:pread64 > libmain.so:shim_ReadFile > libmain.so:f_1A2DBC0 > libmain.so:f_1A02070 > libmain.so:f_1A03060 > libmain.so:f_1B342C0",
+              16
+            ],
+            [
+              "libmain.so:f_2168EC0 > libmain.so:f_2169560 > libmain.so:f_2169560 > libmain.so:f_2169950 > libmain.so:f_2169B00 > libmain.so:f_2169CD0",
+              15
+            ],
+            [
+              "libmain.so:f_1B731D0 > libmain.so:f_1B03470 > libmain.so:f_1B03520 > libmain.so:f_1B05B00 > libmain.so:f_1B071F0 > libmain.so:f_1B076A0",
+              15
+            ],
+            [
+              "libc.so:__openat > libc.so:open64 > [unmapped] > libmain.so:f_1A16690 > libmain.so:f_1A16860 > libmain.so:f_1A0A010",
+              15
+            ]
+          ]
+        },
+        {
+          "frame": 789,
+          "interval_ms": 2398.738801,
+          "present_ms": 1.303594,
+          "event_dropped": 0,
+          "samples": 590,
+          "overruns": 2,
+          "leaf": [
+            [
+              "libmain.so:f_30D9A90",
+              44
+            ],
+            [
+              "libmain.so:f_30DAAA0",
+              29
+            ],
+            [
+              "libmain.so:f_30D9F90",
+              29
+            ],
+            [
+              "libmain.so:f_100C400",
+              27
+            ],
+            [
+              "libmain.so:__aarch64_ldadd4_acq_rel",
+              18
+            ],
+            [
+              "libmain.so:f_100C430",
+              18
+            ],
+            [
+              "libmain.so:f_30D17E0",
+              17
+            ],
+            [
+              "libc.so:pread64",
+              16
+            ],
+            [
+              "libmain.so:f_31EB320",
+              15
+            ],
+            [
+              "libmain.so:__aarch64_cas8_acq_rel",
+              14
+            ],
+            [
+              "libmain.so:f_31EB9D0",
+              14
+            ],
+            [
+              "libmain.so:f_318A378",
+              13
+            ],
+            [
+              "libmain.so:f_100D920",
+              12
+            ],
+            [
+              "libmain.so:f_3184C19",
+              10
+            ],
+            [
+              "libmain.so:f_1001CC0",
+              10
+            ]
+          ],
+          "inclusive": [
+            [
+              "libmain.so:f_30703F0",
+              286
+            ],
+            [
+              "libmain.so:f_3072450",
+              269
+            ],
+            [
+              "libmain.so:f_31EB320",
+              252
+            ],
+            [
+              "libmain.so:f_31EB9D0",
+              201
+            ],
+            [
+              "libmain.so:f_3072B40",
+              155
+            ],
+            [
+              "libmain.so:f_3072CC0",
+              105
+            ],
+            [
+              "libmain.so:f_30DAAA0",
+              104
+            ],
+            [
+              "libmain.so:f_3070210",
+              104
+            ],
+            [
+              "libmain.so:f_306F400",
+              99
+            ],
+            [
+              "libmain.so:f_30DC110",
+              81
+            ],
+            [
+              "libmain.so:f_30D9F90",
+              74
+            ],
+            [
+              "libmain.so:f_30DC3D0",
+              73
+            ],
+            [
+              "libmain.so:f_3184D3C",
+              62
+            ],
+            [
+              "libmain.so:f_3184C19",
+              61
+            ],
+            [
+              "libmain.so:f_2E50B20",
+              60
+            ]
+          ],
+          "chains": [
+            [
+              "libmain.so:f_30D9A90 > libmain.so:f_30D9F90 > libmain.so:f_30D9F90 > libmain.so:f_30DAAA0 > libmain.so:f_31EB9D0 > libmain.so:f_31EB320",
+              35
+            ],
+            [
+              "libmain.so:f_30D9F90 > libmain.so:f_30D9F90 > libmain.so:f_30DAAA0 > libmain.so:f_31EB9D0 > libmain.so:f_31EB320 > libmain.so:f_30703F0",
+              15
+            ],
+            [
+              "libmain.so:f_30DAAA0 > libmain.so:f_31EB9D0 > libmain.so:f_31EB9D0 > libmain.so:f_31EB320 > libmain.so:f_30703F0 > libmain.so:f_3072450",
+              13
+            ],
+            [
+              "libmain.so:f_318A378 > [anon:stack_and_tls:29959] > libmain.so:f_318A219 > libmain.so:f_3184C19 > libmain.so:f_3184D3C > libmain.so:f_30DC110",
+              11
+            ],
+            [
+              "libmain.so:f_30DAAA0 > libmain.so:f_31EB9D0 > libmain.so:f_31EB9D0 > libmain.so:f_31EB320 > libmain.so:f_306F400 > libmain.so:f_30703F0",
+              10
+            ],
+            [
+              "libmain.so:__aarch64_ldadd4_acq_rel > libmain.so:f_1001CC0 > libmain.so:f_31EB9D0 > libmain.so:f_31EB320 > libmain.so:f_30703F0 > libmain.so:f_3072450",
+              9
+            ],
+            [
+              "libc.so:pread64 > libmain.so:shim_ReadFile > libmain.so:f_1A168C0 > libmain.so:f_1A15B10 > libmain.so:f_1A02070 > libmain.so:f_1A03060",
+              8
+            ],
+            [
+              "libmain.so:f_30D17E0 > libmain.so:f_30703F0 > libmain.so:f_30703F0 > libmain.so:f_3072450 > libmain.so:f_3072B40 > libmain.so:f_3072CC0",
+              7
+            ]
+          ]
+        },
+        {
+          "frame": 827,
+          "interval_ms": 779.345156,
+          "present_ms": 3.037812,
+          "event_dropped": 0,
+          "samples": 189,
+          "overruns": 2,
+          "leaf": [
+            [
+              "libmain.so:f_1B731D0",
+              17
+            ],
+            [
+              "libc.so:pread64",
+              12
+            ],
+            [
+              "libmain.so:f_1D5DC00",
+              9
+            ],
+            [
+              "libmain.so:f_1B83450",
+              8
+            ],
+            [
+              "libc.so:fstatat64",
+              5
+            ],
+            [
+              "libc.so:__openat",
+              5
+            ],
+            [
+              "libmain.so:f_100C400",
+              5
+            ],
+            [
+              "libc.so:__memset_aarch64",
+              5
+            ],
+            [
+              "libmain.so:f_1B82E90",
+              5
+            ],
+            [
+              "libmain.so:f_1B1E580",
+              5
+            ],
+            [
+              "libmain.so:f_1D2EC20",
+              4
+            ],
+            [
+              "libmain.so:f_1B03470",
+              4
+            ],
+            [
+              "libmain.so:rt_call_ic",
+              3
+            ],
+            [
+              "libdxvk_d3d9.so",
+              3
+            ],
+            [
+              "libmain.so:f_1B4BC90",
+              3
+            ]
+          ],
+          "inclusive": [
+            [
+              "libmain.so:f_1B076A0",
+              44
+            ],
+            [
+              "libmain.so:f_1B071F0",
+              43
+            ],
+            [
+              "libmain.so:f_1B05B00",
+              41
+            ],
+            [
+              "libmain.so:f_1292FE0",
+              40
+            ],
+            [
+              "libmain.so:f_1B03F90",
+              36
+            ],
+            [
+              "libmain.so:f_1B10EA0",
+              30
+            ],
+            [
+              "libmain.so:f_1B347D0",
+              29
+            ],
+            [
+              "libmain.so:f_1B34C30",
+              27
+            ],
+            [
+              "libmain.so:f_1B342C0",
+              26
+            ],
+            [
+              "libmain.so:f_12C5830",
+              26
+            ],
+            [
+              "[unmapped]",
+              20
+            ],
+            [
+              "libmain.so:f_1293580",
+              17
+            ],
+            [
+              "libmain.so:f_1B731D0",
+              17
+            ],
+            [
+              "libmain.so:f_1A0AF70",
+              16
+            ],
+            [
+              "libmain.so:f_1B195D0",
+              15
+            ]
+          ],
+          "chains": [
+            [
+              "libc.so:pread64 > libmain.so:shim_ReadFile > libmain.so:f_1A2DBC0 > libmain.so:f_1A02070 > libmain.so:f_1A03060 > libmain.so:f_1B342C0",
+              12
+            ],
+            [
+              "libmain.so:f_1B731D0 > libmain.so:f_1B02F30 > libmain.so:f_1B05B00 > libmain.so:f_1B071F0 > libmain.so:f_1B076A0 > libmain.so:f_1B03F90",
+              9
+            ],
+            [
+              "libmain.so:f_1B731D0 > libmain.so:f_1B03470 > libmain.so:f_1B03520 > libmain.so:f_1B05B00 > libmain.so:f_1B071F0 > libmain.so:f_1B076A0",
+              8
+            ],
+            [
+              "libmain.so:f_1D5DC00 > [anon:dalvik-non moving space] > libmain.so:f_1D5E4E0 > libmain.so:f_1D359C0 > libmain.so:f_1D36140 > libmain.so:f_1D36C60",
+              7
+            ],
+            [
+              "libmain.so:f_1B83450 > [unmapped] > libmain.so:f_1B73FF0 > libmain.so:f_1B7D6B0 > libmain.so:f_1B81A00 > libmain.so:f_1B342C0",
+              6
+            ],
+            [
+              "libc.so:__openat > libc.so:open64 > [unmapped] > libmain.so:f_1A16690 > libmain.so:f_1A16860 > libmain.so:f_1A0A010",
+              5
+            ],
+            [
+              "libc.so:__memset_aarch64 > libdxvk_d3d9.so > libdxvk_d3d9.so > libmain.so:_Z32B_IDirect3DDevice9_CreateTextureP3CPU > libmain.so:f_1D2D560 > libmain.so:f_1D26EB0",
+              5
+            ],
+            [
+              "libmain.so:f_1B82E90 > libmain.so:f_1B1E580 > libmain.so:f_1B221F0 > libmain.so:f_1B227C0 > libmain.so:f_1B18970 > libmain.so:f_12BFE60",
+              5
+            ]
+          ]
+        },
+        {
+          "frame": 1167,
+          "interval_ms": 499.794323,
+          "present_ms": 2.285156,
+          "event_dropped": 0,
+          "samples": 121,
+          "overruns": 1,
+          "leaf": [
+            [
+              "libmain.so:f_1B1F320",
+              16
+            ],
+            [
+              "libmain.so:f_12DB390",
+              12
+            ],
+            [
+              "libmain.so:f_1B21090",
+              11
+            ],
+            [
+              "libmain.so:f_213B440",
+              7
+            ],
+            [
+              "libmain.so:f_213B2B0",
+              7
+            ],
+            [
+              "libc.so:__memcpy_aarch64_simd",
+              6
+            ],
+            [
+              "libmain.so:f_1B2F6D0",
+              6
+            ],
+            [
+              "libmain.so:f_12DD170",
+              5
+            ],
+            [
+              "libmain.so:f_2116150",
+              5
+            ],
+            [
+              "libmain.so:f_1492A70",
+              4
+            ],
+            [
+              "libc.so:fstatat64",
+              3
+            ],
+            [
+              "libmain.so:f_1B01A40",
+              3
+            ],
+            [
+              "libmain.so:f_12BBFE0",
+              3
+            ],
+            [
+              "libmain.so:f_12BC600",
+              3
+            ],
+            [
+              "libmain.so:f_14789E0",
+              3
+            ]
+          ],
+          "inclusive": [
+            [
+              "libmain.so:f_12DDB00",
+              49
+            ],
+            [
+              "libmain.so:f_13F6410",
+              49
+            ],
+            [
+              "libmain.so:f_12DD170",
+              49
+            ],
+            [
+              "libmain.so:f_12C21B0",
+              43
+            ],
+            [
+              "libmain.so:f_12BCB00",
+              41
+            ],
+            [
+              "libmain.so:f_12BD0E0",
+              41
+            ],
+            [
+              "libmain.so:f_12BD210",
+              41
+            ],
+            [
+              "libmain.so:f_12DB390",
+              41
+            ],
+            [
+              "libmain.so:f_1B215F0",
+              37
+            ],
+            [
+              "libmain.so:f_1B0CC70",
+              36
+            ],
+            [
+              "libmain.so:f_12BC9C0",
+              35
+            ],
+            [
+              "libmain.so:f_1316320",
+              34
+            ],
+            [
+              "libmain.so:f_12D35B0",
+              29
+            ],
+            [
+              "libmain.so:f_213B580",
+              25
+            ],
+            [
+              "libmain.so:f_1B1F320",
+              19
+            ]
+          ],
+          "chains": [
+            [
+              "libmain.so:f_1B1F320 > libmain.so:f_1B1F320 > libmain.so:f_1B215F0 > libmain.so:f_1B0CC70 > libmain.so:f_12BC9C0 > libmain.so:f_12BCB00",
+              16
+            ],
+            [
+              "libmain.so:f_12DB390 > libmain.so:f_12DB390 > libmain.so:f_12DD170 > libmain.so:f_12DDB00 > libmain.so:f_13F6410 > libmain.so:f_12C21B0",
+              12
+            ],
+            [
+              "libmain.so:f_1B21090 > libmain.so:f_1B21090 > libmain.so:f_1B215F0 > libmain.so:f_1B0CC70 > libmain.so:f_12BC9C0 > libmain.so:f_12BCB00",
+              9
+            ],
+            [
+              "libmain.so:f_213B440 > libmain.so:f_213B440 > libmain.so:f_213B580 > libmain.so:f_12DB390 > libmain.so:f_12DD170 > libmain.so:f_12DDB00",
+              7
+            ],
+            [
+              "libmain.so:f_12DD170 > libmain.so:f_12DD170 > libmain.so:f_12DDB00 > libmain.so:f_13F6410 > libmain.so:f_12C21B0 > libmain.so:f_1316320",
+              5
+            ],
+            [
+              "libmain.so:f_2116150 > libmain.so:f_213B2B0 > libmain.so:f_213B440 > libmain.so:f_213B580 > libmain.so:f_12DB390 > libmain.so:f_12DD170",
+              5
+            ],
+            [
+              "libmain.so:f_1B2F6D0 > libmain.so:f_1B21090 > libmain.so:f_1B215F0 > libmain.so:f_1B0CC70 > libmain.so:f_12BC9C0 > libmain.so:f_12BCB00",
+              4
+            ],
+            [
+              "libmain.so:f_213B2B0 > libmain.so:f_213B440 > libmain.so:f_213B440 > libmain.so:f_213B580 > libmain.so:f_12DB390 > libmain.so:f_12DD170",
+              4
+            ]
+          ]
+        },
+        {
+          "frame": 831,
+          "interval_ms": 399.796458,
+          "present_ms": 2.033073,
+          "event_dropped": 0,
+          "samples": 97,
+          "overruns": 1,
+          "leaf": [
+            [
+              "libmain.so:f_28205F0",
+              7
+            ],
+            [
+              "libmain.so:f_282EE5D",
+              7
+            ],
+            [
+              "libmain.so:f_30DC110",
+              5
+            ],
+            [
+              "libmain.so:f_110EE70",
+              4
+            ],
+            [
+              "libmain.so:f_282EE33",
+              4
+            ],
+            [
+              "libmain.so:f_30DAF80",
+              3
+            ],
+            [
+              "libmain.so:f_30DBEE0",
+              3
+            ],
+            [
+              "libmain.so:f_2918EA0",
+              2
+            ],
+            [
+              "libmain.so:f_29430A0",
+              2
+            ],
+            [
+              "libmain.so:f_30D5990",
+              2
+            ],
+            [
+              "libmain.so:f_30D4B80",
+              2
+            ],
+            [
+              "libmain.so:f_3139110",
+              2
+            ],
+            [
+              "libmain.so:f_29411D0",
+              2
+            ],
+            [
+              "libmain.so:f_317F353",
+              2
+            ],
+            [
+              "libmain.so:f_30D17E0",
+              2
+            ]
+          ],
+          "inclusive": [
+            [
+              "libmain.so:f_280B990",
+              25
+            ],
+            [
+              "libmain.so:f_30F2DA0",
+              22
+            ],
+            [
+              "libmain.so:f_30D6D90",
+              21
+            ],
+            [
+              "libmain.so:f_30D7640",
+              20
+            ],
+            [
+              "libmain.so:f_30F1230",
+              19
+            ],
+            [
+              "libmain.so:f_30D4B80",
+              18
+            ],
+            [
+              "libmain.so:f_280B7D0",
+              16
+            ],
+            [
+              "libmain.so:f_30D7300",
+              15
+            ],
+            [
+              "libmain.so:f_282EE5D",
+              15
+            ],
+            [
+              "libmain.so:f_2829FC4",
+              15
+            ],
+            [
+              "libmain.so:f_282A032",
+              15
+            ],
+            [
+              "libmain.so:f_31465D0",
+              14
+            ],
+            [
+              "libmain.so:f_31474C0",
+              13
+            ],
+            [
+              "libmain.so:f_30F2E10",
+              12
+            ],
+            [
+              "libmain.so:f_28205F0",
+              12
+            ]
+          ],
+          "chains": [
+            [
+              "libmain.so:f_282EE5D > libmain.so:f_282EE5D > libmain.so:f_2829FC4 > libmain.so:f_282A032 > libmain.so:f_280B990 > libmain.so:f_30E9470",
+              5
+            ],
+            [
+              "libmain.so:f_30DC110 > libmain.so:f_30DBEE0 > libmain.so:f_30DBEE0 > libmain.so:f_30DBFA0 > libmain.so:f_30D4B80 > libmain.so:f_30D6D90",
+              3
+            ],
+            [
+              "libmain.so:f_282EE33 > libmain.so:f_282EE33 > libmain.so:f_282EE5D > libmain.so:f_2829FC4 > libmain.so:f_282A032 > libmain.so:f_280B7D0",
+              3
+            ],
+            [
+              "libmain.so:f_30DBEE0 > libmain.so:f_30DBFA0 > libmain.so:f_30DBFA0 > libmain.so:f_30D4B80 > libmain.so:f_30D6D90 > libmain.so:f_30D6D90",
+              3
+            ],
+            [
+              "libmain.so:f_2918EA0 > libmain.so:f_2918EA0 > libmain.so:f_29168D0 > libmain.so:f_2916B30 > libmain.so:f_2908600 > libmain.so:f_280BE00",
+              2
+            ],
+            [
+              "libmain.so:f_110EE70 > libmain.so:f_110B990 > libmain.so:f_110BF50 > libmain.so:f_28205F0 > libmain.so:f_2821290 > libmain.so:f_280B7D0",
+              2
+            ],
+            [
+              "libmain.so:f_28205F0 > libmain.so:f_28205F0 > libmain.so:f_2821290 > libmain.so:f_280B7D0 > libmain.so:f_280B990 > libmain.so:f_30E6120",
+              2
+            ],
+            [
+              "libmain.so:f_28205F0 > libmain.so:f_28205F0 > libmain.so:f_2821290 > libmain.so:f_280B7D0 > libmain.so:f_280B990 > libmain.so:f_30E9470",
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "capture": "v151-light",
+      "pid": "30644",
+      "mode": "light",
+      "frequency": 250,
+      "post_map_dwell_s": 12,
+      "battery_celsius": {
+        "before": 32.2,
+        "after": 32.3
+      },
+      "late_frames": [
+        {
+          "frame": 872,
+          "interval_ms": 2792.636353,
+          "present_ms": 11.839167,
+          "event_dropped": 1,
+          "samples": 681,
+          "overruns": 4,
+          "leaf": [
+            [
+              "libmain.so:f_2168890",
+              53
+            ],
+            [
+              "libc.so:pread64",
+              41
+            ],
+            [
+              "libmain.so:f_1D2EC20",
+              39
+            ],
+            [
+              "libc.so:__openat",
+              24
+            ],
+            [
+              "libmain.so:f_1B2F6D0",
+              22
+            ],
+            [
+              "libmain.so:f_1B21090",
+              22
+            ],
+            [
+              "libmain.so:f_1B731D0",
+              20
+            ],
+            [
+              "libc.so:fstatat64",
+              20
+            ],
+            [
+              "libmain.so:f_1B1E580",
+              20
+            ],
+            [
+              "libmain.so:f_1D5DC00",
+              19
+            ],
+            [
+              "libmain.so:f_1B1F320",
+              17
+            ],
+            [
+              "libc.so:__memcpy_aarch64_simd",
+              14
+            ],
+            [
+              "libc.so:__memset_aarch64",
+              9
+            ],
+            [
+              "libmain.so:f_2168EC0",
+              9
+            ],
+            [
+              "[vdso]",
+              9
+            ]
+          ],
+          "inclusive": [
+            [
+              "libmain.so:f_270F700",
+              93
+            ],
+            [
+              "libmain.so:f_2169560",
+              90
+            ],
+            [
+              "libmain.so:f_2169CD0",
+              87
+            ],
+            [
+              "libmain.so:f_2706330",
+              86
+            ],
+            [
+              "libmain.so:f_2169950",
+              85
+            ],
+            [
+              "libmain.so:f_2169B00",
+              84
+            ],
+            [
+              "libmain.so:f_12BD0E0",
+              73
+            ],
+            [
+              "libmain.so:f_12BD210",
+              73
+            ],
+            [
+              "libmain.so:f_12BCB00",
+              72
+            ],
+            [
+              "libmain.so:f_1B347D0",
+              66
+            ],
+            [
+              "libmain.so:f_12BC9C0",
+              65
+            ],
+            [
+              "libmain.so:f_1B215F0",
+              65
+            ],
+            [
+              "libmain.so:f_1B0CC70",
+              65
+            ],
+            [
+              "[unmapped]",
+              62
+            ],
+            [
+              "libmain.so:f_1E4B780",
+              61
+            ]
+          ],
+          "chains": [
+            [
+              "libmain.so:f_1D2EC20 > libmain.so:f_1D2EC20 > libmain.so:f_1D30260 > libmain.so:f_1D30B80 > libmain.so:f_1B3E090 > libmain.so:f_1E4B780",
+              39
+            ],
+            [
+              "libmain.so:f_2168890 > libmain.so:f_2168890 > libmain.so:f_2169560 > libmain.so:f_2169950 > libmain.so:f_2169B00 > libmain.so:f_2169CD0",
+              38
+            ],
+            [
+              "libc.so:__openat > libc.so:open64 > [unmapped] > libmain.so:f_1A16690 > libmain.so:f_1A16860 > libmain.so:f_1A0A010",
+              24
+            ],
+            [
+              "libmain.so:f_1B21090 > libmain.so:f_1B21090 > libmain.so:f_1B215F0 > libmain.so:f_1B0CC70 > libmain.so:f_12BC9C0 > libmain.so:f_12BCB00",
+              22
+            ],
+            [
+              "libc.so:pread64 > libmain.so:shim_ReadFile > libmain.so:f_1A2DBC0 > libmain.so:f_1A02070 > libmain.so:f_1A03060 > libmain.so:f_1A15390",
+              20
+            ],
+            [
+              "libmain.so:f_1B1E580 > libmain.so:f_1B1E580 > libmain.so:f_1B221F0 > libmain.so:f_1B227C0 > libmain.so:f_1B18970 > libmain.so:f_12BFE60",
+              20
+            ],
+            [
+              "libc.so:pread64 > libmain.so:shim_ReadFile > libmain.so:f_1A2DBC0 > libmain.so:f_1A02070 > libmain.so:f_1A03060 > libmain.so:f_1B342C0",
+              19
+            ],
+            [
+              "libc.so:fstatat64 > libmain.so:resolve_ci_with_parent > libmain.so:resolve_asset_ci > libmain.so:rt_host_path > libmain.so:shim_CreateFileA > libmain.so:f_1A16690",
+              17
+            ]
+          ]
+        },
+        {
+          "frame": 783,
+          "interval_ms": 2179.962603,
+          "present_ms": 1.903698,
+          "event_dropped": 1,
+          "samples": 540,
+          "overruns": 1,
+          "leaf": [
+            [
+              "libmain.so:f_30D9A90",
+              47
+            ],
+            [
+              "libmain.so:f_30DAAA0",
+              27
+            ],
+            [
+              "libmain.so:f_100C430",
+              24
+            ],
+            [
+              "libmain.so:__aarch64_ldadd4_acq_rel",
+              22
+            ],
+            [
+              "libmain.so:f_318A378",
+              22
+            ],
+            [
+              "libmain.so:f_100C400",
+              19
+            ],
+            [
+              "libmain.so:f_30D9F90",
+              18
+            ],
+            [
+              "libmain.so:f_31EB320",
+              14
+            ],
+            [
+              "libmain.so:f_31EAF60",
+              12
+            ],
+            [
+              "libmain.so:f_30DC110",
+              12
+            ],
+            [
+              "libmain.so:f_31EB9D0",
+              12
+            ],
+            [
+              "libmain.so:f_30D17E0",
+              11
+            ],
+            [
+              "libmain.so:f_31A148B",
+              10
+            ],
+            [
+              "libc.so:pread64",
+              8
+            ],
+            [
+              "libc.so:fstatat64",
+              8
+            ]
+          ],
+          "inclusive": [
+            [
+              "libmain.so:f_30703F0",
+              239
+            ],
+            [
+              "libmain.so:f_31EB320",
+              226
+            ],
+            [
+              "libmain.so:f_3072450",
+              224
+            ],
+            [
+              "libmain.so:f_31EB9D0",
+              176
+            ],
+            [
+              "libmain.so:f_3072B40",
+              132
+            ],
+            [
+              "libmain.so:f_30DC110",
+              101
+            ],
+            [
+              "libmain.so:f_30DC3D0",
+              94
+            ],
+            [
+              "libmain.so:f_30DAAA0",
+              92
+            ],
+            [
+              "libmain.so:f_306F400",
+              84
+            ],
+            [
+              "libmain.so:f_3070210",
+              83
+            ],
+            [
+              "libmain.so:f_3184D3C",
+              77
+            ],
+            [
+              "libmain.so:f_3072CC0",
+              76
+            ],
+            [
+              "libmain.so:f_3184C19",
+              75
+            ],
+            [
+              "libmain.so:f_31F17A0",
+              71
+            ],
+            [
+              "libmain.so:f_30D9F90",
+              65
+            ]
+          ],
+          "chains": [
+            [
+              "libmain.so:f_30D9A90 > libmain.so:f_30D9F90 > libmain.so:f_30D9F90 > libmain.so:f_30DAAA0 > libmain.so:f_31EB9D0 > libmain.so:f_31EB320",
+              36
+            ],
+            [
+              "libmain.so:f_318A378 > [anon:stack_and_tls:30709] > libmain.so:f_318A219 > libmain.so:f_3184C19 > libmain.so:f_3184D3C > libmain.so:f_30DC110",
+              13
+            ],
+            [
+              "libmain.so:f_30DAAA0 > libmain.so:f_31EB9D0 > libmain.so:f_31EB9D0 > libmain.so:f_31EB320 > libmain.so:f_30703F0 > libmain.so:f_3072450",
+              12
+            ],
+            [
+              "libmain.so:f_31A148B > [anon:dalvik-non moving space] > libmain.so:f_318A219 > libmain.so:f_3184C19 > libmain.so:f_3184D3C > libmain.so:f_30DC110",
+              10
+            ],
+            [
+              "libmain.so:f_30D9F90 > libmain.so:f_30D9F90 > libmain.so:f_30DAAA0 > libmain.so:f_31EB9D0 > libmain.so:f_31EB320 > libmain.so:f_30703F0",
+              9
+            ],
+            [
+              "libmain.so:f_318A378 > libmain.so:f_318A378 > libmain.so:f_318A219 > libmain.so:f_3184C19 > libmain.so:f_3184D3C > libmain.so:f_30DC110",
+              9
+            ],
+            [
+              "libmain.so:f_30DAAA0 > libmain.so:f_31EB9D0 > libmain.so:f_31EB9D0 > libmain.so:f_31EB320 > libmain.so:f_306F400 > libmain.so:f_30703F0",
+              9
+            ],
+            [
+              "libmain.so:f_30D9A90 > libmain.so:f_30D9F90 > libmain.so:f_30D9F90 > libmain.so:f_30DAAA0 > libmain.so:f_31EB9D0 > libmain.so:f_31EB6F0",
+              9
+            ]
+          ]
+        },
+        {
+          "frame": 822,
+          "interval_ms": 827.556615,
+          "present_ms": 2.445209,
+          "event_dropped": 1,
+          "samples": 201,
+          "overruns": 1,
+          "leaf": [
+            [
+              "libmain.so:f_1B1E580",
+              21
+            ],
+            [
+              "libmain.so:f_1B731D0",
+              17
+            ],
+            [
+              "libmain.so:f_1D5DC00",
+              11
+            ],
+            [
+              "libc.so:pread64",
+              11
+            ],
+            [
+              "libmain.so:f_1B867F0",
+              5
+            ],
+            [
+              "libmain.so:f_100C400",
+              5
+            ],
+            [
+              "libc.so:__openat",
+              5
+            ],
+            [
+              "libmain.so:f_1B83450",
+              5
+            ],
+            [
+              "libmain.so:f_1B77DC0",
+              4
+            ],
+            [
+              "libc.so:fstatat64",
+              4
+            ],
+            [
+              "libc.so:__memset_aarch64",
+              4
+            ],
+            [
+              "libmain.so:f_1B82E90",
+              4
+            ],
+            [
+              "libdxvk_d3d9.so",
+              3
+            ],
+            [
+              "libmain.so:f_1B3D5B0",
+              3
+            ],
+            [
+              "libc.so:__memcpy_aarch64_simd",
+              3
+            ]
+          ],
+          "inclusive": [
+            [
+              "libmain.so:f_1292FE0",
+              59
+            ],
+            [
+              "libmain.so:f_1B076A0",
+              44
+            ],
+            [
+              "libmain.so:f_12C5830",
+              43
+            ],
+            [
+              "libmain.so:f_1B05B00",
+              42
+            ],
+            [
+              "libmain.so:f_1B03F90",
+              41
+            ],
+            [
+              "libmain.so:f_1B071F0",
+              39
+            ],
+            [
+              "libmain.so:f_1B10EA0",
+              39
+            ],
+            [
+              "libmain.so:f_12BFE60",
+              31
+            ],
+            [
+              "libmain.so:f_1B221F0",
+              27
+            ],
+            [
+              "libmain.so:f_1B1E580",
+              25
+            ],
+            [
+              "libmain.so:f_1B18970",
+              25
+            ],
+            [
+              "libmain.so:f_1B227C0",
+              25
+            ],
+            [
+              "libmain.so:f_1B347D0",
+              23
+            ],
+            [
+              "[unmapped]",
+              22
+            ],
+            [
+              "libmain.so:f_1B342C0",
+              20
+            ]
+          ],
+          "chains": [
+            [
+              "libmain.so:f_1B1E580 > libmain.so:f_1B1E580 > libmain.so:f_1B221F0 > libmain.so:f_1B227C0 > libmain.so:f_1B18970 > libmain.so:f_12BFE60",
+              21
+            ],
+            [
+              "libmain.so:f_1B731D0 > libmain.so:f_1B03470 > libmain.so:f_1B03520 > libmain.so:f_1B05B00 > libmain.so:f_1B071F0 > libmain.so:f_1B076A0",
+              10
+            ],
+            [
+              "libc.so:pread64 > libmain.so:shim_ReadFile > libmain.so:f_1A2DBC0 > libmain.so:f_1A02070 > libmain.so:f_1A03060 > libmain.so:f_1B342C0",
+              10
+            ],
+            [
+              "libmain.so:f_1D5DC00 > [anon:dalvik-non moving space] > libmain.so:f_1D5E4E0 > libmain.so:f_1D359C0 > libmain.so:f_1D36140 > libmain.so:f_1D36C60",
+              9
+            ],
+            [
+              "libmain.so:f_1B731D0 > libmain.so:f_1B02F30 > libmain.so:f_1B05B00 > libmain.so:f_1B071F0 > libmain.so:f_1B076A0 > libmain.so:f_1B03F90",
+              7
+            ],
+            [
+              "libc.so:__openat > libc.so:open64 > [unmapped] > libmain.so:f_1A16690 > libmain.so:f_1A16860 > libmain.so:f_1A0A010",
+              5
+            ],
+            [
+              "libmain.so:f_1B77DC0 > libmain.so:f_1B782E0 > libmain.so:f_1B782E0 > libmain.so:f_1B78D80 > libmain.so:f_1B195D0 > libmain.so:f_1B19AC0",
+              4
+            ],
+            [
+              "libmain.so:f_1B867F0 > libmain.so:f_1B732A0 > libmain.so:f_1B195D0 > libmain.so:f_1B19AC0 > libmain.so:f_1B1AD20 > libmain.so:f_1B05B00",
+              4
+            ]
+          ]
+        },
+        {
+          "frame": 1162,
+          "interval_ms": 605.552708,
+          "present_ms": 0.924583,
+          "event_dropped": 18,
+          "samples": 149,
+          "overruns": 0,
+          "leaf": [
+            [
+              "libmain.so:f_1B1F320",
+              21
+            ],
+            [
+              "libmain.so:f_213B2B0",
+              16
+            ],
+            [
+              "libmain.so:f_12DB390",
+              14
+            ],
+            [
+              "libmain.so:f_1B21090",
+              13
+            ],
+            [
+              "libmain.so:f_1B2F6D0",
+              13
+            ],
+            [
+              "libmain.so:f_14789E0",
+              10
+            ],
+            [
+              "libmain.so:f_1B82E90",
+              8
+            ],
+            [
+              "libmain.so:f_213B580",
+              4
+            ],
+            [
+              "libmain.so:f_12BBFE0",
+              3
+            ],
+            [
+              "libmain.so:f_125EB90",
+              3
+            ],
+            [
+              "libmain.so:f_213B440",
+              3
+            ],
+            [
+              "libc.so:__memcpy_aarch64_simd",
+              3
+            ],
+            [
+              "libmain.so:f_1492A70",
+              2
+            ],
+            [
+              "libc.so:__openat",
+              2
+            ],
+            [
+              "libc.so:fstatat64",
+              2
+            ]
+          ],
+          "inclusive": [
+            [
+              "libmain.so:f_12BD0E0",
+              63
+            ],
+            [
+              "libmain.so:f_12BD210",
+              63
+            ],
+            [
+              "libmain.so:f_12BCB00",
+              61
+            ],
+            [
+              "libmain.so:f_12DDB00",
+              60
+            ],
+            [
+              "libmain.so:f_12DD170",
+              60
+            ],
+            [
+              "libmain.so:f_13F6410",
+              59
+            ],
+            [
+              "libmain.so:f_12BC9C0",
+              55
+            ],
+            [
+              "libmain.so:f_1B215F0",
+              55
+            ],
+            [
+              "libmain.so:f_1B0CC70",
+              55
+            ],
+            [
+              "libmain.so:f_12DB390",
+              55
+            ],
+            [
+              "libmain.so:f_12C21B0",
+              49
+            ],
+            [
+              "libmain.so:f_1316320",
+              44
+            ],
+            [
+              "libmain.so:f_12D35B0",
+              39
+            ],
+            [
+              "libmain.so:f_1B1F320",
+              30
+            ],
+            [
+              "libmain.so:f_213B580",
+              29
+            ]
+          ],
+          "chains": [
+            [
+              "libmain.so:f_1B1F320 > libmain.so:f_1B1F320 > libmain.so:f_1B215F0 > libmain.so:f_1B0CC70 > libmain.so:f_12BC9C0 > libmain.so:f_12BCB00",
+              21
+            ],
+            [
+              "libmain.so:f_213B2B0 > libmain.so:f_213B2B0 > libmain.so:f_213B440 > libmain.so:f_213B580 > libmain.so:f_12DB390 > libmain.so:f_12DD170",
+              14
+            ],
+            [
+              "libmain.so:f_12DB390 > libmain.so:f_12DB390 > libmain.so:f_12DD170 > libmain.so:f_12DDB00 > libmain.so:f_13F6410 > libmain.so:f_12C21B0",
+              14
+            ],
+            [
+              "libmain.so:f_1B21090 > libmain.so:f_1B21090 > libmain.so:f_1B215F0 > libmain.so:f_1B0CC70 > libmain.so:f_12BC9C0 > libmain.so:f_12BCB00",
+              13
+            ],
+            [
+              "libmain.so:f_1B2F6D0 > libmain.so:f_1B21090 > libmain.so:f_1B215F0 > libmain.so:f_1B0CC70 > libmain.so:f_12BC9C0 > libmain.so:f_12BCB00",
+              10
+            ],
+            [
+              "libmain.so:f_14789E0 > libmain.so:f_12DB390 > libmain.so:f_12DD170 > libmain.so:f_12DDB00 > libmain.so:f_13F6410 > libmain.so:f_12C21B0",
+              10
+            ],
+            [
+              "libmain.so:f_1B82E90 > libmain.so:f_1B1F320 > libmain.so:f_1B215F0 > libmain.so:f_1B0CC70 > libmain.so:f_12BC9C0 > libmain.so:f_12BCB00",
+              6
+            ],
+            [
+              "libmain.so:f_12BBFE0 > libmain.so:f_12BC880 > libmain.so:f_12BCB00 > libmain.so:f_12BD0E0 > libmain.so:f_12BD210 > libmain.so:f_12C21B0",
+              3
+            ]
+          ]
+        },
+        {
+          "frame": 826,
+          "interval_ms": 384.767448,
+          "present_ms": 1.707864,
+          "event_dropped": 1,
+          "samples": 94,
+          "overruns": 0,
+          "leaf": [
+            [
+              "libmain.so:f_30DAF80",
+              8
+            ],
+            [
+              "libmain.so:__aarch64_cas8_acq_rel",
+              5
+            ],
+            [
+              "libmain.so:f_30DC110",
+              5
+            ],
+            [
+              "libmain.so:f_28205F0",
+              5
+            ],
+            [
+              "libmain.so:f_30D1890",
+              3
+            ],
+            [
+              "libmain.so:f_110EE70",
+              3
+            ],
+            [
+              "libmain.so:lookup_entry",
+              3
+            ],
+            [
+              "libmain.so:f_282EE33",
+              3
+            ],
+            [
+              "libmain.so:f_100CE40",
+              2
+            ],
+            [
+              "libmain.so:f_2D062F0",
+              2
+            ],
+            [
+              "libmain.so:f_28237C0",
+              2
+            ],
+            [
+              "libmain.so:f_3189EE7",
+              2
+            ],
+            [
+              "libmain.so:f_282EE5D",
+              2
+            ],
+            [
+              "libmain.so:f_30FCC60",
+              2
+            ],
+            [
+              "libmain.so:f_30DBFA0",
+              2
+            ]
+          ],
+          "inclusive": [
+            [
+              "libmain.so:f_30D6D90",
+              24
+            ],
+            [
+              "libmain.so:f_30D4B80",
+              19
+            ],
+            [
+              "libmain.so:f_30D7640",
+              18
+            ],
+            [
+              "libmain.so:f_280B990",
+              18
+            ],
+            [
+              "libmain.so:f_30F2DA0",
+              17
+            ],
+            [
+              "libmain.so:f_30DBFA0",
+              17
+            ],
+            [
+              "libmain.so:f_30F1230",
+              16
+            ],
+            [
+              "libmain.so:f_30FDFB0",
+              15
+            ],
+            [
+              "libmain.so:f_31474C0",
+              14
+            ],
+            [
+              "libmain.so:f_30E91B0",
+              13
+            ],
+            [
+              "libmain.so:f_30E9470",
+              12
+            ],
+            [
+              "libmain.so:f_280B7D0",
+              12
+            ],
+            [
+              "libmain.so:f_31465D0",
+              11
+            ],
+            [
+              "libmain.so:f_30D7300",
+              11
+            ],
+            [
+              "libmain.so:f_30F2E10",
+              11
+            ]
+          ],
+          "chains": [
+            [
+              "libmain.so:f_30DAF80 > libmain.so:f_30DC110 > libmain.so:f_30DC110 > libmain.so:f_30DBEE0 > libmain.so:f_30DBFA0 > libmain.so:f_30D4B80",
+              5
+            ],
+            [
+              "libmain.so:f_30DC110 > libmain.so:f_30DBEE0 > libmain.so:f_30DBEE0 > libmain.so:f_30DBFA0 > libmain.so:f_30D4B80 > libmain.so:f_30D6D90",
+              4
+            ],
+            [
+              "libmain.so:f_28205F0 > libmain.so:f_28205F0 > libmain.so:f_2821290 > libmain.so:f_280B7D0 > libmain.so:f_280B990 > libmain.so:f_30E9470",
+              3
+            ],
+            [
+              "libmain.so:f_30D1890 > libmain.so:f_30DBFA0 > libmain.so:f_30D4B80 > libmain.so:f_30D6D90 > libmain.so:f_30D6D90 > libmain.so:f_30D7640",
+              2
+            ],
+            [
+              "libmain.so:f_28237C0 > libmain.so:f_28238B0 > libmain.so:f_28238B0 > libmain.so:f_280C750 > libmain.so:f_280C810 > libmain.so:f_30F1230",
+              2
+            ],
+            [
+              "libmain.so:f_3189EE7 > libmain.so:f_317FE4F > libmain.so:f_317FE4F > libmain.so:f_3184C19 > libmain.so:f_3184D3C > libmain.so:f_30D6D90",
+              2
+            ],
+            [
+              "libmain.so:__aarch64_cas8_acq_rel > libmain.so:f_100C400 > libmain.so:f_1007A90 > libmain.so:f_1008070 > libmain.so:f_10084B0 > libmain.so:f_30D4A90",
+              2
+            ],
+            [
+              "libmain.so:f_30DAF80 > libmain.so:f_30DBFA0 > libmain.so:f_30DBFA0 > libmain.so:f_30D4B80 > libmain.so:f_30D6D90 > libmain.so:f_30D6D90",
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "capture": "v151-frames-only",
+      "pid": "31278",
+      "mode": "frames",
+      "frequency": 0,
+      "post_map_dwell_s": 12,
+      "battery_celsius": {
+        "before": 32.3,
+        "after": 32.5
+      },
+      "late_frames": [
+        {
+          "frame": 877,
+          "interval_ms": 2707.144166,
+          "present_ms": 11.600157,
+          "event_dropped": 0,
+          "samples": 0,
+          "overruns": 0,
+          "leaf": [],
+          "inclusive": [],
+          "chains": []
+        },
+        {
+          "frame": 791,
+          "interval_ms": 2343.629375,
+          "present_ms": 1.143021,
+          "event_dropped": 0,
+          "samples": 0,
+          "overruns": 0,
+          "leaf": [],
+          "inclusive": [],
+          "chains": []
+        },
+        {
+          "frame": 829,
+          "interval_ms": 788.712552,
+          "present_ms": 2.60099,
+          "event_dropped": 0,
+          "samples": 0,
+          "overruns": 0,
+          "leaf": [],
+          "inclusive": [],
+          "chains": []
+        },
+        {
+          "frame": 1167,
+          "interval_ms": 494.43401,
+          "present_ms": 0.927343,
+          "event_dropped": 0,
+          "samples": 0,
+          "overruns": 0,
+          "leaf": [],
+          "inclusive": [],
+          "chains": []
+        },
+        {
+          "frame": 833,
+          "interval_ms": 308.495885,
+          "present_ms": 0.866406,
+          "event_dropped": 0,
+          "samples": 0,
+          "overruns": 0,
+          "leaf": [],
+          "inclusive": [],
+          "chains": []
+        }
+      ]
+    },
+    {
+      "capture": "v151-frames-sampled-repeat",
+      "pid": "32053",
+      "mode": "frames",
+      "frequency": 250,
+      "post_map_dwell_s": 12,
+      "battery_celsius": {
+        "before": 32.5,
+        "after": 32.8
+      },
+      "late_frames": [
+        {
+          "frame": 874,
+          "interval_ms": 1985.339999,
+          "present_ms": 3.275469,
+          "event_dropped": 0,
+          "samples": 483,
+          "overruns": 7,
+          "leaf": [
+            [
+              "libmain.so:f_2168890",
+              62
+            ],
+            [
+              "libmain.so:f_1D2EC20",
+              27
+            ],
+            [
+              "libc.so:pread64",
+              26
+            ],
+            [
+              "libmain.so:f_1B731D0",
+              14
+            ],
+            [
+              "libmain.so:f_1B1F320",
+              14
+            ],
+            [
+              "libc.so:fstatat64",
+              13
+            ],
+            [
+              "libc.so:__openat",
+              13
+            ],
+            [
+              "libmain.so:f_271C8C0",
+              11
+            ],
+            [
+              "libmain.so:f_1B21090",
+              10
+            ],
+            [
+              "libc.so:__memchr_aarch64",
+              10
+            ],
+            [
+              "libmain.so:f_1D5DC00",
+              9
+            ],
+            [
+              "libmain.so:f_1B83450",
+              9
+            ],
+            [
+              "libmain.so:f_2168EC0",
+              8
+            ],
+            [
+              "libmain.so:f_1B2F6D0",
+              8
+            ],
+            [
+              "libmain.so:f_2169560",
+              7
+            ]
+          ],
+          "inclusive": [
+            [
+              "libmain.so:f_270F700",
+              99
+            ],
+            [
+              "libmain.so:f_2169CD0",
+              88
+            ],
+            [
+              "libmain.so:f_2706330",
+              88
+            ],
+            [
+              "libmain.so:f_2169B00",
+              87
+            ],
+            [
+              "libmain.so:f_2169560",
+              87
+            ],
+            [
+              "libmain.so:f_2169950",
+              86
+            ],
+            [
+              "libmain.so:f_2168890",
+              69
+            ],
+            [
+              "libmain.so:f_1B076A0",
+              52
+            ],
+            [
+              "[unmapped]",
+              48
+            ],
+            [
+              "libmain.so:f_1E4B780",
+              48
+            ],
+            [
+              "libmain.so:f_1B3E090",
+              48
+            ],
+            [
+              "libmain.so:f_1B347D0",
+              47
+            ],
+            [
+              "libmain.so:f_1D30B80",
+              47
+            ],
+            [
+              "libmain.so:f_1B34C30",
+              43
+            ],
+            [
+              "libmain.so:f_1B03F90",
+              43
+            ]
+          ],
+          "chains": [
+            [
+              "libmain.so:f_2168890 > libmain.so:f_2168890 > libmain.so:f_2169560 > libmain.so:f_2169950 > libmain.so:f_2169B00 > libmain.so:f_2169CD0",
+              48
+            ],
+            [
+              "libmain.so:f_1D2EC20 > libmain.so:f_1D2EC20 > libmain.so:f_1D30260 > libmain.so:f_1D30B80 > libmain.so:f_1B3E090 > libmain.so:f_1E4B780",
+              27
+            ],
+            [
+              "libmain.so:f_2168890 > libmain.so:f_2169560 > libmain.so:f_2169560 > libmain.so:f_2169950 > libmain.so:f_2169B00 > libmain.so:f_2169CD0",
+              14
+            ],
+            [
+              "libc.so:pread64 > libmain.so:shim_ReadFile > libmain.so:f_1A2DBC0 > libmain.so:f_1A02070 > libmain.so:f_1A03060 > libmain.so:f_1A15390",
+              14
+            ],
+            [
+              "libmain.so:f_1B1F320 > libmain.so:f_1B1F320 > libmain.so:f_1B215F0 > libmain.so:f_1B0CC70 > libmain.so:f_12BC9C0 > libmain.so:f_12BCB00",
+              14
+            ],
+            [
+              "libc.so:__openat > libc.so:open64 > [unmapped] > libmain.so:f_1A16690 > libmain.so:f_1A16860 > libmain.so:f_1A0A010",
+              12
+            ],
+            [
+              "libc.so:pread64 > libmain.so:shim_ReadFile > libmain.so:f_1A2DBC0 > libmain.so:f_1A02070 > libmain.so:f_1A03060 > libmain.so:f_1B342C0",
+              12
+            ],
+            [
+              "libmain.so:f_271C8C0 > [unmapped] > libmain.so:f_2705580 > libmain.so:f_270B5D0 > libmain.so:f_270F700 > libmain.so:f_270DE50",
+              11
+            ]
+          ]
+        },
+        {
+          "frame": 793,
+          "interval_ms": 1881.76552,
+          "present_ms": 1.821041,
+          "event_dropped": 0,
+          "samples": 467,
+          "overruns": 0,
+          "leaf": [
+            [
+              "libmain.so:f_30D9A90",
+              40
+            ],
+            [
+              "libmain.so:f_30DAAA0",
+              30
+            ],
+            [
+              "libmain.so:f_30D9F90",
+              24
+            ],
+            [
+              "libmain.so:f_31EB320",
+              19
+            ],
+            [
+              "libmain.so:__aarch64_ldadd4_acq_rel",
+              18
+            ],
+            [
+              "libmain.so:f_100C400",
+              16
+            ],
+            [
+              "libmain.so:f_100C430",
+              15
+            ],
+            [
+              "libc.so:pread64",
+              14
+            ],
+            [
+              "libmain.so:f_30D17E0",
+              14
+            ],
+            [
+              "libmain.so:f_1007840",
+              10
+            ],
+            [
+              "libmain.so:f_318A378",
+              10
+            ],
+            [
+              "libmain.so:rt_call",
+              10
+            ],
+            [
+              "libmain.so:f_31A1F2D",
+              9
+            ],
+            [
+              "libmain.so:f_100D070",
+              8
+            ],
+            [
+              "libmain.so:f_31A148B",
+              8
+            ]
+          ],
+          "inclusive": [
+            [
+              "libmain.so:f_30703F0",
+              206
+            ],
+            [
+              "libmain.so:f_3072450",
+              194
+            ],
+            [
+              "libmain.so:f_31EB320",
+              189
+            ],
+            [
+              "libmain.so:f_31EB9D0",
+              151
+            ],
+            [
+              "libmain.so:f_3072B40",
+              113
+            ],
+            [
+              "libmain.so:f_30DAAA0",
+              93
+            ],
+            [
+              "libmain.so:f_3070210",
+              88
+            ],
+            [
+              "libmain.so:f_306F400",
+              73
+            ],
+            [
+              "libmain.so:f_30DC110",
+              72
+            ],
+            [
+              "libmain.so:f_3184D3C",
+              67
+            ],
+            [
+              "libmain.so:f_3072CC0",
+              66
+            ],
+            [
+              "libmain.so:f_3184C19",
+              66
+            ],
+            [
+              "libmain.so:f_30D9F90",
+              64
+            ],
+            [
+              "libmain.so:f_30DC3D0",
+              64
+            ],
+            [
+              "libmain.so:f_31F17A0",
+              49
+            ]
+          ],
+          "chains": [
+            [
+              "libmain.so:f_30D9A90 > libmain.so:f_30D9F90 > libmain.so:f_30D9F90 > libmain.so:f_30DAAA0 > libmain.so:f_31EB9D0 > libmain.so:f_31EB320",
+              31
+            ],
+            [
+              "libmain.so:f_30D9F90 > libmain.so:f_30D9F90 > libmain.so:f_30DAAA0 > libmain.so:f_31EB9D0 > libmain.so:f_31EB320 > libmain.so:f_30703F0",
+              13
+            ],
+            [
+              "libmain.so:f_30DAAA0 > libmain.so:f_31EB9D0 > libmain.so:f_31EB9D0 > libmain.so:f_31EB320 > libmain.so:f_30703F0 > libmain.so:f_3072450",
+              11
+            ],
+            [
+              "libmain.so:f_30DAAA0 > libmain.so:f_31EB9D0 > libmain.so:f_31EB9D0 > libmain.so:f_31EB320 > libmain.so:f_306F400 > libmain.so:f_30703F0",
+              11
+            ],
+            [
+              "libmain.so:__aarch64_ldadd4_acq_rel > libmain.so:f_1001CC0 > libmain.so:f_31EB9D0 > libmain.so:f_31EB320 > libmain.so:f_30703F0 > libmain.so:f_3072450",
+              9
+            ],
+            [
+              "libmain.so:f_31A1F2D > libmain.so:f_318A378 > libmain.so:f_318A219 > libmain.so:f_3184C19 > libmain.so:f_3184D3C > libmain.so:f_30DC110",
+              9
+            ],
+            [
+              "libmain.so:f_31A148B > [anon:dalvik-non moving space] > libmain.so:f_318A219 > libmain.so:f_3184C19 > libmain.so:f_3184D3C > libmain.so:f_30DC110",
+              8
+            ],
+            [
+              "libmain.so:f_100C430 > libmain.so:f_100C430 > libmain.so:f_100D920 > libmain.so:f_31EB9D0 > libmain.so:f_31EB320 > libmain.so:f_30703F0",
+              8
+            ]
+          ]
+        },
+        {
+          "frame": 826,
+          "interval_ms": 731.629947,
+          "present_ms": 2.528333,
+          "event_dropped": 0,
+          "samples": 177,
+          "overruns": 2,
+          "leaf": [
+            [
+              "libmain.so:f_1B1E580",
+              17
+            ],
+            [
+              "libmain.so:f_1B731D0",
+              14
+            ],
+            [
+              "libc.so:pread64",
+              9
+            ],
+            [
+              "libmain.so:f_1B82E90",
+              8
+            ],
+            [
+              "libmain.so:f_1B77DC0",
+              6
+            ],
+            [
+              "libmain.so:f_1D5DC00",
+              6
+            ],
+            [
+              "libc.so:fstatat64",
+              5
+            ],
+            [
+              "libmain.so:f_1D2EC20",
+              4
+            ],
+            [
+              "libc.so:__openat",
+              4
+            ],
+            [
+              "libc.so:__memset_aarch64",
+              4
+            ],
+            [
+              "libmain.so:lookup_entry",
+              3
+            ],
+            [
+              "libmain.so:f_1B75BC0",
+              3
+            ],
+            [
+              "libmain.so:f_1007840",
+              3
+            ],
+            [
+              "libmain.so:f_1A25EE0",
+              3
+            ],
+            [
+              "libc.so:__memcpy_aarch64_simd",
+              3
+            ]
+          ],
+          "inclusive": [
+            [
+              "libmain.so:f_1292FE0",
+              57
+            ],
+            [
+              "libmain.so:f_12C5830",
+              44
+            ],
+            [
+              "libmain.so:f_1B076A0",
+              38
+            ],
+            [
+              "libmain.so:f_1B071F0",
+              38
+            ],
+            [
+              "libmain.so:f_1B05B00",
+              33
+            ],
+            [
+              "libmain.so:f_1B03F90",
+              32
+            ],
+            [
+              "libmain.so:f_12BFE60",
+              32
+            ],
+            [
+              "libmain.so:f_1B10EA0",
+              30
+            ],
+            [
+              "libmain.so:f_1B221F0",
+              26
+            ],
+            [
+              "libmain.so:f_1B1E580",
+              25
+            ],
+            [
+              "libmain.so:f_1B18970",
+              25
+            ],
+            [
+              "libmain.so:f_1B227C0",
+              25
+            ],
+            [
+              "libmain.so:f_1293580",
+              18
+            ],
+            [
+              "libmain.so:f_1B347D0",
+              17
+            ],
+            [
+              "libmain.so:f_1B731D0",
+              14
+            ]
+          ],
+          "chains": [
+            [
+              "libmain.so:f_1B1E580 > libmain.so:f_1B1E580 > libmain.so:f_1B221F0 > libmain.so:f_1B227C0 > libmain.so:f_1B18970 > libmain.so:f_12BFE60",
+              17
+            ],
+            [
+              "libmain.so:f_1B731D0 > libmain.so:f_1B03470 > libmain.so:f_1B03520 > libmain.so:f_1B05B00 > libmain.so:f_1B071F0 > libmain.so:f_1B076A0",
+              10
+            ],
+            [
+              "libc.so:pread64 > libmain.so:shim_ReadFile > libmain.so:f_1A2DBC0 > libmain.so:f_1A02070 > libmain.so:f_1A03060 > libmain.so:f_1B342C0",
+              9
+            ],
+            [
+              "libmain.so:f_1B82E90 > libmain.so:f_1B1E580 > libmain.so:f_1B221F0 > libmain.so:f_1B227C0 > libmain.so:f_1B18970 > libmain.so:f_12BFE60",
+              8
+            ],
+            [
+              "libc.so:fstatat64 > libmain.so:resolve_ci_with_parent > libmain.so:resolve_asset_ci > libmain.so:rt_host_path > libmain.so:shim_CreateFileA > libmain.so:f_1A16690",
+              5
+            ],
+            [
+              "libmain.so:f_1D5DC00 > [anon:dalvik-non moving space] > libmain.so:f_1D5E4E0 > libmain.so:f_1D359C0 > libmain.so:f_1D36140 > libmain.so:f_1D36C60",
+              5
+            ],
+            [
+              "libmain.so:f_1B731D0 > libmain.so:f_1B02F30 > libmain.so:f_1B05B00 > libmain.so:f_1B071F0 > libmain.so:f_1B076A0 > libmain.so:f_1B03F90",
+              4
+            ],
+            [
+              "libmain.so:f_1D2EC20 > libmain.so:f_1D2EC20 > libmain.so:f_1D30260 > libmain.so:f_1D30B80 > libmain.so:f_1B3E090 > libmain.so:f_1E4B780",
+              4
+            ]
+          ]
+        },
+        {
+          "frame": 1163,
+          "interval_ms": 462.558802,
+          "present_ms": 1.071198,
+          "event_dropped": 0,
+          "samples": 113,
+          "overruns": 1,
+          "leaf": [
+            [
+              "libmain.so:f_12DB390",
+              15
+            ],
+            [
+              "libmain.so:f_1B21090",
+              14
+            ],
+            [
+              "libmain.so:f_1B1F320",
+              8
+            ],
+            [
+              "libmain.so:f_1B2F6D0",
+              8
+            ],
+            [
+              "libmain.so:f_213B2B0",
+              8
+            ],
+            [
+              "libmain.so:f_213B440",
+              7
+            ],
+            [
+              "libmain.so:f_1478B30",
+              5
+            ],
+            [
+              "libmain.so:f_1B82E90",
+              4
+            ],
+            [
+              "libmain.so:f_14789E0",
+              4
+            ],
+            [
+              "libc.so:pread64",
+              3
+            ],
+            [
+              "libc.so:fstatat64",
+              3
+            ],
+            [
+              "libmain.so:f_12DD170",
+              3
+            ],
+            [
+              "libmain.so:f_1492A70",
+              2
+            ],
+            [
+              "libmain.so:f_1B011A0",
+              2
+            ],
+            [
+              "libmain.so:f_12BC600",
+              2
+            ]
+          ],
+          "inclusive": [
+            [
+              "libmain.so:f_12DD170",
+              52
+            ],
+            [
+              "libmain.so:f_12DDB00",
+              51
+            ],
+            [
+              "libmain.so:f_13F6410",
+              50
+            ],
+            [
+              "libmain.so:f_12DB390",
+              47
+            ],
+            [
+              "libmain.so:f_12C21B0",
+              42
+            ],
+            [
+              "libmain.so:f_12BCB00",
+              37
+            ],
+            [
+              "libmain.so:f_12BD0E0",
+              37
+            ],
+            [
+              "libmain.so:f_12BD210",
+              37
+            ],
+            [
+              "libmain.so:f_1B215F0",
+              35
+            ],
+            [
+              "libmain.so:f_12BC9C0",
+              34
+            ],
+            [
+              "libmain.so:f_1B0CC70",
+              34
+            ],
+            [
+              "libmain.so:f_1316320",
+              33
+            ],
+            [
+              "libmain.so:f_12D35B0",
+              30
+            ],
+            [
+              "libmain.so:f_213B580",
+              22
+            ],
+            [
+              "libmain.so:f_1B21090",
+              20
+            ]
+          ],
+          "chains": [
+            [
+              "libmain.so:f_12DB390 > libmain.so:f_12DB390 > libmain.so:f_12DD170 > libmain.so:f_12DDB00 > libmain.so:f_13F6410 > libmain.so:f_12C21B0",
+              15
+            ],
+            [
+              "libmain.so:f_1B21090 > libmain.so:f_1B21090 > libmain.so:f_1B215F0 > libmain.so:f_1B0CC70 > libmain.so:f_12BC9C0 > libmain.so:f_12BCB00",
+              13
+            ],
+            [
+              "libmain.so:f_1B1F320 > libmain.so:f_1B1F320 > libmain.so:f_1B215F0 > libmain.so:f_1B0CC70 > libmain.so:f_12BC9C0 > libmain.so:f_12BCB00",
+              8
+            ],
+            [
+              "libmain.so:f_213B2B0 > libmain.so:f_213B2B0 > libmain.so:f_213B440 > libmain.so:f_213B580 > libmain.so:f_12DB390 > libmain.so:f_12DD170",
+              7
+            ],
+            [
+              "libmain.so:f_213B440 > libmain.so:f_213B440 > libmain.so:f_213B580 > libmain.so:f_12DB390 > libmain.so:f_12DD170 > libmain.so:f_12DDB00",
+              5
+            ],
+            [
+              "libmain.so:f_1478B30 > libmain.so:f_12DB390 > libmain.so:f_12DD170 > libmain.so:f_12DDB00 > libmain.so:f_13F6410 > libmain.so:f_12C21B0",
+              5
+            ],
+            [
+              "libmain.so:f_1B2F6D0 > libmain.so:f_1B21090 > libmain.so:f_1B215F0 > libmain.so:f_1B0CC70 > libmain.so:f_12BC9C0 > libmain.so:f_12BCB00",
+              4
+            ],
+            [
+              "libmain.so:f_1B2F6D0 > libmain.so:f_1B1F320 > libmain.so:f_1B215F0 > libmain.so:f_1B0CC70 > libmain.so:f_12BC9C0 > libmain.so:f_12BCB00",
+              4
+            ]
+          ]
+        },
+        {
+          "frame": 830,
+          "interval_ms": 259.258281,
+          "present_ms": 1.369531,
+          "event_dropped": 0,
+          "samples": 64,
+          "overruns": 1,
+          "leaf": [
+            [
+              "libmain.so:f_28205F0",
+              4
+            ],
+            [
+              "libmain.so:f_100D070",
+              3
+            ],
+            [
+              "libmain.so:f_30DBEE0",
+              3
+            ],
+            [
+              "libmain.so:f_281EE60",
+              2
+            ],
+            [
+              "libmain.so:f_280C750",
+              2
+            ],
+            [
+              "libmain.so:f_3139110",
+              2
+            ],
+            [
+              "libmain.so:f_30DC110",
+              2
+            ],
+            [
+              "libmain.so:f_30DBFA0",
+              2
+            ],
+            [
+              "libmain.so:f_100CE40",
+              2
+            ],
+            [
+              "libmain.so:f_110B990",
+              2
+            ],
+            [
+              "libmain.so:f_30DAF80",
+              2
+            ],
+            [
+              "libmain.so:f_28238B0",
+              2
+            ],
+            [
+              "libmain.so:f_282EE1D",
+              2
+            ],
+            [
+              "libmain.so:f_30D5990",
+              2
+            ],
+            [
+              "libc.so:__ioctl",
+              1
+            ]
+          ],
+          "inclusive": [
+            [
+              "libmain.so:f_30D6D90",
+              18
+            ],
+            [
+              "libmain.so:f_30D7640",
+              17
+            ],
+            [
+              "libmain.so:f_30D7300",
+              15
+            ],
+            [
+              "libmain.so:f_31474C0",
+              13
+            ],
+            [
+              "libmain.so:f_30D4B80",
+              13
+            ],
+            [
+              "libmain.so:f_280C810",
+              12
+            ],
+            [
+              "libmain.so:f_280C750",
+              11
+            ],
+            [
+              "libmain.so:f_30F2DA0",
+              11
+            ],
+            [
+              "libmain.so:f_30F1230",
+              10
+            ],
+            [
+              "libmain.so:f_30DBFA0",
+              9
+            ],
+            [
+              "libmain.so:f_31465D0",
+              8
+            ],
+            [
+              "libmain.so:f_280B990",
+              8
+            ],
+            [
+              "libmain.so:f_30FDFB0",
+              7
+            ],
+            [
+              "libmain.so:f_28238B0",
+              7
+            ],
+            [
+              "libmain.so:f_30FFA10",
+              6
+            ]
+          ],
+          "chains": [
+            [
+              "libmain.so:f_30DBEE0 > libmain.so:f_30DBEE0 > libmain.so:f_30DBFA0 > libmain.so:f_30D4B80 > libmain.so:f_30D6D90 > libmain.so:f_30D6D90",
+              3
+            ],
+            [
+              "libmain.so:f_280C750 > libmain.so:f_280C750 > libmain.so:f_280C810 > libmain.so:f_30F1230 > libmain.so:f_30FDFB0 > libmain.so:f_3110CE0",
+              2
+            ],
+            [
+              "libmain.so:f_100D070 > libmain.so:f_28233B0 > libmain.so:f_28233B0 > libmain.so:f_28238B0 > libmain.so:f_280C750 > libmain.so:f_280C810",
+              2
+            ],
+            [
+              "libmain.so:f_28205F0 > libmain.so:f_28205F0 > libmain.so:f_2821290 > libmain.so:f_280B7D0 > libmain.so:f_280B990 > libmain.so:f_30E9470",
+              2
+            ],
+            [
+              "libmain.so:f_30DAF80 > libmain.so:f_30DBFA0 > libmain.so:f_30DBFA0 > libmain.so:f_30D4B80 > libmain.so:f_30D6D90 > libmain.so:f_30D6D90",
+              2
+            ],
+            [
+              "libmain.so:f_282EE1D > libmain.so:f_282EE33 > libmain.so:f_282EE33 > libmain.so:f_282EE5D > libmain.so:f_2829FC4 > libmain.so:f_282A032",
+              2
+            ],
+            [
+              "libc.so:__ioctl > libc.so:ioctl > [unmapped] > [unmapped] > [unmapped] > [unmapped]",
+              1
+            ],
+            [
+              "libmain.so:f_29430A0 > libmain.so:f_29430A0 > libmain.so:f_2918EA0 > libmain.so:f_29168D0 > libmain.so:f_2916B30 > libmain.so:f_2908600",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "capture": "v151-frames-only-repeat",
+      "pid": "365",
+      "mode": "frames",
+      "frequency": 0,
+      "post_map_dwell_s": 12,
+      "battery_celsius": {
+        "before": 32.8,
+        "after": 32.9
+      },
+      "late_frames": [
+        {
+          "frame": 801,
+          "interval_ms": 2726.22953,
+          "present_ms": 5.508802,
+          "event_dropped": 0,
+          "samples": 0,
+          "overruns": 0,
+          "leaf": [],
+          "inclusive": [],
+          "chains": []
+        },
+        {
+          "frame": 887,
+          "interval_ms": 2432.478176,
+          "present_ms": 3.701459,
+          "event_dropped": 0,
+          "samples": 0,
+          "overruns": 0,
+          "leaf": [],
+          "inclusive": [],
+          "chains": []
+        },
+        {
+          "frame": 839,
+          "interval_ms": 993.353802,
+          "present_ms": 2.840782,
+          "event_dropped": 0,
+          "samples": 0,
+          "overruns": 0,
+          "leaf": [],
+          "inclusive": [],
+          "chains": []
+        },
+        {
+          "frame": 1178,
+          "interval_ms": 500.194792,
+          "present_ms": 2.166719,
+          "event_dropped": 0,
+          "samples": 0,
+          "overruns": 0,
+          "leaf": [],
+          "inclusive": [],
+          "chains": []
+        },
+        {
+          "frame": 843,
+          "interval_ms": 403.232187,
+          "present_ms": 8.223281,
+          "event_dropped": 0,
+          "samples": 0,
+          "overruns": 0,
+          "leaf": [],
+          "inclusive": [],
+          "chains": []
+        }
+      ]
+    }
+  ]
+}

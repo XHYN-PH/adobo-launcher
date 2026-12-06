@@ -1,0 +1,7 @@
+Combat leaf: [('libdxvk_d3d9.so', 159), ('[vdso]', 134), ('libmain.so:lookup_entry', 86), ('libmain.so:_Z8com_hostj', 56), ('libc.so:__memcpy_aarch64_simd', 49), ('libmain.so:rt_call', 49), ('libc.so:syscall', 46), ('libmain.so:rt_call_ic', 43), ('libmain.so:f_305FCF0', 40), ('libmain.so:f_3049A30', 39), ('libmain.so:f_30472A0', 39), ('libmain.so:f_30437E0', 36)]
+Combat frame tails: {'observed_frames': 2414, 'p50_ms': 23.762656, 'p95_ms': 33.855834, 'p99_ms': 37.478698, 'max_ms': 45.105781, 'over_ms': {'50': 0, '100': 0, '250': 0}, 'dropped_events': 67, 'missing_frame_ids': 0}
+Late frame: 1184 2159.014427 [('libmain.so:f_30D9A90', 20), ('libmain.so:f_30D9F90', 11), ('libc.so:pread64', 10), ('libmain.so:f_31EB9D0', 10), ('libmain.so:f_30DAAA0', 7)]
+Late frame: 711 2139.271197 [('libmain.so:f_30D9A90', 17), ('libmain.so:f_30D9F90', 12), ('libmain.so:f_318A378', 9), ('libmain.so:f_31EB9D0', 8), ('libmain.so:f_30D17E0', 8)]
+Late frame: 1219 1294.428801 [('libc.so:pread64', 22), ('libc.so:madvise', 8), ('libmain.so:f_1B83450', 5), ('libmain.so:f_1D2EC20', 4), ('libmain.so:gvfree', 4)]
+Compiler ticks: [{'tid': 12201, 'name': 'dxvk-shader-l', 'ticks': 0}, {'tid': 12202, 'name': 'dxvk-shader-n', 'ticks': 0}, {'tid': 12203, 'name': 'dxvk-shader-h', 'ticks': 0}, {'tid': 12204, 'name': 'dxvk-shader-h', 'ticks': 0}]
+Peak PSS KiB: 2363061

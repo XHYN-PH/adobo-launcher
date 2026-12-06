@@ -1,0 +1,14 @@
+--- v136/tools/tests/native_texture_upload_test.py
+
++++ current/tools/tests/native_texture_upload_test.py
+
+@@ -96,7 +96,7 @@
+
+             if a.ui_draw:
+                 arguments[1] = remote+'.ppm'
+             if a.driver == 'turnip':
+-                package = subprocess.check_output(adb+['shell', 'pm', 'path', 'com.valvesoftware.l4d2'], text=True).strip()
++                package = subprocess.check_output(adb+['shell', 'pm', 'path', 'com.xhyn.adobo.launcher'], text=True).strip()
+                 libraries = package.removeprefix('package:').rsplit('/', 1)[0]+'/lib/arm64/'
+                 arguments += ['--turnip', libraries]
+             result = subprocess.run(adb+['shell', remote, *arguments], capture_output=True, text=True, timeout=120)

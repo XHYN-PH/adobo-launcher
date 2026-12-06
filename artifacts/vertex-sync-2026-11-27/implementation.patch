@@ -1,0 +1,1052 @@
+--- before/runtime/d3d9_bridge.cpp
++++ after/runtime/d3d9_bridge.cpp
+@@ -10,6 +10,7 @@
+ #include "d3d9_bridge.h"
+ #include "perf.h"
+ #include "performance.h"
++#include "stall_trace.h"
+ #include "bridge_object_slots.h"
+ extern "C" int touch_available(void);
+ extern "C" void touch_draw(IDirect3DDevice9 *d);
+@@ -628,6 +629,8 @@
+ struct Shadow {
+     uint32_t guest; void *host; size_t size; DWORD flags; bool persist; pthread_t th;
+     uint64_t *generation = nullptr;
++    BufferDirtyHistory *history = nullptr;
++    uint32_t offset = 0, total = 0;
+ };
+ // A resource can be locked several times at once (nested locks of buffer
+ // ranges, or locks from several threads): every lock keeps its own shadow,
+@@ -644,9 +647,10 @@
+ 
+ uint32_t shadow_begin(void *obj, uint32_t sub, void *hostbits, size_t size, DWORD flags,
+                       std::function<void(const uint8_t *)> upload = nullptr) {
++    StallScope allocation(STALL_SHADOW_ALLOC, size);
+     uint32_t g = 0;
+     bool persist = upload != nullptr;
+-    std::lock_guard<std::mutex> l(g_shadow_lock);
++    StallGuard l(g_shadow_lock, STALL_SHADOW_WAIT);
+     if (persist) {
+         auto it = g_persist.find({obj, sub});
+         if (it != g_persist.end() && it->second.size == size) {
+@@ -663,14 +667,19 @@
+         if (!g) rt_fatal("out of guest memory for a %zu byte lock", size);
+         if (!(flags & D3DLOCK_DISCARD)) memcpy(MEM + g, hostbits, size);
+     }
+-    g_shadows[{obj, sub}].push_back(Shadow{g, hostbits, size, flags, persist, pthread_self()});
++    {
++        uint64_t begin = rt_stall_begin();
++        auto entry = g_shadows.try_emplace({obj, sub});
++        entry.first->second.push_back(Shadow{g, hostbits, size, flags, persist, pthread_self()});
++        if (begin) rt_stall_finish(STALL_SHADOW_METADATA, begin, entry.second);
++    }
+     return g;
+ }
+ 
+ bool shadow_end(void *obj, uint32_t sub) {
+     Shadow s;
+     {
+-        std::lock_guard<std::mutex> l(g_shadow_lock);
++        StallGuard l(g_shadow_lock, STALL_SHADOW_WAIT);
+         auto it = g_shadows.find({obj, sub});
+         if (it == g_shadows.end() || it->second.empty()) return false;
+         auto &v = it->second;
+@@ -679,17 +688,21 @@
+             if (pthread_equal(v[j].th, pthread_self())) { k = j; break; }
+         s = v[k];
+         v.erase(v.begin() + k);
+-        if (v.empty()) g_shadows.erase(it);
++        if (v.empty() && !rt_shadow_reuse_enabled) g_shadows.erase(it);
+         // Guest writes are complete before Unlock. Publish the mirror's dirty
+         // generation under its existing lock, without a second vertex-cache
+         // lookup/lock. Read-only locks cannot invalidate converted vertices.
+-        if (s.generation && !(s.flags & D3DLOCK_READONLY)) ++*s.generation;
++        if (s.generation && !(s.flags & D3DLOCK_READONLY)) {
++            ++*s.generation;
++            s.history->record(*s.generation, s.offset, uint32_t(s.size), s.total,
++                              (s.flags & D3DLOCK_DISCARD) != 0);
++        }
+     }
+     if (!(s.flags & D3DLOCK_READONLY)) memcpy(s.host, MEM + s.guest, s.size);
+     if (!s.persist) {
+         gfree(s.guest);
+         if (!(s.flags & D3DLOCK_READONLY)) {
+-            std::lock_guard<std::mutex> l(g_shadow_lock);
++            StallGuard l(g_shadow_lock, STALL_SHADOW_WAIT);
+             auto pit = g_persist.find({obj, sub});
+             if (pit != g_persist.end()) {
+                 gfree(pit->second.guest);
+@@ -704,11 +717,11 @@
+ // hands out the mirror at the locked offset and the unlock copies the locked
+ // range back, so a NOOVERWRITE lock of a big range that writes only part of
+ // it leaves the rest intact, without reading the (write-combined) mapping.
+-struct BufferMirror { uint32_t guest, size; uint64_t generation = 0; };
++struct BufferMirror { uint32_t guest, size; uint64_t generation = 0; BufferDirtyHistory history; };
+ std::map<void *, BufferMirror> g_bufmirror;
+ 
+ uint32_t buffer_shadow(void *obj, uint32_t total, uint32_t off, void *hostbits, uint32_t size, DWORD flags) {
+-    std::lock_guard<std::mutex> l(g_shadow_lock);
++    StallGuard l(g_shadow_lock, STALL_SHADOW_WAIT);
+     auto it = g_bufmirror.find(obj);
+     if (it == g_bufmirror.end() || it->second.size != total) {
+         if (it != g_bufmirror.end()) gfree(it->second.guest);
+@@ -720,14 +733,19 @@
+         it = g_bufmirror.insert_or_assign(obj, BufferMirror{g, total}).first;
+     }
+     uint32_t g = it->second.guest + off;
+-    g_shadows[{obj, 0}].push_back(Shadow{g, hostbits, size, flags, true, pthread_self(),
+-                                      &it->second.generation});
++    {
++        uint64_t begin = rt_stall_begin();
++        auto entry = g_shadows.try_emplace({obj, 0});
++        entry.first->second.push_back(Shadow{g, hostbits, size, flags, true, pthread_self(),
++                                          &it->second.generation, &it->second.history, off, total});
++        if (begin) rt_stall_finish(STALL_SHADOW_METADATA, begin, entry.second);
++    }
+     return g;
+ }
+ }
+ 
+ bool buffer_guest_copy(void *obj, uint32_t *guest, uint32_t *size, uint64_t *generation) {
+-    std::lock_guard<std::mutex> l(g_shadow_lock);
++    StallGuard l(g_shadow_lock, STALL_SHADOW_WAIT);
+     auto it = g_bufmirror.find(obj);
+     if (it == g_bufmirror.end()) return false;
+     *guest = it->second.guest;
+@@ -736,24 +754,44 @@
+     return true;
+ }
+ 
++bool buffer_guest_snapshot(void *obj, uint64_t since, BufferDirtySnapshot *out) {
++    StallGuard l(g_shadow_lock, STALL_SHADOW_WAIT);
++    auto it = g_bufmirror.find(obj);
++    if (it == g_bufmirror.end()) return false;
++    *out = {};
++    out->guest = it->second.guest; out->bytes = it->second.size;
++    out->generation = it->second.generation;
++    it->second.history.snapshot(since, *out);
++    return true;
++}
++
+ // Pushes guest-side writes made since the last unlock into the host object.
+ void shadow_flush(void *obj) {
+     std::vector<std::pair<const uint8_t *, std::function<void(const uint8_t *)>>> todo;
+     {
+-        std::lock_guard<std::mutex> l(g_shadow_lock);
+-        for (auto &kv : g_persist)
+-            if (kv.first.first == obj && !g_shadows.count(kv.first)) todo.push_back({MEM + kv.second.guest, kv.second.upload});
++        StallGuard l(g_shadow_lock, STALL_SHADOW_WAIT);
++        for (auto it = g_persist.lower_bound({obj, 0});
++             it != g_persist.end() && it->first.first == obj; ++it) {
++                auto active = g_shadows.find(it->first);
++                if (active == g_shadows.end() || active->second.empty())
++                    todo.push_back({MEM + it->second.guest, it->second.upload});
++        }
+     }
+     for (auto &t : todo) t.second(t.first);
+ }
+ 
+ void shadow_forget(void *obj) {
+-    std::lock_guard<std::mutex> l(g_shadow_lock);
++    StallGuard l(g_shadow_lock, STALL_SHADOW_WAIT);
++    for (auto it = g_shadows.lower_bound({obj, 0});
++         it != g_shadows.end() && it->first.first == obj;) {
++        if (it->second.empty()) it = g_shadows.erase(it);
++        else ++it;
++    }
+     auto bm = g_bufmirror.find(obj);
+     if (bm != g_bufmirror.end()) { gfree(bm->second.guest); g_bufmirror.erase(bm); }
+-    for (auto it = g_persist.begin(); it != g_persist.end();) {
+-        if (it->first.first == obj) { gfree(it->second.guest); it = g_persist.erase(it); }
+-        else ++it;
++    for (auto it = g_persist.lower_bound({obj, 0});
++         it != g_persist.end() && it->first.first == obj;) {
++        gfree(it->second.guest); it = g_persist.erase(it);
+     }
+ }
+ 
+@@ -949,7 +987,9 @@
+     if (off > desc.Size) off = desc.Size;
+     if (size == 0 || (uint64_t)off + size > desc.Size) size = desc.Size - off;
+     void *p = nullptr;
++    uint64_t begin = rt_stall_begin();
+     HRESULT hr = b->Lock(off, size, &p, flags);
++    if (begin) rt_stall_finish(STALL_BUFFER_LOCK, begin, size);
+     if (FAILED(hr) || !p) { M32(ARG(3)) = 0; RET(hr, 5); }
+     M32(ARG(3)) = buffer_shadow(b, desc.Size, off, p, size, flags);
+     RET(hr, 5);
+--- before/runtime/d3d9_bridge.h
++++ after/runtime/d3d9_bridge.h
+@@ -3,6 +3,7 @@
+ #include <d3d9.h>
+ #include <cstdint>
+ #include <cstring>
++#include "buffer_dirty.h"
+ 
+ extern "C" {
+ #include "rt.h"
+@@ -34,6 +35,7 @@
+     IDirect3DVertexShader9 **);
+ void vertex_shader_forget(void *);
+ bool buffer_guest_copy(void *, uint32_t *, uint32_t *, uint64_t *);
++bool buffer_guest_snapshot(void *, uint64_t, BufferDirtySnapshot *);
+ 
+ extern "C" {
+ void *platform_window(void);
+--- before/runtime/d3d9_vertex.cpp
++++ after/runtime/d3d9_vertex.cpp
+@@ -5,6 +5,8 @@
+ // formats use the original engine buffers, declarations and shaders directly.
+ #include "d3d9_bridge.h"
+ #include "vertex_expand.h"
++#include "vertex_ranges.h"
++#include "stall_trace.h"
+ #include <SDL3/SDL.h>
+ #include <algorithm>
+ #include <array>
+@@ -32,6 +34,7 @@
+     IDirect3DVertexBuffer9 *expanded = nullptr;
+     uint64_t version = UINT64_MAX;
+     unsigned bytes = 0;
++    VertexRangeCache ranges;
+     ~Buffer() { if (expanded) expanded->Release(); }
+ };
+ using Key = std::tuple<void *, void *, unsigned, unsigned>;
+@@ -78,7 +81,8 @@
+         if (originalShader) originalShader->Release();
+     }
+ 
+-    void prepare() {
++    void prepare(VertexDrawRange draw) {
++        if (!draw.valid || !draw.count) return;
+         if (declarations.empty() || !compatibility_enabled()) return;
+         if (FAILED(device->GetVertexDeclaration(&original)) || !original) return;
+         Declaration *decl_ptr = find_declaration(original);
+@@ -97,46 +101,70 @@
+             IDirect3DVertexBuffer9 *source = nullptr;
+             unsigned offset = 0, stride = 0;
+             if (FAILED(device->GetStreamSource(slot, &source, &offset, &stride)) || !source) return;
+-            uint32_t guest = 0, size = 0;
+-            uint64_t version = 0;
+-            if (!buffer_guest_copy(source, &guest, &size, &version) || !stride || offset >= size ||
+-                    plan.minimumInput > stride) {
+-                source->Release();
+-                return;
+-            }
+-            unsigned expandedStride = plan.stride;
+-            unsigned vertices = (size - offset) / stride;
+-            if (!vertices || vertices > UINT32_MAX / expandedStride) { source->Release(); return; }
+             auto &entry = buffers[Key{source, original, offset, stride}];
+             if (!entry) entry = std::make_unique<Buffer>();
+-            unsigned bytes = vertices * expandedStride;
+-            if (entry->bytes != bytes) {
+-                if (entry->expanded) { entry->expanded->Release(); entry->expanded = nullptr; }
+-                HRESULT hr = device->CreateVertexBuffer(bytes, D3DUSAGE_WRITEONLY, 0, D3DPOOL_DEFAULT,
+-                    &entry->expanded, nullptr);
++            BufferDirtySnapshot snapshot;
++            if (!buffer_guest_snapshot(source, entry->version, &snapshot) || !stride ||
++                offset >= snapshot.bytes || plan.minimumInput > stride) {
++                source->Release(); return;
++            }
++            const unsigned expandedStride = plan.stride;
++            const unsigned vertices = (snapshot.bytes - offset) / stride;
++            VertexDrawRange needed = draw;
++            DWORD frequency = 1;
++            if (FAILED(device->GetStreamSourceFreq(slot, &frequency))) {
++                needed = vertex_draw_range(0, vertices); // conservative fallback
++            } else if (frequency & D3DSTREAMSOURCE_INSTANCEDATA) {
++                DWORD instances = 1;
++                if (FAILED(device->GetStreamSourceFreq(0, &instances))) {
++                    needed = vertex_draw_range(0, vertices);
++                } else {
++                    const unsigned divisor = frequency & 0x3fffffffu;
++                    if (!(instances & D3DSTREAMSOURCE_INDEXEDDATA)) instances = 1;
++                    else instances &= 0x3fffffffu;
++                    needed = divisor ? vertex_draw_range(0, (uint64_t(instances) + divisor - 1) / divisor)
++                                     : VertexDrawRange{};
++                }
++            }
++            if (!needed.valid || !needed.count || uint64_t(needed.first) + needed.count > vertices ||
++                !expandedStride || vertices > UINT32_MAX / expandedStride) {
++                source->Release(); return;
++            }
++            if (!rt_vertex_ranges_enabled) needed = vertex_draw_range(0, vertices);
++            const unsigned required = needed.first + needed.count;
++            if (!entry->expanded || entry->ranges.vertices < required) {
++                // Geometric growth reuses the companion allocation across draws;
++                // never allocate the unused tail just because the source is large.
++                uint64_t capacity = std::max<uint64_t>(64, entry->ranges.vertices);
++                while (capacity < required) capacity *= 2;
++                capacity = std::min<uint64_t>(vertices, capacity);
++                StallScope creation(STALL_VERTEX_CREATE, unsigned(capacity) * expandedStride);
++                IDirect3DVertexBuffer9 *replacement = nullptr;
++                HRESULT hr = device->CreateVertexBuffer(unsigned(capacity) * expandedStride,
++                    D3DUSAGE_WRITEONLY, 0, D3DPOOL_DEFAULT, &replacement, nullptr);
+                 if (FAILED(hr)) { source->Release(); return; }
+-                entry->bytes = bytes;
+-                entry->version = UINT64_MAX;
+-            }
+-            if (entry->version != version) {
++                if (entry->expanded) entry->expanded->Release();
++                entry->expanded = replacement;
++                entry->bytes = unsigned(capacity) * expandedStride;
++                entry->ranges.reset(unsigned(capacity));
++            }
++            if (entry->version != snapshot.generation) {
++                if (!rt_vertex_ranges_enabled) snapshot.full = true;
++                entry->ranges.invalidate(snapshot, offset, stride);
++                entry->version = snapshot.generation;
++            }
++            if (!entry->ranges.ensure(needed.first, needed.count, [&](unsigned first, unsigned count) {
++                StallScope upload(STALL_VERTEX_UPLOAD, uint64_t(count) * expandedStride);
+                 void *data = nullptr;
+-                if (FAILED(entry->expanded->Lock(0, bytes, &data, 0))) { source->Release(); return; }
+-                const uint8_t *src = MEM + guest + offset;
+-                auto *dst = static_cast<uint8_t *>(data);
+-                vertex_expand_bytes(dst, src, vertices, stride, expandedStride,
+-                    plan.elements.data(), plan.elements.size());
+-                static unsigned diagnostics;
+-                if (diagnostics++ < 8) {
+-                    LOG("Vertex upload: src=%p guest=%08x offset=%u old_stride=%u new_stride=%u vertices=%u xyz=%g,%g,%g",
+-                        source, guest, offset, stride, expandedStride, vertices,
+-                        ((float *)src)[0], ((float *)src)[1], ((float *)src)[2]);
+-                    for (auto &field : plan.elements)
+-                        LOG("Vertex field: source=%u type=%u size=%u destination=%u size=%u",
+-                            field.offset, field.type, field.input, field.destination, field.output);
+-                }
+-                entry->expanded->Unlock();
+-                entry->version = version;
+-            }
++                // Keep ordinary lock synchronization. NOOVERWRITE would be unsafe
++                // for changed vertices still referenced by in-flight GPU draws.
++                if (FAILED(entry->expanded->Lock(first * expandedStride,
++                    count * expandedStride, &data, 0))) return false;
++                vertex_expand_bytes(static_cast<uint8_t *>(data),
++                    MEM + snapshot.guest + offset + uint64_t(first) * stride,
++                    count, stride, expandedStride, plan.elements.data(), plan.elements.size());
++                return SUCCEEDED(entry->expanded->Unlock());
++            })) { source->Release(); return; }
+             if (nbindings < 16) bindings[nbindings++] = Binding{slot, offset, stride, source, entry->expanded};
+             else source->Release();
+         }
+@@ -194,7 +222,7 @@
+     expanded.push_back(D3DDECL_END());
+     if (FAILED(device->CreateVertexDeclaration(expanded.data(), &decl->expanded))) return;
+     LOG("Vertex compatibility: cached declaration %p normal_mask=%x", original, decl->normalMask);
+-    std::lock_guard<std::recursive_mutex> guard(lock);
++    StallGuard guard(lock, STALL_VERTEX_WAIT);
+     for (auto &entry : declarations) {
+         if (entry.first == original) {
+             entry.second = std::move(decl);
+@@ -205,7 +233,7 @@
+ }
+ 
+ void vertex_forget(void *object) {
+-    std::lock_guard<std::recursive_mutex> guard(lock);
++    StallGuard guard(lock, STALL_VERTEX_WAIT);
+     for (auto it = buffers.begin(); it != buffers.end();)
+         if (std::get<0>(it->first) == object || std::get<1>(it->first) == object) it = buffers.erase(it);
+         else ++it;
+@@ -215,7 +243,7 @@
+ }
+ 
+ void vertex_reset() {
+-    std::lock_guard<std::recursive_mutex> guard(lock);
++    StallGuard guard(lock, STALL_VERTEX_WAIT);
+     buffers.clear();
+ }
+ 
+@@ -223,9 +251,9 @@
+     auto *device = static_cast<IDirect3DDevice9 *>(com_host(ARG(0)));
+     if (g_d3d_trace) d3d_trace(c, "IDirect3DDevice9::DrawIndexedPrimitive", 6);
+     if (g_bisect && d3d_skip_draw()) RET(0, 7);
+-    std::lock_guard<std::recursive_mutex> guard(lock);
++    StallGuard guard(lock, STALL_VERTEX_WAIT);
+     DrawState state(device);
+-    state.prepare();
++    state.prepare(vertex_draw_range(int64_t(int32_t(ARG(2))) + ARG(3), ARG(4)));
+     HRESULT hr = device->DrawIndexedPrimitive((D3DPRIMITIVETYPE)ARG(1), (INT)ARG(2), ARG(3), ARG(4), ARG(5), ARG(6));
+     RET(hr, 7);
+ }
+@@ -234,9 +262,9 @@
+     auto *device = static_cast<IDirect3DDevice9 *>(com_host(ARG(0)));
+     if (g_d3d_trace) d3d_trace(c, "IDirect3DDevice9::DrawPrimitive", 3);
+     if (g_bisect && d3d_skip_draw()) RET(0, 4);
+-    std::lock_guard<std::recursive_mutex> guard(lock);
++    StallGuard guard(lock, STALL_VERTEX_WAIT);
+     DrawState state(device);
+-    state.prepare();
++    state.prepare(vertex_draw_range(ARG(2), vertex_primitive_count(ARG(1), ARG(3))));
+     HRESULT hr = device->DrawPrimitive((D3DPRIMITIVETYPE)ARG(1), ARG(2), ARG(3));
+     RET(hr, 4);
+ }
+--- before/runtime/perf.c
++++ after/runtime/perf.c
+@@ -1,5 +1,6 @@
+ #include "rt.h"
+ #include "perf.h"
++#include "stall_trace.h"
+ #include <time.h>
+ #include <sys/stat.h>
+ 
+@@ -42,6 +43,7 @@
+ }
+ 
+ void rt_perf_frame(uint64_t present_begin, int32_t result) {
++    rt_stall_frame();
+     uint64_t now = rt_perf_now();
+     if (!perf.previous) { perf.previous = perf.window = now; return; }
+     double interval = (now - perf.previous) / 1000000.0;
+--- before/runtime/shims/kernel32.c
++++ after/runtime/shims/kernel32.c
+@@ -2,6 +2,7 @@
+ #define _GNU_SOURCE
+ #include "game.h"
+ #include "rt.h"
++#include "stall_trace.h"
+ #include "performance.h"
+ #include <ctype.h>
+ #include <dirent.h>
+@@ -109,7 +110,7 @@
+     }
+ }
+ 
+-uint32_t wait_objects(uint32_t n, const uint32_t *hs, int all, uint32_t ms) {
++static uint32_t wait_objects_impl(uint32_t n, const uint32_t *hs, int all, uint32_t ms) {
+     Waitable *w[64];
+     if (n > 64) n = 64;
+     for (uint32_t i = 0; i < n; i++) {
+@@ -171,6 +172,13 @@
+     }
+     pthread_mutex_unlock(&g_wlock);
+     return WAIT_TIMEOUT;
++}
++
++uint32_t wait_objects(uint32_t n, const uint32_t *hs, int all, uint32_t ms) {
++    uint64_t begin = rt_stall_begin();
++    uint32_t result = wait_objects_impl(n, hs, all, ms);
++    if (begin) rt_stall_finish(STALL_OBJECT_WAIT, begin, ms);
++    return result;
+ }
+ 
+ static Waitable *w_new(int kind) {
+@@ -559,7 +567,7 @@
+ }
+ SHIM(EnterCriticalSection) {
+     uint32_t cs = ARG(0);
+-    pthread_mutex_lock(cs_get(c, cs));
++    rt_stall_mutex_lock(cs_get(c, cs), STALL_CRITICAL_WAIT);
+     M32(cs + 8)++; /* RecursionCount, read by some CRT code */
+     M32(cs + 0xC) = M32(TEB(c) + 0x24);
+     RET(0, 1);
+--- before/android/app/build.gradle
++++ after/android/app/build.gradle
+@@ -13,8 +13,8 @@
+         applicationId "com.valvesoftware.l4d2"
+         minSdk 31 // Android 12+ required
+         targetSdk 34
+-        versionCode 104
+-        versionName "0.104.0-monochrome-hud"
++        versionCode 106
++        versionName "0.106.0-vertex-sync"
+ 
+         ndk {
+             abiFilters 'arm64-v8a'
+--- before/tools/tests/bridge_buffer_test.cpp
++++ after/tools/tests/bridge_buffer_test.cpp
+@@ -55,6 +55,21 @@
+         assert(shadow_end(&vertex, 0) && generation() == 2);
+     }
+ 
++    // Metadata is reused between ordinary locks, not allocated on each draw.
++    assert(g_shadows.at({&vertex, 0}).empty());
++    const auto capacity = g_shadows.at({&vertex, 0}).capacity();
++    const auto *metadata = g_shadows.at({&vertex, 0}).data();
++    for (unsigned i = 0; i < 10000; ++i) {
++        buffer_shadow(&vertex, host.size(), 0, host.data(), host.size(), D3DLOCK_READONLY);
++        assert(shadow_end(&vertex, 0));
++        assert(g_shadows.at({&vertex, 0}).capacity() == capacity);
++        assert(g_shadows.at({&vertex, 0}).data() == metadata);
++    }
++    BufferDirtySnapshot snap;
++    assert(buffer_guest_snapshot(&vertex, 1, &snap) && !snap.full && snap.count == 1);
++    assert(snap.spans[0].begin == 160 && snap.spans[0].end == 208);
++    assert(buffer_guest_snapshot(&vertex, 2, &snap) && !snap.full && snap.count == 0);
++    assert(buffer_guest_snapshot(&vertex, UINT64_MAX, &snap) && snap.full);
+     uint32_t first = buffer_shadow(&vertex, host.size(), 64, host.data() + 64, 16, 0);
+     uint32_t second = buffer_shadow(&vertex, host.size(), 96, host.data() + 96, 16, 0);
+     memset(MEM + first, 0x11, 16); memset(expected.data() + 64, 0x11, 16);
+@@ -104,6 +119,24 @@
+     memset(MEM + tg, 0x99, pixels.size()); shadow_flush(&texture);
+     assert(uploads == 1);
+     for (auto byte : pixels) assert(byte == 0x99);
++    // Retained empty entries must not suppress movie uploads, and a live
++    // subresource lock must not suppress another unlocked subresource.
++    int other_texture;
++    std::array<uint8_t, 32> mip{}, other_pixels{};
++    unsigned mip_uploads = 0, other_uploads = 0;
++    auto mg = shadow_begin(&texture, 7, mip.data(), mip.size(), 0,
++        [&](const uint8_t *data) { memcpy(mip.data(), data, mip.size()); ++mip_uploads; });
++    shadow_begin(&other_texture, 0, other_pixels.data(), other_pixels.size(), 0,
++        [&](const uint8_t *data) { memcpy(other_pixels.data(), data, other_pixels.size()); ++other_uploads; });
++    assert(shadow_end(&other_texture, 0));
++    shadow_flush(&texture);
++    assert(uploads == 2 && mip_uploads == 0 && other_uploads == 0);
++    assert(shadow_end(&texture, 7));
++    shadow_forget(&other_texture);
++    memset(MEM + mg, 0xab, mip.size());
++    shadow_flush(&texture);
++    assert(uploads == 3 && mip_uploads == 1 && other_uploads == 0);
++    for (auto byte : mip) assert(byte == 0xab);
+     shadow_forget(&vertex); shadow_forget(&index); shadow_forget(&texture);
+     assert(g_shadows.empty() && g_bufmirror.empty() && g_persist.empty() && allocations.empty());
+     free(MEM);
+--- before/tools/tests/bridge_buffer_test.py
++++ after/tools/tests/bridge_buffer_test.py
+@@ -19,7 +19,11 @@
+     source = (ROOT / "runtime/d3d9_bridge.cpp").read_text()
+     start = source.index("namespace {\nstruct Shadow")
+     end = source.index("\nnamespace {\nbool is_block_format", start)
+-    prefix = """#include <cstdint>
++    prefix = """#include "buffer_dirty.h"
++#include "stall_trace.h"
++int rt_stall_enabled = 0, rt_vertex_ranges_enabled = 1, rt_shadow_reuse_enabled = 1;
++extern "C" void rt_stall_finish(StallKind, uint64_t, uint64_t) {}
++#include <cstdint>
+ #include <cstdlib>
+ #include <cstring>
+ #include <functional>
+@@ -37,7 +41,7 @@
+     (output / "bridge-shadow.inc").write_text(prefix + source[start:end])
+     exe = output / "buffer-test"
+     flags = ["-static-libstdc++"] if args.android_serial else ["-fsanitize=address,undefined", "-g"]
+-    subprocess.run([args.cc, "-std=c++17", "-O3", "-pthread", *flags, "-I", str(output),
++    subprocess.run([args.cc, "-std=c++17", "-O3", "-pthread", *flags, "-I", str(output), "-I", str(ROOT / "runtime"),
+                     str(ROOT / "tools/tests/bridge_buffer_test.cpp"), "-o", str(exe)], check=True)
+     if args.android_serial:
+         adb = ["adb", "-s", args.android_serial]
+--- before/runtime/entry.c
++++ after/runtime/entry.c
+@@ -9,6 +9,7 @@
+ #include "perf.h"
+ #include "performance.h"
+ #include "renderer_profile.h"
++#include "stall_trace.h"
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+@@ -212,6 +213,7 @@
+     rt_install_mobile_config();
+     rt_init_shims();
+     rt_performance_configure();
++    rt_stall_configure();
+     rt_renderer_prepare();
+     extern void rt_vulkan_init(void);
+     rt_vulkan_init();
+--- before/runtime/shims/heap.c
++++ after/runtime/shims/heap.c
+@@ -7,6 +7,7 @@
+  *   +8 payload (16-byte aligned); free blocks store next/prev links here
+  */
+ #include "rt.h"
++#include "stall_trace.h"
+ #include <string.h>
+ #include <sys/mman.h>
+ 
+@@ -55,11 +56,11 @@
+     if (nx < g_top) M32(nx) = size;
+ }
+ 
+-uint32_t gmalloc(uint32_t n) {
++static uint32_t heap_allocate(uint32_t n) {
+     uint32_t need = (n + HDR + 15) & ~15u;
+     if (need < MINBLK) need = MINBLK;
+     if (n > 0x7FFFFFFF) return 0;
+-    pthread_mutex_lock(&g_heap_lock);
++    rt_stall_mutex_lock(&g_heap_lock, STALL_HEAP_WAIT);
+     for (int k = bin_of(need); k < NBINS; k++) {
+         for (uint32_t b = g_bins[k]; b; b = NEXTF(b)) {
+             uint32_t sz = BSIZE(b);
+@@ -93,9 +94,16 @@
+     return b + HDR;
+ }
+ 
++uint32_t gmalloc(uint32_t n) {
++    uint64_t begin = rt_stall_begin();
++    uint32_t result = heap_allocate(n);
++    if (begin) rt_stall_finish(STALL_HEAP_ALLOC, begin, n);
++    return result;
++}
++
+ void gfree(uint32_t p) {
+     if (!p) return;
+-    pthread_mutex_lock(&g_heap_lock);
++    rt_stall_mutex_lock(&g_heap_lock, STALL_HEAP_WAIT);
+     uint32_t b = p - HDR;
+     if (!BUSED(b)) {
+         pthread_mutex_unlock(&g_heap_lock);
+--- /dev/null
++++ after/runtime/buffer_dirty.h
+@@ -0,0 +1,40 @@
++#pragma once
++#include <algorithm>
++#include <array>
++#include <cstdint>
++
++struct BufferDirtySpan { uint32_t begin = 0, end = 0; };
++struct BufferDirtySnapshot {
++    uint32_t guest = 0, bytes = 0;
++    uint64_t generation = 0;
++    std::array<BufferDirtySpan, 32> spans{};
++    unsigned count = 0;
++    bool full = true;
++};
++
++// Non-consuming history: several declarations/stream offsets can independently
++// catch up from different generations. Eviction conservatively invalidates all.
++struct BufferDirtyHistory {
++    struct Change { uint64_t generation = 0; BufferDirtySpan span; };
++    std::array<Change, 32> changes{};
++    unsigned next = 0, count = 0;
++    void record(uint64_t generation, uint32_t offset, uint32_t bytes,
++                uint32_t total, bool discard) {
++        changes[next] = {generation, discard ? BufferDirtySpan{0, total}
++            : BufferDirtySpan{offset, uint32_t(std::min<uint64_t>(total, uint64_t(offset) + bytes))}};
++        next = (next + 1) % changes.size();
++        count = std::min<unsigned>(count + 1, changes.size());
++    }
++    void snapshot(uint64_t since, BufferDirtySnapshot &out) const {
++        if (since == UINT64_MAX || since > out.generation) return;
++        out.full = false;
++        if (since == out.generation) return;
++        if (!count || changes[(next + changes.size() - count) % changes.size()].generation > since + 1) {
++            out.full = true; return;
++        }
++        for (unsigned i = 0; i < count; ++i) {
++            const auto &change = changes[(next + changes.size() - count + i) % changes.size()];
++            if (change.generation > since) out.spans[out.count++] = change.span;
++        }
++    }
++};
+--- /dev/null
++++ after/runtime/vertex_ranges.h
+@@ -0,0 +1,64 @@
++#pragma once
++#include "buffer_dirty.h"
++#include <vector>
++
++struct VertexDrawRange { uint32_t first = 0, count = 0; bool valid = false; };
++
++static inline uint64_t vertex_primitive_count(unsigned type, uint32_t primitives) {
++    if (!primitives) return 0;
++    switch (type) {
++    case 1: return primitives;             // POINTLIST
++    case 2: return uint64_t(primitives) * 2; // LINELIST
++    case 3: return uint64_t(primitives) + 1; // LINESTRIP
++    case 4: return uint64_t(primitives) * 3; // TRIANGLELIST
++    case 5: case 6: return uint64_t(primitives) + 2;
++    default: return UINT64_MAX;
++    }
++}
++
++static inline VertexDrawRange vertex_draw_range(int64_t first, uint64_t count) {
++    if (first < 0 || first > UINT32_MAX || count > UINT32_MAX ||
++        uint64_t(first) + count > UINT32_MAX) return {};
++    return {uint32_t(first), uint32_t(count), true};
++}
++
++// Convert in small contiguous blocks. A draw may convert at most 63 extra
++// vertices on either boundary, rather than the entire remaining source buffer.
++class VertexRangeCache {
++public:
++    static constexpr uint32_t block = 64;
++    uint32_t vertices = 0;
++    std::vector<uint8_t> ready;
++    void reset(uint32_t count) {
++        vertices = count;
++        ready.assign((uint64_t(count) + block - 1) / block, 0);
++    }
++    void invalidate(const BufferDirtySnapshot &snapshot, uint32_t offset, uint32_t stride) {
++        if (snapshot.full) { std::fill(ready.begin(), ready.end(), 0); return; }
++        const uint64_t end = uint64_t(offset) + uint64_t(vertices) * stride;
++        for (unsigned i = 0; i < snapshot.count; ++i) {
++            uint64_t lo = std::max<uint64_t>(offset, snapshot.spans[i].begin);
++            uint64_t hi = std::min<uint64_t>(end, snapshot.spans[i].end);
++            if (lo >= hi) continue;
++            uint32_t a = uint32_t((lo - offset) / stride) / block;
++            uint32_t b = uint32_t((hi - 1 - offset) / stride) / block;
++            std::fill(ready.begin() + a, ready.begin() + b + 1, 0);
++        }
++    }
++    template<class Upload> bool ensure(uint32_t first, uint32_t count, Upload upload) {
++        if (uint64_t(first) + count > vertices) return false;
++        if (!count) return true;
++        uint32_t a = first / block, end = uint32_t((uint64_t(first) + count + block - 1) / block);
++        while (a < end) {
++            if (ready[a]) { ++a; continue; }
++            uint32_t b = a + 1;
++            while (b < end && !ready[b]) ++b;
++            uint32_t start = a * block;
++            uint32_t stop = uint32_t(std::min<uint64_t>(vertices, uint64_t(b) * block));
++            if (!upload(start, stop - start)) return false;
++            std::fill(ready.begin() + a, ready.begin() + b, 1);
++            a = b;
++        }
++        return true;
++    }
++};
+--- /dev/null
++++ after/runtime/stall_trace.h
+@@ -0,0 +1,47 @@
++#pragma once
++#include <stdint.h>
++#include <time.h>
++#include <pthread.h>
++#ifdef __cplusplus
++extern "C" {
++#endif
++enum StallKind {
++    STALL_SHADOW_WAIT, STALL_VERTEX_WAIT, STALL_BUFFER_LOCK,
++    STALL_VERTEX_CREATE, STALL_VERTEX_UPLOAD, STALL_SHADOW_ALLOC,
++    STALL_SHADOW_METADATA, STALL_HEAP_WAIT, STALL_HEAP_ALLOC,
++    STALL_CRITICAL_WAIT, STALL_OBJECT_WAIT, STALL_KINDS
++};
++extern int rt_stall_enabled, rt_vertex_ranges_enabled, rt_shadow_reuse_enabled;
++void rt_stall_configure(void);
++void rt_stall_frame(void);
++void rt_stall_finish(enum StallKind kind, uint64_t begin, uint64_t value);
++static inline uint64_t rt_stall_begin(void) {
++    if (!rt_stall_enabled) return 0;
++    struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts);
++    return (uint64_t)ts.tv_sec * 1000000000ull + ts.tv_nsec;
++}
++static inline int rt_stall_mutex_lock(pthread_mutex_t *mutex, enum StallKind kind) {
++    uint64_t begin = rt_stall_begin();
++    int result = pthread_mutex_lock(mutex);
++    if (begin) rt_stall_finish(kind, begin, (uintptr_t)mutex);
++    return result;
++}
++#ifdef __cplusplus
++}
++template<class Mutex> class StallGuard {
++    Mutex &mutex;
++public:
++    StallGuard(Mutex &m, StallKind kind) : mutex(m) {
++        uint64_t begin = rt_stall_begin(); mutex.lock();
++        if (begin) rt_stall_finish(kind, begin, (uintptr_t)&m);
++    }
++    ~StallGuard() { mutex.unlock(); }
++    StallGuard(const StallGuard &) = delete;
++};
++class StallScope {
++    StallKind kind; uint64_t value, begin;
++public:
++    StallScope(StallKind k, uint64_t v = 0) : kind(k), value(v), begin(rt_stall_begin()) {}
++    ~StallScope() { if (begin) rt_stall_finish(kind, begin, value); }
++};
++#endif
+--- /dev/null
++++ after/runtime/stall_trace.c
+@@ -0,0 +1,121 @@
++#define _GNU_SOURCE
++#include "rt.h"
++#include "stall_trace.h"
++#include <stdatomic.h>
++#include <sys/syscall.h>
++#include <unistd.h>
++#ifdef __ANDROID__
++#include <SDL3/SDL.h>
++#endif
++
++int rt_stall_enabled;
++int rt_vertex_ranges_enabled = 1;
++int rt_shadow_reuse_enabled = 1;
++static const char *names[STALL_KINDS] = {"shadow_mutex", "vertex_mutex", "buffer_lock",
++    "vertex_create", "vertex_upload", "shadow_alloc", "shadow_metadata_alloc",
++    "heap_mutex", "guest_alloc", "critical_section", "wait_objects"};
++static struct { atomic_uint_fast64_t calls, ns, maximum, value; } totals[STALL_KINDS];
++struct Event { uint64_t end, frame, duration, value; uint32_t tid, kind; };
++static struct Event events[2048];
++static unsigned count;
++static atomic_flag event_lock = ATOMIC_FLAG_INIT;
++static atomic_uint_fast64_t frame, dropped;
++static atomic_int stopping;
++static pthread_t writer;
++static FILE *output;
++static uint64_t threshold = 2000000;
++
++void rt_stall_finish(enum StallKind kind, uint64_t begin, uint64_t value) {
++    uint64_t end = rt_stall_begin(), duration = end - begin;
++    atomic_fetch_add_explicit(&totals[kind].calls, 1, memory_order_relaxed);
++    atomic_fetch_add_explicit(&totals[kind].ns, duration, memory_order_relaxed);
++    // Pointer identities are event values, not quantities to aggregate.
++    if (kind == STALL_VERTEX_CREATE || kind == STALL_VERTEX_UPLOAD ||
++        kind == STALL_SHADOW_ALLOC || kind == STALL_SHADOW_METADATA || kind == STALL_HEAP_ALLOC)
++        atomic_fetch_add_explicit(&totals[kind].value, value, memory_order_relaxed);
++    uint64_t maximum = atomic_load_explicit(&totals[kind].maximum, memory_order_relaxed);
++    while (maximum < duration && !atomic_compare_exchange_weak_explicit(
++        &totals[kind].maximum, &maximum, duration, memory_order_relaxed, memory_order_relaxed)) {}
++    if (duration < threshold) return;
++    if (atomic_flag_test_and_set_explicit(&event_lock, memory_order_acquire)) {
++        atomic_fetch_add(&dropped, 1); return;
++    }
++    if (count < 2048) events[count++] = (struct Event){end, atomic_load(&frame), duration,
++        value, (uint32_t)syscall(SYS_gettid), (uint32_t)kind};
++    else atomic_fetch_add(&dropped, 1);
++    atomic_flag_clear_explicit(&event_lock, memory_order_release);
++}
++
++void rt_stall_frame(void) { if (rt_stall_enabled) atomic_fetch_add(&frame, 1); }
++
++static void *trace_writer(void *unused) {
++    (void)unused;
++    struct Event local[2048];
++    unsigned tick = 0;
++    for (;;) {
++        unsigned n = 0;
++        if (!atomic_flag_test_and_set_explicit(&event_lock, memory_order_acquire)) {
++            n = count; memcpy(local, events, n * sizeof(*events)); count = 0;
++            atomic_flag_clear_explicit(&event_lock, memory_order_release);
++        }
++        for (unsigned i = 0; i < n; ++i) {
++            struct Event *e = &local[i];
++            fprintf(output, "%llu,%llu,%u,%s,%llu,%llu,%llu\n",
++                (unsigned long long)e->end, (unsigned long long)e->frame, e->tid, names[e->kind],
++                (unsigned long long)e->duration, (unsigned long long)e->value,
++                (unsigned long long)atomic_load(&dropped));
++        }
++        if ((tick++ % 10) == 0 || atomic_load(&stopping)) {
++            fflush(output);
++            char path[1200], temp[1200];
++            snprintf(path, sizeof(path), "%s/stall_totals.csv", g_save_dir);
++            snprintf(temp, sizeof(temp), "%s/stall_totals.tmp", g_save_dir);
++            FILE *f = fopen(temp, "w");
++            if (f) {
++                fputs("kind,calls,total_ns,max_ns,value\n", f);
++                for (unsigned i = 0; i < STALL_KINDS; ++i)
++                    fprintf(f, "%s,%llu,%llu,%llu,%llu\n", names[i],
++                        (unsigned long long)atomic_load(&totals[i].calls),
++                        (unsigned long long)atomic_load(&totals[i].ns),
++                        (unsigned long long)atomic_load(&totals[i].maximum),
++                        (unsigned long long)atomic_load(&totals[i].value));
++                fclose(f); rename(temp, path);
++            }
++        }
++        if (atomic_load(&stopping)) break;
++        struct timespec delay = {0, 100000000}; nanosleep(&delay, NULL);
++    }
++    return NULL;
++}
++
++static void trace_close(void) { atomic_store(&stopping, 1); pthread_join(writer, NULL); fclose(output); }
++
++void rt_stall_configure(void) {
++#ifdef __ANDROID__
++    const char *files = SDL_GetAndroidInternalStoragePath();
++    char path[1200], line[128];
++    if (files) {
++        snprintf(path, sizeof(path), "%s/stall-test.conf", files);
++        FILE *f = fopen(path, "r");
++        if (f) {
++            while (fgets(line, sizeof(line), f)) {
++                int n;
++                if (sscanf(line, "enabled=%d", &n) == 1 && (n == 0 || n == 1)) rt_stall_enabled = n;
++                if (sscanf(line, "range_uploads=%d", &n) == 1 && (n == 0 || n == 1)) rt_vertex_ranges_enabled = n;
++                if (sscanf(line, "shadow_reuse=%d", &n) == 1 && (n == 0 || n == 1)) rt_shadow_reuse_enabled = n;
++                if (sscanf(line, "threshold_us=%d", &n) == 1 && n >= 100 && n <= 1000000) threshold = (uint64_t)n * 1000;
++            }
++            fclose(f);
++        }
++    }
++    LOG("Stall controls: trace=%d ranges=%d shadow_reuse=%d", rt_stall_enabled,
++        rt_vertex_ranges_enabled, rt_shadow_reuse_enabled);
++    if (!rt_stall_enabled) return;
++    snprintf(path, sizeof(path), "%s/stall_trace.csv", g_save_dir);
++    output = fopen(path, "w");
++    if (!output) { rt_stall_enabled = 0; return; }
++    fputs("end_ns,frame,tid,kind,duration_ns,value,dropped\n", output); fflush(output);
++    if (pthread_create(&writer, NULL, trace_writer, NULL)) { fclose(output); rt_stall_enabled = 0; return; }
++    atexit(trace_close);
++#endif
++}
+--- /dev/null
++++ after/tools/tests/vertex_draw_range_test.py
+@@ -0,0 +1,121 @@
++#!/usr/bin/env python3
++"""Run the actual vertex DrawState against checked D3D mocks and reference bytes."""
++import argparse
++from pathlib import Path
++import subprocess
++ROOT=Path(__file__).resolve().parents[2]
++p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--source',type=Path,default=ROOT/'runtime/d3d9_vertex.cpp');a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
++s=a.source.read_text();body=s[s.index('namespace {'):s.index('void vertex_decl_created(')]
++# Allow the old implementation to run the same behavioral assertions.
++body=body.replace('void prepare() {','void prepare(VertexDrawRange ignored) {')
++prefix=r'''
++#include "vertex_expand.h"
++#include "vertex_ranges.h"
++#include "stall_trace.h"
++#include <algorithm>
++#include <array>
++#include <cassert>
++#include <cstdio>
++#include <cstring>
++#include <map>
++#include <memory>
++#include <mutex>
++#include <tuple>
++#include <vector>
++using DWORD=uint32_t; using HRESULT=int32_t;
++#define FAILED(x) ((x)<0)
++#define SUCCEEDED(x) ((x)>=0)
++#define LOG(...) ((void)0)
++constexpr unsigned D3DUSAGE_WRITEONLY=8, D3DPOOL_DEFAULT=0;
++constexpr DWORD D3DSTREAMSOURCE_INDEXEDDATA=0x40000000, D3DSTREAMSOURCE_INSTANCEDATA=0x80000000;
++static char g_save_dir[]="/no-such-l4d2-test-directory";
++int rt_stall_enabled=0, rt_vertex_ranges_enabled=1, rt_shadow_reuse_enabled=0;
++extern "C" void rt_stall_finish(StallKind,uint64_t,uint64_t) {}
++int rt_vertex_native_formats() {return 0;}
++struct Ref {int refs=1; unsigned AddRef(){return ++refs;} unsigned Release(){assert(refs>0);return --refs;}};
++struct IDirect3DVertexDeclaration9:Ref {};
++struct IDirect3DVertexShader9:Ref {};
++struct IDirect3DVertexBuffer9:Ref {
++ std::vector<uint8_t> data; bool fail=false; unsigned locks=0; uint64_t uploaded=0;
++ explicit IDirect3DVertexBuffer9(unsigned n=0):data(n,0xcd){}
++ HRESULT Lock(unsigned off,unsigned n,void **out,unsigned flags) {
++  assert(flags==0 && uint64_t(off)+n<=data.size());
++  if(fail){fail=false;return -1;} ++locks;uploaded+=n;*out=data.data()+off;return 0;
++ }
++ HRESULT Unlock(){return 0;}
++};
++struct IDirect3DDevice9 {
++ IDirect3DVertexDeclaration9 *decl=nullptr;
++ IDirect3DVertexShader9 *shader=nullptr,variant;
++ std::array<IDirect3DVertexBuffer9*,16> streams{};
++ std::array<unsigned,16> offsets{},strides{}; std::array<DWORD,16> freq;
++ std::vector<std::unique_ptr<IDirect3DVertexBuffer9>> created;
++ IDirect3DDevice9(){freq.fill(1);}
++ HRESULT GetVertexDeclaration(IDirect3DVertexDeclaration9 **p){*p=decl;if(decl)decl->AddRef();return 0;}
++ HRESULT GetVertexShader(IDirect3DVertexShader9 **p){*p=shader;if(shader)shader->AddRef();return 0;}
++ HRESULT GetStreamSource(unsigned s,IDirect3DVertexBuffer9 **p,unsigned *o,unsigned *stride){*p=streams[s];*o=offsets[s];*stride=strides[s];if(*p)(*p)->AddRef();return 0;}
++ HRESULT GetStreamSourceFreq(unsigned s,DWORD *f){*f=freq[s];return 0;}
++ HRESULT CreateVertexBuffer(unsigned n,unsigned,unsigned,unsigned,IDirect3DVertexBuffer9 **p,void*){created.emplace_back(new IDirect3DVertexBuffer9(n));*p=created.back().get();return 0;}
++ HRESULT SetVertexDeclaration(IDirect3DVertexDeclaration9 *p){decl=p;return 0;}
++ HRESULT SetVertexShader(IDirect3DVertexShader9 *p){shader=p;return 0;}
++ HRESULT SetStreamSource(unsigned s,IDirect3DVertexBuffer9 *p,unsigned off,unsigned stride){streams[s]=p;offsets[s]=off;strides[s]=stride;return 0;}
++};
++static bool vertex_shader_normal_variant(IDirect3DDevice9 *d,IDirect3DVertexShader9*,uint32_t,IDirect3DVertexShader9 **p){*p=&d->variant;return true;}
++static std::vector<uint8_t> storage(8*1024*1024);static uint8_t *MEM=storage.data();
++struct Mirror {uint32_t guest,bytes;uint64_t generation=0;BufferDirtyHistory history;};
++static std::map<void*,Mirror> mirrors;
++static bool buffer_guest_copy(void *p,uint32_t *g,uint32_t *n,uint64_t *v){auto &m=mirrors.at(p);*g=m.guest;*n=m.bytes;*v=m.generation;return true;}
++static bool buffer_guest_snapshot(void *p,uint64_t since,BufferDirtySnapshot *s){auto &m=mirrors.at(p);*s={};s->guest=m.guest;s->bytes=m.bytes;s->generation=m.generation;m.history.snapshot(since,*s);return true;}
++'''
++tests=r'''
++int main(){
++ constexpr unsigned count=65536,stride=32,outstride=36;
++ IDirect3DDevice9 d;IDirect3DVertexDeclaration9 original,expanded;IDirect3DVertexShader9 shader;
++ IDirect3DVertexBuffer9 source;d.decl=&original;d.shader=&shader;d.streams[0]=&source;d.strides[0]=stride;
++ mirrors.emplace(&source,Mirror{4096,count*stride});
++ for(unsigned i=0;i<count*stride;++i)MEM[4096+i]=uint8_t(i*7+3);
++ auto declaration=std::make_unique<Declaration>();declaration->expanded=&expanded;declaration->normalMask=8;
++ auto &plan=declaration->streams[0];plan.stride=outstride;plan.minimumInput=stride;plan.converted=true;
++ plan.elements={{0,2,12,12,0},{12,6,4,8,12},{16,5,4,4,20},{20,2,12,12,24}};
++ auto fields=plan.elements;declarations.emplace_back(&original,std::move(declaration));
++ auto verify=[&](unsigned first,unsigned n){
++  DrawState state(&d);state.prepare(vertex_draw_range(first,n));assert(state.applied);
++  assert(d.decl==&expanded && d.shader==&d.variant && d.offsets[0]==0 && d.strides[0]==outstride);
++  std::vector<uint8_t> expected(n*outstride);
++  vertex_expand_bytes(expected.data(),MEM+4096+first*stride,n,stride,outstride,fields.data(),fields.size());
++  assert(memcmp(d.streams[0]->data.data()+first*outstride,expected.data(),expected.size())==0);
++ };
++ verify(3,5);assert(d.decl==&original && d.shader==&shader && d.streams[0]==&source);
++ assert(d.created.size()==1 && d.created.back()->data.size()<=64*outstride);
++ assert(d.created.back()->uploaded<=64*outstride); // old full-tail implementation fails here
++ uint64_t uploads=d.created.back()->uploaded;verify(3,5);assert(d.created.back()->uploaded==uploads);
++ auto write=[&](unsigned vertex,uint8_t byte,bool discard=false){auto &m=mirrors.at(&source);MEM[m.guest+vertex*stride+12]=byte;++m.generation;m.history.record(m.generation,vertex*stride+12,1,m.bytes,discard);};
++ write(20000,33);verify(3,5);assert(d.created.back()->uploaded==uploads);
++ write(4,0x80);verify(3,5);assert(d.created.back()->uploaded==uploads+64*outstride);
++ verify(1000,6);assert(d.created.back()->data.size()==1024*outstride && d.created.back()->uploaded==64*outstride);
++ verify(3,5);assert(d.created.back()->uploaded==128*outstride);
++ for(unsigned i=0;i<40;++i)write(20000+i,uint8_t(i));
++ uploads=d.created.back()->uploaded;verify(3,5);assert(d.created.back()->uploaded==uploads+64*outstride);
++ write(4,17,true);uploads=d.created.back()->uploaded;verify(3,5);assert(d.created.back()->uploaded==uploads+64*outstride);
++ // Failed locks leave the cache invalid; retry uploads correct bytes.
++ write(4,21);d.created.back()->fail=true;
++ {DrawState state(&d);state.prepare(vertex_draw_range(3,5));assert(!state.applied);}
++ verify(3,5);
++ // Instance stream ranges use instance count/divisor, not the mesh's vertex index.
++ auto &inst=declarations[0].second->streams[1];inst=declarations[0].second->streams[0];
++ IDirect3DVertexBuffer9 instances;d.streams[1]=&instances;d.strides[1]=stride;d.offsets[1]=7;
++ mirrors.emplace(&instances,Mirror{3*1024*1024,7+4*stride});
++ d.freq[0]=D3DSTREAMSOURCE_INDEXEDDATA|4;d.freq[1]=D3DSTREAMSOURCE_INSTANCEDATA|2;
++ verify(1000,6);assert(d.created.back()->data.size()==4*outstride);
++ // Primitive and signed-base bounds do not wrap into huge allocations.
++ assert(vertex_primitive_count(4,10)==30 && vertex_primitive_count(5,10)==12);
++ assert(vertex_primitive_count(2,UINT32_MAX)==uint64_t(UINT32_MAX)*2);
++ assert(vertex_draw_range(int64_t(-100)+100,3).valid);
++ assert(!vertex_draw_range(-1,3).valid && !vertex_draw_range(UINT32_MAX,1).valid);
++ buffers.clear();declarations.clear();
++ puts("DrawState: bounded/cached/dirty/discard/history-overflow uploads, growth, retry, instance streams, restoration and numeric bounds passed");
++}
++'''
++cpp=a.output/'draw-range-test.cpp';cpp.write_text(prefix+body+tests);exe=a.output/'draw-range-test'
++subprocess.run(['clang++','-std=c++17','-O1','-g','-pthread','-fsanitize=address,undefined','-I',str(ROOT/'runtime'),str(cpp),'-o',str(exe)],check=True)
++subprocess.run([str(exe.resolve())],check=True,timeout=20)
+--- /dev/null
++++ after/tools/tests/stall_trace_test.c
+@@ -0,0 +1,54 @@
++/* Exercise the actual bounded trace queue/writer with concurrent producers. */
++#include "../../runtime/stall_trace.c"
++#include <assert.h>
++#include <sys/stat.h>
++
++char g_save_dir[1024];
++static void *produce(void *unused) {
++    (void)unused;
++    for (unsigned i = 0; i < 10000; ++i) {
++        uint64_t now = rt_stall_begin();
++        assert(now);
++        rt_stall_finish(STALL_SHADOW_METADATA, now - 1000000, 1);
++        rt_stall_frame();
++    }
++    return NULL;
++}
++
++int main(int argc, char **argv) {
++    assert(argc == 2);
++    assert(rt_stall_begin() == 0); /* normal launches do not read the clock */
++    snprintf(g_save_dir, sizeof(g_save_dir), "%s", argv[1]);
++    assert(mkdir(g_save_dir, 0700) == 0);
++    char path[1200];
++    snprintf(path, sizeof(path), "%s/events.csv", g_save_dir);
++    output = fopen(path, "w");
++    assert(output);
++    threshold = 100000;
++    rt_stall_enabled = 1;
++    assert(pthread_create(&writer, NULL, trace_writer, NULL) == 0);
++    pthread_t producers[4];
++    for (unsigned i = 0; i < 4; ++i)
++        assert(pthread_create(&producers[i], NULL, produce, NULL) == 0);
++    for (unsigned i = 0; i < 4; ++i) assert(pthread_join(producers[i], NULL) == 0);
++    trace_close();
++    assert(atomic_load(&totals[STALL_SHADOW_METADATA].calls) == 40000);
++    assert(atomic_load(&totals[STALL_SHADOW_METADATA].value) == 40000);
++    assert(atomic_load(&frame) == 40000);
++    FILE *events_file = fopen(path, "r");
++    assert(events_file);
++    unsigned recorded = 0;
++    char line[512];
++    while (fgets(line, sizeof(line), events_file)) ++recorded;
++    fclose(events_file);
++    assert(recorded + atomic_load(&dropped) == 40000);
++    snprintf(path, sizeof(path), "%s/stall_totals.csv", g_save_dir);
++    FILE *totals_file = fopen(path, "r");
++    assert(totals_file);
++    int found = 0;
++    while (fgets(line, sizeof(line), totals_file))
++        found |= strstr(line, "shadow_metadata_alloc,40000,") != NULL;
++    fclose(totals_file);
++    assert(found);
++    printf("Stall trace: 40000 concurrent events accounted for (%u written); totals and shutdown passed\n", recorded);
++}

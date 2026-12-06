@@ -1,0 +1,709 @@
+--- before/PROJECT_HANDOFF.md
++++ PROJECT_HANDOFF.md
+@@ -4,7 +4,70 @@
+ this checkout. Read it with the current files; it is a dated snapshot, not proof
+ that a later contributor or device has not changed state.
+ 
+-## Current checkpoint — CPU/model, file/path and allocation v150, December 3
++## Current checkpoint — directory-cache OOM fix and profiling v151, December 3
++
++The owner authorized the follow-up findings. [CACHE_OOM_PROFILE.md](docs/CACHE_OOM_PROFILE.md)
++owns implementation, test protocol, measurements and limits. **The confirmed
++allocation-failure crash is fixed; real multi-second CPU pauses remain.** All
++changes target supported ARM64 Android devices including Mali/system Vulkan,
++without phone/GPU gates. Single-phone testing is a limit, not the support scope.
++Items11–15/native Vulkan/experimental UI remain paused; legacy async stays off.
++
++Installed/stopped/restored **v151 / 0.151.0-cache-oom-profile**,
++`com.xhyn.adobo.launcher`. Signed APK:
++`artifacts/cache-oom-profile-2026-12-03/Adobo-v151-cache-oom-profile-arm64.apk`.
++SHA256 `b03f1468a011e683000b31640e2ec2815d90d6b484cdea12809dcb73a243b674`;
++main BuildID `e11703ac93a1b1acc0695c9824c3132319769963`. Build/signing/CRC/ZIP
++alignment pass; all13 DSOs retain >=16KiB LOAD alignment. Only main differs from
++v150; DXVK-GPLALL2.6.9-1/SDL3/DD/proxy and production pacing are unchanged.
++Matching compressed v151 debug ELF retained; no dependency/SDL Java regeneration
++ran. Preserve all shared HUD/input/LAN and tracked/untracked work.
++
++Directory-name cache growth now checks temporary allocation and size arithmetic,
++never publishes partial listings, and falls back to the already-open stream
++without a names cache after releasing the cache mutex. Empty listings need no
++calloc and remain invalidatable. Actual all9 growth failures, persistent ENOMEM,
++hit/miss aliases, recovery and empty invalidation pass host ASan/UBSan and physical
++ARM64. Existing600k normal/180k allocator/filesystem, path generations, bridge/
++upload and40k-event trace regressions pass. Original normal callee, guarded
++helper, global SIMD tool and earlier CPU optimizations remain unchanged.
++
++Private stall-test.conf now supports frame_only1 (presentation intervals only,
++no per-call clocks/counters/proxy callbacks) and model_detail1 (old fine vertex
++measurements). Both default0; enabled remains0 normally. No experimental UI was
++added. Six serial scripted first-map captures preserve full/light/frame-only and
++sampling-off data. Longest late intervals: full2794ms; light2793ms; frame-only
++sampled2527/1985ms; **sampling-off frame-only2707/2726ms**. There is still a real
++pause. Variation prevents overall FPS/whole-pause gain or exact profiler-cost
++claims. These are resource/intro loads, not warmed combat.
++
++Bounded-symbol analysis with the actual phone libc identifies separate client
++field/symbol-processing stacks (f_30703F0/f_31EB320), broader model/datacache
++preparation (f_2169CD0/f_2168890 family) and pread64/openat/stat wrappers. The
++field/symbol label is a source inference, not a recovered class name. Next work:
++measure repeated outer client setup and model/resource creation before choosing
++a bounded semantic-preserving optimization. Do not treat read-wrapper samples
++alone as blocked-I/O time or add unbounded caches. Preserve sample overruns and
++trace drops. Trained-unit changes require valid PGO handling; do not bypass checks.
++
++Stock/DD direct startup/demo/map, menu video, liveSGSR/FSR/CAS/Off and6-second
++Home/resume with the same PID pass. Map30 CVars/12 DXVK options match; menu26
++match/four deferred; GPL0 stock/GPL1 DD. Both drivers' screenshots inspected.
++Stock frame-only menu additionally records160 frame events and zero per-call
++or work-summary rows. Bounded Adreno750 only; physical Mali/16KiB-page/full-game/
++sustained-combat acceptance still missing. **All21 restoration checks pass**:
++original preferences/config/driver marker/logging/four private files restored,
++one owned cache+CFG+demo removed, production caches retained. Exact72-off add-on
++list and installed SHA match; game stopped. Unbaselined diagnostics retained.
++Recheck current phone/source before further experiments.
++
++Keep `artifacts/hitch-startup-fix-2026-12-03/training-revalidated/manifest.json`,
++SHA256 `eef209eab5dd7ac0b51467fa42f07794748bce16f0b149714fdac06afd95426f`, and
++`--native-vulkan-probe`. Original profile/order bytes unchanged. Evidence, helpers,
++matching symbols, review/source snapshots, package and restoration records are
++under `artifacts/cache-oom-profile-2026-12-03/`. Pause before the next batch.
++
++## Previous checkpoint — CPU/model, file/path and allocation v150, December 3
+ 
+ The owner continued findings 1–3 before performance items 11–15.
+ [CPU_IO_ALLOC.md](docs/CPU_IO_ALLOC.md) owns changes, measurements, tests and
+@@ -65,7 +128,9 @@
+ validation. Next work requires fresh attribution of the remaining pause, ideally
+ with reduced/off diagnostics. Do not start11–15 without continuation.
+ 
+-## Follow-up audit and standing device coverage — December 3
++## Previous follow-up audit and standing device coverage — December 3
++
++The allocation-failure finding below is historical; v151 above owns its retained fix.
+ 
+ The owner reiterated: all project fixes target **all supported ARM64 Android
+ phones, including Mali/system Vulkan**, not only the connected Adreno750.
+--- before/android/app/build.gradle
++++ android/app/build.gradle
+@@ -13,8 +13,8 @@
+         applicationId "com.xhyn.adobo.launcher"
+         minSdk 31 // Android 12+ required
+         targetSdk 34
+-        versionCode 150
+-        versionName "0.150.0-cpu-io-alloc"
++        versionCode 151
++        versionName "0.151.0-cache-oom-profile"
+ 
+         ndk {
+             abiFilters 'arm64-v8a'
+--- before/docs/BUILD_GUIDE.md
++++ docs/BUILD_GUIDE.md
+@@ -2,19 +2,20 @@
+ 
+ ## Current verified build — December 3
+ 
+-[CPU/model, path and allocation follow-up](CPU_IO_ALLOC.md) records installed,
+-stopped and restored **v150 / 0.150.0-cpu-io-alloc**. Host/ARM64 correctness,
+-stock/DD startup/menu/live-filter/resume/settings and restoration checks pass.
+-VA scanning and path costs fall, but the roughly 3.1-second late first-map pause
+-remains; no reliable FPS or whole-pause gain is claimed. Use the source-revalidated
+-PGO manifest; original profile/order bytes are retained:
++[Directory-cache OOM/profile follow-up](CACHE_OOM_PROFILE.md) records installed,
++stopped and restored **v151 / 0.151.0-cache-oom-profile**. The allocation-failure
++fallback passes host/ARM64; stock/DD startup/menu/filter/resume/settings and
++restoration checks pass. Lower-overhead profiling still records multi-second
++CPU pauses, including 2.7 seconds with sampling off. No reliable FPS or whole-pause
++gain is claimed. Use the source-revalidated PGO manifest; original profile/order
++bytes are retained:
+ 
+ ```bash
+ python3 tools/build_android.py \
+   --cpu-profile artifacts/hitch-startup-fix-2026-12-03/training-revalidated/manifest.json \
+   --native-vulkan-probe \
+-  --output artifacts/cpu-io-alloc-2026-12-03/Adobo-v150-cpu-io-alloc-arm64.apk \
+-  --log-dir artifacts/cpu-io-alloc-2026-12-03/build-v150
++  --output artifacts/cache-oom-profile-2026-12-03/Adobo-v151-cache-oom-profile-arm64.apk \
++  --log-dir artifacts/cache-oom-profile-2026-12-03/build-v151
+ ```
+ 
+ The original November 26 manifest now correctly rejects the changed client17
+--- /dev/null
++++ docs/CACHE_OOM_PROFILE.md
+@@ -0,0 +1,159 @@
++# Directory-cache OOM fix and lower-overhead profiling — December 3
++
++The owner authorized fixing the [follow-up findings](../artifacts/cpu-followup-audit-2026-12-03/README.md)
++before performance items 11–15. All changes target supported ARM64 Android
++devices, including Mali/system Vulkan. No phone model or GPU restriction was
++introduced. Physical testing uses one Adreno 750; that limits acceptance, not
++the intended support scope. Native Vulkan implementation/UI experiments and
++items 11–15 remain paused. All actual 72 add-ons remain disabled; LAN is deferred.
++
++Evidence: [cache-oom-profile artifact](../artifacts/cache-oom-profile-2026-12-03/).
++Previous accepted checkpoint: [v150](CPU_IO_ALLOC.md).
++
++## Allocation-failure fix
++
++The old directory-list cache assigned unchecked `realloc` directly to its live
++pointer, then called `memcpy`. A host sanitizer allocation-failure injection
++reproduced a NULL-write crash. This pre-existing path was not an observed phone
++crash, and fixing it is not evidence of a gameplay FPS gain.
++
++`runtime/shims/kernel32.c` now checks size arithmetic and the temporary growth
++allocation before publishing it. On failure it frees the partial listing,
++leaves the cache key invalid, releases the cache mutex, rewinds the already-open
++directory and scans for the first case-insensitive match. That fallback does
++not allocate a directory-name cache. A cache failure no longer becomes a missing
++asset merely because that allocation failed. Later lookups can rebuild normally.
++Empty listings need no `calloc`; the directory key marks validity and global
++invalidation also clears empty entries. Existing path/missing-parent generation
++checks, mutable-file bypass and successful-hit behavior remain.
++
++[Actual-body OOM regression](../tools/tests/directory_cache_oom_test.py) with its
++[fixture](../tools/tests/fixtures/directory_cache_oom_main.c) passes host
++ASan/UBSan and physical ARM64. It injects failure at **all nine growth points**,
++persistent ENOMEM, successful/missing case aliases, recovery and empty-list
++invalidation. It also checks that the cache mutex is unlocked after fallback.
++The prior 600,000 full-state normal and 180,000 allocator cases plus actual
++filesystem regression pass again on host and ARM64. Path alias/generation,
++bridge-buffer and vertex-upload host regressions pass after updating their
++diagnostic-variable stubs. Successful fixtures and owned device binaries remove
++themselves; no general temporary-file cleanup ran.
++
++## Diagnostic changes
++
++Private `files/stall-test.conf` now accepts two switches, both defaulting to 0:
++
++- `model_detail=1` explicitly enables the old per-vertex/model-normal timings.
++  Ordinary tracing now omits those millions of clock/atomic operations.
++- `frame_only=1` records presentation intervals while suppressing per-call clock
++  reads, counters, work-summary snapshots and Vulkan-proxy trace callbacks on
++  both custom and system driver setup paths. It leaves the CPU sampler separate.
++
++`enabled=0` remains the normal default. These are private test controls, not new
++launcher settings or automatically enabled experiments. The normal-packing
++algorithm, original exceptional-state fallback, compiler profile, DXVK-GPLALL
++2.6.9-1, SDL3, DD-Turnip and production pacing remain unchanged.
++
++The actual stall-writer ASan/UBSan regression accounts for 40,000 concurrent
++events plus frame/pipeline records. It verifies that frame-only mode skips
++per-call work while still retaining frame intervals. Frame-only device captures
++contain only `frame_interval` events and a header-only work-summary file.
++
++## What the new measurements establish
++
++Six serial DD-Turnip captures use the same scripted `c1m1_hotel` first-map load
++on Vivo V2425A/Adreno 750. The table selects the two largest intervals after
++frame 500, excluding initial menu/startup. This covers map resource preparation
++and intro work, not warmed combat. Sampling-off runs cannot prove identical
++per-call workloads; the full/light runs do retain identical 1.208M-vertex or
++asset-read workload identifiers where measured.
++
++| Private trace mode | CPU sampling | Largest late interval | Second largest |
++| --- | ---: | ---: | ---: |
++| Full, model detail on | 250 Hz | 2,794.06 ms | 2,252.77 ms |
++| Frame only | 250 Hz | 2,526.54 ms | 2,398.74 ms |
++| Light, model detail off | 250 Hz | 2,792.64 ms | 2,179.96 ms |
++| Frame only | Off | 2,707.14 ms | 2,343.63 ms |
++| Frame only, repeat | 250 Hz | 1,985.34 ms | 1,881.77 ms |
++| Frame only, repeat | Off | 2,726.23 ms | 2,432.48 ms |
++
++**The real pause persists with fine timing and CPU sampling disabled.** Diagnostic
++overhead matters, but it does not explain the entire freeze. The faster sampled
++repeat and overlapping full/light results show substantial uncontrolled
++variation. Do not report an overall FPS/whole-pause improvement or subtract these
++runs to assign an exact profiler cost. Battery temperatures were approximately
++32.2–32.9 C; clocks, scheduling and I/O cache state were not controlled.
++ARM64 contract tests also overlapped the first full capture's early startup;
++retain that capture as diagnostic evidence, not a controlled timing baseline.
++
++The frame-only sampled 2,526.54 ms interval has 615 samples/six overruns and a
++4.58 ms Present span. Its repeat has 483 samples/seven overruns in 1,985.34 ms,
++with 3.28 ms in Present. CPU-time sampling and the small Present spans support
++main-thread work as the priority in these captures; this does not exclude GPU
++bottlenecks in other scenes. Detailed/light traces report four/one cumulative
++event drops, respectively; frame-only traces report zero. The selected intervals
++are retained, and raw drop/overrun counts remain available.
++
++Bounded symbol-range analysis uses matching v151 symbols and the phone's actual
++Bionic libc, including its retained local symbol table. It does not guess across
++symbol gaps. Three next targets stand out:
++
++1. **Client field/symbol processing.** In the separate 2,398.74 ms interval,
++   `f_30703F0` appears in 286/590 sampled stacks and the recursive `f_31EB320`
++   in 252/590; the repeat retains the same family. Native symbol comparison and
++   its tree/caller setup remain visible. The field/symbol description is an
++   inference from the current lifted code, not a recovered original class name.
++2. **Broader model/resource preparation.** `f_2169560`/`f_2169950`/
++   `f_2169B00`/`f_2169CD0`, `f_2168890` and datacache callers remain visible
++   without per-vertex timing. Optimizing normal packing alone does not address
++   this full chain.
++3. **Synchronous file operations.** `pread64`, `__openat` and `fstatat64` resolve
++   among the remaining leaf locations. The light trace still reads the same
++   317,946,502 bulk archive bytes in 2,174 calls in the selected resource burst.
++   Sample counts alone do not quantify blocked I/O time or justify a large cache.
++
++Next work should measure repeated client field/symbol setup and model/resource
++creation at their outer calls, then choose a bounded semantic-preserving change.
++Preserve mutable data, callbacks and cross-device memory limits; do not raise
++thread counts or add unbounded prefetch/cache storage from these samples alone.
++[Analysis and limits](../artifacts/cache-oom-profile-2026-12-03/mode-analysis.json),
++[readable results](../artifacts/cache-oom-profile-2026-12-03/mode-analysis.log).
++
++## Build and current acceptance
++
++Signed **v151 / 0.151.0-cache-oom-profile**, `com.xhyn.adobo.launcher`:
++[Adobo-v151-cache-oom-profile-arm64.apk](../artifacts/cache-oom-profile-2026-12-03/Adobo-v151-cache-oom-profile-arm64.apk).
++SHA256 `b03f1468a011e683000b31640e2ec2815d90d6b484cdea12809dcb73a243b674`;
++main BuildID `e11703ac93a1b1acc0695c9824c3132319769963`.
++Build/signature/ZIP alignment/CRC pass. All 13 DSOs retain at least 16 KiB LOAD
++alignment; only `libmain.so` changes from v150. Matching compressed debug ELF
++is retained. No dependency/driver/SDL Java rebuild ran.
++
++Stock Vulkan and DD-Turnip both pass direct startup demo/map, visible menu video,
++live SGSR/FSR/CAS/Off, six-second Home/resume with the same game PID, all 30 map
++CVars and 12 DXVK options. Menu settings match 26/four deferred; GPL is 0 on stock
++and 1 on DD. CPU/stall diagnostics were off for these essential checks. Both
++drivers' map/menu screenshots were inspected. Frame-only behavior also passes
++a separate stock-menu check with 160 frame events and zero per-call events or
++work-summary rows. This is bounded single-phone smoke acceptance.
++
++All **21 restoration checks pass**. Original preferences, game configs, driver
++marker, logging properties and four private diagnostic files are restored to
++their recorded states. One owned cache tag, CFG and demo are removed; production
++caches remain. Exact 72-off addonlist and installed v151 SHA match; the game is
++stopped. Unbaselined diagnostic output remains. [Essential results](../artifacts/cache-oom-profile-2026-12-03/essential-v151.json),
++[restoration](../artifacts/cache-oom-profile-2026-12-03/device-final/restoration.json).
++
++```bash
++python3 tools/build_android.py \
++  --cpu-profile artifacts/hitch-startup-fix-2026-12-03/training-revalidated/manifest.json \
++  --native-vulkan-probe \
++  --output artifacts/cache-oom-profile-2026-12-03/Adobo-v151-cache-oom-profile-arm64.apk \
++  --log-dir artifacts/cache-oom-profile-2026-12-03/build-v151
++```
++
++Manifest SHA256 remains
++`eef209eab5dd7ac0b51467fa42f07794748bce16f0b149714fdac06afd95426f`.
++Keep original profile/order bytes and the native-development probe flag. No
++renderer/SDL Java/driver rebuild or source regeneration is needed. Use a new
++package identity for a later source change. No physical Mali, 16 KiB-page,
++full-game or sustained-combat acceptance is claimed.
+--- before/docs/STABILITY_STATUS.md
++++ docs/STABILITY_STATUS.md
+@@ -9,7 +9,27 @@
+ isygold source audit is complete; experimental settings UI remains deferred.
+ Read that handoff before implementation or replacing the current build.
+ 
+-## CPU/model, path and allocation: v150 verified, stalls open — December 3
++## Directory cache OOM/profile: v151 verified, stalls open — December 3
++
++[CACHE_OOM_PROFILE.md](CACHE_OOM_PROFILE.md) records installed/stopped/restored
++**v151**. A pre-existing unchecked directory-cache realloc NULL-write now falls
++back to an uncached stream scan. All nine injected growth failures, persistent
++ENOMEM, aliases/misses, recovery and empty-list invalidation pass host ASan/UBSan
++and physical ARM64. Existing CPU/path/bridge/upload and frame-only regressions pass.
++Changes target all supported devices including Mali; no model/GPU gate was added.
++
++Private frame-only/model-detail controls reduce measurement overhead; both remain
++off in normal play. Six diagnostic-mode captures show a real pause persists:
++2,707/2,726 ms with frame-only tracing and CPU sampling off. Sampled stacks expose
++separate client field/symbol and model/resource work plus read/open/stat wrappers.
++Uncontrolled variation prevents claiming an overall FPS or whole-pause gain.
++
++Stock/DD startup/map/menu video/live filters/Home-resume/settings and stock
++frame-only behavior pass on Adreno750. All 21 restoration checks pass, exact
++72-off addonlist/installed SHA match, game stopped. Physical Mali/16KiB-page,
++full-game and sustained-combat acceptance remain missing. **11–15 remain paused.**
++
++## Previous CPU/model, path and allocation: v150 verified, stalls open — December 3
+ 
+ [CPU_IO_ALLOC.md](CPU_IO_ALLOC.md) records installed/stopped/restored **v150**.
+ Guarded normal packing, sorted virtual-region search and bounded missing-parent
+--- before/gen/studiorender_19.c
++++ gen/studiorender_19.c
+@@ -9362,7 +9362,7 @@
+ }
+ 
+ void f_2168890(CPU *c) {
+-    uint64_t model_begin=rt_stall_begin();
++    uint64_t model_begin=rt_stall_model_detail ? rt_stall_begin() : 0;
+     uint32_t eax = c->r[0], ecx = c->r[1], edx = c->r[2], ebx = c->r[3], esp = c->r[4], ebp = c->r[5], esi = c->r[6], edi = c->r[7];
+     Flags f = {0};
+     uint32_t jt_ = 0;
+@@ -9415,7 +9415,7 @@
+     MF32((uint32_t)(esp + 0x4u)) = (float)ST(0); fpop(c);
+     fpush(c, (double)MF32((uint32_t)(edi + 0x1Cu)));
+     MF32((uint32_t)(esp)) = (float)ST(0); fpop(c);
+-    esp -= 4; M32(esp) = 0x2168923u; { uint64_t normal_begin=rt_stall_begin(); SPILL(); if (!native_normal_pack_try(c)) f_2109A70(c); RELOAD(); if(normal_begin) rt_stall_finish(STALL_MODEL_NORMAL,normal_begin,1); }
++    esp -= 4; M32(esp) = 0x2168923u; { uint64_t normal_begin=rt_stall_model_detail ? rt_stall_begin() : 0; SPILL(); if (!native_normal_pack_try(c)) f_2109A70(c); RELOAD(); if(normal_begin) rt_stall_finish(STALL_MODEL_NORMAL,normal_begin,1); }
+     fpush(c, (double)MF32((uint32_t)(edi + 0x28u)));
+     { Xmm s_ = c->xmm[1]; c->xmm[1].q[0] ^= s_.q[0]; c->xmm[1].q[1] ^= s_.q[1]; }
+     c->xmm[2].u[0] = M32((uint32_t)(0x217E20Cu)); c->xmm[2].u[1] = c->xmm[2].u[2] = c->xmm[2].u[3] = 0;
+--- before/runtime/shims/kernel32.c
++++ runtime/shims/kernel32.c
+@@ -782,7 +782,7 @@
+      * a concurrent lookup cannot publish a stale negative under the new epoch. */
+     pthread_mutex_lock(&g_dircache_mu);
+     for (int i=0;i<DIRCACHE_SLOTS;++i)
+-        if (g_dircache[i].names && (!dir || !dir[0] || !strcmp(g_dircache[i].dir,dir)))
++        if (g_dircache[i].dir[0] && (!dir || !dir[0] || !strcmp(g_dircache[i].dir,dir)))
+             g_dircache[i].dir[0]=0;
+     pthread_mutex_unlock(&g_dircache_mu);
+     pthread_mutex_lock(&g_pathcache_mu);
+@@ -804,7 +804,7 @@
+     pthread_mutex_lock(&g_dircache_mu);
+     DirCache *dc = NULL;
+     for (int i = 0; i < DIRCACHE_SLOTS; i++)
+-        if (g_dircache[i].names && !strcmp(g_dircache[i].dir, dir) &&
++        if (g_dircache[i].dir[0] && !strcmp(g_dircache[i].dir, dir) &&
+             g_dircache[i].mtime == st.st_mtim.tv_sec && g_dircache[i].mtime_ns == st.st_mtim.tv_nsec) {
+             dc = &g_dircache[i];
+             break;
+@@ -818,17 +818,45 @@
+         }
+         dc = &g_dircache[g_dircache_next++ & (DIRCACHE_SLOTS - 1)];
+         free(dc->names);
+-        dc->names = NULL; dc->len = 0;
++        dc->names = NULL; dc->len = 0; dc->dir[0] = 0;
+         size_t cap = 0;
++        int cache_failed = 0;
+         struct dirent *de;
+         while ((de = readdir(d))) {
+             size_t l = strlen(de->d_name) + 1;
+-            if (dc->len + l > cap) { cap = (cap + l) * 2; dc->names = realloc(dc->names, cap); }
++            if (l > SIZE_MAX - dc->len) { cache_failed = 1; break; }
++            size_t needed = dc->len + l;
++            if (needed > cap) {
++                size_t next_cap = needed <= SIZE_MAX / 2 ? needed * 2 : needed;
++                char *names = realloc(dc->names, next_cap);
++                if (!names) { cache_failed = 1; break; }
++                dc->names = names; cap = next_cap;
++            }
+             memcpy(dc->names + dc->len, de->d_name, l);
+             dc->len += l;
+         }
++        if (cache_failed) {
++            /* The cache is optional. Never publish a partial listing or turn
++             * allocation failure into a missing asset. Reuse the open stream
++             * without a names allocation, preserving first-match order. */
++            free(dc->names); dc->names = NULL; dc->len = 0;
++            pthread_mutex_unlock(&g_dircache_mu);
++            rewinddir(d);
++            int hit = 0;
++            while ((de = readdir(d))) {
++                if (lookup_begin) ++comparisons;
++                if (!strcasecmp(de->d_name, comp)) {
++                    snprintf(comp, compsz, "%s", de->d_name);
++                    hit = 1; break;
++                }
++            }
++            closedir(d);
++            if (lookup_begin) rt_stall_finish(STALL_DIR_LOOKUP,lookup_begin,comparisons);
++            return hit;
++        }
+         closedir(d);
+-        if (!dc->names) dc->names = calloc(1, 1);
++        /* An empty listing needs no allocation; the directory key marks it
++         * valid and global invalidation clears it just like a nonempty one. */
+         snprintf(dc->dir, sizeof dc->dir, "%s", dir);
+         dc->mtime = st.st_mtim.tv_sec; dc->mtime_ns = st.st_mtim.tv_nsec;
+     }
+--- before/runtime/stall_trace.c
++++ runtime/stall_trace.c
+@@ -10,6 +10,7 @@
+ #endif
+ 
+ int rt_stall_enabled;
++int rt_stall_frame_only, rt_stall_model_detail;
+ int rt_vertex_ranges_enabled = 1;
+ int rt_shadow_reuse_enabled = 1;
+ static const char *names[STALL_KINDS] = {"shadow_mutex", "vertex_mutex", "buffer_lock",
+@@ -74,10 +75,10 @@
+ }
+ 
+ void rt_stall_finish(enum StallKind kind, uint64_t begin, uint64_t value) {
+-    if (rt_stall_enabled) record(kind, begin, rt_stall_begin(), value, 0);
++    if (rt_stall_enabled && !rt_stall_frame_only) record(kind, begin, rt_stall_begin(), value, 0);
+ }
+ void rt_stall_count(enum StallKind kind, uint64_t value) {
+-    if (!rt_stall_enabled || (unsigned)kind >= STALL_KINDS) return;
++    if (!rt_stall_enabled || rt_stall_frame_only || (unsigned)kind >= STALL_KINDS) return;
+     atomic_fetch_add_explicit(&totals[kind].calls, 1, memory_order_relaxed);
+     atomic_fetch_add_explicit(&totals[kind].value, value, memory_order_relaxed);
+     work_add(kind, 0, value);
+@@ -85,6 +86,7 @@
+ void rt_stall_frame_span(uint64_t begin, uint64_t end, uint64_t present_ns) {
+     if (!rt_stall_enabled || !begin) return;
+     record(STALL_FRAME_INTERVAL, begin, end, present_ns, 1);
++    if (rt_stall_frame_only) return;
+     /* Only the presenting thread's work is attached to its interval. Worker
+      * counters never masquerade as time blocking this thread. Nested kinds
+      * (model_vertex/model_normal) must not be summed as independent time. */
+@@ -101,7 +103,7 @@
+ void rt_stall_vulkan(int kind, uint64_t begin, uint64_t end, uint64_t value) {
+     static const enum StallKind kinds[] = {STALL_VK_SHADER, STALL_VK_GRAPHICS_PIPELINE,
+         STALL_VK_COMPUTE_PIPELINE, STALL_VK_SUBMIT, STALL_VK_FENCE};
+-    if (rt_stall_enabled && (unsigned)kind < sizeof(kinds)/sizeof(*kinds))
++    if (rt_stall_enabled && !rt_stall_frame_only && (unsigned)kind < sizeof(kinds)/sizeof(*kinds))
+         record(kinds[kind], begin, end, value, 0);
+ }
+ 
+@@ -176,6 +178,8 @@
+             while (fgets(line, sizeof(line), f)) {
+                 int n;
+                 if (sscanf(line, "enabled=%d", &n) == 1 && (n == 0 || n == 1)) rt_stall_enabled = n;
++                if (sscanf(line, "frame_only=%d", &n) == 1 && (n == 0 || n == 1)) rt_stall_frame_only = n;
++                if (sscanf(line, "model_detail=%d", &n) == 1 && (n == 0 || n == 1)) rt_stall_model_detail = n;
+                 if (sscanf(line, "range_uploads=%d", &n) == 1 && (n == 0 || n == 1)) rt_vertex_ranges_enabled = n;
+                 if (sscanf(line, "shadow_reuse=%d", &n) == 1 && (n == 0 || n == 1)) rt_shadow_reuse_enabled = n;
+                 if (sscanf(line, "threshold_us=%d", &n) == 1 && n >= 100 && n <= 1000000) threshold = (uint64_t)n * 1000;
+@@ -183,8 +187,8 @@
+             fclose(f);
+         }
+     }
+-    LOG("Stall controls: trace=%d ranges=%d shadow_reuse=%d", rt_stall_enabled,
+-        rt_vertex_ranges_enabled, rt_shadow_reuse_enabled);
++    LOG("Stall controls: trace=%d ranges=%d shadow_reuse=%d frame_only=%d model_detail=%d", rt_stall_enabled,
++        rt_vertex_ranges_enabled, rt_shadow_reuse_enabled, rt_stall_frame_only, rt_stall_model_detail);
+     if (!rt_stall_enabled) return;
+     snprintf(path, sizeof(path), "%s/stall_trace.csv", g_save_dir);
+     output = fopen(path, "w");
+--- before/runtime/stall_trace.h
++++ runtime/stall_trace.h
+@@ -21,6 +21,7 @@
+     STALL_VA_FAIL, STALL_KINDS
+ };
+ extern int rt_stall_enabled, rt_vertex_ranges_enabled, rt_shadow_reuse_enabled;
++extern int rt_stall_frame_only, rt_stall_model_detail;
+ void rt_stall_configure(void);
+ void rt_stall_frame(void);
+ void rt_stall_frame_span(uint64_t begin, uint64_t end, uint64_t present_ns);
+@@ -29,7 +30,7 @@
+ /* Diagnostic counts without a clock read or per-call event. */
+ void rt_stall_count(enum StallKind kind, uint64_t value);
+ static inline uint64_t rt_stall_begin(void) {
+-    if (!rt_stall_enabled) return 0;
++    if (!rt_stall_enabled || rt_stall_frame_only) return 0;
+     struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts);
+     return (uint64_t)ts.tv_sec * 1000000000ull + ts.tv_nsec;
+ }
+--- before/runtime/turnip_env.c
++++ runtime/turnip_env.c
+@@ -126,7 +126,7 @@
+     }
+     set_proc(proc);
+     void (*set_trace)(L4D2VkTraceCallback) = dlsym(proxy_loader, "l4d2_vulkan_set_trace_callback");
+-    if (set_trace) set_trace(rt_stall_enabled ? rt_stall_vulkan : NULL);
++    if (set_trace) set_trace(rt_stall_enabled && !rt_stall_frame_only ? rt_stall_vulkan : NULL);
+     /* SDL3 caches its environment; setting the C environment alone after JNI initialization
+      * does not update SDL hints. */
+     if (!SDL_SetHintWithPriority(SDL_HINT_VULKAN_LIBRARY, proxy, SDL_HINT_OVERRIDE)) {
+@@ -153,7 +153,7 @@
+     if (!set_proc) return;
+     set_proc(proc);
+     void (*set_trace)(L4D2VkTraceCallback) = dlsym(proxy_loader, "l4d2_vulkan_set_trace_callback");
+-    if (set_trace) set_trace(rt_stall_enabled ? rt_stall_vulkan : NULL);
++    if (set_trace) set_trace(rt_stall_enabled && !rt_stall_frame_only ? rt_stall_vulkan : NULL);
+     SDL_SetHintWithPriority(SDL_HINT_VULKAN_LIBRARY, proxy, SDL_HINT_OVERRIDE);
+     setenv("L4D2_VULKAN_LIBRARY", proxy, 1);
+ }
+--- before/tools/tests/bridge_buffer_test.py
++++ tools/tests/bridge_buffer_test.py
+@@ -21,7 +21,7 @@
+     end = source.index("\nnamespace {\nbool is_block_format", start)
+     prefix = """#include "buffer_dirty.h"
+ #include "stall_trace.h"
+-int rt_stall_enabled = 0, rt_vertex_ranges_enabled = 1, rt_shadow_reuse_enabled = 1;
++int rt_stall_enabled = 0, rt_vertex_ranges_enabled = 1, rt_shadow_reuse_enabled = 1; int rt_stall_frame_only=0, rt_stall_model_detail=0;
+ extern "C" void rt_stall_finish(StallKind, uint64_t, uint64_t) {}
+ #include <cstdint>
+ #include <cstdlib>
+--- before/tools/tests/cpu_io_alloc_test.py
++++ tools/tests/cpu_io_alloc_test.py
+@@ -47,7 +47,7 @@
+ #include <unistd.h>
+ #include <fcntl.h>
+ #include "stall_trace.h"
+-int rt_stall_enabled=1;static unsigned stat_calls,parent_hits;
++int rt_stall_enabled=1; int rt_stall_frame_only=0, rt_stall_model_detail=0;static unsigned stat_calls,parent_hits;
+ static int counted_stat(const char *p,struct stat *s){++stat_calls;return stat(p,s);}
+ #define stat(...) counted_stat(__VA_ARGS__)
+ void rt_stall_finish(enum StallKind k,uint64_t b,uint64_t v){(void)k;(void)b;(void)v;}
+--- /dev/null
++++ tools/tests/directory_cache_oom_test.py
+@@ -0,0 +1,57 @@
++#!/usr/bin/env python3
++"""Inject allocation failures into the actual directory cache and resolver."""
++from pathlib import Path
++import argparse, subprocess, uuid
++
++p=argparse.ArgumentParser()
++p.add_argument('--output',type=Path,required=True)
++p.add_argument('--cc',default='clang')
++p.add_argument('--android-serial')
++a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
++repo=Path(__file__).resolve().parents[2]
++s=(repo/'runtime/shims/kernel32.c').read_text()
++first=s.index('typedef struct { char dir[1024]')
++last=s.index('static void mkdirs_for',first)
++head=r'''#define _GNU_SOURCE
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <strings.h>
++#include <pthread.h>
++#include <assert.h>
++#include <dirent.h>
++#include <sys/stat.h>
++#include <unistd.h>
++#include <fcntl.h>
++#include <errno.h>
++#include "stall_trace.h"
++int rt_stall_enabled,rt_stall_frame_only,rt_stall_model_detail;
++void rt_stall_finish(enum StallKind k,uint64_t b,uint64_t v){(void)k;(void)b;(void)v;}
++void rt_stall_count(enum StallKind k,uint64_t v){(void)k;(void)v;}
++static char g_game_dir[1024],g_save_dir[1024];
++static const char *k_win_game_prefix="\\left4dead2\\",*k_win_user_prefix="\\users\\player\\";
++static unsigned alloc_calls,fail_hits,stream_reads;
++static int fail_at,empty_stream;
++static void *fault_realloc(void *p,size_t size){
++ ++alloc_calls;
++ if(fail_at<0 || alloc_calls==(unsigned)fail_at){++fail_hits;errno=ENOMEM;return NULL;}
++ return realloc(p,size);
++}
++static struct dirent *counted_readdir(DIR *d){++stream_reads;return empty_stream ? NULL : readdir(d);}
++#define realloc(p,n) fault_realloc(p,n)
++#define readdir(d) counted_readdir(d)
++'''
++body=head+s[first:last]+'\n#undef realloc\n#undef readdir\n'+(repo/'tools/tests/fixtures/directory_cache_oom_main.c').read_text()
++source=a.output/'directory-oom.c';source.write_text(body);binary=source.with_suffix('')
++flags=['-O2','-g','-I'+str(repo/'runtime')]
++if not a.android_serial:flags+=['-fsanitize=address,undefined','-fno-omit-frame-pointer']
++subprocess.run([a.cc,*flags,str(source),'-lm','-pthread','-o',str(binary)],check=True)
++if a.android_serial:
++ adb=['adb','-s',a.android_serial];remote='/data/local/tmp/adobo-diroo-'+uuid.uuid4().hex
++ try:
++  subprocess.run(adb+['push',str(binary),remote],check=True)
++  subprocess.run(adb+['shell','chmod','700',remote],check=True)
++  subprocess.run(adb+['shell',remote],check=True,timeout=40)
++ finally:subprocess.run(adb+['shell','rm','-f',remote],check=False)
++else:subprocess.run([str(binary.resolve())],check=True,timeout=40)
+--- /dev/null
++++ tools/tests/fixtures/directory_cache_oom_main.c
+@@ -0,0 +1,66 @@
++static void clear_cache(void) {
++    dircache_forget("");
++    alloc_calls = fail_hits = stream_reads = 0;
++}
++
++static void lookup(const char *dir, const char *query, const char *expected) {
++    char comp[260];
++    snprintf(comp, sizeof comp, "%s", query);
++    assert(dir_lookup_ci(dir, comp, sizeof comp) == (expected != NULL));
++    if (expected) assert(!strcmp(comp, expected));
++    assert(pthread_mutex_trylock(&g_dircache_mu) == 0);
++    pthread_mutex_unlock(&g_dircache_mu);
++}
++
++int main(void) {
++    char root[] =
++#ifdef __ANDROID__
++        "/data/local/tmp/adobo-diroo-XXXXXX";
++#else
++        "/tmp/adobo-diroo-XXXXXX";
++#endif
++    assert(mkdtemp(root));
++    char dir[1024], file[1200], names[128][120], upper[260];
++    snprintf(g_game_dir, sizeof g_game_dir, "%s", root);
++    snprintf(g_save_dir, sizeof g_save_dir, "%s/save", root);
++    snprintf(dir, sizeof dir, "%s/Assets", root);
++    assert(!mkdir(dir,0700));
++    for (unsigned i=0;i<128;++i) {
++        snprintf(names[i],sizeof names[i],"Material_%03u_abcdefghijklmnopqrstuvwxyz_abcdefghijklmnopqrstuvwxyz.vmt",i);
++        snprintf(file,sizeof file,"%s/%s",dir,names[i]);
++        FILE *f=fopen(file,"w");assert(f);assert(!fclose(f));
++    }
++    snprintf(upper,sizeof upper,"%s",names[127]);
++    for (char *p=upper;*p;++p) if (*p>='a' && *p<='z') *p-='a'-'A';
++    fail_at=0;clear_cache();lookup(dir,upper,names[127]);
++    unsigned growth_steps=alloc_calls;assert(growth_steps>3);
++    for (unsigned failure=1;failure<=growth_steps;++failure) {
++        fail_at=(int)failure;clear_cache();lookup(dir,upper,names[127]);
++        assert(fail_hits==1);
++        for (unsigned k=0;k<DIRCACHE_SLOTS;++k) assert(strcmp(g_dircache[k].dir,dir));
++        fail_at=0;clear_cache();lookup(dir,upper,names[127]);
++        assert(!fail_hits); /* a failed build cannot poison the next lookup */
++        fail_at=(int)failure;clear_cache();lookup(dir,"absent.vmt",NULL);assert(fail_hits==1);
++    }
++    fail_at=-1;clear_cache();
++    char out[1024];
++    assert(rt_host_path("C:\\Left4Dead2\\assets\\MATERIAL_127_ABCDEFGHIJKLMNOPQRSTUVWXYZ_ABCDEFGHIJKLMNOPQRSTUVWXYZ.vmt",out,sizeof out));
++    snprintf(file,sizeof file,"%s/%s",dir,names[127]);assert(!strcmp(out,file));
++    assert(fail_hits>=2); /* root and asset case correction both fall back */
++    assert(!rt_host_path("C:\\Left4Dead2\\assets\\absent.vmt",out,sizeof out));
++    assert(rt_host_path("C:\\Left4Dead2\\ASSETS\\MATERIAL_126_ABCDEFGHIJKLMNOPQRSTUVWXYZ_ABCDEFGHIJKLMNOPQRSTUVWXYZ.vmt",out,sizeof out));
++
++    /* A valid empty listing needs no calloc and must still be invalidated. */
++    fail_at=0;clear_cache();empty_stream=1;lookup(dir,"absent.vmt",NULL);
++    assert(!alloc_calls);
++    empty_stream=0;stream_reads=0;lookup(dir,upper,NULL);assert(!stream_reads);
++    clear_cache();lookup(dir,upper,names[127]);assert(stream_reads);
++
++    for (unsigned i=0;i<128;++i) {
++        snprintf(file,sizeof file,"%s/%s",dir,names[i]);assert(!unlink(file));
++    }
++    assert(!rmdir(dir));assert(!rmdir(root));
++    for (unsigned i=0;i<DIRCACHE_SLOTS;++i) free(g_dircache[i].names);
++    printf("Directory cache: all %u growth failures, persistent ENOMEM, hit/miss aliases, recovery, unlocked fallback and empty-list invalidation pass\n",growth_steps);
++    return 0;
++}
+--- before/tools/tests/stall_trace_test.c
++++ tools/tests/stall_trace_test.c
+@@ -19,6 +19,7 @@
+ int main(int argc, char **argv) {
+     assert(argc == 2);
+     assert(rt_stall_begin() == 0); /* normal launches do not read the clock */
++    assert(!rt_stall_frame_only && !rt_stall_model_detail);
+     snprintf(g_save_dir, sizeof(g_save_dir), "%s", argv[1]);
+     assert(mkdir(g_save_dir, 0700) == 0);
+     char path[1200];
+@@ -39,6 +40,12 @@
+     rt_stall_frame_span(100000, 200000, 100); /* retained below the event threshold */
+     rt_stall_vulkan(L4D2_VK_GRAPHICS_PIPELINE, 100000, 2100000, 2);
+     rt_stall_vulkan(999, 100000, 2100000, 2); /* invalid external kind ignored */
++    rt_stall_frame_only = 1;
++    assert(rt_stall_begin() == 0); /* frame-only diagnostics skip per-call clocks */
++    rt_stall_count(STALL_PATH_HIT,100);
++    rt_stall_finish(STALL_MODEL_VERTEX,100000,1);
++    rt_stall_vulkan(L4D2_VK_GRAPHICS_PIPELINE,100000,2100000,2);
++    rt_stall_frame_span(200000,300000,100);
+     trace_close();
+     assert(atomic_load(&totals[STALL_SHADOW_METADATA].calls) == 40000);
+     assert(atomic_load(&totals[STALL_SHADOW_METADATA].value) == 40000);
+@@ -52,9 +59,11 @@
+     char line[512];
+     while (fgets(line, sizeof(line), events_file)) ++recorded;
+     fclose(events_file);
+-    assert(recorded + atomic_load(&dropped) == 40002);
+-    assert(atomic_load(&totals[STALL_FRAME_INTERVAL].calls) == 1);
++    assert(recorded + atomic_load(&dropped) == 40003);
++    assert(atomic_load(&totals[STALL_FRAME_INTERVAL].calls) == 2);
+     assert(atomic_load(&totals[STALL_VK_GRAPHICS_PIPELINE].calls) == 1);
++    assert(atomic_load(&totals[STALL_PATH_HIT].calls) == 1);
++    assert(atomic_load(&totals[STALL_MODEL_VERTEX].calls) == 0);
+     snprintf(path, sizeof(path), "%s/stall_totals.csv", g_save_dir);
+     FILE *totals_file = fopen(path, "r");
+     assert(totals_file);
+--- before/tools/tests/vertex_draw_range_test.py
++++ tools/tests/vertex_draw_range_test.py
+@@ -29,7 +29,7 @@
+ constexpr unsigned D3DUSAGE_WRITEONLY=8, D3DPOOL_DEFAULT=0;
+ constexpr DWORD D3DSTREAMSOURCE_INDEXEDDATA=0x40000000, D3DSTREAMSOURCE_INSTANCEDATA=0x80000000;
+ static char g_save_dir[]="/no-such-l4d2-test-directory";
+-int rt_stall_enabled=0, rt_vertex_ranges_enabled=1, rt_shadow_reuse_enabled=0;
++int rt_stall_enabled=0, rt_vertex_ranges_enabled=1, rt_shadow_reuse_enabled=0; int rt_stall_frame_only=0, rt_stall_model_detail=0;
+ extern "C" void rt_stall_finish(StallKind,uint64_t,uint64_t) {}
+ int rt_vertex_native_formats() {return 0;}
+ struct Ref {int refs=1; unsigned AddRef(){return ++refs;} unsigned Release(){assert(refs>0);return --refs;}};

@@ -1,0 +1,155 @@
+
+artifacts/hitch-startup-fix-2026-12-03/serverbrowser.dll:	file format coff-i386
+
+Disassembly of section .text:
+
+10001000 <.text>:
+100010d0: 56                           	pushl	%esi
+100010d1: 8b f1                        	movl	%ecx, %esi
+100010d3: e8 78 50 02 00               	calll	0x10026150 <CreateInterface+0xb9e0>
+100010d8: 8b 8e c0 01 00 00            	movl	0x1c0(%esi), %ecx
+100010de: 8b 01                        	movl	(%ecx), %eax
+100010e0: 8b 90 f8 03 00 00            	movl	0x3f8(%eax), %edx
+100010e6: ff d2                        	calll	*%edx
+100010e8: 8b 8e c8 01 00 00            	movl	0x1c8(%esi), %ecx
+100010ee: 83 f8 01                     	cmpl	$0x1, %eax
+100010f1: 8b 01                        	movl	(%ecx), %eax
+100010f3: 8b 90 d8 00 00 00            	movl	0xd8(%eax), %edx
+100010f9: 7d 04                        	jge	0x100010ff <.text+0xff>
+100010fb: 6a 00                        	pushl	$0x0
+100010fd: eb 02                        	jmp	0x10001101 <.text+0x101>
+100010ff: 6a 01                        	pushl	$0x1
+10001101: ff d2                        	calll	*%edx
+10001103: 8b 86 88 01 00 00            	movl	0x188(%esi), %eax
+10001109: 8b 10                        	movl	(%eax), %edx
+1000110b: 57                           	pushl	%edi
+1000110c: 6a 01                        	pushl	$0x1
+1000110e: 8d 8e 88 01 00 00            	leal	0x188(%esi), %ecx
+10001114: ff d2                        	calll	*%edx
+10001116: 8b 8e d0 01 00 00            	movl	0x1d0(%esi), %ecx
+1000111c: 84 c0                        	testb	%al, %al
+1000111e: 8b 01                        	movl	(%ecx), %eax
+10001120: 8b 90 84 00 00 00            	movl	0x84(%eax), %edx
+10001126: 74 0b                        	je	0x10001133 <.text+0x133>
+10001128: 6a 01                        	pushl	$0x1
+1000112a: ff d2                        	calll	*%edx
+1000112c: 68 88 84 09 10               	pushl	$0x10098488             # imm = 0x10098488
+10001131: eb 09                        	jmp	0x1000113c <.text+0x13c>
+10001133: 6a 00                        	pushl	$0x0
+10001135: ff d2                        	calll	*%edx
+10001137: 68 70 84 09 10               	pushl	$0x10098470             # imm = 0x10098470
+1000113c: 8b 8e cc 01 00 00            	movl	0x1cc(%esi), %ecx
+10001142: 8b 01                        	movl	(%ecx), %eax
+10001144: 8b 90 50 03 00 00            	movl	0x350(%eax), %edx
+1000114a: ff d2                        	calll	*%edx
+1000114c: 8b 86 88 01 00 00            	movl	0x188(%esi), %eax
+10001152: 8b 10                        	movl	(%eax), %edx
+10001154: 6a 02                        	pushl	$0x2
+10001156: 8d 8e 88 01 00 00            	leal	0x188(%esi), %ecx
+1000115c: ff d2                        	calll	*%edx
+1000115e: 84 c0                        	testb	%al, %al
+10001160: 74 11                        	je	0x10001173 <.text+0x173>
+10001162: 8b 8e 7c 02 00 00            	movl	0x27c(%esi), %ecx
+10001168: 6a 5a                        	pushl	$0x5a
+1000116a: e8 11 85 02 00               	calll	0x10029680 <CreateInterface+0xef10>
+1000116f: 6a 01                        	pushl	$0x1
+10001171: eb 02                        	jmp	0x10001175 <.text+0x175>
+10001173: 6a 00                        	pushl	$0x0
+10001175: 8b 8e d4 01 00 00            	movl	0x1d4(%esi), %ecx
+1000117b: 8b 01                        	movl	(%ecx), %eax
+1000117d: 8b 90 84 00 00 00            	movl	0x84(%eax), %edx
+10001183: ff d2                        	calll	*%edx
+10001185: 8b 86 88 01 00 00            	movl	0x188(%esi), %eax
+1000118b: 8b 10                        	movl	(%eax), %edx
+1000118d: 6a 03                        	pushl	$0x3
+1000118f: 8d 8e 88 01 00 00            	leal	0x188(%esi), %ecx
+10001195: ff d2                        	calll	*%edx
+10001197: 8b 8e d8 01 00 00            	movl	0x1d8(%esi), %ecx
+1000119d: 84 c0                        	testb	%al, %al
+1000119f: 8b 01                        	movl	(%ecx), %eax
+100011a1: 8b 90 84 00 00 00            	movl	0x84(%eax), %edx
+100011a7: 74 04                        	je	0x100011ad <.text+0x1ad>
+100011a9: 6a 01                        	pushl	$0x1
+100011ab: eb 02                        	jmp	0x100011af <.text+0x1af>
+100011ad: 6a 00                        	pushl	$0x0
+100011af: ff d2                        	calll	*%edx
+100011b1: 8b 86 88 01 00 00            	movl	0x188(%esi), %eax
+100011b7: 8b 50 10                     	movl	0x10(%eax), %edx
+100011ba: 8d 8e 88 01 00 00            	leal	0x188(%esi), %ecx
+100011c0: ff d2                        	calll	*%edx
+100011c2: 5f                           	popl	%edi
+100011c3: 84 c0                        	testb	%al, %al
+100011c5: 74 15                        	je	0x100011dc <.text+0x1dc>
+100011c7: 8b 8e cc 01 00 00            	movl	0x1cc(%esi), %ecx
+100011cd: 8b 01                        	movl	(%ecx), %eax
+100011cf: 8b 90 50 03 00 00            	movl	0x350(%eax), %edx
+100011d5: 68 4c 84 09 10               	pushl	$0x1009844c             # imm = 0x1009844C
+100011da: ff d2                        	calll	*%edx
+100011dc: 8b 8e c0 01 00 00            	movl	0x1c0(%esi), %ecx
+100011e2: 8b 01                        	movl	(%ecx), %eax
+100011e4: 8b 90 98 03 00 00            	movl	0x398(%eax), %edx
+100011ea: ff d2                        	calll	*%edx
+100011ec: 8b 8e d0 01 00 00            	movl	0x1d0(%esi), %ecx
+100011f2: 85 c0                        	testl	%eax, %eax
+100011f4: 8b 01                        	movl	(%ecx), %eax
+100011f6: 8b 90 d8 00 00 00            	movl	0xd8(%eax), %edx
+100011fc: 7e 04                        	jle	0x10001202 <.text+0x202>
+100011fe: 6a 01                        	pushl	$0x1
+10001200: eb 02                        	jmp	0x10001204 <.text+0x204>
+10001202: 6a 00                        	pushl	$0x0
+10001204: ff d2                        	calll	*%edx
+10001206: a1 fc 15 0c 10               	movl	0x100c15fc, %eax
+1000120b: 83 78 20 00                  	cmpl	$0x0, 0x20(%eax)
+1000120f: 74 0a                        	je	0x1000121b <.text+0x21b>
+10001211: 83 78 10 00                  	cmpl	$0x0, 0x10(%eax)
+10001215: 0f 85 81 00 00 00            	jne	0x1000129c <.text+0x29c>
+1000121b: 8b 8e d8 01 00 00            	movl	0x1d8(%esi), %ecx
+10001221: 8b 01                        	movl	(%ecx), %eax
+10001223: 8b 90 84 00 00 00            	movl	0x84(%eax), %edx
+10001229: 6a 00                        	pushl	$0x0
+1000122b: ff d2                        	calll	*%edx
+1000122d: 8b 8e d0 01 00 00            	movl	0x1d0(%esi), %ecx
+10001233: 8b 01                        	movl	(%ecx), %eax
+10001235: 8b 90 d8 00 00 00            	movl	0xd8(%eax), %edx
+1000123b: 6a 00                        	pushl	$0x0
+1000123d: ff d2                        	calll	*%edx
+1000123f: 8b 8e d4 01 00 00            	movl	0x1d4(%esi), %ecx
+10001245: 8b 01                        	movl	(%ecx), %eax
+10001247: 8b 90 d8 00 00 00            	movl	0xd8(%eax), %edx
+1000124d: 6a 00                        	pushl	$0x0
+1000124f: ff d2                        	calll	*%edx
+10001251: 8b 8e c8 01 00 00            	movl	0x1c8(%esi), %ecx
+10001257: 8b 01                        	movl	(%ecx), %eax
+10001259: 8b 90 d8 00 00 00            	movl	0xd8(%eax), %edx
+1000125f: 6a 00                        	pushl	$0x0
+10001261: ff d2                        	calll	*%edx
+10001263: 8b 8e cc 01 00 00            	movl	0x1cc(%esi), %ecx
+10001269: 8b 01                        	movl	(%ecx), %eax
+1000126b: 8b 90 d8 00 00 00            	movl	0xd8(%eax), %edx
+10001271: 6a 00                        	pushl	$0x0
+10001273: ff d2                        	calll	*%edx
+10001275: 8b 8e dc 01 00 00            	movl	0x1dc(%esi), %ecx
+1000127b: 8b 01                        	movl	(%ecx), %eax
+1000127d: 8b 90 d8 00 00 00            	movl	0xd8(%eax), %edx
+10001283: 6a 00                        	pushl	$0x0
+10001285: ff d2                        	calll	*%edx
+10001287: 8b 8e c0 01 00 00            	movl	0x1c0(%esi), %ecx
+1000128d: 8b 01                        	movl	(%ecx), %eax
+1000128f: 8b 90 28 04 00 00            	movl	0x428(%eax), %edx
+10001295: 68 30 84 09 10               	pushl	$0x10098430             # imm = 0x10098430
+1000129a: ff d2                        	calll	*%edx
+1000129c: 8b 06                        	movl	(%esi), %eax
+1000129e: 8b 50 10                     	movl	0x10(%eax), %edx
+100012a1: 8b ce                        	movl	%esi, %ecx
+100012a3: 5e                           	popl	%esi
+100012a4: ff e2                        	jmpl	*%edx
+100012a6: cc                           	int3
+100012a7: cc                           	int3
+100012a8: cc                           	int3
+100012a9: cc                           	int3
+100012aa: cc                           	int3
+100012ab: cc                           	int3
+100012ac: cc                           	int3
+100012ad: cc                           	int3
+100012ae: cc                           	int3
+100012af: cc                           	int3

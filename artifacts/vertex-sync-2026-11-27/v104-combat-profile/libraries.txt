@@ -1,0 +1,13 @@
+Cmdline: /system/bin/simpleperf record --app com.valvesoftware.l4d2 --add-meta-info app_type=debuggable --in-app --tracepoint-events /data/local/tmp/tracepoint_events --out-fd 3 --stop-signal-fd 4 -e cpu-cycles:u -f 500 -g --duration 20
+Arch: arm64
+Event: cpu-cycles:u (type 0, config 0)
+Samples: 12179
+Event count: 46234122547
+
+Overhead  Shared Object
+82.40%    /data/app/~~bpIHUefj8cOEZPDcp6CfBA==/com.valvesoftware.l4d2-38iMPosEYH81fv5OzttVtg==/lib/arm64/libmain.so
+7.53%     /data/app/~~bpIHUefj8cOEZPDcp6CfBA==/com.valvesoftware.l4d2-38iMPosEYH81fv5OzttVtg==/lib/arm64/libdxvk_d3d9.so
+3.58%     /apex/com.android.runtime/lib64/bionic/libc.so
+3.09%     /data/app/~~bpIHUefj8cOEZPDcp6CfBA==/com.valvesoftware.l4d2-38iMPosEYH81fv5OzttVtg==/lib/arm64/libvulkan_freedreno.so
+0.70%     /apex/com.android.runtime/bin/linker64
+0.51%     /system/lib64/libgui.so

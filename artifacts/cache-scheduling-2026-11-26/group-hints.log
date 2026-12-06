@@ -1,0 +1,37 @@
+BEGIN group-system-a
+pipeline_cache=1
+performance_hints=0
+hint_target_fps=60
+render_affinity=0
+group-system-a: 30s collected
+group-system-a: 60s collected
+DONE
+END group-system-a
+BEGIN group-hints60
+pipeline_cache=1
+performance_hints=1
+hint_target_fps=60
+render_affinity=0
+group-hints60: 30s collected
+group-hints60: 60s collected
+DONE
+END group-hints60
+BEGIN group-hints120
+pipeline_cache=1
+performance_hints=1
+hint_target_fps=120
+render_affinity=0
+group-hints120: 30s collected
+group-hints120: 60s collected
+DONE
+END group-hints120
+BEGIN group-system-b
+pipeline_cache=1
+performance_hints=0
+hint_target_fps=60
+render_affinity=0
+group-system-b: 30s collected
+group-system-b: 60s collected
+DONE
+END group-system-b
+GROUP TESTS COMPLETE

@@ -1,0 +1,11 @@
+GPU=Intel(R) Iris(R) Xe Graphics (TGL GT2) api=1.4 driver_id=6 requested=system validation=off
+PIXELS rgba=1120 max_error=0 bound=2
+PIXELS rgba=1120 max_error=0 bound=2
+PIXELS rgba=1120 max_error=0 bound=2
+PIXELS rgba=1120 max_error=0 bound=2
+PIXELS rgba=1120 max_error=1 bound=2
+PIXELS rgba=10240 max_error=1 bound=2
+ARTWORK actual touch circle/ring/font generators and quad_uv rendered; bilinear, atlas UV and alpha pixels checked against independent CPU sampler
+UI draws=128 submitted=124 retired=124 vertex_allocations=2 pipelines=3 created=20 destroyed=20 init_rollbacks=12 steady_frames=120
+UI production rasterization passed: touch vertices/setup, pixel alignment, descriptors, blending, viewport/scissor/masks, UP copy, dirty-batch rejection, OOM retry and fenced retirement
+Native Vulkan UI draw suite passed; standalone offscreen component, no native game/device or visible menu acceptance

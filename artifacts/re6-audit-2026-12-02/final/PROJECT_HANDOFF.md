@@ -1,0 +1,1996 @@
+# Shared project handoff — 2026-12-02
+
+This is the continuation record for another developer or coding agent opening
+this checkout. Read it with the current files; it is a dated snapshot, not proof
+that a later contributor or device has not changed state.
+
+## RE6 source audit — December 2, 2026
+
+The owner requested a reference check before continuing implementation.
+[RE6 audit](docs/RE6_PORT_AUDIT.md) and
+[evidence](artifacts/re6-audit-2026-12-02/README.md) inspect public v0.1.15 main
+`544b5744eddb69b77e1045d22c69593c4beae88f`; 28 retained files have verified
+Git blobs/SHA256. No runtime code/import/build/APK installation or ADB test ran.
+The November 30 v136 results below remain the last recorded device checkpoint;
+this audit did not re-verify the installed phone package.
+
+- RE6 runs Switch ARM64 code with NVN-to-Vulkan; its CPU loader / Maxwell shader
+  compiler cannot replace L4D2 x86 / D3D9 SM3. README Mali 40–50 FPS at 720p is a
+  player report; many driver/performance notes describe inherited MH Rise tests.
+- Useful candidates: persistent native shader/pipeline caches and warmup,
+  per-frame resource/command reuse, compatible clear/pass folding, GPU DXT decode
+  when BC is unsupported, optional cached ASTC later, suballocation, cache-write
+  pacing and queried depth-format fallbacks. Driver IDs, dirty uploads and the
+  normal DXVK worker cache saver already exist here; avoid duplicating them.
+- Do not import draw-skipping shader/pipeline async or crash skip lists into the
+  correctness path; keep zero required draws skipped and unchanged pixel gates.
+  Subgroup/BRX/typed-input repairs are API/compiler specific, not generic Mali
+  fixes. Continue toward the live native menu; no experiment/toggle is enabled.
+- Current checkout already differs from the v136 final manifest in 20 listed
+  files, including moved/missing old launcher paths and bridge/build/test edits;
+  `artifacts/re6-audit-2026-12-02/local-before.json` records the actual baseline.
+  Those changes predate this audit and are preserved. Inspect them before the
+  next rebuild rather than treating the November 30 manifest as current source.
+  The checked native renderer sources match that earlier manifest.
+
+## Latest installed checkpoint — native swapchain / v136 (2026-11-30)
+
+Read [NATIVE_SWAPCHAIN.md](docs/NATIVE_SWAPCHAIN.md) and
+[exact evidence](artifacts/native-swapchain-2026-11-30/README.md). Earlier sections
+below are historical; v136 supersedes their unavailable swapchain/Clear/Present
+status for the bounded private backend only. Normal gameplay still uses DXVK.
+
+Installed **136 / 0.136.0-native-swapchain**:
+`artifacts/native-swapchain-2026-11-30/Left4Dead2-v136-native-swapchain-arm64.apk`,
+SHA-256 `5c49bb8d144c75a611dcd3696a2f2d13169176e7ae2aabd83ca453819f0db2e2`.
+Main Build ID **`cfe445e6c03b91a758246620034ffb741ba35764`** matches packaged
+main and archived symbols. Eleven ARM64 libraries retain 16 KiB LOAD alignment;
+only libmain changes versus v135. ZIP/signature/manifest/alignment checks pass.
+Retained PGO SHA is `a0496c26334549397ca3fbb8e058d92d698d87a5e7c5159ee94c842bd74a64e6`,
+with `--native-vulkan-probe`. No dependency/SDL Java/guest regeneration.
+
+- One real implicit COM swapchain exposes its backbuffer, parameters and owner.
+  Backbuffer GetContainer returns the swapchain; standalone targets still return
+  their device. Swapchain-only and backbuffer-only final ownership retire the
+  device/factory without cycles. Additional swapchains/caps/reset stay unavailable.
+- Real Clear validates input/depth/stencil, clips rectangles to viewport and
+  ignores scissor. The private backend records Vulkan attachment clears, tracks
+  retired image layouts and verifies partial color output/preserved outer pixels.
+  Subsequent native indexed draws now LOAD the cleared contents instead of
+  discarding them. Three Clears plus each draw retire four shared GPU batches.
+- Native viewers now call Device9 Present per frame with the actual implicit
+  backbuffer, reaching Vulkan WSI and synchronously draining fences. Both phone
+  drivers pass tap/crop/same-PID Home-resume; **683/683** requests retire, with
+  matching COM Present counts and inspected resumed screenshots. These are
+  static replay viewers, not engine navigation or full native menu publication.
+- Host ASan/UBSan and actual ARM64 CPU/mock suites pass 19 constructor allocation
+  rollbacks, 10,000 allocation-free Clear/Present cycles, child-only lifetime,
+  reentry and separate Clear/Present loss/retry propagation. ARM64 has no
+  sanitizers. Previous buffer/target/indexed suites run too; all 88 normal
+  renderer factory/parser/failure/concurrency checks pass.
+- All 16 Intel host native images preserve v135 bytes, with clean sanitizers and
+  Clear readbacks/retirement. **Host pixels stay 13/16**, exit1 at bound2. Default
+  transient/offline logo passes. All 20 stock/DD-Turnip in-app images also retain
+  v135 bytes, with real Clear checks, zero offline packs/DXVK draws/unavailable
+  calls and balanced COM/GPU resources. **Phone pixels stay 19/20**: Turnip
+  card002/menu2 max3 remains failed; thresholds are unchanged.
+- Normal DXVK visible ready-menu/background and same-PID Home/resume pass in
+  PID15323, with foreground/window focus, SDL Home stop and inspected landscape
+  screenshots. Telemetry records `dxvk,dxvk,game`. The first readiness check
+  timed out because phone `log.tag=M` suppressed required tags. Scoped
+  `log.tag.L4D2-Native=I` / `log.tag.SDL=V` enabled the accepted retry and were
+  restored to their original empty values. Quote empty setprop values through
+  `shlex.join`; the first restore command lost its empty argument, was retained
+  as a wrapper error, then both properties were explicitly restored/verified.
+- Final launcher/LAN prefs, cmdline, gamedir, private-file list and exact
+  73-disabled/zero-enabled addon bytes match the starting snapshot. The engine's
+  intermediate 72-disabled orphan rewrite is saved; no VPK was enabled/deleted.
+  Test configs/driver marker are absent, package SHA matches above and both
+  app/game PIDs are empty. Runtime/build/dependency sources are unchanged since
+  compilation; only canonical docs changed afterward. Original failed host
+  batch-recording check and readiness/restore diagnostics remain preserved.
+
+The next visible goal remains **interactive native menu**: live texture/state /
+guest-object routing and required caps/state-block/reset contracts, joined to
+menu/media/input. The current replay still accepts one captured draw; texture /
+transform/clip/reference metadata remains captured. Clear uses temporary GPU
+objects and Present drains synchronously; these establish correctness, not a
+finished frame scheduler. Present supports the private null-rectangle/zero-flag
+DISCARD subset and bounded retry, not the complete blocking D3D9 contract.
+Keep normal native game publication guarded. Hotel/FPS/stalls/full-game stability,
+physical loss and other Adreno/Mali acceptance remain open. Keep all 73 add-ons
+off; LAN and experimental settings UI remain deferred.
+
+## Earlier installed checkpoint — private native COM device / v135 (2026-11-30)
+
+Read [NATIVE_COM_DEVICE.md](docs/NATIVE_COM_DEVICE.md) and
+[the exact evidence](artifacts/native-com-device-2026-11-30/README.md).
+The owner reconnected and resumed the pending tests. **v135 is now installed
+and tested** on the Vivo V2425A / Adreno750, using both stock Vulkan and DD-Turnip.
+[Phone evidence](artifacts/native-com-device-2026-11-30/phone-validation/README.md)
+has its own fresh baseline, separate from the original absent-device host phase.
+The same already-built APK was installed; no runtime edit/rebuild or dependency
+regeneration ran during this phone continuation.
+
+Installed **135 / 0.135.0-native-com-device**:
+`artifacts/native-com-device-2026-11-30/Left4Dead2-v135-native-com-device-arm64.apk`,
+SHA-256 `0e962cf31cdfb2189510fbd35455ee3d7d6ee3d9a1fc65f468160a6dc01a0d31`.
+Main Build ID **`5fad9bc778fb21414882201e72ff9c74f88f66af`**, matching packaged
+ELF and archived main/compiler symbols. Eleven ARM64 libraries retain 16 KiB
+LOAD alignment, with only libmain changed versus v134. ZIP/signature/manifest /
+alignment checks pass. Retained PGO manifest SHA remains
+`a0496c26334549397ca3fbb8e058d92d698d87a5e7c5159ee94c842bd74a64e6`, with
+`--native-vulkan-probe`. No dependency, SDL Java, lifted code or guest regeneration.
+
+- Resident native fixture draws now call real private IDirect3D9 CreateDevice,
+  real device resource/binding/constant/sampler/render/target/scene APIs and its
+  actual DrawIndexedPrimitive. The synchronous callback reads actual device
+  objects/state, requires full programmable packet identity, compiles native COM
+  shader interfaces and issues the existing Vulkan draw into device-owned targets.
+  Factory/device/object/texture/GPU teardown is audited; accepted cases call no
+  unsupported methods. This is private offscreen replay, not live guest routing.
+- The ABI generator checks the pinned 17 factory / 119 device slots. Typed
+  unavailable handlers reject incomplete methods, null known COM outputs and
+  diagnose even non-HRESULT calls. A proper native implicit swapchain/backbuffer,
+  Clear/Present/Reset/full caps/blocks and other device methods remain unavailable.
+  The standalone target is not passed off as a swapchain child. Normal game
+  factory selection stays guarded and returns DXVK.
+- Captured texture/transform/clip/reference metadata still seeds the replay;
+  native full BC/HDR/cube/RT texture routing is unfinished. Scalar state is stored,
+  not exhaustively value/capability validated. Shader semantics compile on draw.
+  The fixture callback supports one draw and has a temporary compiler, not a
+  persistent live program cache. Native pointers must be valid native API inputs;
+  no arbitrary guest pointer decoder or multithreaded provider is introduced.
+- Final host ASan/UBSan contracts pass real device/factory/child ownership,
+  surface-to-device-to-factory last-release teardown, range/lock/scene/foreign /
+  reentry/constant/sampler/failure/lost-result guards, 18 constructor OOM rollbacks
+  and 10,000 allocation-free CPU/mock dispatches. Earlier buffer/target contracts
+  also pass. Initial nested test-main macro failure is retained; the shared
+  test entry now has an explicit selectable name.
+- Sixteen actual host native COM Vulkan draws preserve all v134 native image
+  bytes, with clean sanitizers and balanced factory/device/resources/handles.
+  **Host pixel acceptance remains 13/16**, exit1, bound2; known failures remain.
+  The previous transient/offline logo and all 88 normal factory/parser tests pass.
+  The host GPU runner now requires compiler linkage: `--runtime-compiler-root`
+  enables outer comparison, or `--link-compiler-root` links without that macro.
+- The ARM64 `--device` CPU suite now executes successfully on the phone, including
+  10,000 allocation-free CPU/mock dispatches, 18 constructor allocation rollbacks
+  and actual child/device/factory final release. Earlier buffer/target contracts
+  run too. This standalone suite uses mocked GPU callbacks, without sanitizers.
+- All 20 stock/DD-Turnip runtime in-app menu/world/body draws now call the native
+  COM factory/device and preserve v134 native image bytes exactly. Runtime COM
+  shader/program/input identity passes; no offline pack is present/read and no
+  DXVK draw is used. Every factory/device/draw/object/texture/buffer/target retires,
+  with zero unavailable calls and tracked handles. **Pixel acceptance stays
+  19/20**; Turnip card002/menu2 max3 remains explicitly failed at bound2.
+- Stock text / Turnip logo viewers pass tap/crop and same-process Home/resume,
+  retiring **696/696** presentation requests with zero handles. Screenshots were
+  inspected. Viewer controls and separate native WSI are not engine navigation
+  or the unimplemented COM Present. Normal DXVK visible ready-menu/background
+  and Home/resume pass separately in PID32734, with SDL Home stop and actual
+  foreground/window focus verified. Telemetry records `dxvk,dxvk,game`.
+- Final launcher/LAN preferences, cmdline, gamedir and private-file list match
+  the new starting snapshot. Test configs are removed, original driver marker
+  remains absent, exact **73-disabled / zero-enabled** addon bytes are restored.
+  The engine's intermediate 72-disabled orphan rewrite is saved; no VPK was
+  enabled/deleted. Installed APK SHA matches above and both app/game PIDs are
+  empty. The original host `final/`/package metadata remains historical;
+  `phone-validation/` records current device state and all 147 source/ABI/config
+  fingerprints. Launcher/controls/HUD/LAN/SDL Java/PGO/bridge/dependencies retained.
+
+**Next implementation at v135:** real native swapchain/backbuffer/Clear/Present and live
+texture/state/guest-object integration, completing required capabilities/state-
+block/reset contracts before exposing native game mode. The native COM draw
+boundary now passes the bounded phone corpus; full interactive menu, Hotel, FPS/stalls/full stability,
+physical loss and other Adreno/Mali acceptance remain open. Keep 73 add-ons off;
+LAN and experimental settings UI remain deferred.
+
+## Earlier installed checkpoint — owned native render targets / v134 (2026-11-30)
+
+Read [NATIVE_RENDER_TARGETS.md](docs/NATIVE_RENDER_TARGETS.md) and
+[the exact evidence](artifacts/native-render-targets-2026-11-30/README.md).
+Installed **134 / 0.134.0-native-render-targets**:
+`artifacts/native-render-targets-2026-11-30/Left4Dead2-v134-native-render-targets-arm64.apk`,
+SHA-256 `b8564e13ae95089ee650bfba37b6cb5095beff657577678111d36199a6301c95`.
+Main Build ID **`a3bb632b07a1bb89870122765d25ef54dce6d08f`**, matching packaged
+ELF and archived main/compiler symbols. All eleven ARM64 libraries retain 16 KiB
+LOAD alignment; only libmain differs from v133. ZIP/signature/manifest/alignment
+checks pass. PGO manifest SHA remains
+`a0496c26334549397ca3fbb8e058d92d698d87a5e7c5159ee94c842bd74a64e6`, with
+`--native-vulkan-probe`. No dependency rebuild, SDL Java or guest regeneration.
+
+- RenderTargets now owns GPU single-sample color/depth surfaces, linear/sRGB
+  views and capability/budget-checked allocation. Actual standalone COM surfaces
+  support identity/container/device/descriptors/private data when given a real
+  device owner. GPU-only fixture ownership cannot publish a COM surface; no
+  fake device is introduced into production. Lock/DC, MSAA/MRT/shared/texture-
+  backed/swapchain-child targets and a complete native Device9 are not supplied.
+- TargetBindings validates owned color/depth pairs and resets the viewport on
+  color binding. Private snapshots survive public-ref zero. BufferBatch retains
+  targets with geometry through its actual draw fence, including target-only
+  batches, timeout ownership and unknown-submission quarantine. Borrowed device /
+  queue, framebuffer and layout-transition contracts remain caller-owned.
+- The existing explicit `buffer_source=resident` fixture path now creates/binds
+  and draws into these owned targets. Actual attachments feed the same native
+  readback/preview; transient and ordinary DXVK startup remain unchanged. No
+  new automatic experiment or settings UI is introduced.
+- Final strict ASan/UBSan contracts pass real surface/getter/private-data/binding
+  behavior, five Vulkan creation failures, C++/budget rollback, 10,000 allocation-
+  free binding/capture/getter cycles and fence-only lifetime. Mocked unknown
+  submission retains image/memory/two views/fence. Earlier buffer contracts also
+  pass. An initial test borrowed depth after its last lease was replaced; its
+  explicit test lease was corrected, with failed diagnostics preserved.
+- Host Intel plus stock/DD-Turnip on Adreno750 pass 121 actual target clear /
+  readback submissions for each linear/sRGB branch, 120 steady frames with two
+  fixed target memory allocations, balanced handles. Phone pixels are exact;
+  host sRGB max1. Existing buffer branches still retire 123/123 each. Forced
+  noncoherent remains branch coverage; no physical loss/validation layer ran.
+- All 16 host resident menu images retain v133 bytes. Sanitizers/buffers/targets
+  retire cleanly; **pixel gate remains 13/16**, exit1, bound2. The old transient /
+  offline logo path passes. All 20 phone menu/world/body images retain v133
+  bytes from runtime compilation without offline packs/DXVK draws. **19/20 pixel
+  passes**; Turnip card002/menu2 max3 remains explicitly failed at bound2.
+- Stock text / Turnip logo previews pass tap and same-process Home/resume with
+  **698/698** presentation requests retired and zero handles. These are static
+  viewers, not engine-menu navigation. Normal DXVK visible ready menu/background
+  and Home/resume pass in PID10117, with completed SDL Home stop and actual
+  top-activity/window focus. Resumed screenshots were inspected. No gameplay
+  performance, full menu or complete-scene acceptance is established.
+- Final preferences/cmdline/gamedir/private files match the initial v133 snapshot;
+  test configs are removed, original system marker remains absent, exact original
+  **73-disabled / zero-enabled** addon bytes are restored. The intermediate
+  72-disabled orphan rewrite is retained. No VPK was enabled/deleted. Installed
+  SHA matches v134 above; app/game PIDs are empty. `before/` preserves 133 files;
+  `final/` records actual intentional changes and protected-source preservation.
+
+**Next visible goal:** route live engine menu calls through the native device /
+factory and guest-object boundary, joining the tested producers, runtime shaders,
+uploads, target bindings and draws. Extend required programmable state/samplers /
+texture formats along that route, complete relevant state-block/reset contracts,
+then join menu/media/input. The owned-target stage is complete for the bounded
+corpus; the game-facing native provider and interactive menu remain unavailable.
+Hotel, FPS/stalls/full stability, physical loss and other Adreno/Mali acceptance
+remain open. Keep all 73 add-ons off; LAN/settings UI stay deferred.
+
+## Earlier installed checkpoint — native buffer uploads / v133 (2026-11-30)
+
+Read [NATIVE_BUFFER_UPLOADS.md](docs/NATIVE_BUFFER_UPLOADS.md) and
+[the exact evidence](artifacts/native-buffer-uploads-2026-11-30/README.md).
+The owner reconnected and explicitly resumed phone work after the earlier host-
+only deferral. **v133 is now installed and tested** on the Vivo V2425A / Adreno750
+with stock Vulkan and DD-Turnip. Read [the phone evidence](artifacts/native-buffer-uploads-2026-11-30/phone-validation/README.md).
+The exact previously built APK was installed; no runtime source edit, rebuild or
+dependency regeneration ran during this phone continuation.
+
+Installed **133 / 0.133.0-native-buffer-uploads**:
+`artifacts/native-buffer-uploads-2026-11-30/Left4Dead2-v133-native-buffer-uploads-arm64.apk`,
+SHA-256 `916981b869f9135d012439d79bf57f85226e8f38ee3eeaa37bf3536b93d037be`.
+Main Build ID **`59be14b9b8a71ac1a99623a8284a6c6d56ab6214`**, matching packaged ELF
+and archived symbols. All eleven ARM64 libraries pass 16 KiB LOAD alignment;
+only libmain changes versus v132. Signature/ZIP/alignment and aapt2 manifest
+checks pass. Legacy aapt badging's framework icon lookup diagnostic is retained.
+PGO manifest SHA remains
+`a0496c26334549397ca3fbb8e058d92d698d87a5e7c5159ee94c842bd74a64e6`, with
+`--native-vulkan-probe`. No SDL/DXVK/driver/compiler rebuild or Java regeneration.
+
+- New BufferUploader preallocates three mapped, immutable GPU-read versions per
+  VB/IB. Actual CPU producers or trusted native readers provide per-consumer
+  dirty ranges. Held versions cannot be overwritten; all held returns busy.
+  Copies/flushes commit a generation only after success. Capability-based memory
+  selection includes noncoherent fallback; no A750-only policy is introduced.
+- BufferBatch retains fixed-array version leases through its reusable submission
+  fence, records read barriers, and handles timeout/retry without freeing pending
+  data. Submission OOM retries; unknown/device loss quarantines handles. Borrowed
+  queue/device and command lifetime remain caller contracts; GPU writes and
+  cross-queue handoffs are unsupported. This is not full device-loss recovery.
+- Production native fixture uses those buffers in actual indexed raster draws,
+  gated by private explicit `buffer_source=resident`. Default stays transient;
+  normal game stays DXVK. Canonical CPU vertex expansion is unchanged. Triple
+  allocations are up front; no single-fixture or gameplay speedup is claimed.
+- Final ASan/UBSan mock suite passes actual CPU COM ownership, 10,000 allocation-
+  free warm cycles, twelve Vulkan/seven C++ creation failures, dirty/flush/queue
+  retry and DEFAULT source lifetime through pending GPU leases. Mocked device
+  loss retains seven native handles; no physical GPU loss was injected.
+- Real Intel Vulkan readbacks pass three submitted old/new versions and 120
+  steady dirty updates per branch, with three fixed allocations and 123/123
+  retirements. Natural plus forced-noncoherent branches pass; the latter is
+  branch coverage, not proof of noncoherent hardware acceptance.
+- All 16 runtime-compiled resident menu draws preserve the prior native images,
+  with clean sanitizers and all draw batches/handles retired. **Pixel gate stays
+  13/16** on Intel (exit1, bound2); the three known failures remain. The old
+  transient/offline stock-logo regression and all 88 factory cases pass.
+- Stock and DD-Turnip standalone physical GPU tests both pass. Each driver runs
+  natural and forced-noncoherent branches, each retaining three submitted old/
+  new versions and 120 steady changed-range readbacks with three fixed memory
+  allocations and 123/123 retirements. Forced noncoherent remains branch coverage.
+- All 20 in-app runtime-compiled resident menu/world/body draws preserve v132
+  native images byte-for-byte, with no offline pack present/read or DXVK draw.
+  All geometry batches retire with zero tracked handles. **Pixel acceptance
+  remains 19/20**; Turnip card002 is still max3 at bound2, explicitly failed.
+- Stock text and Turnip logo previews pass tap/crop and same-process Home/resume;
+  all **753/753** presentation requests retire, with zero handles. These are
+  static viewers, not live native menu navigation. Normal DXVK ready-menu /
+  background and visibly foreground Home/resume pass separately in PID22049.
+  Telemetry records `dxvk,dxvk,game`; the compiler fixture is unselected.
+- The initial normal smoke verified the same PID but its resumed screenshot
+  showed Home, so it is not accepted as a visible-resume pass. Its files and
+  visual-review rejection remain saved. The final harness waits for SDL onStop
+  after Home, verifies top activity/window focus and landscape screenshots, then
+  checks the same PID and actual menu. No app lifecycle patch was needed.
+- Final preferences/cmdline/gamedir/private-file list match the starting snapshot;
+  test configs are removed, the original system-driver marker remains absent,
+  and exact **73-disabled / zero-enabled** addon bytes are restored. The engine's
+  intermediate 72-disabled orphan rewrite is saved; no VPK was enabled/deleted.
+  Installed APK SHA matches above, both app/game PIDs are absent. Original host
+  `final/` metadata remains historical; `phone-validation/` records the new
+  before/after snapshots and source-preservation audit. Launcher/controls/HUD/
+  LAN, SDL Java pointer fixes, media, PGO, bridge and dependencies remain retained.
+
+**Next:** implement the required native device/targets/state/reset/guest-wrapper
+boundary and connect live resources/draws to menu/media/input. The upload stage
+is accepted for this bounded phone corpus, not a complete game-facing device or
+interactive native menu. Full menu, Hotel, FPS/stalls/full stability, physical
+loss and other Adreno/Mali acceptance remain open. Keep all 73 add-ons disabled;
+LAN and settings UI experiments stay deferred.
+
+## Earlier installed checkpoint — runtime native shaders / v132 (2026-11-30)
+
+Read [NATIVE_RUNTIME_SHADERS.md](docs/NATIVE_RUNTIME_SHADERS.md) and
+[the exact evidence](artifacts/native-runtime-shaders-2026-11-30/README.md).
+Installed **132 / 0.132.0-runtime-native-shaders**:
+`artifacts/native-runtime-shaders-2026-11-30/Left4Dead2-v132-runtime-native-shaders-arm64.apk`,
+SHA-256 `b243e6ae31ce89bce295302def13983cec04b2eaafe447f36f9d7f16876c3a3e`.
+Main Build ID **`ebfaa0ee550c9c21507835069bf7ae3205834757`**, with exact main and
+compiler ELF/symbol archives. Retained PGO manifest SHA remains
+`a0496c26334549397ca3fbb8e058d92d698d87a5e7c5159ee94c842bd74a64e6`, with
+`--native-vulkan-probe`. Only libmain changes among ten previous packaged native
+libraries; new `libvkd3d-shader.so` is library eleven. All align/signature/ZIP checks
+pass. No SDL/DXVK/Turnip rebuild or Java regeneration ran.
+
+- New runtime adapter uses pinned vkd3d-shader 2.2 scan/link/compile APIs, paired
+  VS/PS identity, reflected native ABI and the existing relative float-bank
+  repair. Immutable programs have a bounded 64-entry/32-MiB payload LRU. Raw-span
+  warm hits allocate no heap; the native COM overload copies bytecode. No disk
+  cache, async experiment or complete native game-facing device is introduced.
+- Host ASan/UBSan (including actual compiler C sources) and standalone ARM64
+  CPU suites pass 21 real menu/world/body/profile cases, reproducing all shader
+  words and ABI maps. All 42 SPIR-V modules validate. Cache/profile/PS identity,
+  eviction/clear leases, malformed recovery, 64 adapter OOM rollbacks, 10,000
+  allocation-free hits, four-thread cache requests and actual COM producers pass.
+- Host runtime-compiled Vulkan menu output preserves all 16 prior native images;
+  sanitizers/resources pass in SDL offscreen. **Pixel acceptance is still 13/16**
+  against phone references; three Intel card failures remain, bound 2 unchanged.
+- All 20 stock/DD-Turnip phone menu/world/body cases now compile/render from
+  `.l4draw` alone, with `.l4vk` absent, zero offline-pack reads and no DXVK drawing.
+  Every native image is byte-identical to v131. **19/20 pass the pixel gate**;
+  Turnip card002 still fails at max3. Do not mark full menu acceptance complete.
+- Runtime-compiled stock text / Turnip logo previews pass tap/crop and one
+  same-process Home/resume each, retiring all 635/635 presentation requests with
+  zero tracked handles. Viewer input is not engine-menu navigation. Normal DXVK
+  ready-menu/background and Home/resume pass separately in PID28143; telemetry
+  records `dxvk,dxvk,game`. Existing fixture CPU checks and 80 factory cases pass.
+- Early adapter guards were corrected for actual CBV buffers/float4 bool-bank
+  storage. Harness retries fixed old baseline naming/coverage, ADB quoting and
+  rotating background03 readiness. Failed diagnostics remain saved; no shader
+  arithmetic threshold or driver workaround is changed to make them pass.
+- Final configs are removed, marker absent, prefs/cmdline/gamedir/private-file
+  list match the initial snapshot. The engine's 72-disabled orphan rewrite is
+  saved and exact original 73-disabled / zero-enabled bytes restored. v132 is
+  installed and stopped. Preserve launcher/SDL Java, controls/HUD/LAN, media,
+  driver/bridge/lifted code and PGO. Native game mode remains unavailable.
+
+**Next:** GPU buffer upload/renaming and draw submission using the CPU objects,
+dirty ranges and runtime programs; then required native device/target/state /
+guest-wrapper contracts and live menu/media/input integration. Full interactive
+menu, the numerical case, Hotel, gameplay FPS/stalls/full stability, device loss
+and other Adreno/Mali acceptance remain open. No completion percentage or speedup
+is established. Keep all 73 add-ons off; LAN/settings experiments stay deferred.
+Build prerequisite: run `python3 tools/build_native_shader_compiler.py --output reference/vkd3d-compiler/android-arm64`
+before a native-development APK build.
+
+## Earlier source checkpoint — native shader/declaration/geometry objects (2026-11-30)
+
+Read [NATIVE_DEVICE_OBJECTS.md](docs/NATIVE_DEVICE_OBJECTS.md) and
+[the exact evidence](artifacts/native-device-objects-2026-11-30/README.md).
+Real CPU-backed vertex/pixel shaders, declarations and vertex/index buffers now
+register with DeviceState and survive private bindings/snapshots/custom blocks.
+They expose actual COM resource interfaces and owned getters. Weak, generation-
+checked registration tokens retire producers without a raw facade callback or
+public device cycle. The native-development CMake list includes the new source.
+
+- Buffer writes reuse the existing bounded non-consuming dirty journal, with
+  independent consumer generations and allocation-free changed-range/explicit-
+  range copies. Nested locks, descriptors, private data/reentry/OOM, managed
+  priority, DEFAULT reset guards and creation rollback are covered. These are
+  CPU resources; GPU buffer renaming/upload scheduling and live draw submission
+  are still needed. Shader token storage checks structure, not full semantics
+  or compilation. No game-facing native Device9/factory is published.
+- Final host ASan/UBSan and standalone phone ARM64 CPU suites pass, including
+  all 16 actual stock/DD-Turnip menu packets reconstructed byte-for-byte after
+  public refs drop to zero, 10,000 allocation-free restore/lifetime cycles,
+  10,000 write/copy cycles, 20 injected creation-OOM rollbacks, 1,024 registry
+  capacity and 40,000 retained-public-ref pairs. This is not a new phone GPU or
+  concurrent-final-release/TSan result.
+- The host production Vulkan fixture renderer consumes the recovered object
+  data. All 16 readbacks are byte-identical to saved native images; resource
+  retirement and final SDL-offscreen ASan/UBSan checks pass. **Pixel acceptance
+  remains 13/16 against phone references**, with the same three Intel failures
+  and unchanged bound 2. The earlier Turnip card failure remains unresolved.
+- Initial desktop/X11 GPU runs report a 50,048-byte/913-allocation leak. A minimal
+  SDL_Init/Quit program reproduces it without renderer/resource code; saved
+  maps resolve frames to libX11. Final GPU checks use SDL offscreen with leak
+  detection still enabled; original failures remain archived. No desktop SDL
+  or app dependency is patched to hide that diagnostic.
+- Both production objects compile with Android app-target flags. Existing
+  state, CPU texture and 56 renderer-factory regressions pass. No APK build,
+  installation, libmain relink, dependency rebuild or app launch/control ran.
+  v131 below remains installed. The preserved 94-file baseline and final source
+  hashes record changes; launcher/SDL Java/PGO/driver/bridge work is retained.
+- Final read-only phone snapshots match the starting preferences, private files,
+  cmdline, driver marker and exact addon-list bytes: 73 disabled, zero enabled,
+  no app PID. Actual installed APK SHA and cached libmain Build ID remain v131;
+  no test settings or add-on changes need restoration from this source work.
+
+**Next visible goal remains the live interactive native menu.** Connect these
+producers and textures to shader compilation, GPU uploads/draws/targets and the
+native device/guest-wrapper boundary; complete required state/reset contracts.
+Join menu/media/input, then run stock/DD-Turnip navigation/Home-resume checks.
+Do not publish incomplete native game mode or report component counts as an FPS
+gain/completion percentage. Hotel/performance/full-game and broader GPU acceptance
+remain open. Keep 73 add-ons off; LAN and experimental settings UI stay deferred.
+
+## Earlier installed checkpoint — native menu-material draws / v131
+
+Read [NATIVE_MENU_DRAWS.md](docs/NATIVE_MENU_DRAWS.md) and
+[the exact evidence and failure history](artifacts/native-menu-draws-2026-11-29/README.md).
+Installed **v131 / 0.131.0-native-menu-draws**:
+`artifacts/native-menu-draws-2026-11-29/Left4Dead2-v131-native-menu-draws-arm64.apk`,
+SHA-256 `b109aebcc6bfe9b62057d05fd06527e8deb8baa9be11bdabe80dd6cccf7caf59`.
+Exact symbols are archived with Build ID
+`9247dabfa9a7fc8e029740392b02aaf52e812795`. Retained PGO manifest SHA is
+`a0496c26334549397ca3fbb8e058d92d698d87a5e7c5159ee94c842bd74a64e6`, with
+`--native-vulkan-probe`. Only `libmain.so` changes among ten packaged native
+libraries versus v128. SDL Java, newer launcher/controls/HUD/LAN, normal Bink,
+existing bridge/factory and driver libraries remain preserved.
+
+- v129 captured eight actual programmable menu draws on each phone driver:
+  Bink planes, logo, cards and text. Every original-state versus independently
+  rebuilt DXVK reference was byte-exact. Four shaders form VS2.0/PS2.1 and
+  VS3.0/PS3.0 pairs. Category 2 extends the unchanged bounded packet layout;
+  private `scope=menu` adds timed/deduplicated/limited capture. This is a sample
+  corpus, not complete menu-screen coverage.
+- v131 native fixture rendering adds L8 sampling, blend/separate-alpha/stencil
+  state and original vertex component widths. All eight stock menu draws match
+  byte-for-byte. DD-Turnip passes seven; card 002 has max error 3, with only four
+  channel values above the unchanged bound of 2. **That case remains failed;
+  full native-menu acceptance is not complete.** Both text draws are exact;
+  the new menu replay minimum 64 matches its predeclared capture gate, fixing
+  v130's erroneous scene-sized 4096-pixel rejection of 721-pixel text. Scene
+  minimum 4096 and numerical limit 2 remain unchanged.
+- Real native stock text / Turnip logo previews pass tap-to-crop and one same-
+  process Home/resume each, retiring all 1394/1394 present-resource fences with
+  zero tracked handles. Viewer controls are not engine-menu navigation. No CPU
+  reference image is substituted for the actual native GPU attachment.
+- All four stock/Turnip world/body regressions pass; their entire outputs are
+  byte-identical to the earlier accepted v127 native readbacks. Stock remains
+  exact against DXVK, Turnip world/body max errors remain 2/1. This is isolated
+  replay, not native gameplay or a full scene.
+- Final host ASan/UBSan production rendering completes every case with balanced
+  resources and no sanitizer diagnostics, but only 13/16 meet the pixel gate
+  against phone references (three cards reach 3/4). Host codec/state guard,
+  query concurrency, world-input/constant/BC and shader-pack regressions pass.
+  Four actual menu shaders validate for four compiler profiles and all 64
+  paired ABI checks. Build/signature/ZIP and ten-library ELF 16 KiB checks pass.
+- Reference arithmetic, non-fused MAD, scalarised dots and invariant-position
+  experiments do not alter the failing Turnip card. Forced CPU BC decode
+  worsens host differences; mutable sRGB storage does not improve them. None
+  is imported into the app. Explicit host `--reference-profile` diagnostics are
+  retained; use the current adapter under `artifacts/native-body-2026-11-28/`,
+  since the older shader-translation adapter rejects that profile. No GPU
+  validation layer, physical loss or cross-device acceptance ran.
+- The owner briefly deferred phone work, then explicitly reconnected/resumed.
+  v131 is now installed and its complete matrix is recorded. Normal DXVK startup
+  and fully loaded menu Home/resume pass in the same process; renderer telemetry
+  records `dxvk,dxvk,game` on Turnip. The first normal smoke resumed during
+  loading, so a separate ready-menu run was recorded rather than relabelled.
+- Final test configs are removed; the system-driver marker is absent as before.
+  Launcher/LAN prefs, cmdline, saved game directory/private files and exact
+  original 73-disabled addon-list bytes match the initial baseline. Preserve
+  the intermediate engine rewrite dropping disabled `daybreak_v4.vpk`; no addon
+  was enabled/deleted. The app was force-stopped after the final smoke/restoration.
+
+**Next:** resolve the single numerical case, then connect live engine menu
+resources/draws/input to the native device/factory and complete the methods those
+real draws require. This checkpoint does not publish a game-facing native device
+or complete the interactive menu, media sequencing, Hotel, FPS improvement or
+full-game stability. Keep visible outcomes as the priority, not component counts
+or invented completion percentages. Other Adrenos/Mali, LAN acceptance and the
+experimental settings UI remain deferred. Native capability checks contain no
+Adreno 750 whitelist; normal gameplay remains DXVK.
+
+## Earlier installed checkpoint — real native menu background / intro media (2026-11-29)
+
+He asked to continue after raising concern about too many component-only steps.
+Prioritize visible outcomes: **interactive native menu, playable Hotel, then
+measured performance/stability**. Do not report helper/component counts as a
+percentage of a finished renderer. Full native gameplay remains incomplete.
+
+Read [NATIVE_MENU_MEDIA.md](docs/NATIVE_MENU_MEDIA.md) and
+[the exact evidence](artifacts/native-menu-media-2026-11-29/README.md).
+Installed **v128 / 0.128.0-native-menu-media** APK:
+`artifacts/native-menu-media-2026-11-29/Left4Dead2-v128-native-menu-media-arm64.apk`,
+SHA-256 `6ae55ce0620c6ba8f3342a3c6b001f353b6bf62b6db6a18862ca84683a28742d`.
+Exact unstripped symbols are archived with Build ID
+`3dff2458e2c1292645dfa25d79b71810bba595e1`. Retained PGO manifest SHA remains
+`a0496c26334549397ca3fbb8e058d92d698d87a5e7c5159ee94c842bd74a64e6`;
+the APK includes `--native-vulkan-probe`. Only `libmain.so` changes among the ten
+packaged native libraries; newer launcher, SDL Java and existing renderer work
+are preserved. No dependency/renderer-builder regeneration ran.
+
+- New direct Vulkan YUV420P compositor and native FFmpeg/SDL playback mode
+  display the game's actual `l4d2_background02.bik` and `l4d2_intro.bik` on
+  Adreno 750 stock and DD-Turnip. `mode=media-present` runs before guest modules,
+  creates no D3D9 objects or DXVK rendering calls, and reuses the unchanged
+  fixture presenter. **It is a private single-file media mode, not interactive
+  game-menu UI, automatic intro sequencing or native gameplay.** DXVK remains
+  packaged/loaded and the normal game default.
+- Five real playback runs pass, including one Home/resume per movie on Turnip.
+  Clean stock/Turnip background runs each decode/upload 288/288 frames in 12 s
+  with zero skips; stock intro also uploads 288/288. Resume + recording runs
+  skip four background / one intro frames; retain this limitation. All owned
+  GPU/WSI handles and present-resource fences retire. Six compositor memory
+  allocations stay fixed. Intro PCM is decoded/queued and nonzero; audible
+  playback/lip-sync/full-intro acceptance was not measured.
+- Recorded stock background pixels independently match 144 successive source
+  frames, 143 changes in 5.95 s (24.03 visible updates/s; median correlation
+  0.99895). Original media rates are 24 and 1199/50 FPS, not the display present
+  count. This is not a game FPS gain or a full A/V timing result.
+- Host ASan/UBSan, stock/DD-Turnip readback, 48 real YUV-frame conversions,
+  retry/rollback/retirement checks, exact Android objects/strict playback compile,
+  shader regeneration/validation, 56 factory and ten routing cases pass.
+  The normal DXVK menu/background are visible before/after same-process
+  Home/resume on v128; telemetry records `dxvk,dxvk,game` on Turnip. No GPU layer,
+  physical device loss, Hotel/combat benchmark or broader-device test ran.
+- Both private test configs are removed; the system-driver marker is absent
+  as before. Final preferences, cmdline, game-dir/private-file list and exact
+  73-disabled addon-list bytes match the initial baseline. Normal engine startup
+  temporarily dropped disabled `daybreak_v4.vpk` from its list, enabling none;
+  preserve that evidence and the exact restoration record. No addon was deleted.
+  The game was force-stopped after the normal menu smoke and restoration.
+
+**Next visible goal:** join real engine menu textures/draws/input with the native
+UI rasterizer and this media presenter. Complete only the device/resource/state /
+guest-wrapper contracts required for those real draws, then expand toward Hotel.
+Automatic playlist/looping/EOF/audio-tail handling and complete A/V timing remain
+open. Full M3, gameplay/performance and other-Adreno/Mali acceptance remain open.
+Keep all 73 add-ons off; LAN and experimental settings UI remain deferred.
+
+## Earlier source checkpoint — programmable state ownership / custom COM blocks (2026-11-29)
+
+Read [NATIVE_DEVICE_STATE.md](docs/NATIVE_DEVICE_STATE.md) and
+[the exact final evidence](artifacts/native-device-state-2026-11-29/README.md).
+Adds `device_state.h/.cpp` under the native-development flag, an allocation-free
+DEFAULT texture-registry query and private UiState friendship. No game-facing
+device or shader/buffer factory is published. Normal gameplay stays DXVK;
+no APK was built/installed or libmain relinked. The newer M3E launcher is retained.
+
+- Private, kind-checked native-producer references now preserve shaders,
+  declarations, indices and 16 stream buffers/frequencies without device cycles.
+  Constant banks store VS256 / PS224 float registers and 16 int/bool registers
+  per stage; float bits stay exact, booleans normalize. The non-owning registry
+  has 1,024 entries and requires producer unregister/serialized-owner lifetimes.
+  Ownership tests use IUnknown models, not production shader/buffer factories.
+- Allocation-free internal full-store snapshots check owner/epoch. Real custom
+  COM blocks record setters without changing live state; Capture/Apply affect
+  only recorded fields. GetDevice/public block references retain the owner.
+  Nested/invalid calls reject and recording OOM can retry. **Predefined
+  ALL/PIXEL/VERTEX blocks remain NOTAVAILABLE** until their complete state exists.
+- Internal reset-default transitions reject recording/public blocks, registered
+  DEFAULT buffers and DEFAULT CPU textures including private backing. Failure
+  preserves values/epoch; successful transition invalidates old snapshots.
+  This does not reset Vulkan/WSI, cooperative state, targets or guest shadows.
+- Host ASan/UBSan and physical ARM64 CPU tests pass 10,000 allocation-free actual-
+  touch/programmatic restore cycles, private/public-zero/getter ownership,
+  custom masks/constant bits, 1,024 registry entries, four reset / three recording
+  OOM points, End OOM retry and epoch gates. No TSan or GPU validation layer ran.
+- Final Intel/stock/DD-Turnip GPU suites now draw HUD artwork through the recorded
+  block/export and restore original constants/texture/FVF/render state afterward.
+  Unchanged gates pass: synthetic max 0; varying RHW max 1 host / 0 phone; artwork
+  max 1, bound 2; 124/124 batches retired, 130 draws, two vertex allocations,
+  21/21 tracked handles and 120 allocation-stable frames in the main stress run.
+- Four exact Android objects, full host resource regressions and all 52 factory
+  cases pass. Existing fixture/presenter, bridge/routing, libraries, SDL Java,
+  launcher/controls/HUD/LAN and PGO/native flags are preserved. Final installed
+  APK matches `395b3f496ed2098aadab425c8d04df1928979a9b34900678254d90aba77a6af0`.
+  Device before/after snapshots match; all 73 add-ons stay off. No app process
+  was launched or controlled. Evidence records unrelinked libmain identity.
+
+**Next:** actual native shader/declaration/buffer producers, complete predefined
+state/device methods, explicit target/reset/guest-wrapper ownership, then real
+menu/HUD/media and moving-frame comparison. Full M3/gameplay/performance and
+broader Adreno/Mali acceptance remain open. LAN and experimental UI stay deferred.
+Keep PGO + `--native-vulkan-probe`, newer launcher and SDL pointer fixes on rebuilds.
+
+## Earlier verified checkpoint — native UI stock/DD-Turnip acceptance (2026-11-29)
+
+He resumed phone work. The **exact final host-tested UI source** now passes on
+physical Adreno 750 stock Vulkan (driver ID 8) and installed DD-Turnip (ID 18).
+Read [NATIVE_UI_DRAW.md](docs/NATIVE_UI_DRAW.md) and
+[the final device evidence](artifacts/native-ui-device-2026-11-29/README.md).
+Runtime, test and build sources are unchanged. No APK was installed and libmain
+was not relinked in this acceptance checkpoint. Normal gameplay remains DXVK; no native game
+provider, menu/WSI integration or FPS improvement is established.
+
+- Each final phone run checks 1,120 synthetic pixels and varying-RHW interpolation
+  with maximum channel error 0; all 10,240 actual HUD artwork pixels stay within
+  maximum error 1 against the CPU oracle. The predeclared bound remains 2.
+  Stock/Turnip synthetic and actual circle/ring/font RGB PPM files are
+  byte-identical. This is not DXVK parity or CTS acceptance.
+- Each main stress renderer records 130 successful draws, submits/retires
+  124/124 batches, uses two vertex memory allocations and balances 21/21 explicit
+  owned handles. Across 120 steady frames, explicit allocation/pipeline/handle
+  creation counts stay constant. Thirteen initialization rollback controls,
+  partial pipeline/descriptor/recording/flush/fence/submit failures, input bounds,
+  dirty-batch rejection and packet/resource retirement all pass. Error controls
+  are injected; no physical device-loss/permanent timeout or GPU layer ran.
+- Before/after package bytes match latest launcher SHA
+  `395b3f496ed2098aadab425c8d04df1928979a9b34900678254d90aba77a6af0`.
+  Launcher/LAN preferences, game directory, command line, private files and
+  system-driver marker match exactly. All 73 add-ons remain disabled. Neither
+  launcher nor game process was running before/after; tests used no app input /
+  lifecycle commands. No normal-game continuity or lifecycle result is claimed.
+- Accepted source hashes still match the host suite and Android object compile.
+  PGO/native-development flags, newer M3E launcher, controls/HUD/LAN, SDL Java,
+  driver libraries and existing fixtures/routing/bridge are preserved. Read
+  `final-verification.json` for preservation checks and the current library hashes.
+
+**Next:** complete native device/state-block/reset and guest-wrapper ownership,
+then integrate actual menu/HUD/media draws and presentation and compare moving
+output/frame cadence against DXVK. Full M3, Hotel/gameplay, performance/hardening
+and broader Adreno/Mali acceptance remain open. LAN acceptance and experimental
+renderer settings UI stay deferred. Keep PGO + `--native-vulkan-probe` and local
+SDL Java pointer changes on future APK builds. The older phone deferral below
+is resolved by this final device run; keep its failure history as evidence.
+
+## Earlier source checkpoint — native UI rasterization, host complete / phone checks then deferred (2026-11-29)
+
+Read [NATIVE_UI_DRAW.md](docs/NATIVE_UI_DRAW.md) and
+[the accepted evidence / earlier failures](artifacts/native-ui-draw-2026-11-29/README.md).
+Adds `ui_renderer.h/.cpp`, three GLSL shaders, a scoped SPIR-V generator/embedded
+header and standalone raster tests under the existing native-development flag.
+No APK was built/installed and libmain was not relinked. The newer M3E launcher
+checkpoint below is preserved. Native game mode remains unavailable; normal
+gameplay stays DXVK. Full M3 and an FPS/stall improvement remain unestablished.
+
+- Actual DrawPrimitiveUP-style triangle lists now render with immediate bounded
+  vertex copies, D3D9 pixel-centre mapping, reciprocal-W correction, stage-zero
+  colour/alpha combine, native samplers, blending, viewport/scissor and write masks.
+  The current explicit target is initialized single-sample RGBA8 UNORM, with
+  COLOR_ATTACHMENT_OPTIMAL layout and no WSI or game-facing device interface.
+- Two frame slots own vertex buffers, descriptor/command pools and submission
+  fences. Each draw owns a separate descriptor and retains image/sampler packets
+  until its draw fence retires. Cache clearing/public ref release cannot retire
+  those resources early. Pools/storage reset only after retirement. Textures
+  edited/reuploaded within a recording batch cause explicit rejection/cancel /
+  rebuild; full mid-batch game mutation semantics remain device-integration work.
+- Final host Intel ASan/UBSan checks pass all synthetic pixels (max channel error
+  0), varying-RHW interpolation (max 1) and actual touch.cpp circle/ring/font
+  artwork and atlas sampling (max 1), within the predeclared bound of 2.
+  Main stress renderer: 130 draws, 124/124 submitted/retired batches, two vertex
+  allocations, 21/21 explicit handles balanced, 120 allocation-stable frames.
+  Thirteen initialization rollbacks, partial-pipeline failure, descriptor /
+  recording / flush / fence / submit retries and bounded input checks pass.
+- Final Android app-target ui_renderer.cpp compiles; embedded shaders regenerate
+  byte-identically and pass spirv-val. Existing host upload/binding/48-frame movie
+  regression and all 52 factory cases pass. No GPU validation layer ran.
+- Earlier stock Adreno 750 core-raster test passed (123/123 batches retired),
+  **before** the final artwork/perspective/failure controls and API-version gate.
+  The final stock attempt lost ADB before push; DD-Turnip did not start. He
+  replied **Finish host work for now**. Final-source stock/DD-Turnip and final
+  device-state checks remain pending; no more ADB commands followed that reply.
+- Initial phone inspection found 47 enabled add-ons despite the launcher
+  handoff. The exact original addonlist was preserved; only its enable values
+  were changed to restore all 73 disabled under the standing instruction.
+  `device-test-baseline.json` verifies that correction and unchanged preferences /
+  command line / marker. No app process was running at baseline; none was launched
+  or controlled. Final settings/add-on/package bytes were not rechecked after
+  disconnect. Do not claim unchanged final device state or game continuity.
+- The local launcher APK matches the SHA recorded below; installed-byte identity
+  was not rechecked this turn. The local unrelinked libmain Build ID remains
+  `a5a4e8d6488c839781846e66d5390fb92f9702ad`. PGO manifest SHA remains
+  `a0496c26334549397ca3fbb8e058d92d698d87a5e7c5159ee94c842bd74a64e6`.
+  Existing fixture/presenter, bridge/routing, launcher and SDL Java sources are
+  preserved. Initial harness compile/cleanup assertion failures are retained
+  and excluded; the latter was a standalone SIGABRT, not a game crash.
+
+**Next:** final stock/DD-Turnip checks when phone work resumes, then complete
+native device/state-block/reset and guest-wrapper ownership. Connect actual
+menu/HUD/media and presentation only after those contracts work, comparing
+moving output/frame cadence with DXVK. No native menu/gameplay, Mali/other-Adreno,
+visible-video or full stability acceptance yet. LAN and experimental renderer
+settings UI stay deferred. Future APK builds must retain PGO,
+`--native-vulkan-probe`, the newer launcher and local SDL Java pointer fixes.
+
+## Latest Launcher / UI checkpoint — M3E animations on v127 (2026-11-29)
+
+Installed APK on `10CF9U16AP005KP` is `/home/xhyn/Left4Dead2-v127-launcher-arm64.apk`
+(SHA-256 `395b3f496ed2098aadab425c8d04df1928979a9b34900678254d90aba77a6af0`, built with
+retained PGO manifest SHA `a0496c26334549397ca3fbb8e058d92d698d87a5e7c5159ee94c842bd74a64e6`
+and `--native-vulkan-probe`). Added Material 3 Expressive animations across the landscape
+Launcher (`LauncherActivity.kt`, `SettingsComponents.kt`, `SettingsScreen.kt`,
+`AddonsScreen.kt`, `HomeScreen.kt`, `DataScreen.kt`):
+
+- Directional horizontal slide + spring fade between `Play` / `Mods` / `Data` / `Settings` tabs.
+- Spring press-scale micro-interaction (`bounceClickScale`) on top-bar tabs/Play CTA, hero Play button, and Mods summary card; animated top-bar tab pill colors and status layout size (`animateContentSize`).
+- `SettingsScreen` category rail highlight colors, animated category header cross-slide, vertical detail-pane transitions, and direction-aware `M3ERowStepper` value flips.
+- `AddonsScreen` `animateItemPlacement` list transitions, enabled-card tint animation, loading bar and orphan-cleanup `AnimatedVisibility`; `DataScreen` animated verification colors/badges and storage permission reveal.
+- Verified on `10CF9U16AP005KP` across all 4 tabs, category switching, stepper toggle (`High` -> `Very High`) + `Undo Changes` restore, with clean `logcat` (`AndroidRuntime:E` / `System.err:W` empty) and `0/73` disabled add-ons preserved.
+- Host test suites (`renderer_factory_test.py`, `native_present_frame_test.py`, `native_texture_resources_test.py`) passed after final Kotlin edits. (`native_ui_state_test.py` requires running its arm64 binary directly, unchanged).
+
+## Earlier source checkpoint — texture bindings / internal UI state, synced launcher (2026-11-28)
+
+Read [NATIVE_TEXTURE_BINDINGS.md](docs/NATIVE_TEXTURE_BINDINGS.md) and
+[the exact final evidence](artifacts/native-bindings-2026-11-28/README.md).
+The newer landscape launcher checkpoint below is preserved. Installed APK
+SHA-256 was rechecked as
+`694157cb7b4f253c3e6055c2c06bf49c0ad725b07ab0e86045b64dfd6b864b83`;
+installed/local libmain Build ID is `a5a4e8d6488c839781846e66d5390fb92f9702ad`.
+**This binding work built/installed no APK and did not relink libmain.** Older
+package hashes/process records below are historical. There is no Git remote;
+sync here means inspecting/incorporating the shared checkout, not fetching a remote.
+
+- Adds `ui_state.h/.cpp` and `texture_bindings.h/.cpp` under the existing native
+  development flag. Bounded native image/sampler caches return packet-owned
+  references; cache eviction cannot destroy upload/draw-held resources. Callers
+  must retain packets through their actual draw fences and keep the borrowed
+  device alive. No descriptor sets or native UI draw are implemented yet.
+- GPU colour images have capability-checked paired linear/sRGB views sharing
+  memory. Samplers map explicit filter/address/mip/managed-LOD state; arbitrary
+  border colours, unsupported filtering/swizzles/capabilities reject. Missing
+  mutable support permits linear-only backing, never a silent sRGB substitute.
+  Failed view/sampler creation cannot publish/destroy poisoned failure outputs.
+- CPU `TextureLease` separates public COM/device ownership from private backing
+  used by native state, snapshots and GPU caches, preventing the future device/
+  bound-texture cycle. Final private removal is serialized with registry promotion.
+  Leases/internal snapshots require the owning native device to outlive them.
+- Internal eight-stage UI snapshots restore the explicit supported subset with
+  no allocation. Host/ARM64 tests extract the synced touch.cpp's actual 33-call
+  setup and pass 10,000 allocation-free capture/mutate/restore cycles. This is
+  **not** IDirect3DStateBlock9 ALL, arbitrary game shader/stream/target restoration
+  or actual HUD drawing. A public state block needs a complete device contract.
+- Final host Intel ASan/UBSan and physical stock/DD-Turnip suites pass paired-view
+  switching (128 allocation-stable switches), real sampler behavior, bounded-cache
+  pressure, packet retention, second-view/sampler OOM and capability rejection.
+  Existing 13 format/view and 48 real menu-frame tests retain exact raw copies,
+  zero plane-sampling error, 144 upload retirements, five steady uploader
+  allocations and zero tracked uploader handles. Numeric compatibility bounds
+  remain explicit; no GPU validation layer, WSI or visible native movie test ran.
+- Full host/ARM64 resource regressions pass, including 100,000 private-backed
+  public promotions. All 52 host factory cases pass. Four exact Android app-target
+  objects compile. Final accepted hashes match current source; older UI results
+  were superseded after touch.cpp changed during the shared launcher work.
+- Post-sync package/preferences/command-line/private files/driver marker match
+  the final read-only inspection. All 73 add-ons remain disabled. Neither app
+  process was running at baseline; no app launch/input/lifecycle commands were
+  used, and no normal-game continuity is claimed. PGO manifest SHA remains
+  `a0496c26334549397ca3fbb8e058d92d698d87a5e7c5159ee94c842bd74a64e6`.
+
+**Next:** real UI DrawPrimitiveUP vertex/raster/blend/scissor pipelines with
+per-frame descriptor/packet retirement; complete native device/state-block,
+reset and guest-wrapper lifetimes before publishing a game-facing provider.
+Then accept moving menu/intro against DXVK pixels and visible-frame cadence.
+Native gameplay remains unavailable; normal gameplay stays DXVK. This is not
+an FPS/stall, Mali or other-Adreno acceptance result. LAN acceptance and
+experimental settings UI remain deferred. Future APK builds must retain PGO
+and `--native-vulkan-probe`; preserve local SDL Java pointer-input changes.
+
+## Latest Launcher / UI checkpoint — landscape M3E on v127 (2026-11-28)
+
+Installed APK on `10CF9U16AP005KP` is `/home/xhyn/Left4Dead2-v127-launcher-arm64.apk`
+(SHA-256 `694157cb7b4f253c3e6055c2c06bf49c0ad725b07ab0e86045b64dfd6b864b83`, built with
+retained PGO manifest + `--native-vulkan-probe`). Added the landscape Material You 3 /
+3E Launcher (`Play`, `Mods`, `Data`, two-pane `Settings`), `:game` process isolation on
+`L4D2Activity`, `L4D2_HAPTICS` / Nintendo hint fixes, and non-blocking `cmdline.txt` merge
+(`EXTRA_FROM_LAUNCHER` gating so direct `adb am start` runs keep using `cmdline.txt`).
+Verified all 4 Launcher tabs, `:game` launch, and `0/73` disabled add-ons on device.
+
+## Earlier source checkpoint — native GPU texture uploads, v127 unchanged (2026-11-28)
+
+The checkout now also implements `texture_upload.h/.cpp` under the existing
+native development CMake flag. Read
+[NATIVE_TEXTURE_UPLOADS.md](docs/NATIVE_TEXTURE_UPLOADS.md) and
+[the exact final evidence / earlier failures](artifacts/native-uploads-2026-11-28/README.md).
+**No APK was built/installed, and libmain was not relinked.** Installed version
+and latest in-app native presentation checkpoint remain v127 below. The new
+object compiles with exact app-target Android flags; next APK builds must retain
+the same PGO manifest and `--native-vulkan-probe`.
+
+- CPU resources now feed native VkImages/views through two reusable mapped
+  staging slots and upload fences. GPU formats, image limits, memory types and
+  filtering capability are queried; no GPU-model gate exists. The nine byte
+  formats include luminance/alpha swizzles and XRGB alpha-one views; four colour
+  formats also have an explicit sRGB creation option. Sampler-state switching /
+  paired shared views remain future binding work.
+- Dirty mip rectangles use bounded, allocation-free staging copies. Generations
+  advance only after successful QueueSubmit; clean reuse does not wait on a
+  busy staging fence. Recording/flush/OOM failures retry without acknowledging
+  data. Transient timeouts preserve resources. Unknown submission/device-loss /
+  unretired destruction retains native handles; borrowed-device lifetime is the
+  owner's obligation. These permanent unsafe paths were not physically induced.
+  Draw users must retain their own image references through draw completion:
+  upload fences do not retire later sampling commands.
+- Final host Intel ASan/UBSan and standalone Adreno 750 stock/DD-Turnip suites
+  pass: 13 format/view cases, exact raw mip/dirty/recreation copies and 39 format
+  upload retirements per run. Each additionally uploads/samples all Y/Cb/Cr
+  planes of 48 actual menu frames: 66,355,200 exact payload bytes, 144/144
+  submissions retired, zero plane-sampling error, FNV `48ab00cfbb66feb8`.
+  Five uploader Vulkan allocations remain constant over each movie sequence;
+  tracked handles/bytes finish at zero. This excludes driver/harness allocations.
+- Initial sampler-oracle assumptions failed and are retained. Packed-565 uses
+  either exact direct normalization (phone) or exact expanded-8-bit profile
+  (Intel), each checked within 0.00002. sRGB uses an explicit compatibility smoke
+  bound of one 8-bit step plus 0.00002: observed maximum 0.00367844 phone /
+  0.00114751 host. This is not strict numeric/DXVK material parity or CTS
+  acceptance. Existing world/body fixture gates and runtime sources are untouched.
+  The initial stock standalone oracle failure aborted that test process; its
+  SIGABRT is not a game crash. Host multi-ICD discovery leaked 1,098 bytes on
+  vkCreateInstance stacks; isolated active-Intel ICD runs pass without any
+  sanitizer suppression/disable. Exact external module remains unidentified.
+- Partial-allocation/capability/recording/submit/flush/timeouts/staging-bound
+  controls pass. Forced flush is not real non-coherent-cache acceptance.
+  Full CPU resource regressions and all 52 factory cases pass; the test-only
+  119-slot D3D9 fake-device generator is shared by both suites. Production CPU
+  resource source is unchanged. No GPU validation layer ran.
+- Standalone tests load system Vulkan or the installed DD driver through the
+  pinned AdrenoTools archives, verifying actual driver IDs. They use/remove
+  unique `/data/local/tmp` files, with no app lifecycle/input or saved-setting
+  commands. No SDL Java, driver/library, launcher, game factory or private
+  startup mode changed. No native menu/gameplay, WSI/lifecycle or FPS/stall
+  improvement is established by this component. Mali/other Adrenos remain
+  untested; the host Intel result is component-only.
+
+Final installed APK hash remains
+`9234917aec0abcee8cd94e42fd5c0e916fb2e0e42d8e466e15e8b6ae4f6121dd`;
+PGO manifest SHA remains
+`a0496c26334549397ca3fbb8e058d92d698d87a5e7c5159ee94c842bd74a64e6`.
+Preferences, command-line, driver marker and all 73 disabled add-ons match
+pre-test bytes. **Phone has no game process at final inspection:** Android
+records PID 6813 force-stopped by `single-cleaner` at 20:09:08. The app was not
+relaunched; no same-process normal-game continuity is claimed. See final-state
+and ApplicationExitInfo evidence. Earlier v127 main-menu/PID records below are
+historical. LAN acceptance and experimental UI stay deferred.
+
+**Next:** native device texture/sampler bindings, real UI/fixed-function draw /
+state restoration, then native menu/media with DXVK image and visible-frame
+comparison. Full M3, device reset and guest shadow retirement, Hotel and gameplay
+remain open. Do not promote the native game provider yet.
+
+## Earlier source checkpoint — native texture resources, v127 unchanged (2026-11-28)
+
+The checkout adds `runtime/renderers/native_vulkan/texture_resources.h/.cpp`
+under the existing native-renderer CMake flag. Read
+[NATIVE_TEXTURE_RESOURCES.md](docs/NATIVE_TEXTURE_RESOURCES.md) and
+[the evidence](artifacts/native-resources-2026-11-28/README.md).
+**No APK was packaged or installed in this source checkpoint.** Installed package
+and latest accepted GPU behavior remain v127 as recorded immediately below.
+The exact app-target Android object compiles, without relinking `libmain.so`.
+Keep the retained PGO manifest and native-development flag on the next APK build.
+
+- Implements actual IDirect3DTexture9 / contained IDirect3DSurface9 COM objects:
+  stable identities, device/container lifetime, independently owned private
+  data, pool/usage/format/mip validation, padded locks and texture/surface copies.
+  Current explicit subset is nine uncompressed byte formats, with a shared
+  configurable pixel-storage budget. Unsupported formats/usages/shared handles,
+  autogen mutation and GDI operations reject explicitly. There is no device
+  implementation, GPU backing, native factory promotion or successful fake draw.
+- Per-level non-consuming 32-change upload history preserves independent
+  consumers and conservatively handles missing history. Owned snapshots cannot
+  be changed by later source writes. Allocation-free `copy_upload` targets
+  caller-owned staging; its GPU lifetime and generation acknowledgement remain
+  the future uploader's obligation. PreLoad records pending upload, not GPU
+  residency. COM lifetime and dirty-copy logic are distinct from GPU retirement.
+- Host Clang ASan/UBSan and physical standalone ARM64 CPU tests pass, including
+  1,800 randomized subrect copies over nine formats, 4,000 concurrent writes /
+  snapshot consistency checks, 50,000 reference pairs, dynamic mip DISCARD,
+  private-data ownership and allocation rollback (15 host / 16 ARM64 failure
+  points). No TSan or GPU validation ran. The first host suite's negative-enum
+  test invoked C++ enum UB; replaced with the ABI's valid FORCE_DWORD sentinel
+  for out-of-range pool testing, with sanitizers still fully enabled.
+- Forty-eight consecutive real `l4d2_background02.bik` frames, host-decoded to
+  1280x720 YUV420P, pass exact plane copies through three L8 texture pairs on
+  both host/phone. Aggregate FNV checksum `48ab00cfbb66feb8` matches. Persistent
+  source-pointer reuse and bridge-style flush are emulated; this does not run
+  actual guest marshalling, native decode/audio, Vulkan sampling or visible video.
+- The existing 52 factory/parser/failure/concurrency cases pass. Native game
+  mode remains unavailable and routes to DXVK before objects are published.
+  Existing renderer routing, bridge/shadows, fixture/probe sources, Java and
+  all dependency libraries are unchanged. All 73 add-ons remain off; LAN and
+  experimental settings UI remain deferred. Final device evidence records
+  the unchanged v127 package, process, settings, command-line and add-on list.
+
+**Next:** capability-checked native GPU images/views and fenced staging uploads,
+then device texture bindings and real UI/fixed-function/state restoration.
+Before publishing a game-facing provider, accept reset and guest wrapper/shadow
+retirement through surface/container lifetimes as well. The complete M3 menu /
+media milestone, moving native output, Hotel and gameplay are still open. This
+checkpoint is not an FPS/stall fix or driver/cross-device acceptance result.
+
+## Latest runtime checkpoint — v127 native fixture presentation (2026-11-28)
+
+Current source and installed APK on `10CF9U16AP005KP` are **v127 /
+`0.127.0-native-fixture-present`**. Installed hash matches
+`artifacts/native-present-2026-11-28/Left4Dead2-v127-native-present-arm64.apk`:
+`9234917aec0abcee8cd94e42fd5c0e916fb2e0e42d8e466e15e8b6ae4f6121dd`.
+The retained PGO manifest and `--native-vulkan-probe` remain enabled. Only
+`libmain.so` differs among ten native libraries versus v123; all ELF LOAD
+alignments remain >=16 KB. SDL3, DXVK, DD-Turnip, proxy/AdrenoTools/hooks, the
+v119 launcher and local SDL Java pointer-input changes are preserved.
+
+Read [NATIVE_FIXTURE_PRESENTATION.md](docs/NATIVE_FIXTURE_PRESENTATION.md) and
+[the full evidence/attempts](artifacts/native-present-2026-11-28/README.md).
+**Real native world/body attachments now display through SDL on both drivers.**
+
+- Four fresh same-APK previews: Turnip body 3,044 presents; stock body 3,045;
+  Turnip world 3,029; stock world 3,043. All 12,161 queued present-resource
+  fences retire before cleanup. Each run survives ten Home/resume cycles in
+  the same process, makes eleven swapchains, handles tap-to-crop and exits
+  with zero tracked handles. Body sessions create/destroy 103 explicit handles,
+  world 89. Body/world allocation counts remain 23/17 across resume.
+- The new `fixture_present.h/.cpp` borrows the fixture renderer's selected
+  instance/device/unified graphics-present queue and GPU output. It owns WSI
+  and two persistent synchronization/command slots. A compatible-format GPU
+  copy into UNORM preserves encoded colour bytes; GPU nearest blits display
+  that image. No rendered readback/reference image is uploaded for display.
+  Crop bounds come from actual native pixels. Screens show full/zoom/resumed
+  output, not full levels/actors or an animation sequence.
+- The new path queries KHR/EXT surface/swapchain maintenance and its feature.
+  Both physical drivers use KHR present-resource fences. Acquire/submission/
+  present fences guard reuse/destruction; resize/background/teardown drain
+  pending work. Lifecycle watching starts before GPU setup and publishes
+  atomics only. Present-resource fences do not measure physical scanout/FPS.
+  Failure to retire retains potentially in-flight resources and reports failure.
+- Actual surfaces require INHERIT alpha (support/selection 8), format 37,
+  five images and identity/compositor rotation. Transfer/blit support and a
+  unified graphics/present queue are required by capability, not GPU model.
+  EXT, separate-queue, pre-rotation, transparency and other-device acceptance
+  remain open. The old M1 pattern probe is untouched; its independent idle-
+  based teardown limitation is not marked resolved.
+- Native readback bytes are unchanged from v123 body/v121 world: stock exact,
+  Turnip body max 1 / world max 2. All four retained headless regressions also
+  pass with their prior bytes, zero presents and 67 body / 53 world handles
+  released. No pixel threshold/reference was changed.
+- Host ASan/UBSan checks exercise actual presenter selection/retirement/draw/
+  cleanup, timeout/resize/surface-loss/OOM/device-loss/error paths, KHR/EXT
+  selection, unsafe-cleanup retention and 10,000 aspect-fit cases. All 52
+  factory/parser/failure cases, eight native-enabled routing/pause-hint/identity
+  cases and the unchanged M1 frame-dispatch regression pass. No GPU layer ran.
+- v124/v125 were uninstalled build/review stages. The first v126 build had a
+  namespace error; fixed before installation. Its first phone run passed the
+  body readback but rejected unsupported OPAQUE alpha before presenting, with
+  complete cleanup. v127 selects supported INHERIT. An early v127 focus-
+  interrupted preview is retained/inconclusive and excluded; only the four
+  fresh final runs above are accepted. Exact symbols/build IDs and attempts
+  are retained; v127 build ID `f4c8c681f953e4a3684d35ca0ea7e7967048d3f3`.
+
+New private mode: `renderer=native-vulkan`, `mode=fixture-present`, with the
+existing draw replay tag and matching fixture/companion. `fixture-replay` stays
+headless. The preview enables SDL nonblocking Android pause before SDL init;
+normal game defaults are unchanged. Results are finalized after Escape/teardown;
+fresh tags are required. No experimental UI/automatic setting was added.
+
+Final phone state: PID **6813**, normal DXVK/Turnip animated main menu. Hotel
+world/weapon/survivor/HUD rendering, touch view/movement/fire and same-PID
+Home/resume passed bounded smoke checks. Menu frames change across eight
+seconds. Private renderer/capture/forced-system files and own CFG are absent;
+launcher/LAN prefs, command-line and all-73-disabled add-on list match pre-test
+bytes. Saved Skip Intro, GPL Auto and legacy async off are retained. See
+`artifacts/native-present-2026-11-28/final-device-state.json`.
+
+This is static fixture presentation on one Adreno 750, not native gameplay,
+full stability, cross-device acceptance or an FPS/stall result. **Next: native
+game-facing object/resource/state interfaces for real menu/media rendering.**
+The native game provider remains unavailable; requesting native game mode still
+routes to DXVK before publishing objects. Full actors/scenes, broader numeric/
+capability validation and gameplay remain later gates. All 73 add-ons remain
+disabled; LAN acceptance and experimental settings UI stay deferred.
+
+## Latest runtime checkpoint — v123 native body fixture (2026-11-28)
+
+The preceding runtime checkpoint was **v123 /
+`0.123.0-native-body-fixture`** on `10CF9U16AP005KP`. Its installed hash matched
+`artifacts/native-body-2026-11-28/Left4Dead2-v123-native-body-arm64.apk`:
+`1c022e46d21d9a841f9da9ed922df02cd6c5ef46890385bfc332aae1ef9d55d1`.
+The retained PGO manifest and `--native-vulkan-probe` remain enabled. Only
+`libmain.so` differs among the ten packaged libraries versus v121; every ELF
+retains >=16 KB LOAD alignment. SDL3, DXVK, DD-Turnip, AdrenoTools/proxy,
+hooks, the v119 launcher and SDL Java pointer-input fixes are unchanged.
+
+Read [NATIVE_BODY_FIXTURE.md](docs/NATIVE_BODY_FIXTURE.md) and
+[the evidence/failed attempts](artifacts/native-body-2026-11-28/README.md).
+**Both captured native body draws now pass**, extending the world checkpoint:
+
+- Stock matches its saved DXVK body reference byte-exactly (129,959 RGB pixels,
+  7,568 triangles). Turnip's maximum RGBA byte error is 1 (182 differing bytes,
+  5,594 RGB pixels, 8,088 triangles). Both native coverage masks match their
+  respective references; fresh-process repeats are byte-identical. Each run
+  completes one native draw/fence/readback and destroys all 67 tracked handles,
+  including 22 memory allocations. No DXVK render calls/native presents occur.
+- The native subset now handles seven active body inputs, raw/converted
+  weights, actual auxiliary streams, bool-bank padding, BC3 normal textures
+  and XRGB alpha-one views. Stock's captured private normal/weight fixes are
+  retained. All active inputs/resources in these pairs are bound; general
+  missing-stream/NULL-resource support remains open and currently rejects.
+- A host companion-pack repair detects dynamic float-bank indexing. vkd3d
+  2.2's original body modules declare only 61 registers while `c60[a0]` reads
+  the larger bone palette. The packer expands only the array declaration to
+  the captured capacity (256 VS / 224 PS), preserving original constants and
+  arithmetic, then validates/reflects the result for the full upload. Exactly
+  the two body VS modules in the five-shader corpus require this repair.
+- Body profile 2 (`reference-any-denorm-signed-zero`) explicitly disables
+  vkd3d arithmetic refactoring, with ANY f32 denormals. The host adapter uses
+  the public 2.2 flag overrides and advertises KHR float controls. Native code
+  queries f32 SignedZeroInfNanPreserve support before device creation and
+  requires Vulkan 1.2 core float controls or its KHR extension. Both phone
+  drivers passed the core path. The older extension/unsupported-device paths
+  and exceptional numeric inputs are not physically accepted. World profile
+  1 remains unchanged; unknown profiles reject before Vulkan initialization.
+- v123 world regressions use both legacy `opaque.*` and canonical `fixture.*`
+  filenames and retain the exact v121 readback bytes (Turnip max 2 / stock 0).
+  The max-error-2/coverage/completion/handle gate was not loosened. Earlier
+  v122 uncorrected-bank failures and the Turnip portable-profile three-pixel
+  mismatch are retained and excluded from acceptance.
+- Host ASan/UBSan checks cover both actual body packets/streams/weights/bools
+  and missing-input rejection. Tests on all five original shaders verify
+  bank-repair bounds, unchanged arithmetic/constants, idempotence and Vulkan
+  validation. The sanitized host adapter compiles all three body modules in
+  the accepted profile; its pinned C library is uninstrumented. Paired shader
+  interfaces/descriptors and final SPIR-V validation pass. No GPU layer ran.
+- Exact v122/v123 symbols and source snapshots are retained. v123 build ID:
+  `2662336f760a7df73914ef712419f0525dbff970`. Historical factory/M1 frame-loop
+  sources are unchanged; their complete acceptance suites were not rerun.
+
+Private fixture mode remains `renderer=native-vulkan`, `mode=fixture-replay`
+plus the existing draw replay tag. Canonical input names are `fixture.l4draw`
+and `fixture.l4vk`; old `opaque.*` is a fallback when canonical input is absent.
+The packer records explicit compiler/numeric profile, repaired bounds, shader
+hashes and ABI. These are developer companions, not an on-device compiler or
+packaged shader catalogue. No experimental UI or automatic game setting was added.
+
+Final phone state: PID **12853**, normal DXVK/Turnip animated main menu.
+Bounded Hotel world/weapon/survivor/HUD rendering, touch view/movement/fire
+(15 to 14 rounds), and same-PID Home/resume passed. Menu background changes
+over an eight-second pair. Private renderer/capture/forced-driver overrides
+and own CFG are absent. Launcher/LAN prefs, command-line and all-73-disabled
+add-on list match pre-test bytes; saved Skip Intro is unchanged. GPL Auto and
+legacy async off remain. Installed hash and cleanup checks are in
+`artifacts/native-body-2026-11-28/final-device-state.json`.
+
+This is isolated offscreen world/body rendering on one Adreno 750 with two
+drivers, not native gameplay, complete actors/scenes, full stability or an FPS/
+stall result. **Next: native presentation of the captured world/body output**
+through SDL, with presentation/lifecycle hardening; then the game-facing
+resource/state subset for menu/media. M1 formal present-completion hardening,
+broader numeric/material/device coverage and full gameplay remain open. Normal
+gameplay stays DXVK. All 73 add-ons remain disabled; LAN acceptance is deferred.
+
+## Latest runtime checkpoint — v121 native world fixture (2026-11-28)
+
+The preceding runtime checkpoint was **v121 /
+`0.121.0-native-world-fixture`** on `10CF9U16AP005KP`. Its installed APK hash matched
+`artifacts/native-draw-2026-11-28/Left4Dead2-v121-native-world-arm64.apk`:
+`d1f8cfd1ad186fbfc97c4751846a5e791ad2a60f158c1bc41102083ca3c8054a`.
+Both the retained PGO manifest (hash below) and `--native-vulkan-probe` remain
+enabled. Only `libmain.so` differs among the ten packaged libraries versus
+v119; every library retains >=16 KB ELF LOAD alignment. The v119 launcher,
+controls/HUD/LAN, SDL Java fixes, SDL3, DXVK, DD-Turnip and hooks are preserved.
+
+Read [NATIVE_WORLD_FIXTURE.md](docs/NATIVE_WORLD_FIXTURE.md) and
+[the evidence/attempts](artifacts/native-draw-2026-11-28/README.md).
+The first real **native Vulkan world draw** now passes the fixed GPU readback
+gate on both available driver paths. Normal gameplay remains DXVK.
+
+- A separately owned, WSI-free Vulkan device renders the captured opaque world
+  packet before D3D9 factory/guest PE loading. Paired portable vkd3d 2.2 SPIR-V,
+  explicit descriptors/constant packing, canonical vertex inputs, queried BC
+  formats, sRGB, sampler/raster/depth/scissor and fence-completed readback are
+  implemented. There are no DXVK render calls or native presents in this path.
+- Stock readback matches its own DXVK reference byte-exactly (12,148 RGB
+  pixels). Turnip differs by at most 2 levels over all RGBA bytes (983 different
+  bytes, 43,452 RGB pixels). Both coverage masks match; both fresh-process
+  repeats are byte-identical. Each run completes one 128-triangle indexed draw
+  and releases all 53 tracked handles, including 16 memory allocations.
+- The companion `L4VK0002` pack explicitly records reference anisotropy 4,
+  matching the retained DXVK profile override missing from guest sampler
+  states. Old packs reject. v120's first CPU-BC/no-override attempts failed
+  the unchanged max-error-2 gate (20 Turnip / 26 stock); retained and excluded.
+  Both accepted drivers use native BC1 sRGB. CPU fallback is host-tested,
+  not separately exercised on the GPU.
+- A wrong companion/packet pairing rejects before Vulkan device creation,
+  with zero draws/handles and no DXVK substitution. Actual pack/vertex/constant/
+  BC sanitizer checks and 1,000 repaired-CRC mutations pass, along with 48
+  factory/parser/failure/concurrency cases, six native-mode routing cases and
+  the unchanged M1 frame-order/fault regression harness. No GPU layer ran.
+- Exact v121 native symbols/build ID and packaging hashes are preserved in
+  the evidence directory; v120 symbols and failures are retained too.
+
+Private startup mode is `renderer=native-vulkan`, `mode=fixture-replay` plus
+the existing `draw-capture.conf` replay tag. It requires an exact `opaque.l4draw`
+and `opaque.l4vk` in a fresh fixture directory. No experimental UI was added.
+This is one offscreen world-material patch per driver on one Adreno 750, not
+native gameplay, strict numeric acceptance, cross-device stability or an FPS
+gain. **Next: native character-body replay**, including missing streams/NULL
+resources and the stock private weight/normal variants. Native presentation
+integration, game-facing COM/resources/state, menu/media/scenes and M1 formal
+present-completion hardening remain open.
+
+Final phone state: PID **14697**, normal DXVK/Turnip moving main menu. Hotel
+survivor/weapon/world/HUD rendering, touch view/movement and same-PID Home/resume
+passed bounded checks. The menu background changes across eight-second samples.
+Private renderer/capture/forced-driver files and own temporary CFG are absent;
+launcher/LAN prefs, command-line and all-73-disabled add-on list match pre-test
+bytes. Skip Intro remains at its preceding saved value. GPL Auto / legacy
+async off are retained. See `artifacts/native-draw-2026-11-28/final-device-state.json`.
+No full campaign, LAN, movie-smoothness or performance acceptance is claimed.
+
+ADB initially had no transport despite a USB-visible phone. A fresh separate
+port-5038 server restored access; it still reported the native USB backend.
+After testing, that temporary server and the stale original were stopped, and
+the original SDK adb 37.0.1 was restarted on normal port 5037. The phone is
+visible through ordinary `adb devices` again, with the same running game PID.
+
+## Latest UI & Launcher checkpoint — v119 Material You Launcher (2026-11-28)
+
+The launcher checkpoint was **v119 / `0.119.0-material-launcher`** on `10CF9U16AP005KP`,
+built cleanly on top of the synced `v112`/`v118` native runtime with both PGO
+(`artifacts/cpu-optimization-2026-11-26/training/manifest.json`) and `--native-vulkan-probe`.
+
+- APK: `/home/xhyn/Left4Dead2-v119-launcher-arm64.apk` (120 MB)
+- SHA-256: `0ac6108dd0bab43e7dd19342407d62f8aa50ad39a9bbee0ad52d4e3b0abaa9f1`
+- Retained PGO manifest SHA-256:
+  `a0496c26334549397ca3fbb8e058d92d698d87a5e7c5159ee94c842bd74a64e6`.
+- Launcher UI (`LauncherActivity`, Material 3 + Android 12+ `dynamicColor` Light/Dark):
+  - **Home**: Hero Play card + start target selector, Game Files Location picker/auto-scan (`gamedir.txt`), Add-ons summary, Quick LAN Co-op (Join / Host LAN map picker; keeps in-game `LAN` button in `LanBrowser.kt`), and active runtime status chips.
+  - **Add-ons**: Dedicated VPK manager (`AddonsScreen.kt` + `AddonManager.kt`) with search, Enabled/Disabled/Issues filters, per-mod toggles (`addonlist.txt`), VPK/ZIP import, Enable/Disable All, and orphan cleanup. In-game main-menu `MODS` button removed from `runtime/shims/touch.cpp` (only `BACK` and `LAN` remain).
+  - **Controls**: Touch HUD toggle/sensitivity/opacity (`save/touch.cfg`), corner hint pill mode (`Auto` / `KBM` / `Pad` / `Off`), custom layout reset (`touch_layout.cfg`), Nintendo A/B X/Y swap (`L4D2_NINTENDO`), and auto-skip cutscenes (`L4D2_SKIP_CUTSCENES`).
+  - **Settings**: Game folder (`gamedir.txt`), Turnip vs System Vulkan (`system_vulkan.txt`), resolution preset, gamma (`autoexec.cfg`), and safe launch flags (`-novid`, `cl_showfps`, `-console`, custom `cmdline.txt`). Experimental M1/M2 renderer settings remain omitted per `AGENTS.md`.
+- Device checks on `10CF9U16AP005KP`: verified dynamic Material You Light/Dark rendering across all 4 tabs (0 enabled / 73 disabled add-ons), launched `L4D2Activity` into Source intro + main menu, and confirmed only `BACK` and `LAN` appear top-left (no `MODS` button).
+- Compose Preview: `com.valvesoftware.l4d2.HomeScreenKt.HomeScreenPreview` rendered in Light & Dark via Android Compose Preview sidecar.
+
+## M2B offline shader comparison — v119 unchanged (2026-11-28)
+
+Read [SHADER_TRANSLATION.md](docs/SHADER_TRANSLATION.md),
+[tool/build instructions](tools/shader_compare/README.md) and
+[accepted evidence](artifacts/shader-translation-2026-11-28/README.md).
+The provisional compiler for the first native fixture renderer is
+**vkd3d-shader 2.2**. DXSO remains our reference; native game promotion still
+requires GPU image correctness and capability/state/lifecycle gates.
+
+- Four M2A fixtures supply five unique shaders, including SM2.0/2.1 world
+  materials and both SM3 character vertex variants. DXSO and both explicit
+  vkd3d profiles compile/validate all five: 15/15 Vulkan 1.1 SPIR-V outputs.
+- All twelve fixture/profile scalar/vector interface and descriptor layout
+  checks pass. vkd3d now uses its public consumer-signature varying map and
+  explicit VS set 0 / PS set 1. Omitting the varying map rejects all eight
+  vkd3d pairs. VS cache identity must include its consuming PS signature.
+- Total generated modules: DXSO 146,788 bytes; portable vkd3d 95,924; strict
+  vkd3d 96,184. Host API timing favours vkd3d in this small sample, with ABI
+  setup separately recorded. This is not GPU code size or gameplay/FPS evidence.
+- Portable f32 denormal ANY is explicit; strict output requires float-control
+  support. One strict/no-extension negative case rejects as expected. Do not
+  select policy from a GPU-model allowlist or silently relax numeric semantics.
+- Actual DXSO sources/adapter pass ASan/UBSan with a generated host-only empty
+  SHA1 update guard; the original shared support source is unchanged. The
+  vkd3d adapter passes with its normal, uninstrumented C library. Controlled
+  invalid-input/error paths pass. Earlier prototype host failures are retained
+  and excluded from acceptance; none was an Android/game crash.
+
+No Android/runtime source, APK, installed driver, launcher preference, add-on,
+SDL Java file or experimental UI was changed in this checkpoint. The official
+Wine 2.2 source and a small local Perl JSON host dependency are under reference/,
+with archive hashes and build manifests in the evidence. No global package
+installation or renderer dependency rebuild ran. Package identity and last
+physical device cleanup remain the v119 records below.
+
+The subsequent **M2C world replay is now recorded above**; body replay is next.
+The exported integration inventory identifies constant-bank repacking, missing
+streams/NULL resources, texture/sRGB/BC handling and required capability checks.
+Implement actual owned resources/pipelines and compare pixels with DXVK before
+expanding native scene/game coverage. The normal game renderer remains DXVK.
+
+## M2A draw capture / independent DXVK replay — synced v119 (2026-11-28)
+
+The new launcher/UI work above is retained. This checkout has no Git remote;
+sync consisted of inspecting the shared source, verifying the v119 APK and its
+installed SHA-256, and checking the new launcher/input/HUD integration. No
+dependency rebuild, regeneration, downgrade or new runtime patch followed v119.
+All ten packaged libraries retain at least 16 KB LOAD alignment. Only
+`libmain.so` differs from v118; SDL3, DXVK and DD-Turnip are unchanged.
+
+Read [DRAW_CAPTURE.md](docs/DRAW_CAPTURE.md) and
+[the evidence](artifacts/draw-replay-2026-11-27/README.md). New code captures
+bounded actual host draw inputs, compares live-resource reference rendering
+with a fresh reconstruction, and can replay saved packets at startup before
+loading any guest PE modules. Normal game rendering remains DXVK. This is the
+input/reference part of M2, **not native Vulkan game rendering or an FPS gain**.
+
+- Accepted Turnip fixtures were captured in v118; both replayed byte-exactly
+  in fresh v118 and v119 processes. v119 Turnip preview: 27,035 presents.
+- Stock fixtures were captured and independently replayed in v119; both
+  attachments match exactly. Stock preview: 23,471 presents.
+- Fixtures include SM2.0/2.1 world material shaders, SM3.0 textured Ellis/Coach
+  body passes, constants, actual host declarations/buffers and sampled texture
+  contents. Heads/accessories are separate draws; these are not whole actors
+  or full frames. Stock conversion/private shader variants are preserved.
+- All four final packets decode/re-encode byte-exactly on the host. Host
+  ASan/UBSan codec/state-guard checks include 6000 repaired-CRC corruptions;
+  actual query-wrapper concurrency checks pass ASan/UBSan and GCC TSan.
+  Current v119 bridge/vertex regression checks also pass.
+- Earlier rejected captures, a stock warmup timeout, small/prop fixtures and
+  inconclusive console/camera commands are retained and excluded from final
+  representative-fixture acceptance. The explicit equal-depth seed recipe
+  is implemented but was not exercised by the accepted phone fixtures.
+- Exact v118 and v119 native symbols are archived with matching packaged
+  build IDs. v119 metadata is `artifacts/draw-replay-2026-11-27/sync-v119/symbols.json`.
+
+The v119 launcher provides `L4D2_CMDLINE` from preferences/intent extras, taking
+precedence over `cmdline.txt`. Use a complete `extra_cmdline` intent argument
+for controlled map tests; preserve the launcher preferences. Experimental
+renderer settings remain absent. All 73 add-ons stay disabled; LAN acceptance
+remains deferred. See the evidence README/final-device-state record for cleanup
+and the final normal-launch/resume check.
+
+Final v119 phone check: Source intro and advancing L4D2 cutscene displayed,
+animated menu frames changed, and Home/resume retained PID **22271** with a
+working menu. `BACK`/`LAN` are present; the removed `MODS` overlay stays absent.
+Private capture/renderer/stall overrides and forced-system marker are absent;
+original pre-M2 command-line file restored; own temporary CFGs removed; all
+73 add-ons still disabled. Launcher/LAN preference files match their pre-test
+bytes. Skip Intro remains enabled in launcher preferences; only this current
+launch used an explicit argument/boolean override to inspect the movies. The
+next normal launch again follows the saved launcher preferences. DXVK/Turnip,
+GPL Auto and legacy async off are retained. This is a bounded smoke, not movie
+smoothness, campaign stability or gameplay performance acceptance.
+
+The compiler comparison is now recorded in M2B above. Next implement the native
+Vulkan buffer/texture/shader/pipeline subset needed for
+these draws. Native M1 present-completion-fence hardening, full scene/media/HUD
+coverage, cross-device validation and performance attribution remain open.
+
+## Historical checkpoint — v112 renderer factory / native presentation probe (2026-11-27)
+
+The M1 verification package was **v112 / `0.112.0-native-probe`**; current
+source/package identity is recorded above.
+Read [NATIVE_VULKAN_STATUS.md](docs/NATIVE_VULKAN_STATUS.md),
+[the roadmap](docs/NATIVE_VULKAN_ROADMAP.md), and
+[raw evidence](artifacts/native-vulkan-probe-2026-11-27/README.md).
+
+- APK: `artifacts/native-vulkan-probe-2026-11-27/Left4Dead2-v112-native-probe-arm64.apk`.
+- SHA-256: `6060d00a406186c65fb04987177509d0cebe1955ddb9ea0919825f2f63a7734b`;
+  the installed APK hash matches.
+- Retained PGO manifest SHA-256:
+  `a0496c26334549397ca3fbb8e058d92d698d87a5e7c5159ee94c842bd74a64e6`.
+- Only `libmain.so` differs among the ten native libraries versus v106; all
+  retain at least 16 KB ELF LOAD alignment. SDL3, DXVK and DD-Turnip were not
+  rebuilt; the packaged proxy and local SDL Java pointer-input work are unchanged.
+
+M1 now has an actual renderer boundary, DXVK adapter and independently owned
+native Vulkan context/presentation/lifecycle probe. **DXVK is still the game
+default. Native L4D2 rendering is not implemented.** Native game requests
+explicitly route to DXVK before publishing guest objects. Probe failures do
+not substitute DXVK frames, and no mid-game/resource-sharing fallback exists.
+Renderer request/actual identity is separate from driver identity in logs/CSV.
+
+The same v112 APK presented **6,341 stock / 6,338 Turnip frames**, survived
+**ten background/foreground cycles per driver** in the same respective process,
+and destroyed all **223 tracked native handles** on each clean Escape exit.
+Colour corners, letterboxing, changing pattern and normalized touch were
+checked using colour-managed screenshots. This is one Adreno 750 / 4 KB-page
+phone, not cross-device or full-game stability. No GPU validation layer ran.
+Core idle-based teardown still needs present-completion-fence hardening;
+identity/compositor rotation is deliberate in this first probe.
+
+The probe requires/query-checks Vulkan 1.1 and graphics/present capabilities.
+A 1.0 prototype hit a loader null call while querying surface formats on
+Turnip. v112 passed both driver tests after the version change. Earlier failed
+collections/builds and the symbolized crash are retained and clearly excluded
+from v112 acceptance in `build-attempts.json`.
+
+Host checks: 44 actual factory/parser/adapter ASan/UBSan cases, the same 44
+GCC TSan cases, six compiled-probe routing/failure cases, and actual native
+frame-loop dispatch/order fault tests. Existing bridge/vertex regression
+checks also pass. These do not establish GPU validation or whole-game gains.
+
+Normal v112 DXVK movies, Hotel survivors/HUD, touch look/movement/fire, a
+confirmed horde command with combat/damage/ragdolls, and same-PID resume
+passed bounded smoke checks. The game returned to its moving main menu in
+PID **27657**. An explicit D3D9 video-mode Reset was not separately forced.
+No repeatable FPS gain or resolution of the existing stalls is claimed.
+
+Final phone state and cleanup: all **73 add-ons disabled**; private test
+overrides and forced-driver markers absent; original command-line file restored;
+DXVK/Turnip, GPL configured Auto and legacy async off. The running process was
+initially launched with an extra Hotel map command for this test; it is now at
+the menu and the next launch uses the restored original file. Own temporary
+combat/console CFGs are removed. The temporary log-tag setting was restored.
+See `artifacts/native-vulkan-probe-2026-11-27/final-device-state.json`.
+
+Rebuild the development package with both `--cpu-profile` and
+`--native-vulkan-probe`. The generated `android/app/jni/native-renderer.cmake`
+currently selects ON. Omitting the flag in the Python builder writes OFF;
+direct Gradle reuses the last generated configuration. No experimental UI was
+added. Do not run the renderer dependency builder casually: its SDL Java
+overwrite issue remains as documented.
+
+Baseline snapshots and v106/v107 symbols are in
+`artifacts/renderer-factory-2026-11-27/`; exact v111 and v112 native symbols
+are preserved compressed in `artifacts/native-vulkan-probe-2026-11-27/`.
+The v112 symbols metadata records the uncompressed hash and ELF build ID.
+
+**Next:** M2 bounded real L4D2 draw/resource capture and shader-translation
+comparison, then opaque/skinned draw replay against DXVK. The game-facing
+native D3D9 adapter, media/HUD/gameplay coverage, performance attribution and
+promotion gates remain open. Keep the mods off; LAN acceptance and experimental
+settings UI remain deferred. Earlier planning/audit checkpoints follow below.
+
+## Native Vulkan reference follow-up completed — 2026-11-27
+
+The owner requested further references including T6 Requiem. Read
+[NATIVE_VULKAN_REFERENCES.md](docs/NATIVE_VULKAN_REFERENCES.md) and
+[raw evidence/provenance](artifacts/native-vulkan-references-2026-11-27/README.md).
+
+The official T6 Beta 2.4.1 APK matches its published SHA-256 and statically
+contains a native Vulkan provider alongside DXVK, active-renderer reporting,
+pipeline/cache counters and skipped-pipeline-draw diagnostic paths. Its release
+repository is README-only; matching renderer source/default behavior/performance
+were not established. The APK was not executed or installed.
+
+Pinned BlackOpsARM, FNA3D, Khronos samples, VMA and an independent older T6 Mali
+patch supplied 23 verified source snapshots. The native roadmap now includes an
+asymmetric rotation probe and rebuild counters, FNA-style real-data replay, and
+zero required draws skipped for pipeline compilation. Correctness and GPU/host
+wait ownership remain explicit. Native implementation is still pending.
+
+All 16 recorded v106 runtime/build/test inputs remain unchanged. No build,
+external code execution, driver import or phone modification occurred. LAN and
+experimental settings UI remain deferred; all 73 add-ons must remain disabled
+for later measurements.
+
+## Native Vulkan backend — Step 1 planning (2026-11-27)
+
+The owner selected a second native Vulkan backend behind the existing D3D9
+bridge and requested a roadmap before implementation. Read
+[NATIVE_VULKAN_ROADMAP.md](docs/NATIVE_VULKAN_ROADMAP.md) before starting it.
+
+Step 1 is scoped to the factory/selection boundary plus an actual in-app Vulkan
+presentation/lifecycle probe. DXVK stays the normal game renderer until actual
+shader/resource/gameplay milestones pass. Renderer selection is separate from
+Turnip/system driver selection. No per-draw or mid-game renderer fallback is
+planned, and no experimental settings UI is added. The plan defines later actual
+L4D2 draw replay, menu/media, Hotel rendering, combat/coverage and promotion gates.
+
+This turn changed planning/continuity documentation only. No native-backend code,
+APK build/install, device change or new performance result exists yet. The source
+and last live-verified package remain v106 as recorded below.
+
+## Static PC-port audit completed — 2026-11-27
+
+The owner requested inspection of three APKs in Downloads: Mafia II, BioShock
+and Naruto Storm 4. The static APK/source review is complete. Read
+[PC_PORT_AUDIT.md](docs/PC_PORT_AUDIT.md),
+[audit-result.json](artifacts/pc-port-audit-2026-11-27/audit-result.json), and
+[raw evidence](artifacts/pc-port-audit-2026-11-27/README.md).
+
+- Highest-priority follow-up: per-frame hitch attribution, then correct/measured
+  VPK I/O caching, read-ahead and async work. The current shared descriptor path
+  only targets `.bsa`; ReadFileEx and MapViewOfFile still perform immediate I/O.
+- Additional CPU candidates: bounded polymorphic call-site caches and more
+  profiled native hot-function replacements with differential verification.
+- Shader/state catalogue coverage is useful through the existing GPL/cache path;
+  an additional renderer/driver or compiler-worker increase is not established
+  as an improvement. Naruto's shipped Java settings explicitly disable FG.
+- Actual BioShock APK headers contain 7,569 shaders and 3,052 pipeline recipes.
+  Its public source is a separately pinned newer reference; the APK's declared
+  `dec353db` revision did not resolve. Mafia exact APK/source correspondence
+  and Naruto source were not established. See the report before inferring binary
+  implementation or performance from a public branch.
+- No external APK/code was executed, imported into the game, built, or installed;
+  the phone was not modified. All 16 recorded v106 runtime/build/test inputs
+  match the previous checkpoint. The current source/package baseline and the
+  last live-verified device record remain v106 below. No new FPS gain is claimed.
+  Keep all 73 add-ons disabled; LAN acceptance and experimental UI remain deferred.
+
+## Current checkpoint — v106 vertex uploads / synchronization (2026-11-27)
+
+Source and installed APK are now **v106 / `0.106.0-vertex-sync`**, built atop
+v104 without changing the newer controls/HUD/LAN code, SDL3, DXVK, DD-Turnip,
+GPL Auto, stock fallback, or the retained PGO profile. Only `libmain.so` differs
+among the ten packaged native libraries; all retain at least 16 KB LOAD
+alignment. The installed APK hash matches:
+
+- APK: `artifacts/vertex-sync-2026-11-27/Left4Dead2-v106-vertex-sync-arm64.apk`
+- SHA-256: `118ac778e1c66294fcd8e51644400f7a480aa1d145aef9e6f8ae882e389bd372`
+- PGO manifest SHA-256 remains
+  `a0496c26334549397ca3fbb8e058d92d698d87a5e7c5159ee94c842bd74a64e6`.
+
+The owner selected performance list items **8–9**. This first pass retains:
+
+- Per-buffer bounded dirty-write history and draw-range conversion, 64-vertex
+  block caching, and companion-buffer allocation reuse/growth. READONLY,
+  DISCARD, instancing, signed base indices, failed-lock retry, character weights,
+  packed normals, and stream/shader restoration are covered by host checks.
+- Buffer-lock shadow metadata retained until resource release; persistent movie
+  pointers still flush after Unlock. No critical sections, dependency waits,
+  GPU fences, or GPU buffer synchronization were removed.
+- Focused, bounded stall diagnostics, **off by default**. Range caching and
+  metadata reuse default **on**. `files/stall-test.conf` is startup-only developer
+  configuration; no experimental settings UI was implemented.
+
+Actual bridge/DrawState tests pass ASan/UBSan. Separate GCC TSan checks pass for
+the bridge and trace recorder. The previous DrawState fails the new allocation
+bound assertion. On-device isolated bridge cost fell from about 270 to 144 ns
+per lock; the Turnip traced sample reused metadata across 621,600 locks without
+new entries. These establish focused improvements, **not a game FPS gain**.
+
+Stock-driver character samples were essentially tied (56.42 / 56.23 FPS) and
+had zero steady converted uploads after initial caching. Turnip controls varied
+91.99 to 72.55 FPS; optimized sample was 87.23 FPS. The sequential runs do not
+establish a repeatable whole-game speedup or regression. A short combat check
+still reached 107.68 ms. Recorded 34–36-second object waits were on other
+threads; recorded render-thread object waits peaked around 0.62–1.10 ms.
+Long loading/freezing diagnosis still needs finer frame, I/O, CPU and GPU
+correlation; do not mark all stalls or full-game stability solved.
+
+All checked map samples on `10CF9U16AP005KP` / Adreno 750 had no detected native
+fatal/device-loss error or failed present. The phone has 4 KB pages. No other
+GPU, full campaign, or LAN acceptance was performed. Four add-ons found enabled
+on reconnection were disabled: **all 73 must remain disabled**.
+
+Final phone state is verified at the normal Turnip main menu. The original
+command line is restored; forced-system/vertex markers and private test overrides
+are absent. Startup logs confirm trace=0, ranges=1, shadow_reuse=1 and GPL support
+with Auto enabled. Valve decoded fully; L4D2 intro decoding was checked before
+skip. Menu background playback and background/foreground resume passed smoke
+checks with the same PID (26675). Movie cadence was not independently rebenchmarked.
+All 73 add-ons remain disabled. See
+[final-device-state.json](artifacts/vertex-sync-2026-11-27/final-device-state.json).
+
+Read [implementation and controls](docs/VERTEX_SYNC.md),
+[experiment results](artifacts/vertex-sync-2026-11-27/README.md),
+[package verification](artifacts/vertex-sync-2026-11-27/package-verification.json),
+and the per-mode evidence in that directory. `implementation.patch` records
+this pass against its own snapshot; preserve the rest of the shared checkout.
+
+## Historical shared-checkout sync — 2026-11-27
+
+At that sync, the source and local APK were **v104 / 0.104.0-monochrome-hud**. The
+artifact at `/home/xhyn/Left4Dead2-v104-hud-arm64.apk` matches the contributor's
+recorded SHA-256 below, and its APK manifest confirms version 104. Nine of ten
+native libraries, including SDL3, DXVK, Turnip, and the selected-loader proxy,
+are byte-identical to v94; only `libmain.so` differs. All ten retain at least
+16 KB ELF LOAD alignment. The source retains GPL Auto, legacy async off, and
+the existing PGO configuration/profile manifest.
+
+This sync inspected the newer HUD, VPK icons, weapon-wheel gestures, native
+Orders/Q&A, relative pointer input, and v95/v96 LAN work already present in this
+shared checkout. No Git remote/upstream is configured; no fetch, pull, push,
+source reset, APK build, or installation was performed. ADB listed no device,
+so the earlier contributor's v104 live checks were not rerun and current phone
+installation/state was not reverified.
+
+**Rebuild risk:** `tools/build_renderer.py` currently clears and copies upstream
+SDL Java files, which would discard the newer local `SDLControllerManager.java`
+and `SDLSurface.java` pointer-input fixes. Preserve/reapply those changes before
+running it. Exact copies and a preservation diff are saved in
+`artifacts/shared-sync-2026-11-27/`; automatic build integration remains pending.
+
+See [sync verification](artifacts/shared-sync-2026-11-27/README.md) and
+[machine-readable checkpoint](artifacts/shared-sync-2026-11-27/sync.json).
+
+## Work state and standing decisions
+
+- The owner resumed the isygold audit after the shared-checkout sync; the
+  source review is now complete. See [ISYGOLD_AUDIT.md](docs/ISYGOLD_AUDIT.md).
+  No candidate was imported or benchmarked on Android. Do not treat review
+  recommendations as implemented features or automatic permission to enable
+  experimental renderer paths.
+- The Advanced / Experimental settings page is **recorded for later**, not
+  implemented. Its checklist is in the Remaining acceptance work section of
+  [STABILITY_STATUS.md](docs/STABILITY_STATUS.md).
+- Keep all **73 add-ons disabled** for single-player / renderer benchmarks.
+  LAN/co-op work from v75 is preserved in the working tree and is being
+  resumed by the LAN/UX contributor as of the 2026-11-27 sync (preserving v94
+  renderer/PGO/bridge/movie fixes). Prioritize performance, graphical
+  correctness, and stability without regressing either track.
+- Use **GPL**, with legacy draw-skipping async disabled. No Faux123 patches were
+  adopted. Do not silently reactivate async or unproven tuning.
+- Support all capable Adreno models, not an A750-only whitelist. Preserve stock
+  Vulkan fallback. Physical evidence below is only from Adreno 750.
+- This checkout has substantial tracked modifications and untracked sources,
+  artifacts, and generated files. Preserve them. A clean Git status/diff alone
+  would not describe all the work. Do not bulk stage, reset, clean, regenerate,
+  or replace generated bridge/runtime files as routine setup.
+
+## Earlier installed and live-verified packages
+
+- **Previous L4D2-Native Monochrome Controls HUD build (Version 104, `0.104.0-monochrome-hud`):**
+  - APK: `/home/xhyn/Left4Dead2-v104-hud-arm64.apk`, SHA-256
+    `7c7581d85a72de3d25e436724899b235c77d297a280f10fa0235ea542b8573e9`.
+  - Built atop `v103` (`0.103.0-radial-wheel`) + `v102` + `v101` + `v98` + `v97` + `v96` + `v94`
+    Turnip/GPL-Auto/bridge/movie base with the same validated PGO profile
+    (`artifacts/cpu-optimization-2026-11-26/training/manifest.json`).
+  - Changes vs `v103`:
+    - `runtime/shims/ctrl_icons.h`: Baked 18 RLE-compressed `96x96` monochrome white
+      L4D2-themed action/utility icons into a `512x512` `A8R8G8B8` D3D9 atlas (`35,202` RLE
+      bytes) compiled directly into `libl4d2.so` (`CTRL_ICON_FIRE` thin crosshair,
+      `CTRL_ICON_SHOVE` 5-finger hand + waves, `CTRL_ICON_USE` L4D2 `icon_interact`
+      grabbing hand + arrow, `CTRL_ICON_JUMP` matched to `crouch_survivor.vtf`,
+      `CTRL_ICON_DUCK` from `crouch_survivor.vtf`, `CTRL_ICON_MIC` capsule, plus
+      `RELOAD`, `SWAP`, `ZOOM`, `FLASH`, `CHAT`, `ORDERS`, `Q&A`, `SPRAY`, `SCORE`,
+      `MENU`, `EDIT`, `HIDE`).
+    - `runtime/shims/input.c`: Added `input_has_controller()` checking `g_pads[0]` /
+      `g_raw_joys[0]` (`>= 4` buttons) or `g_joy_enabled_cached`.
+    - `runtime/shims/touch.cpp`: Replaced rainbow circles and inside button text with
+      dark smoked-glass discs (`g_tex`), crisp white outer rings (`g_ring_tex`), clean
+      analog stick rings, monochrome icons (`ctrl_icons.h` + live VPK `hud_icons.h` on
+      `THROW`/`MEDS`/`PILLS`/`WHEEL`), and hybrid upper-right corner keybind hint pills
+      (`g_pill_tex`) that automatically switch between Controller (`RT/LT/B/X/Y/RS/A/LB/...`)
+      and Keyboard/Mouse (`LMB/RMB/R/E/Q/MMB/SPC/CTRL/...`) hints.
+  - Verified live on `10CF9U16AP005KP` (`1600x720`, Turnip, `0` present failures,
+    `78.9 FPS` at spawn / `38.3–51.2 FPS` active scene): verified main menu smoked rings,
+    all 18 monochrome action/utility icons, live VPK `THROW`/`MEDS`/`PILLS`/`WHEEL` icons,
+    KBM corner hint pills (`LMB`, `RMB`, `R`, `E`, `Q`, `MMB`, `CTRL`, `SPC`, `1-5`,
+    `F`, `3`, `4`, `5`, `Y`, `Z`, `X`, `C`, `T`, `TAB`, `ESC`), `EDIT` mode labels,
+    weapon wheel overlay, and `ORDERS` radial + `CLOSE` button with zero HUD flicker.
+
+- **Previous Radial Weapon Wheel Gesture build on `10CF9U16AP005KP` (Version 103, `0.103.0-radial-wheel`):**
+  - APK: `/home/xhyn/Left4Dead2-v103-wheel-arm64.apk`, SHA-256
+    `bcf80a36ce476601c1f03857fe705bf0b46aa15bf28899a3ab2adab2c6011581`.
+  - Built atop `v102` (`0.102.0-radial-wheel`) + `v101` + `v98` + `v97` + `v96` + `v94`
+    Turnip/GPL-Auto/bridge/movie base with the same validated PGO profile
+    (`artifacts/cpu-optimization-2026-11-26/training/manifest.json`).
+  - Changes vs `v102`:
+    - `runtime/shims/touch.cpp`:
+      - Added `hit_wheel_sector()` so weapon wheel selection works cleanly by polar
+        angle sector (`0..4`, matching L4D2 radial dividers) instead of requiring
+        tight icon-circle hits.
+      - Hold-and-drag on `ACT_WHEEL` (`WHEEL`, `s_wheel_hold_mode`) now uses relative
+        circular drag offsets (`mdx, mdy` around `s_wheel_hold_sx, s_wheel_hold_sy`
+        with `0.032f` activation threshold and `0.025f` center cancel deadzone) so
+        players can sweep in a small circle right on/around the weapon wheel button
+        (matching `ORDERS` and `Q&A`) without dragging to screen center, while quick
+        taps still toggle the centered wheel open and outer sector taps/drags select
+        slots cleanly.
+  - Verified live on `10CF9U16AP005KP` (`1600x720`, Turnip, `0` present failures):
+    small circular drags around `WHEEL` at `(2232, 707)` highlighted `slot4` Medkit,
+    `slot3` Molotov, and `slot5` Pain Pills in turn and switched to Pills on
+    release; quick tap opened the wheel and an outer upper-right sector tap at
+    `(1540, 460)` switched cleanly to Pistol (`slot2`).
+
+- **Previous Radial Weapon Wheel build (Version 102, `0.102.0-radial-wheel`):**
+  - APK: `/home/xhyn/Left4Dead2-v102-wheel-arm64.apk`, SHA-256
+    `86b23c87b6e5839da15f63df96d0251291240d577606ca4167c8268ee9683f43` (`75 MiB`).
+  - Built atop `v101` (`0.101.0-radial-fix`) + `v98` (`0.98.0-hud-icons`) + `v97`
+    (`0.97.0-controls-wheel`) + `v96` (`0.96.0-lan-coop`) + `v94` Turnip/GPL-Auto/bridge/movie
+    base with the same validated PGO profile
+    (`artifacts/cpu-optimization-2026-11-26/training/manifest.json`).
+  - Changes vs `v101`:
+    - `runtime/shims/touch.cpp`:
+      - Redesigned the adaptive Weapon & Backpack wheel (`s_wheel == WHEEL_WEAPONS`)
+        to match L4D2's native in-game radial menu aesthetic: added a generated
+        `256x256` soft radial fade spotlight texture with 5 subtle hairline spoke
+        dividers (`make_radial_texture()` / `g_radial_tex`) centered at `(0.50f, 0.50f)`
+        and a `64x64` soft hover/active glow texture (`make_glow_texture()` /
+        `g_glow_tex`), released cleanly in `touch_reset()`.
+      - Removed all wheel text labels (`1:PRI`..`5:MED`, item names, `EMPTY`,
+        `CLOSE`) and colored slice discs, rendering pure VPK weapon/item silhouettes
+        with dimmed greyed icons for empty slots, crisp white icons for held items,
+        subtle white spotlight glow + scale boost for active/hovered items, and the
+        active weapon icon centered.
+  - Verified live on `10CF9U16AP005KP` (`c1m1_hotel`, `84.3–89.1 FPS`, `0` present failures):
+    - Weapon wheel displays the soft radial fade circle, 5 thin spoke dividers,
+      bright white held items (Crowbar `icon_crowbar` / Medkit `icon_first_aid_kit` /
+      Pistol `icon_pistol`), dimmed empty silhouettes (Rifle/Throwable/Pills), zero
+      text, and switching via the Medkit slice cleanly equips `slot4`.
+
+- **Previous Native Orders/Q&A & Radial Mouse Fix build (Version 101, `0.101.0-radial-fix`):**
+  - APK: `/home/xhyn/Left4Dead2-v101-radial-arm64.apk`, SHA-256
+    `6468129013bb79af609c56ea03f4ca8b011a68b58029d47aaafae0f22c015b21` (`75 MiB`).
+  - Built atop `v98` (`0.98.0-hud-icons`) + `v97` (`0.97.0-controls-wheel`) + `v96`
+    (`0.96.0-lan-coop`) + `v94` Turnip/GPL-Auto/bridge/movie base with the same
+    validated PGO profile
+    (`artifacts/cpu-optimization-2026-11-26/training/manifest.json`).
+  - Changes vs `v98`:
+    - `runtime/shims/touch.cpp`:
+      - Replaced the broken custom `CHAT` quick-chat vocalize wheel with native
+        in-game **`ORDERS`** (`+mouse_menu Orders`) and **`Q&A`** (`+mouse_menu QA`)
+        buttons (`ACT_RADIAL_ORDERS`, `ACT_RADIAL_QA`) while keeping **`CHAT`**
+        (`ACT_CHAT_TEXT`) opening the Android text chat dialog directly.
+      - Supports tap-to-open + button cycling (`ORDERS` cycles `Orders` → `Q&A` →
+        closed; `Q&A` cycles `Q&A` → `Orders` → closed, clearing
+        `client.dll` `0x34C97ACu` before switching), press-drag-release or slice
+        taps with 2-frame delayed `-mouse_menu` commit (`schedule_native_radial_commit`),
+        and silent **`CLOSE`** cancellation (`+mouse_menu __close; -mouse_menu`).
+      - Prevented VGUI `cursor_vis` blinks when radial opens/updates from
+        hiding in-game HUD buttons in `touch_render()` (`!native_radial_open() && s_radial_finger == -1`)
+        or routing `FINGER_UP` to `touch menu:`, and cleared `s_radial_finger` in
+        `cancel_ingame_touch()`.
+    - `android/app/src/main/java/org/libsdl/app/SDLControllerManager.java` & `SDLSurface.java`:
+      - Added `sendRelativeFromAbsolute()` for uncaptured pointer events (`!checkRelativeEvent`)
+        while SDL relative mouse mode is enabled so both captured hardware mice
+        (`RealMouse`, USB/BT mice) and uncaptured pointers/trackpads emit true
+        relative `(dx, dy)` deltas without hitting screen edges or toggling pointer capture.
+    - `runtime/platform_sdl.c` & `runtime/shims/user32.c`:
+      - `user32_is_cursor_visible()` returns `0` whenever `user32_is_radial_menu_open()`
+        is active so VGUI radial cursor blinks never flicker touch HUD buttons,
+        never drop SDL pointer capture (`SDL relative mouse = 1` stays steady),
+        and never reset cursor tracking.
+      - Filtered OS key auto-repeat `SDL_EVENT_KEY_DOWN` events while in-game or
+        in radial (`e.key.repeat`), and added hold-or-tap support for `z`/`x`:
+        holding (`>= 220ms` or moving mouse) commits on key release, while quick
+        taps (`< 220ms`, including same-frame `KEY_DOWN`+`KEY_UP`) latch the
+        radial wheel open for mouse cycling across slices (Left-Click or `z`/`x`
+        commits after moving; `z`/`x` cycles `Orders` ↔ `Q&A` ↔ closed; Right-Click
+        or `ESC` cancels silently).
+      - Clamped radial pointer motion cleanly to `g_screen_h * 28 / 100` around
+        wheel center while suppressing camera look in `user32_mouse_look_delta()`.
+  - Verified live on `10CF9U16AP005KP` (`c1m1_hotel`, `84.5–95.0 FPS`, `0` present failures):
+    - `ORDERS` → `Q&A` → `CLOSE` cycles cleanly with zero HUD button flicker
+      and zero `SDL relative mouse` capture drops.
+    - Keyboard `z` quick-tap latches `Orders` open; mouse swipes sweep cleanly
+      (`Let's Go` → `Be Careful`) without moving the camera; second `z` commits
+      `"Nick: Let's be careful."`.
+    - Keyboard `x` quick-tap opens `Q&A`, second `x` cycles to `Orders`, third
+      `x` closes silently.
+
+- **Previous Controls & VPK HUD Icons build (Version 98, `0.98.0-hud-icons`):**
+  - APK: `/home/xhyn/Left4Dead2-v98-icons-arm64.apk`, SHA-256
+    `8b2eda87d33d48628d07b78c954a448967c15c9c3665bbccb5c6e2f55b17bbe3` (`75 MiB`).
+  - Built atop `v97` (`0.97.0-controls-wheel`) + `v96` (`0.96.0-lan-coop`) + `v94`
+    Turnip/GPL-Auto/bridge/movie base with the same validated PGO profile
+    (`artifacts/cpu-optimization-2026-11-26/training/manifest.json`, build logs in
+    `artifacts/v98-icons-build/`).
+  - Changes vs `v97`:
+    - `runtime/shims/hud_icons.h` (new): single-pass runtime VPK scanner and DXT5 /
+      8888 VTF decoder loading `materials/vgui/hud/icon_*.vtf` directly from the
+      user's installed `update/pak01_dir.vpk`, `left4dead2_dlc*/pak01_dir.vpk`,
+      `left4dead2/pak01_dir.vpk`, or loose mod files into a single `1024x1024`
+      `D3DFMT_A8R8G8B8` D3D9 texture atlas (`43` weapon/melee/utility icons),
+      cropping split `128x64` sheets and tightening alpha bounding boxes cleanly.
+    - `runtime/shims/touch.cpp`:
+      - Switched primary/utility weapon reading to `wpn_info + 0x06u` (`szClassName`)
+        with `0x56u` (`szPrintName`) fallback so distinct guns (`weapon_rifle_ak47`,
+        `weapon_smg_silenced`, etc.) map cleanly to individual silhouettes and labels.
+      - Added `read_melee_subtype()` (`CTerrorMeleeWeapon::m_hMeleeWeaponInfo`
+        `+0xCECu` via `g_MeleeWeaponInfoManager` RBTree `0x34CE15Cu` → `pMelee + 0xCA4u`)
+        resolving exact melee weapons (`fireaxe` → `AXE`, `katana` → `KATNA`,
+        `crowbar` → `CRWBR`, etc.) and dual-pistol detection (`m_isDualWielding`
+        `+0xCECu` on `weapon_pistol` → `DUALS`).
+      - Rendered VPK weapon/item silhouettes inside `THROW`, `MEDS`, `PILLS`,
+        `WHEEL`, and all 5 Weapon & Backpack Wheel slices (dimmed placeholder icons
+        when empty, bright lit icons when held).
+  - Verified live on `10CF9U16AP005KP` (`PID 3864`, `c1m1_hotel`):
+    - Initial spawn displayed real `icon_pistol.vtf` silhouette on `PISTL` + dimmed
+      Molotov / First Aid Kit / Pain Pills silhouettes on `NO THW` / `NO MED` / `NO PIL`.
+    - Live rooftop pickup of Crowbar + First Aid Kit updated `WHEEL` and `2:SEC` to
+      `CRWBR` (`icon_crowbar.vtf`), lit `MEDS` and `4:BAG` bright green with
+      `MEDKT` (`icon_first_aid_kit.vtf`), and kept empty wheel slices dimmed with
+      fallback silhouettes.
+
+- **Previous Controls & Adaptive Wheel build (Version 97, `0.97.0-controls-wheel`):**
+  - APK: `/home/xhyn/Left4Dead2-v97-controls-arm64.apk`, SHA-256
+    `08f219dd2900c1ac1dd727cc0410cc21595fc8c87fda65f626a25cf181ac2bdb` (`75 MiB`).
+  - Built atop `v96` (`0.96.0-lan-coop`) + `v94` Turnip/GPL-Auto/bridge/movie base
+    with the same validated PGO profile (`artifacts/cpu-optimization-2026-11-26/training/manifest.json`,
+    build logs in `artifacts/v97-controls-build/`).
+  - Changes vs `v96`:
+    - `runtime/shims/touch.cpp`:
+      - Expanded `k_buttons_default[]` from 12 to **18** customizable touch buttons:
+        added `ZOOM` (`MOUSE3` / `+zoom`), `THROW` (`'3'`), `MIC` (`'C'` / `+voicerecord`),
+        `SPRAY` (`'T'` / `impulse 201`), `WHEEL` (Weapon & Backpack Wheel), and `CHAT`
+        (Quick Chat Wheel).
+      - Added live guest inventory reader (`refresh_inventory()`) reading `client.dll`
+        `s_pLocalPlayer[0]` (`0x3426BD8`), `g_pEntityList` (`0x33C50A8`),
+        `CBaseCombatCharacter::m_hMyWeapons` (`+0xFA4`) / `m_hActiveWeapon` (`+0x1084`),
+        `CBaseCombatWeapon::m_hWeaponFileInfo` (`+0x9DA`), and `FileWeaponInfo_t`
+        dict (`0x33DFDE4` / `0x33DFDF2`, `iSlot` `+0x158`, `szClassName` `+0x56`)
+        across the full guest heap + VA range (`0x00100000..0xE0000000`).
+      - Adaptive HUD states: utility buttons (`THROW`/`MEDS`/`PILLS`) and Weapon
+        Wheel center display the carried item's concise label (`PISTL`, `BASEMELEE`,
+        etc.); empty slots render greyed out (`NO THW`, `NO MED`, `NO PIL` on HUD,
+        `EMPTY` on wheel) and ignore accidental presses (`button_is_disabled()`).
+      - Added 5-slice Weapon & Backpack Wheel (`1:PRI`, `2:SEC`, `3:THW`, `4:BAG`,
+        `5:MED`) and 3-page 8-slice Quick Chat Wheel (`1/3 ORD`, `2/3 Q&A`, `3/3 ACT`
+        including `vocalize`, `impulse 201`, `Vote Yes`/`No`, `SAY`/`TEAM`,
+        `go_away_from_keyboard`), both supporting hold-drag-release and tap-to-toggle,
+        plus backwards-compatible anti-overlap relocation in `load_layout()` when
+        upgrading from older 12-button `save/touch_layout.cfg` files.
+    - `runtime/shims/input.c` & `L4D2Activity.kt`: added `platform_open_chat_dialog(int team_only)`
+      -> `showTextChatDialog(Boolean)` sending sanitized `say` / `say_team` commands
+      via `injectConsoleCommand()` (`slot 107`).
+    - `runtime/mobile.cfg`, `runtime/mobile_config.cpp`, `autoexec.cfg`: added KB/M
+      binds for `t` (`impulse 201`), `c` (`+voicerecord`), `z`/`x` (`+mouse_menu`),
+      `y`/`u` (`messagemode`/`messagemode2`), and `MOUSE3` (`+zoom`).
+  - Verified live on `10CF9U16AP005KP` (`PID 30737`, `c1m1_hotel`):
+    - Turnip `1600x720`, `86.3–96.1 FPS` (`p50 9.29–10.94 ms`, `0` present failures,
+      `0` fatals/crashes), all 18 buttons visible with zero overlap over the existing
+      12-button `touch_layout.cfg`.
+    - Live inventory read (`lp=0x7b8e3ca0 ent=0x0343a560 dict=0x639b7c00 cnt=43`):
+      spawned with `NO THW`/`NO MED`/`NO PIL` greyed out and `PISTL` active; picking
+      up rooftop Fire Axe live updated `WHEEL` + `2:SEC` to `BASEMELEE`.
+    - Quick Chat wheel cycled cleanly `1/3 ORD` -> `2/3 Q&A` -> `3/3 ACT`, dispatched
+      `GO!` (`vocalize PlayerMoveOn`), and opened `All Chat` -> `SEND` (`XHYN_PH : test_chat`
+      confirmed in HUD chat overlay & `console.log`).
+
+- **Previous LAN Co-Op build (Version 96, `0.96.0-lan-coop`):**
+  - APK: `/home/xhyn/Left4Dead2-v96-lan-arm64.apk`, SHA-256
+    `6ccc9329753f878783d8f70b5486029159ea2467cc3f52017e5d30ef84eaabfc`.
+  - Built atop the v94 Turnip/GPL-Auto/bridge/movie base with the same validated
+    PGO profile (`artifacts/cpu-optimization-2026-11-26/training/manifest.json`,
+    build logs in `artifacts/lan-v96-build/`), 16 KB aligned, signed, and CRC
+    checked.
+  - Changes vs v94 (`v95` + `v96`):
+    - `runtime/shims/input.c`: switched `injectConsoleCommand()` from
+      `VEngineClient013` slot `103` (`ExecuteClientCmd`) to slot `107`
+      (`ClientCmd_Unrestricted` / top-of-frame `Cbuf_AddText`), fixing the
+      mid-`Present()` active-map teardown crash (`0x3F2EFB32` / `0x02E74BB5`).
+    - `runtime/net_trace.h`: gated `L4D2_NET_LOG` behind `g_log_level >= 2`
+      so normal play emits zero per-packet `L4D2_NET` logcat spam.
+    - `LanBrowser.kt`: unconditional `/24` unicast sweep after `150 ms`,
+      `(This Device)` local server label, `disconnect` prefix before hosting or
+      connecting (clears `"offline"` Single Player `IMatchSession`), persistent
+      Direct IP (`SharedPreferences`), and `Host Map` campaign selector
+      (`c1m1_hotel` through `c13m1_alpinecreek`).
+  - Static recompilation & import audit (2026-11-27): all **25** modules
+    (`23,275,947` `.text` bytes, `143,776` lifted functions) measure
+    **99.54%** `.text` coverage with **0** unlisted data-section code
+    relocations and **0** missing `ws2_32`/`wsock32`/`steam_api`/`wininet`/`iphlpapi`
+    imports (`pe_audit.json`).
+  - Verified live on `10CF9U16AP005KP` (`192.168.1.101`, `v95`/`v96`) ↔ PC L4D2
+    (`192.168.1.104`, `STEAMRIP`):
+    - **`M6.a` / `M6.c` (Phone Host ↔ PC Client, `v95`):** in-game `Host c1m1`
+      reloaded cleanly (`PID 18204`), PC joined `192.168.1.101:27015`, spawned
+      `active`, and delivered chat (`Console: v95_rehost_coop_ok`).
+    - **`M6.b` (`LanBrowser.kt` `/24` sweep + `0x41` challenge-response, `v96`):**
+      phone discovered `192.168.1.104:27015` (`PC LAN Host (/24 Sweep OK)`)
+      cleanly in `ListView`.
+    - **`M6.c` (Phone Client ↔ PC Host + Chapter Transition, `v96`):** phone
+      joined PC `STEAMRIP` (`192.168.1.104:27015`) via `Direct IP`, spawned
+      `active` alongside `STEAMRIP` in `c1m1_hotel`, transitioned live via
+      `changelevel c1m2_streets` (`active`, `loss 0`), ran `15 s` co-op
+      capture (`69.575–70.872 FPS`, `p99 16.025–19.420 ms`, `0` present
+      failures, nonzero audio, `0` `L4D2_NET` logcat lines), and returned
+      cleanly to the main menu on `Server shutting down.` (`PID 21740`).
+    - **Remaining LAN work:** custom `.vpk` download streaming (`M6.d`),
+      2–4 phone sustained co-op soak (`M6.e`), and `27016` Steam lobby beacon
+      discovery between two Android devices.
+- **Previous renderer/Turnip baseline (Version 94, `0.94.0-gpl-adreno`):**
+  - APK: [Left4Dead2-v94-gpl-adreno-arm64.apk](artifacts/async-adreno-2026-11-27/Left4Dead2-v94-gpl-adreno-arm64.apk),
+    SHA-256 `9fa60be0863594f77e2641149d74e164bf4b80b30cdd5b5b18cc95d070d54ce1`.
+  - All 10 packaged shared libraries have at least 16 KB ELF LOAD alignment. Actual
+    hardware had **4 KB pages**; this is not a physical 16 KB-device acceptance result.
+  - Device at testing: vivo V2425A / Snapdragon 8 Gen 3 / Adreno 750 / Android 17,
+    ADB serial `10CF9U16AP005KP`. Recheck connectivity before using it.
+  - Package/activity: `com.valvesoftware.l4d2/.L4D2Activity`.
+  - Game data: `/sdcard/Left4Dead2`. Normal command line restored:
+    `-w 1600 -h 720 +con_enable 1 +sv_allow_lobby_connect_only 0 +sv_lan 1`.
+  - Test overrides/temporary caches removed; all 73 add-ons remain disabled.
+  - **Do not install v92**: that rejected diagnostic APK had a new startup
+    declaration bug, fixed in v93/v94. v93 is diagnostic; v94/v95 carry the fix.
+
+v94 renderer final state: [final-device-state.json](artifacts/async-adreno-2026-11-27/final-device-state.json).
+
+## Renderer, loader, and retained changes
+
+| Component | Pinned source |
+| --- | --- |
+| SDL3 | 3.4.20, `f00dc919ca35b9756316e86c4777392de442f9b2` |
+| Native DXVK | GPLALL 2.6.9-1, `e9a8af02fa6412a4cd30d7abb7cc8c99c3c228b4` |
+| DD-Turnip | 1.0.0, Mesa `edce88a39ed49284ad18b2745eb1b592fd5d0440` plus DD's pinned Android patches |
+| AdrenoTools | `8fae8ce254dfc1344527e05301e43f37dea2df80` |
+
+Turnip's source-built, 16 KB-aligned binary SHA-256 is
+`f8944e289e6630ba3a1b7f82552b62ab7e949914530fde72ed67e3e3cbd232c1`.
+No extra game-specific Mesa source patch was retained: profiled autotuning
+showed no convincing gain. An unused local-patch builder extension was reverted.
+
+- `runtime/turnip_env.c` probes the stock GPU, verifies the custom driver and
+  native vertex formats, selects the isolated loader, and logs GPL capabilities.
+  `system_vulkan.txt` in the game root forces stock Vulkan at startup.
+- `android/app/jni/vulkan_proxy.c` supplies the same selected loader dispatch to
+  SDL3 and DXVK. Keep loader selection consistent; the HAL alone lacks loader
+  presentation support. SDL3 needs its Vulkan hint updated, not just C setenv.
+- `runtime/renderer_profile.c` enables GPL **Auto on Turnip**, with fast-linking
+  and independent-interpolation capability gating in DXVK. Stock profile keeps
+  GPL off. Legacy async is explicitly off in both paths.
+- Mesa disk shader cache is enabled before the first Turnip instance in a
+  private **256 MiB** cache directory. Existing Vulkan pipeline and DXVK state
+  caches remain enabled. Valid caches were promoted only on this phone; no
+  GPU-specific cache binaries are bundled in the APK.
+- All **13 DXVK patches** under `patches/dxvk-gplall/` replayed from the pinned
+  commit and matched the active affected source files byte for byte.
+- New patches 0009–0012 cover GPL prewarm lock contention, Android application
+  identity (`L4D2-Android`, retaining DXVK engine identity), fast-link Auto
+  gating, and an atomic compiler-worker flag. Patch 0013 records pre-existing
+  Android vertex-buffer/null-resource, swapchain, and singleton fixes that had
+  not been saved in the patch series; it did not introduce those behaviors.
+
+See [GPL_ADRENO.md](docs/GPL_ADRENO.md),
+[patch-replay.json](artifacts/async-adreno-2026-11-27/patch-replay.json), and
+[source-final.tar.gz](artifacts/async-adreno-2026-11-27/source-final.tar.gz).
+
+## Currently disabled/unselected experiments
+
+- Android Performance Hints: supported on the tested phone, but default **off**;
+  earlier controlled tests showed no useful sustained gain.
+- Legacy async: **off** by explicit direction; use GPL.
+- Profiled Turnip autotuning: not forced; existing DD tuning retained.
+- Experimental low-latency pacer: not selected; max-frame-latency pacing retained.
+- All-core and single-core overrides: absent; default fast-core policy retained.
+- Shadow-sampler optimization: off for compatibility; game shadows still render.
+
+The deferred UI should expose the discussed options/modes, current state,
+purpose, restart requirements, capability/conflict checks, persistence, and
+Restore tested defaults. Hints can apply live; renderer/driver/CPU-placement
+choices should apply after restart. Do not interpret this backlog as an
+instruction to implement it now.
+
+## Verification and practical limits
+
+- v94 Hotel rooftop views show Coach, Ellis, Rochelle, hands, SMG, and world
+  shading without the earlier stretched-character shapes in those views.
+- Same-process background/foreground passed. Short samples had no fatal,
+  device-loss, or failed-present reports.
+- Forced-stock startup/SDL presentation passed; this was not a new full stock
+  gameplay run. Normal Valve/L4D2 intro playback and looping menu video passed.
+- Actual GPL prewarm-method regression passed ASan/UBSan and GCC TSan; original
+  method fails its render-lock assertion. Final startup sources passed strict
+  NDK declaration/pointer syntax checks. Builds/signature/alignment were checked.
+- Controlled 1600×720 rooftop samples stayed around **75–77 FPS**. There was no
+  convincing average-FPS gain. GPL cold/warm cumulative pipeline call time was
+  24.74 s / 1.15 s, with 596 / 15 calls over 16 ms. Worker times overlap; these
+  are not frame-stall durations or startup seconds saved. World readiness was
+  still about 106–109 s. Long loading and short gameplay stalls remain.
+- Profiled autotuning measured 76.97 FPS versus 75.86 in the prior warm sample,
+  with a 113.63 ms frame versus 22.93 ms. This did not justify keeping a driver
+  patch; it does not prove the tuner caused that outlier.
+- No cross-Adreno-generation or complete campaign stability claim is supported.
+
+Evidence: [comparison.json](artifacts/async-adreno-2026-11-27/comparison.json),
+[verification.json](artifacts/async-adreno-2026-11-27/verification.json), and
+the experiment's `v94-*` captures. Preserve earlier CPU/bridge/cache work and
+movie fixes described in [STABILITY_STATUS.md](docs/STABILITY_STATUS.md).
+
+Earlier retained work includes PGO, lifted-XMM caching, COM/buffer bridge
+improvements, persistent pipeline caches, and native FFmpeg Bink decoding. The
+v89 movie fix publishes the selected decoded buffer index back into the guest
+framebuffer registration; reverting it can restore the roughly half-rate visible
+video bug despite a correct decode counter. Resume deadline rebasing also stays.
+
+## Retained UI, Mod Manager, and LAN Co-Op work (v68–v75, active in tree)
+
+Verified on disk after the 2026-11-27 merge/sync (`L4D2Activity.kt`,
+`runtime/entry.c`, `runtime/platform_sdl.c`, `runtime/shims/kernel32.c`, and
+`CMakeLists.txt` retain both tracks cleanly):
+
+- **Native Mod Manager (`v74`):** `android/.../AddonManager.kt`, `L4D2Activity.kt`
+  (`showAddonManager`, `REQUEST_CODE_IMPORT_VPK`), `runtime/shims/touch.cpp`
+  (`MODS` top-left button), and `runtime/shims/input.c` (`injectConsoleCommand`,
+  originally slot 103 in v74; current slot 107 after the v96 fix). Verified in v74 across 73 mods with
+  UTF-8 / `GB18030` title fallback and `.vpk`/`.zip` SAF import. Keep note:
+  `/sdcard/Left4Dead2/left4dead2/addonlist.txt` currently keeps mods disabled (`0`)
+  for renderer testing — do not delete or overwrite the user's addon list/VPKs.
+- **Font, HUD, Menu Ergonomics & Console/Log Cleanup (`v69`–`v74`):**
+  - `runtime/font_gdi.c`: `OS/2` `usWinAscent`/`usWinDescent` metrics fix (`+100`
+    HUD alignment), `Marlett` PUA (`0xF000+cp`), and `Arial Unicode MS` fallback.
+  - `runtime/vertex_expand.h` / `d3d9_vertex.cpp`: `SHORT2`/`SHORT4`/`UDEC3`/`DEC3N`
+    expansion (fallback path when hardware formats are absent).
+  - `runtime/shims/touch.cpp` / `user32.c` / `platform_sdl.c`: single-tap menu
+    hover/press dwell (`>= 3` frames / `>= 50 ms` before `LBUTTONDOWN`,
+    `>= 2` frames / `>= 40 ms` before `LBUTTONUP`), isolated from `cancel_ingame_touch()`.
+  - `gen/gameui_02.c` (260-byte `s_long_vpk_buf`), `gen/client_19.c`
+    (`ChromeHTMLController` warning removed), `gen/engine_09.c` (stock
+    `Unknown command` suppression), `runtime/shims/kernel32.c` (`DIRCACHE_SLOTS=64`,
+    log dedup), and `autoexec.cfg` / `runtime/entry.c` cleanup.
+- **LAN Co-Op Foundation (historical `v75`; v95/v96 verification supersedes it):**
+  - `runtime/shims/ws2_32.c`: WinSock↔POSIX option mapping (keeps `SO_REUSEADDR`
+    off on UDP), real Wi-Fi/Hotspot IPv4 selection (`net_get_local_ipv4()` via
+    `getifaddrs()`), and dynamic `gethostname`/`gethostbyname`.
+  - `runtime/shims/steam_api.c`: UDP port `27016` discovery beacons/queries,
+    real LAN IP in `net_GetListenSocketInfo`, and lobby server metadata.
+  - `android/.../LanBrowser.kt`, `L4D2Activity.kt` (`showLanServerBrowser`,
+    `MulticastLock`, `nativeGetLanIp`, `injectConsoleCommand`), `touch.cpp`
+    (`LAN` top-left button): `A2S_INFO` query (with `0x41` challenge) + `/24`
+    unicast subnet sweep fallback, Direct IP connect, and `Host c1m1`.
+  - **Historical verification status (`v75` vs `v94`):** Before adding the `/24` sweep to
+    `LanBrowser.kt`, `v75` verified real Wi-Fi IP `192.168.1.101`, `0.0.0.0:27015`
+    UDP bind, `Host c1m1` (`47.618–63.175 FPS`), and PC-to-phone unicast
+    `A2S_INFO` `0x49` response (`90` bytes, `324.7 ms` `/24` sweep). **Unverified then:**
+    the rebuilt `/24` sweep inside `LanBrowser.kt` itself, multi-device client
+    join/direct-connect/custom-`.vpk` streaming/30-min soak (`M6.b–M6.e` in
+    [LAN_TEST_PLAN.md](docs/LAN_TEST_PLAN.md)), and LAN regression testing on the
+    newer `v94` GPL/Turnip/PGO build. None of the LAN source files are
+    hash-locked by `android/app/jni/cpu-profile.cmake` (only 24 lifted `gen/*.c`
+    units are), so LAN builds preserve the PGO profile.
+    The later v95/v96 record above covers host/client, discovery, and chapter
+    transition. Custom VPK streaming, sustained 2–4-device soak, and Android-to-
+    Android lobby beacon discovery remain outstanding.
+  - **Recorded for later:** Tailscale/ZeroTier virtual LAN presets, non-VAC
+    (`-insecure`) community server browser, and optional Steam CM sync
+    (achievements/stats, playtime/In-Game presence, Steam Cloud/profile) see
+    [STABILITY_STATUS.md](docs/STABILITY_STATUS.md).
+- **Mali-G57 compatibility blocker (unverified fix):** Earlier probe on `SM-A166P`
+  (`Mali-G57 MC2 38.1.0`) failed `Direct3DCreate9` on `DXVK-GPLALL` due to
+  missing hardware `dualSrcBlend`, `textureCompressionBC`, `VK_EXT_robustness2`
+  (`nullDescriptor`/`robustBufferAccess2`), `shaderClipDistance`,
+  `shaderCullDistance`, `fillModeNonSolid`, `multiDrawIndirect`, `multiViewport`.
+
+Details for `v57`–`v75` remain recorded in [STABILITY_STATUS.md](docs/STABILITY_STATUS.md#progress-through-2026-11-25-v57v61).
+
+## Build and device workflow
+
+Use [docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md). Key details:
+
+- Android NDK **27.2.12479018** (r27c), API 31, JDK 17 at
+  `/home/xhyn/.local/share/jdk-17`, SDK `/home/xhyn/Android/Sdk`.
+- Keep native jobs at 3–4 and check free disk space before large fetches/builds.
+- Finish renderer/driver/media library staging **before** APK packaging.
+- Preserve the v101+ local SDL Java relative-pointer fixes before rebuilding the
+  renderer: its current upstream-Java copy step would overwrite them. The sync
+  checkpoint above links exact copies and a diff; it is not auto-applied yet.
+- `setup_gpu.py` stages the official **4 KB-aligned** driver; if rerun, rebuild
+  Turnip with `build_turnip.py` before packaging. Do not accidentally replace
+  the current 16 KB source-built driver with that upstream binary.
+- The Turnip builder verifies pinned archive and patched-core fingerprints;
+  do not bless arbitrary changes by rewriting the fingerprint.
+- Preserve the existing PGO profile when building:
+
+```bash
+python3 tools/build_renderer.py --jobs 3 --log-dir artifacts/renderer-build
+python3 tools/build_android.py \
+  --cpu-profile artifacts/cpu-optimization-2026-11-26/training/manifest.json \
+  --output artifacts/l4d2-new.apk --log-dir artifacts/new-apk-build
+```
+
+Only rebuild the driver/media when changing those components. Install with
+`adb install --no-incremental -r <apk>` and verify success/package identity
+before launching. Do not launch an old installed version after an install fails.
+
+`tools/device_test.py` collects bounded snapshots; PID survival alone is not
+gameplay acceptance. `tools/device_command.py --paced-keys` runs console CFGs;
+the console must initially be closed. For arguments starting with `-`, use
+`--command=-attack` style. Console-open waits can pause single-player gameplay;
+do not claim weapon firing from queued commands alone. Distinguish real world
+readiness from high-FPS loading screens (world audio/receiving-update evidence).
+
+## Completed isygold source audit — 2026-11-27
+
+The owner explicitly resumed the earlier paused audit. The review is complete
+against the shared v104 source and pinned external revisions; no application
+code was imported, rebuilt, installed, or benchmarked during this review.
+
+Read [ISYGOLD_AUDIT.md](docs/ISYGOLD_AUDIT.md) for source links, branch differences,
+ranked candidates, duplicate features, and verification limits. Machine-readable
+results are in [audit-result.json](artifacts/isygold-audit-2026-11-27/audit-result.json).
+The external source snapshots and ref checks remain under that experiment dir.
+
+- Recommended order: opt-in stall/counter correlation, then controlled batching
+  experiments against our existing flush tracker. Dynamic blend state is a
+  separate capability-gated pipeline-variant experiment.
+- VEGAS default and release branches differ: release-v2.4.1 has D3D9 upscale/FG
+  hooks. Its extra load-signal feed is in D3D11, not D3D9. Do not copy its governor
+  unchanged into our D3D9 path.
+- The inspected embedded shader labelled FSR EASU is a cubic resampler; SPIR-V
+  validation/disassembly and GLSL compilation passed, not device/quality tests.
+  Its D3D9 framegen hook modifies the current image before the normal present
+  rather than inserting an extra displayed frame, with additional fence waits.
+- Bind skipping, four compiler workers, and persistent caches already exist in
+  our retained renderer. No new import is needed for those features.
+- panDXVK/Lloyd BC-to-ASTC encoding is a future Mali compatibility reference.
+  The reviewed D3D9 trees lack the corresponding upload integration; do not
+  enable conversion on native-BC Adreno or merely bypass missing-feature gates.
+- PPSSPP provides a corrected EDS3 dynamic-blend reference. No L4D2 performance
+  gain is established; broader PanVK G720 work is not a demonstrated G57 fix.
+
+The review does not change GPL Auto, legacy async off, supported-Adreno/stock
+fallback policy, or v104 controls/LAN source. Experimental settings UI remains
+recorded for later. Further implementation needs a subsequent instruction.

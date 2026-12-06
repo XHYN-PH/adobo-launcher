@@ -1,0 +1,33 @@
+
+/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/build/intermediates/cxx/RelWithDebInfo/416q6i38/obj/arm64-v8a/libmain.so:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+00000000082d5a60 <rt_has_fn>:
+ 82d5a60: 7150001f     	cmp	w0, #0x400, lsl #12     // =0x400000
+ 82d5a64: 54000062     	b.hs	0x82d5a70 <rt_has_fn+0x10>
+ 82d5a68: 2a1f03e0     	mov	w0, wzr
+ 82d5a6c: d65f03c0     	ret
+ 82d5a70: 53187c08     	lsr	w8, w0, #24
+ 82d5a74: 7103f91f     	cmp	w8, #0xfe
+ 82d5a78: 54000069     	b.ls	0x82d5a84 <rt_has_fn+0x24>
+ 82d5a7c: 52800020     	mov	w0, #0x1                // =1
+ 82d5a80: d65f03c0     	ret
+ 82d5a84: 4a403408     	eor	w8, w0, w0, lsr #13
+ 82d5a88: 12003d01     	and	w1, w8, #0xffff
+ 82d5a8c: b0002da8     	adrp	x8, 0x888a000 <g_thunks+0x1f690>
+ 82d5a90: 912a0108     	add	x8, x8, #0xa80
+ 82d5a94: f8615908     	ldr	x8, [x8, w1, uxtw #3]
+ 82d5a98: b40000c8     	cbz	x8, 0x82d5ab0 <rt_has_fn+0x50>
+ 82d5a9c: b9400108     	ldr	w8, [x8]
+ 82d5aa0: 6b00011f     	cmp	w8, w0
+ 82d5aa4: 54000061     	b.ne	0x82d5ab0 <rt_has_fn+0x50>
+ 82d5aa8: 52800020     	mov	w0, #0x1                // =1
+ 82d5aac: d65f03c0     	ret
+ 82d5ab0: a9bf7bfd     	stp	x29, x30, [sp, #-0x10]!
+ 82d5ab4: 910003fd     	mov	x29, sp
+ 82d5ab8: 94000312     	bl	0x82d6700 <lookup_entry_slow>
+ 82d5abc: f100001f     	cmp	x0, #0x0
+ 82d5ac0: 1a9f07e0     	cset	w0, ne
+ 82d5ac4: a8c17bfd     	ldp	x29, x30, [sp], #0x10
+ 82d5ac8: d65f03c0     	ret

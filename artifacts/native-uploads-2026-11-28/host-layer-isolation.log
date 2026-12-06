@@ -1,0 +1,289 @@
+GPU=Intel(R) Iris(R) Xe Graphics (TGL GT2) api=1.4 driver_id=6 requested=system validation=off
+PACKED565 level=0 direct_error=0.00280112 expanded8_error=0
+PACKED565 level=1 direct_error=0.00280112 expanded8_error=0
+PACKED565 level=2 direct_error=0.00227708 expanded8_error=0
+PACKED565 level=3 direct_error=0.00149393 expanded8_error=0
+PACKED565 level=0 direct_error=0.00280112 expanded8_error=0
+FORMATS cases=13 raw_exact=1 normalized_max=0 srgb_max=0.00114751 submits=39 retired=39 live=0 bytes=0
+FAULTS initialization/image rollback, capability rejection, recording/submit retry, forced flush retry, busy slots, timeout recovery, retained lifetime and staging bounds passed
+Native Vulkan texture upload suite passed; no guest game or DXVK renderer executed
+
+=================================================================
+==131123==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 112 byte(s) in 2 object(s) allocated from:
+    #0 0x5630a479fd6e in calloc (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x127d6e) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+    #1 0x7b4f99bf7d6d  (<unknown module>)
+    #2 0x7b4f99c0a908  (<unknown module>)
+    #3 0x7b4f9a1e550f  (<unknown module>)
+    #4 0x7b4f99c0b56c  (<unknown module>)
+    #5 0x7b4f99c0f90f  (<unknown module>)
+    #6 0x7b4f99be94ec  (<unknown module>)
+    #7 0x7b4f9db073d6  (<unknown module>)
+    #8 0x7b4f9db07557  (<unknown module>)
+    #9 0x7b4f9db31073  (<unknown module>)
+    #10 0x7b4f9db50682  (<unknown module>)
+    #11 0x7b4f9db51a51  (<unknown module>)
+    #12 0x7f4f9e17ca15  (/usr/lib/libvulkan.so.1+0x2aa15) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #13 0x7f4f9e181ea1  (/usr/lib/libvulkan.so.1+0x2fea1) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #14 0x7f4f9e1ac914 in vkCreateInstance (/usr/lib/libvulkan.so.1+0x5a914) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #15 0x5630a4813b35 in Context::Context(char const*) /home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_texture_upload_test.cpp:46:12
+    #16 0x5630a480aa7c in main /home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_texture_upload_test.cpp:380:13
+    #17 0x7f4f9e827ccd  (/usr/lib/libc.so.6+0x27ccd) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #18 0x7f4f9e827e0a in __libc_start_main (/usr/lib/libc.so.6+0x27e0a) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #19 0x5630a46b9274 in _start (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x41274) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+
+Direct leak of 112 byte(s) in 2 object(s) allocated from:
+    #0 0x5630a479fd6e in calloc (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x127d6e) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+    #1 0x7b4f99bf7d6d  (<unknown module>)
+    #2 0x7b4f99c0a908  (<unknown module>)
+    #3 0x7b4f9a1e550f  (<unknown module>)
+    #4 0x7b4f99c0b56c  (<unknown module>)
+    #5 0x7b4f9db03944  (<unknown module>)
+    #6 0x7b4f9db5f801  (<unknown module>)
+
+Direct leak of 112 byte(s) in 2 object(s) allocated from:
+    #0 0x5630a479fd6e in calloc (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x127d6e) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+    #1 0x7f4f9dfce57c  (<unknown module>)
+    #2 0x7f4f9dfd1d1f  (<unknown module>)
+    #3 0x7f4f9dfcffbb  (<unknown module>)
+    #4 0x7f4f9dfb937f  (<unknown module>)
+    #5 0x7f4f9dfba9fc  (<unknown module>)
+    #6 0x7f4f9dfb4572  (<unknown module>)
+    #7 0x7f4f9dfb2310  (<unknown module>)
+    #8 0x7f4f9dfb181c  (<unknown module>)
+    #9 0x7b4f9db3105f  (<unknown module>)
+    #10 0x7b4f9db50682  (<unknown module>)
+    #11 0x7b4f9db51a51  (<unknown module>)
+    #12 0x7f4f9e17ca15  (/usr/lib/libvulkan.so.1+0x2aa15) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #13 0x7f4f9e181ea1  (/usr/lib/libvulkan.so.1+0x2fea1) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #14 0x7f4f9e1ac914 in vkCreateInstance (/usr/lib/libvulkan.so.1+0x5a914) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #15 0x5630a4813b35 in Context::Context(char const*) /home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_texture_upload_test.cpp:46:12
+    #16 0x5630a480aa7c in main /home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_texture_upload_test.cpp:380:13
+    #17 0x7f4f9e827ccd  (/usr/lib/libc.so.6+0x27ccd) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #18 0x7f4f9e827e0a in __libc_start_main (/usr/lib/libc.so.6+0x27e0a) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #19 0x5630a46b9274 in _start (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x41274) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+
+Indirect leak of 192 byte(s) in 2 object(s) allocated from:
+    #0 0x5630a479fd6e in calloc (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x127d6e) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+    #1 0x7f4f9dfd0509  (<unknown module>)
+    #2 0x7f4f9dfce5ac  (<unknown module>)
+    #3 0x7f4f9dfd1d1f  (<unknown module>)
+    #4 0x7f4f9dfcffbb  (<unknown module>)
+    #5 0x7f4f9dfb937f  (<unknown module>)
+    #6 0x7f4f9dfba9fc  (<unknown module>)
+    #7 0x7f4f9dfb4572  (<unknown module>)
+    #8 0x7f4f9dfb2310  (<unknown module>)
+    #9 0x7f4f9dfb181c  (<unknown module>)
+    #10 0x7b4f9db3105f  (<unknown module>)
+    #11 0x7b4f9db50682  (<unknown module>)
+    #12 0x7b4f9db51a51  (<unknown module>)
+    #13 0x7f4f9e17ca15  (/usr/lib/libvulkan.so.1+0x2aa15) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #14 0x7f4f9e181ea1  (/usr/lib/libvulkan.so.1+0x2fea1) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #15 0x7f4f9e1ac914 in vkCreateInstance (/usr/lib/libvulkan.so.1+0x5a914) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #16 0x5630a4813b35 in Context::Context(char const*) /home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_texture_upload_test.cpp:46:12
+    #17 0x5630a480aa7c in main /home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_texture_upload_test.cpp:380:13
+    #18 0x7f4f9e827ccd  (/usr/lib/libc.so.6+0x27ccd) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #19 0x7f4f9e827e0a in __libc_start_main (/usr/lib/libc.so.6+0x27e0a) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #20 0x5630a46b9274 in _start (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x41274) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+
+Indirect leak of 192 byte(s) in 2 object(s) allocated from:
+    #0 0x5630a479fd6e in calloc (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x127d6e) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+    #1 0x7b4f99bf7d6d  (<unknown module>)
+    #2 0x7b4f99c0a94c  (<unknown module>)
+    #3 0x7b4f9a1e550f  (<unknown module>)
+    #4 0x7b4f99c0b56c  (<unknown module>)
+    #5 0x7b4f99c0f90f  (<unknown module>)
+    #6 0x7b4f99be94ec  (<unknown module>)
+    #7 0x7b4f9db073d6  (<unknown module>)
+    #8 0x7b4f9db07557  (<unknown module>)
+    #9 0x7b4f9db31073  (<unknown module>)
+    #10 0x7b4f9db50682  (<unknown module>)
+    #11 0x7b4f9db51a51  (<unknown module>)
+    #12 0x7f4f9e17ca15  (/usr/lib/libvulkan.so.1+0x2aa15) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #13 0x7f4f9e181ea1  (/usr/lib/libvulkan.so.1+0x2fea1) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #14 0x7f4f9e1ac914 in vkCreateInstance (/usr/lib/libvulkan.so.1+0x5a914) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #15 0x5630a4813b35 in Context::Context(char const*) /home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_texture_upload_test.cpp:46:12
+    #16 0x5630a480aa7c in main /home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_texture_upload_test.cpp:380:13
+    #17 0x7f4f9e827ccd  (/usr/lib/libc.so.6+0x27ccd) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #18 0x7f4f9e827e0a in __libc_start_main (/usr/lib/libc.so.6+0x27e0a) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #19 0x5630a46b9274 in _start (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x41274) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+
+Indirect leak of 192 byte(s) in 2 object(s) allocated from:
+    #0 0x5630a479fd6e in calloc (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x127d6e) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+    #1 0x7b4f99bf7d6d  (<unknown module>)
+    #2 0x7b4f99c0a94c  (<unknown module>)
+    #3 0x7b4f9a1e550f  (<unknown module>)
+    #4 0x7b4f99c0b56c  (<unknown module>)
+    #5 0x7b4f9db03944  (<unknown module>)
+    #6 0x7b4f9db5f801  (<unknown module>)
+
+Indirect leak of 44 byte(s) in 2 object(s) allocated from:
+    #0 0x5630a479fb74 in malloc (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x127b74) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+    #1 0x7b4f99bf7ab1  (<unknown module>)
+    #2 0x7b4f99c0e77f  (<unknown module>)
+    #3 0x7b4f9a1e552f  (<unknown module>)
+    #4 0x7b4f99c0b56c  (<unknown module>)
+    #5 0x7b4f9db03944  (<unknown module>)
+    #6 0x7b4f9db5f801  (<unknown module>)
+
+Indirect leak of 44 byte(s) in 2 object(s) allocated from:
+    #0 0x5630a479fb74 in malloc (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x127b74) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+    #1 0x7b4f99bf7ab1  (<unknown module>)
+    #2 0x7b4f99c0e77f  (<unknown module>)
+    #3 0x7b4f9a1e552f  (<unknown module>)
+    #4 0x7b4f99c0b56c  (<unknown module>)
+    #5 0x7b4f99c0f90f  (<unknown module>)
+    #6 0x7b4f99be94ec  (<unknown module>)
+    #7 0x7b4f9db073d6  (<unknown module>)
+    #8 0x7b4f9db07557  (<unknown module>)
+    #9 0x7b4f9db31073  (<unknown module>)
+    #10 0x7b4f9db50682  (<unknown module>)
+    #11 0x7b4f9db51a51  (<unknown module>)
+    #12 0x7f4f9e17ca15  (/usr/lib/libvulkan.so.1+0x2aa15) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #13 0x7f4f9e181ea1  (/usr/lib/libvulkan.so.1+0x2fea1) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #14 0x7f4f9e1ac914 in vkCreateInstance (/usr/lib/libvulkan.so.1+0x5a914) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #15 0x5630a4813b35 in Context::Context(char const*) /home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_texture_upload_test.cpp:46:12
+    #16 0x5630a480aa7c in main /home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_texture_upload_test.cpp:380:13
+    #17 0x7f4f9e827ccd  (/usr/lib/libc.so.6+0x27ccd) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #18 0x7f4f9e827e0a in __libc_start_main (/usr/lib/libc.so.6+0x27e0a) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #19 0x5630a46b9274 in _start (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x41274) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+
+Indirect leak of 44 byte(s) in 2 object(s) allocated from:
+    #0 0x5630a479fb74 in malloc (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x127b74) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+    #1 0x7f4f9dfce188  (<unknown module>)
+    #2 0x7f4f9dfd0e04  (<unknown module>)
+    #3 0x7f4f9dfd1d40  (<unknown module>)
+    #4 0x7f4f9dfcffbb  (<unknown module>)
+    #5 0x7f4f9dfb937f  (<unknown module>)
+    #6 0x7f4f9dfba9fc  (<unknown module>)
+    #7 0x7f4f9dfb4572  (<unknown module>)
+    #8 0x7f4f9dfb2310  (<unknown module>)
+    #9 0x7f4f9dfb181c  (<unknown module>)
+    #10 0x7b4f9db3105f  (<unknown module>)
+    #11 0x7b4f9db50682  (<unknown module>)
+    #12 0x7b4f9db51a51  (<unknown module>)
+    #13 0x7f4f9e17ca15  (/usr/lib/libvulkan.so.1+0x2aa15) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #14 0x7f4f9e181ea1  (/usr/lib/libvulkan.so.1+0x2fea1) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #15 0x7f4f9e1ac914 in vkCreateInstance (/usr/lib/libvulkan.so.1+0x5a914) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #16 0x5630a4813b35 in Context::Context(char const*) /home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_texture_upload_test.cpp:46:12
+    #17 0x5630a480aa7c in main /home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_texture_upload_test.cpp:380:13
+    #18 0x7f4f9e827ccd  (/usr/lib/libc.so.6+0x27ccd) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #19 0x7f4f9e827e0a in __libc_start_main (/usr/lib/libc.so.6+0x27e0a) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #20 0x5630a46b9274 in _start (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x41274) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+
+Indirect leak of 9 byte(s) in 1 object(s) allocated from:
+    #0 0x5630a479fb74 in malloc (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x127b74) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+    #1 0x7b4f99bf7ab1  (<unknown module>)
+    #2 0x7b4f99c0e22d  (<unknown module>)
+    #3 0x7b4f99c0e81c  (<unknown module>)
+    #4 0x7b4f9a1e552f  (<unknown module>)
+    #5 0x7b4f99c0b56c  (<unknown module>)
+    #6 0x7b4f99c0f90f  (<unknown module>)
+    #7 0x7b4f99be94ec  (<unknown module>)
+    #8 0x7b4f9db073d6  (<unknown module>)
+    #9 0x7b4f9db07557  (<unknown module>)
+    #10 0x7b4f9db31073  (<unknown module>)
+    #11 0x7b4f9db50682  (<unknown module>)
+    #12 0x7b4f9db51a51  (<unknown module>)
+    #13 0x7f4f9e17ca15  (/usr/lib/libvulkan.so.1+0x2aa15) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #14 0x7f4f9e181ea1  (/usr/lib/libvulkan.so.1+0x2fea1) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #15 0x7f4f9e1ac914 in vkCreateInstance (/usr/lib/libvulkan.so.1+0x5a914) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #16 0x5630a4813b35 in Context::Context(char const*) /home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_texture_upload_test.cpp:46:12
+    #17 0x5630a480aa7c in main /home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_texture_upload_test.cpp:380:13
+    #18 0x7f4f9e827ccd  (/usr/lib/libc.so.6+0x27ccd) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #19 0x7f4f9e827e0a in __libc_start_main (/usr/lib/libc.so.6+0x27e0a) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #20 0x5630a46b9274 in _start (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x41274) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+
+Indirect leak of 9 byte(s) in 1 object(s) allocated from:
+    #0 0x5630a479fb74 in malloc (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x127b74) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+    #1 0x7f4f9dfce188  (<unknown module>)
+    #2 0x7f4f9dfd0baf  (<unknown module>)
+    #3 0x7f4f9dfd0e82  (<unknown module>)
+    #4 0x7f4f9dfd1d40  (<unknown module>)
+    #5 0x7f4f9dfcffbb  (<unknown module>)
+    #6 0x7f4f9dfb937f  (<unknown module>)
+    #7 0x7f4f9dfba9fc  (<unknown module>)
+    #8 0x7f4f9dfb4572  (<unknown module>)
+    #9 0x7f4f9dfb2310  (<unknown module>)
+    #10 0x7f4f9dfb181c  (<unknown module>)
+    #11 0x7b4f9db3105f  (<unknown module>)
+    #12 0x7b4f9db50682  (<unknown module>)
+    #13 0x7b4f9db51a51  (<unknown module>)
+    #14 0x7f4f9e17ca15  (/usr/lib/libvulkan.so.1+0x2aa15) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #15 0x7f4f9e181ea1  (/usr/lib/libvulkan.so.1+0x2fea1) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #16 0x7f4f9e1ac914 in vkCreateInstance (/usr/lib/libvulkan.so.1+0x5a914) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #17 0x5630a4813b35 in Context::Context(char const*) /home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_texture_upload_test.cpp:46:12
+    #18 0x5630a480aa7c in main /home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_texture_upload_test.cpp:380:13
+    #19 0x7f4f9e827ccd  (/usr/lib/libc.so.6+0x27ccd) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #20 0x7f4f9e827e0a in __libc_start_main (/usr/lib/libc.so.6+0x27e0a) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #21 0x5630a46b9274 in _start (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x41274) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+
+Indirect leak of 9 byte(s) in 1 object(s) allocated from:
+    #0 0x5630a479fb74 in malloc (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x127b74) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+    #1 0x7b4f99bf7ab1  (<unknown module>)
+    #2 0x7b4f99c0e4cc  (<unknown module>)
+    #3 0x7b4f99c0e81c  (<unknown module>)
+    #4 0x7b4f9a1e552f  (<unknown module>)
+    #5 0x7b4f99c0b56c  (<unknown module>)
+    #6 0x7b4f99c0f90f  (<unknown module>)
+    #7 0x7b4f99be94ec  (<unknown module>)
+    #8 0x7b4f9db073d6  (<unknown module>)
+    #9 0x7b4f9db07557  (<unknown module>)
+    #10 0x7b4f9db31073  (<unknown module>)
+    #11 0x7b4f9db50682  (<unknown module>)
+    #12 0x7b4f9db51a51  (<unknown module>)
+    #13 0x7f4f9e17ca15  (/usr/lib/libvulkan.so.1+0x2aa15) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #14 0x7f4f9e181ea1  (/usr/lib/libvulkan.so.1+0x2fea1) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #15 0x7f4f9e1ac914 in vkCreateInstance (/usr/lib/libvulkan.so.1+0x5a914) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #16 0x5630a4813b35 in Context::Context(char const*) /home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_texture_upload_test.cpp:46:12
+    #17 0x5630a480aa7c in main /home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_texture_upload_test.cpp:380:13
+    #18 0x7f4f9e827ccd  (/usr/lib/libc.so.6+0x27ccd) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #19 0x7f4f9e827e0a in __libc_start_main (/usr/lib/libc.so.6+0x27e0a) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #20 0x5630a46b9274 in _start (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x41274) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+
+Indirect leak of 9 byte(s) in 1 object(s) allocated from:
+    #0 0x5630a479fb74 in malloc (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x127b74) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+    #1 0x7f4f9dfce188  (<unknown module>)
+    #2 0x7f4f9dfd0926  (<unknown module>)
+    #3 0x7f4f9dfd0e82  (<unknown module>)
+    #4 0x7f4f9dfd1d40  (<unknown module>)
+    #5 0x7f4f9dfcffbb  (<unknown module>)
+    #6 0x7f4f9dfb937f  (<unknown module>)
+    #7 0x7f4f9dfba9fc  (<unknown module>)
+    #8 0x7f4f9dfb4572  (<unknown module>)
+    #9 0x7f4f9dfb2310  (<unknown module>)
+    #10 0x7f4f9dfb181c  (<unknown module>)
+    #11 0x7b4f9db3105f  (<unknown module>)
+    #12 0x7b4f9db50682  (<unknown module>)
+    #13 0x7b4f9db51a51  (<unknown module>)
+    #14 0x7f4f9e17ca15  (/usr/lib/libvulkan.so.1+0x2aa15) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #15 0x7f4f9e181ea1  (/usr/lib/libvulkan.so.1+0x2fea1) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #16 0x7f4f9e1ac914 in vkCreateInstance (/usr/lib/libvulkan.so.1+0x5a914) (BuildId: 938060971d2c5e51db4913a437b6bebdd6683022)
+    #17 0x5630a4813b35 in Context::Context(char const*) /home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_texture_upload_test.cpp:46:12
+    #18 0x5630a480aa7c in main /home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_texture_upload_test.cpp:380:13
+    #19 0x7f4f9e827ccd  (/usr/lib/libc.so.6+0x27ccd) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #20 0x7f4f9e827e0a in __libc_start_main (/usr/lib/libc.so.6+0x27e0a) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #21 0x5630a46b9274 in _start (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x41274) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+
+Indirect leak of 9 byte(s) in 1 object(s) allocated from:
+    #0 0x5630a479fb74 in malloc (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x127b74) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+    #1 0x7b4f99bf7ab1  (<unknown module>)
+    #2 0x7b4f99c0e22d  (<unknown module>)
+    #3 0x7b4f99c0e81c  (<unknown module>)
+    #4 0x7b4f9a1e552f  (<unknown module>)
+    #5 0x7b4f99c0b56c  (<unknown module>)
+    #6 0x7b4f9db03944  (<unknown module>)
+    #7 0x7b4f9db5f801  (<unknown module>)
+
+Indirect leak of 9 byte(s) in 1 object(s) allocated from:
+    #0 0x5630a479fb74 in malloc (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x127b74) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+    #1 0x7b4f99bf7ab1  (<unknown module>)
+    #2 0x7b4f99c0e4cc  (<unknown module>)
+    #3 0x7b4f99c0e81c  (<unknown module>)
+    #4 0x7b4f9a1e552f  (<unknown module>)
+    #5 0x7b4f99c0b56c  (<unknown module>)
+    #6 0x7b4f9db03944  (<unknown module>)
+    #7 0x7b4f9db5f801  (<unknown module>)
+
+SUMMARY: AddressSanitizer: 1098 byte(s) leaked in 24 allocation(s).

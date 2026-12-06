@@ -1,0 +1,60 @@
+{
+  "configure": [
+    "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/vkd3d-2.2/configure",
+    "--disable-tests",
+    "--disable-demos",
+    "--without-ncurses",
+    "--without-xcb",
+    "--without-xlib"
+  ],
+  "environment": {
+    "CC": "clang",
+    "CFLAGS": "-O2 -g",
+    "PERL5LIB": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/vkd3d-host-deps/JSON-4.10/lib",
+    "CPPFLAGS": "-I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/dxvk-gplall/include/vulkan/include -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/spirv-headers/include"
+  },
+  "adapter_command": [
+    "clang++",
+    "-std=c++17",
+    "-O2",
+    "-g",
+    "-I",
+    "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/vkd3d-2.2/include",
+    "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/shader_compare/vkd3d_compile.cpp",
+    "-L",
+    "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/vkd3d-build/.libs",
+    "-Wl,-rpath,/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/vkd3d-build/.libs",
+    "-lvkd3d-shader",
+    "-o",
+    "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/vkd3d-compile"
+  ],
+  "library_sha256": "9dac5f8bbee1665c478fbf45dba85ca11212d04997c9105becf26112b1b6bf93",
+  "source_sha256": {
+    "reference/vkd3d-2.2/libs/vkd3d-shader/checksum.c": "4f44212d7a29417583d3b89728e28c597ade13f883227cf1ed21644252a02a13",
+    "reference/vkd3d-2.2/libs/vkd3d-shader/d3d_asm.c": "55808c04029b4c5b4d4964251f091ac6c265cea4f522a2f02eba265da3ad7a6e",
+    "reference/vkd3d-2.2/libs/vkd3d-shader/d3dbc.c": "4fc28f79ac1fa4bcf5575fc4448efa086fabde04175aaa86307a497dcb0350ac",
+    "reference/vkd3d-2.2/libs/vkd3d-shader/dxbc.c": "27ca9b8425fe6521600b7ccbb4de2891e3da278ab8ec6ff7482656efe32f5469",
+    "reference/vkd3d-2.2/libs/vkd3d-shader/dxil.c": "5ac4963753532f4803ca07fe722ae9731361aef70bc82953caeb4accca7d7115",
+    "reference/vkd3d-2.2/libs/vkd3d-shader/fx.c": "675021cfe1bda3af4fa1afe1c1df13edd072ccbf1ec3ab5c4e0c457f49df9bb8",
+    "reference/vkd3d-2.2/libs/vkd3d-shader/glsl.c": "3ec23aa95c863edaa17457885599b55fda7040f4e0f80682f10cf34a9854544e",
+    "reference/vkd3d-2.2/libs/vkd3d-shader/hlsl.c": "967f86f80121dafbd8f061272e9ca79afa56588718cd4105f7c648cd9b2d4027",
+    "reference/vkd3d-2.2/libs/vkd3d-shader/hlsl.h": "9601e19e13156f51c64476b663670981098bbbd3a46eacc8f1c386a9d52e6496",
+    "reference/vkd3d-2.2/libs/vkd3d-shader/hlsl.l": "487cc0dc19edd0e7b720846a97b55c0b1352f7a6936de28fba044e4644007a58",
+    "reference/vkd3d-2.2/libs/vkd3d-shader/hlsl.y": "3810369551b6fc5e17e9565eac4972444e3ff88dd32d43994ce7a0a8ae643812",
+    "reference/vkd3d-2.2/libs/vkd3d-shader/hlsl_codegen.c": "f7d4a39ce87e774c41f8571eec85b5b16c69441f33bdb41bb9681c627d49b81e",
+    "reference/vkd3d-2.2/libs/vkd3d-shader/hlsl_constant_ops.c": "34f964540fe10e1ae47bca54e6bb63ce1843f5e002b202ec017b7dfdf46c0949",
+    "reference/vkd3d-2.2/libs/vkd3d-shader/ir.c": "17eca0d1ecd3f9be42aedda01a40681694ae9528eec63ba3a311c36153b02586",
+    "reference/vkd3d-2.2/libs/vkd3d-shader/libvkd3d-shader.pc.in": "fa1dc79ed93c88b4a80e34c27f049b5610cac38dcf16752298115b0221036399",
+    "reference/vkd3d-2.2/libs/vkd3d-shader/make_spirv": "264753c7fc6d326c4a699fabf61ce865f3d69e37a600ac119dbf170557172baf",
+    "reference/vkd3d-2.2/libs/vkd3d-shader/msl.c": "2503e5cb6b8e3141b5cc09297b0a979ace5f50be7a13bab693745b7effa9f48f",
+    "reference/vkd3d-2.2/libs/vkd3d-shader/preproc.h": "05c8427862789fdf581fecea4f38cfd6a80bb5a6a3cfcc0a1b03d5ceac3791c6",
+    "reference/vkd3d-2.2/libs/vkd3d-shader/preproc.l": "d7b8c75751e2f8cec9f79aadf2a6ba61ffe3af7dfe8f271aa92d962caa477aee",
+    "reference/vkd3d-2.2/libs/vkd3d-shader/preproc.y": "6d51044486832fa38ddf538ce199579bcf2ffaf361ca5c6ae722ba8ba484cd28",
+    "reference/vkd3d-2.2/libs/vkd3d-shader/spirv.c": "03315f7ed7c4923bf6f1a6330cd72c32d9d8448cb07f0585b773bdaaec45e156",
+    "reference/vkd3d-2.2/libs/vkd3d-shader/tpf.c": "db506a7d787d00a983cb47d4f8b51c9ea1ee2075da288ec5b3ee4ba58b8c18e2",
+    "reference/vkd3d-2.2/libs/vkd3d-shader/vkd3d_shader.map": "cfd8cecb7e42556f203549cc60f5a3947c74c9db19db31d4fc6b717c20de3d3d",
+    "reference/vkd3d-2.2/libs/vkd3d-shader/vkd3d_shader_main.c": "cb54d3eb5a5353c4171bec62ce2fd97b3ae683af33779dbf6ca492db163d06e4",
+    "reference/vkd3d-2.2/libs/vkd3d-shader/vkd3d_shader_private.h": "eb4ecdf4bd07bac33e1f69b7c60ad704add551ac7cb1726a01fd33c6eaab08ab"
+  },
+  "adapter_sanitized": false
+}

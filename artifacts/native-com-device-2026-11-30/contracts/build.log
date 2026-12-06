@@ -1,0 +1,17 @@
+In file included from /home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_device_test.cpp:2:
+/home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_target_test.cpp:1:9: error: 'main' macro redefined [-Werror,-Wmacro-redefined]
+    1 | #define main buffer_contracts_main
+      |         ^
+/home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_device_test.cpp:1:9: note: previous definition is here
+    1 | #define main previous_target_main
+      |         ^
+/home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_device_test.cpp:65:5: error: redefinition of 'main'
+   65 | int main() { previous_target_main();device_contracts();device_oom();std::puts("Native COM factory/device contracts passed; mocked GPU backend"); }
+      |     ^
+/home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_target_test.cpp:83:5: note: previous definition is here
+   83 | int main() { buffer_contracts_main();targets_contracts();target_failures();target_lost();std::puts("Native render-target contracts passed"); return 0; }
+      |     ^
+/home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_device_test.cpp:65:14: error: use of undeclared identifier 'previous_target_main'
+   65 | int main() { previous_target_main();device_contracts();device_oom();std::puts("Native COM factory/device contracts passed; mocked GPU backend"); }
+      |              ^~~~~~~~~~~~~~~~~~~~
+3 errors generated.

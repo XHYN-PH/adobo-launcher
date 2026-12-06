@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "f701a7520d07c423bb045984adbab204f220572171661a47091a322f7dc1a84e",
+  "package": "com.t6requiem.bo2arm",
+  "version_name": "Beta 2.4.1",
+  "version_code": 29,
+  "release": "v2.4.1-beta",
+  "host_sha256": "f603b9fa6b98a6a13be79158a9d7e44c15ab9f41280903af21984290dfc79da8",
+  "checks": {
+    "native_backend_install_symbol": true,
+    "native_vulkan_function_table": true,
+    "active_renderer_jni": true,
+    "native_first_present_message": true,
+    "renderer_environment": true,
+    "pipeline_library_message": true,
+    "skipped_pipeline_draw_diagnostics": true
+  },
+  "scope": "Static binary/DEX inspection only; no install or native execution. Native path availability is evidenced, not device correctness or performance.",
+  "draw_skipping_default_or_runtime_usage_verified": false,
+  "matching_renderer_source_found": false
+}

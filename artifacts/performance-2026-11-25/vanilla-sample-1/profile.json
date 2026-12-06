@@ -1,0 +1,33 @@
+{
+  "serial": "10CF9U16AP005KP",
+  "package": "com.valvesoftware.l4d2",
+  "pid": "28088",
+  "final_pid": "28088",
+  "same_process_alive": true,
+  "seconds": 20,
+  "frequency_hz": 500,
+  "event": "cpu-cycles:u",
+  "call_graph": true,
+  "symbol_directory": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/build/intermediates/cxx/RelWithDebInfo/416q6i38/obj/arm64-v8a",
+  "device_collection_exit_code": 0,
+  "scope": "Sampled user-space CPU cycles; not GPU execution or display latency",
+  "record_command": [
+    "adb",
+    "-s",
+    "10CF9U16AP005KP",
+    "shell",
+    "simpleperf",
+    "record",
+    "--app",
+    "com.valvesoftware.l4d2",
+    "-e",
+    "cpu-cycles:u",
+    "-f",
+    "500",
+    "-g",
+    "--duration",
+    "20",
+    "-o",
+    "/data/local/tmp/l4d2-profile-de0a922d1a4b4b17abb5142169318d96.data"
+  ]
+}

@@ -1,0 +1,11 @@
+PASS 36082 actual-setter differential cases; float bits/emulation, BOOL, recorder, limits, pending dirty, SWVP
+BENCH regs=1 changing=0 original_ns=87.721 compare_ns=84.699
+BENCH regs=1 changing=1 original_ns=86.068 compare_ns=143.245
+BENCH regs=4 changing=0 original_ns=88.948 compare_ns=83.387
+BENCH regs=4 changing=1 original_ns=87.361 compare_ns=149.795
+BENCH regs=16 changing=0 original_ns=106.438 compare_ns=112.569
+BENCH regs=16 changing=1 original_ns=105.746 compare_ns=186.694
+BENCH regs=64 changing=0 original_ns=116.625 compare_ns=129.498
+BENCH regs=64 changing=1 original_ns=115.754 compare_ns=200.358
+BENCH regs=224 changing=0 original_ns=141.751 compare_ns=155.572
+BENCH regs=224 changing=1 original_ns=133.732 compare_ns=225.646

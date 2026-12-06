@@ -1,0 +1,73 @@
+{
+  "observed_frames": 1696,
+  "p50_ms": 16.974167,
+  "p95_ms": 21.42625,
+  "p99_ms": 22.668958,
+  "max_ms": 3056.503436,
+  "over_ms": {
+    "50": 3,
+    "100": 3,
+    "250": 2
+  },
+  "dropped_events": 11,
+  "missing_frame_ids": 0,
+  "slow_frames": [
+    {
+      "frame": 432,
+      "end_ns": 213154219663687,
+      "interval_ms": 3056.503436,
+      "present_ms": 2.899843,
+      "main_thread_kind_max_ms": {
+        "shadow_alloc": 1.417187,
+        "present": 2.808437
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 9.469167,
+        "vk_graphics_pipeline": 35.07349,
+        "wait_objects": 3056.503436
+      },
+      "covered_main_ms": 6.155989,
+      "unattributed_ms": 3050.347447
+    },
+    {
+      "frame": 469,
+      "end_ns": 213155871453791,
+      "interval_ms": 883.909427,
+      "present_ms": 1.6825,
+      "main_thread_kind_max_ms": {
+        "shadow_alloc": 0.629739,
+        "draw_call": 6.852396,
+        "present": 1.679427
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 6.313906,
+        "vk_graphics_pipeline": 45.759636,
+        "wait_objects": 883.909427
+      },
+      "covered_main_ms": 13.426248,
+      "unattributed_ms": 870.483179
+    },
+    {
+      "frame": 468,
+      "end_ns": 213154987544364,
+      "interval_ms": 132.713333,
+      "present_ms": 8.038489,
+      "main_thread_kind_max_ms": {
+        "present": 7.922865
+      },
+      "background_kind_max_ms": {
+        "wait_objects": 132.713333,
+        "vk_fence_wait": 7.447031,
+        "vk_graphics_pipeline": 12.158698,
+        "vk_queue_submit": 6.954896
+      },
+      "covered_main_ms": 7.922865,
+      "unattributed_ms": 124.790468
+    }
+  ],
+  "limits": "Host-call intervals only. Nested timings are not added; covered time is their union. Background overlap is correlation, not proof of blocking. Unattributed time can include guest work, pacing, scheduling, uninstrumented I/O or waits. Dropped rows limit coverage.",
+  "begin_ns": 213151163160251,
+  "end_ns": 213183537674822,
+  "observed_s": 32.374514571,
+  "pid": "11729"
+}

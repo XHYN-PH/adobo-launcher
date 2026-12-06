@@ -1,0 +1,146 @@
+{
+  "date": "2026-11-24",
+  "mode": "research only; build and installation pause preserved",
+  "project_constraints": [
+    "ARM64 Android native D3D9 library, not Wine/Winlator PE DLLs",
+    "SDL3 window system",
+    "System Vulkan; no dependency on custom Turnip",
+    "Mali compatibility includes older Vulkan 1.1 devices",
+    "Visual correctness and sustained performance before LAN testing"
+  ],
+  "candidates": [
+    {
+      "repo": "Digger1955/dxvk-gplall",
+      "release": "DXVK-GPLALL-2.6.9-1",
+      "url": "https://github.com/Digger1955/dxvk-gplall",
+      "role": "Preferred modern performance candidate",
+      "verified": [
+        "2.6.x maintenance line, Vulkan 1.3",
+        "Combines GPLAsync and netborg low-latency pacing",
+        "meson_options.txt provides native_sdl3 and native library build",
+        "D3D9 swapchain contains latency tracker integration",
+        "Architecture guards include ARM64 and guard inspected SSE2 paths"
+      ],
+      "limits": [
+        "Native Android cross-compilation and runtime not verified",
+        "Default async true needs explicit correctness baseline",
+        "Vulkan 1.3/features exclude some older Mali system drivers"
+      ],
+      "source_urls": [
+        "https://github.com/Digger1955/dxvk-gplall/releases/tag/DXVK-GPLALL-2.6.9-1",
+        "https://github.com/Digger1955/dxvk-gplall/blob/GPLALL-master-2.6.9/meson_options.txt",
+        "https://github.com/Digger1955/dxvk-gplall/blob/GPLALL-master-2.6.9/src/dxvk/dxvk_options.cpp"
+      ]
+    },
+    {
+      "repo": "pythonlover02/DXVK-Sarek",
+      "release": "v1.14.1",
+      "url": "https://github.com/pythonlover02/DXVK-Sarek",
+      "role": "Preferred legacy Vulkan patch donor / compatibility candidate",
+      "verified": [
+        "Vulkan 1.1 release requirement",
+        "Selectable dyasync, async, none",
+        "Low-latency/frame-pacing options",
+        "Mali unbound texture fix documented",
+        "Published artifacts are x32/x64 PE DLLs; inspected meson_options lacks native SDL3 options"
+      ],
+      "limits": [
+        "Requires native ARM64/SDL3 porting rather than copying published DLLs",
+        "Optional-feature relaxation can cause missing rendering features",
+        "Async skips draws; dyasync substitutes nearest compiled pipeline"
+      ]
+    },
+    {
+      "repo": "brayan6264/dxvk-mali-android",
+      "url": "https://github.com/brayan6264/dxvk-mali-android",
+      "role": "Native Android SDL3/Mali patch donor",
+      "verified": [
+        "Based on dxvk-native native-1.9.2b",
+        "SDL3 and ARM build changes",
+        "BC1-BC5 upload decode",
+        "Runtime texture-bound selection workaround for tested Mali shader compiler",
+        "VK_SUBOPTIMAL_KHR handling"
+      ],
+      "limits": [
+        "Author tested one Mali-G77 device and another game",
+        "Patch targets D3D11/DXGI and DXBC; no src/d3d9 or src/dxso changes in patch file list",
+        "D3D9 behavior and L4D2 correctness need independent implementation and tests"
+      ]
+    },
+    {
+      "repo": "netborg-afps/dxvk-low-latency",
+      "release": "low-latency-framepacing-3.1.1",
+      "url": "https://github.com/netborg-afps/dxvk-low-latency",
+      "role": "Frame-pacing patch source; already integrated in GPLALL",
+      "verified": [
+        "D3D9 swapchain includes frame pacer",
+        "Generic low-latency and throughput modes",
+        "Latest VRR mode uses VK_EXT_present_timing",
+        "Minimum-latency mode sacrifices CPU/GPU overlap"
+      ],
+      "limits": [
+        "Latest 3.x base is too demanding as universal Android compatibility target",
+        "Android native swapchain and input-to-display behavior not benchmarked"
+      ]
+    },
+    {
+      "repo": "Ph42oN/dxvk-gplasync",
+      "url": "https://gitlab.com/Ph42oN/dxvk-gplasync",
+      "role": "Async patch donor; already integrated in GPLALL",
+      "verified": [
+        "Combines async compilation with graphics pipeline library",
+        "Config/env controlled async",
+        "README documents GPU-memory and memory-defrag considerations"
+      ],
+      "limits": [
+        "GPL does not add missing graphics-pipeline-library support to a driver",
+        "Need independent visual correctness and CPU/thermal testing"
+      ]
+    },
+    {
+      "repo": "Sporif/dxvk-async",
+      "url": "https://github.com/Sporif/dxvk-async",
+      "role": "Historical legacy patch reference",
+      "verified": [
+        "Archived November 23, 2025",
+        "Documented compatibility 1.4.3-1.10.3"
+      ],
+      "limits": [
+        "Not preferred maintenance base"
+      ]
+    },
+    {
+      "repo": "isygold/vegas-releases",
+      "url": "https://github.com/isygold/vegas-releases",
+      "role": "Not primary for system-Mali target",
+      "verified": [
+        "Project describes Adreno-focused GPLAsync fork for Winlator/Star Emulator"
+      ],
+      "limits": [
+        "Android-native D3D9 .so/SDL3 compatibility not established",
+        "Adreno focus does not meet broad system-driver Mali requirement"
+      ]
+    }
+  ],
+  "upstream_findings": {
+    "v2_7": "Requires VK_KHR_maintenance5 and removes legacy state cache; therefore v2.7.1 should not be chosen from Vulkan version alone",
+    "v3_x": "Vulkan 1.4 baseline",
+    "sources": [
+      "https://github.com/doitsujin/dxvk/releases/tag/v2.7",
+      "https://github.com/doitsujin/dxvk/wiki/Driver-support"
+    ]
+  },
+  "recommendation": {
+    "modern": "Prototype a pinned native ARM64 GPLALL 2.6.x + SDL3 build for devices passing all feature checks",
+    "legacy": "Provide a Vulkan 1.1 native compatibility backend with selected Sarek and Android-Mali fixes",
+    "options": "Keep async and pacing independently switchable; baseline async disabled before evaluating visual tradeoffs",
+    "tests": [
+      "Cold and warm shader-cache runs",
+      "Average FPS and p95/p99 frame times",
+      "Missing geometry, effects, shadows, and movie rendering",
+      "CPU/GPU queue timing and actual input-to-display latency where measurable",
+      "Sustained thermals, CPU use, and GPU memory"
+    ],
+    "performance_claim": "No fork has been built or benchmarked for this port during this research"
+  }
+}

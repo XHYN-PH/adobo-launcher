@@ -1,0 +1,1512 @@
+--------- beginning of main
+12-04 12:14:58.828 24954 24954 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10337/pid_24954
+12-04 12:14:58.829 24954 24954 I Zygote  : seccomp disabled by setenforce 0
+12-04 12:14:58.832 24954 24954 I Zygote  : Process 24954 created for com.xhyn.adobo.launcher:game
+12-04 12:14:58.832 24954 24954 I o.launcher:game: Late-enabling -Xcheck:jni
+12-04 12:14:58.847 24954 24954 I o.launcher:game: Using generational CollectorTypeCC GC.
+12-04 12:14:58.852 24954 24954 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-04 12:14:58.855 24954 24954 E libbinder.Binder: BBinder_init Processname  <pre-initialized>  
+12-04 12:14:58.855 24954 24954 E libbinder.Binder: BBinder_init hasGetProcessName  <pre-initialized>
+12-04 12:14:58.870 24954 24954 D CompatChangeReporter: Compat change id reported: 242716250; UID 10337; state: ENABLED
+12-04 12:14:58.870 24954 24978 W VSPA    : Jni_setThreadSpeed write data pid = 24978, tid = 0, start = 1
+12-04 12:14:58.871 24954 24978 W VSPA    : Jni_setThreadSpeed write data pid = 24978, tid = 0, start = 0
+12-04 12:14:58.883 24954 24954 D nativeloader: Configuring clns-9 for other apk /data/app/~~ygV6wQMB67IylqDvDTXDVw==/com.xhyn.adobo.launcher-qHnH8xhnnDKJbWU0NMXZBA==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~ygV6wQMB67IylqDvDTXDVw==/com.xhyn.adobo.launcher-qHnH8xhnnDKJbWU0NMXZBA==/lib/arm64:/data/app/~~ygV6wQMB67IylqDvDTXDVw==/com.xhyn.adobo.launcher-qHnH8xhnnDKJbWU0NMXZBA==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.xhyn.adobo.launcher
+12-04 12:14:58.889 24954 24954 V GraphicsEnvironment: Currently set values for:
+12-04 12:14:58.889 24954 24954 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[com.android.angle]
+12-04 12:14:58.889 24954 24954 V GraphicsEnvironment:   angle_gl_driver_selection_values=[angle]
+12-04 12:14:58.889 24954 24954 V GraphicsEnvironment: com.xhyn.adobo.launcher is not listed in per-application setting
+12-04 12:14:58.889 24954 24954 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+12-04 12:14:58.889 24954 24954 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+12-04 12:14:58.890 24954 24977 W VSPA    : Jni_setThreadSpeed write data pid = 24977, tid = 0, start = 1
+12-04 12:14:58.890 24954 24977 W VSPA    : Jni_setThreadSpeed write data pid = 24977, tid = 0, start = 0
+--------- beginning of system
+12-04 12:14:58.892 24954 24977 V ActivityThread: updateVmProcessStateForGc sceneId =1000 state=-2038431744
+12-04 12:14:58.892 24954 24977 I o.launcher:game: vart_impl, update=6800000, state=6800000
+12-04 12:14:58.900 24954 24986 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+12-04 12:14:58.900 24954 24986 I GameManager: __progname=com.xhyn.adobo.launcher:game
+12-04 12:14:58.901 24954 24986 I AdrenoGLES-0: QUALCOMM build                   : fbaa41a131, Ib9ac275061
+12-04 12:14:58.901 24954 24986 I AdrenoGLES-0: Build Date                       : 07/31/26
+12-04 12:14:58.901 24954 24986 I AdrenoGLES-0: OpenGL ES Shader Compiler Version: E031.45.02.43
+12-04 12:14:58.901 24954 24986 I AdrenoGLES-0: Local Branch                     : 
+12-04 12:14:58.901 24954 24986 I AdrenoGLES-0: Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.VENDOR.14.3.0.R1.00.00.00.000.225
+12-04 12:14:58.901 24954 24986 I AdrenoGLES-0: Remote Branch                    : NONE
+12-04 12:14:58.901 24954 24986 I AdrenoGLES-0: Reconstruct Branch               : NOTHING
+12-04 12:14:58.901 24954 24986 I AdrenoGLES-0: Build Config                     : S P 16.1.2 AArch64
+12-04 12:14:58.901 24954 24986 I AdrenoGLES-0: Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+12-04 12:14:58.901 24954 24986 I AdrenoGLES-0: Driver Version                   : 0762.49
+12-04 12:14:58.901 24954 24986 I AdrenoGLES-0: Process Name                     : com.xhyn.adobo.launcher:game
+12-04 12:14:58.905 24954 24954 V ActivityThread: ActivityRecord{9a4da40 token=android.os.BinderProxy@87c6e28 {com.xhyn.adobo.launcher/com.xhyn.adobo.launcher.L4D2Activity}}: app=android.app.Application@995d44b, activity=com.xhyn.adobo.launcher.L4D2Activity@3309d79, appName=com.xhyn.adobo.launcher, pkg=com.xhyn.adobo.launcher, comp={com.xhyn.adobo.launcher/com.xhyn.adobo.launcher.L4D2Activity}, dir=/data/app/~~ygV6wQMB67IylqDvDTXDVw==/com.xhyn.adobo.launcher-qHnH8xhnnDKJbWU0NMXZBA==/base.apk
+12-04 12:14:58.907 24954 24986 I AdrenoGLES-0: PFP: 0x01520181, ME: 0x01520023
+12-04 12:14:58.910 24954 24954 V SDL     : Manufacturer: vivo
+12-04 12:14:58.910 24954 24954 V SDL     : Device: PD2425
+12-04 12:14:58.910 24954 24954 V SDL     : Model: V2425A
+12-04 12:14:58.910 24954 24954 V SDL     : onCreate()
+12-04 12:14:58.910 24954 24986 I AdrenoUtils: <ReadGpuID:357>: Reading chip ID through GSL
+12-04 12:14:58.911 24954 24954 D nativeloader: Load /data/app/~~ygV6wQMB67IylqDvDTXDVw==/com.xhyn.adobo.launcher-qHnH8xhnnDKJbWU0NMXZBA==/lib/arm64/libSDL3.so using class loader ns clns-9 (caller=/data/app/~~ygV6wQMB67IylqDvDTXDVw==/com.xhyn.adobo.launcher-qHnH8xhnnDKJbWU0NMXZBA==/base.apk!classes3.dex): ok
+12-04 12:14:58.912 24954 24954 D nativeloader: Load /data/app/~~ygV6wQMB67IylqDvDTXDVw==/com.xhyn.adobo.launcher-qHnH8xhnnDKJbWU0NMXZBA==/lib/arm64/libdxvk_d3d9.so using class loader ns clns-9 (caller=/data/app/~~ygV6wQMB67IylqDvDTXDVw==/com.xhyn.adobo.launcher-qHnH8xhnnDKJbWU0NMXZBA==/base.apk!classes3.dex): ok
+12-04 12:14:58.915 24954 24954 D nativeloader: Load /data/app/~~ygV6wQMB67IylqDvDTXDVw==/com.xhyn.adobo.launcher-qHnH8xhnnDKJbWU0NMXZBA==/lib/arm64/libmain.so using class loader ns clns-9 (caller=/data/app/~~ygV6wQMB67IylqDvDTXDVw==/com.xhyn.adobo.launcher-qHnH8xhnnDKJbWU0NMXZBA==/base.apk!classes3.dex): ok
+12-04 12:14:58.915 24954 24954 V SDL     : nativeSetupJNI()
+12-04 12:14:58.915 24954 24954 V SDL     : AUDIO nativeSetupJNI()
+12-04 12:14:58.915 24954 24954 V SDL     : CONTROLLER nativeSetupJNI()
+12-04 12:14:58.917 24954 24986 D HWUI    : DiskCache(/system/etc/shaders_cache/com.xhyn.adobo.launcher.shaders_cache) load in 0.026250 ms
+12-04 12:14:58.917 24954 24986 D HWUI    : ShaderCache, gpu fingerprint match[loadBuiltin=0, userCacheValid=1, builtinMatch=0]
+12-04 12:14:58.917 24954 24986 D HWUI    : ShaderCache, load builtin shaders from /system/etc/shaders_cache/com.xhyn.adobo.launcher.shaders_cache, builtInCnt=0, loadedCnt=0
+12-04 12:14:58.917 24954 24993 W VSPA    : Jni_setThreadSpeed write data pid = 24954, tid = 24993, start = 1
+12-04 12:14:58.918 24954 24954 W VSPA    : Jni_setThreadSpeed write data pid = 24954, tid = 24993, start = 1
+12-04 12:14:58.918 24954 24954 W VSPA    : Jni_setThreadSpeed write data pid = 24954, tid = 24993, start = 0
+12-04 12:14:58.931 24954 24954 W VSPA    : Jni_setThreadSpeed write data pid = 24954, tid = 0, start = 1
+12-04 12:14:58.932 24954 24954 W VSPA    : Jni_setThreadSpeed write data pid = 24954, tid = 0, start = 0
+12-04 12:14:58.933 24954 24954 W VSPA    : Jni_setThreadSpeed write data pid = 24954, tid = 0, start = 1
+12-04 12:14:58.933 24954 24954 W VSPA    : Jni_setThreadSpeed write data pid = 24954, tid = 0, start = 0
+12-04 12:14:58.946 24954 24954 W o.launcher:game: no hideres.xml
+12-04 12:14:58.946 24954 24954 W o.launcher:game: no hideres.xml
+12-04 12:14:58.946 24954 24954 W o.launcher:game: no hideres.xml
+12-04 12:14:58.946 24954 24954 W o.launcher:game: getRealid '26935303' failed, maps empty. return self
+12-04 12:14:58.951 24954 24954 W VSPA    : Jni_setThreadSpeed write data pid = 24954, tid = 0, start = 1
+12-04 12:14:58.951 24954 24954 W VSPA    : Jni_setThreadSpeed write data pid = 24954, tid = 0, start = 0
+12-04 12:14:58.952 24954 24993 W VSPA    : Jni_setThreadSpeed write data pid = 24954, tid = 24993, start = 1
+12-04 12:14:58.953 24954 24954 W VSPA    : Jni_setThreadSpeed write data pid = 24954, tid = 24993, start = 1
+12-04 12:14:58.958 24954 24954 W VSPA    : Jni_setThreadSpeed write data pid = 24954, tid = 24993, start = 0
+12-04 12:14:58.962 24954 24993 W VSPA    : Jni_setThreadSpeed write data pid = 24954, tid = 24993, start = 1
+12-04 12:14:59.502 24954 25009 I HWUI    : Using FreeType backend (prop=Auto)
+12-04 12:14:59.503 24954 25012 I L4D2Activity: Device Total RAM: 10.93 GB
+12-04 12:14:59.504 24954 24954 V SDL     : onStart()
+12-04 12:14:59.504 24954 24954 V SDL     : onResume()
+12-04 12:14:59.504 24954 25012 I L4D2Activity: Detected 8 CPU cores.
+12-04 12:14:59.506 24954 25012 I L4D2Activity: cpu7: max freq 3302400 kHz
+12-04 12:14:59.507 24954 25012 I L4D2Activity: cpu5: max freq 2956800 kHz
+12-04 12:14:59.510 24954 25012 I L4D2Activity: cpu3: max freq 3148800 kHz
+12-04 12:14:59.510 24954 25012 I L4D2Activity: cpu1: max freq 2265600 kHz
+12-04 12:14:59.511 24954 25012 I L4D2Activity: cpu6: max freq 2956800 kHz
+12-04 12:14:59.511 24954 24954 I L4D2Activity: Using saved game directory: /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2
+12-04 12:14:59.511 24954 25012 I L4D2Activity: cpu4: max freq 3148800 kHz
+12-04 12:14:59.511 24954 25012 I L4D2Activity: cpu2: max freq 3148800 kHz
+12-04 12:14:59.512 24954 25012 I L4D2Activity: cpu0: max freq 2265600 kHz
+12-04 12:14:59.515 24954 24954 W libc    : Access denied finding property "persist.vivo.ltw.enabled"
+12-04 12:14:59.520 24954 24954 W o.launcher:game: getRealid '26935303' failed, maps empty. return self
+12-04 12:14:59.520 24954 24954 D InsetsController: Setting requestedVisibleTypes to 1010 (was 1015)
+12-04 12:14:59.525 24954 24954 W VSPA    : Jni_setThreadSpeed write data pid = 24954, tid = 0, start = 1
+12-04 12:14:59.525 24954 24954 W VSPA    : Jni_setThreadSpeed write data pid = 24954, tid = 0, start = 0
+12-04 12:14:59.530 24954 24954 D VRI[L4D2Activity]: WindowInsets changed: 2400x1080 statusBars:[0,118,0,0] mandatorySystemGestures:[0,118,0,54] 
+12-04 12:14:59.531 24954 24954 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ViewRootImpl$$ExternalSyntheticLambda14@9aa1a66
+12-04 12:14:59.531 24954 24954 D InsetsController: Setting requestedVisibleTypes to 1015 (was 1010)
+12-04 12:14:59.535 24954 24954 D ViewRootImpl: AppSizeAfterRelayout, size: Point(2400, 1080), rotation: ROTATION_90
+12-04 12:14:59.537 24954 24954 I Surface : Creating surface for consumer unnamed-24954-0 with slotExpansion=1 for 64 slots
+12-04 12:14:59.537 24954 24954 I Surface : Creating surface for consumer VRI[L4D2Activity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+12-04 12:14:59.540 24954 24954 I Surface : Creating surface for consumer unnamed-24954-1 with slotExpansion=1 for 64 slots
+12-04 12:14:59.542 24954 24954 I Surface : Creating surface for consumer a85b2c1 SurfaceView[com.xhyn.adobo.launcher/com.xhyn.adobo.launcher.L4D2Activity]#1(BLAST Consumer)1 with slotExpansion=1 for 64 slots
+12-04 12:14:59.542 24954 24954 V SDL     : surfaceCreated()
+12-04 12:14:59.542 24954 24954 V SDL     : surfaceChanged()
+12-04 12:14:59.542 24954 24954 V SDL     : Window size: 2293x962
+12-04 12:14:59.542 24954 24954 V SDL     : Device size: 2400x1080
+12-04 12:14:59.543 24954 24954 W VSPA    : Jni_setThreadSpeed write data pid = 24954, tid = 0, start = 1
+12-04 12:14:59.543 24954 25021 V SDL     : nativeInitSDLThread() 1 time
+12-04 12:14:59.543 24954 25021 V SDL     : Running main function SDL_main from library /data/app/~~ygV6wQMB67IylqDvDTXDVw==/com.xhyn.adobo.launcher-qHnH8xhnnDKJbWU0NMXZBA==/lib/arm64/libmain.so
+12-04 12:14:59.544 24954 24954 W VSPA    : Jni_setThreadSpeed write data pid = 24954, tid = 0, start = 0
+12-04 12:14:59.544 24954 25021 I L4D2-Native: [*] Working directory switched to: /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2
+12-04 12:14:59.544 24954 25021 I L4D2-Native: [*] Guest Memory Arena: 4 GB at 0x7161400000 (size=0x100000000)
+12-04 12:14:59.544 24954 25021 I L4D2-Native: [*] Raised RLIMIT_NOFILE soft limit to 65536
+12-04 12:14:59.545 24954 25021 I L4D2-Native: font_gdi: scanning fonts directory /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2/platform/vgui/fonts
+12-04 12:14:59.545 24954 25021 I L4D2-Native: font_gdi: loaded TTF 'Trebuchet MS' (family 'Trebuchet MS') from /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2/platform/vgui/fonts/trebuc.ttf (134108 bytes)
+12-04 12:14:59.545 24954 25021 I L4D2-Native: font_gdi: loaded TTF 'Arial' (family 'Arial') from /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2/platform/vgui/fonts/arial.ttf (367112 bytes)
+12-04 12:14:59.546 24954 25021 I L4D2-Native: font_gdi: loaded TTF 'Arial Bold' (family 'Arial') from /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2/platform/vgui/fonts/arialbd.ttf (352224 bytes)
+12-04 12:14:59.546 24954 24986 I o.launcher:game: [LayerV4l2StateWatcher] init, enabled=0
+12-04 12:14:59.546 24954 25021 I L4D2-Native: font_gdi: loaded TTF 'Arial Narrow' (family 'Arial Narrow') from /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2/platform/vgui/fonts/arialn.ttf (134188 bytes)
+12-04 12:14:59.547 24954 25021 I L4D2-Native: font_gdi: loaded TTF 'Tahoma' (family 'Tahoma') from /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2/platform/vgui/fonts/tahoma.ttf (383140 bytes)
+12-04 12:14:59.547 24954 25021 I L4D2-Native: font_gdi: loaded TTF 'Verdana' (family 'Verdana') from /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2/platform/vgui/fonts/verdana.ttf (171792 bytes)
+12-04 12:14:59.548 24954 25021 I L4D2-Native: font_gdi: loaded TTF 'Marlett' (family 'Marlett') from /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2/platform/vgui/fonts/marlett.ttf (24124 bytes)
+12-04 12:14:59.548 24954 25021 I L4D2-Native: font_gdi: loaded TTF 'Lucida Console' (family 'Lucida Console') from /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2/platform/vgui/fonts/lucon.ttf (115068 bytes)
+12-04 12:14:59.548 24954 25021 I L4D2-Native: font_gdi: loaded TTF 'Courier New' (family 'Courier New') from /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2/platform/vgui/fonts/cour.ttf (303296 bytes)
+12-04 12:14:59.549 24954 25021 I L4D2-Native: font_gdi: loaded TTF 'Times New Roman' (family 'Times New Roman') from /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2/platform/vgui/fonts/times.ttf (409280 bytes)
+12-04 12:14:59.554 24954 24986 E MEMCWrapper: MEMC_POST_PROCESSING_ENABLE_PROPERTY false.
+12-04 12:14:59.554 24954 24986 E LayerState: Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+12-04 12:14:59.556 24954 25021 I L4D2-Native: font_gdi: loaded TTF 'Arial Unicode MS' (family 'Arial Unicode MS') from /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2/platform/vgui/fonts/xarialuni.ttf (6608540 bytes)
+12-04 12:14:59.557 24954 25021 I L4D2-Native: font_gdi: initialized with 11 TTF fonts
+12-04 12:14:59.557 24954 25021 I L4D2-Native: [*] Initialized CommandLine: "C:\Left4Dead2\left4dead2.exe" -game left4dead2 -steam -condebug +exec l4d2_android -w 1280 -h 720 -novid -condebug +con_enable 1 +sv_allow_lobby_connect_only 0 +sv_lan 1 +fps_max 60
+12-04 12:14:59.557 24954 25021 I L4D2-Native: vaudio: Native VAudio002 & vaudio_speex registered (instance=0x20000080)
+12-04 12:14:59.557 24954 24954 I L4D2Activity: Using saved game directory: /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2
+12-04 12:14:59.557 24954 25021 I L4D2-Native: dsound: initialized and registered DirectSound + Capture shims
+12-04 12:14:59.560 24954 25021 I L4D2-Native: Stall controls: trace=0 ranges=1 shadow_reuse=1 frame_only=0 model_detail=0
+12-04 12:14:59.560 24954 25021 I L4D2-Native: Renderer preparation: Mesa cache=1 tag='cs_4d813ac0' autotune='prefer_sysmem' TU_DEBUG='noconform,sysmem,noubwc' post_upscaler=0 gamma=2.200 bright=1.000 vib=0.000
+12-04 12:14:59.566 24954 25021 D vulkan  : searching for layers in '/data/app/~~ygV6wQMB67IylqDvDTXDVw==/com.xhyn.adobo.launcher-qHnH8xhnnDKJbWU0NMXZBA==/lib/arm64'
+12-04 12:14:59.566 24954 25021 D vulkan  : searching for layers in '/data/app/~~ygV6wQMB67IylqDvDTXDVw==/com.xhyn.adobo.launcher-qHnH8xhnnDKJbWU0NMXZBA==/base.apk!/lib/arm64-v8a'
+12-04 12:14:59.572 24954 25021 I AdrenoVK-0: ===== BEGIN DUMP OF OVERRIDDEN SETTINGS =====
+12-04 12:14:59.572 24954 25021 I AdrenoVK-0: ===== END DUMP OF OVERRIDDEN SETTINGS =====
+12-04 12:14:59.573 24954 24954 V SDL     : onWindowFocusChanged(): true
+12-04 12:14:59.573 24954 24954 V ImeFocusController: onWindowFocus: org.libsdl.app.SDLSurface{a85b2c1 VFE...... .F...... 0,0-2293,962} softInputMode=STATE_UNSPECIFIED|ADJUST_PAN
+12-04 12:14:59.576 24954 25021 I AdrenoVK-0: QUALCOMM build          : fbaa41a131, Ib9ac275061
+12-04 12:14:59.576 24954 25021 I AdrenoVK-0: Build Date              : 07/31/26
+12-04 12:14:59.576 24954 25021 I AdrenoVK-0: Shader Compiler Version : E031.45.02.43
+12-04 12:14:59.576 24954 25021 I AdrenoVK-0: Local Branch            : 
+12-04 12:14:59.576 24954 25021 I AdrenoVK-0: Remote Branch           : refs/tags/AU_LINUX_ANDROID_LA.VENDOR.14.3.0.R1.00.00.00.000.225
+12-04 12:14:59.576 24954 25021 I AdrenoVK-0: Remote Branch           : NONE
+12-04 12:14:59.576 24954 25021 I AdrenoVK-0: Reconstruct Branch      : NOTHING
+12-04 12:14:59.576 24954 25021 I AdrenoVK-0: Build Config            : S P 16.1.2 AArch64
+12-04 12:14:59.576 24954 25021 I AdrenoVK-0: Driver Path             : /vendor/lib64/hw/vulkan.adreno.so
+12-04 12:14:59.576 24954 25021 I AdrenoVK-0: Driver Version          : 0762.49
+12-04 12:14:59.576 24954 25021 I AdrenoVK-0: PFP                     : 0x01520181
+12-04 12:14:59.576 24954 25021 I AdrenoVK-0: ME                      : 0x01520023
+12-04 12:14:59.576 24954 25021 I AdrenoVK-0: Application Name    : L4D2 driver probe
+12-04 12:14:59.576 24954 25021 I AdrenoVK-0: Application Version : 0x00000000
+12-04 12:14:59.576 24954 25021 I AdrenoVK-0: Engine Name         : (null)
+12-04 12:14:59.576 24954 25021 I AdrenoVK-0: Engine Version      : 0x00000000
+12-04 12:14:59.576 24954 25021 I AdrenoVK-0: Api Version         : 0x00400000
+12-04 12:14:59.577 24954 25021 I L4D2-Native: vulkan: backend=system GPU='Adreno (TM) 750' API=1.3.128 native_formats=0 GPL=0 fast_link=0 independent_interp=0 fp16_lin=1 u16_lin=1
+12-04 12:14:59.577 24954 25021 I L4D2-Native: Renderer: SDL3 / DXVK-GPLALL 2.6.9-1 / system async=0 GPL=Auto pace=max-frame-latency threads=4
+12-04 12:14:59.577 24954 25021 I L4D2-Native: Renderer selection: requested=dxvk mode=game selected=dxvk active=uninitialized driver=system reason=default-or-explicit-dxvk
+12-04 12:14:59.577 24954 25021 V hidapi  : initialize(true, false)
+12-04 12:14:59.582 24954 24954 I ImeTracker: com.xhyn.adobo.launcher:d9d39e4b: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-04 12:14:59.590 24954 25021 V SDL     : setOrientation() requestedOrientation=6 width=2400 height=1080 resizable=false hint=
+12-04 12:14:59.595 24954 24954 D InsetsController: Setting requestedVisibleTypes to 1008 (was 1015)
+12-04 12:14:59.597 24954 24954 D VRI[L4D2Activity]: WindowInsets changed: statusBars:null 
+12-04 12:14:59.717 24954 24972 I o.launcher:game: Compiler allocated 7545KB to compile void android.view.ViewRootImpl.performTraversals(long)
+12-04 12:14:59.732 24954 25004 I AdrenoPerfManager: Applied root performance script (ok=true)
+12-04 12:14:59.868 24954 25038 D InsetsAnimationCtrlImpl: notify control request finished for types: 3
+12-04 12:14:59.868 24954 25038 I ANDR-VIVO-PERF: vivo inside perf_lock_rel of client
+12-04 12:14:59.869 24954 25038 W InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=false, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.xhyn.adobo.launcher
+12-04 12:15:00.091 24954 25021 I L4D2-Native: platform: SDL 3004020, window 2400x1080, Vulkan=system
+12-04 12:15:00.091 24954 25021 I L4D2-Native: touch: menu=virtual-mouse joy_mode=2 btn_scale=1.04 win_aspect=2.384 perf_overlay=1
+12-04 12:15:00.093 24954 25021 I L4D2-Native: guest threads on the fast cores: 2 3 4 7 (3148800 kHz; save/allcores.txt uses all)
+12-04 12:15:00.093 24954 25021 I L4D2-Native: thread slot 0 taken (tid 260)
+12-04 12:15:00.093 24954 25021 I L4D2-Native: [*] Main thread TEB at 0x18000000, ESP at 0x103FFFC0
+12-04 12:15:00.093 24954 25021 I L4D2-Native: [*] Loading and relocating all 17 PE modules...
+12-04 12:15:00.093 24954 24954 V SDL     : surfaceChanged()
+12-04 12:15:00.093 24954 24954 V SDL     : Window size: 2400x1080
+12-04 12:15:00.093 24954 24954 V SDL     : Device size: 2400x1080
+12-04 12:15:00.094 24954 25021 I L4D2-Native: [LOADER] Loaded bin/tier0.dll at 0x01000000 (entry 0x010207EB, image 0x0007C000)
+12-04 12:15:00.094 24954 25021 I L4D2-Native: [LOADER] Loaded bin/vstdlib.dll at 0x01100000 (entry 0x01112EF4, image 0x0009A000)
+12-04 12:15:00.094 24954 24954 I Choreographer: Skipped 59 frames!  The application may be doing too much work on its main thread.
+12-04 12:15:00.095 24954 24986 E LayerState: Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+12-04 12:15:00.100 24954 25021 I L4D2-Native: [LOADER] Loaded bin/engine.dll at 0x01200000 (entry 0x01515C88, image 0x0073F000)
+12-04 12:15:00.101 24954 25021 I L4D2-Native: [LOADER] Loaded bin/filesystem_stdio.dll at 0x01A00000 (entry 0x01A343A7, image 0x0005E000)
+12-04 12:15:00.102 24954 24997 I o.launcher:game: Using smaps_rollup for pss collection
+12-04 12:15:00.103 24954 25021 I L4D2-Native: [LOADER] Loaded bin/materialsystem.dll at 0x01B00000 (entry 0x01B85389, image 0x0013D000)
+12-04 12:15:00.106 24954 25021 I L4D2-Native: [LOADER] Loaded bin/shaderapidx9.dll at 0x01D00000 (entry 0x01D617E0, image 0x000FF000)
+12-04 12:15:00.109 24954 25021 I L4D2-Native: [LOADER] Loaded bin/vphysics.dll at 0x01F00000 (entry 0x02037CC1, image 0x001B5000)
+12-04 12:15:00.110 24954 25021 I L4D2-Native: [LOADER] Loaded bin/studiorender.dll at 0x02100000 (entry 0x0216F745, image 0x00453000)
+12-04 12:15:00.111 24954 25021 I L4D2-Native: [LOADER] Loaded bin/soundemittersystem.dll at 0x02600000 (entry 0x026102C6, image 0x0002A000)
+12-04 12:15:00.111 24954 25021 I L4D2-Native: [LOADER] Loaded bin/datacache.dll at 0x02700000 (entry 0x0271D5DB, image 0x00049000)
+12-04 12:15:00.112 24954 25021 I L4D2-Native: [LOADER] Loaded bin/vgui2.dll at 0x02800000 (entry 0x0282BD46, image 0x00064000)
+12-04 12:15:00.114 24954 25021 I L4D2-Native: [LOADER] Loaded bin/vguimatsurface.dll at 0x02900000 (entry 0x029A2B0B, image 0x00172000)
+12-04 12:15:00.114 24954 25021 I L4D2-Native: [LOADER] Loaded left4dead2/bin/matchmaking.dll at 0x02B00000 (entry 0x02B3A42B, image 0x0008A000)
+12-04 12:15:00.116 24954 25021 I L4D2-Native: [LOADER] Loaded bin/serverbrowser.dll at 0x02C00000 (entry 0x02C7E0D7, image 0x000F6000)
+12-04 12:15:00.123 24954 25021 I L4D2-Native: [LOADER] Loaded left4dead2/bin/client.dll at 0x02D00000 (entry 0x0318305B, image 0x00963000)
+12-04 12:15:00.133 24954 25021 I L4D2-Native: [LOADER] Loaded left4dead2/bin/server.dll at 0x03700000 (entry 0x03C606DE, image 0x00982000)
+12-04 12:15:00.133 24954 25021 I L4D2-Native: [LOADER] Loaded bin/launcher.dll at 0x00E00000 (entry 0x00E11D7A, image 0x00030000)
+12-04 12:15:00.134 24954 25021 I L4D2-Native: [LOADER] Loaded bin/inputsystem.dll at 0x00E40000 (entry 0x00E49070, image 0x00028000)
+12-04 12:15:00.134 24954 25021 I L4D2-Native: [SHIM] Import GDI32!SetDIBits has no shim registered yet
+12-04 12:15:00.134 24954 25021 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamSetFormat has no shim registered yet
+12-04 12:15:00.134 24954 25021 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileExit has no shim registered yet
+12-04 12:15:00.134 24954 25021 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileInit has no shim registered yet
+12-04 12:15:00.134 24954 25021 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamGetFrame has no shim registered yet
+12-04 12:15:00.134 24954 25021 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileInfoA has no shim registered yet
+12-04 12:15:00.134 24954 25021 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamLength has no shim registered yet
+12-04 12:15:00.134 24954 25021 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileOpenA has no shim registered yet
+12-04 12:15:00.134 24954 25021 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamGetFrameClose has no shim registered yet
+12-04 12:15:00.134 24954 25021 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileGetStream has no shim registered yet
+12-04 12:15:00.134 24954 25021 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamStart has no shim registered yet
+12-04 12:15:00.134 24954 25021 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamGetFrameOpen has no shim registered yet
+12-04 12:15:00.134 24954 25021 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamWrite has no shim registered yet
+12-04 12:15:00.134 24954 25021 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileCreateStreamA has no shim registered yet
+12-04 12:15:00.134 24954 25021 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileRelease has no shim registered yet
+12-04 12:15:00.134 24954 25021 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamRelease has no shim registered yet
+12-04 12:15:00.134 24954 25021 I L4D2-Native: [SHIM] Import AVIFIL32!AVIMakeCompressedStream has no shim registered yet
+12-04 12:15:00.134 24954 25021 I L4D2-Native: [SHIM] Import AVIFIL32!AVISaveOptions has no shim registered yet
+12-04 12:15:00.135 24954 25021 I L4D2-Native: [LOADER] Loaded bin/valve_avi.dll at 0x00E80000 (entry 0x00E8A8B5, image 0x00023000)
+12-04 12:15:00.135 24954 25021 I L4D2-Native: [LOADER] Loaded bin/unicode.dll at 0x00EC0000 (entry 0x00EC1C56, image 0x00013000)
+12-04 12:15:00.135 24954 25021 I L4D2-Native: [LOADER] Loaded bin/scenefilecache.dll at 0x00F00000 (entry 0x00F03D7E, image 0x00018000)
+12-04 12:15:00.136 24954 25021 I L4D2-Native: [SHIM] Import KERNEL32!WinExec has no shim registered yet
+12-04 12:15:00.136 24954 25021 I L4D2-Native: [LOADER] Loaded bin/vscript.dll at 0x00F30000 (entry 0x00F74891, image 0x00088000)
+12-04 12:15:00.136 24954 25021 I L4D2-Native: [LOADER] Loaded bin/stdshader_dx9.dll at 0x01E00000 (entry 0x01E4DD90, image 0x000BA000)
+12-04 12:15:00.139 24954 25021 I L4D2-Native: [LOADER] Loaded bin/gameui.dll at 0x04100000 (entry 0x0423E401, image 0x00263000)
+12-04 12:15:00.139 24954 25021 I L4D2-Native: [LOADER] Loaded left4dead2.exe at 0x00400000 (entry 0x00401841, image 0x0005E000)
+12-04 12:15:00.139 24954 25021 I L4D2-Native: [LOADER] Initializing bin/tier0.dll (base 0x01000000, entry 0x010207EB)...
+12-04 12:15:00.139 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 83886080, 1000) = 60000000
+12-04 12:15:00.140 24954 25021 I L4D2-Native: [CONSOLE] CDynamicFunction: Loading library 'Kernel32.dll' (00001004)
+12-04 12:15:00.140 24954 25021 I L4D2-Native: [CONSOLE] CDynamicFunction: Lookup of 'TryEnterCriticalSection' in 'Kernel32.dll': FF0008D0
+12-04 12:15:00.140 24954 25021 I L4D2-Native: [CONSOLE] CDynamicFunction: Loading library 'psapi.dll' (00001008)
+12-04 12:15:00.140 24954 25021 I L4D2-Native: [CONSOLE] CDynamicFunction: Lookup of 'GetProcessMemoryInfo' in 'psapi.dll': 00000000
+12-04 12:15:00.172 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 37814272, 3000) = 65010000
+12-04 12:15:00.172 24954 25021 I L4D2-Native: [LOADER] Initialized bin/tier0.dll (ret 1, ebp 0x00000000)
+12-04 12:15:00.172 24954 25021 I L4D2-Native: [LOADER] Initializing bin/vstdlib.dll (base 0x01100000, entry 0x01112EF4)...
+12-04 12:15:00.173 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 4194304, 2000) = 67420000
+12-04 12:15:00.173 24954 25021 I L4D2-Native: [LOADER] Initialized bin/vstdlib.dll (ret 1, ebp 0x00000000)
+12-04 12:15:00.173 24954 25021 I L4D2-Native: [LOADER] Initializing bin/engine.dll (base 0x01200000, entry 0x01515C88)...
+12-04 12:15:00.175 24954 25021 I L4D2-Native: [LOADER] Initialized bin/engine.dll (ret 1, ebp 0x00000000)
+12-04 12:15:00.175 24954 25021 I L4D2-Native: [LOADER] Initializing bin/filesystem_stdio.dll (base 0x01A00000, entry 0x01A343A7)...
+12-04 12:15:00.175 24954 25021 I L4D2-Native: [LOADER] Initialized bin/filesystem_stdio.dll (ret 1, ebp 0x00000000)
+12-04 12:15:00.175 24954 25021 I L4D2-Native: [LOADER] Initializing bin/materialsystem.dll (base 0x01B00000, entry 0x01B85389)...
+12-04 12:15:00.176 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 8388608, 2000) = 67dd0000
+12-04 12:15:00.176 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 8388608, 2000) = 685d0000
+12-04 12:15:00.176 24954 25021 I L4D2-Native: [LOADER] Initialized bin/materialsystem.dll (ret 1, ebp 0x00000000)
+12-04 12:15:00.176 24954 25021 I L4D2-Native: [LOADER] Initializing bin/shaderapidx9.dll (base 0x01D00000, entry 0x01D617E0)...
+12-04 12:15:00.177 24954 25021 I L4D2-Native: [LOADER] Initialized bin/shaderapidx9.dll (ret 1, ebp 0x00000000)
+12-04 12:15:00.177 24954 25021 I L4D2-Native: [LOADER] Initializing bin/vphysics.dll (base 0x01F00000, entry 0x02037CC1)...
+12-04 12:15:00.178 24954 25021 I L4D2-Native: [LOADER] Initialized bin/vphysics.dll (ret 1, ebp 0x00000000)
+12-04 12:15:00.178 24954 25021 I L4D2-Native: [LOADER] Initializing bin/studiorender.dll (base 0x02100000, entry 0x0216F745)...
+12-04 12:15:00.178 24954 25021 I L4D2-Native: [LOADER] Initialized bin/studiorender.dll (ret 1, ebp 0x00000000)
+12-04 12:15:00.178 24954 25021 I L4D2-Native: [LOADER] Initializing bin/soundemittersystem.dll (base 0x02600000, entry 0x026102C6)...
+12-04 12:15:00.178 24954 25021 I L4D2-Native: [LOADER] Initialized bin/soundemittersystem.dll (ret 1, ebp 0x00000000)
+12-04 12:15:00.178 24954 25021 I L4D2-Native: [LOADER] Initializing bin/datacache.dll (base 0x02700000, entry 0x0271D5DB)...
+12-04 12:15:00.178 24954 25021 I L4D2-Native: [LOADER] Initialized bin/datacache.dll (ret 1, ebp 0x00000000)
+12-04 12:15:00.178 24954 25021 I L4D2-Native: [LOADER] Initializing bin/vgui2.dll (base 0x02800000, entry 0x0282BD46)...
+12-04 12:15:00.179 24954 25021 I L4D2-Native: RegisterClassA wndproc=02812540
+12-04 12:15:00.179 24954 25021 I L4D2-Native: RegisterWindowMessageA 'ShutdownValvePlatform' -> 0xC001
+12-04 12:15:00.179 24954 25021 I L4D2-Native: [LOADER] Initialized bin/vgui2.dll (ret 1, ebp 0x00000000)
+12-04 12:15:00.179 24954 25021 I L4D2-Native: [LOADER] Initializing bin/vguimatsurface.dll (base 0x02900000, entry 0x029A2B0B)...
+12-04 12:15:00.179 24954 25021 I L4D2-Native: [LOADER] Initialized bin/vguimatsurface.dll (ret 1, ebp 0x00000000)
+12-04 12:15:00.179 24954 25021 I L4D2-Native: [LOADER] Initializing left4dead2/bin/matchmaking.dll (base 0x02B00000, entry 0x02B3A42B)...
+12-04 12:15:00.179 24954 25021 I L4D2-Native: [LOADER] Initialized left4dead2/bin/matchmaking.dll (ret 1, ebp 0x00000000)
+12-04 12:15:00.179 24954 25021 I L4D2-Native: [LOADER] Initializing bin/serverbrowser.dll (base 0x02C00000, entry 0x02C7E0D7)...
+12-04 12:15:00.179 24954 25021 I L4D2-Native: [LOADER] Initialized bin/serverbrowser.dll (ret 1, ebp 0x00000000)
+12-04 12:15:00.179 24954 25021 I L4D2-Native: [LOADER] Initializing left4dead2/bin/client.dll (base 0x02D00000, entry 0x0318305B)...
+12-04 12:15:00.182 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 15794176, 103000) = 68f60000
+12-04 12:15:00.188 24954 25021 I L4D2-Native: [LOADER] Initialized left4dead2/bin/client.dll (ret 1, ebp 0x00000000)
+12-04 12:15:00.188 24954 25021 I L4D2-Native: [LOADER] Initializing left4dead2/bin/server.dll (base 0x03700000, entry 0x03C606DE)...
+12-04 12:15:00.193 24954 25021 I L4D2-Native: [LOADER] Initialized left4dead2/bin/server.dll (ret 1, ebp 0x00000000)
+12-04 12:15:00.193 24954 25021 I L4D2-Native: [LOADER] Initializing bin/launcher.dll (base 0x00E00000, entry 0x00E11D7A)...
+12-04 12:15:00.193 24954 25021 I L4D2-Native: [LOADER] Initialized bin/launcher.dll (ret 1, ebp 0x00000000)
+12-04 12:15:00.193 24954 25021 I L4D2-Native: [LOADER] Initializing bin/inputsystem.dll (base 0x00E40000, entry 0x00E49070)...
+12-04 12:15:00.193 24954 25021 I L4D2-Native: [LOADER] Initialized bin/inputsystem.dll (ret 1, ebp 0x00000000)
+12-04 12:15:00.193 24954 25021 I L4D2-Native: [LOADER] Initializing bin/valve_avi.dll (base 0x00E80000, entry 0x00E8A8B5)...
+12-04 12:15:00.193 24954 25021 I L4D2-Native: [LOADER] Initialized bin/valve_avi.dll (ret 1, ebp 0x00000000)
+12-04 12:15:00.193 24954 25021 I L4D2-Native: [LOADER] Initializing bin/unicode.dll (base 0x00EC0000, entry 0x00EC1C56)...
+12-04 12:15:00.193 24954 25021 I L4D2-Native: [LOADER] Initialized bin/unicode.dll (ret 1, ebp 0x00000000)
+12-04 12:15:00.193 24954 25021 I L4D2-Native: [LOADER] Initializing bin/scenefilecache.dll (base 0x00F00000, entry 0x00F03D7E)...
+12-04 12:15:00.194 24954 25021 I L4D2-Native: [LOADER] Initialized bin/scenefilecache.dll (ret 1, ebp 0x00000000)
+12-04 12:15:00.194 24954 25021 I L4D2-Native: [LOADER] Initializing bin/vscript.dll (base 0x00F30000, entry 0x00F74891)...
+12-04 12:15:00.194 24954 25021 I L4D2-Native: [LOADER] Initialized bin/vscript.dll (ret 1, ebp 0x00000000)
+12-04 12:15:00.194 24954 25021 I L4D2-Native: [LOADER] Initializing bin/stdshader_dx9.dll (base 0x01E00000, entry 0x01E4DD90)...
+12-04 12:15:00.195 24954 25021 I L4D2-Native: [LOADER] Initialized bin/stdshader_dx9.dll (ret 1, ebp 0x00000000)
+12-04 12:15:00.195 24954 25021 I L4D2-Native: [LOADER] Initializing bin/gameui.dll (base 0x04100000, entry 0x0423E401)...
+12-04 12:15:00.195 24954 25021 I L4D2-Native: [LOADER] Initialized bin/gameui.dll (ret 1, ebp 0x00000000)
+12-04 12:15:00.195 24954 25021 I L4D2-Native: [*] Booting Left 4 Dead 2 guest entry at 0x00401841...
+12-04 12:15:00.195 24954 25021 I L4D2-Native: LoadLibraryExA C:\Left4Dead2\bin\launcher.dll flags=0x8
+12-04 12:15:00.196 24954 25021 I L4D2-Native: [CONSOLE] Can't find steam.dll relative to executable path: C:\Left4Dead2\bin.
+12-04 12:15:00.196 24954 25021 I L4D2-Native: LoadLibraryExA C:\Left4Dead2\bin\filesystem_stdio.dll flags=0x8
+12-04 12:15:00.196 24954 25021 I L4D2-Native: CreateThread start=0101face param=20004f50
+12-04 12:15:00.196 24954 25082 I L4D2-Native: thread slot 1 taken (tid 264)
+12-04 12:15:00.196 24954 25021 I L4D2-Native: CreateThread start=0101face param=200051d0
+12-04 12:15:00.196 24954 25083 I L4D2-Native: thread slot 2 taken (tid 268)
+12-04 12:15:00.197 24954 25021 I L4D2-Native: CreateThread start=0101face param=20005450
+12-04 12:15:00.197 24954 25084 I L4D2-Native: thread slot 3 taken (tid 272)
+12-04 12:15:00.197 24954 25021 I L4D2-Native: CreateThread start=0101face param=200056f0
+12-04 12:15:00.197 24954 25085 I L4D2-Native: thread slot 4 taken (tid 276)
+12-04 12:15:00.197 24954 25021 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\engine.dll flags=0x8
+12-04 12:15:00.197 24954 25021 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\inputsystem.dll flags=0x8
+12-04 12:15:00.197 24954 25021 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\materialsystem.dll flags=0x8
+12-04 12:15:00.197 24954 25021 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\datacache.dll flags=0x8
+12-04 12:15:00.197 24954 25021 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\studiorender.dll flags=0x8
+12-04 12:15:00.197 24954 25021 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\vphysics.dll flags=0x8
+12-04 12:15:00.197 24954 25021 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\vscript.dll flags=0x8
+12-04 12:15:00.197 24954 25021 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\valve_avi.dll flags=0x8
+12-04 12:15:00.198 24954 25021 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\vguimatsurface.dll flags=0x8
+12-04 12:15:00.198 24954 25021 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\vgui2.dll flags=0x8
+12-04 12:15:00.198 24954 25021 I L4D2-Native: [CONSOLE] AppFramework : Unable to create system Physics2 Interface v0.5!
+12-04 12:15:00.198 24954 25021 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\vstdlib.dll flags=0x8
+12-04 12:15:00.198 24954 25021 I L4D2-Native: [CONSOLE] Using shader api: shaderapidx9
+12-04 12:15:00.198 24954 25021 I L4D2-Native: LoadLibraryExA C:\Left4Dead2\.\bin\shaderapidx9.dll flags=0x8
+12-04 12:15:00.198 24954 25021 I L4D2-Native: Direct3DCreate9(32)
+12-04 12:15:00.202 24954 25021 I AdrenoVK-0: QUALCOMM build          : fbaa41a131, Ib9ac275061
+12-04 12:15:00.202 24954 25021 I AdrenoVK-0: Build Date              : 07/31/26
+12-04 12:15:00.202 24954 25021 I AdrenoVK-0: Shader Compiler Version : E031.45.02.43
+12-04 12:15:00.202 24954 25021 I AdrenoVK-0: Local Branch            : 
+12-04 12:15:00.202 24954 25021 I AdrenoVK-0: Remote Branch           : refs/tags/AU_LINUX_ANDROID_LA.VENDOR.14.3.0.R1.00.00.00.000.225
+12-04 12:15:00.202 24954 25021 I AdrenoVK-0: Remote Branch           : NONE
+12-04 12:15:00.202 24954 25021 I AdrenoVK-0: Reconstruct Branch      : NOTHING
+12-04 12:15:00.202 24954 25021 I AdrenoVK-0: Build Config            : S P 16.1.2 AArch64
+12-04 12:15:00.202 24954 25021 I AdrenoVK-0: Driver Path             : /vendor/lib64/hw/vulkan.adreno.so
+12-04 12:15:00.202 24954 25021 I AdrenoVK-0: Driver Version          : 0762.49
+12-04 12:15:00.202 24954 25021 I AdrenoVK-0: PFP                     : 0x01520181
+12-04 12:15:00.202 24954 25021 I AdrenoVK-0: ME                      : 0x01520023
+12-04 12:15:00.202 24954 25021 I AdrenoVK-0: Application Name    : L4D2-Android
+12-04 12:15:00.202 24954 25021 I AdrenoVK-0: Application Version : 0x00000001
+12-04 12:15:00.202 24954 25021 I AdrenoVK-0: Engine Name         : DXVK
+12-04 12:15:00.202 24954 25021 I AdrenoVK-0: Engine Version      : 0x00806002
+12-04 12:15:00.202 24954 25021 I AdrenoVK-0: Api Version         : 0x00403000
+12-04 12:15:00.202 24954 25021 I AdrenoVK-0: Unknown struct with type 0x3b9efc38 provided to vkGetPhysicalDeviceFeatures2
+12-04 12:15:00.202 24954 25021 I AdrenoVK-0: Unknown struct with type 0x3ba21d01 provided to vkGetPhysicalDeviceFeatures2
+12-04 12:15:00.202 24954 25021 I AdrenoVK-0: Unknown struct with type 0x3ba2191a provided to vkGetPhysicalDeviceFeatures2
+12-04 12:15:00.202 24954 25021 I AdrenoVK-0: Unknown struct with type 0x3b9f4671 provided to vkGetPhysicalDeviceFeatures2
+12-04 12:15:00.203 24954 25021 I AdrenoVK-0: Unknown struct with type 0x3b9efc38 provided to vkGetPhysicalDeviceFeatures2
+12-04 12:15:00.203 24954 25021 I AdrenoVK-0: Unknown struct with type 0x3ba21d01 provided to vkGetPhysicalDeviceFeatures2
+12-04 12:15:00.203 24954 25021 I AdrenoVK-0: Unknown struct with type 0x3ba2191a provided to vkGetPhysicalDeviceFeatures2
+12-04 12:15:00.203 24954 25021 I AdrenoVK-0: Unknown struct with type 0x3b9f4671 provided to vkGetPhysicalDeviceFeatures2
+12-04 12:15:00.203 24954 25021 I L4D2-Native: Renderer factory: requested=dxvk active=dxvk driver=system result=ok
+12-04 12:15:00.206 24954 25021 I L4D2-Native: SteamInternal_CreateInterface(SteamClient020)
+12-04 12:15:00.206 24954 25021 I L4D2-Native: [STEAM] steam_obj(8: ISteamClient) -> obj=0x20006070 vt=0x20005EE0 (slots=41)
+12-04 12:15:00.206 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamUser021)
+12-04 12:15:00.206 24954 25021 I L4D2-Native: [STEAM] steam_obj(0: ISteamUser) -> obj=0x20006220 vt=0x20006090 (slots=32)
+12-04 12:15:00.206 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamFriends017)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: [STEAM] steam_obj(5: ISteamFriends) -> obj=0x200063D0 vt=0x20006240 (slots=70)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamUtils010)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: [STEAM] steam_obj(2: ISteamUtils) -> obj=0x20006580 vt=0x200063F0 (slots=33)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchMaking009)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: [STEAM] steam_obj(10: ISteamMatchmaking) -> obj=0x20006730 vt=0x200065A0 (slots=38)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchGameSearch001)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: [STEAM] steam_obj(12: ISteamMatchGameSearch) -> obj=0x200068E0 vt=0x20006750 (slots=0)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchMakingServers002)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: [STEAM] steam_obj(11: ISteamMatchMakingServers) -> obj=0x20006A90 vt=0x20006900 (slots=17)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMUSERSTATS_INTERFACE_VERSION012)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: [STEAM] steam_obj(3: ISteamUserStats) -> obj=0x20006C40 vt=0x20006AB0 (slots=32)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMAPPS_INTERFACE_VERSION008)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: [STEAM] steam_obj(1: ISteamApps) -> obj=0x20006DF0 vt=0x20006C60 (slots=25)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamNetworking006)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: [STEAM] steam_obj(9: ISteamNetworking) -> obj=0x20006FA0 vt=0x20006E10 (slots=22)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMREMOTESTORAGE_INTERFACE_VERSION016)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: [STEAM] steam_obj(4: ISteamRemoteStorage) -> obj=0x20007150 vt=0x20006FC0 (slots=96)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMSCREENSHOTS_INTERFACE_VERSION003)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: [STEAM] steam_obj(14: ISteamScreenshots) -> obj=0x20007300 vt=0x20007170 (slots=8)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMHTTP_INTERFACE_VERSION003)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: [STEAM] steam_obj(15: ISteamHTTP) -> obj=0x200074B0 vt=0x20007320 (slots=15)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamController008)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: [STEAM] steam_obj(7: ISteamController) -> obj=0x20007660 vt=0x200074D0 (slots=41)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMUGC_INTERFACE_VERSION016)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: [STEAM] steam_obj(13: ISteamUGC) -> obj=0x20007810 vt=0x20007680 (slots=4)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMAPPLIST_INTERFACE_VERSION001)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: [STEAM] steam_obj(16: ISteamAppList) -> obj=0x200079C0 vt=0x20007830 (slots=0)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMMUSIC_INTERFACE_VERSION001)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: [STEAM] steam_obj(21: ISteamMusic) -> obj=0x20007B70 vt=0x200079E0 (slots=0)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMMUSICREMOTE_INTERFACE_VERSION001)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: [STEAM] steam_obj(22: ISteamMusicRemote) -> obj=0x20007D20 vt=0x20007B90 (slots=0)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMHTMLSURFACE_INTERFACE_VERSION_005)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: [STEAM] steam_obj(17: ISteamHTMLSurface) -> obj=0x20007ED0 vt=0x20007D40 (slots=0)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMINVENTORY_INTERFACE_V003)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: [STEAM] steam_obj(18: ISteamInventory) -> obj=0x20008080 vt=0x20007EF0 (slots=0)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMVIDEO_INTERFACE_V007)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: [STEAM] steam_obj(19: ISteamVideo) -> obj=0x20008230 vt=0x200080A0 (slots=0)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMPARENTALSETTINGS_INTERFACE_VERSION001)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: [STEAM] steam_obj(20: ISteamParentalSettings) -> obj=0x200083E0 vt=0x20008250 (slots=0)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamInput006)
+12-04 12:15:00.207 24954 25021 I L4D2-Native: [STEAM] steam_obj(6: ISteamInput) -> obj=0x20008590 vt=0x20008400 (slots=41)
+12-04 12:15:00.212 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 4259840, 103000) = 6a150000
+12-04 12:15:00.216 24954 25021 I L4D2-Native: RegisterWindowMessageA 'MSWHEEL_ROLLMSG' -> 0xC002
+12-04 12:15:00.216 24954 25021 I L4D2-Native: LoadLibraryExA C:\Left4Dead2\.\bin\XInput1_4.dll flags=0x8
+12-04 12:15:00.216 24954 25021 I L4D2-Native: SteamInternal_CreateInterface(SteamClient020)
+12-04 12:15:00.216 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamUser021)
+12-04 12:15:00.216 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamFriends017)
+12-04 12:15:00.216 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamUtils010)
+12-04 12:15:00.216 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchMaking009)
+12-04 12:15:00.216 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchGameSearch001)
+12-04 12:15:00.216 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchMakingServers002)
+12-04 12:15:00.216 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMUSERSTATS_INTERFACE_VERSION012)
+12-04 12:15:00.216 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMAPPS_INTERFACE_VERSION008)
+12-04 12:15:00.216 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamNetworking006)
+12-04 12:15:00.216 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMREMOTESTORAGE_INTERFACE_VERSION016)
+12-04 12:15:00.216 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMSCREENSHOTS_INTERFACE_VERSION003)
+12-04 12:15:00.216 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMHTTP_INTERFACE_VERSION003)
+12-04 12:15:00.216 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamController008)
+12-04 12:15:00.216 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMUGC_INTERFACE_VERSION016)
+12-04 12:15:00.216 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMAPPLIST_INTERFACE_VERSION001)
+12-04 12:15:00.216 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMMUSIC_INTERFACE_VERSION001)
+12-04 12:15:00.216 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMMUSICREMOTE_INTERFACE_VERSION001)
+12-04 12:15:00.216 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMHTMLSURFACE_INTERFACE_VERSION_005)
+12-04 12:15:00.216 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMINVENTORY_INTERFACE_V003)
+12-04 12:15:00.216 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMVIDEO_INTERFACE_V007)
+12-04 12:15:00.217 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMPARENTALSETTINGS_INTERFACE_VERSION001)
+12-04 12:15:00.217 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamInput006)
+12-04 12:15:00.217 24954 25021 I L4D2-Native: LoadLibraryExA C:\Left4Dead2\.\bin\USER32.dll flags=0x8
+12-04 12:15:00.218 24954 25021 I L4D2-Native: D3D9 adapter id: VendorId=0x1002 (4098) DeviceId=0x73df (29663) Desc='AMD Radeon RX 6700 XT'
+12-04 12:15:00.218 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x10000 rtype=3 fmt=0x31545844) -> 00000000
+12-04 12:15:00.218 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x80001 rtype=3 fmt=0x71) -> 00000000
+12-04 12:15:00.218 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x80001 rtype=3 fmt=0x74) -> 00000000
+12-04 12:15:00.218 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x17) -> 00000000
+12-04 12:15:00.218 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x4c4c554e) -> 00000000
+12-04 12:15:00.218 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x2 rtype=3 fmt=0x50) -> 00000000
+12-04 12:15:00.250 24954 25021 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\stdshader_dbg.dll flags=0x8
+12-04 12:15:00.250 24954 25021 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\stdshader_dx9.dll flags=0x8
+12-04 12:15:00.250 24954 25021 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\stdshader_dx10.dll flags=0x8
+12-04 12:15:00.251 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 6553600, 2000) = 6a5a0000
+12-04 12:15:00.251 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 6553600, 2000) = 6abe0000
+12-04 12:15:00.251 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 16777216, 2000) = 6b220000
+12-04 12:15:00.251 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 16777216, 2000) = 6c220000
+12-04 12:15:00.251 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 16777216, 2000) = 6d220000
+12-04 12:15:00.251 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 16777216, 2000) = 6e220000
+12-04 12:15:00.252 24954 25021 I L4D2-Native: [WARN] unimplemented import AVIFIL32!AVIFileInit called from 0x00E82ED0 (returning 0)
+12-04 12:15:00.253 24954 25021 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\chromehtml.dll flags=0x8
+12-04 12:15:00.253 24954 25021 I L4D2-Native: [CONSOLE] Could not find factory interface in library chromehtml
+12-04 12:15:00.254 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 4259840, 103000) = 6f220000
+12-04 12:15:00.264 24954 25009 I L4D2-Native: hud_icons: packed 43/43 VTF weapon icons into CPU 1024x1024 atlas (dir=/storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2)
+12-04 12:15:00.276 24954 25021 I L4D2-Native: display aspect 0:0
+12-04 12:15:00.325 24954 25021 I L4D2-Native: LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\game_shader_dx6.dll flags=0x8
+12-04 12:15:00.325 24954 25021 I L4D2-Native: LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\game_shader_dx7.dll flags=0x8
+12-04 12:15:00.325 24954 25021 I L4D2-Native: LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\game_shader_dx8.dll flags=0x8
+12-04 12:15:00.325 24954 25021 I L4D2-Native: LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\game_shader_dx9.dll flags=0x8
+12-04 12:15:00.325 24954 25021 I L4D2-Native: LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\game_shader_dx10.dll flags=0x8
+12-04 12:15:00.414 24954 25021 I L4D2-Native: [CONSOLE] Querying for subscribed files
+12-04 12:15:00.414 24954 25021 I L4D2-Native: [STEAM] ISteamRemoteStorage stub called with arg 0x00000000 (RET64 1)
+12-04 12:15:00.415 24954 25021 I L4D2-Native: LoadLibraryExA C:\Left4Dead2\.\bin\unicode.dll flags=0x8
+12-04 12:15:00.415 24954 25021 I L4D2-Native: [NET] gethostbyname('L4D2-Android') -> local LAN IP 192.168.1.101
+12-04 12:15:00.415 24954 25021 I L4D2-Native: [NET] bind(sock=1, fd=194, port=27015) SUCCESS
+12-04 12:15:00.416 24954 25021 I L4D2-Native: RegisterClassW wndproc=01404a10
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CreateWindowExW 2400x1080
+12-04 12:15:00.416 24954 25021 I L4D2-Native: user32: SetWindowLong(GWL_WNDPROC, 0x014058a0) -> prev 0x01404a10
+12-04 12:15:00.416 24954 25021 I L4D2-Native: user32: SetWindowLong(GWL_WNDPROC, 0x00e42840) -> prev 0x014058a0
+12-04 12:15:00.416 24954 25021 I L4D2-Native: user32: SetWindowLong(GWL_WNDPROC, 0x029071b0) -> prev 0x00e42840
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x15) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x15) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x15) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x15) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x0 rtype=3 fmt=0x14) -> 8876086a
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20000 rtype=3 fmt=0x14) -> 8876086a
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x14) -> 8876086a
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x16) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x14) -> 8876086a
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x16) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100000 rtype=3 fmt=0x14) -> 8876086a
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120000 rtype=3 fmt=0x14) -> 8876086a
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x14) -> 8876086a
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x16) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x14) -> 8876086a
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x16) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x17) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x17) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x17) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x32) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x32) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x32) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x32) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x33) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x33) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x33) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x33) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x1c) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x1c) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x1c) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x1c) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: BC texture emulation off
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x0 rtype=3 fmt=0x31545844) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20000 rtype=3 fmt=0x31545844) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x31545844) -> 8876086a
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x31545844) -> 8876086a
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100000 rtype=3 fmt=0x31545844) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120000 rtype=3 fmt=0x31545844) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x31545844) -> 8876086a
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x31545844) -> 8876086a
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x0 rtype=3 fmt=0x33545844) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20000 rtype=3 fmt=0x33545844) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x33545844) -> 8876086a
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x33545844) -> 8876086a
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100000 rtype=3 fmt=0x33545844) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120000 rtype=3 fmt=0x33545844) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x33545844) -> 8876086a
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x33545844) -> 8876086a
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x0 rtype=3 fmt=0x35545844) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20000 rtype=3 fmt=0x35545844) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x35545844) -> 8876086a
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x35545844) -> 8876086a
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100000 rtype=3 fmt=0x35545844) -> 00000000
+12-04 12:15:00.416 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120000 rtype=3 fmt=0x35545844) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x35545844) -> 8876086a
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x35545844) -> 8876086a
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x18) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x18) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x18) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x18) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x1a) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x1a) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x1a) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x1a) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x19) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x19) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x19) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x19) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x3c) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x3c) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x3c) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x3c) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x3f) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x3f) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x3f) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x3f) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x71) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x71) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x71) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x71) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x24) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x24) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x24) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x24) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x3e) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x3e) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x3e) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x3e) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x72) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x72) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x72) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x72) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x74) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x74) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x74) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x74) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x2 rtype=3 fmt=0x4b) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x0 rtype=3 fmt=0x5a544e49) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x2 rtype=3 fmt=0x5a544e49) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100000 rtype=3 fmt=0x5a544e49) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x0 rtype=3 fmt=0x5a574152) -> 8876086a
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x2 rtype=3 fmt=0x5a574152) -> 8876086a
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100000 rtype=3 fmt=0x5a574152) -> 8876086a
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x0 rtype=3 fmt=0x36314644) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x2 rtype=3 fmt=0x36314644) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100000 rtype=3 fmt=0x36314644) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x0 rtype=3 fmt=0x34324644) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x2 rtype=3 fmt=0x34324644) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100000 rtype=3 fmt=0x34324644) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x0 rtype=3 fmt=0x4c4c554e) -> 8876086a
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100000 rtype=3 fmt=0x4c4c554e) -> 8876086a
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x4c4c554e) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x0 rtype=3 fmt=0x32495441) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20000 rtype=3 fmt=0x32495441) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x32495441) -> 8876086a
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x32495441) -> 8876086a
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100000 rtype=3 fmt=0x32495441) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120000 rtype=3 fmt=0x32495441) -> 00000000
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x32495441) -> 8876086a
+12-04 12:15:00.417 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x32495441) -> 8876086a
+12-04 12:15:00.418 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x0 rtype=3 fmt=0x31495441) -> 00000000
+12-04 12:15:00.418 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20000 rtype=3 fmt=0x31495441) -> 00000000
+12-04 12:15:00.418 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x1 rtype=3 fmt=0x31495441) -> 8876086a
+12-04 12:15:00.418 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x20001 rtype=3 fmt=0x31495441) -> 8876086a
+12-04 12:15:00.418 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100000 rtype=3 fmt=0x31495441) -> 00000000
+12-04 12:15:00.418 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120000 rtype=3 fmt=0x31495441) -> 00000000
+12-04 12:15:00.418 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x100001 rtype=3 fmt=0x31495441) -> 8876086a
+12-04 12:15:00.418 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x120001 rtype=3 fmt=0x31495441) -> 8876086a
+12-04 12:15:00.418 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x2 rtype=1 fmt=0x4b) -> 00000000
+12-04 12:15:00.418 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x2 rtype=1 fmt=0x4d) -> 00000000
+12-04 12:15:00.418 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x2 rtype=1 fmt=0x50) -> 00000000
+12-04 12:15:00.418 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x2 rtype=1 fmt=0x4f) -> 8876086a
+12-04 12:15:00.418 24954 25021 I L4D2-Native: CheckDeviceFormat(usage=0x2 rtype=1 fmt=0x49) -> 8876086a
+12-04 12:15:00.418 24954 25021 I L4D2-Native: CreateDevice 320x240 fmt=21 ds=1/75 windowed(guest)=1 flags=52 interval=1
+12-04 12:15:00.418 24954 25021 I AdrenoVK-0: Unknown struct with type 0x3b9efc38 provided to vkGetPhysicalDeviceFeatures2
+12-04 12:15:00.418 24954 25021 I AdrenoVK-0: Unknown struct with type 0x3ba21d01 provided to vkGetPhysicalDeviceFeatures2
+12-04 12:15:00.418 24954 25021 I AdrenoVK-0: Unknown struct with type 0x3ba2191a provided to vkGetPhysicalDeviceFeatures2
+12-04 12:15:00.418 24954 25021 I AdrenoVK-0: Unknown struct with type 0x3b9f4671 provided to vkGetPhysicalDeviceFeatures2
+12-04 12:15:00.419 24954 25021 I AdrenoVK-0: Unknown struct with type 0x3b9efc38 provided to vkCreateDevice
+12-04 12:15:00.419 24954 25021 I AdrenoVK-0: Unknown struct with type 0x3b9f4671 provided to vkCreateDevice
+12-04 12:15:00.429 24954 25021 I L4D2-Native: CreateDevice -> 00000000
+12-04 12:15:00.429 24954 25021 I L4D2-Native: RegisterClassA ignored wndproc=01d28390 (locked to 0x029071b0)
+12-04 12:15:00.429 24954 25021 I L4D2-Native: CreateWindowExA 'shaderdx8' 0x0
+12-04 12:15:00.430 24954 25021 I L4D2-Native: CreateTexture 1x1 levels 0 usage 200 fmt 15 pool 0 -> 00000000
+12-04 12:15:00.430 24954 25021 I L4D2-Native: CreateTexture 320x240 levels 1 usage 1 fmt 15 pool 0 -> 00000000
+12-04 12:15:00.430 24954 25021 I L4D2-Native: CreateTexture 128x128 levels 1 usage 1 fmt 71 pool 0 -> 00000000
+12-04 12:15:00.433 24954 25021 I L4D2-Native: CreateTexture 1x1 levels 1 usage 0 fmt 16 pool 1 -> 00000000
+12-04 12:15:00.433 24954 25021 I L4D2-Native: CreateTexture 1x1 levels 1 usage 0 fmt 15 pool 1 -> 00000000
+12-04 12:15:00.434 24954 25021 I L4D2-Native: CreateCubeTexture 32x32 levels 1 usage 0 fmt 3f pool 1 -> 00000000
+12-04 12:15:00.452 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 6f9b0000
+12-04 12:15:00.459 24954 25021 I L4D2-Native: CreateTexture 1024x1024 levels 1 usage 0 fmt 31545844 pool 1 -> 00000000
+12-04 12:15:00.467 24954 25021 I L4D2-Native: CreateTexture 128x64 levels 1 usage 0 fmt 35545844 pool 1 -> 00000000
+12-04 12:15:00.470 24954 25021 W qdgralloc: GetSize: Pixel format: 0x3b is not supported by gralloc
+12-04 12:15:00.470 24954 25021 W qdgralloc: gralloc failed to allocate buffer for size 0 format 59 AWxAH 1x1 usage 2816
+12-04 12:15:00.470 24954 25021 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 7
+12-04 12:15:00.470 24954 25021 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 2
+12-04 12:15:00.470 24954 25021 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -2), handle=0x0
+12-04 12:15:00.470 24954 25021 W qdgralloc: GetSize: Pixel format: 0x3b is not supported by gralloc
+12-04 12:15:00.470 24954 25021 W qdgralloc: gralloc failed to allocate buffer for size 0 format 59 AWxAH 1x1 usage 2816
+12-04 12:15:00.470 24954 25021 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 7
+12-04 12:15:00.470 24954 25021 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 2
+12-04 12:15:00.470 24954 25021 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -2), handle=0x0
+12-04 12:15:00.470 24954 25021 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+12-04 12:15:00.471 24954 25021 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+12-04 12:15:00.471 24954 25021 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+12-04 12:15:00.471 24954 25021 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+12-04 12:15:00.471 24954 25021 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+12-04 12:15:00.471 24954 25021 I L4D2-VkPost: Swapchain direct: 2400x1080 (neutral effects, no post resources)
+12-04 12:15:00.471 24954 25021 I L4D2-Native: Renderer first successful present: requested=dxvk active=dxvk driver=system
+12-04 12:15:00.471 24954 25021 I L4D2-Native: user32: SDL relative mouse = 0 (cursor_vis=1 radial=0 in_game=0)
+12-04 12:15:00.471 24954 25021 I L4D2-Native: [SCHED] foreground=1
+12-04 12:15:00.471 24954 25021 I L4D2-Native: Display surface size updated: 0x0 -> 2400x1080
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] begin phase=menu id=894766979
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] requested mat_monitorgamma=2.00 setter_called=1
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] requested mat_monitorgamma_tv_enabled=1 setter_called=1
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] deferred cl_viewmodelfovsurvivor=68 reason=client_not_ready
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] requested mat_picmip=0 setter_called=1
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] requested r_rootlod=0 setter_called=1
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] requested r_lod=0 setter_called=1
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] requested mat_reducefillrate=0 setter_called=1
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] requested mat_specular=1 setter_called=1
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] requested mat_bumpmap=1 setter_called=1
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] requested mat_phong=1 setter_called=1
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] deferred cl_particle_fallback_base=0 reason=client_not_ready
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] requested r_decals=2048 setter_called=1
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] deferred r_waterforceexpensive=1 reason=client_not_ready
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] deferred r_waterforcereflectentities=0 reason=client_not_ready
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] requested r_shadows=1 setter_called=1
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] requested r_shadowrendertotexture=1 setter_called=1
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] requested r_flashlightdepthtexture=1 setter_called=1
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] requested r_flashlightrender=1 setter_called=1
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] requested mat_supportflashlight=1 setter_called=1
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] requested mat_queue_mode=2 setter_called=1
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] requested mem_level=2 setter_called=1
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] requested mat_colorcorrection=1 setter_called=1
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] requested mat_hdr_level=2 setter_called=1
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] requested mat_motion_blur_enabled=0 setter_called=1
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] requested mat_forceaniso=0 setter_called=1
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] requested mat_antialias=0 setter_called=1
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] requested mat_vsync=0 setter_called=1
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] requested mat_triplebuffered=0 setter_called=1
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] requested r_dynamic=1 setter_called=1
+12-04 12:15:00.472 24954 25021 I L4D2-Native: [CVAR_AUDIT] requested mat_grain_scale_override=1.0 setter_called=1
+12-04 12:15:00.473 24954 25021 I L4D2-Native: [CVAR_AUDIT] end phase=menu id=894766979
+12-04 12:15:00.473 24954 25021 I L4D2-Native: input: applied 27 CVar(s) + synced video.txt (unlocked 22 dev-only)
+12-04 12:15:00.473 24954 25021 I L4D2-Native: input: synced adobo_graphics.cfg + video.txt post-client-init
+12-04 12:15:00.475 24954 25021 I L4D2-Native: LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\matchmaking.dll flags=0x8
+12-04 12:15:00.476 24954 25021 I L4D2-Native: [STEAM] CheckFileSignature(c:\left4dead2\left4dead2\bin\client.dll) -> valid signature callId=1
+12-04 12:15:00.476 24954 25021 I L4D2-Native: LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\client.dll flags=0x8
+12-04 12:15:00.477 24954 25021 I L4D2-Native: SteamInternal_CreateInterface(SteamClient020)
+12-04 12:15:00.477 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamUser021)
+12-04 12:15:00.477 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamFriends017)
+12-04 12:15:00.477 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamUtils010)
+12-04 12:15:00.477 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchMaking009)
+12-04 12:15:00.477 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchGameSearch001)
+12-04 12:15:00.477 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchMakingServers002)
+12-04 12:15:00.477 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMUSERSTATS_INTERFACE_VERSION012)
+12-04 12:15:00.477 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMAPPS_INTERFACE_VERSION008)
+12-04 12:15:00.477 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamNetworking006)
+12-04 12:15:00.477 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMREMOTESTORAGE_INTERFACE_VERSION016)
+12-04 12:15:00.477 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMSCREENSHOTS_INTERFACE_VERSION003)
+12-04 12:15:00.477 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMHTTP_INTERFACE_VERSION003)
+12-04 12:15:00.477 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamController008)
+12-04 12:15:00.477 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMUGC_INTERFACE_VERSION016)
+12-04 12:15:00.477 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMAPPLIST_INTERFACE_VERSION001)
+12-04 12:15:00.477 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMMUSIC_INTERFACE_VERSION001)
+12-04 12:15:00.477 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMMUSICREMOTE_INTERFACE_VERSION001)
+12-04 12:15:00.477 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMHTMLSURFACE_INTERFACE_VERSION_005)
+12-04 12:15:00.477 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMINVENTORY_INTERFACE_V003)
+12-04 12:15:00.477 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMVIDEO_INTERFACE_V007)
+12-04 12:15:00.477 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMPARENTALSETTINGS_INTERFACE_VERSION001)
+12-04 12:15:00.477 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamInput006)
+12-04 12:15:00.479 24954 25021 I L4D2-Native: [STEAM] CheckFileSignature(c:\left4dead2\left4dead2\bin\server.dll) -> valid signature callId=1
+12-04 12:15:00.479 24954 25021 I L4D2-Native: LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\server.dll flags=0x8
+12-04 12:15:00.479 24954 25021 I L4D2-Native: [CONSOLE] Game.dll loaded for "Left 4 Dead 2"
+12-04 12:15:00.479 24954 25021 I L4D2-Native: LoadLibraryExA C:\Left4Dead2\.\bin\soundemittersystem.dll flags=0x8
+12-04 12:15:00.479 24954 25021 I L4D2-Native: LoadLibraryExA C:\Left4Dead2\.\bin\scenefilecache.dll flags=0x8
+12-04 12:15:00.479 24954 25021 I L4D2-Native: LoadLibraryExA C:\Left4Dead2\.\bin\engine.dll flags=0x8
+12-04 12:15:00.480 24954 25021 I L4D2-Native: SteamInternal_CreateInterface(SteamClient020)
+12-04 12:15:00.480 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamUser021)
+12-04 12:15:00.480 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamFriends017)
+12-04 12:15:00.480 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamUtils010)
+12-04 12:15:00.480 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchMaking009)
+12-04 12:15:00.480 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchGameSearch001)
+12-04 12:15:00.480 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchMakingServers002)
+12-04 12:15:00.480 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMUSERSTATS_INTERFACE_VERSION012)
+12-04 12:15:00.480 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMAPPS_INTERFACE_VERSION008)
+12-04 12:15:00.480 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamNetworking006)
+12-04 12:15:00.480 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMREMOTESTORAGE_INTERFACE_VERSION016)
+12-04 12:15:00.480 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMSCREENSHOTS_INTERFACE_VERSION003)
+12-04 12:15:00.480 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMHTTP_INTERFACE_VERSION003)
+12-04 12:15:00.480 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamController008)
+12-04 12:15:00.480 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMUGC_INTERFACE_VERSION016)
+12-04 12:15:00.480 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMAPPLIST_INTERFACE_VERSION001)
+12-04 12:15:00.481 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMMUSIC_INTERFACE_VERSION001)
+12-04 12:15:00.481 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMMUSICREMOTE_INTERFACE_VERSION001)
+12-04 12:15:00.481 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMHTMLSURFACE_INTERFACE_VERSION_005)
+12-04 12:15:00.481 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMINVENTORY_INTERFACE_V003)
+12-04 12:15:00.481 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMVIDEO_INTERFACE_V007)
+12-04 12:15:00.481 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMPARENTALSETTINGS_INTERFACE_VERSION001)
+12-04 12:15:00.481 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamInput006)
+12-04 12:15:00.481 24954 25021 I L4D2-Native: steam: loaded persistent SteamID: 76561197976651410
+12-04 12:15:00.503 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 4456448, 103000) = 6f990000
+12-04 12:15:00.505 24954 25021 I L4D2-Native: [STEAM] CheckFileSignature(c:\left4dead2\bin\engine.dll) -> valid signature callId=1
+12-04 12:15:00.506 24954 25021 I L4D2-Native: CreateThread start=0101face param=201ee520
+12-04 12:15:00.506 24954 25112 I L4D2-Native: thread slot 5 taken (tid 280)
+12-04 12:15:00.506 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 62914560, 2000) = 6fdd0000
+12-04 12:15:00.506 24954 25021 I L4D2-Native: VirtualAlloc(6fdd0000, 33554432, 1000) = 6fdd0000
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_CreateInterface(SteamClient020)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamUser021)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamFriends017)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamUtils010)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchMaking009)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchGameSearch001)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchMakingServers002)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMUSERSTATS_INTERFACE_VERSION012)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMAPPS_INTERFACE_VERSION008)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamNetworking006)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMREMOTESTORAGE_INTERFACE_VERSION016)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMSCREENSHOTS_INTERFACE_VERSION003)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMHTTP_INTERFACE_VERSION003)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamController008)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMUGC_INTERFACE_VERSION016)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMAPPLIST_INTERFACE_VERSION001)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMMUSIC_INTERFACE_VERSION001)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMMUSICREMOTE_INTERFACE_VERSION001)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMHTMLSURFACE_INTERFACE_VERSION_005)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMINVENTORY_INTERFACE_V003)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMVIDEO_INTERFACE_V007)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMPARENTALSETTINGS_INTERFACE_VERSION001)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamInput006)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateGameServerInterface(SteamGameServer014)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: [STEAM] Unknown interface version requested: SteamGameServer014 -> returning 0
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateGameServerInterface(SteamUtils010)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateGameServerInterface(SteamNetworking006)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateGameServerInterface(SteamGameServerStats001)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: [STEAM] Unknown interface version requested: SteamGameServerStats001 -> returning 0
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateGameServerInterface(STEAMHTTP_INTERFACE_VERSION003)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateGameServerInterface(STEAMINVENTORY_INTERFACE_V003)
+12-04 12:15:00.549 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateGameServerInterface(STEAMUGC_INTERFACE_VERSION016)
+12-04 12:15:00.831 24954 24954 W binder:24954_4: type=1400 audit(0.0:44694852): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:00.831 24954 24954 W binder:24954_4: type=1400 audit(0.0:44694853): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:01.199 24954 24954 W binder:24954_4: type=1400 audit(0.0:44694855): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:01.927 24954 24954 W binder:24954_4: type=1400 audit(0.0:44694861): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:01.927 24954 24954 W binder:24954_4: type=1400 audit(0.0:44694862): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:02.291 24954 24954 W binder:24954_4: type=1400 audit(0.0:44694864): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:02.322 24954 25021 I L4D2-Native: CreateTexture 128x128 levels 1 usage 1 fmt 4c4c554e pool 0 -> 00000000
+12-04 12:15:02.322 24954 25021 I L4D2-Native: CreateTexture 128x128 levels 1 usage 2 fmt 50 pool 0 -> 00000000
+12-04 12:15:02.374 24954 25021 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\gameui.dll flags=0x8
+12-04 12:15:02.379 24954 25021 I L4D2-Native: font_gdi: AddFontMemResourceEx loaded 'HalfLife2' (family 'HalfLife2', 57972 bytes) -> handle 0x8900000c
+12-04 12:15:02.379 24954 25021 I L4D2-Native: font_gdi: AddFontMemResourceEx loaded 'HL2EP2' (family 'HL2EP2', 5032 bytes) -> handle 0x8900000d
+12-04 12:15:02.380 24954 25021 I L4D2-Native: font_gdi: AddFontMemResourceEx loaded 'Trade Gothic' (family 'TradeGothic', 62500 bytes) -> handle 0x8900000e
+12-04 12:15:02.381 24954 25021 I L4D2-Native: font_gdi: AddFontMemResourceEx loaded 'Trade Gothic Bold' (family 'Trade Gothic Bold', 58332 bytes) -> handle 0x8900000f
+12-04 12:15:02.383 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Courier New' (matched 'Courier New') raw_h=10 sz=10.0 (h=10 asc=7 desc=3 aveW=5 maxW=5) -> 0x88000001
+12-04 12:15:02.383 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 5x-10 bpp=32 sz=200 handle=0x00020010 -> bits=0x2005e620
+12-04 12:15:02.383 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=4 maxW=8) -> 0x88000002
+12-04 12:15:02.384 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 8x-10 bpp=32 sz=320 handle=0x00020011 -> bits=0x2005e6f0
+12-04 12:15:02.384 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Courier New' (matched 'Courier New') raw_h=5 sz=5.0 (h=5 asc=4 desc=1 aveW=3 maxW=3) -> 0x88000003
+12-04 12:15:02.384 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 3x-5 bpp=32 sz=60 handle=0x00020012 -> bits=0x2005e840
+12-04 12:15:02.384 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=5 sz=5.0 (h=5 asc=4 desc=1 aveW=2 maxW=4) -> 0x88000004
+12-04 12:15:02.384 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 4x-5 bpp=32 sz=80 handle=0x00020013 -> bits=0x2005e890
+12-04 12:15:02.384 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Courier New' (matched 'Courier New') raw_h=7 sz=7.0 (h=7 asc=5 desc=2 aveW=4 maxW=4) -> 0x88000005
+12-04 12:15:02.384 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 4x-7 bpp=32 sz=112 handle=0x00020014 -> bits=0x2005e8f0
+12-04 12:15:02.384 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=7 sz=7.0 (h=7 asc=6 desc=1 aveW=3 maxW=6) -> 0x88000006
+12-04 12:15:02.384 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 6x-7 bpp=32 sz=168 handle=0x00020015 -> bits=0x2005e970
+12-04 12:15:02.384 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Courier New' (matched 'Courier New') raw_h=3 sz=3.0 (h=3 asc=2 desc=1 aveW=2 maxW=2) -> 0x88000007
+12-04 12:15:02.384 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 2x-3 bpp=32 sz=24 handle=0x00020016 -> bits=0x2005ea20
+12-04 12:15:02.384 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=3 sz=3.0 (h=3 asc=2 desc=1 aveW=1 maxW=2) -> 0x88000008
+12-04 12:15:02.384 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 2x-3 bpp=32 sz=24 handle=0x00020017 -> bits=0x2005ea40
+12-04 12:15:02.384 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Lucida Console' (matched 'Lucida Console') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=6 maxW=6) -> 0x88000009
+12-04 12:15:02.384 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 8x-12 bpp=32 sz=384 handle=0x00020018 -> bits=0x2005ea60
+12-04 12:15:02.385 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=4 maxW=8) -> 0x8800000a
+12-04 12:15:02.385 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 10x-12 bpp=32 sz=480 handle=0x00020019 -> bits=0x2005ebf0
+12-04 12:15:02.385 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Lucida Console' (matched 'Lucida Console') raw_h=5 sz=5.0 (h=5 asc=4 desc=1 aveW=3 maxW=3) -> 0x8800000b
+12-04 12:15:02.385 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 5x-7 bpp=32 sz=140 handle=0x0002001a -> bits=0x2005ede0
+12-04 12:15:02.385 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=5 sz=5.0 (h=5 asc=4 desc=1 aveW=2 maxW=4) -> 0x8800000c
+12-04 12:15:02.385 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 6x-7 bpp=32 sz=168 handle=0x0002001b -> bits=0x2005ee80
+12-04 12:15:02.385 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Lucida Console' (matched 'Lucida Console') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=6 maxW=6) -> 0x8800000d
+12-04 12:15:02.385 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 6x-10 bpp=32 sz=240 handle=0x0002001c -> bits=0x2005ef30
+12-04 12:15:02.385 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=4 maxW=8) -> 0x8800000e
+12-04 12:15:02.385 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 8x-10 bpp=32 sz=320 handle=0x0002001d -> bits=0x2005f030
+12-04 12:15:02.385 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Lucida Console' (matched 'Lucida Console') raw_h=5 sz=5.0 (h=5 asc=4 desc=1 aveW=3 maxW=3) -> 0x8800000f
+12-04 12:15:02.385 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 3x-5 bpp=32 sz=60 handle=0x0002001e -> bits=0x2005f180
+12-04 12:15:02.385 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=5 sz=5.0 (h=5 asc=4 desc=1 aveW=2 maxW=4) -> 0x88000010
+12-04 12:15:02.385 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 4x-5 bpp=32 sz=80 handle=0x0002001f -> bits=0x2005f1d0
+12-04 12:15:02.385 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Lucida Console' (matched 'Lucida Console') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=6 maxW=6) -> 0x88000011
+12-04 12:15:02.385 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 6x-11 bpp=32 sz=264 handle=0x00020020 -> bits=0x2005f230
+12-04 12:15:02.386 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=4 maxW=8) -> 0x88000012
+12-04 12:15:02.386 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 8x-11 bpp=32 sz=352 handle=0x00020021 -> bits=0x2005f340
+12-04 12:15:02.386 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Lucida Console' (matched 'Lucida Console') raw_h=5 sz=5.0 (h=5 asc=4 desc=1 aveW=3 maxW=3) -> 0x88000013
+12-04 12:15:02.386 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 3x-6 bpp=32 sz=72 handle=0x00020022 -> bits=0x2005f4b0
+12-04 12:15:02.386 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=5 sz=5.0 (h=5 asc=4 desc=1 aveW=2 maxW=4) -> 0x88000014
+12-04 12:15:02.386 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 4x-6 bpp=32 sz=96 handle=0x00020023 -> bits=0x2005f500
+12-04 12:15:02.386 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=13) -> 0x88000015
+12-04 12:15:02.386 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x00020024 -> bits=0x2005f570
+12-04 12:15:02.386 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=8 sz=8.0 (h=8 asc=7 desc=1 aveW=3 maxW=6) -> 0x88000016
+12-04 12:15:02.386 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 6x-8 bpp=32 sz=192 handle=0x00020025 -> bits=0x2005f8c0
+12-04 12:15:02.386 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=13) -> 0x88000017
+12-04 12:15:02.386 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x00020026 -> bits=0x2005f990
+12-04 12:15:02.386 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=8 sz=8.0 (h=8 asc=7 desc=1 aveW=3 maxW=6) -> 0x88000018
+12-04 12:15:02.386 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 6x-8 bpp=32 sz=192 handle=0x00020027 -> bits=0x2005fce0
+12-04 12:15:02.387 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=13) -> 0x88000019
+12-04 12:15:02.387 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x00020028 -> bits=0x2005fdb0
+12-04 12:15:02.387 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=8 sz=8.0 (h=8 asc=7 desc=1 aveW=3 maxW=6) -> 0x8800001a
+12-04 12:15:02.387 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 6x-8 bpp=32 sz=192 handle=0x00020029 -> bits=0x20060100
+12-04 12:15:02.387 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=5 maxW=10) -> 0x8800001b
+12-04 12:15:02.387 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 10x-12 bpp=32 sz=480 handle=0x0002002a -> bits=0x200601d0
+12-04 12:15:02.387 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=6 sz=6.0 (h=6 asc=5 desc=1 aveW=2 maxW=5) -> 0x8800001c
+12-04 12:15:02.387 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 5x-6 bpp=32 sz=120 handle=0x0002002b -> bits=0x200603c0
+12-04 12:15:02.387 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=13 sz=13.0 (h=13 asc=11 desc=2 aveW=5 maxW=11) -> 0x8800001d
+12-04 12:15:02.387 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 11x-14 bpp=32 sz=616 handle=0x0002002c -> bits=0x20060440
+12-04 12:15:02.387 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=6 sz=6.0 (h=6 asc=5 desc=1 aveW=2 maxW=5) -> 0x8800001e
+12-04 12:15:02.387 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 5x-7 bpp=32 sz=140 handle=0x0002002d -> bits=0x200606b0
+12-04 12:15:02.387 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=15) -> 0x8800001f
+12-04 12:15:02.387 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 15x-18 bpp=32 sz=1080 handle=0x0002002e -> bits=0x20060750
+12-04 12:15:02.388 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=9 sz=9.0 (h=9 asc=7 desc=2 aveW=3 maxW=7) -> 0x88000020
+12-04 12:15:02.388 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 7x-9 bpp=32 sz=252 handle=0x0002002f -> bits=0x20060b90
+12-04 12:15:02.388 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=5 maxW=10) -> 0x88000021
+12-04 12:15:02.388 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 10x-12 bpp=32 sz=480 handle=0x00020030 -> bits=0x20060ca0
+12-04 12:15:02.388 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=6 sz=6.0 (h=6 asc=5 desc=1 aveW=2 maxW=5) -> 0x88000022
+12-04 12:15:02.388 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 5x-6 bpp=32 sz=120 handle=0x00020031 -> bits=0x20060e90
+12-04 12:15:02.388 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=24 sz=24.0 (h=24 asc=20 desc=4 aveW=10 maxW=19) -> 0x88000023
+12-04 12:15:02.388 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 19x-24 bpp=32 sz=1824 handle=0x00020032 -> bits=0x20060f10
+12-04 12:15:02.388 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=5 maxW=10) -> 0x88000024
+12-04 12:15:02.388 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 10x-12 bpp=32 sz=480 handle=0x00020033 -> bits=0x20061640
+12-04 12:15:02.388 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Verdana' (matched 'Verdana') raw_h=20 sz=20.0 (h=20 asc=17 desc=3 aveW=9 maxW=18) -> 0x88000025
+12-04 12:15:02.388 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 20x-22 bpp=32 sz=1760 handle=0x00020034 -> bits=0x20061830
+12-04 12:15:02.388 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=20 sz=20.0 (h=20 asc=17 desc=3 aveW=8 maxW=16) -> 0x88000026
+12-04 12:15:02.388 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 18x-22 bpp=32 sz=1584 handle=0x00020035 -> bits=0x20061f20
+12-04 12:15:02.388 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Verdana' (matched 'Verdana') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=5 maxW=9) -> 0x88000027
+12-04 12:15:02.388 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 11x-12 bpp=32 sz=528 handle=0x00020036 -> bits=0x20062560
+12-04 12:15:02.389 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=4 maxW=8) -> 0x88000028
+12-04 12:15:02.389 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 10x-12 bpp=32 sz=480 handle=0x00020037 -> bits=0x20062780
+12-04 12:15:02.389 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Verdana' (matched 'Verdana') raw_h=15 sz=15.0 (h=15 asc=12 desc=3 aveW=7 maxW=13) -> 0x88000029
+12-04 12:15:02.389 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 15x-17 bpp=32 sz=1020 handle=0x00020038 -> bits=0x20062970
+12-04 12:15:02.389 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=15 sz=15.0 (h=15 asc=12 desc=3 aveW=6 maxW=12) -> 0x8800002a
+12-04 12:15:02.389 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 14x-17 bpp=32 sz=952 handle=0x00020039 -> bits=0x20062d80
+12-04 12:15:02.389 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Arial' (matched 'Arial') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=15) -> 0x8800002b
+12-04 12:15:02.389 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 15x-16 bpp=32 sz=960 handle=0x0002003a -> bits=0x20063140
+12-04 12:15:02.389 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=13) -> 0x8800002c
+12-04 12:15:02.389 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x0002003b -> bits=0x20063510
+12-04 12:15:02.389 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Arial' (matched 'Arial') raw_h=8 sz=8.0 (h=8 asc=6 desc=2 aveW=3 maxW=7) -> 0x8800002d
+12-04 12:15:02.389 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 7x-8 bpp=32 sz=224 handle=0x0002003c -> bits=0x20063860
+12-04 12:15:02.389 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=8 sz=8.0 (h=8 asc=7 desc=1 aveW=3 maxW=6) -> 0x8800002e
+12-04 12:15:02.389 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 6x-8 bpp=32 sz=192 handle=0x0002003d -> bits=0x20063950
+12-04 12:15:02.389 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Arial' (matched 'Arial') raw_h=14 sz=14.0 (h=14 asc=11 desc=3 aveW=6 maxW=13) -> 0x8800002f
+12-04 12:15:02.389 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 13x-14 bpp=32 sz=728 handle=0x0002003e -> bits=0x20063a20
+12-04 12:15:02.389 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=14 sz=14.0 (h=14 asc=12 desc=2 aveW=6 maxW=11) -> 0x88000030
+12-04 12:15:02.390 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 11x-14 bpp=32 sz=616 handle=0x0002003f -> bits=0x20063d00
+12-04 12:15:02.390 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Arial' (matched 'Arial') raw_h=7 sz=7.0 (h=7 asc=6 desc=1 aveW=3 maxW=6) -> 0x88000031
+12-04 12:15:02.390 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 6x-7 bpp=32 sz=168 handle=0x00020040 -> bits=0x20063f70
+12-04 12:15:02.390 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=7 sz=7.0 (h=7 asc=6 desc=1 aveW=3 maxW=6) -> 0x88000032
+12-04 12:15:02.390 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 6x-7 bpp=32 sz=168 handle=0x00020041 -> bits=0x20064020
+12-04 12:15:02.390 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Lucida Console' (matched 'Lucida Console') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=6 maxW=6) -> 0x88000033
+12-04 12:15:02.390 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 6x-10 bpp=32 sz=240 handle=0x00020042 -> bits=0x200640d0
+12-04 12:15:02.390 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=4 maxW=8) -> 0x88000034
+12-04 12:15:02.390 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 8x-10 bpp=32 sz=320 handle=0x00020043 -> bits=0x200641d0
+12-04 12:15:02.390 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Lucida Console' (matched 'Lucida Console') raw_h=5 sz=5.0 (h=5 asc=4 desc=1 aveW=3 maxW=3) -> 0x88000035
+12-04 12:15:02.390 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 3x-5 bpp=32 sz=60 handle=0x00020044 -> bits=0x20064320
+12-04 12:15:02.390 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=5 sz=5.0 (h=5 asc=4 desc=1 aveW=2 maxW=4) -> 0x88000036
+12-04 12:15:02.390 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 4x-5 bpp=32 sz=80 handle=0x00020045 -> bits=0x20064370
+12-04 12:15:02.390 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Marlett' (matched 'Marlett') raw_h=14 sz=14.0 (h=14 asc=14 desc=0 aveW=9 maxW=14) -> 0x88000037
+12-04 12:15:02.390 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 14x-14 bpp=32 sz=784 handle=0x00020046 -> bits=0x200643d0
+12-04 12:15:02.391 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Marlett' (matched 'Marlett') raw_h=7 sz=7.0 (h=7 asc=7 desc=0 aveW=5 maxW=7) -> 0x88000038
+12-04 12:15:02.391 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 7x-7 bpp=32 sz=196 handle=0x00020047 -> bits=0x200646f0
+12-04 12:15:02.391 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=24 sz=24.0 (h=24 asc=19 desc=5 aveW=10 maxW=18) -> 0x88000039
+12-04 12:15:02.391 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 18x-24 bpp=32 sz=1728 handle=0x00020048 -> bits=0x200647c0
+12-04 12:15:02.391 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=24 sz=24.0 (h=24 asc=20 desc=4 aveW=10 maxW=19) -> 0x8800003a
+12-04 12:15:02.391 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 19x-24 bpp=32 sz=1824 handle=0x00020049 -> bits=0x20064e90
+12-04 12:15:02.391 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=5 maxW=9) -> 0x8800003b
+12-04 12:15:02.391 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 9x-12 bpp=32 sz=432 handle=0x0002004a -> bits=0x200655c0
+12-04 12:15:02.391 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=5 maxW=10) -> 0x8800003c
+12-04 12:15:02.391 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 10x-12 bpp=32 sz=480 handle=0x0002004b -> bits=0x20065780
+12-04 12:15:02.391 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=20 sz=20.0 (h=20 asc=16 desc=4 aveW=8 maxW=15) -> 0x8800003d
+12-04 12:15:02.391 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 15x-20 bpp=32 sz=1200 handle=0x0002004c -> bits=0x20065970
+12-04 12:15:02.391 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=20 sz=20.0 (h=20 asc=17 desc=3 aveW=8 maxW=16) -> 0x8800003e
+12-04 12:15:02.391 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 16x-20 bpp=32 sz=1280 handle=0x0002004d -> bits=0x20065e30
+12-04 12:15:02.391 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=4 maxW=7) -> 0x8800003f
+12-04 12:15:02.392 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 7x-10 bpp=32 sz=280 handle=0x0002004e -> bits=0x20066340
+12-04 12:15:02.392 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=4 maxW=8) -> 0x88000040
+12-04 12:15:02.392 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 8x-10 bpp=32 sz=320 handle=0x0002004f -> bits=0x20066460
+12-04 12:15:02.392 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=13) -> 0x88000041
+12-04 12:15:02.392 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 13x-18 bpp=32 sz=936 handle=0x00020050 -> bits=0x200665b0
+12-04 12:15:02.392 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=15) -> 0x88000042
+12-04 12:15:02.392 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 15x-18 bpp=32 sz=1080 handle=0x00020051 -> bits=0x20066960
+12-04 12:15:02.392 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=9 sz=9.0 (h=9 asc=7 desc=2 aveW=3 maxW=7) -> 0x88000043
+12-04 12:15:02.392 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 7x-9 bpp=32 sz=252 handle=0x00020052 -> bits=0x20066da0
+12-04 12:15:02.392 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=9 sz=9.0 (h=9 asc=7 desc=2 aveW=3 maxW=7) -> 0x88000044
+12-04 12:15:02.392 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 7x-9 bpp=32 sz=252 handle=0x00020053 -> bits=0x20066eb0
+12-04 12:15:02.392 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=40 sz=40.0 (h=40 asc=32 desc=8 aveW=17 maxW=29) -> 0x88000045
+12-04 12:15:02.392 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 29x-40 bpp=32 sz=4640 handle=0x00020054 -> bits=0x20066fc0
+12-04 12:15:02.392 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=40 sz=40.0 (h=40 asc=33 desc=7 aveW=17 maxW=32) -> 0x88000046
+12-04 12:15:02.392 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 32x-40 bpp=32 sz=5120 handle=0x00020055 -> bits=0x200681f0
+12-04 12:15:02.393 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=41 sz=41.0 (h=41 asc=33 desc=8 aveW=18 maxW=30) -> 0x88000047
+12-04 12:15:02.393 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 30x-41 bpp=32 sz=4920 handle=0x00020056 -> bits=0x20069600
+12-04 12:15:02.393 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=41 sz=41.0 (h=41 asc=34 desc=7 aveW=18 maxW=33) -> 0x88000048
+12-04 12:15:02.393 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 33x-41 bpp=32 sz=5412 handle=0x00020057 -> bits=0x2006a940
+12-04 12:15:02.393 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=42 sz=42.0 (h=42 asc=34 desc=8 aveW=18 maxW=31) -> 0x88000049
+12-04 12:15:02.393 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 31x-42 bpp=32 sz=5208 handle=0x00020058 -> bits=0x2006be70
+12-04 12:15:02.393 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=42 sz=42.0 (h=42 asc=35 desc=7 aveW=18 maxW=34) -> 0x8800004a
+12-04 12:15:02.393 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 34x-42 bpp=32 sz=5712 handle=0x00020059 -> bits=0x2006d2d0
+12-04 12:15:02.393 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=21 sz=21.0 (h=21 asc=17 desc=4 aveW=9 maxW=15) -> 0x8800004b
+12-04 12:15:02.393 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 15x-21 bpp=32 sz=1260 handle=0x0002005a -> bits=0x2006e930
+12-04 12:15:02.393 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=21 sz=21.0 (h=21 asc=17 desc=4 aveW=9 maxW=17) -> 0x8800004c
+12-04 12:15:02.393 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 17x-21 bpp=32 sz=1428 handle=0x0002005b -> bits=0x2006ee30
+12-04 12:15:02.393 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=43 sz=43.0 (h=43 asc=35 desc=8 aveW=18 maxW=32) -> 0x8800004d
+12-04 12:15:02.394 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 32x-43 bpp=32 sz=5504 handle=0x0002005c -> bits=0x2006f3d0
+12-04 12:15:02.394 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=43 sz=43.0 (h=43 asc=36 desc=7 aveW=19 maxW=35) -> 0x8800004e
+12-04 12:15:02.394 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 35x-43 bpp=32 sz=6020 handle=0x0002005d -> bits=0x20070960
+12-04 12:15:02.394 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=44 sz=44.0 (h=44 asc=36 desc=8 aveW=19 maxW=32) -> 0x8800004f
+12-04 12:15:02.394 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 32x-44 bpp=32 sz=5632 handle=0x0002005e -> bits=0x200720f0
+12-04 12:15:02.394 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=44 sz=44.0 (h=44 asc=36 desc=8 aveW=19 maxW=36) -> 0x88000050
+12-04 12:15:02.394 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 36x-44 bpp=32 sz=6336 handle=0x0002005f -> bits=0x20073700
+12-04 12:15:02.394 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=22 sz=22.0 (h=22 asc=18 desc=4 aveW=9 maxW=16) -> 0x88000051
+12-04 12:15:02.394 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 16x-22 bpp=32 sz=1408 handle=0x00020060 -> bits=0x20074fd0
+12-04 12:15:02.394 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=22 sz=22.0 (h=22 asc=18 desc=4 aveW=9 maxW=18) -> 0x88000052
+12-04 12:15:02.394 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 18x-22 bpp=32 sz=1584 handle=0x00020061 -> bits=0x20075560
+12-04 12:15:02.394 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trebuchet MS' (matched 'Trebuchet MS') raw_h=45 sz=45.0 (h=45 asc=36 desc=9 aveW=19 maxW=33) -> 0x88000053
+12-04 12:15:02.394 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 33x-45 bpp=32 sz=5940 handle=0x00020062 -> bits=0x20075ba0
+12-04 12:15:02.394 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=45 sz=45.0 (h=45 asc=37 desc=8 aveW=19 maxW=36) -> 0x88000054
+12-04 12:15:02.395 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 36x-45 bpp=32 sz=6480 handle=0x00020063 -> bits=0x200772e0
+12-04 12:15:02.395 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=15) -> 0x88000055
+12-04 12:15:02.395 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 15x-18 bpp=32 sz=1080 handle=0x00020064 -> bits=0x20078c40
+12-04 12:15:02.395 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=13) -> 0x88000056
+12-04 12:15:02.395 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x00020065 -> bits=0x20079080
+12-04 12:15:02.395 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=8 sz=8.0 (h=8 asc=7 desc=1 aveW=3 maxW=6) -> 0x88000057
+12-04 12:15:02.395 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 6x-8 bpp=32 sz=192 handle=0x00020066 -> bits=0x200793d0
+12-04 12:15:02.395 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=13) -> 0x88000058
+12-04 12:15:02.395 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x00020067 -> bits=0x200794a0
+12-04 12:15:02.395 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=8 sz=8.0 (h=8 asc=7 desc=1 aveW=3 maxW=6) -> 0x88000059
+12-04 12:15:02.395 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 6x-8 bpp=32 sz=192 handle=0x00020068 -> bits=0x200797f0
+12-04 12:15:02.395 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=13) -> 0x8800005a
+12-04 12:15:02.395 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x00020069 -> bits=0x200798c0
+12-04 12:15:02.395 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=8 sz=8.0 (h=8 asc=7 desc=1 aveW=3 maxW=6) -> 0x8800005b
+12-04 12:15:02.396 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 6x-8 bpp=32 sz=192 handle=0x0002006a -> bits=0x20079c10
+12-04 12:15:02.396 24954 25021 I L4D2-Native: font_gdi: CreateFont 'HalfLife2' (matched 'HalfLife2') raw_h=72 sz=72.0 (h=72 asc=63 desc=9 aveW=53 maxW=128) -> 0x8800005c
+12-04 12:15:02.396 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 128x-72 bpp=32 sz=36864 handle=0x0002006b -> bits=0x20079ce0
+12-04 12:15:02.396 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=72 sz=72.0 (h=72 asc=60 desc=12 aveW=31 maxW=58) -> 0x8800005d
+12-04 12:15:02.396 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 58x-72 bpp=32 sz=16704 handle=0x0002006c -> bits=0x20082cf0
+12-04 12:15:02.396 24954 25021 I L4D2-Native: font_gdi: CreateFont 'HalfLife2' (matched 'HalfLife2') raw_h=36 sz=36.0 (h=36 asc=31 desc=5 aveW=26 maxW=64) -> 0x8800005e
+12-04 12:15:02.396 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 64x-36 bpp=32 sz=9216 handle=0x0002006d -> bits=0x20086e40
+12-04 12:15:02.396 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=36 sz=36.0 (h=36 asc=30 desc=6 aveW=15 maxW=29) -> 0x8800005f
+12-04 12:15:02.396 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 29x-36 bpp=32 sz=4176 handle=0x0002006e -> bits=0x20089250
+12-04 12:15:02.396 24954 25021 I L4D2-Native: font_gdi: CreateFont 'HalfLife2' (matched 'HalfLife2') raw_h=120 sz=120.0 (h=120 asc=105 desc=15 aveW=89 maxW=214) -> 0x88000060
+12-04 12:15:02.396 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 214x-120 bpp=32 sz=102720 handle=0x0002006f -> bits=0x2008a2b0
+12-04 12:15:02.396 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=120 sz=120.0 (h=120 asc=99 desc=21 aveW=53 maxW=97) -> 0x88000061
+12-04 12:15:02.396 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 97x-120 bpp=32 sz=46560 handle=0x00020070 -> bits=0x200a3400
+12-04 12:15:02.396 24954 25021 I L4D2-Native: font_gdi: CreateFont 'HalfLife2' (matched 'HalfLife2') raw_h=60 sz=60.0 (h=60 asc=52 desc=8 aveW=44 maxW=107) -> 0x88000062
+12-04 12:15:02.396 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 107x-60 bpp=32 sz=25680 handle=0x00020071 -> bits=0x200ae9f0
+12-04 12:15:02.396 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=60 sz=60.0 (h=60 asc=50 desc=10 aveW=26 maxW=49) -> 0x88000063
+12-04 12:15:02.397 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 49x-60 bpp=32 sz=11760 handle=0x00020072 -> bits=0x200b4e50
+12-04 12:15:02.397 24954 25021 I L4D2-Native: user32: cursor visibility changed to 0 (in_game=0)
+12-04 12:15:02.436 24954 25021 I L4D2-Native: user32: cursor visibility changed to 1 (in_game=0)
+12-04 12:15:02.553 24954 25021 I L4D2-Native: SteamInternal_CreateInterface(SteamClient020)
+12-04 12:15:02.553 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamUser021)
+12-04 12:15:02.553 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamFriends017)
+12-04 12:15:02.553 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamUtils010)
+12-04 12:15:02.554 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchMaking009)
+12-04 12:15:02.554 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchGameSearch001)
+12-04 12:15:02.554 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchMakingServers002)
+12-04 12:15:02.554 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMUSERSTATS_INTERFACE_VERSION012)
+12-04 12:15:02.554 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMAPPS_INTERFACE_VERSION008)
+12-04 12:15:02.554 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamNetworking006)
+12-04 12:15:02.554 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMREMOTESTORAGE_INTERFACE_VERSION016)
+12-04 12:15:02.554 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMSCREENSHOTS_INTERFACE_VERSION003)
+12-04 12:15:02.554 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMHTTP_INTERFACE_VERSION003)
+12-04 12:15:02.554 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamController008)
+12-04 12:15:02.554 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMUGC_INTERFACE_VERSION016)
+12-04 12:15:02.554 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMAPPLIST_INTERFACE_VERSION001)
+12-04 12:15:02.554 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMMUSIC_INTERFACE_VERSION001)
+12-04 12:15:02.554 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMMUSICREMOTE_INTERFACE_VERSION001)
+12-04 12:15:02.554 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMHTMLSURFACE_INTERFACE_VERSION_005)
+12-04 12:15:02.554 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMINVENTORY_INTERFACE_V003)
+12-04 12:15:02.554 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMVIDEO_INTERFACE_V007)
+12-04 12:15:02.554 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMPARENTALSETTINGS_INTERFACE_VERSION001)
+12-04 12:15:02.554 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamInput006)
+12-04 12:15:02.572 24954 25021 I L4D2-Native: font_gdi: AddFontMemResourceEx loaded 'Stubble bold' (family 'Stubble bold', 449824 bytes) -> handle 0x89000010
+12-04 12:15:02.591 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=14 sz=14.0 (h=14 asc=11 desc=3 aveW=5 maxW=10) -> 0x88000064
+12-04 12:15:02.591 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 10x-14 bpp=32 sz=560 handle=0x00020073 -> bits=0x200bb600
+12-04 12:15:02.591 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=14 sz=14.0 (h=14 asc=12 desc=2 aveW=6 maxW=11) -> 0x88000065
+12-04 12:15:02.591 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 11x-14 bpp=32 sz=616 handle=0x00020074 -> bits=0x200bb840
+12-04 12:15:02.591 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=7 sz=7.0 (h=7 asc=6 desc=1 aveW=2 maxW=5) -> 0x88000066
+12-04 12:15:02.591 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 5x-7 bpp=32 sz=140 handle=0x00020075 -> bits=0x200bbab0
+12-04 12:15:02.591 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=7 sz=7.0 (h=7 asc=6 desc=1 aveW=3 maxW=6) -> 0x88000067
+12-04 12:15:02.591 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 6x-7 bpp=32 sz=168 handle=0x00020076 -> bits=0x200bbb50
+12-04 12:15:02.591 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=4 maxW=9) -> 0x88000068
+12-04 12:15:02.591 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 9x-12 bpp=32 sz=432 handle=0x00020077 -> bits=0x200bbc00
+12-04 12:15:02.591 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=5 maxW=10) -> 0x88000069
+12-04 12:15:02.591 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 10x-12 bpp=32 sz=480 handle=0x00020078 -> bits=0x200bbdc0
+12-04 12:15:02.592 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=6 sz=6.0 (h=6 asc=5 desc=1 aveW=2 maxW=4) -> 0x8800006a
+12-04 12:15:02.592 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 4x-6 bpp=32 sz=96 handle=0x00020079 -> bits=0x200bbfb0
+12-04 12:15:02.592 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=6 sz=6.0 (h=6 asc=5 desc=1 aveW=2 maxW=5) -> 0x8800006b
+12-04 12:15:02.592 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 5x-6 bpp=32 sz=120 handle=0x0002007a -> bits=0x200bc020
+12-04 12:15:02.592 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=14 sz=14.0 (h=14 asc=11 desc=3 aveW=5 maxW=10) -> 0x8800006c
+12-04 12:15:02.592 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 10x-14 bpp=32 sz=560 handle=0x0002007b -> bits=0x200bc0a0
+12-04 12:15:02.592 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=14 sz=14.0 (h=14 asc=12 desc=2 aveW=6 maxW=11) -> 0x8800006d
+12-04 12:15:02.592 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 11x-14 bpp=32 sz=616 handle=0x0002007c -> bits=0x200bc2e0
+12-04 12:15:02.592 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=7 sz=7.0 (h=7 asc=6 desc=1 aveW=2 maxW=5) -> 0x8800006e
+12-04 12:15:02.592 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 5x-7 bpp=32 sz=140 handle=0x0002007d -> bits=0x200bc550
+12-04 12:15:02.592 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=7 sz=7.0 (h=7 asc=6 desc=1 aveW=3 maxW=6) -> 0x8800006f
+12-04 12:15:02.592 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 6x-7 bpp=32 sz=168 handle=0x0002007e -> bits=0x200bc5f0
+12-04 12:15:02.592 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=6 maxW=12) -> 0x88000070
+12-04 12:15:02.592 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 12x-16 bpp=32 sz=768 handle=0x0002007f -> bits=0x200bc6a0
+12-04 12:15:02.592 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=13) -> 0x88000071
+12-04 12:15:02.592 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x00020080 -> bits=0x200bc9b0
+12-04 12:15:02.592 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=8 sz=8.0 (h=8 asc=6 desc=2 aveW=3 maxW=6) -> 0x88000072
+12-04 12:15:02.592 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 6x-8 bpp=32 sz=192 handle=0x00020081 -> bits=0x200bcd00
+12-04 12:15:02.592 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=8 sz=8.0 (h=8 asc=7 desc=1 aveW=3 maxW=6) -> 0x88000073
+12-04 12:15:02.592 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 6x-8 bpp=32 sz=192 handle=0x00020082 -> bits=0x200bcdd0
+12-04 12:15:02.593 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=6 maxW=12) -> 0x88000074
+12-04 12:15:02.593 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 12x-16 bpp=32 sz=768 handle=0x00020083 -> bits=0x200bcea0
+12-04 12:15:02.593 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=13) -> 0x88000075
+12-04 12:15:02.593 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x00020084 -> bits=0x200bd1b0
+12-04 12:15:02.593 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=8 sz=8.0 (h=8 asc=6 desc=2 aveW=3 maxW=6) -> 0x88000076
+12-04 12:15:02.593 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 6x-8 bpp=32 sz=192 handle=0x00020085 -> bits=0x200bd500
+12-04 12:15:02.593 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=8 sz=8.0 (h=8 asc=7 desc=1 aveW=3 maxW=6) -> 0x88000077
+12-04 12:15:02.593 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 6x-8 bpp=32 sz=192 handle=0x00020086 -> bits=0x200bd5d0
+12-04 12:15:02.593 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=13) -> 0x88000078
+12-04 12:15:02.593 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 13x-18 bpp=32 sz=936 handle=0x00020087 -> bits=0x200bd6a0
+12-04 12:15:02.593 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=15) -> 0x88000079
+12-04 12:15:02.593 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 15x-18 bpp=32 sz=1080 handle=0x00020088 -> bits=0x200bda50
+12-04 12:15:02.593 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=9 sz=9.0 (h=9 asc=7 desc=2 aveW=3 maxW=7) -> 0x8800007a
+12-04 12:15:02.593 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 7x-9 bpp=32 sz=252 handle=0x00020089 -> bits=0x200bde90
+12-04 12:15:02.593 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=9 sz=9.0 (h=9 asc=7 desc=2 aveW=3 maxW=7) -> 0x8800007b
+12-04 12:15:02.593 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 7x-9 bpp=32 sz=252 handle=0x0002008a -> bits=0x200bdfa0
+12-04 12:15:02.593 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=24 sz=24.0 (h=24 asc=19 desc=5 aveW=9 maxW=18) -> 0x8800007c
+12-04 12:15:02.593 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 18x-24 bpp=32 sz=1728 handle=0x0002008b -> bits=0x200be0b0
+12-04 12:15:02.593 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=24 sz=24.0 (h=24 asc=20 desc=4 aveW=10 maxW=19) -> 0x8800007d
+12-04 12:15:02.594 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 19x-24 bpp=32 sz=1824 handle=0x0002008c -> bits=0x200be780
+12-04 12:15:02.594 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=24 sz=24.0 (h=24 asc=19 desc=5 aveW=9 maxW=18) -> 0x8800007e
+12-04 12:15:02.594 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 18x-24 bpp=32 sz=1728 handle=0x0002008d -> bits=0x200beeb0
+12-04 12:15:02.594 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=24 sz=24.0 (h=24 asc=20 desc=4 aveW=10 maxW=19) -> 0x8800007f
+12-04 12:15:02.594 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 19x-24 bpp=32 sz=1824 handle=0x0002008e -> bits=0x200bf580
+12-04 12:15:02.594 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=4 maxW=9) -> 0x88000080
+12-04 12:15:02.594 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 9x-12 bpp=32 sz=432 handle=0x0002008f -> bits=0x200bfcb0
+12-04 12:15:02.594 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=5 maxW=10) -> 0x88000081
+12-04 12:15:02.594 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 10x-12 bpp=32 sz=480 handle=0x00020090 -> bits=0x200bfe70
+12-04 12:15:02.594 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=20 sz=20.0 (h=20 asc=16 desc=4 aveW=7 maxW=15) -> 0x88000082
+12-04 12:15:02.594 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 15x-20 bpp=32 sz=1200 handle=0x00020091 -> bits=0x200c0060
+12-04 12:15:02.594 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=20 sz=20.0 (h=20 asc=17 desc=3 aveW=8 maxW=16) -> 0x88000083
+12-04 12:15:02.594 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 16x-20 bpp=32 sz=1280 handle=0x00020092 -> bits=0x200c0520
+12-04 12:15:02.594 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=4 maxW=7) -> 0x88000084
+12-04 12:15:02.594 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 7x-10 bpp=32 sz=280 handle=0x00020093 -> bits=0x200c0a30
+12-04 12:15:02.594 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=4 maxW=8) -> 0x88000085
+12-04 12:15:02.594 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 8x-10 bpp=32 sz=320 handle=0x00020094 -> bits=0x200c0b50
+12-04 12:15:02.595 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=20 sz=20.0 (h=20 asc=16 desc=4 aveW=7 maxW=15) -> 0x88000086
+12-04 12:15:02.595 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 15x-20 bpp=32 sz=1200 handle=0x00020095 -> bits=0x200c0ca0
+12-04 12:15:02.595 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=20 sz=20.0 (h=20 asc=17 desc=3 aveW=8 maxW=16) -> 0x88000087
+12-04 12:15:02.595 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 16x-20 bpp=32 sz=1280 handle=0x00020096 -> bits=0x200c1160
+12-04 12:15:02.595 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=4 maxW=7) -> 0x88000088
+12-04 12:15:02.595 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 7x-10 bpp=32 sz=280 handle=0x00020097 -> bits=0x200c1670
+12-04 12:15:02.595 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=4 maxW=8) -> 0x88000089
+12-04 12:15:02.595 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 8x-10 bpp=32 sz=320 handle=0x00020098 -> bits=0x200c1790
+12-04 12:15:02.595 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=28 sz=28.0 (h=28 asc=23 desc=5 aveW=11 maxW=21) -> 0x8800008a
+12-04 12:15:02.595 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 21x-28 bpp=32 sz=2352 handle=0x00020099 -> bits=0x200c18e0
+12-04 12:15:02.595 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=28 sz=28.0 (h=28 asc=23 desc=5 aveW=12 maxW=23) -> 0x8800008b
+12-04 12:15:02.595 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 23x-28 bpp=32 sz=2576 handle=0x0002009a -> bits=0x200c2220
+12-04 12:15:02.595 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Marlett' (matched 'Marlett') raw_h=11 sz=11.0 (h=11 asc=11 desc=0 aveW=7 maxW=11) -> 0x8800008c
+12-04 12:15:02.595 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 11x-11 bpp=32 sz=484 handle=0x0002009b -> bits=0x200c2c40
+12-04 12:15:02.595 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Marlett' (matched 'Marlett') raw_h=5 sz=5.0 (h=5 asc=5 desc=0 aveW=3 maxW=5) -> 0x8800008d
+12-04 12:15:02.595 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 5x-5 bpp=32 sz=100 handle=0x0002009c -> bits=0x200c2e30
+12-04 12:15:03.019 24954 24954 W binder:24954_4: type=1400 audit(0.0:44694870): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:03.019 24954 24954 W binder:24954_4: type=1400 audit(0.0:44694871): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:03.387 24954 24954 W binder:24954_4: type=1400 audit(0.0:44694873): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:04.115 24954 24954 W binder:24954_4: type=1400 audit(0.0:44694879): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:04.115 24954 24954 W binder:24954_4: type=1400 audit(0.0:44694880): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:04.249 24954 25021 I L4D2-Native: font_gdi: AddFontMemResourceEx loaded 'New' (family 'New', 14000 bytes) -> handle 0x89000011
+12-04 12:15:04.251 24954 25021 I L4D2-Native: font_gdi: AddFontMemResourceEx loaded 'ToolBox' (family 'ToolBox', 59728 bytes) -> handle 0x89000012
+12-04 12:15:04.252 24954 25021 I L4D2-Native: font_gdi: AddFontMemResourceEx loaded 'Trade Gothic' (family 'TradeGothic', 62500 bytes) -> handle 0x89000013
+12-04 12:15:04.253 24954 25021 I L4D2-Native: font_gdi: AddFontMemResourceEx loaded 'Trade Gothic Bold' (family 'Trade Gothic Bold', 58332 bytes) -> handle 0x89000014
+12-04 12:15:04.254 24954 25021 I L4D2-Native: font_gdi: AddFontMemResourceEx loaded 'HalfLife2' (family 'HalfLife2', 57972 bytes) -> handle 0x89000015
+12-04 12:15:04.256 24954 25021 I L4D2-Native: font_gdi: AddFontMemResourceEx loaded 'Stubble bold' (family 'Stubble bold', 449824 bytes) -> handle 0x89000016
+12-04 12:15:04.257 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=4 maxW=9) -> 0x8800008e
+12-04 12:15:04.257 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 9x-13 bpp=32 sz=468 handle=0x0002009d -> bits=0x200c2f50
+12-04 12:15:04.257 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=5 maxW=10) -> 0x8800008f
+12-04 12:15:04.257 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 10x-13 bpp=32 sz=520 handle=0x0002009e -> bits=0x200c3130
+12-04 12:15:04.257 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=6 sz=6.0 (h=6 asc=5 desc=1 aveW=2 maxW=4) -> 0x88000090
+12-04 12:15:04.257 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 4x-7 bpp=32 sz=112 handle=0x0002009f -> bits=0x200c3340
+12-04 12:15:04.257 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=6 sz=6.0 (h=6 asc=5 desc=1 aveW=2 maxW=5) -> 0x88000091
+12-04 12:15:04.257 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 5x-7 bpp=32 sz=140 handle=0x000200a0 -> bits=0x200c33c0
+12-04 12:15:04.257 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=4 maxW=9) -> 0x88000092
+12-04 12:15:04.257 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 9x-12 bpp=32 sz=432 handle=0x000200a1 -> bits=0x200c3460
+12-04 12:15:04.258 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=5 maxW=10) -> 0x88000093
+12-04 12:15:04.258 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 10x-12 bpp=32 sz=480 handle=0x000200a2 -> bits=0x200c3620
+12-04 12:15:04.258 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=6 sz=6.0 (h=6 asc=5 desc=1 aveW=2 maxW=4) -> 0x88000094
+12-04 12:15:04.258 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 4x-6 bpp=32 sz=96 handle=0x000200a3 -> bits=0x200c3810
+12-04 12:15:04.258 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=6 sz=6.0 (h=6 asc=5 desc=1 aveW=2 maxW=5) -> 0x88000095
+12-04 12:15:04.258 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 5x-6 bpp=32 sz=120 handle=0x000200a4 -> bits=0x200c3880
+12-04 12:15:04.258 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=13) -> 0x88000096
+12-04 12:15:04.258 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 13x-18 bpp=32 sz=936 handle=0x000200a5 -> bits=0x200c3900
+12-04 12:15:04.258 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=15) -> 0x88000097
+12-04 12:15:04.258 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 15x-18 bpp=32 sz=1080 handle=0x000200a6 -> bits=0x200c3cb0
+12-04 12:15:04.258 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=9 sz=9.0 (h=9 asc=7 desc=2 aveW=3 maxW=7) -> 0x88000098
+12-04 12:15:04.258 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 7x-9 bpp=32 sz=252 handle=0x000200a7 -> bits=0x200c40f0
+12-04 12:15:04.258 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=9 sz=9.0 (h=9 asc=7 desc=2 aveW=3 maxW=7) -> 0x88000099
+12-04 12:15:04.259 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 7x-9 bpp=32 sz=252 handle=0x000200a8 -> bits=0x200c4200
+12-04 12:15:04.259 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=13) -> 0x8800009a
+12-04 12:15:04.259 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 13x-19 bpp=32 sz=988 handle=0x000200a9 -> bits=0x200c4310
+12-04 12:15:04.259 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=15) -> 0x8800009b
+12-04 12:15:04.259 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 15x-19 bpp=32 sz=1140 handle=0x000200aa -> bits=0x200c4700
+12-04 12:15:04.259 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=9 sz=9.0 (h=9 asc=7 desc=2 aveW=3 maxW=7) -> 0x8800009c
+12-04 12:15:04.259 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 7x-10 bpp=32 sz=280 handle=0x000200ab -> bits=0x200c4b80
+12-04 12:15:04.259 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=9 sz=9.0 (h=9 asc=7 desc=2 aveW=3 maxW=7) -> 0x8800009d
+12-04 12:15:04.259 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 7x-10 bpp=32 sz=280 handle=0x000200ac -> bits=0x200c4ca0
+12-04 12:15:04.259 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=4 maxW=9) -> 0x8800009e
+12-04 12:15:04.260 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 9x-13 bpp=32 sz=468 handle=0x000200ad -> bits=0x200c4dc0
+12-04 12:15:04.260 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=5 maxW=10) -> 0x8800009f
+12-04 12:15:04.260 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 10x-13 bpp=32 sz=520 handle=0x000200ae -> bits=0x200c4fa0
+12-04 12:15:04.260 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=6 sz=6.0 (h=6 asc=5 desc=1 aveW=2 maxW=4) -> 0x880000a0
+12-04 12:15:04.260 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 4x-7 bpp=32 sz=112 handle=0x000200af -> bits=0x200c51b0
+12-04 12:15:04.260 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=6 sz=6.0 (h=6 asc=5 desc=1 aveW=2 maxW=5) -> 0x880000a1
+12-04 12:15:04.260 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 5x-7 bpp=32 sz=140 handle=0x000200b0 -> bits=0x200c5230
+12-04 12:15:04.260 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=5 sz=5.0 (h=5 asc=4 desc=1 aveW=1 maxW=4) -> 0x880000a2
+12-04 12:15:04.260 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 4x-5 bpp=32 sz=80 handle=0x000200b1 -> bits=0x200c52d0
+12-04 12:15:04.260 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=5 sz=5.0 (h=5 asc=4 desc=1 aveW=2 maxW=4) -> 0x880000a3
+12-04 12:15:04.260 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 4x-5 bpp=32 sz=80 handle=0x000200b2 -> bits=0x200c5330
+12-04 12:15:04.261 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=15 sz=15.0 (h=15 asc=12 desc=3 aveW=5 maxW=11) -> 0x880000a4
+12-04 12:15:04.261 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 11x-15 bpp=32 sz=660 handle=0x000200b3 -> bits=0x200c5390
+12-04 12:15:04.261 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=15 sz=15.0 (h=15 asc=12 desc=3 aveW=6 maxW=12) -> 0x880000a5
+12-04 12:15:04.261 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 12x-15 bpp=32 sz=720 handle=0x000200b4 -> bits=0x200c5630
+12-04 12:15:04.261 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=6 maxW=12) -> 0x880000a6
+12-04 12:15:04.261 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 12x-16 bpp=32 sz=768 handle=0x000200b5 -> bits=0x200c5910
+12-04 12:15:04.261 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=13) -> 0x880000a7
+12-04 12:15:04.261 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x000200b6 -> bits=0x200c5c20
+12-04 12:15:04.261 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=8 sz=8.0 (h=8 asc=6 desc=2 aveW=3 maxW=6) -> 0x880000a8
+12-04 12:15:04.261 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 6x-8 bpp=32 sz=192 handle=0x000200b7 -> bits=0x200c5f70
+12-04 12:15:04.261 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=8 sz=8.0 (h=8 asc=7 desc=1 aveW=3 maxW=6) -> 0x880000a9
+12-04 12:15:04.261 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 6x-8 bpp=32 sz=192 handle=0x000200b8 -> bits=0x200c6040
+12-04 12:15:04.262 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=11 sz=11.0 (h=11 asc=9 desc=2 aveW=4 maxW=8) -> 0x880000aa
+12-04 12:15:04.262 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 8x-11 bpp=32 sz=352 handle=0x000200b9 -> bits=0x200c6110
+12-04 12:15:04.262 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=11 sz=11.0 (h=11 asc=9 desc=2 aveW=4 maxW=9) -> 0x880000ab
+12-04 12:15:04.262 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 9x-11 bpp=32 sz=396 handle=0x000200ba -> bits=0x200c6280
+12-04 12:15:04.262 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=5 sz=5.0 (h=5 asc=4 desc=1 aveW=1 maxW=4) -> 0x880000ac
+12-04 12:15:04.262 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 4x-5 bpp=32 sz=80 handle=0x000200bb -> bits=0x200c6420
+12-04 12:15:04.262 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=5 sz=5.0 (h=5 asc=4 desc=1 aveW=2 maxW=4) -> 0x880000ad
+12-04 12:15:04.262 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 4x-5 bpp=32 sz=80 handle=0x000200bc -> bits=0x200c6480
+12-04 12:15:04.262 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Courier New' (matched 'Courier New') raw_h=14 sz=14.0 (h=14 asc=10 desc=4 aveW=7 maxW=7) -> 0x880000ae
+12-04 12:15:04.262 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 9x-16 bpp=32 sz=576 handle=0x000200bd -> bits=0x200c64e0
+12-04 12:15:04.262 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=14 sz=14.0 (h=14 asc=12 desc=2 aveW=6 maxW=11) -> 0x880000af
+12-04 12:15:04.262 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x000200be -> bits=0x200c6730
+12-04 12:15:04.263 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Courier New' (matched 'Courier New') raw_h=7 sz=7.0 (h=7 asc=5 desc=2 aveW=4 maxW=4) -> 0x880000b0
+12-04 12:15:04.263 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 6x-9 bpp=32 sz=216 handle=0x000200bf -> bits=0x200c6a80
+12-04 12:15:04.263 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=7 sz=7.0 (h=7 asc=6 desc=1 aveW=3 maxW=6) -> 0x880000b1
+12-04 12:15:04.263 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 8x-9 bpp=32 sz=288 handle=0x000200c0 -> bits=0x200c6b60
+12-04 12:15:04.263 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=60 sz=60.0 (h=60 asc=46 desc=14 aveW=26 maxW=49) -> 0x880000b2
+12-04 12:15:04.263 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 49x-60 bpp=32 sz=11760 handle=0x000200c1 -> bits=0x200c6c90
+12-04 12:15:04.263 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=60 sz=60.0 (h=60 asc=50 desc=10 aveW=26 maxW=49) -> 0x880000b3
+12-04 12:15:04.263 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 49x-60 bpp=32 sz=11760 handle=0x000200c2 -> bits=0x200c9a90
+12-04 12:15:04.263 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=30 sz=30.0 (h=30 asc=23 desc=7 aveW=13 maxW=24) -> 0x880000b4
+12-04 12:15:04.263 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 24x-30 bpp=32 sz=2880 handle=0x000200c3 -> bits=0x200cc890
+12-04 12:15:04.263 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=30 sz=30.0 (h=30 asc=25 desc=5 aveW=13 maxW=24) -> 0x880000b5
+12-04 12:15:04.263 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 24x-30 bpp=32 sz=2880 handle=0x000200c4 -> bits=0x200cd3e0
+12-04 12:15:04.267 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=28 sz=28.0 (h=28 asc=22 desc=6 aveW=12 maxW=23) -> 0x880000b6
+12-04 12:15:04.267 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 23x-28 bpp=32 sz=2576 handle=0x000200c5 -> bits=0x200cdf70
+12-04 12:15:04.267 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=28 sz=28.0 (h=28 asc=23 desc=5 aveW=12 maxW=23) -> 0x880000b7
+12-04 12:15:04.267 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 23x-28 bpp=32 sz=2576 handle=0x000200c6 -> bits=0x200ce990
+12-04 12:15:04.267 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=14 sz=14.0 (h=14 asc=11 desc=3 aveW=6 maxW=11) -> 0x880000b8
+12-04 12:15:04.267 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 11x-14 bpp=32 sz=616 handle=0x000200c7 -> bits=0x200cf3b0
+12-04 12:15:04.267 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=14 sz=14.0 (h=14 asc=12 desc=2 aveW=6 maxW=11) -> 0x880000b9
+12-04 12:15:04.267 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 11x-14 bpp=32 sz=616 handle=0x000200c8 -> bits=0x200cf620
+12-04 12:15:04.267 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=38 sz=38.0 (h=38 asc=29 desc=9 aveW=16 maxW=31) -> 0x880000ba
+12-04 12:15:04.267 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 31x-38 bpp=32 sz=4712 handle=0x000200c9 -> bits=0x200cf890
+12-04 12:15:04.267 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=38 sz=38.0 (h=38 asc=31 desc=7 aveW=16 maxW=31) -> 0x880000bb
+12-04 12:15:04.267 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 31x-38 bpp=32 sz=4712 handle=0x000200ca -> bits=0x200d0b00
+12-04 12:15:04.268 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=19 sz=19.0 (h=19 asc=15 desc=4 aveW=8 maxW=15) -> 0x880000bc
+12-04 12:15:04.268 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 15x-19 bpp=32 sz=1140 handle=0x000200cb -> bits=0x200d1d70
+12-04 12:15:04.268 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=19 sz=19.0 (h=19 asc=16 desc=3 aveW=8 maxW=15) -> 0x880000bd
+12-04 12:15:04.268 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 15x-19 bpp=32 sz=1140 handle=0x000200cc -> bits=0x200d21f0
+12-04 12:15:04.268 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=13) -> 0x880000be
+12-04 12:15:04.268 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 13x-18 bpp=32 sz=936 handle=0x000200cd -> bits=0x200d2670
+12-04 12:15:04.268 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=15) -> 0x880000bf
+12-04 12:15:04.268 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 15x-18 bpp=32 sz=1080 handle=0x000200ce -> bits=0x200d2a20
+12-04 12:15:04.268 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=9 sz=9.0 (h=9 asc=7 desc=2 aveW=3 maxW=7) -> 0x880000c0
+12-04 12:15:04.268 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 7x-9 bpp=32 sz=252 handle=0x000200cf -> bits=0x200d2e60
+12-04 12:15:04.268 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=9 sz=9.0 (h=9 asc=7 desc=2 aveW=3 maxW=7) -> 0x880000c1
+12-04 12:15:04.268 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 7x-9 bpp=32 sz=252 handle=0x000200d0 -> bits=0x200d2f70
+12-04 12:15:04.269 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=4 maxW=9) -> 0x880000c2
+12-04 12:15:04.269 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 9x-12 bpp=32 sz=432 handle=0x000200d1 -> bits=0x200d3080
+12-04 12:15:04.269 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=5 maxW=10) -> 0x880000c3
+12-04 12:15:04.269 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 10x-12 bpp=32 sz=480 handle=0x000200d2 -> bits=0x200d3240
+12-04 12:15:04.269 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=6 sz=6.0 (h=6 asc=5 desc=1 aveW=2 maxW=4) -> 0x880000c4
+12-04 12:15:04.269 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 4x-6 bpp=32 sz=96 handle=0x000200d3 -> bits=0x200d3430
+12-04 12:15:04.269 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=6 sz=6.0 (h=6 asc=5 desc=1 aveW=2 maxW=5) -> 0x880000c5
+12-04 12:15:04.269 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 5x-6 bpp=32 sz=120 handle=0x000200d4 -> bits=0x200d34a0
+12-04 12:15:04.269 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=14 sz=14.0 (h=14 asc=11 desc=3 aveW=5 maxW=10) -> 0x880000c6
+12-04 12:15:04.269 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 10x-14 bpp=32 sz=560 handle=0x000200d5 -> bits=0x200d3520
+12-04 12:15:04.269 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=7 sz=7.0 (h=7 asc=6 desc=1 aveW=2 maxW=5) -> 0x880000c7
+12-04 12:15:04.270 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 5x-7 bpp=32 sz=140 handle=0x000200d6 -> bits=0x200d3760
+12-04 12:15:04.270 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=7 sz=7.0 (h=7 asc=6 desc=1 aveW=3 maxW=6) -> 0x880000c8
+12-04 12:15:04.270 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 6x-7 bpp=32 sz=168 handle=0x000200d7 -> bits=0x200d3800
+12-04 12:15:04.270 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=15) -> 0x880000c9
+12-04 12:15:04.270 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 15x-18 bpp=32 sz=1080 handle=0x000200d8 -> bits=0x200d38b0
+12-04 12:15:04.270 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=15) -> 0x880000ca
+12-04 12:15:04.270 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 15x-18 bpp=32 sz=1080 handle=0x000200d9 -> bits=0x200d3cf0
+12-04 12:15:04.270 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=15) -> 0x880000cb
+12-04 12:15:04.270 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 15x-18 bpp=32 sz=1080 handle=0x000200da -> bits=0x200d4130
+12-04 12:15:04.270 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=15) -> 0x880000cc
+12-04 12:15:04.270 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 15x-18 bpp=32 sz=1080 handle=0x000200db -> bits=0x200d4570
+12-04 12:15:04.271 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=13) -> 0x880000cd
+12-04 12:15:04.271 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x000200dc -> bits=0x200d49b0
+12-04 12:15:04.271 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=13) -> 0x880000ce
+12-04 12:15:04.271 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 13x-19 bpp=32 sz=988 handle=0x000200dd -> bits=0x200d4d00
+12-04 12:15:04.271 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=15) -> 0x880000cf
+12-04 12:15:04.271 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 15x-19 bpp=32 sz=1140 handle=0x000200de -> bits=0x200d50f0
+12-04 12:15:04.271 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=9 sz=9.0 (h=9 asc=7 desc=2 aveW=3 maxW=7) -> 0x880000d0
+12-04 12:15:04.271 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 7x-10 bpp=32 sz=280 handle=0x000200df -> bits=0x200d5570
+12-04 12:15:04.272 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=9 sz=9.0 (h=9 asc=7 desc=2 aveW=3 maxW=7) -> 0x880000d1
+12-04 12:15:04.272 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 7x-10 bpp=32 sz=280 handle=0x000200e0 -> bits=0x200d5690
+12-04 12:15:04.272 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=11 sz=11.0 (h=11 asc=9 desc=2 aveW=4 maxW=8) -> 0x880000d2
+12-04 12:15:04.272 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 8x-11 bpp=32 sz=352 handle=0x000200e1 -> bits=0x200d57b0
+12-04 12:15:04.272 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=11 sz=11.0 (h=11 asc=9 desc=2 aveW=4 maxW=9) -> 0x880000d3
+12-04 12:15:04.272 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 9x-11 bpp=32 sz=396 handle=0x000200e2 -> bits=0x200d5920
+12-04 12:15:04.272 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=5 sz=5.0 (h=5 asc=4 desc=1 aveW=1 maxW=4) -> 0x880000d4
+12-04 12:15:04.272 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 4x-5 bpp=32 sz=80 handle=0x000200e3 -> bits=0x200d5ac0
+12-04 12:15:04.272 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=14 sz=14.0 (h=14 asc=11 desc=3 aveW=5 maxW=10) -> 0x880000d5
+12-04 12:15:04.272 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 10x-15 bpp=32 sz=600 handle=0x000200e4 -> bits=0x200d5b20
+12-04 12:15:04.273 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=14 sz=14.0 (h=14 asc=12 desc=2 aveW=6 maxW=11) -> 0x880000d6
+12-04 12:15:04.273 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 11x-15 bpp=32 sz=660 handle=0x000200e5 -> bits=0x200d5d80
+12-04 12:15:04.273 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=7 sz=7.0 (h=7 asc=6 desc=1 aveW=2 maxW=5) -> 0x880000d7
+12-04 12:15:04.273 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 5x-8 bpp=32 sz=160 handle=0x000200e6 -> bits=0x200d6020
+12-04 12:15:04.273 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=7 sz=7.0 (h=7 asc=6 desc=1 aveW=3 maxW=6) -> 0x880000d8
+12-04 12:15:04.273 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 6x-8 bpp=32 sz=192 handle=0x000200e7 -> bits=0x200d60d0
+12-04 12:15:04.273 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=30 sz=30.0 (h=30 asc=23 desc=7 aveW=13 maxW=24) -> 0x880000d9
+12-04 12:15:04.273 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 24x-30 bpp=32 sz=2880 handle=0x000200e8 -> bits=0x200d61a0
+12-04 12:15:04.273 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=30 sz=30.0 (h=30 asc=25 desc=5 aveW=13 maxW=24) -> 0x880000da
+12-04 12:15:04.273 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 24x-30 bpp=32 sz=2880 handle=0x000200e9 -> bits=0x200d6cf0
+12-04 12:15:04.273 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Stubble bold' (matched 'Stubble bold') raw_h=15 sz=15.0 (h=15 asc=12 desc=3 aveW=6 maxW=12) -> 0x880000db
+12-04 12:15:04.273 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 12x-15 bpp=32 sz=720 handle=0x000200ea -> bits=0x200d7840
+12-04 12:15:04.274 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=15 sz=15.0 (h=15 asc=12 desc=3 aveW=6 maxW=12) -> 0x880000dc
+12-04 12:15:04.274 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 12x-15 bpp=32 sz=720 handle=0x000200eb -> bits=0x200d7b20
+12-04 12:15:04.274 24954 25021 I L4D2-Native: font_gdi: CreateFont 'HalfLife2' (matched 'HalfLife2') raw_h=64 sz=64.0 (h=64 asc=56 desc=8 aveW=47 maxW=114) -> 0x880000dd
+12-04 12:15:04.274 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 114x-64 bpp=32 sz=29184 handle=0x000200ec -> bits=0x200d7e00
+12-04 12:15:04.274 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=64 sz=64.0 (h=64 asc=53 desc=11 aveW=28 maxW=52) -> 0x880000de
+12-04 12:15:04.274 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 52x-64 bpp=32 sz=13312 handle=0x000200ed -> bits=0x200df010
+12-04 12:15:04.274 24954 25021 I L4D2-Native: font_gdi: CreateFont 'HalfLife2' (matched 'HalfLife2') raw_h=32 sz=32.0 (h=32 asc=28 desc=4 aveW=24 maxW=57) -> 0x880000df
+12-04 12:15:04.274 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 57x-32 bpp=32 sz=7296 handle=0x000200ee -> bits=0x200e2420
+12-04 12:15:04.274 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=32 sz=32.0 (h=32 asc=27 desc=5 aveW=14 maxW=26) -> 0x880000e0
+12-04 12:15:04.274 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 26x-32 bpp=32 sz=3328 handle=0x000200ef -> bits=0x200e40b0
+12-04 12:15:04.274 24954 25021 I L4D2-Native: font_gdi: CreateFont 'ToolBox' (matched 'ToolBox') raw_h=16 sz=16.0 (h=16 asc=14 desc=2 aveW=9 maxW=35) -> 0x880000e1
+12-04 12:15:04.274 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 35x-16 bpp=32 sz=2240 handle=0x000200f0 -> bits=0x200e4dc0
+12-04 12:15:04.274 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=16 sz=16.0 (h=16 asc=13 desc=3 aveW=7 maxW=13) -> 0x880000e2
+12-04 12:15:04.274 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 13x-16 bpp=32 sz=832 handle=0x000200f1 -> bits=0x200e5690
+12-04 12:15:04.274 24954 25021 I L4D2-Native: font_gdi: CreateFont 'ToolBox' (matched 'ToolBox') raw_h=8 sz=8.0 (h=8 asc=7 desc=1 aveW=4 maxW=18) -> 0x880000e3
+12-04 12:15:04.274 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 18x-8 bpp=32 sz=576 handle=0x000200f2 -> bits=0x200e59e0
+12-04 12:15:04.274 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=8 sz=8.0 (h=8 asc=7 desc=1 aveW=3 maxW=6) -> 0x880000e4
+12-04 12:15:04.274 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 6x-8 bpp=32 sz=192 handle=0x000200f3 -> bits=0x200e5c30
+12-04 12:15:04.275 24954 25021 I L4D2-Native: font_gdi: CreateFont 'ToolBox' (matched 'ToolBox') raw_h=18 sz=18.0 (h=18 asc=16 desc=2 aveW=10 maxW=40) -> 0x880000e5
+12-04 12:15:04.275 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 40x-18 bpp=32 sz=2880 handle=0x000200f4 -> bits=0x200e5d00
+12-04 12:15:04.275 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=18 sz=18.0 (h=18 asc=15 desc=3 aveW=7 maxW=15) -> 0x880000e6
+12-04 12:15:04.275 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 15x-18 bpp=32 sz=1080 handle=0x000200f5 -> bits=0x200e6850
+12-04 12:15:04.275 24954 25021 I L4D2-Native: font_gdi: CreateFont 'ToolBox' (matched 'ToolBox') raw_h=9 sz=9.0 (h=9 asc=8 desc=1 aveW=5 maxW=20) -> 0x880000e7
+12-04 12:15:04.275 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 20x-9 bpp=32 sz=720 handle=0x000200f6 -> bits=0x200e6c90
+12-04 12:15:04.275 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=9 sz=9.0 (h=9 asc=7 desc=2 aveW=3 maxW=7) -> 0x880000e8
+12-04 12:15:04.275 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 7x-9 bpp=32 sz=252 handle=0x000200f7 -> bits=0x200e6f70
+12-04 12:15:04.275 24954 25021 I L4D2-Native: font_gdi: CreateFont 'ToolBox' (matched 'ToolBox') raw_h=24 sz=24.0 (h=24 asc=21 desc=3 aveW=13 maxW=53) -> 0x880000e9
+12-04 12:15:04.275 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 53x-24 bpp=32 sz=5088 handle=0x000200f8 -> bits=0x200e7080
+12-04 12:15:04.275 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=24 sz=24.0 (h=24 asc=20 desc=4 aveW=10 maxW=19) -> 0x880000ea
+12-04 12:15:04.275 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 19x-24 bpp=32 sz=1824 handle=0x000200f9 -> bits=0x200e8470
+12-04 12:15:04.275 24954 25021 I L4D2-Native: font_gdi: CreateFont 'ToolBox' (matched 'ToolBox') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=7 maxW=27) -> 0x880000eb
+12-04 12:15:04.275 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 27x-12 bpp=32 sz=1296 handle=0x000200fa -> bits=0x200e8ba0
+12-04 12:15:04.275 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=5 maxW=10) -> 0x880000ec
+12-04 12:15:04.275 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 10x-12 bpp=32 sz=480 handle=0x000200fb -> bits=0x200e90c0
+12-04 12:15:04.275 24954 25021 I L4D2-Native: font_gdi: CreateFont 'ToolBox' (matched 'ToolBox') raw_h=30 sz=30.0 (h=30 asc=26 desc=4 aveW=17 maxW=67) -> 0x880000ed
+12-04 12:15:04.275 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 67x-30 bpp=32 sz=8040 handle=0x000200fc -> bits=0x200e92b0
+12-04 12:15:04.276 24954 25021 I L4D2-Native: font_gdi: CreateFont 'ToolBox' (matched 'ToolBox') raw_h=15 sz=15.0 (h=15 asc=13 desc=2 aveW=8 maxW=33) -> 0x880000ee
+12-04 12:15:04.276 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 33x-15 bpp=32 sz=1980 handle=0x000200fd -> bits=0x200eb220
+12-04 12:15:04.276 24954 25021 I L4D2-Native: font_gdi: CreateFont 'ToolBox' (matched 'ToolBox') raw_h=28 sz=28.0 (h=28 asc=24 desc=4 aveW=16 maxW=62) -> 0x880000ef
+12-04 12:15:04.276 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 62x-28 bpp=32 sz=6944 handle=0x000200fe -> bits=0x200eb9f0
+12-04 12:15:04.276 24954 25021 I L4D2-Native: font_gdi: CreateFont 'ToolBox' (matched 'ToolBox') raw_h=14 sz=14.0 (h=14 asc=12 desc=2 aveW=7 maxW=31) -> 0x880000f0
+12-04 12:15:04.276 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 31x-14 bpp=32 sz=1736 handle=0x000200ff -> bits=0x200ed520
+12-04 12:15:04.276 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Verdana' (matched 'Verdana') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=5 maxW=11) -> 0x880000f1
+12-04 12:15:04.276 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 11x-12 bpp=32 sz=528 handle=0x00020100 -> bits=0x200edbf0
+12-04 12:15:04.276 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=12 sz=12.0 (h=12 asc=10 desc=2 aveW=5 maxW=10) -> 0x880000f2
+12-04 12:15:04.276 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 10x-12 bpp=32 sz=480 handle=0x00020101 -> bits=0x200ede10
+12-04 12:15:04.276 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Verdana' (matched 'Verdana') raw_h=6 sz=6.0 (h=6 asc=5 desc=1 aveW=2 maxW=5) -> 0x880000f3
+12-04 12:15:04.276 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 5x-6 bpp=32 sz=120 handle=0x00020102 -> bits=0x200ee000
+12-04 12:15:04.276 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=6 sz=6.0 (h=6 asc=5 desc=1 aveW=2 maxW=5) -> 0x880000f4
+12-04 12:15:04.276 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 5x-6 bpp=32 sz=120 handle=0x00020103 -> bits=0x200ee080
+12-04 12:15:04.276 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=20 sz=20.0 (h=20 asc=16 desc=4 aveW=7 maxW=15) -> 0x880000f5
+12-04 12:15:04.277 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 15x-20 bpp=32 sz=1200 handle=0x00020104 -> bits=0x200ee100
+12-04 12:15:04.277 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=20 sz=20.0 (h=20 asc=17 desc=3 aveW=8 maxW=16) -> 0x880000f6
+12-04 12:15:04.277 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 16x-20 bpp=32 sz=1280 handle=0x00020105 -> bits=0x200ee5c0
+12-04 12:15:04.277 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=4 maxW=7) -> 0x880000f7
+12-04 12:15:04.277 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 7x-10 bpp=32 sz=280 handle=0x00020106 -> bits=0x200eead0
+12-04 12:15:04.277 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=4 maxW=8) -> 0x880000f8
+12-04 12:15:04.277 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 8x-10 bpp=32 sz=320 handle=0x00020107 -> bits=0x200eebf0
+12-04 12:15:04.277 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=20 sz=20.0 (h=20 asc=16 desc=4 aveW=7 maxW=15) -> 0x880000f9
+12-04 12:15:04.277 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 15x-20 bpp=32 sz=1200 handle=0x00020108 -> bits=0x200eed40
+12-04 12:15:04.277 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=20 sz=20.0 (h=20 asc=17 desc=3 aveW=8 maxW=16) -> 0x880000fa
+12-04 12:15:04.277 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 16x-20 bpp=32 sz=1280 handle=0x00020109 -> bits=0x200ef200
+12-04 12:15:04.277 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic Bold' (matched 'Trade Gothic Bold') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=4 maxW=7) -> 0x880000fb
+12-04 12:15:04.277 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 7x-10 bpp=32 sz=280 handle=0x0002010a -> bits=0x200ef710
+12-04 12:15:04.277 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=10 sz=10.0 (h=10 asc=8 desc=2 aveW=4 maxW=8) -> 0x880000fc
+12-04 12:15:04.277 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 8x-10 bpp=32 sz=320 handle=0x0002010b -> bits=0x200ef830
+12-04 12:15:04.378 24954 25021 I L4D2-Native: font_gdi: AddFontMemResourceEx loaded 'HalfLife2' (family 'HalfLife2', 57972 bytes) -> handle 0x89000017
+12-04 12:15:04.379 24954 25021 I L4D2-Native: font_gdi: AddFontMemResourceEx loaded 'HL2EP2' (family 'HL2EP2', 5032 bytes) -> handle 0x89000018
+12-04 12:15:04.380 24954 25021 I L4D2-Native: font_gdi: AddFontMemResourceEx loaded 'Trade Gothic' (family 'TradeGothic', 62500 bytes) -> handle 0x89000019
+12-04 12:15:04.380 24954 25021 I L4D2-Native: font_gdi: AddFontMemResourceEx loaded 'Trade Gothic Bold' (family 'Trade Gothic Bold', 58332 bytes) -> handle 0x8900001a
+12-04 12:15:04.381 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic' (matched 'Trade Gothic') raw_h=9 sz=9.0 (h=9 asc=7 desc=2 aveW=4 maxW=7) -> 0x880000fd
+12-04 12:15:04.381 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 7x-9 bpp=32 sz=252 handle=0x0002010c -> bits=0x200f04c0
+12-04 12:15:04.381 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Trade Gothic' (matched 'Trade Gothic') raw_h=4 sz=4.0 (h=4 asc=3 desc=1 aveW=1 maxW=3) -> 0x880000fe
+12-04 12:15:04.381 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 3x-4 bpp=32 sz=48 handle=0x0002010d -> bits=0x200f05d0
+12-04 12:15:04.381 24954 25021 I L4D2-Native: font_gdi: CreateFont 'Tahoma' (matched 'Tahoma') raw_h=4 sz=4.0 (h=4 asc=3 desc=1 aveW=1 maxW=3) -> 0x880000ff
+12-04 12:15:04.381 24954 25021 I L4D2-Native: font_gdi: CreateDIBSection 3x-4 bpp=32 sz=48 handle=0x0002010e -> bits=0x200f0610
+12-04 12:15:04.440 24954 25021 I L4D2-Native: LoadLibraryExA C:\Left4Dead2\.\bin\gameui.dll flags=0x8
+12-04 12:15:04.456 24954 25021 I L4D2-Native: LoadLibraryExA C:\Left4Dead2\.\bin\gameui.dll flags=0x8
+12-04 12:15:04.479 24954 24954 W binder:24954_4: type=1400 audit(0.0:44694882): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:04.529 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMTIMELINE_INTERFACE_V001)
+12-04 12:15:04.529 24954 25021 I L4D2-Native: [STEAM] steam_obj(23: ISteamTimeline) -> obj=0x200F11C0 vt=0x200F1030 (slots=16)
+12-04 12:15:04.666 24954 25021 I L4D2-Native: user32: cursor visibility changed to 0 (in_game=0)
+12-04 12:15:04.681 24954 25021 I L4D2-Native: user32: cursor visibility changed to 1 (in_game=0)
+12-04 12:15:04.809 24954 25021 I L4D2-Native: user32: cursor visibility changed to 0 (in_game=0)
+12-04 12:15:04.831 24954 25021 I L4D2-Native: user32: cursor visibility changed to 1 (in_game=0)
+12-04 12:15:04.977 24954 25021 I L4D2-Native: user32: cursor visibility changed to 0 (in_game=0)
+12-04 12:15:04.991 24954 25021 I L4D2-Native: user32: cursor visibility changed to 1 (in_game=0)
+12-04 12:15:05.105 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 74250000
+12-04 12:15:05.108 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 747b0000
+12-04 12:15:05.125 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 74250000
+12-04 12:15:05.129 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 747b0000
+12-04 12:15:05.207 24954 24954 W binder:24954_4: type=1400 audit(0.0:44694888): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:05.207 24954 24954 W binder:24954_4: type=1400 audit(0.0:44694889): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:05.215 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 74250000
+12-04 12:15:05.218 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 747b0000
+12-04 12:15:05.575 24954 24954 W binder:24954_4: type=1400 audit(0.0:44694891): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:05.605 24954 24973 I o.launcher:game: vart_key_suspend, key_thread_suspend_list = 2
+12-04 12:15:05.605 24954 24973 I o.launcher:game: vart_key_suspend, key_thread_suspend_list = 2
+12-04 12:15:05.605 24954 24973 I o.launcher:game: vart_key_suspend, wait other thread over
+12-04 12:15:05.605 24954 24973 I o.launcher:game: key_suspend: WaitForThreadCritical
+12-04 12:15:05.605 24954 24973 I o.launcher:game: vart_key_suspend, key_thread_suspend_list = 2, pending_key_threads = 2
+12-04 12:15:05.605 24954 24973 I o.launcher:game: vart_key_suspend, wait key_thread over, key_thread_num= 2
+12-04 12:15:05.616 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 74250000
+12-04 12:15:05.616 24954 24973 I o.launcher:game: vart_key_suspend, key_thread_suspend_list = 2
+12-04 12:15:05.616 24954 24973 I o.launcher:game: vart_key_suspend, key_thread_suspend_list = 2
+12-04 12:15:05.616 24954 24973 I o.launcher:game: vart_key_suspend, wait other thread over
+12-04 12:15:05.616 24954 24973 I o.launcher:game: key_suspend: WaitForThreadCritical
+12-04 12:15:05.616 24954 24973 I o.launcher:game: vart_key_suspend, key_thread_suspend_list = 2, pending_key_threads = 2
+12-04 12:15:05.616 24954 24973 I o.launcher:game: vart_key_suspend, wait key_thread over, key_thread_num= 2
+12-04 12:15:05.619 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 747b0000
+12-04 12:15:05.630 24954 24973 I o.launcher:game: vart_dgc, 8192KB,32MB,0.5
+12-04 12:15:05.630 24954 24973 I o.launcher:game: NativeAlloc concurrent copying GC freed 27MB AllocSpace bytes, 190(8884KB) LOS objects, 90% free, 2621KB(1704KB_128KB)/26MB, 2Fd, itvl 6.752s, cpu 30.250ms, paused 216us,61us total 30.820ms
+12-04 12:15:05.630 24954 24973 I o.launcher:game: vart_bigdata, last_report_time=1796357705630
+12-04 12:15:05.885 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5701632, 103000) = 743b0000
+12-04 12:15:05.890 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 74920000
+12-04 12:15:06.303 24954 24954 W binder:24954_4: type=1400 audit(0.0:44694897): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:06.303 24954 24954 W binder:24954_4: type=1400 audit(0.0:44694898): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:06.667 24954 24954 W binder:24954_4: type=1400 audit(0.0:44694900): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:07.399 24954 24954 W binder:24954_4: type=1400 audit(0.0:44694906): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:07.399 24954 24954 W binder:24954_4: type=1400 audit(0.0:44694907): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:07.763 24954 24954 W binder:24954_4: type=1400 audit(0.0:44694909): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:07.794 24954 25021 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\vaudio_miles.dll flags=0x8
+12-04 12:15:07.794 24954 25021 I L4D2-Native: vaudio: CreateInterface('VAudio002')
+12-04 12:15:07.794 24954 25021 I L4D2-Native: dsound: DirectSoundCreate called
+12-04 12:15:07.795 24954 25021 I SDL/APP : Low latency audio enabled
+12-04 12:15:07.795 24954 25021 I AAudio  : AAudioStreamBuilder_openStream() called ----------------------------------------
+12-04 12:15:07.795 24954 25021 I AudioStreamBuilder: rate   =  44100, channels  = 2, channelMask = 0x80000003, format   = 0x1, sharing = SH, dir = OUTPUT
+12-04 12:15:07.795 24954 25021 I AudioStreamBuilder: devices = AUDIO_PORT_HANDLE_NONE, sessionId = -1, perfMode = 12, callback: ON with frames = 882
+12-04 12:15:07.795 24954 25021 I AudioStreamBuilder: usage  =      0, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+12-04 12:15:07.795 24954 25021 I AudioStreamBuilder: privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+12-04 12:15:07.795 24954 25021 D AudioStreamBuilder: build, global mmap policy is 0
+12-04 12:15:07.795 24954 25021 D AudioSystem: onNewService: media.audio_policy service obtained 0xb4000073d7e6c9a0
+12-04 12:15:07.795 24954 25021 D AudioSystem: getService: IAudioPolicyService retrieved: 0xb4000073d7e6c9a0  cached: 0xb4000073d7e6c9a0
+12-04 12:15:07.795 24954 25021 D AudioStreamBuilder: build, system mmap policy is 2
+12-04 12:15:07.795 24954 25021 D AudioStreamBuilder: build, final mmap policy is 2
+12-04 12:15:07.795 24954 25021 D AudioStreamBuilder: build, system mmap exclusive policy is 2
+12-04 12:15:07.795 24954 25021 D AudioStreamBuilder: build, final mmap exclusive policy is 2
+12-04 12:15:07.795 24954 25021 D AudioSystem: onNewServiceWithAdapter: media.audio_flinger service obtained 0xb4000074b7ec76c0
+12-04 12:15:07.796 24954 25021 D AudioSystem: getService: IAudioFlingerService retrieved: 0xb4000073d7e8c070  IAudioFlinger cached: 0xb4000074b7ec76c0
+12-04 12:15:07.796 24954 25021 I mediametrics::Item::submit: submitBuffer: unsupported send to service because of anchor enable
+12-04 12:15:07.796 24954 25021 D o.launcher:game: PlayerBase::PlayerBase()
+12-04 12:15:07.796 24954 25021 D AudioStreamTrack: open(), request notificationFrames = 0, frameCount = 1764
+12-04 12:15:07.796 24954 25021 I AudioTrack: set(): streamType -1, sampleRate 44100, format 0x1, channelMask 0x3, frameCount 1764, flags 0x104, notificationFrames 0, sessionId 0, transferType 1, uid -1, pid -1
+12-04 12:15:07.796 24954 25021 D AudioSystem: getPkgNameFromPid found client name com.xhyn.adobo.launcher:game(24954)
+12-04 12:15:07.796 24954 25021 D AudioTrack: get APPSharePck NULL
+12-04 12:15:07.796 24954 25021 D AudioSystem: getPkgNameFromPid found client name com.xhyn.adobo.launcher:game(24954)
+12-04 12:15:07.796 24954 25021 D AudioSystem: add vgclist = null clientPkg = com.xhyn.adobo.launcher:game vgcroname = ro.vivo.cust.incallmusic.whitelist.pkgs
+12-04 12:15:07.796 24954 25021 D AudioSystem: vgclist unavailable
+12-04 12:15:07.796 24954 25021 W AudioSystem: setParameters: PlaybackCaptureProtectSupport=com.xhyn.adobo.launcher:game
+12-04 12:15:07.797 24954 25021 D AudioTrack: get APPSharePck NULL
+12-04 12:15:07.805 24954 25021 D AudioSystem: getPkgNameFromPid found client name com.xhyn.adobo.launcher:game(24954)
+12-04 12:15:07.805 24954 25021 D AudioSystem: getPkgNameFromPid found client name com.xhyn.adobo.launcher:game(24954)
+12-04 12:15:07.805 24954 25021 D AudioStreamTrack: open() flags changed from 0x00000104 to 0x00000000
+12-04 12:15:07.805 24954 25021 D AudioStreamTrack: open() perfMode changed from 12 to 10
+12-04 12:15:07.805 24954 25021 D AAudioStream: setState(s#1) from 0 to 2
+12-04 12:15:07.806 24954 25021 I AAudio  : AAudioStreamBuilder_openStream() got Legacy, devIds = [3], perf = NO, burst = 882
+12-04 12:15:07.806 24954 25021 I AAudio  : AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#1 ----------------
+12-04 12:15:07.806 24954 25021 D AAudio  : AAudioStream_requestStart(s#1) called --------------
+12-04 12:15:07.806 24954 25021 D AAudioStream: setState(s#1) from 2 to 3
+12-04 12:15:07.806 24954 25021 D AudioSystem: getPkgNameFromPid found client name com.xhyn.adobo.launcher:game(24954)
+12-04 12:15:07.806 24954 25021 I AudioTrack: start(calling package is:com.xhyn.adobo.launcher:game, portId:7799, sessionId:263369): prior state:STATE_STOPPED
+12-04 12:15:07.806 24954 25021 D AudioSystem: getPkgNameFromPid found client name com.xhyn.adobo.launcher:game(24954)
+12-04 12:15:07.855 24954 25021 D AudioStreamTrack: requestStart_l  deviceIds 3
+12-04 12:15:07.855 24954 25021 D AAudio  : AAudioStream_requestStart(s#1) returned 0 ---------
+12-04 12:15:07.856 24954 24977 D AudioStreamLegacy: onAudioDeviceUpdate() devices 3 => 3
+12-04 12:15:07.856 24954 24977 D AudioStreamLegacy: onAudioDeviceUpdate, ignore device update as it is the same as the old one
+12-04 12:15:07.856 24954 25021 I L4D2-Native: dsound: SDL3 stream opened dev 21: freq=44100 channels=2
+12-04 12:15:07.856 24954 25021 I L4D2-Native: dsound: SetCooperativeLevel hwnd=0x00010010 level=3
+12-04 12:15:07.856 24954 25021 I L4D2-Native: dsound: CreateSoundBuffer PRIMARY
+12-04 12:15:07.856 24954 25021 I L4D2-Native: dsound: buffer SetFormat rate=44100 ch=2 bits=16
+12-04 12:15:07.856 24954 25021 I L4D2-Native: dsound: CreateSoundBuffer SECONDARY rate=44100 ch=2 bits=16 sz=65536 (addr=0x200f5940)
+12-04 12:15:07.856 24954 25021 I L4D2-Native: dsound: buffer Play started
+12-04 12:15:07.856 24954 25021 I L4D2-Native: dsound: buffer Stop
+12-04 12:15:07.856 24954 25021 I L4D2-Native: dsound: buffer Play started
+12-04 12:15:07.912 24954 25232 D AAudioStream: setState(s#1) from 3 to 4
+12-04 12:15:08.491 24954 24954 W binder:24954_1: type=1400 audit(0.0:44694915): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:08.491 24954 24954 W binder:24954_1: type=1400 audit(0.0:44694916): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:08.605 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 742b0000
+12-04 12:15:08.609 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 74810000
+12-04 12:15:08.638 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 742b0000
+12-04 12:15:08.643 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 74810000
+12-04 12:15:08.708 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 742b0000
+12-04 12:15:08.714 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 74810000
+12-04 12:15:08.855 24954 24954 W binder:24954_1: type=1400 audit(0.0:44694918): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:09.085 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 742b0000
+12-04 12:15:09.090 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 74810000
+12-04 12:15:09.328 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5701632, 103000) = 74410000
+12-04 12:15:09.336 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 74980000
+12-04 12:15:09.587 24954 24954 W binder:24954_1: type=1400 audit(0.0:44694924): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:09.587 24954 24954 W binder:24954_1: type=1400 audit(0.0:44694925): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:09.951 24954 24954 W binder:24954_1: type=1400 audit(0.0:44694927): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:10.679 24954 24954 W binder:24954_1: type=1400 audit(0.0:44694933): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:10.679 24954 24954 W binder:24954_1: type=1400 audit(0.0:44694934): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:10.893 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 742b0000
+12-04 12:15:10.898 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 74810000
+12-04 12:15:10.934 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 742b0000
+12-04 12:15:10.938 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 74810000
+12-04 12:15:11.014 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 742b0000
+12-04 12:15:11.018 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 74810000
+12-04 12:15:11.043 24954 24954 W binder:24954_1: type=1400 audit(0.0:44694936): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:11.475 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 742b0000
+12-04 12:15:11.478 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 74810000
+12-04 12:15:11.775 24954 24954 W binder:24954_1: type=1400 audit(0.0:44694942): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:11.775 24954 24954 W binder:24954_1: type=1400 audit(0.0:44694943): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:11.797 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5701632, 103000) = 74410000
+12-04 12:15:11.801 24954 25021 I L4D2-Native: VirtualAlloc(00000000, 5636096, 103000) = 74980000
+12-04 12:15:12.139 24954 24954 W binder:24954_1: type=1400 audit(0.0:44694945): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:12.867 24954 24954 W binder:24954_1: type=1400 audit(0.0:44694951): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:12.867 24954 24954 W binder:24954_1: type=1400 audit(0.0:44694952): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:13.231 24954 24954 W binder:24954_1: type=1400 audit(0.0:44694954): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:13.240 24954 25021 I L4D2-Native: input: posted WM_ACTIVATEAPP/WM_ACTIVATE/WM_SETFOCUS
+12-04 12:15:13.241 24954 25021 I L4D2-Native: input: XInputGetState(0) first call
+12-04 12:15:13.241 24954 25021 I L4D2-Native: input: XInputGetState(0) 1 calls in 13664 ms
+12-04 12:15:13.241 24954 25021 I L4D2-Native: input: SDL_GetJoysticks=0
+12-04 12:15:13.241 24954 25021 I L4D2-Native: input: XInputGetState(1) first call
+12-04 12:15:13.241 24954 25021 I L4D2-Native: input: XInputGetState(2) first call
+12-04 12:15:13.241 24954 25021 I L4D2-Native: input: XInputGetState(3) first call
+12-04 12:15:13.963 24954 24954 W binder:24954_1: type=1400 audit(0.0:44694960): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:13.963 24954 24954 W binder:24954_1: type=1400 audit(0.0:44694961): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:14.187 24954 25021 I L4D2-Native: [NET] gethostbyname('L4D2-Android') -> local LAN IP 192.168.1.101
+12-04 12:15:14.188 24954 25021 I L4D2-Native: [NET] bind(sock=1, fd=186, port=27015) SUCCESS
+12-04 12:15:14.190 24954 25021 I L4D2-Native: [NET] bind(sock=2, fd=196, port=27005) SUCCESS
+12-04 12:15:14.192 24954 25021 I L4D2-Native: CreateThread start=0101face param=20107710
+12-04 12:15:14.192 24954 25324 I L4D2-Native: thread slot 6 taken (tid 284)
+12-04 12:15:14.193 24954 25021 I L4D2-Native: [f_2B150A0] ENTER ebp=0x103EE3B0 esp=0x103EE394 cookie=0xD06CD0F1
+12-04 12:15:14.193 24954 25021 I L4D2-Native: [f_2B150A0] BEFORE f_2B14CD0 ebp=0x103EE3B0 esp=0x103EE384 [ebp-4]=0xD06CD0F1 [ebp]=0x103EE470
+12-04 12:15:14.193 24954 25021 I L4D2-Native: [COROUTINE] longjmp caller_ret=0x01101A40 cur_ebp=0x103EE340 env=0x61770D20 val=1 -> target_eip=0x01101CB7 esp=0x103FE4A0 ebp=0x103FE51C in_coro=1
+12-04 12:15:14.247 24954 25021 I L4D2-Native: vaudio: CreateMP3Stream called (pEvent=0x65888C40)
+12-04 12:15:14.254 24954 25021 I L4D2-Native: vaudio: CreateMP3Stream loaded 1466619 bytes from pEvent
+12-04 12:15:14.254 24954 25021 I L4D2-Native: vaudio: MP3 stream ready: 44100 Hz, 2 ch, 4042368 frames
+12-04 12:15:14.255 24954 25021 I L4D2-Native: vaudio: stream_GetOutputChannels -> 2
+12-04 12:15:14.255 24954 25021 I L4D2-Native: vaudio: stream_GetOutputRate -> 44100
+12-04 12:15:14.262 24954 25021 I L4D2-Native: Bink open: /storage/emulated/0/Android/data/com.xhyn.adobo.launcher/files/Left4Dead2/left4dead2/media/l4d2_background04.bik 1280x720 360 frames 24/1 fps audio_tracks=0
+12-04 12:15:14.269 24954 25021 I L4D2-Native: CreateTexture 1280x720 levels 1 usage 0 fmt 32 pool 1 -> 00000000
+12-04 12:15:14.278 24954 25021 I L4D2-Native: Bink frame: 1/360 audio_nonzero=0
+12-04 12:15:14.286 24954 25021 I L4D2-Native: [PERF] system 320x240 0.1 fps p50=13814.04 p95=13814.04 p99=13814.04 ms present=0.05 failures=0 renderer=dxvk requested=dxvk
+12-04 12:15:14.286 24954 25021 I L4D2-Native: input: hybrid switched joystick 1 -> 0
+12-04 12:15:14.286 24954 25021 I L4D2-Native: vaudio: stream_Decode read 16384 bytes (frames=4096)
+12-04 12:15:14.313 24954 25021 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\serverbrowser.dll flags=0x8
+12-04 12:15:14.314 24954 25021 I L4D2-Native: SteamInternal_CreateInterface(SteamClient020)
+12-04 12:15:14.314 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamUser021)
+12-04 12:15:14.314 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamFriends017)
+12-04 12:15:14.314 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamUtils010)
+12-04 12:15:14.314 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchMaking009)
+12-04 12:15:14.314 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchGameSearch001)
+12-04 12:15:14.314 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchMakingServers002)
+12-04 12:15:14.314 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMUSERSTATS_INTERFACE_VERSION012)
+12-04 12:15:14.314 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMAPPS_INTERFACE_VERSION008)
+12-04 12:15:14.314 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamNetworking006)
+12-04 12:15:14.314 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMREMOTESTORAGE_INTERFACE_VERSION016)
+12-04 12:15:14.314 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMSCREENSHOTS_INTERFACE_VERSION003)
+12-04 12:15:14.314 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMHTTP_INTERFACE_VERSION003)
+12-04 12:15:14.314 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamController008)
+12-04 12:15:14.314 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMUGC_INTERFACE_VERSION016)
+12-04 12:15:14.314 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMAPPLIST_INTERFACE_VERSION001)
+12-04 12:15:14.314 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMMUSIC_INTERFACE_VERSION001)
+12-04 12:15:14.314 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMMUSICREMOTE_INTERFACE_VERSION001)
+12-04 12:15:14.315 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMHTMLSURFACE_INTERFACE_VERSION_005)
+12-04 12:15:14.315 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMINVENTORY_INTERFACE_V003)
+12-04 12:15:14.315 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMVIDEO_INTERFACE_V007)
+12-04 12:15:14.315 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMPARENTALSETTINGS_INTERFACE_VERSION001)
+12-04 12:15:14.315 24954 25021 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamInput006)
+12-04 12:15:14.311 24954 24954 W binder:24954_1: type=1400 audit(0.0:44694963): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:14.369 24954 25021 I L4D2-Native: [SCHED] hint session created, frame threads=3 target=60 fps
+12-04 12:15:14.369 24954 25021 I L4D2-Native: [SCHED] frame thread 0 tid=25021
+12-04 12:15:14.369 24954 25021 I L4D2-Native: [SCHED] frame thread 1 tid=25098
+12-04 12:15:14.369 24954 25021 I L4D2-Native: [SCHED] frame thread 2 tid=25100
+12-04 12:15:14.373 24954 25021 I L4D2-Native: CreateProcessA(, "C:\Left4Dead2\bin\addoninstaller.exe" /register) -> skipped cleanly (addoninstaller)
+12-04 12:15:14.971 24954 24954 W binder:24954_1: type=1400 audit(0.0:44695049): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:14.971 24954 24954 W binder:24954_1: type=1400 audit(0.0:44695050): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:14.991 24954 24954 W binder:24954_1: type=1400 audit(0.0:44695052): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:15.242 24954 25021 I L4D2-Native: input: XInputGetState(0) 501670 calls in 2001 ms
+12-04 12:15:15.983 24954 24954 W binder:24954_1: type=1400 audit(0.0:44695238): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:15.983 24954 24954 W binder:24954_1: type=1400 audit(0.0:44695239): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:15.999 24954 24954 W binder:24954_1: type=1400 audit(0.0:44695241): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:16.995 24954 24954 W binder:24954_1: type=1400 audit(0.0:44695427): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:16.995 24954 24954 W binder:24954_1: type=1400 audit(0.0:44695428): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:17.011 24954 24954 W binder:24954_1: type=1400 audit(0.0:44695430): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c81,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.xhyn.adobo.launcher
+12-04 12:15:17.243 24954 25021 I L4D2-Native: input: XInputGetState(0) 1484014 calls in 2001 ms

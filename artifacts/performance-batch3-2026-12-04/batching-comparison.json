@@ -1,0 +1,248 @@
+{
+  "runs": [
+    {
+      "observed_frames": 1408,
+      "p50_ms": 17.208125,
+      "p95_ms": 22.551406,
+      "p99_ms": 24.357135,
+      "max_ms": 77.012136,
+      "over_ms": {
+        "50": 1,
+        "100": 0,
+        "250": 0
+      },
+      "dropped_events": 38,
+      "missing_frame_ids": 1,
+      "slow_frames": [
+        {
+          "frame": 1338,
+          "end_ns": 298408192798770,
+          "interval_ms": 77.012136,
+          "present_ms": 1.214792,
+          "main_thread_kind_max_ms": {
+            "file_archive_bulk": 3.573594,
+            "model_batch": 15.142604,
+            "present": 1.100469
+          },
+          "background_kind_max_ms": {
+            "vk_fence_wait": 3.68974,
+            "wait_objects": 77.012136
+          },
+          "covered_main_ms": 53.453646,
+          "unattributed_ms": 23.55849
+        }
+      ],
+      "limits": "Host-call intervals only. Nested timings are not added; covered time is their union. Background overlap is correlation, not proof of blocking. Unattributed time can include guest work, pacing, scheduling, uninstrumented I/O or waits. Dropped rows limit coverage.",
+      "policy": 3,
+      "active_readback": "L4D2 batching test: max_hint=2 strong_min=3",
+      "demo": "codexb3_8bf42f4a",
+      "begin_ns": 298403633401688,
+      "end_ns": 298428075202043,
+      "observed_s": 24.441800355,
+      "call_counts": {
+        "guest_alloc": 591,
+        "file_archive_small": 1,
+        "file_archive_bulk": 5,
+        "va_alloc": 24,
+        "file_path": 294,
+        "path_hit": 240,
+        "path_miss": 54,
+        "path_replace": 7,
+        "dir_lookup": 36,
+        "parent_hit": 72,
+        "model_batch": 4
+      },
+      "pid": "30147",
+      "dropped_before_window": 31,
+      "dropped_within_window": 7,
+      "observed_frame_rate": 57.60623111022052,
+      "battery_temperature_start_c": 34.0,
+      "battery_temperature_end_c": 34.0,
+      "name": "batch-A1-valid"
+    },
+    {
+      "observed_frames": 1407,
+      "p50_ms": 17.117865,
+      "p95_ms": 22.657396,
+      "p99_ms": 24.412188,
+      "max_ms": 67.297656,
+      "over_ms": {
+        "50": 1,
+        "100": 0,
+        "250": 0
+      },
+      "dropped_events": 38,
+      "missing_frame_ids": 0,
+      "slow_frames": [
+        {
+          "frame": 1350,
+          "end_ns": 298485880580407,
+          "interval_ms": 67.297656,
+          "present_ms": 1.042657,
+          "main_thread_kind_max_ms": {
+            "file_archive_bulk": 0.695,
+            "model_batch": 16.32276,
+            "present": 0.940052
+          },
+          "background_kind_max_ms": {
+            "vk_fence_wait": 2.030573,
+            "wait_objects": 67.297656
+          },
+          "covered_main_ms": 47.431302,
+          "unattributed_ms": 19.866354
+        }
+      ],
+      "limits": "Host-call intervals only. Nested timings are not added; covered time is their union. Background overlap is correlation, not proof of blocking. Unattributed time can include guest work, pacing, scheduling, uninstrumented I/O or waits. Dropped rows limit coverage.",
+      "policy": 4,
+      "active_readback": "L4D2 batching test: max_hint=2 strong_min=4",
+      "demo": "codexb3_8bf42f4a",
+      "begin_ns": 298481195036450,
+      "end_ns": 298505618612274,
+      "observed_s": 24.423575824,
+      "call_counts": {
+        "va_alloc": 23,
+        "guest_alloc": 591,
+        "file_archive_small": 1,
+        "file_archive_bulk": 5,
+        "file_path": 294,
+        "path_hit": 240,
+        "path_miss": 54,
+        "path_replace": 7,
+        "dir_lookup": 36,
+        "parent_hit": 72,
+        "model_batch": 4
+      },
+      "pid": "31020",
+      "dropped_before_window": 27,
+      "dropped_within_window": 11,
+      "observed_frame_rate": 57.60827202941354,
+      "battery_temperature_start_c": 34.4,
+      "battery_temperature_end_c": 34.4,
+      "name": "batch-B1"
+    },
+    {
+      "observed_frames": 1410,
+      "p50_ms": 17.113229,
+      "p95_ms": 22.261979,
+      "p99_ms": 23.926927,
+      "max_ms": 75.919115,
+      "over_ms": {
+        "50": 1,
+        "100": 0,
+        "250": 0
+      },
+      "dropped_events": 33,
+      "missing_frame_ids": 0,
+      "slow_frames": [
+        {
+          "frame": 1321,
+          "end_ns": 298559136889858,
+          "interval_ms": 75.919115,
+          "present_ms": 1.131302,
+          "main_thread_kind_max_ms": {
+            "file_archive_bulk": 1.280312,
+            "model_batch": 18.473177,
+            "present": 1.018386
+          },
+          "background_kind_max_ms": {
+            "vk_fence_wait": 2.679635,
+            "wait_objects": 75.919115
+          },
+          "covered_main_ms": 49.372813,
+          "unattributed_ms": 26.546302
+        }
+      ],
+      "limits": "Host-call intervals only. Nested timings are not added; covered time is their union. Background overlap is correlation, not proof of blocking. Unattributed time can include guest work, pacing, scheduling, uninstrumented I/O or waits. Dropped rows limit coverage.",
+      "policy": 4,
+      "active_readback": "L4D2 batching test: max_hint=2 strong_min=4",
+      "demo": "codexb3_8bf42f4a",
+      "begin_ns": 298554228410276,
+      "end_ns": 298578622438861,
+      "observed_s": 24.394028585,
+      "call_counts": {
+        "va_alloc": 23,
+        "guest_alloc": 591,
+        "file_archive_small": 1,
+        "file_archive_bulk": 5,
+        "file_path": 294,
+        "path_hit": 240,
+        "path_miss": 54,
+        "path_replace": 8,
+        "dir_lookup": 36,
+        "parent_hit": 72,
+        "model_batch": 4
+      },
+      "pid": "32138",
+      "dropped_before_window": 27,
+      "dropped_within_window": 6,
+      "observed_frame_rate": 57.80103089930031,
+      "battery_temperature_start_c": 34.5,
+      "battery_temperature_end_c": 34.6,
+      "name": "batch-B2"
+    },
+    {
+      "observed_frames": 1412,
+      "p50_ms": 17.111667,
+      "p95_ms": 22.395729,
+      "p99_ms": 23.926458,
+      "max_ms": 81.597657,
+      "over_ms": {
+        "50": 1,
+        "100": 0,
+        "250": 0
+      },
+      "dropped_events": 43,
+      "missing_frame_ids": 0,
+      "slow_frames": [
+        {
+          "frame": 1353,
+          "end_ns": 298632872747174,
+          "interval_ms": 81.597657,
+          "present_ms": 1.370521,
+          "main_thread_kind_max_ms": {
+            "file_archive_bulk": 0.837292,
+            "model_batch": 18.975833,
+            "present": 1.274895
+          },
+          "background_kind_max_ms": {
+            "vk_fence_wait": 3.590261,
+            "wait_objects": 81.597657
+          },
+          "covered_main_ms": 56.453645,
+          "unattributed_ms": 25.144012
+        }
+      ],
+      "limits": "Host-call intervals only. Nested timings are not added; covered time is their union. Background overlap is correlation, not proof of blocking. Unattributed time can include guest work, pacing, scheduling, uninstrumented I/O or waits. Dropped rows limit coverage.",
+      "policy": 3,
+      "active_readback": "L4D2 batching test: max_hint=2 strong_min=3",
+      "demo": "codexb3_8bf42f4a",
+      "begin_ns": 298628090340925,
+      "end_ns": 298652543742166,
+      "observed_s": 24.453401241,
+      "call_counts": {
+        "va_alloc": 25,
+        "guest_alloc": 590,
+        "file_archive_small": 1,
+        "file_archive_bulk": 5,
+        "file_path": 294,
+        "path_hit": 240,
+        "path_miss": 54,
+        "path_replace": 8,
+        "dir_lookup": 36,
+        "parent_hit": 72,
+        "model_batch": 4
+      },
+      "pid": "1038",
+      "dropped_before_window": 34,
+      "dropped_within_window": 9,
+      "observed_frame_rate": 57.74247868769103,
+      "battery_temperature_start_c": 34.7,
+      "battery_temperature_end_c": 34.8,
+      "name": "batch-A2"
+    }
+  ],
+  "retained_strong_minimum": 3,
+  "experimental_four_rejected": true,
+  "reason": "Frame-time tails overlap; no repeatable benefit in ABBA pair. No GPU submission-count, sustained thermal, physical Mali or combat acceptance.",
+  "scene": "Fixed43.733s c1m1_hotel client demo; each window about24.4s after4s warmup,1600x720,60fps cap,light scopes,CPU sampler off."
+}

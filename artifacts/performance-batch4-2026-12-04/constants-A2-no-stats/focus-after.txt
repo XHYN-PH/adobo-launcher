@@ -1,0 +1,640 @@
+ACTIVITY MANAGER ACTIVITIES (dumpsys activity activities)
+Display #0 (activities from top to bottom):
+  * Task{9b7c36b #14792 type=standard A=10337:com.xhyn.adobo.launcher} U=0 displayId=0 mode=fullscreen sz=1 U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1 isAlwaysOnTop=false}
+    fullscreenRequestAllowMode=NONE
+    mShowSpaceRatio=-1.0
+    mLastNonFullscreenBounds=Rect(76, 1008 - 1004, 1457)
+    isSleeping=false
+    topResumedActivity=ActivityRecord{199602396 u0 com.xhyn.adobo.launcher/.L4D2Activity t14792 d0}
+    * Hist  #0: ActivityRecord{199602396 u0 com.xhyn.adobo.launcher/.L4D2Activity t14792 d0}
+      packageName=com.xhyn.adobo.launcher processName=com.xhyn.adobo.launcher:game
+      launchedFromUid=0 launchedFromPackage=com.android.shell launchedFromFeature=null userId=0
+      app=ProcessRecord{cb53f74 4006:com.xhyn.adobo.launcher:game/u0a337}
+      Intent { flg=0x10000000 xflg=0x4 cmp=com.xhyn.adobo.launcher/.L4D2Activity (has extras) }
+      rootOfTask=true task=Task{9b7c36b #14792 type=standard A=10337:com.xhyn.adobo.launcher} U=0 displayId=0 mode=fullscreen sz=1}
+      taskAffinity=10337:com.xhyn.adobo.launcher
+      mActivityComponent=com.xhyn.adobo.launcher/.L4D2Activity
+      baseDir=/data/app/~~xn2A_1P2EH8c-tODZK7U7g==/com.xhyn.adobo.launcher-JgR6wFSL5zsDz1YZoEqCAA==/base.apk
+      dataDir=/data/user/0/com.xhyn.adobo.launcher
+      stateNotNeeded=false componentSpecified=true mActivityType=standard
+      compat={450dpi} theme=0x1030007
+      mLastReportedConfigurations:
+        mGlobalConfig={0.9 515mcc66mnc [en_US] ldltr sw384dp w815dp h323dp 450dpi nrml long compactNeeded hdr widecg land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(107, 0 - 2400, 1026) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90 isEmbedding:false} s.72119 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+        mOverrideConfig={0.9 515mcc66mnc [en_US] ldltr sw384dp w815dp h323dp 450dpi nrml long compactNeeded hdr widecg land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(107, 0 - 2400, 1026) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_90 isEmbedding:false} s.3 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+      mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 2400, 1080), taskFragmentBounds=Rect(0, 0 - 2400, 1080), scaleInVivoMultiTask=1.0, ponitInVivoMultiTask=Point(0, 0)}
+      CurrentConfiguration={0.9 515mcc66mnc [en_US] ldltr sw384dp w815dp h323dp 450dpi nrml long compactNeeded hdr widecg land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(107, 0 - 2400, 1026) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_90 isEmbedding:false} s.4 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+      RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?round ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=standard mAlwaysOnTop=undefined mRotation=undefined isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 ?spacesystem typefaceChanged=0.0 eaMode=0}
+      ResolvedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir sw384dp w815dp h323dp ?density ?lsize ?long ?round ?ldr ?wideColorGamut land ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=Rect(107, 0 - 2400, 1026) mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=standard mAlwaysOnTop=undefined mRotation=undefined isEmbedding:false} s.4 ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 ?spacesystem typefaceChanged=0.0 eaMode=0}
+      taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=ff222222
+        backgroundColor=ff000000 statusBarColor=ff000000 navigationBarColor=808080
+       backgroundColorFloating=ff000000
+      launchFailed=false launchCount=1 lastLaunchTime=-59s701ms
+      mHaveState=false mIcicle=null
+      state=RESUMED delayedResume=false finishing=false
+      keysPaused=false inHistory=true idle=true
+      occludesParent=true mNoDisplay=false immersive=false launchMode=2
+      mActivityType=standard
+      windows=[Window{97701dd u0 com.xhyn.adobo.launcher/com.xhyn.adobo.launcher.L4D2Activity type=1}]
+      windowType=2
+      fixedRotationConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw384dp w853dp h384dp ?density nrml long ?round compactNeeded ?ldr ?wideColorGamut land ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(0, 0 - 2400, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90 isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 ?spacesystem typefaceChanged=0.0 eaMode=0}
+      mOccludesParent=true
+      overrideOrientation=SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+      requestedOrientation=SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+      mVisibleRequested=true mVisible=true mClientVisible=true reportedDrawn=true reportedVisible=true
+      mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true)
+      startingData=null firstWindowDrawn=true
+      nowVisible=true lastVisibleTime=-59s502ms
+      resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION
+      mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+      supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+      configChanges=0x5ffb
+      neverSandboxDisplayApis=false
+      alwaysSandboxDisplayApis=false
+      isTransparentPolicyRunning=false
+      areBoundsLetterboxed=false
+      isLetterboxRunning=false
+      forceInFoldRatioForMultiTask=false
+      mAspectRatioBounds=Rect(0, 0 - 0, 0)
+      mTaskOverlay=false isAlwaysOnTop:false
+      pictureInPictureArgs=PictureInPictureParams( aspectRatio=null expandedAspectRatio=null sourceRectHint=null hasSetActions=false hasSetCloseAction=false isAutoPipEnabled=false isSeamlessResizeEnabled=false title=null subtitle=null isLaunchIntoPip=false)
+      floatingWindowArgs=null,Bounds=Rect(0, 0 - 2400, 1080)
+      mOccludeNotAllowedWhenLastModeChanged=false
+      SupportGlobalThemeMode=-1
+
+  * Task{697fb85 #14788 type=standard A=10373:com.facebook.orca} U=0 displayId=0 mode=fullscreen sz=1 U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1 isAlwaysOnTop=false}
+    fullscreenRequestAllowMode=NONE
+    mLastPausedActivity: ActivityRecord{32793016 u0 com.facebook.orca/.auth.StartScreenActivity t14788 d0}
+    mShowSpaceRatio=-1.0
+    mLastNonFullscreenBounds=Rect(279, 692 - 802, 1772)
+    isSleeping=false
+    * Hist  #0: ActivityRecord{32793016 u0 com.facebook.orca/.auth.StartScreenActivity t14788 d0}
+      packageName=com.facebook.orca processName=com.facebook.orca
+      launchedFromUid=10097 launchedFromPackage=com.bbk.launcher2 launchedFromFeature=null userId=0
+      app=ProcessRecord{b4ef55c 2891:com.facebook.orca/u0a373}
+      Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x30200000 xflg=0x4 cmp=com.facebook.orca/.auth.StartScreenActivity bnds=[138,706][354,964] }
+      rootOfTask=true task=Task{697fb85 #14788 type=standard A=10373:com.facebook.orca} U=0 displayId=0 mode=fullscreen sz=1}
+      taskAffinity=10373:com.facebook.orca
+      mActivityComponent=com.facebook.orca/com.facebook.messenger.neue.MainActivity
+      baseDir=/data/app/~~Snn5gL0UoM5893ddn9BHRw==/com.facebook.orca-A94qFajuPrvlTojFCV7FeQ==/base.apk
+      dataDir=/data/user/0/com.facebook.orca
+      stateNotNeeded=false componentSpecified=true mActivityType=standard
+      compat={450dpi} theme=0x7f21044c
+      mLastReportedConfigurations:
+        mGlobalConfig={0.9 515mcc66mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.71498 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+        mOverrideConfig={0.9 515mcc66mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.3 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+      mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 1080, 2400), taskFragmentBounds=Rect(0, 0 - 1080, 2400), scaleInVivoMultiTask=1.0, ponitInVivoMultiTask=Point(0, 0)}
+      CurrentConfiguration={0.9 515mcc66mnc [en_US] ldltr sw384dp w853dp h384dp 450dpi nrml long compactNeeded hdr widecg land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(0, 0 - 2400, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_90 isEmbedding:false} s.17 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+      RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?round ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=standard mAlwaysOnTop=undefined mRotation=undefined isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 ?spacesystem typefaceChanged=0.0 eaMode=0}
+      taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=ff429aff
+        backgroundColor=ff121212 statusBarColor=ff006acc navigationBarColor=808080
+       backgroundColorFloating=ff424242
+      launchFailed=false launchCount=0 lastLaunchTime=-11m9s600ms
+      launchCookie=android.os.BinderProxy@444b2f0
+      mHaveState=true mIcicle=Bundle[mParcelledData.dataSize=39536]
+      state=STOPPED delayedResume=false finishing=false
+      keysPaused=false inHistory=true idle=true
+      occludesParent=true mNoDisplay=false immersive=false launchMode=1
+      mActivityType=standard
+      windows=[Window{496ba8f u0 com.facebook.orca/com.facebook.orca.auth.StartScreenActivity type=1}]
+      windowType=2
+      mOccludesParent=true
+      overrideOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+      requestedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+      mVisibleRequested=false mVisible=false mClientVisible=false reportedDrawn=false reportedVisible=false
+      mAppStopped=true
+      mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=false)
+      nowVisible=false lastVisibleTime=-1m34s381ms
+      resizeMode=RESIZE_MODE_RESIZEABLE
+      mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+      supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+      configChanges=0x44fb
+      neverSandboxDisplayApis=false
+      alwaysSandboxDisplayApis=false
+      isTransparentPolicyRunning=false
+      areBoundsLetterboxed=false
+      isLetterboxRunning=false
+      forceInFoldRatioForMultiTask=false
+      mAspectRatioBounds=Rect(0, 0 - 0, 0)
+      mTaskOverlay=false isAlwaysOnTop:false
+      pictureInPictureArgs=PictureInPictureParams( aspectRatio=null expandedAspectRatio=null sourceRectHint=null hasSetActions=false hasSetCloseAction=false isAutoPipEnabled=false isSeamlessResizeEnabled=false title=null subtitle=null isLaunchIntoPip=false)
+      floatingWindowArgs=null,Bounds=Rect(0, 0 - 2400, 1080)
+      mOccludeNotAllowedWhenLastModeChanged=false
+      SupportGlobalThemeMode=-1
+
+  * Task{1940928 #1 type=home} U=0 displayId=0 mode=fullscreen sz=1 U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1 isAlwaysOnTop=false}
+    fullscreenRequestAllowMode=NONE
+    mShowSpaceRatio=-1.0
+    * Task{200bd68 #13 type=undefined I=com.bbk.launcher2/.Launcher} U=0 rootTaskId=1 displayId=0 mode=fullscreen sz=1 U=0 rootTaskId=1 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1 isAlwaysOnTop=false}
+      fullscreenRequestAllowMode=NONE
+      mLastPausedActivity: ActivityRecord{15754351 u0 com.bbk.launcher2/.Launcher t13 d0}
+      mShowSpaceRatio=-1.0
+      mLastNonFullscreenBounds=Rect(279, 692 - 802, 1772)
+      isSleeping=false
+      * Hist  #0: ActivityRecord{15754351 u0 com.bbk.launcher2/.Launcher t13 d0}
+        packageName=com.bbk.launcher2 processName=com.bbk.launcher2
+        launchedFromUid=0 launchedFromPackage=null launchedFromFeature=null userId=0
+        app=ProcessRecord{3f76510 14914:com.bbk.launcher2/u0a97}
+        Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10200100 cmp=com.bbk.launcher2/.Launcher (has extras) }
+        rootOfTask=true task=Task{200bd68 #13 type=undefined I=com.bbk.launcher2/.Launcher} U=0 rootTaskId=1 displayId=0 mode=fullscreen sz=1}
+        taskAffinity=null
+        mActivityComponent=com.bbk.launcher2/.Launcher
+        baseDir=/data/app/~~UZbICa3hpBWqfz3hrxX04g==/com.bbk.launcher2-ce3ZQsB6HWzXd1mwGus3bw==/base.apk
+        dataDir=/data/user_de/0/com.bbk.launcher2
+        stateNotNeeded=true componentSpecified=true mActivityType=home
+        compat={450dpi} theme=0x7f13021d
+        mLastReportedConfigurations:
+          mGlobalConfig={0.9 515mcc66mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.60292 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+          mOverrideConfig={0.9 515mcc66mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.886 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+        mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 1080, 2400), taskFragmentBounds=Rect(0, 0 - 1080, 2400), scaleInVivoMultiTask=1.0, ponitInVivoMultiTask=Point(0, 0)}
+        CurrentConfiguration={0.9 515mcc66mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.1073 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+        RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?round ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=home mAlwaysOnTop=undefined mRotation=undefined isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 ?spacesystem typefaceChanged=0.0 eaMode=0}
+        ResolvedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir sw384dp w384dp h853dp ?density nrml long ?round compactNeeded ?ldr ?wideColorGamut port ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=undefined mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.1073 ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 ?spacesystem typefaceChanged=0.0 eaMode=0}
+        bounds=Rect(0, 0 - 1080, 2400)
+        taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=ff222222
+          backgroundColor=ff000000 statusBarColor=0 navigationBarColor=1000000
+         backgroundColorFloating=ff000000
+        launchFailed=false launchCount=0 lastLaunchTime=-3d11h24m42s613ms
+        mHaveState=true mIcicle=Bundle[mParcelledData.dataSize=48304]
+        state=STOPPED delayedResume=false finishing=false
+        keysPaused=false inHistory=true idle=true
+        occludesParent=true mNoDisplay=false immersive=false launchMode=2
+        mActivityType=home
+        windows=[Window{cbcb953 u0 com.bbk.launcher2/com.bbk.launcher2.Launcher type=1}, Window{com.vivo.hiboard:9ffcc70 u0 HiBoard type=2}, Window{com.vivo.globalsearch:154485b u0 com.vivo.globalsearch.searchwindow type=2}]
+        windowType=2
+        fixedRotationConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw384dp w384dp h853dp ?density nrml long ?round compactNeeded ?ldr ?wideColorGamut port ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 ?spacesystem typefaceChanged=0.0 eaMode=0}
+        mOccludesParent=true
+        overrideOrientation=SCREEN_ORIENTATION_PORTRAIT
+        requestedOrientation=SCREEN_ORIENTATION_PORTRAIT
+        mVisibleRequested=false mVisible=false mClientVisible=false reportedDrawn=false reportedVisible=false
+        mAppStopped=true
+        mNumInterestingWindows=2 mNumDrawnWindows=2 allDrawn=false)
+        nowVisible=false lastVisibleTime=-13m44s513ms
+        connections={}
+        resizeMode=RESIZE_MODE_RESIZEABLE
+        mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+        supportsSizeChanges=SIZE_CHANGES_SUPPORTED_METADATA
+        configChanges=0x6ffb
+        neverSandboxDisplayApis=false
+        alwaysSandboxDisplayApis=false
+        isTransparentPolicyRunning=false
+        areBoundsLetterboxed=false
+        isLetterboxRunning=false
+        mRecreateConfigMask=0
+        forceInFoldRatioForMultiTask=false
+        mAspectRatioBounds=Rect(0, 0 - 0, 0)
+        mTaskOverlay=false isAlwaysOnTop:false
+        pictureInPictureArgs=PictureInPictureParams( aspectRatio=null expandedAspectRatio=null sourceRectHint=null hasSetActions=false hasSetCloseAction=false isAutoPipEnabled=false isSeamlessResizeEnabled=false title=null subtitle=null isLaunchIntoPip=false)
+        floatingWindowArgs=null,Bounds=Rect(0, 0 - 1080, 2400)
+        mOccludeNotAllowedWhenLastModeChanged=false
+        SupportGlobalThemeMode=-1
+
+  * Task{f6d1781 #14626 type=undefined I=com.vivo.multiwindow/root} U=0 displayId=0 mode=fullscreen sz=4 U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=4 isAlwaysOnTop=false}
+    fullscreenRequestAllowMode=NONE
+    mCreatedByOrganizer=true
+    mShowSpaceRatio=-1.0
+    * Task{d628026 #14627 type=undefined I=com.vivo.multiwindow/stage} U=0 rootTaskId=14626 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=14626 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+      fullscreenRequestAllowMode=NONE
+      mCreatedByOrganizer=true
+      mShowSpaceRatio=-1.0
+      isSleeping=false
+    * Task{9605467 #14628 type=undefined I=com.vivo.multiwindow/stage} U=0 rootTaskId=14626 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=14626 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+      fullscreenRequestAllowMode=NONE
+      mCreatedByOrganizer=true
+      mShowSpaceRatio=-1.0
+      isSleeping=false
+    * Task{6658214 #14629 type=undefined I=com.vivo.multiwindow/stage} U=0 rootTaskId=14626 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=14626 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+      fullscreenRequestAllowMode=NONE
+      mCreatedByOrganizer=true
+      mShowSpaceRatio=-1.0
+      isSleeping=false
+    * Task{652aabd #14630 type=undefined I=com.vivo.multiwindow/stage} U=0 rootTaskId=14626 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=14626 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+      fullscreenRequestAllowMode=NONE
+      mCreatedByOrganizer=true
+      mShowSpaceRatio=-1.0
+      isSleeping=false
+
+  * Task{6b186ff #14631 name=Bubbles type=undefined} U=0 displayId=0 mode=multi-window sz=1 U=0 visible=false visibleRequested=false mode=multi-window translucent=true sz=1 isAlwaysOnTop=false}
+    fullscreenRequestAllowMode=NONE
+    mCreatedByOrganizer=true
+    mDisablePip=true
+    mShowSpaceRatio=-1.0
+    * Task{d61482b #0 name=Bubbles-visibility-barrier type=undefined} U=0 rootTaskId=14631 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=14631 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+      fullscreenRequestAllowMode=NONE
+      mCreatedByOrganizer=true
+      mShowSpaceRatio=-1.0
+      isSleeping=false
+
+  * Task{ab0b98a #14632 name=SplitRoot type=undefined} U=0 displayId=0 mode=fullscreen sz=2 U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2 isAlwaysOnTop=false}
+    fullscreenRequestAllowMode=ENTER
+    mCreatedByOrganizer=true
+    mShowSpaceRatio=-1.0
+    * Task{3493418 #14634 name=side type=undefined} U=0 rootTaskId=14632 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=14632 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+      mBounds=Rect(0, 2400 - 1080, 3600)
+      fullscreenRequestAllowMode=ENTER
+      mCreatedByOrganizer=true
+      mDisallowOverrideBoundsForChildren=true
+      mShowSpaceRatio=-1.0
+      isSleeping=false
+    * Task{833bfb #14633 name=main type=undefined} U=0 rootTaskId=14632 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=14632 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+      fullscreenRequestAllowMode=ENTER
+      mCreatedByOrganizer=true
+      mDisallowOverrideBoundsForChildren=true
+      mShowSpaceRatio=-1.0
+      isSleeping=false
+
+  * Task{344c490 #14635 type=undefined} U=0 displayId=0 mode=vivo-multi-task sz=0 U=0 visible=false visibleRequested=false mode=vivo-multi-task translucent=true sz=0 isAlwaysOnTop=false}
+    fullscreenRequestAllowMode=NONE
+    mCreatedByOrganizer=true
+    isMainAppInVivoMultiTask=false
+    positionIdInVivoMultiTask=-1
+    pointInVivoMultiTask=Point(0, 0)
+    scaleInVivoMultiTask=1.0
+    radiusInVivoMultiTask=0
+    mPointInfoInVivoMultiTask=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    isSourceTaskInMultiTask=false
+    isCandidateSourceTaskInMultiTask=false
+    sourceTaskInMultiTask=null
+    mTaskAspectRatio=-1.0
+    mShowSpaceRatio=-1.0
+    isSleeping=false
+
+  Resumed activities in task display areas (from top to bottom):
+    Resumed: ActivityRecord{199602396 u0 com.xhyn.adobo.launcher/.L4D2Activity t14792 d0}
+
+  mVivoFreeformTasksAllDisplays(from bottom to top):
+  mVivoFreeformTasks on Display 0 :
+
+  mVivoFreeformCallbacks(from bottom to top):
+    callback: android.os.BinderProxy@134c83 pkg:com.bbk.launcher2 displayId:0
+    callback: android.os.BinderProxy@32ee5a pkg:com.android.systemui displayId:0
+    callback: android.os.BinderProxy@59246a4 pkg:com.vivo.daemonService displayId:0
+    callback: com.vivo.services.mediametrics.audio.windows.VivoAudioWindowsHelper$VivoAudioFreeformCallback@5d6496d pkg:null displayId:0
+    callback: android.os.BinderProxy@8ebaf89 pkg:com.android.systemui displayId:0
+    callback: android.os.BinderProxy@8f0c304 pkg:com.vivo.pem displayId:0
+    callback: android.os.BinderProxy@9e94a94 pkg:com.vivo.upslide displayId:0
+    callback: android.os.BinderProxy@b92b37f pkg:com.vivo.smartmultiwindow displayId:0
+    callback: android.os.BinderProxy@e98d24b pkg:com.bbk.launcher2 displayId:0
+
+  ResumedActivity: ActivityRecord{199602396 u0 com.xhyn.adobo.launcher/.L4D2Activity t14792 d0}
+  mTopApp: ProcessRecord{cb53f74 4006:com.xhyn.adobo.launcher:game/u0a337} ,mTopActivityRecord:ActivityRecord{199602396 u0 com.xhyn.adobo.launcher/.L4D2Activity t14792 d0}
+
+ActivityTaskSupervisor state:
+  topDisplayFocusedRootTask=Task{9b7c36b #14792 type=standard A=10337:com.xhyn.adobo.launcher} U=0 displayId=0 mode=fullscreen sz=1}
+  Display: mDisplayId=0 (organized)
+    init=1260x2800 480dpi mMinSizeOfResizeableTaskDp=220 base=1080x2400 450dpi cur=2400x1080 app=2400x1080 rng=1080x1080-2400x2400
+    deferred=false mLayoutNeeded=false
+  mLastOrientationSource=WindowedMagnification:0:31@76428992
+  deepestLastOrientationSource=ActivityRecord{199602396 u0 com.xhyn.adobo.launcher/.L4D2Activity t14792 d0}
+  overrideConfig={0.9 515mcc66mnc [en_US] ldltr sw384dp w853dp h384dp 450dpi nrml long compactNeeded hdr widecg land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(0, 0 - 2400, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90 isEmbedding:false} s.72120 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+  mHasSetIgnoreOrientationRequest=false ignoreOrientationRequest=false
+  mSleeping=false mAllSleepTokens=[]
+  mLayoutSeq=319983
+  mImeWindow=Window{com.akshaykadam.pixelboard:4a3316d u0 InputMethod type=2011}
+  mImeLayeringTarget=Window{97701dd u0 com.xhyn.adobo.launcher/com.xhyn.adobo.launcher.L4D2Activity type=1}
+  mImeInputTarget=Window{97701dd u0 com.xhyn.adobo.launcher/com.xhyn.adobo.launcher.L4D2Activity type=1}
+  mImeControlTarget=Window{97701dd u0 com.xhyn.adobo.launcher/com.xhyn.adobo.launcher.L4D2Activity type=1}
+  ImeContainer
+    mNeedsLayer=false
+    mImeWindowToken=null
+  mImeParent=ActivityRecord{199602396 u0 com.xhyn.adobo.launcher/.L4D2Activity t14792 d0}
+  mRemoteInsetsControlTarget=RemoteInsetsControlTarget{f52463 displayId=0 requestedVisibleTypes=1015 animatingTypes=0}
+  mCurrentFocus=Window{97701dd u0 com.xhyn.adobo.launcher/com.xhyn.adobo.launcher.L4D2Activity type=1}
+  mFocusedApp=ActivityRecord{199602396 u0 com.xhyn.adobo.launcher/.L4D2Activity t14792 d0}
+  mFixedRotationLaunchingApp=null
+
+  mHoldScreenWindow=Window{97701dd u0 com.xhyn.adobo.launcher/com.xhyn.adobo.launcher.L4D2Activity type=1}
+  mObscuringWindow=null
+  mLastWakeLockHoldingWindow=Window{97701dd u0 com.xhyn.adobo.launcher/com.xhyn.adobo.launcher.L4D2Activity type=1}
+  mLastWakeLockObscuringWindow=null
+
+  mIsHardwareRendererOutputDisabled=false
+  mAreClientRenderingLimitationsEnabled=false
+
+  displayId=0
+  mWallpaperTarget=null
+  mLastWallpaperZoomOut=0.0
+  token WallpaperWindowToken{1b84596 showWhenLocked=true}:
+    mWallpaperX=NA
+    mWallpaperY=NA
+    mWallpaperXStep=NA
+    mWallpaperYStep=NA
+    mWallpaperDisplayOffsetX=NA
+    mWallpaperDisplayOffsetY=NA
+
+  mSystemGestureExclusion=SkRegion()
+
+  Display areas in top down Z order:
+    * Leaf:36:36
+    * OneHanded:34:35
+      * Leaf:34:35
+    * Leaf:33:33
+    * OneHanded:32:32
+      * Leaf:32:32
+    * WindowedMagnification:0:31 (organized)
+      * OneHanded:26:31
+        * Leaf:26:31
+      * Leaf:24:25
+      * OneHanded:0:23
+        * Leaf:23:23
+        * AppZoomOut:20:22 (organized)
+          * Leaf:20:22
+        * Leaf:17:19
+        * AppZoomOut:16:16 (organized)
+          * Leaf:16:16
+        * Leaf:15:15
+        * AppZoomOut:2:14 (organized)
+          * ImePlaceholder:13:14
+            * ImeContainer
+          * Leaf:3:12
+          * DefaultTaskDisplayArea (organized)
+        * Leaf:1:1
+        * AppZoomOut:0:0 (organized)
+          * Leaf:0:0
+
+  Task display areas in top down Z order:
+    TaskDisplayArea DefaultTaskDisplayArea
+      overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?round ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 ?spacesystem typefaceChanged=0.0 eaMode=0}
+      mPreferredTopFocusableRootTask=Task{9b7c36b #14792 type=standard A=10337:com.xhyn.adobo.launcher} U=0 displayId=0 mode=fullscreen sz=1}
+      mLastFocusedRootTask=Task{9b7c36b #14792 type=standard A=10337:com.xhyn.adobo.launcher} U=0 displayId=0 mode=fullscreen sz=1}
+      Application tokens in top down Z order:
+      * Task{9b7c36b #14792 type=standard A=10337:com.xhyn.adobo.launcher} U=0 displayId=0 mode=fullscreen sz=1 U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1 isAlwaysOnTop=false}
+        bounds=[0,0][2400,1080]
+        * ActivityRecord{199602396 u0 com.xhyn.adobo.launcher/.L4D2Activity t14792 d0}
+      * Task{697fb85 #14788 type=standard A=10373:com.facebook.orca} U=0 displayId=0 mode=fullscreen sz=1 U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1 isAlwaysOnTop=false}
+        bounds=[0,0][2400,1080]
+        * ActivityRecord{32793016 u0 com.facebook.orca/.auth.StartScreenActivity t14788 d0}
+      * Task{1940928 #1 type=home} U=0 displayId=0 mode=fullscreen sz=1 U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1 isAlwaysOnTop=false}
+        bounds=[0,0][2400,1080]
+        * Task{200bd68 #13 type=undefined I=com.bbk.launcher2/.Launcher} U=0 rootTaskId=1 displayId=0 mode=fullscreen sz=1 U=0 rootTaskId=1 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1 isAlwaysOnTop=false}
+          bounds=[0,0][2400,1080]
+          * ActivityRecord{15754351 u0 com.bbk.launcher2/.Launcher t13 d0}
+      * Task{f6d1781 #14626 type=undefined I=com.vivo.multiwindow/root} U=0 displayId=0 mode=fullscreen sz=4 U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=4 isAlwaysOnTop=false}
+        bounds=[0,0][2400,1080]
+        * Task{d628026 #14627 type=undefined I=com.vivo.multiwindow/stage} U=0 rootTaskId=14626 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=14626 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+          bounds=[0,0][2400,1080]
+        * Task{9605467 #14628 type=undefined I=com.vivo.multiwindow/stage} U=0 rootTaskId=14626 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=14626 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+          bounds=[0,0][2400,1080]
+        * Task{6658214 #14629 type=undefined I=com.vivo.multiwindow/stage} U=0 rootTaskId=14626 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=14626 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+          bounds=[0,0][2400,1080]
+        * Task{652aabd #14630 type=undefined I=com.vivo.multiwindow/stage} U=0 rootTaskId=14626 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=14626 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+          bounds=[0,0][2400,1080]
+      * Task{6b186ff #14631 name=Bubbles type=undefined} U=0 displayId=0 mode=multi-window sz=1 U=0 visible=false visibleRequested=false mode=multi-window translucent=true sz=1 isAlwaysOnTop=false}
+        bounds=[0,0][2400,1080]
+        * Task{d61482b #0 name=Bubbles-visibility-barrier type=undefined} U=0 rootTaskId=14631 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=14631 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+          bounds=[0,0][2400,1080]
+      * Task{ab0b98a #14632 name=SplitRoot type=undefined} U=0 displayId=0 mode=fullscreen sz=2 U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2 isAlwaysOnTop=false}
+        bounds=[0,0][2400,1080]
+        * Task{3493418 #14634 name=side type=undefined} U=0 rootTaskId=14632 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=14632 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+          bounds=[0,2400][1080,3600]
+        * Task{833bfb #14633 name=main type=undefined} U=0 rootTaskId=14632 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=14632 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+          bounds=[0,0][2400,1080]
+      * Task{344c490 #14635 type=undefined} U=0 displayId=0 mode=vivo-multi-task sz=0 U=0 visible=false visibleRequested=false mode=vivo-multi-task translucent=true sz=0 isAlwaysOnTop=false}
+        bounds=[0,0][2400,1080]
+
+  rootHomeTask=Task=1
+
+  PinnedTaskController
+    mIsImeShowing=false
+    mImeHeight=0
+    mMinAspectRatio=0.41841003
+    mMaxAspectRatio=2.39
+
+  DisplayFrames w=2400 h=1080 r=1
+
+  DisplayPolicy
+    mCarDockEnablesAccelerometer=true mDeskDockEnablesAccelerometer=true
+    mDockMode=EXTRA_DOCK_STATE_UNDOCKED mLidState=LID_ABSENT
+    mAwake=true mScreenOnEarly=true mScreenOnFully=true
+    mKeyguardDrawComplete=true mWindowManagerDrawComplete=true
+    mHdmiPlugged=false
+    mLastBehavior=SHOW_TRANSIENT_BARS_BY_SWIPE
+    mShowingDream=false mDreamingLockscreen=false
+    mStatusBar=Window{com.android.systemui:890f5a0 u0 StatusBar type=2000}
+    mExpandedPanel=Window{com.android.systemui:148a731 u0 NotificationShade type=2040}
+    isKeyguardShowing=false
+    mLeftGestureHost=Window{com.vivo.upslide:15490f4 u0 SideSlideGestureBar-Bottom type=2024}
+    mTopGestureHost=Window{com.android.systemui:890f5a0 u0 StatusBar type=2000}
+    mRightGestureHost=Window{com.vivo.upslide:15490f4 u0 SideSlideGestureBar-Bottom type=2024}
+    mBottomGestureHost=Window{com.vivo.upslide:15490f4 u0 SideSlideGestureBar-Bottom type=2024}
+    mFocusedWindow=Window{97701dd u0 com.xhyn.adobo.launcher/com.xhyn.adobo.launcher.L4D2Activity type=1}
+    mTopFullscreenOpaqueWindowState=Window{97701dd u0 com.xhyn.adobo.launcher/com.xhyn.adobo.launcher.L4D2Activity type=1}
+    mSystemUiControllingWindow=Window{97701dd u0 com.xhyn.adobo.launcher/com.xhyn.adobo.launcher.L4D2Activity type=1}
+    mSystemBarColorApps={ActivityRecord{199602396 u0 com.xhyn.adobo.launcher/.L4D2Activity t14792 d0}}
+    mNavBarColorWindowCandidate=Window{97701dd u0 com.xhyn.adobo.launcher/com.xhyn.adobo.launcher.L4D2Activity type=1}
+    mNavBarBackgroundWindowCandidate=Window{97701dd u0 com.xhyn.adobo.launcher/com.xhyn.adobo.launcher.L4D2Activity type=1}
+    mLastStatusBarAppearanceRegions=
+      AppearanceRegion{ bounds=[0,0][2400,1080]}
+    mLastLetterboxDetails=
+    mStatusBarBackgroundWindows=
+      Window{97701dd u0 com.xhyn.adobo.launcher/com.xhyn.adobo.launcher.L4D2Activity type=1}
+    mImeInsetsConsumed=false
+    mForceShowNavigationBarEnabled=false mAllowLockscreenWhenOn=false
+    mAllowsSystemBarRemoteInsetsController=false
+    mDecorInsetsInfo:
+      ROTATION_0={overrideNonDecorInsets=[0,107][0,54], overrideConfigInsets=[0,118][0,54], overrideNonDecorFrame=[0,107][1080,2346], overrideConfigFrame=[0,118][1080,2346]}
+      ROTATION_90={overrideNonDecorInsets=[107,0][0,54], overrideConfigInsets=[107,118][0,54], overrideNonDecorFrame=[107,0][2400,1026], overrideConfigFrame=[107,118][2400,1026]}
+      ROTATION_180={overrideNonDecorInsets=[0,0][0,107], overrideConfigInsets=[0,118][0,107], overrideNonDecorFrame=[0,0][1080,2293], overrideConfigFrame=[0,118][1080,2293]}
+      ROTATION_270={overrideNonDecorInsets=[0,0][107,54], overrideConfigInsets=[0,118][107,54], overrideNonDecorFrame=[0,0][2293,1026], overrideConfigFrame=[0,118][2293,1026]}
+    SystemGestures:
+      mDisplayCutoutTouchableRegionSize=34
+      mSwipeStartThreshold=Rect(141, 68 - 68, 68)
+      mSwipeDistanceThreshold=68
+    mVivoHasNavBar=false
+    mVivoForceHideNavBar=false
+
+  DisplayRotation
+    mCurrentAppOrientation=SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+    mLastOrientation=6
+    mRotation=1 mDeferredRotationPauseCount=0
+    mLandscapeRotation=ROTATION_90 mSeascapeRotation=ROTATION_270
+    mPortraitRotation=ROTATION_0 mUpsideDownRotation=ROTATION_180
+    mSupportAutoRotation=true
+    WindowOrientationListener
+      mEnabled=true
+      mCurrentRotation=ROTATION_90
+      mSensorType=null
+      mSensor={Sensor name="win_orient  Non-wakeup", vendor="vivo", version=1, type=66537, maxRange=1.0, resolution=0.01, power=0.001, minDelay=0}
+      mRate=2
+      OrientationSensorJudge
+        mDesiredRotation=-1
+        mProposedRotation=-1
+        mTouching=false
+        mTouchEndedTimestampNanos=434339723495435
+        mLastRotationResolution=0
+
+    mCarDockRotation=-1 mDeskDockRotation=-1
+    mUserRotationMode=USER_ROTATION_LOCKED mUserRotation=ROTATION_0 mCameraRotationMode=0 mAllowAllRotations=false
+    mDemoHdmiRotation=ROTATION_90 mDemoHdmiRotationLock=false mUndockedHdmiRotation=-1
+    mLidOpenRotation=-1
+    mFixedToUserRotation=false
+
+    RotationHistory
+      12-04 23:45:57.818 ROTATION_90 to ROTATION_0
+        source=ActivityRecord{15754351 u0 com.bbk.launcher2/.Launcher t13 d0} SCREEN_ORIENTATION_PORTRAIT
+        mode=USER_ROTATION_LOCKED user=ROTATION_0 sensor=-1
+      12-04 23:54:19.418 ROTATION_0 to ROTATION_90
+        source=ActivityRecord{249922752 u0 com.xhyn.adobo.launcher/.L4D2Activity t14789 d0} SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+        mode=USER_ROTATION_LOCKED user=ROTATION_0 sensor=-1
+      12-04 23:55:18.401 ROTATION_90 to ROTATION_0
+        source=ActivityRecord{32793016 u0 com.facebook.orca/.auth.StartScreenActivity t14788 d0} SCREEN_ORIENTATION_UNSPECIFIED
+        mode=USER_ROTATION_LOCKED user=ROTATION_0 sensor=-1
+      12-04 23:55:42.919 ROTATION_0 to ROTATION_90
+        source=ActivityRecord{161627271 u0 com.xhyn.adobo.launcher/.L4D2Activity t14790 d0} SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+        mode=USER_ROTATION_LOCKED user=ROTATION_0 sensor=-1
+      12-04 23:56:45.874 ROTATION_90 to ROTATION_0
+        source=ActivityRecord{32793016 u0 com.facebook.orca/.auth.StartScreenActivity t14788 d0} SCREEN_ORIENTATION_UNSPECIFIED
+        mode=USER_ROTATION_LOCKED user=ROTATION_0 sensor=-1
+      12-04 23:57:04.502 ROTATION_0 to ROTATION_90
+        source=ActivityRecord{241102389 u0 com.xhyn.adobo.launcher/.L4D2Activity t14791 d0} SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+        mode=USER_ROTATION_LOCKED user=ROTATION_0 sensor=-1
+      12-04 23:58:07.479 ROTATION_90 to ROTATION_0
+        source=ActivityRecord{32793016 u0 com.facebook.orca/.auth.StartScreenActivity t14788 d0} SCREEN_ORIENTATION_UNSPECIFIED
+        mode=USER_ROTATION_LOCKED user=ROTATION_0 sensor=-1
+      12-04 23:58:42.083 ROTATION_0 to ROTATION_90
+        source=ActivityRecord{199602396 u0 com.xhyn.adobo.launcher/.L4D2Activity t14792 d0} SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+        mode=USER_ROTATION_LOCKED user=ROTATION_0 sensor=-1
+
+        RotationLockHistory
+          12-04 23:24:51.246: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=RotationButtonController#onRotateSuggestionHandup
+          12-04 23:25:25.349: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=RotationButtonController#onRotateSuggestionHandup
+          12-04 23:25:34.410: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=RotationButtonController#onRotateSuggestionHandup
+          12-04 23:25:34.538: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=RotationButtonController#onRotateSuggestionHandup
+          12-04 23:34:48.934: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=RotationButtonController#onRotateSuggestionHandup
+          12-04 23:34:49.817: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=RotationButtonController#onRotateSuggestionHandup
+          12-04 23:34:54.249: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=RotationButtonController#onRotateSuggestionHandup
+          12-04 23:43:37.570: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=RotationButtonController#onRotateSuggestionHandup
+
+  InputConsumers:
+    name=recents_animation_input_consumer pid=14914 user=UserHandle{0}
+   mRecentConsumerEnable:false
+
+  WindowInsetsStateController
+    InsetsState
+      mDisplayFrame=Rect(0, 0 - 2400, 1080)
+      mDisplayCutout=DisplayCutout{insets=Rect(107, 0 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 506 - 107, 574), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2400 physicalDisplayWidth=1260 physicalDisplayHeight=2800 density={3.5} cutoutSpec={M -40,0 L 40, 0 L 40, 125 L -40, 125 Z} rotation={1} scale={1.0} physicalPixelDisplaySizeRatio={0.85714287}}} sideOverrides={}}
+      mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=72, center=Point(72, 72)}, RoundedCorner{position=TopRight, radius=72, center=Point(2328, 72)}, RoundedCorner{position=BottomRight, radius=72, center=Point(2328, 1008)}, RoundedCorner{position=BottomLeft, radius=72, center=Point(72, 1008)}]}
+      mRoundedCornerFrame=Rect(0, 0 - 0, 0)
+      mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(2130, 0 - 2361, 118) rotation=1}
+      mDisplayShape=DisplayShape{type=2, displayWidth=1260, displayHeight=2800, physicalPixelDisplaySizeRatio=1.0, rotation=1, offsetX=0, offsetY=0, scale=1.0}
+      mIsCropNavForMultiLand=false
+        InsetsSource id=836b0001 type=navigationBars frame=[0,1026][2400,1080] visible=false flags=SUPPRESS_SCRIM|RAISE_GESTURE_BAR sideHint=BOTTOM
+        InsetsSource id=836b0004 type=systemGestures frame=[0,0][179,1080] visible=true flags= sideHint=LEFT
+        InsetsSource id=836b0005 type=mandatorySystemGestures frame=[0,1026][2400,1080] visible=true flags= sideHint=BOTTOM
+        InsetsSource id=836b0024 type=systemGestures frame=[2328,0][2400,1080] visible=true flags= sideHint=RIGHT
+        InsetsSource id=3 type=ime frame=[0,0][0,0] visibleFrame=[0,2400][1080,2400] visible=false flags=INVALID sideHint=NONE
+        InsetsSource id=7 type=displayCutout frame=[0,0][107,1080] visible=true flags= sideHint=LEFT
+        InsetsSource id=a type=aiIme frame=[0,0][0,0] visible=false flags=INVALID sideHint=NONE
+        InsetsSource id=70380000 type=statusBars frame=[0,0][2400,118] visible=false flags= sideHint=TOP
+        InsetsSource id=70380005 type=mandatorySystemGestures frame=[0,0][2400,118] visible=true flags= sideHint=TOP
+        InsetsSource id=70380006 type=tappableElement frame=[0,0][2400,118] visible=true flags= sideHint=TOP
+    Control map:
+      Window{97701dd u0 com.xhyn.adobo.launcher/com.xhyn.adobo.launcher.L4D2Activity type=1}:
+        InsetsSourceControl: {3 mType=ime mSurfacePosition=Point(0, 118) mInsetsHint=Insets{left=0, top=0, right=0, bottom=1184} mLeash=null mRaiseGestureBar=false}
+        InsetsSourceControl: {836b0001 mType=navigationBars initiallyVisible mSurfacePosition=Point(0, 1026) mInsetsHint=Insets{left=0, top=0, right=0, bottom=54} mLeash=Surface(name=Surface(name=15490f4 SideSlideGestureBar-Bottom 11-30 09:57:41.244#107)/@0x1265292 - animation-leash of insets_animation 12-04 23:58:41.765#199034)/@0x2a4dd95 mRaiseGestureBar=true}
+        InsetsSourceControl: {70380000 mType=statusBars initiallyVisible mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=118, right=0, bottom=0} mLeash=Surface(name=Surface(name=890f5a0 StatusBar 12-04 04:00:16.904#171801)/@0x86d5bb - animation-leash of insets_animation 12-04 23:58:41.765#199033)/@0x1f3eeaa mRaiseGestureBar=false}
+    InsetsSourceProviders:
+      InsetsSourceProvider
+        mSource=InsetsSource id=70380006 type=tappableElement frame=[0,0][2400,118] visible=true flags= sideHint=TOP
+        mSourceFrame=Rect(0, 0 - 2400, 118)
+        mIsLeashInitialized=false mHasPendingPosition=false
+        mWin=Window{com.android.systemui:890f5a0 u0 StatusBar type=2000}
+      InsetsSourceProvider
+        mSource=InsetsSource id=70380005 type=mandatorySystemGestures frame=[0,0][2400,118] visible=true flags= sideHint=TOP
+        mSourceFrame=Rect(0, 0 - 2400, 118)
+        mIsLeashInitialized=false mHasPendingPosition=false
+        mWin=Window{com.android.systemui:890f5a0 u0 StatusBar type=2000}
+      InsetsSourceProvider
+        mSource=InsetsSource id=70380000 type=statusBars frame=[0,0][2400,118] visible=false flags= sideHint=TOP
+        mSourceFrame=Rect(0, 0 - 2400, 118)
+        mControl=InsetsSourceControl mId=70380000 mType=statusBars mLeash=Surface(name=Surface(name=890f5a0 StatusBar 12-04 04:00:16.904#171801)/@0x86d5bb - animation-leash of insets_animation 12-04 23:58:41.765#199033)/@0x1f3eeaa mInitiallyVisible=true mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=118, right=0, bottom=0} mSkipAnimationOnce=false mImeStatsToken=null mRaiseGestureBar=false
+        mInsetsHint=Insets{left=0, top=118, right=0, bottom=0}
+        mIsLeashInitialized=true mHasPendingPosition=false
+        mWin=Window{com.android.systemui:890f5a0 u0 StatusBar type=2000}
+        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=890f5a0 StatusBar 12-04 04:00:16.904#171801)/@0x86d5bb - animation-leash of insets_animation 12-04 23:58:41.765#199033)/@0x1f3eeaa
+        mControlTarget=Window{97701dd u0 com.xhyn.adobo.launcher/com.xhyn.adobo.launcher.L4D2Activity type=1}
+      InsetsSourceProvider
+        mSource=InsetsSource id=a type=aiIme frame=[0,0][0,0] visible=false flags=INVALID sideHint=NONE
+        mSourceFrame=Rect(0, 0 - 0, 0)
+        mInsetsHint=Insets{left=0, top=0, right=0, bottom=0} stale
+        mIsLeashInitialized=false mHasPendingPosition=false
+      ImeInsetsSourceProvider
+        mSource=InsetsSource id=3 type=ime frame=[0,0][0,0] visibleFrame=[0,2400][1080,2400] visible=false flags=INVALID sideHint=NONE
+        mSourceFrame=Rect(0, 2400 - 1080, 2400)
+        mControl=InsetsSourceControl mId=3 mType=ime mLeash=Surface(name=Surface(name=4a3316d InputMethod 12-04 11:06:25.404#175785)/@0x780ee33 - animation-leash of insets_animation 12-04 23:58:41.829#199041)/@0x9109a9b mInitiallyVisible=false mSurfacePosition=Point(0, 118) mInsetsHint=Insets{left=0, top=0, right=0, bottom=1184} mSkipAnimationOnce=false mImeStatsToken=null mRaiseGestureBar=false
+        mInsetsHint=Insets{left=0, top=0, right=0, bottom=1184} stale
+        mIsLeashInitialized=true mHasPendingPosition=false
+        mWin=Window{com.akshaykadam.pixelboard:4a3316d u0 InputMethod type=2011}
+        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=4a3316d InputMethod 12-04 11:06:25.404#175785)/@0x780ee33 - animation-leash of insets_animation 12-04 23:58:41.829#199041)/@0x9109a9b
+        mControlTarget=Window{97701dd u0 com.xhyn.adobo.launcher/com.xhyn.adobo.launcher.L4D2Activity type=1}
+        mImeShowing=false mLastDrawn=false
+      InsetsSourceProvider
+        mSource=InsetsSource id=836b0024 type=systemGestures frame=[2328,0][2400,1080] visible=true flags= sideHint=RIGHT
+        mSourceFrame=Rect(2328, 0 - 2400, 1080)
+        mIsLeashInitialized=false mHasPendingPosition=false
+        mWin=Window{com.vivo.upslide:15490f4 u0 SideSlideGestureBar-Bottom type=2024}
+      InsetsSourceProvider
+        mSource=InsetsSource id=836b0005 type=mandatorySystemGestures frame=[0,1026][2400,1080] visible=true flags= sideHint=BOTTOM
+        mSourceFrame=Rect(0, 1026 - 2400, 1080)
+        mIsLeashInitialized=false mHasPendingPosition=false
+        mWin=Window{com.vivo.upslide:15490f4 u0 SideSlideGestureBar-Bottom type=2024}
+      InsetsSourceProvider
+        mSource=InsetsSource id=836b0004 type=systemGestures frame=[0,0][179,1080] visible=true flags= sideHint=LEFT
+        mSourceFrame=Rect(0, 0 - 179, 1080)
+        mIsLeashInitialized=false mHasPendingPosition=false
+        mWin=Window{com.vivo.upslide:15490f4 u0 SideSlideGestureBar-Bottom type=2024}
+      InsetsSourceProvider
+        mSource=InsetsSource id=836b0001 type=navigationBars frame=[0,1026][2400,1080] visible=false flags=SUPPRESS_SCRIM|RAISE_GESTURE_BAR sideHint=BOTTOM
+        mSourceFrame=Rect(0, 1026 - 2400, 1080)
+        mControl=InsetsSourceControl mId=836b0001 mType=navigationBars mLeash=Surface(name=Surface(name=15490f4 SideSlideGestureBar-Bottom 11-30 09:57:41.244#107)/@0x1265292 - animation-leash of insets_animation 12-04 23:58:41.765#199034)/@0x2a4dd95 mInitiallyVisible=true mSurfacePosition=Point(0, 1026) mInsetsHint=Insets{left=0, top=0, right=0, bottom=54} mSkipAnimationOnce=false mImeStatsToken=null mRaiseGestureBar=true
+        mInsetsHint=Insets{left=0, top=0, right=0, bottom=54}
+        mIsLeashInitialized=true mHasPendingPosition=false
+        mWin=Window{com.vivo.upslide:15490f4 u0 SideSlideGestureBar-Bottom type=2024}
+        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=15490f4 SideSlideGestureBar-Bottom 11-30 09:57:41.244#107)/@0x1265292 - animation-leash of insets_animation 12-04 23:58:41.765#199034)/@0x2a4dd95
+        mControlTarget=Window{97701dd u0 com.xhyn.adobo.launcher/com.xhyn.adobo.launcher.L4D2Activity type=1}
+  InsetsPolicy
+    status: WINDOW_STATE_HIDDEN
+    nav: WINDOW_STATE_HIDDEN
+
+  DisplayWindowSettingsProvider
+    SettingsEntry{mWindowingMode=0, mUserRotationMode=null, mUserRotation=null, mForcedWidth=1080, mForcedHeight=2400, mForcedDensity=450, mForcedDensityRatio=0.0, mForcedScalingMode=null, mRemoveContentMode=0, mShouldShowWithInsecureKeyguard=null, mShouldShowSystemDecors=null, mIsHomeSupported=null, mShouldShowIme=null, mFixedToUserRotation=null, mIgnoreOrientationRequest=null, mIgnoreDisplayCutout=null, mDontMoveToTop=null, mForceAppsUniversalResizable=null, mCanStealTopFocus=null}
+
+  KeyguardController:
+    mKeyguardShowing=false
+    mAodShowing=false
+    mKeyguardGoingAway=false
+   KeyguardShowing=false AodShowing=false KeyguardGoingAway=false DismissalRequested=false  Occluded=false DismissingKeyguardActivity=null TurnScreenOnActivity=null at display=0
+    mDismissalRequested=false
+
+  LockTaskController:
+    mLockTaskModeState=NONE
+    mStopLockTaskWithKeyguardShow=true
+    mStartLockPid=-1
+    mStartLockUid=-1
+    mLockTaskModeTasks=
+    mLockTaskPackages (userId:packages)=
+
+  mCurTaskIdForUser={0=14792}
+  mUserRootTaskInFront={}
+  mVisibilityTransactionDepth=0
+  isHomeRecentsComponent=true
+  mNoHistoryActivities=[]
+
+  TaskOrganizerController:
+      android.window.ITaskOrganizer$Stub$Proxy@1510ace uid=10076 (active):
+        (fullscreen) Task{1940928 #1 type=home} U=0 displayId=0 mode=fullscreen sz=1}
+        (multi-window) Task{d628026 #14627 type=undefined I=com.vivo.multiwindow/stage} U=0 rootTaskId=14626 displayId=0 mode=multi-window sz=0}
+        (multi-window) Task{9605467 #14628 type=undefined I=com.vivo.multiwindow/stage} U=0 rootTaskId=14626 displayId=0 mode=multi-window sz=0}
+        (multi-window) Task{6658214 #14629 type=undefined I=com.vivo.multiwindow/stage} U=0 rootTaskId=14626 displayId=0 mode=multi-window sz=0}
+        (multi-window) Task{652aabd #14630 type=undefined I=com.vivo.multiwindow/stage} U=0 rootTaskId=14626 displayId=0 mode=multi-window sz=0}
+        (fullscreen) Task{f6d1781 #14626 type=undefined I=com.vivo.multiwindow/root} U=0 displayId=0 mode=fullscreen sz=4}
+        (multi-window) Task{6b186ff #14631 name=Bubbles type=undefined} U=0 displayId=0 mode=multi-window sz=1}
+        (fullscreen) Task{ab0b98a #14632 name=SplitRoot type=undefined} U=0 displayId=0 mode=fullscreen sz=2}
+        (multi-window) Task{833bfb #14633 name=main type=undefined} U=0 rootTaskId=14632 displayId=0 mode=multi-window sz=0}
+        (multi-window) Task{3493418 #14634 name=side type=undefined} U=0 rootTaskId=14632 displayId=0 mode=multi-window sz=0}
+        (vivo-multi-task) Task{344c490 #14635 type=undefined} U=0 displayId=0 mode=vivo-multi-task sz=0}
+        (multi-window) Task{d61482b #0 name=Bubbles-visibility-barrier type=undefined} U=0 rootTaskId=14631 displayId=0 mode=multi-window sz=0}
+        (fullscreen) Task{697fb85 #14788 type=standard A=10373:com.facebook.orca} U=0 displayId=0 mode=fullscreen sz=1}
+        (fullscreen) Task{9b7c36b #14792 type=standard A=10337:com.xhyn.adobo.launcher} U=0 displayId=0 mode=fullscreen sz=1}
+
+  VisibleActivityProcess:[ ProcessRecord{cb53f74 4006:com.xhyn.adobo.launcher:game/u0a337}]
+  NumNonAppVisibleWindowUidMap:[ 10076:2 1000:3]

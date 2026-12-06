@@ -1,0 +1,4 @@
+mode=replay renderer=native-vulkan driver=turnip warmup=120 attempts_per_class=24
+NATIVE_DEVICE driver=turnip GPU=Turnip Adreno (TM) 750 api=1.4 profile=portable-any-denorm BC=CPU-decode validation=off
+NATIVE_TEARDOWN created=53 destroyed=53 live=0 allocations=16 draws=1 completed=1
+NATIVE_COMPARE rendered=1 passed=0 max_error=20 tolerance=2 different_bytes=64372 coverage=43452 DXVK_calls=0

@@ -1,0 +1,607 @@
+--- before/android/app/build.gradle
++++ android/app/build.gradle
+@@ -13,8 +13,8 @@
+         applicationId "com.xhyn.adobo.launcher"
+         minSdk 31 // Android 12+ required
+         targetSdk 34
+-        versionCode 148
+-        versionName "0.148.0-hitch-fixes"
++        versionCode 150
++        versionName "0.150.0-cpu-io-alloc"
+ 
+         ndk {
+             abiFilters 'arm64-v8a'
+--- before/gen/studiorender_19.c
++++ gen/studiorender_19.c
+@@ -1,5 +1,7 @@
+ #include "funcs_studiorender.h"
+ #include "lift_prelude.h"
++#include "stall_trace.h"
++#include "native_normal_pack.h"
+ static __thread Xmm g_ymm_hi[8];
+ 
+ void f_2163C20(CPU *c) {
+@@ -9360,6 +9362,7 @@
+ }
+ 
+ void f_2168890(CPU *c) {
++    uint64_t model_begin=rt_stall_begin();
+     uint32_t eax = c->r[0], ecx = c->r[1], edx = c->r[2], ebx = c->r[3], esp = c->r[4], ebp = c->r[5], esi = c->r[6], edi = c->r[7];
+     Flags f = {0};
+     uint32_t jt_ = 0;
+@@ -9412,7 +9415,7 @@
+     MF32((uint32_t)(esp + 0x4u)) = (float)ST(0); fpop(c);
+     fpush(c, (double)MF32((uint32_t)(edi + 0x1Cu)));
+     MF32((uint32_t)(esp)) = (float)ST(0); fpop(c);
+-    esp -= 4; M32(esp) = 0x2168923u; SPILL(); f_2109A70(c); RELOAD();
++    esp -= 4; M32(esp) = 0x2168923u; { uint64_t normal_begin=rt_stall_begin(); SPILL(); if (!native_normal_pack_try(c)) f_2109A70(c); RELOAD(); if(normal_begin) rt_stall_finish(STALL_MODEL_NORMAL,normal_begin,1); }
+     fpush(c, (double)MF32((uint32_t)(edi + 0x28u)));
+     { Xmm s_ = c->xmm[1]; c->xmm[1].q[0] ^= s_.q[0]; c->xmm[1].q[1] ^= s_.q[1]; }
+     c->xmm[2].u[0] = M32((uint32_t)(0x217E20Cu)); c->xmm[2].u[1] = c->xmm[2].u[2] = c->xmm[2].u[3] = 0;
+@@ -9832,7 +9835,7 @@
+     { uint32_t v_ = M32(esp); esp += 4; ebp = (uint32_t)(v_); }
+     esp = (uint32_t)(ebx);
+     { uint32_t v_ = M32(esp); esp += 4; ebx = (uint32_t)(v_); }
+-    esp += 32; SPILL(); return;
++    esp += 32; if(model_begin) rt_stall_finish(STALL_MODEL_VERTEX,model_begin,1); SPILL(); return;
+ L_2168E57:
+     edx = (uint32_t)(TL32((uint32_t)(esi + 0xFCu)));
+     { int64_t r_ = (int64_t)(int32_t)edx * (int32_t)TL32((uint32_t)(esi + 0x1A8u)); edx = (uint32_t)(r_); f.cf = f.of = r_ != (int32_t)r_; }
+--- before/runtime/shims/heap.c
++++ runtime/shims/heap.c
+@@ -168,8 +168,13 @@
+ static struct { uint32_t base, size; } g_regions[MAX_REGIONS];
+ static int g_nregions;
+ static pthread_mutex_t g_va_lock = PTHREAD_MUTEX_INITIALIZER;
++/* A sorted search view avoids repeated full-list passes. The primary array
++ * stays in its original order, preserving commit/free and duplicate handling. */
++static uint16_t g_va_order[MAX_REGIONS];
++
+ 
+ uint32_t gvalloc(uint32_t addr, uint32_t size) {
++    uint64_t alloc_begin=rt_stall_begin(), probes=0;
+     size = (size + 0xFFFF) & ~0xFFFFu;
+     pthread_mutex_lock(&g_va_lock);
+     if (addr) {
+@@ -177,17 +182,28 @@
+         for (int i = 0; i < g_nregions; i++)
+             if (addr >= g_regions[i].base && addr < g_regions[i].base + g_regions[i].size) {
+                 pthread_mutex_unlock(&g_va_lock);
++                if (alloc_begin) rt_stall_finish(STALL_VA_ALLOC,alloc_begin,(uint64_t)i+1);
+                 return addr;
+             }
++        probes+=g_nregions;
++    }
++    /* A full table cannot accept a new reservation. Existing commits above
++     * still succeed; avoid searching the entire address space just to fail. */
++    if (g_nregions==MAX_REGIONS) {
++        pthread_mutex_unlock(&g_va_lock);
++        if (alloc_begin) {
++            rt_stall_count(STALL_VA_FAIL,1);
++            rt_stall_finish(STALL_VA_ALLOC,alloc_begin,probes);
++        }
++        return 0;
+     }
+     uint32_t cand = GUEST_VA_BASE;
+-    for (;;) {
+-        int clash = 0;
+-        for (int i = 0; i < g_nregions; i++) {
+-            uint32_t b = g_regions[i].base, e = b + g_regions[i].size;
+-            if (cand < e && cand + size > b) { cand = e; clash = 1; }
+-        }
+-        if (!clash) break;
++    for (int p=0;p<g_nregions;++p) {
++        int i=g_va_order[p];
++        uint32_t b=g_regions[i].base, e=b+g_regions[i].size;
++        ++probes;
++        if (cand+size<=b) break;
++        if (cand<e && cand+size>b) cand=e;
+     }
+     extern size_t g_arena_size;
+     uint32_t va_limit = (g_arena_size > 0 && g_arena_size < GUEST_VA_END)
+@@ -195,12 +211,22 @@
+         : GUEST_VA_END;
+     if ((uint64_t)cand + size > va_limit || g_nregions == MAX_REGIONS) {
+         pthread_mutex_unlock(&g_va_lock);
++        if (alloc_begin) rt_stall_count(STALL_VA_FAIL,1);
++        if (alloc_begin) rt_stall_finish(STALL_VA_ALLOC,alloc_begin,probes);
+         return 0;
+     }
+     g_regions[g_nregions].base = cand;
+     g_regions[g_nregions].size = size;
++    int low=0,high=g_nregions;
++    while(low<high) {
++        int mid=low+(high-low)/2;
++        if(g_regions[g_va_order[mid]].base<=cand) low=mid+1; else high=mid;
++    }
++    memmove(g_va_order+low+1,g_va_order+low,(size_t)(g_nregions-low)*sizeof(*g_va_order));
++    g_va_order[low]=(uint16_t)g_nregions;
+     g_nregions++;
+     pthread_mutex_unlock(&g_va_lock);
++    if (alloc_begin) rt_stall_finish(STALL_VA_ALLOC,alloc_begin,probes);
+     return cand; /* pages are zero: never touched, or dropped by gvfree */
+ }
+ 
+@@ -209,7 +235,14 @@
+     for (int i = 0; i < g_nregions; i++)
+         if (g_regions[i].base == addr) {
+             madvise(MEM + addr, g_regions[i].size, MADV_DONTNEED);
++            for(int p=0;p<g_nregions;++p) if(g_va_order[p]==i) {
++                memmove(g_va_order+p,g_va_order+p+1,(size_t)(g_nregions-p-1)*sizeof(*g_va_order));
++                break;
++            }
+             g_regions[i] = g_regions[--g_nregions];
++            for(int p=0;p<g_nregions;++p) if(g_va_order[p]==g_nregions) {
++                g_va_order[p]=(uint16_t)i; break;
++            }
+             break;
+         }
+     pthread_mutex_unlock(&g_va_lock);
+--- before/runtime/shims/kernel32.c
++++ runtime/shims/kernel32.c
+@@ -728,6 +728,11 @@
+ static PathCacheSlot g_pathcache[PATHCACHE_SLOTS];
+ static uint32_t g_pathcache_gen = 1;
+ static pthread_mutex_t g_pathcache_mu = PTHREAD_MUTEX_INITIALIZER;
++/* Missing immutable asset parents often receive many sibling probes. Reuse
++ * their negative resolution only within the existing path-cache generation. */
++typedef struct { uint64_t hash; uint32_t gen; char parent[384]; } MissingParent;
++static MissingParent g_missing_parents[256];
++
+ 
+ static uint64_t fnv1a_ci(const char *s) {
+     uint64_t h = 14695981039346656037ULL;
+@@ -773,25 +778,27 @@
+ }
+ 
+ static void dircache_forget(const char *dir) {
++    /* Clear directory listings before publishing the new path generation, so
++     * a concurrent lookup cannot publish a stale negative under the new epoch. */
++    pthread_mutex_lock(&g_dircache_mu);
++    for (int i=0;i<DIRCACHE_SLOTS;++i)
++        if (g_dircache[i].names && (!dir || !dir[0] || !strcmp(g_dircache[i].dir,dir)))
++            g_dircache[i].dir[0]=0;
++    pthread_mutex_unlock(&g_dircache_mu);
+     pthread_mutex_lock(&g_pathcache_mu);
+-    g_pathcache_gen++;
++    ++g_pathcache_gen;
+     pthread_mutex_unlock(&g_pathcache_mu);
+-
+-    pthread_mutex_lock(&g_dircache_mu);
+-    if (dir && dir[0]) {
+-        for (int i = 0; i < DIRCACHE_SLOTS; i++)
+-            if (g_dircache[i].names && !strcmp(g_dircache[i].dir, dir)) g_dircache[i].dir[0] = 0;
+-    }
+-    pthread_mutex_unlock(&g_dircache_mu);
+ }
+ 
+ /* Finds `comp` in directory `dir` ignoring case; copies the real name into comp.
+    When `known_st` is non-NULL, skips redundant stat(dir) syscall across FUSE. */
+ static int dir_lookup_ci_st(const char *dir, const struct stat *known_st, char *comp, size_t compsz) {
++    uint64_t lookup_begin=rt_stall_begin(), comparisons=0;
+     struct stat st;
+     if (known_st) {
+         st = *known_st;
+     } else if (stat(dir, &st) != 0) {
++        if (lookup_begin) rt_stall_finish(STALL_DIR_LOOKUP,lookup_begin,0);
+         return 0;
+     }
+     pthread_mutex_lock(&g_dircache_mu);
+@@ -804,7 +811,11 @@
+         }
+     if (!dc) {
+         DIR *d = opendir(dir);
+-        if (!d) { pthread_mutex_unlock(&g_dircache_mu); return 0; }
++        if (!d) {
++            pthread_mutex_unlock(&g_dircache_mu);
++            if (lookup_begin) rt_stall_finish(STALL_DIR_LOOKUP,lookup_begin,0);
++            return 0;
++        }
+         dc = &g_dircache[g_dircache_next++ & (DIRCACHE_SLOTS - 1)];
+         free(dc->names);
+         dc->names = NULL; dc->len = 0;
+@@ -822,13 +833,16 @@
+         dc->mtime = st.st_mtim.tv_sec; dc->mtime_ns = st.st_mtim.tv_nsec;
+     }
+     int hit = 0;
+-    for (size_t o = 0; o < dc->len; o += strlen(dc->names + o) + 1)
++    for (size_t o = 0; o < dc->len; o += strlen(dc->names + o) + 1) {
++        if (lookup_begin) ++comparisons;
+         if (!strcasecmp(dc->names + o, comp)) {
+             snprintf(comp, compsz, "%s", dc->names + o);
+             hit = 1;
+             break;
+         }
++    }
+     pthread_mutex_unlock(&g_dircache_mu);
++    if (lookup_begin) rt_stall_finish(STALL_DIR_LOOKUP,lookup_begin,comparisons);
+     return hit;
+ }
+ 
+@@ -837,9 +851,10 @@
+ }
+ 
+ /* Resolve each path component case-insensitively under host directory `base`. */
+-static int resolve_ci(char *path) {
++static int resolve_ci_with_parent(char *path, int *parent_exists) {
++    *parent_exists=-1;
+     struct stat st;
+-    if (stat(path, &st) == 0) return 1;
++    if (stat(path, &st) == 0) { *parent_exists=1; return 1; }
+     /* Common miss: the directory exists with the right case, the file doesn't. */
+     char *slash = strrchr(path, '/');
+     if (slash && slash != path) {
+@@ -853,6 +868,7 @@
+         }
+         *slash = '/';
+         if (parent_ok) {
++            *parent_exists=1;
+             if (hit) strcpy(slash + 1, comp);
+             return hit;
+         }
+@@ -873,31 +889,71 @@
+         char probe[1024];
+         snprintf(probe, sizeof probe, "%s%s", on ? out : "./", comp);
+         if (stat(probe, &st) != 0) {
+-            if (!dir_lookup_ci(on ? out : ".", comp, sizeof comp)) return 0;
++            if (!dir_lookup_ci(on ? out : ".", comp, sizeof comp)) {
++                *parent_exists=e ? 0 : 1; return 0;
++            }
+         }
+         on += (size_t)snprintf(out + on, sizeof out - on, "%s%s", comp, e ? "/" : "");
+         p = e ? e + 1 : p + len;
+     }
++    *parent_exists=1;
+     strcpy(path, out);
+     return 1;
++}
++
++static int resolve_ci(char *path) {
++    int parent_exists; return resolve_ci_with_parent(path,&parent_exists);
++}
++static int resolve_asset_ci(char *path, int immutable) {
++    char parent[sizeof g_missing_parents[0].parent];
++    const char *slash=strrchr(path,'/');
++    size_t length=slash ? (size_t)(slash-path) : 0;
++    if (!immutable || !length || length>=sizeof parent) return resolve_ci(path);
++    memcpy(parent,path,length); parent[length]=0;
++    uint64_t hash=fnv1a_ci(parent); uint32_t generation;
++    unsigned index=(unsigned)hash & 255u;
++    pthread_mutex_lock(&g_pathcache_mu);
++    generation=g_pathcache_gen;
++    MissingParent *slot=&g_missing_parents[index];
++    int missing=slot->gen==generation && slot->hash==hash && path_key_equal_ci(slot->parent,parent);
++    pthread_mutex_unlock(&g_pathcache_mu);
++    if (missing) {
++        if (rt_stall_enabled) rt_stall_count(STALL_PARENT_HIT,1);
++        return 0;
++    }
++    int parent_exists;
++    int result=resolve_ci_with_parent(path,&parent_exists);
++    if (!result && parent_exists==0) {
++        pthread_mutex_lock(&g_pathcache_mu);
++        if (generation==g_pathcache_gen) {
++            slot=&g_missing_parents[index];
++            slot->hash=hash; slot->gen=generation; memcpy(slot->parent,parent,length+1);
++        }
++        pthread_mutex_unlock(&g_pathcache_mu);
++    }
++    return result;
+ }
+ 
+ int rt_host_path(const char *win, char *out, size_t outsz) {
+     uint64_t path_begin = rt_stall_begin();
+     int can_cache = !is_mutable_cache_skip(win);
+     uint64_t pc_hash = can_cache ? fnv1a_ci(win) : 0;
++    uint32_t lookup_generation=0;
+     if (can_cache) {
+         uint32_t idx = (uint32_t)(pc_hash & (PATHCACHE_SLOTS - 1));
+         pthread_mutex_lock(&g_pathcache_mu);
++        lookup_generation=g_pathcache_gen;
+         PathCacheSlot *s = &g_pathcache[idx];
+         if (s->gen == g_pathcache_gen && s->hash == pc_hash && path_key_equal_ci(s->win, win)) {
+             int ex = s->exists;
+             snprintf(out, outsz, "%s", s->host);
+             pthread_mutex_unlock(&g_pathcache_mu);
++            if (path_begin) rt_stall_count(STALL_PATH_HIT,1);
+             if (path_begin) rt_stall_finish(STALL_FILE_PATH, path_begin, ex);
+             return ex;
+         }
+         pthread_mutex_unlock(&g_pathcache_mu);
++        if (path_begin) rt_stall_count(STALL_PATH_MISS,1);
+     }
+ 
+     char tmp[1024];
+@@ -927,12 +983,12 @@
+     }
+     for (char *q = out; *q; q++) if (*q == '\\') *q = '/';
+     /* collapse "//" and "./" */
+-    int exists = resolve_ci(out);
++    int exists = resolve_asset_ci(out,can_cache);
+     if (!exists && root == g_game_dir) {
+         char probe[1024];
+         snprintf(probe, sizeof probe, "%s/left4dead2/%s", g_game_dir, rel);
+         for (char *q = probe; *q; q++) if (*q == '\\') *q = '/';
+-        if (resolve_ci(probe)) {
++        if (resolve_asset_ci(probe,can_cache)) {
+             snprintf(out, outsz, "%s", probe);
+             exists = 1;
+         }
+@@ -940,12 +996,16 @@
+     if (can_cache && strlen(out) < sizeof(g_pathcache[0].host)) {
+         uint32_t idx = (uint32_t)(pc_hash & (PATHCACHE_SLOTS - 1));
+         pthread_mutex_lock(&g_pathcache_mu);
++        if (lookup_generation==g_pathcache_gen) {
+         PathCacheSlot *s = &g_pathcache[idx];
++        if (path_begin && s->gen==g_pathcache_gen && s->hash &&
++            (s->hash!=pc_hash || !path_key_equal_ci(s->win,win))) rt_stall_count(STALL_PATH_REPLACE,1);
+         s->hash = pc_hash;
+         s->gen = g_pathcache_gen;
+         s->exists = exists;
+         snprintf(s->win, sizeof s->win, "%s", win);
+         snprintf(s->host, sizeof s->host, "%s", out);
++        }
+         pthread_mutex_unlock(&g_pathcache_mu);
+     }
+     if (path_begin) rt_stall_finish(STALL_FILE_PATH, path_begin, exists);
+@@ -956,7 +1016,7 @@
+     char tmp[1024];
+     snprintf(tmp, sizeof tmp, "%s", path);
+     for (char *q = tmp + 1; *q; q++)
+-        if (*q == '/') { *q = 0; mkdir(tmp, 0755); *q = '/'; }
++        if (*q == '/') { *q = 0; if (mkdir(tmp, 0755) == 0) dircache_forget(""); *q = '/'; }
+ }
+ 
+ SHIM(CreateFileA) {
+--- before/runtime/stall_trace.c
++++ runtime/stall_trace.c
+@@ -18,7 +18,8 @@
+     "draw_call", "shader_create", "shader_variant_mutex", "shader_variant",
+     "vk_shader_module", "vk_graphics_pipeline", "vk_compute_pipeline", "vk_queue_submit", "vk_fence_wait",
+     "file_archive_small", "file_archive_bulk", "file_demo_small", "file_demo_bulk",
+-    "file_other_small", "file_other_bulk", "file_path"};
++    "file_other_small", "file_other_bulk", "file_path", "va_alloc", "model_normal",
++    "model_vertex", "path_hit", "path_miss", "path_replace", "dir_lookup", "parent_hit", "va_fail"};
+ static struct { atomic_uint_fast64_t calls, ns, maximum, value; } totals[STALL_KINDS];
+ struct Event { uint64_t end, frame, duration, value; uint32_t tid, kind; };
+ static struct Event events[2048];
+@@ -28,17 +29,36 @@
+ static atomic_int stopping;
+ static pthread_t writer;
+ static FILE *output;
++struct WorkTotal { uint64_t calls, ns, value; };
++static __thread struct WorkTotal thread_work[STALL_KINDS];
++struct WorkFrame { uint64_t end, frame; uint32_t tid; struct WorkTotal work[STALL_KINDS]; };
++static struct WorkFrame work_frames[128];
++static unsigned work_count;
++static atomic_uint_fast64_t work_dropped;
++static FILE *frame_output;
+ static uint64_t threshold = 2000000;
++
++static int work_kind(enum StallKind kind) {
++    return kind == STALL_HEAP_ALLOC || kind >= STALL_FILE_ARCHIVE_SMALL;
++}
++
++static void work_add(enum StallKind kind, uint64_t duration, uint64_t value) {
++    if (work_kind(kind)) {
++        struct WorkTotal *w = &thread_work[kind];
++        ++w->calls; w->ns += duration; w->value += value;
++    }
++}
+ 
+ static void record(enum StallKind kind, uint64_t begin, uint64_t end, uint64_t value, int force) {
+     if ((unsigned)kind >= STALL_KINDS || end < begin) return;
+     uint64_t duration = end - begin;
++    work_add(kind, duration, value);
+     atomic_fetch_add_explicit(&totals[kind].calls, 1, memory_order_relaxed);
+     atomic_fetch_add_explicit(&totals[kind].ns, duration, memory_order_relaxed);
+     // Pointer identities are event values, not quantities to aggregate.
+     if (kind == STALL_VERTEX_CREATE || kind == STALL_VERTEX_UPLOAD ||
+         kind == STALL_SHADOW_ALLOC || kind == STALL_SHADOW_METADATA || kind == STALL_HEAP_ALLOC ||
+-        (kind >= STALL_FILE_ARCHIVE_SMALL && kind <= STALL_FILE_OTHER_BULK))
++        (kind >= STALL_FILE_ARCHIVE_SMALL && kind < STALL_KINDS))
+         atomic_fetch_add_explicit(&totals[kind].value, value, memory_order_relaxed);
+     uint64_t maximum = atomic_load_explicit(&totals[kind].maximum, memory_order_relaxed);
+     while (maximum < duration && !atomic_compare_exchange_weak_explicit(
+@@ -56,8 +76,27 @@
+ void rt_stall_finish(enum StallKind kind, uint64_t begin, uint64_t value) {
+     if (rt_stall_enabled) record(kind, begin, rt_stall_begin(), value, 0);
+ }
++void rt_stall_count(enum StallKind kind, uint64_t value) {
++    if (!rt_stall_enabled || (unsigned)kind >= STALL_KINDS) return;
++    atomic_fetch_add_explicit(&totals[kind].calls, 1, memory_order_relaxed);
++    atomic_fetch_add_explicit(&totals[kind].value, value, memory_order_relaxed);
++    work_add(kind, 0, value);
++}
+ void rt_stall_frame_span(uint64_t begin, uint64_t end, uint64_t present_ns) {
+-    if (rt_stall_enabled && begin) record(STALL_FRAME_INTERVAL, begin, end, present_ns, 1);
++    if (!rt_stall_enabled || !begin) return;
++    record(STALL_FRAME_INTERVAL, begin, end, present_ns, 1);
++    /* Only the presenting thread's work is attached to its interval. Worker
++     * counters never masquerade as time blocking this thread. Nested kinds
++     * (model_vertex/model_normal) must not be summed as independent time. */
++    if (!atomic_flag_test_and_set_explicit(&event_lock, memory_order_acquire)) {
++        if (work_count < 128) {
++            struct WorkFrame *f = &work_frames[work_count++];
++            f->end = end; f->frame = atomic_load(&frame); f->tid = (uint32_t)syscall(SYS_gettid);
++            memcpy(f->work, thread_work, sizeof thread_work);
++        } else atomic_fetch_add(&work_dropped, 1);
++        atomic_flag_clear_explicit(&event_lock, memory_order_release);
++    } else atomic_fetch_add(&work_dropped, 1);
++    memset(thread_work, 0, sizeof thread_work);
+ }
+ void rt_stall_vulkan(int kind, uint64_t begin, uint64_t end, uint64_t value) {
+     static const enum StallKind kinds[] = {STALL_VK_SHADER, STALL_VK_GRAPHICS_PIPELINE,
+@@ -71,11 +110,13 @@
+ static void *trace_writer(void *unused) {
+     (void)unused;
+     struct Event local[2048];
++    struct WorkFrame work_local[128];
+     unsigned tick = 0;
+     for (;;) {
+-        unsigned n = 0;
++        unsigned n = 0, wn = 0;
+         if (!atomic_flag_test_and_set_explicit(&event_lock, memory_order_acquire)) {
+             n = count; memcpy(local, events, n * sizeof(*events)); count = 0;
++            wn = work_count; memcpy(work_local, work_frames, wn * sizeof(*work_frames)); work_count = 0;
+             atomic_flag_clear_explicit(&event_lock, memory_order_release);
+         }
+         for (unsigned i = 0; i < n; ++i) {
+@@ -85,8 +126,19 @@
+                 (unsigned long long)e->duration, (unsigned long long)e->value,
+                 (unsigned long long)atomic_load(&dropped));
+         }
++        if (frame_output) for (unsigned i=0;i<wn;++i) {
++            struct WorkFrame *f=&work_local[i];
++            for (unsigned k=0;k<STALL_KINDS;++k) if (f->work[k].calls) {
++                struct WorkTotal *w=&f->work[k];
++                fprintf(frame_output,"%llu,%llu,%u,%s,%llu,%llu,%llu,%llu\n",
++                    (unsigned long long)f->end,(unsigned long long)f->frame,f->tid,names[k],
++                    (unsigned long long)w->calls,(unsigned long long)w->ns,
++                    (unsigned long long)w->value,(unsigned long long)atomic_load(&work_dropped));
++            }
++        }
+         if ((tick++ % 10) == 0 || atomic_load(&stopping)) {
+             fflush(output);
++            if (frame_output) fflush(frame_output);
+             char path[1200], temp[1200];
+             snprintf(path, sizeof(path), "%s/stall_totals.csv", g_save_dir);
+             snprintf(temp, sizeof(temp), "%s/stall_totals.tmp", g_save_dir);
+@@ -108,7 +160,10 @@
+     return NULL;
+ }
+ 
+-static void trace_close(void) { atomic_store(&stopping, 1); pthread_join(writer, NULL); fclose(output); }
++static void trace_close(void) {
++    atomic_store(&stopping, 1); pthread_join(writer, NULL); fclose(output);
++    if (frame_output) fclose(frame_output);
++}
+ 
+ void rt_stall_configure(void) {
+ #ifdef __ANDROID__
+@@ -135,7 +190,12 @@
+     output = fopen(path, "w");
+     if (!output) { rt_stall_enabled = 0; return; }
+     fputs("end_ns,frame,tid,kind,duration_ns,value,dropped\n", output); fflush(output);
+-    if (pthread_create(&writer, NULL, trace_writer, NULL)) { fclose(output); rt_stall_enabled = 0; return; }
++    snprintf(path, sizeof(path), "%s/stall_frame_totals.csv", g_save_dir);
++    frame_output=fopen(path,"w");
++    if (frame_output) fputs("end_ns,frame,tid,kind,calls,total_ns,value,dropped_frames\n",frame_output);
++    if (pthread_create(&writer, NULL, trace_writer, NULL)) {
++        fclose(output); if (frame_output) fclose(frame_output); rt_stall_enabled = 0; return;
++    }
+     atexit(trace_close);
+ #endif
+ }
+--- before/runtime/stall_trace.h
++++ runtime/stall_trace.h
+@@ -15,7 +15,10 @@
+     STALL_VK_SUBMIT, STALL_VK_FENCE,
+     STALL_FILE_ARCHIVE_SMALL, STALL_FILE_ARCHIVE_BULK,
+     STALL_FILE_DEMO_SMALL, STALL_FILE_DEMO_BULK,
+-    STALL_FILE_OTHER_SMALL, STALL_FILE_OTHER_BULK, STALL_FILE_PATH, STALL_KINDS
++    STALL_FILE_OTHER_SMALL, STALL_FILE_OTHER_BULK, STALL_FILE_PATH,
++    STALL_VA_ALLOC, STALL_MODEL_NORMAL, STALL_MODEL_VERTEX,
++    STALL_PATH_HIT, STALL_PATH_MISS, STALL_PATH_REPLACE, STALL_DIR_LOOKUP, STALL_PARENT_HIT,
++    STALL_VA_FAIL, STALL_KINDS
+ };
+ extern int rt_stall_enabled, rt_vertex_ranges_enabled, rt_shadow_reuse_enabled;
+ void rt_stall_configure(void);
+@@ -23,6 +26,8 @@
+ void rt_stall_frame_span(uint64_t begin, uint64_t end, uint64_t present_ns);
+ void rt_stall_vulkan(int kind, uint64_t begin, uint64_t end, uint64_t value);
+ void rt_stall_finish(enum StallKind kind, uint64_t begin, uint64_t value);
++/* Diagnostic counts without a clock read or per-call event. */
++void rt_stall_count(enum StallKind kind, uint64_t value);
+ static inline uint64_t rt_stall_begin(void) {
+     if (!rt_stall_enabled) return 0;
+     struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts);
+--- before/tools/tests/path_key_cache_test.py
++++ tools/tests/path_key_cache_test.py
+@@ -12,14 +12,22 @@
+ #include <pthread.h>
+ #include <assert.h>
+ static unsigned backing_calls;
++static int trigger_epoch_change;
++static void change_epoch(void);
+ static char g_game_dir[1024]="/mock/game",g_save_dir[1024]="/mock/save";
+ static const char *k_win_game_prefix="\\left4dead2\\",*k_win_user_prefix="\\users\\player\\";
+ static uint64_t rt_stall_begin(void){return 0;}
+ #define STALL_FILE_PATH 0
++#define STALL_PATH_HIT 1
++#define STALL_PATH_MISS 2
++#define STALL_PATH_REPLACE 3
++static void rt_stall_count(int k,uint64_t v){(void)k;(void)v;}
+ static void rt_stall_finish(int k,uint64_t begin,uint64_t value){(void)k;(void)begin;(void)value;}
+-static int resolve_ci(char *path){backing_calls++;return strstr(path,"missing")==NULL;}
++static int resolve_ci(char *path){backing_calls++;if(trigger_epoch_change){trigger_epoch_change=0;change_epoch();}return strstr(path,"missing")==NULL;}
++static int resolve_asset_ci(char *path,int immutable){(void)immutable;return resolve_ci(path);}
+ '''
+-main=r'''int main(void){
++main=r'''static void change_epoch(void){++g_pathcache_gen;}
++int main(void){
+  const char *paths[]={"C:\\Left4Dead2\\Materials\\Wall.vmt","c:/left4dead2/materials/wall.vmt","C:\\LEFT4DEAD2/materials\\WALL.vmt"};
+  char out[1024],first[1024];
+  for(unsigned i=0;i<3;++i){assert(fnv1a_ci(paths[0])==fnv1a_ci(paths[i]));assert(rt_host_path(paths[i],out,sizeof(out)));if(!i)strcpy(first,out);else {if(backing_calls!=1){printf("Baseline alias cache misses reproduced: %u lookups instead of1\n",backing_calls);return 42;}assert(!strcmp(first,out));}}
+@@ -28,6 +36,8 @@
+  unsigned n=backing_calls;assert(!rt_host_path("C:\\Left4Dead2\\missing.vmt",out,sizeof(out)));unsigned miss=backing_calls;
+  assert(miss>n);assert(!rt_host_path("c:/left4dead2/MISSING.vmt",out,sizeof(out)));assert(backing_calls==miss);
+  n=backing_calls;assert(rt_host_path("C:\\Left4Dead2\\cfg\\test.cfg",out,sizeof(out)));assert(rt_host_path("c:/left4dead2/CFG/test.cfg",out,sizeof(out)));assert(backing_calls==n+2);
++ trigger_epoch_change=1;n=backing_calls;assert(rt_host_path("C:\\Left4Dead2\\race.vmt",out,sizeof(out)));unsigned after_race=backing_calls;assert(after_race>n);assert(rt_host_path("C:\\Left4Dead2\\race.vmt",out,sizeof(out)));assert(backing_calls>after_race);
++ trigger_epoch_change=1;n=backing_calls;assert(!rt_host_path("C:\\Left4Dead2\\missing_race.vmt",out,sizeof(out)));after_race=backing_calls;assert(after_race>n);assert(!rt_host_path("C:\\Left4Dead2\\missing_race.vmt",out,sizeof(out)));assert(backing_calls>after_race);
+  puts("Actual path cache: slash/case aliases, original fallback behavior, generation invalidation, negative cache and mutable bypass passed");return 0;}
+ '''
+ # The raw Python string above deliberately carries C backslash escapes.
+--- before/tools/tests/stall_trace_test.c
++++ tools/tests/stall_trace_test.c
+@@ -10,6 +10,7 @@
+         uint64_t now = rt_stall_begin();
+         assert(now);
+         rt_stall_finish(STALL_SHADOW_METADATA, now - 1000000, 1);
++        record(STALL_FILE_OTHER_SMALL,now,now,5,0);
+         rt_stall_frame();
+     }
+     return NULL;
+@@ -24,6 +25,8 @@
+     snprintf(path, sizeof(path), "%s/events.csv", g_save_dir);
+     output = fopen(path, "w");
+     assert(output);
++    snprintf(path,sizeof path,"%s/frame_totals.csv",g_save_dir);
++    frame_output=fopen(path,"w"); assert(frame_output);
+     threshold = 100000;
+     rt_stall_enabled = 1;
+     assert(pthread_create(&writer, NULL, trace_writer, NULL) == 0);
+@@ -31,16 +34,18 @@
+     for (unsigned i = 0; i < 4; ++i)
+         assert(pthread_create(&producers[i], NULL, produce, NULL) == 0);
+     for (unsigned i = 0; i < 4; ++i) assert(pthread_join(producers[i], NULL) == 0);
++    record(STALL_FILE_ARCHIVE_SMALL, 100000, 150000, 4096, 0);
++    rt_stall_count(STALL_PATH_HIT,1);
+     rt_stall_frame_span(100000, 200000, 100); /* retained below the event threshold */
+     rt_stall_vulkan(L4D2_VK_GRAPHICS_PIPELINE, 100000, 2100000, 2);
+     rt_stall_vulkan(999, 100000, 2100000, 2); /* invalid external kind ignored */
+-    record(STALL_FILE_ARCHIVE_SMALL, 100000, 150000, 4096, 0);
+     trace_close();
+     assert(atomic_load(&totals[STALL_SHADOW_METADATA].calls) == 40000);
+     assert(atomic_load(&totals[STALL_SHADOW_METADATA].value) == 40000);
+     assert(atomic_load(&frame) == 40000);
+     assert(atomic_load(&totals[STALL_FILE_ARCHIVE_SMALL].calls) == 1);
+     assert(atomic_load(&totals[STALL_FILE_ARCHIVE_SMALL].value) == 4096);
++    snprintf(path,sizeof path,"%s/events.csv",g_save_dir);
+     FILE *events_file = fopen(path, "r");
+     assert(events_file);
+     unsigned recorded = 0;
+@@ -58,5 +63,13 @@
+         found |= strstr(line, "shadow_metadata_alloc,40000,") != NULL;
+     fclose(totals_file);
+     assert(found);
++    snprintf(path,sizeof path,"%s/frame_totals.csv",g_save_dir);
++    FILE *summary=fopen(path,"r");assert(summary);int io=0,hit=0;
++    while(fgets(line,sizeof line,summary)) {
++        io |= strstr(line,",file_archive_small,1,50000,4096,")!=NULL;
++        hit |= strstr(line,",path_hit,1,0,1,")!=NULL;
++        assert(!strstr(line,",file_other_small,"));
++    }
++    fclose(summary);assert(io && hit);
+     printf("Stall trace: 40000 concurrent events plus frame/pipeline records accounted for (%u written); totals and shutdown passed\n", recorded);
+ }

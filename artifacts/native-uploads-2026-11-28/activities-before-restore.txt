@@ -1,0 +1,772 @@
+ACTIVITY MANAGER ACTIVITIES (dumpsys activity activities)
+Display #0 (activities from top to bottom):
+  * Task{d75e747 #12796 type=standard A=10368:com.facebook.katana} U=0 displayId=0 mode=fullscreen sz=1 U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1 isAlwaysOnTop=false}
+    fullscreenRequestAllowMode=NONE
+    mShowSpaceRatio=-1.0
+    mLastNonFullscreenBounds=Rect(279, 692 - 802, 1772)
+    isSleeping=false
+    topResumedActivity=ActivityRecord{92370352 u0 com.facebook.katana/.LoginActivity t12796 d0}
+    * Hist  #0: ActivityRecord{92370352 u0 com.facebook.katana/.LoginActivity t12796 d0}
+      packageName=com.facebook.katana processName=com.facebook.katana
+      launchedFromUid=10097 launchedFromPackage=com.bbk.launcher2 launchedFromFeature=null userId=0
+      app=ProcessRecord{23b0944 30868:com.facebook.katana/u0a368}
+      Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x30200000 xflg=0x4 cmp=com.facebook.katana/.LoginActivity bnds=[726,1606][942,1864] }
+      rootOfTask=true task=Task{d75e747 #12796 type=standard A=10368:com.facebook.katana} U=0 displayId=0 mode=fullscreen sz=1}
+      taskAffinity=10368:com.facebook.katana
+      mActivityComponent=com.facebook.katana/.activity.FbMainTabActivity
+      baseDir=/data/app/~~WkXCgy3lEGSxQlc62u5xEA==/com.facebook.katana-QbKZG3olk_bX4ReIwAB7yA==/base.apk
+      dataDir=/data/user/0/com.facebook.katana
+      stateNotNeeded=false componentSpecified=true mActivityType=standard
+      compat={450dpi} theme=0x7f20064c
+      mLastReportedConfigurations:
+        mGlobalConfig={0.9 515mcc66mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.30729 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+        mOverrideConfig={0.9 515mcc66mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.3 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+      mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 1080, 2400), taskFragmentBounds=Rect(0, 0 - 1080, 2400), scaleInVivoMultiTask=1.0, ponitInVivoMultiTask=Point(0, 0)}
+      CurrentConfiguration={0.9 515mcc66mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.3 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+      RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?round ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=standard mAlwaysOnTop=undefined mRotation=undefined isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 ?spacesystem typefaceChanged=0.0 eaMode=0}
+      taskDescription: label="Facebook" icon=null iconResource=/0 iconFilename=/data/system_ce/0/recent_images/12796_activity_icon_1795868804176.png primaryColor=ff6c759b
+        backgroundColor=fffafafa statusBarColor=0 navigationBarColor=808080
+       backgroundColorFloating=ffffffff
+      launchFailed=false launchCount=1 lastLaunchTime=-44s141ms
+      launchCookie=android.os.BinderProxy@a2d69e9
+      mHaveState=false mIcicle=null
+      state=RESUMED delayedResume=false finishing=false
+      keysPaused=false inHistory=true idle=true
+      occludesParent=true mNoDisplay=false immersive=false launchMode=1
+      mActivityType=standard
+      windows=[Window{1e45cfd u0 com.facebook.katana/com.facebook.katana.LoginActivity type=1}]
+      windowType=2
+      fixedRotationConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw384dp w384dp h853dp ?density nrml long ?round compactNeeded ?ldr ?wideColorGamut port ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 ?spacesystem typefaceChanged=0.0 eaMode=0}
+      mOccludesParent=true
+      overrideOrientation=SCREEN_ORIENTATION_PORTRAIT
+      requestedOrientation=SCREEN_ORIENTATION_PORTRAIT
+      mVisibleRequested=true mVisible=true mClientVisible=true reportedDrawn=true reportedVisible=true
+      mNumInterestingWindows=2 mNumDrawnWindows=2 allDrawn=true)
+      startingData=null firstWindowDrawn=true
+      nowVisible=true lastVisibleTime=-43s860ms
+      resizeMode=RESIZE_MODE_RESIZEABLE
+      mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+      supportsPictureInPicture=true supportsEnterPipOnTaskSwitch=false autoEnteringPip=false mPauseSchedulePendingForPip=false
+      supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+      configChanges=0x4dfb
+      neverSandboxDisplayApis=false
+      alwaysSandboxDisplayApis=false
+      isTransparentPolicyRunning=false
+      areBoundsLetterboxed=false
+      isLetterboxRunning=false
+      forceInFoldRatioForMultiTask=false
+      mAspectRatioBounds=Rect(0, 0 - 0, 0)
+      mTaskOverlay=false isAlwaysOnTop:false
+      pictureInPictureArgs=PictureInPictureParams( aspectRatio=null expandedAspectRatio=null sourceRectHint=null hasSetActions=false hasSetCloseAction=false isAutoPipEnabled=false isSeamlessResizeEnabled=false title=null subtitle=null isLaunchIntoPip=false)
+      floatingWindowArgs=null,Bounds=Rect(0, 0 - 1080, 2400)
+      mOccludeNotAllowedWhenLastModeChanged=false
+      SupportGlobalThemeMode=-1
+
+  * Task{b5ae15c #1 type=home} U=0 displayId=0 mode=fullscreen sz=1 U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1 isAlwaysOnTop=false}
+    fullscreenRequestAllowMode=NONE
+    mShowSpaceRatio=-1.0
+    * Task{fa79f4a #13 type=undefined I=com.bbk.launcher2/.Launcher} U=0 rootTaskId=1 displayId=0 mode=fullscreen sz=1 U=0 rootTaskId=1 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1 isAlwaysOnTop=false}
+      fullscreenRequestAllowMode=NONE
+      mLastPausedActivity: ActivityRecord{141314900 u0 com.bbk.launcher2/.Launcher t13 d0}
+      mShowSpaceRatio=-1.0
+      mLastNonFullscreenBounds=Rect(1058, 194 - 1343, 950)
+      isSleeping=false
+      * Hist  #0: ActivityRecord{141314900 u0 com.bbk.launcher2/.Launcher t13 d0}
+        packageName=com.bbk.launcher2 processName=com.bbk.launcher2
+        launchedFromUid=0 launchedFromPackage=null launchedFromFeature=null userId=0
+        app=ProcessRecord{31e5400 17152:com.bbk.launcher2/u0a97}
+        Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10200100 cmp=com.bbk.launcher2/.Launcher (has extras) }
+        rootOfTask=true task=Task{fa79f4a #13 type=undefined I=com.bbk.launcher2/.Launcher} U=0 rootTaskId=1 displayId=0 mode=fullscreen sz=1}
+        taskAffinity=null
+        mActivityComponent=com.bbk.launcher2/.Launcher
+        baseDir=/data/app/~~UZbICa3hpBWqfz3hrxX04g==/com.bbk.launcher2-ce3ZQsB6HWzXd1mwGus3bw==/base.apk
+        dataDir=/data/user_de/0/com.bbk.launcher2
+        stateNotNeeded=true componentSpecified=true mActivityType=home
+        compat={450dpi} theme=0x7f13021d
+        mLastReportedConfigurations:
+          mGlobalConfig={0.9 515mcc66mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.21031 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+          mOverrideConfig={0.9 515mcc66mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.369 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+        mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 1080, 2400), taskFragmentBounds=Rect(0, 0 - 1080, 2400), scaleInVivoMultiTask=1.0, ponitInVivoMultiTask=Point(0, 0)}
+        CurrentConfiguration={0.9 515mcc66mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.548 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+        RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?round ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=home mAlwaysOnTop=undefined mRotation=undefined isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 ?spacesystem typefaceChanged=0.0 eaMode=0}
+        taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=ff222222
+          backgroundColor=ff000000 statusBarColor=0 navigationBarColor=1000000
+         backgroundColorFloating=ff000000
+        launchFailed=false launchCount=0 lastLaunchTime=-23h0m5s55ms
+        mHaveState=true mIcicle=Bundle[mParcelledData.dataSize=48304]
+        state=STOPPED delayedResume=false finishing=false
+        keysPaused=false inHistory=true idle=true
+        occludesParent=true mNoDisplay=false immersive=false launchMode=2
+        mActivityType=home
+        windows=[Window{1e94fe1 u0 com.bbk.launcher2/com.bbk.launcher2.Launcher type=1}, Window{com.vivo.hiboard:768e81c u0 HiBoard type=2}, Window{com.vivo.globalsearch:cde310a u0 com.vivo.globalsearch.searchwindow type=2}]
+        windowType=2
+        fixedRotationConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw384dp w384dp h853dp ?density nrml long ?round compactNeeded ?ldr ?wideColorGamut port ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 ?spacesystem typefaceChanged=0.0 eaMode=0}
+        mOccludesParent=true
+        overrideOrientation=SCREEN_ORIENTATION_PORTRAIT
+        requestedOrientation=SCREEN_ORIENTATION_PORTRAIT
+        mVisibleRequested=false mVisible=false mClientVisible=false reportedDrawn=false reportedVisible=false
+        mAppStopped=true
+        mNumInterestingWindows=3 mNumDrawnWindows=3 allDrawn=false)
+        nowVisible=false lastVisibleTime=-46s4ms
+        connections={}
+        resizeMode=RESIZE_MODE_RESIZEABLE
+        mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+        supportsSizeChanges=SIZE_CHANGES_SUPPORTED_METADATA
+        configChanges=0x6ffb
+        neverSandboxDisplayApis=false
+        alwaysSandboxDisplayApis=false
+        isTransparentPolicyRunning=false
+        areBoundsLetterboxed=false
+        isLetterboxRunning=false
+        mRecreateConfigMask=0
+        forceInFoldRatioForMultiTask=false
+        mAspectRatioBounds=Rect(0, 0 - 0, 0)
+        mTaskOverlay=false isAlwaysOnTop:false
+        pictureInPictureArgs=PictureInPictureParams( aspectRatio=null expandedAspectRatio=null sourceRectHint=null hasSetActions=false hasSetCloseAction=false isAutoPipEnabled=false isSeamlessResizeEnabled=false title=null subtitle=null isLaunchIntoPip=false)
+        floatingWindowArgs=null,Bounds=Rect(0, 0 - 1080, 2400)
+        mOccludeNotAllowedWhenLastModeChanged=false
+        SupportGlobalThemeMode=-1
+
+  * Task{8797f34 #12793 type=standard A=10373:com.facebook.orca} U=0 displayId=0 mode=fullscreen sz=1 U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1 isAlwaysOnTop=false}
+    fullscreenRequestAllowMode=NONE
+    mLastPausedActivity: ActivityRecord{26796398 u0 com.facebook.orca/.auth.StartScreenActivity t12793 d0}
+    mShowSpaceRatio=-1.0
+    mLastNonFullscreenBounds=Rect(279, 692 - 802, 1772)
+    isSleeping=false
+    * Hist  #0: ActivityRecord{26796398 u0 com.facebook.orca/.auth.StartScreenActivity t12793 d0}
+      packageName=com.facebook.orca processName=com.facebook.orca
+      launchedFromUid=10097 launchedFromPackage=com.bbk.launcher2 launchedFromFeature=null userId=0
+      app=ProcessRecord{b34b2ed 27046:com.facebook.orca/u0a373}
+      Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x30200000 xflg=0x4 cmp=com.facebook.orca/.auth.StartScreenActivity bnds=[138,706][354,964] }
+      rootOfTask=true task=Task{8797f34 #12793 type=standard A=10373:com.facebook.orca} U=0 displayId=0 mode=fullscreen sz=1}
+      taskAffinity=10373:com.facebook.orca
+      mActivityComponent=com.facebook.orca/com.facebook.messenger.neue.MainActivity
+      baseDir=/data/app/~~Snn5gL0UoM5893ddn9BHRw==/com.facebook.orca-A94qFajuPrvlTojFCV7FeQ==/base.apk
+      dataDir=/data/user/0/com.facebook.orca
+      stateNotNeeded=false componentSpecified=true mActivityType=standard
+      compat={450dpi} theme=0x7f21044c
+      mLastReportedConfigurations:
+        mGlobalConfig={0.9 515mcc66mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.30726 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+        mOverrideConfig={0.9 515mcc66mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.3 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+      mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 1080, 2400), taskFragmentBounds=Rect(0, 0 - 1080, 2400), scaleInVivoMultiTask=1.0, ponitInVivoMultiTask=Point(0, 0)}
+      CurrentConfiguration={0.9 515mcc66mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.4 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+      RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?round ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=standard mAlwaysOnTop=undefined mRotation=undefined isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 ?spacesystem typefaceChanged=0.0 eaMode=0}
+      taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=ff429aff
+        backgroundColor=ff121212 statusBarColor=ff006acc navigationBarColor=808080
+       backgroundColorFloating=ff424242
+      launchFailed=false launchCount=0 lastLaunchTime=-4m16s559ms
+      launchCookie=android.os.BinderProxy@c76a900
+      mHaveState=true mIcicle=Bundle[mParcelledData.dataSize=38904]
+      state=STOPPED delayedResume=false finishing=false
+      keysPaused=false inHistory=true idle=true
+      occludesParent=true mNoDisplay=false immersive=false launchMode=1
+      mActivityType=standard
+      windows=[Window{aa9017a u0 com.facebook.orca/com.facebook.orca.auth.StartScreenActivity type=1}]
+      windowType=2
+      mOccludesParent=true
+      overrideOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+      requestedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+      mVisibleRequested=false mVisible=false mClientVisible=false reportedDrawn=false reportedVisible=false
+      mAppStopped=true
+      mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=false)
+      nowVisible=false lastVisibleTime=-1m5s676ms
+      resizeMode=RESIZE_MODE_RESIZEABLE
+      mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+      supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+      configChanges=0x44fb
+      neverSandboxDisplayApis=false
+      alwaysSandboxDisplayApis=false
+      isTransparentPolicyRunning=false
+      areBoundsLetterboxed=false
+      isLetterboxRunning=false
+      forceInFoldRatioForMultiTask=false
+      mAspectRatioBounds=Rect(0, 0 - 0, 0)
+      mTaskOverlay=false isAlwaysOnTop:false
+      pictureInPictureArgs=PictureInPictureParams( aspectRatio=null expandedAspectRatio=null sourceRectHint=null hasSetActions=false hasSetCloseAction=false isAutoPipEnabled=false isSeamlessResizeEnabled=false title=null subtitle=null isLaunchIntoPip=false)
+      floatingWindowArgs=null,Bounds=Rect(0, 0 - 1080, 2400)
+      mOccludeNotAllowedWhenLastModeChanged=false
+      SupportGlobalThemeMode=-1
+
+  * Task{d444164 #12794 type=standard A=10389:org.microg.gms.settings} U=0 displayId=0 mode=fullscreen sz=1 U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1 isAlwaysOnTop=false}
+    fullscreenRequestAllowMode=NONE
+    mLastPausedActivity: ActivityRecord{61282905 u0 app.revanced.android.gms/org.microg.gms.ui.SettingsActivityLauncher t12794 d0}
+    mShowSpaceRatio=-1.0
+    mLastNonFullscreenBounds=Rect(279, 692 - 802, 1772)
+    isSleeping=false
+    * Hist  #0: ActivityRecord{61282905 u0 app.revanced.android.gms/org.microg.gms.ui.SettingsActivityLauncher t12794 d0}
+      packageName=app.revanced.android.gms processName=app.revanced.android.gms:ui
+      launchedFromUid=10097 launchedFromPackage=com.bbk.launcher2 launchedFromFeature=null userId=0
+      app=ProcessRecord{28e9706 28338:app.revanced.android.gms:ui/u0a389}
+      Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x30200000 xflg=0x4 cmp=app.revanced.android.gms/org.microg.gms.ui.SettingsActivityLauncher bnds=[432,706][648,964] }
+      rootOfTask=true task=Task{d444164 #12794 type=standard A=10389:org.microg.gms.settings} U=0 displayId=0 mode=fullscreen sz=1}
+      taskAffinity=10389:org.microg.gms.settings
+      mActivityComponent=app.revanced.android.gms/org.microg.gms.ui.MainSettingsActivity
+      baseDir=/data/app/~~6jMXghzacnMv4wGrcQhmbg==/app.revanced.android.gms-aUb1bZ9T_2H_hh26qTjUJA==/base.apk
+      dataDir=/data/user/0/app.revanced.android.gms
+      stateNotNeeded=false componentSpecified=true mActivityType=standard
+      compat={450dpi} theme=0x7f1402c5
+      mLastReportedConfigurations:
+        mGlobalConfig={0.9 515mcc66mnc [en_US] ldltr sw384dp w384dp h792dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 107 - 1080, 2346) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.30727 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+        mOverrideConfig={0.9 515mcc66mnc [en_US] ldltr sw384dp w384dp h792dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 107 - 1080, 2346) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.3 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+      mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 1080, 2400), taskFragmentBounds=Rect(0, 0 - 1080, 2400), scaleInVivoMultiTask=1.0, ponitInVivoMultiTask=Point(0, 0)}
+      CurrentConfiguration={0.9 515mcc66mnc [en_US] ldltr sw384dp w384dp h792dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 107 - 1080, 2346) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.3 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+      RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?round ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=standard mAlwaysOnTop=undefined mRotation=undefined isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 ?spacesystem typefaceChanged=0.0 eaMode=0}
+      ResolvedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir sw384dp w384dp h792dp ?density ?lsize ?long ?round ?ldr ?wideColorGamut port ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=Rect(0, 107 - 1080, 2346) mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=standard mAlwaysOnTop=undefined mRotation=undefined isEmbedding:false} s.3 ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 ?spacesystem typefaceChanged=0.0 eaMode=0}
+      taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=ffadc7ff
+        backgroundColor=ff111318 statusBarColor=0 navigationBarColor=0
+       backgroundColorFloating=ff424242
+      launchFailed=false launchCount=0 lastLaunchTime=-4m0s978ms
+      launchCookie=android.os.BinderProxy@c937cf
+      mHaveState=true mIcicle=Bundle[mParcelledData.dataSize=11020]
+      state=STOPPED delayedResume=false finishing=false
+      keysPaused=false inHistory=true idle=true
+      occludesParent=true mNoDisplay=false immersive=false launchMode=0
+      mActivityType=standard
+      windows=[Window{762d15a u0 app.revanced.android.gms/org.microg.gms.ui.SettingsActivityLauncher type=1}]
+      windowType=2
+      fixedRotationConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw384dp w384dp h853dp ?density nrml long ?round compactNeeded ?ldr ?wideColorGamut port ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 ?spacesystem typefaceChanged=0.0 eaMode=0}
+      mOccludesParent=true
+      overrideOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+      requestedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+      mVisibleRequested=false mVisible=false mClientVisible=false reportedDrawn=false reportedVisible=false
+      mAppStopped=true
+      mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=false)
+      nowVisible=false lastVisibleTime=-1m6s786ms
+      resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION
+      mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+      supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+      configChanges=0x407b
+      neverSandboxDisplayApis=false
+      alwaysSandboxDisplayApis=false
+      isTransparentPolicyRunning=false
+      areBoundsLetterboxed=false
+      isLetterboxRunning=false
+      forceInFoldRatioForMultiTask=false
+      mAspectRatioBounds=Rect(0, 0 - 0, 0)
+      mTaskOverlay=false isAlwaysOnTop:false
+      pictureInPictureArgs=PictureInPictureParams( aspectRatio=null expandedAspectRatio=null sourceRectHint=null hasSetActions=false hasSetCloseAction=false isAutoPipEnabled=false isSeamlessResizeEnabled=false title=null subtitle=null isLaunchIntoPip=false)
+      floatingWindowArgs=null,Bounds=Rect(0, 0 - 1080, 2400)
+      mOccludeNotAllowedWhenLastModeChanged=false
+      SupportGlobalThemeMode=-1
+
+  * Task{56e6b62 #12795 type=standard A=10339:app.morphe.android.youtube} U=0 displayId=0 mode=fullscreen sz=1 U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1 isAlwaysOnTop=false}
+    fullscreenRequestAllowMode=NONE
+    mLastPausedActivity: ActivityRecord{115764120 u0 app.morphe.android.youtube/.morphe_original_1 t12795 d0}
+    mShowSpaceRatio=-1.0
+    mLastNonFullscreenBounds=Rect(279, 692 - 802, 1772)
+    isSleeping=false
+    * Hist  #0: ActivityRecord{115764120 u0 app.morphe.android.youtube/.morphe_original_1 t12795 d0}
+      packageName=app.morphe.android.youtube processName=app.morphe.android.youtube
+      launchedFromUid=10097 launchedFromPackage=com.bbk.launcher2 launchedFromFeature=null userId=0
+      app=ProcessRecord{a371175 28433:app.morphe.android.youtube/u0a339}
+      Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x30200000 xflg=0x4 cmp=app.morphe.android.youtube/.morphe_original_1 bnds=[718,727][934,985] }
+      rootOfTask=true task=Task{56e6b62 #12795 type=standard A=10339:app.morphe.android.youtube} U=0 displayId=0 mode=fullscreen sz=1}
+      taskAffinity=10339:app.morphe.android.youtube
+      mActivityComponent=app.morphe.android.youtube/com.google.android.apps.youtube.app.watchwhile.MainActivity
+      baseDir=/data/app/~~_pD2C7R_LqQd5M90lSTPuQ==/app.morphe.android.youtube-WtyYp5hb9FHb7_26ZziStw==/base.apk
+      dataDir=/data/user/0/app.morphe.android.youtube
+      stateNotNeeded=false componentSpecified=true mActivityType=standard
+      compat={450dpi} theme=0x7f150904
+      mLastReportedConfigurations:
+        mGlobalConfig={0.9 515mcc66mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.30728 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+        mOverrideConfig={0.9 515mcc66mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.3 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+      mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 1080, 2400), taskFragmentBounds=Rect(0, 0 - 1080, 2400), scaleInVivoMultiTask=1.0, ponitInVivoMultiTask=Point(0, 0)}
+      CurrentConfiguration={0.9 515mcc66mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.3 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+      RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?round ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=standard mAlwaysOnTop=undefined mRotation=undefined isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 ?spacesystem typefaceChanged=0.0 eaMode=0}
+      taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=ffffffff
+        backgroundColor=ff303030 statusBarColor=ff000000 navigationBarColor=ff000000
+       backgroundColorFloating=ff424242
+      launchFailed=false launchCount=0 lastLaunchTime=-4m0s769ms
+      launchCookie=android.os.BinderProxy@78896c5
+      mHaveState=true mIcicle=Bundle[mParcelledData.dataSize=29236]
+      state=STOPPED delayedResume=false finishing=false
+      keysPaused=false inHistory=true idle=true
+      occludesParent=true mNoDisplay=false immersive=false launchMode=1
+      mActivityType=standard
+      windows=[Window{6199e6b u0 app.morphe.android.youtube/app.morphe.android.youtube.morphe_original_1 type=1}]
+      windowType=2
+      fixedRotationConfig={0.0 ?mcc0mnc ?localeList ?layoutDir sw384dp w384dp h853dp ?density nrml long ?round compactNeeded ?ldr ?wideColorGamut port ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 ?spacesystem typefaceChanged=0.0 eaMode=0}
+      mOccludesParent=true
+      overrideOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+      requestedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+      mVisibleRequested=false mVisible=false mClientVisible=false reportedDrawn=false reportedVisible=false
+      mAppStopped=true
+      mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=false)
+      nowVisible=false lastVisibleTime=-4m0s370ms
+      resizeMode=RESIZE_MODE_RESIZEABLE
+      mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+      supportsPictureInPicture=true supportsEnterPipOnTaskSwitch=false autoEnteringPip=false mPauseSchedulePendingForPip=false
+      supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+      configChanges=0x5ffb
+      neverSandboxDisplayApis=false
+      alwaysSandboxDisplayApis=false
+      isTransparentPolicyRunning=false
+      areBoundsLetterboxed=false
+      isLetterboxRunning=false
+      forceInFoldRatioForMultiTask=false
+      mAspectRatioBounds=Rect(0, 0 - 0, 0)
+      mTaskOverlay=false isAlwaysOnTop:false
+      pictureInPictureArgs=PictureInPictureParams( aspectRatio=16/9 expandedAspectRatio=null sourceRectHint=Rect(517, 2074 - 1057, 2377) hasSetActions=false hasSetCloseAction=false isAutoPipEnabled=false isSeamlessResizeEnabled=true title=null subtitle=null isLaunchIntoPip=false)
+      floatingWindowArgs=null,Bounds=Rect(0, 0 - 1080, 2400)
+      mOccludeNotAllowedWhenLastModeChanged=false
+      SupportGlobalThemeMode=-1
+
+  * Task{8d50889 #3 type=undefined I=com.vivo.multiwindow/root} U=0 displayId=0 mode=fullscreen sz=4 U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=4 isAlwaysOnTop=false}
+    fullscreenRequestAllowMode=NONE
+    mCreatedByOrganizer=true
+    mShowSpaceRatio=-1.0
+    * Task{e44908e #4 type=undefined I=com.vivo.multiwindow/stage} U=0 rootTaskId=3 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=3 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+      fullscreenRequestAllowMode=NONE
+      mCreatedByOrganizer=true
+      mShowSpaceRatio=-1.0
+      isSleeping=false
+    * Task{31100af #5 type=undefined I=com.vivo.multiwindow/stage} U=0 rootTaskId=3 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=3 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+      fullscreenRequestAllowMode=NONE
+      mCreatedByOrganizer=true
+      mShowSpaceRatio=-1.0
+      isSleeping=false
+    * Task{2ccccbc #6 type=undefined I=com.vivo.multiwindow/stage} U=0 rootTaskId=3 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=3 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+      fullscreenRequestAllowMode=NONE
+      mCreatedByOrganizer=true
+      mShowSpaceRatio=-1.0
+      isSleeping=false
+    * Task{cfca445 #7 type=undefined I=com.vivo.multiwindow/stage} U=0 rootTaskId=3 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=3 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+      fullscreenRequestAllowMode=NONE
+      mCreatedByOrganizer=true
+      mShowSpaceRatio=-1.0
+      isSleeping=false
+
+  * Task{11da37e #8 name=Bubbles type=undefined} U=0 displayId=0 mode=multi-window sz=1 U=0 visible=false visibleRequested=false mode=multi-window translucent=true sz=1 isAlwaysOnTop=false}
+    fullscreenRequestAllowMode=NONE
+    mCreatedByOrganizer=true
+    mDisablePip=true
+    mShowSpaceRatio=-1.0
+    * Task{e640e58 #0 name=Bubbles-visibility-barrier type=undefined} U=0 rootTaskId=8 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=8 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+      fullscreenRequestAllowMode=NONE
+      mCreatedByOrganizer=true
+      mShowSpaceRatio=-1.0
+      isSleeping=false
+
+  * Task{ab2bfb1 #9 name=SplitRoot type=undefined} U=0 displayId=0 mode=fullscreen sz=2 U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2 isAlwaysOnTop=false}
+    fullscreenRequestAllowMode=ENTER
+    mCreatedByOrganizer=true
+    mShowSpaceRatio=-1.0
+    * Task{b64c1d2 #11 name=side type=undefined} U=0 rootTaskId=9 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=9 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+      mBounds=Rect(0, 2400 - 1080, 3600)
+      fullscreenRequestAllowMode=ENTER
+      mCreatedByOrganizer=true
+      mDisallowOverrideBoundsForChildren=true
+      mShowSpaceRatio=-1.0
+      isSleeping=false
+    * Task{83cb6b3 #10 name=main type=undefined} U=0 rootTaskId=9 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=9 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+      fullscreenRequestAllowMode=ENTER
+      mCreatedByOrganizer=true
+      mDisallowOverrideBoundsForChildren=true
+      mShowSpaceRatio=-1.0
+      isSleeping=false
+
+  * Task{c85717d #12 type=undefined} U=0 displayId=0 mode=vivo-multi-task sz=0 U=0 visible=false visibleRequested=false mode=vivo-multi-task translucent=true sz=0 isAlwaysOnTop=false}
+    fullscreenRequestAllowMode=NONE
+    mCreatedByOrganizer=true
+    isMainAppInVivoMultiTask=false
+    positionIdInVivoMultiTask=-1
+    pointInVivoMultiTask=Point(0, 0)
+    scaleInVivoMultiTask=1.0
+    radiusInVivoMultiTask=0
+    mPointInfoInVivoMultiTask=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    isSourceTaskInMultiTask=false
+    isCandidateSourceTaskInMultiTask=false
+    sourceTaskInMultiTask=null
+    mTaskAspectRatio=-1.0
+    mShowSpaceRatio=-1.0
+    isSleeping=false
+
+  Resumed activities in task display areas (from top to bottom):
+    Resumed: ActivityRecord{92370352 u0 com.facebook.katana/.LoginActivity t12796 d0}
+
+  mVivoFreeformTasksAllDisplays(from bottom to top):
+  mVivoFreeformTasks on Display 0 :
+
+  mVivoFreeformCallbacks(from bottom to top):
+    callback: android.os.BinderProxy@1dc7c70 pkg:com.vivo.pem displayId:0
+    callback: android.os.BinderProxy@2ab1a47 pkg:com.vivo.daemonService displayId:0
+    callback: android.os.BinderProxy@2fdb164 pkg:com.bbk.launcher2 displayId:0
+    callback: android.os.BinderProxy@927c18e pkg:com.android.systemui displayId:0
+    callback: android.os.BinderProxy@9661dfd pkg:com.vivo.upslide displayId:0
+    callback: com.vivo.services.mediametrics.audio.windows.VivoAudioWindowsHelper$VivoAudioFreeformCallback@9eeb8a2 pkg:null displayId:0
+    callback: android.os.BinderProxy@ad7891c pkg:com.vivo.smartmultiwindow displayId:0
+    callback: android.os.BinderProxy@b88905d pkg:com.android.systemui displayId:0
+    callback: android.os.BinderProxy@d80d1f1 pkg:com.bbk.launcher2 displayId:0
+
+  ResumedActivity: ActivityRecord{92370352 u0 com.facebook.katana/.LoginActivity t12796 d0}
+  mTopApp: ProcessRecord{23b0944 30868:com.facebook.katana/u0a368} ,mTopActivityRecord:ActivityRecord{92370352 u0 com.facebook.katana/.LoginActivity t12796 d0}
+
+ActivityTaskSupervisor state:
+  topDisplayFocusedRootTask=Task{d75e747 #12796 type=standard A=10368:com.facebook.katana} U=0 displayId=0 mode=fullscreen sz=1}
+  Display: mDisplayId=0 (organized)
+    init=1260x2800 480dpi mMinSizeOfResizeableTaskDp=220 base=1080x2400 450dpi cur=1080x2400 app=1080x2400 rng=1080x1080-2400x2400
+    deferred=false mLayoutNeeded=false
+  mLastOrientationSource=WindowedMagnification:0:31@119998618
+  deepestLastOrientationSource=ActivityRecord{92370352 u0 com.facebook.katana/.LoginActivity t12796 d0}
+  overrideConfig={0.9 515mcc66mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.30634 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+  mHasSetIgnoreOrientationRequest=false ignoreOrientationRequest=false
+  mSleeping=false mAllSleepTokens=[]
+  mLayoutSeq=82318
+  mImeWindow=Window{com.akshaykadam.pixelboard:234ca35 u0 InputMethod type=2011}
+  mImeLayeringTarget=Window{1e45cfd u0 com.facebook.katana/com.facebook.katana.LoginActivity type=1}
+  mImeInputTarget=Window{1e45cfd u0 com.facebook.katana/com.facebook.katana.LoginActivity type=1}
+  mImeControlTarget=Window{1e45cfd u0 com.facebook.katana/com.facebook.katana.LoginActivity type=1}
+  ImeContainer
+    mNeedsLayer=false
+    mImeWindowToken=null
+  mImeParent=ActivityRecord{92370352 u0 com.facebook.katana/.LoginActivity t12796 d0}
+  mRemoteInsetsControlTarget=RemoteInsetsControlTarget{88f332f displayId=0 requestedVisibleTypes=1015 animatingTypes=0}
+  mCurrentFocus=Window{1e45cfd u0 com.facebook.katana/com.facebook.katana.LoginActivity type=1}
+  mFocusedApp=ActivityRecord{92370352 u0 com.facebook.katana/.LoginActivity t12796 d0}
+  mFixedRotationLaunchingApp=null
+
+  mHoldScreenWindow=null
+  mObscuringWindow=Window{1e45cfd u0 com.facebook.katana/com.facebook.katana.LoginActivity type=1}
+  mLastWakeLockHoldingWindow=null
+  mLastWakeLockObscuringWindow=Window{1e45cfd u0 com.facebook.katana/com.facebook.katana.LoginActivity type=1}
+
+  mIsHardwareRendererOutputDisabled=false
+  mAreClientRenderingLimitationsEnabled=false
+
+  displayId=0
+  mWallpaperTarget=null
+  mLastWallpaperZoomOut=0.0
+  token WallpaperWindowToken{bdb9755 showWhenLocked=true}:
+    mWallpaperX=NA
+    mWallpaperY=NA
+    mWallpaperXStep=NA
+    mWallpaperYStep=NA
+    mWallpaperDisplayOffsetX=NA
+    mWallpaperDisplayOffsetY=NA
+
+  mSystemGestureExclusion=SkRegion()
+
+  Display areas in top down Z order:
+    * Leaf:36:36
+    * OneHanded:34:35
+      * Leaf:34:35
+    * Leaf:33:33
+    * OneHanded:32:32
+      * Leaf:32:32
+    * WindowedMagnification:0:31 (organized)
+      * OneHanded:26:31
+        * Leaf:26:31
+      * Leaf:24:25
+      * OneHanded:0:23
+        * Leaf:23:23
+        * AppZoomOut:20:22 (organized)
+          * Leaf:20:22
+        * Leaf:17:19
+        * AppZoomOut:16:16 (organized)
+          * Leaf:16:16
+        * Leaf:15:15
+        * AppZoomOut:2:14 (organized)
+          * ImePlaceholder:13:14
+            * ImeContainer
+          * Leaf:3:12
+          * DefaultTaskDisplayArea (organized)
+        * Leaf:1:1
+        * AppZoomOut:0:0 (organized)
+          * Leaf:0:0
+
+  Task display areas in top down Z order:
+    TaskDisplayArea DefaultTaskDisplayArea
+      overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?round ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 ?spacesystem typefaceChanged=0.0 eaMode=0}
+      mPreferredTopFocusableRootTask=Task{d75e747 #12796 type=standard A=10368:com.facebook.katana} U=0 displayId=0 mode=fullscreen sz=1}
+      mLastFocusedRootTask=Task{d75e747 #12796 type=standard A=10368:com.facebook.katana} U=0 displayId=0 mode=fullscreen sz=1}
+      Application tokens in top down Z order:
+      * Task{d75e747 #12796 type=standard A=10368:com.facebook.katana} U=0 displayId=0 mode=fullscreen sz=1 U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1 isAlwaysOnTop=false}
+        bounds=[0,0][1080,2400]
+        * ActivityRecord{92370352 u0 com.facebook.katana/.LoginActivity t12796 d0}
+      * Task{b5ae15c #1 type=home} U=0 displayId=0 mode=fullscreen sz=1 U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1 isAlwaysOnTop=false}
+        bounds=[0,0][1080,2400]
+        * Task{fa79f4a #13 type=undefined I=com.bbk.launcher2/.Launcher} U=0 rootTaskId=1 displayId=0 mode=fullscreen sz=1 U=0 rootTaskId=1 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1 isAlwaysOnTop=false}
+          bounds=[0,0][1080,2400]
+          * ActivityRecord{141314900 u0 com.bbk.launcher2/.Launcher t13 d0}
+      * Task{8797f34 #12793 type=standard A=10373:com.facebook.orca} U=0 displayId=0 mode=fullscreen sz=1 U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1 isAlwaysOnTop=false}
+        bounds=[0,0][1080,2400]
+        * ActivityRecord{26796398 u0 com.facebook.orca/.auth.StartScreenActivity t12793 d0}
+      * Task{d444164 #12794 type=standard A=10389:org.microg.gms.settings} U=0 displayId=0 mode=fullscreen sz=1 U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1 isAlwaysOnTop=false}
+        bounds=[0,0][1080,2400]
+        * ActivityRecord{61282905 u0 app.revanced.android.gms/org.microg.gms.ui.SettingsActivityLauncher t12794 d0}
+      * Task{56e6b62 #12795 type=standard A=10339:app.morphe.android.youtube} U=0 displayId=0 mode=fullscreen sz=1 U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1 isAlwaysOnTop=false}
+        bounds=[0,0][1080,2400]
+        * ActivityRecord{115764120 u0 app.morphe.android.youtube/.morphe_original_1 t12795 d0}
+      * Task{8d50889 #3 type=undefined I=com.vivo.multiwindow/root} U=0 displayId=0 mode=fullscreen sz=4 U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=4 isAlwaysOnTop=false}
+        bounds=[0,0][1080,2400]
+        * Task{e44908e #4 type=undefined I=com.vivo.multiwindow/stage} U=0 rootTaskId=3 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=3 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+          bounds=[0,0][1080,2400]
+        * Task{31100af #5 type=undefined I=com.vivo.multiwindow/stage} U=0 rootTaskId=3 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=3 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+          bounds=[0,0][1080,2400]
+        * Task{2ccccbc #6 type=undefined I=com.vivo.multiwindow/stage} U=0 rootTaskId=3 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=3 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+          bounds=[0,0][1080,2400]
+        * Task{cfca445 #7 type=undefined I=com.vivo.multiwindow/stage} U=0 rootTaskId=3 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=3 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+          bounds=[0,0][1080,2400]
+      * Task{11da37e #8 name=Bubbles type=undefined} U=0 displayId=0 mode=multi-window sz=1 U=0 visible=false visibleRequested=false mode=multi-window translucent=true sz=1 isAlwaysOnTop=false}
+        bounds=[0,0][1080,2400]
+        * Task{e640e58 #0 name=Bubbles-visibility-barrier type=undefined} U=0 rootTaskId=8 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=8 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+          bounds=[0,0][1080,2400]
+      * Task{ab2bfb1 #9 name=SplitRoot type=undefined} U=0 displayId=0 mode=fullscreen sz=2 U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2 isAlwaysOnTop=false}
+        bounds=[0,0][1080,2400]
+        * Task{b64c1d2 #11 name=side type=undefined} U=0 rootTaskId=9 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=9 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+          bounds=[0,2400][1080,3600]
+        * Task{83cb6b3 #10 name=main type=undefined} U=0 rootTaskId=9 displayId=0 mode=multi-window sz=0 U=0 rootTaskId=9 visible=false visibleRequested=false mode=multi-window translucent=true sz=0 isAlwaysOnTop=false}
+          bounds=[0,0][1080,2400]
+      * Task{c85717d #12 type=undefined} U=0 displayId=0 mode=vivo-multi-task sz=0 U=0 visible=false visibleRequested=false mode=vivo-multi-task translucent=true sz=0 isAlwaysOnTop=false}
+        bounds=[0,0][1080,2400]
+
+  rootHomeTask=Task=1
+
+  PinnedTaskController
+    mIsImeShowing=false
+    mImeHeight=0
+    mMinAspectRatio=0.41841003
+    mMaxAspectRatio=2.39
+
+  DisplayFrames w=1080 h=2400 r=0
+
+  DisplayPolicy
+    mCarDockEnablesAccelerometer=true mDeskDockEnablesAccelerometer=true
+    mDockMode=EXTRA_DOCK_STATE_UNDOCKED mLidState=LID_ABSENT
+    mAwake=true mScreenOnEarly=true mScreenOnFully=true
+    mKeyguardDrawComplete=true mWindowManagerDrawComplete=true
+    mHdmiPlugged=false
+    mLastAppearance=LIGHT_NAVIGATION_BARS FORCE_LIGHT_NAVIGATION_BARS
+    mLastBehavior=DEFAULT
+    mShowingDream=false mDreamingLockscreen=false
+    mStatusBar=Window{com.android.systemui:2f9fec0 u0 StatusBar type=2000}
+    mExpandedPanel=Window{com.android.systemui:8701d6e u0 NotificationShade type=2040}
+    isKeyguardShowing=false
+    mLeftGestureHost=Window{com.vivo.upslide:860ad38 u0 SideSlideGestureBar-Bottom type=2024}
+    mTopGestureHost=Window{com.android.systemui:2f9fec0 u0 StatusBar type=2000}
+    mRightGestureHost=Window{com.vivo.upslide:860ad38 u0 SideSlideGestureBar-Bottom type=2024}
+    mBottomGestureHost=Window{com.vivo.upslide:860ad38 u0 SideSlideGestureBar-Bottom type=2024}
+    mFocusedWindow=Window{1e45cfd u0 com.facebook.katana/com.facebook.katana.LoginActivity type=1}
+    mTopFullscreenOpaqueWindowState=Window{1e45cfd u0 com.facebook.katana/com.facebook.katana.LoginActivity type=1}
+    mSystemUiControllingWindow=Window{1e45cfd u0 com.facebook.katana/com.facebook.katana.LoginActivity type=1}
+    mSystemBarColorApps={ActivityRecord{92370352 u0 com.facebook.katana/.LoginActivity t12796 d0}}
+    mNavBarColorWindowCandidate=Window{1e45cfd u0 com.facebook.katana/com.facebook.katana.LoginActivity type=1}
+    mNavBarBackgroundWindowCandidate=Window{1e45cfd u0 com.facebook.katana/com.facebook.katana.LoginActivity type=1}
+    mLastStatusBarAppearanceRegions=
+      AppearanceRegion{ bounds=[0,0][1080,2400]}
+    mLastLetterboxDetails=
+    mStatusBarBackgroundWindows=
+      Window{1e45cfd u0 com.facebook.katana/com.facebook.katana.LoginActivity type=1}
+    mImeInsetsConsumed=false
+    mForceShowNavigationBarEnabled=false mAllowLockscreenWhenOn=false
+    mAllowsSystemBarRemoteInsetsController=false
+    mDecorInsetsInfo:
+      ROTATION_0={overrideNonDecorInsets=[0,107][0,54], overrideConfigInsets=[0,118][0,54], overrideNonDecorFrame=[0,107][1080,2346], overrideConfigFrame=[0,118][1080,2346]}
+      ROTATION_90={overrideNonDecorInsets=[107,0][0,0], overrideConfigInsets=[107,118][0,0], overrideNonDecorFrame=[107,0][2400,1080], overrideConfigFrame=[107,118][2400,1080]}
+      ROTATION_180={overrideNonDecorInsets=[0,0][0,107], overrideConfigInsets=[0,118][0,107], overrideNonDecorFrame=[0,0][1080,2293], overrideConfigFrame=[0,118][1080,2293]}
+      ROTATION_270={overrideNonDecorInsets=[0,0][107,54], overrideConfigInsets=[0,118][107,54], overrideNonDecorFrame=[0,0][2293,1026], overrideConfigFrame=[0,118][2293,1026]}
+    SystemGestures:
+      mDisplayCutoutTouchableRegionSize=34
+      mSwipeStartThreshold=Rect(68, 141 - 68, 68)
+      mSwipeDistanceThreshold=68
+    mVivoHasNavBar=false
+    mVivoForceHideNavBar=false
+
+  DisplayRotation
+    mCurrentAppOrientation=SCREEN_ORIENTATION_PORTRAIT
+    mLastOrientation=1
+    mRotation=0 mDeferredRotationPauseCount=0
+    mLandscapeRotation=ROTATION_90 mSeascapeRotation=ROTATION_270
+    mPortraitRotation=ROTATION_0 mUpsideDownRotation=ROTATION_180
+    mSupportAutoRotation=true
+    WindowOrientationListener
+      mEnabled=true
+      mCurrentRotation=ROTATION_0
+      mSensorType=null
+      mSensor={Sensor name="win_orient  Non-wakeup", vendor="vivo", version=1, type=66537, maxRange=1.0, resolution=0.01, power=0.001, minDelay=0}
+      mRate=2
+      OrientationSensorJudge
+        mDesiredRotation=ROTATION_0
+        mProposedRotation=ROTATION_0
+        mTouching=false
+        mTouchEndedTimestampNanos=341451364924165
+        mLastRotationResolution=0
+
+    mCarDockRotation=-1 mDeskDockRotation=-1
+    mUserRotationMode=USER_ROTATION_LOCKED mUserRotation=ROTATION_0 mCameraRotationMode=0 mAllowAllRotations=false
+    mDemoHdmiRotation=ROTATION_90 mDemoHdmiRotationLock=false mUndockedHdmiRotation=-1
+    mLidOpenRotation=-1
+    mFixedToUserRotation=false
+
+    RotationHistory
+      11-28 19:35:54.059 ROTATION_0 to ROTATION_90
+        source=ActivityRecord{76194650 u0 com.valvesoftware.l4d2/.L4D2Activity t12783 d0} SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+        mode=USER_ROTATION_LOCKED user=ROTATION_0 sensor=-1
+      11-28 19:35:55.529 ROTATION_90 to ROTATION_0
+        source=ActivityRecord{141314900 u0 com.bbk.launcher2/.Launcher t13 d0} SCREEN_ORIENTATION_PORTRAIT
+        mode=USER_ROTATION_LOCKED user=ROTATION_0 sensor=-1
+      11-28 19:35:56.904 ROTATION_0 to ROTATION_90
+        source=ActivityRecord{241400382 u0 com.valvesoftware.l4d2/.L4D2Activity t12784 d0} SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+        mode=USER_ROTATION_LOCKED user=ROTATION_0 sensor=-1
+      11-28 19:38:27.160 ROTATION_90 to ROTATION_0
+        source=ActivityRecord{141314900 u0 com.bbk.launcher2/.Launcher t13 d0} SCREEN_ORIENTATION_PORTRAIT
+        mode=USER_ROTATION_LOCKED user=ROTATION_0 sensor=-1
+      11-28 19:38:28.777 ROTATION_0 to ROTATION_90
+        source=ActivityRecord{241400382 u0 com.valvesoftware.l4d2/.L4D2Activity t12784 d0} SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+        mode=USER_ROTATION_LOCKED user=ROTATION_0 sensor=-1
+      11-28 19:58:09.491 ROTATION_90 to ROTATION_0
+        source=ActivityRecord{141314900 u0 com.bbk.launcher2/.Launcher t13 d0} SCREEN_ORIENTATION_PORTRAIT
+        mode=USER_ROTATION_LOCKED user=ROTATION_0 sensor=-1
+      11-28 20:09:06.428 ROTATION_0 to ROTATION_90
+        source=ActivityRecord{241400382 u0 com.valvesoftware.l4d2/.L4D2Activity t12784 d0} SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+        mode=USER_ROTATION_LOCKED user=ROTATION_0 sensor=ROTATION_0
+      11-28 20:09:07.544 ROTATION_90 to ROTATION_0
+        source=ActivityRecord{141314900 u0 com.bbk.launcher2/.Launcher t13 d0} SCREEN_ORIENTATION_PORTRAIT
+        mode=USER_ROTATION_LOCKED user=ROTATION_0 sensor=-1
+
+        RotationLockHistory
+          11-28 20:20:45.945: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=RotationButtonController#onRotateSuggestionHandup
+          11-28 20:20:48.582: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=RotationButtonController#onRotateSuggestionHandup
+          11-28 20:21:18.230: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=RotationButtonController#onRotateSuggestionHandup
+          11-28 20:21:26.025: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=RotationButtonController#onRotateSuggestionHandup
+          11-28 20:22:51.336: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=RotationButtonController#onRotateSuggestionHandup
+          11-28 20:23:09.554: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=RotationButtonController#onRotateSuggestionHandup
+          11-28 20:23:13.677: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=RotationButtonController#onRotateSuggestionHandup
+          11-28 20:26:42.465: mode=USER_ROTATION_LOCKED, rotation=ROTATION_0, caller=RotationButtonController#onRotateSuggestionHandup
+
+  InputConsumers:
+    name=recents_animation_input_consumer pid=17152 user=UserHandle{0}
+   mRecentConsumerEnable:false
+
+  WindowInsetsStateController
+    InsetsState
+      mDisplayFrame=Rect(0, 0 - 1080, 2400)
+      mDisplayCutout=DisplayCutout{insets=Rect(0, 107 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(506, 0 - 574, 107), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2400 physicalDisplayWidth=1260 physicalDisplayHeight=2800 density={3.5} cutoutSpec={M -40,0 L 40, 0 L 40, 125 L -40, 125 Z} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={0.85714287}}} sideOverrides={}}
+      mRoundedCorners=RoundedCorners{[RoundedCorner{position=TopLeft, radius=72, center=Point(72, 72)}, RoundedCorner{position=TopRight, radius=72, center=Point(1008, 72)}, RoundedCorner{position=BottomRight, radius=72, center=Point(1008, 2328)}, RoundedCorner{position=BottomLeft, radius=72, center=Point(72, 2328)}]}
+      mRoundedCornerFrame=Rect(0, 0 - 0, 0)
+      mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(810, 0 - 1041, 118) rotation=0}
+      mDisplayShape=DisplayShape{type=2, displayWidth=1260, displayHeight=2800, physicalPixelDisplaySizeRatio=1.0, rotation=0, offsetX=0, offsetY=0, scale=1.0}
+      mIsCropNavForMultiLand=false
+        InsetsSource id=b38e0000 type=statusBars frame=[0,0][1080,118] visible=true flags= sideHint=TOP
+        InsetsSource id=b38e0005 type=mandatorySystemGestures frame=[0,0][1080,141] visible=true flags= sideHint=TOP
+        InsetsSource id=b38e0006 type=tappableElement frame=[0,0][1080,118] visible=true flags= sideHint=TOP
+        InsetsSource id=3 type=ime frame=[0,0][0,0] visibleFrame=[0,2400][1080,2400] visible=false flags=INVALID sideHint=NONE
+        InsetsSource id=a type=aiIme frame=[0,0][0,0] visible=false flags=INVALID sideHint=NONE
+        InsetsSource id=27 type=displayCutout frame=[0,0][1080,107] visible=true flags= sideHint=TOP
+        InsetsSource id=29820001 type=navigationBars frame=[0,2346][1080,2400] visible=true flags=SUPPRESS_SCRIM|RAISE_GESTURE_BAR sideHint=BOTTOM
+        InsetsSource id=29820004 type=systemGestures frame=[0,0][72,2400] visible=true flags= sideHint=LEFT
+        InsetsSource id=29820005 type=mandatorySystemGestures frame=[0,2346][1080,2400] visible=true flags= sideHint=BOTTOM
+        InsetsSource id=29820024 type=systemGestures frame=[1008,0][1080,2400] visible=true flags= sideHint=RIGHT
+    Control map:
+      Window{1e45cfd u0 com.facebook.katana/com.facebook.katana.LoginActivity type=1}:
+        InsetsSourceControl: {3 mType=ime mSurfacePosition=Point(0, 118) mInsetsHint=Insets{left=0, top=0, right=0, bottom=835} mLeash=null mRaiseGestureBar=false}
+        InsetsSourceControl: {b38e0000 mType=statusBars initiallyVisible mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=118, right=0, bottom=0} mLeash=Surface(name=Surface(name=2f9fec0 StatusBar 11-27 09:49:47.666#52)/@0x9a48f87 - animation-leash of insets_animation 11-28 20:27:05.914#52846)/@0x9a6b792 mRaiseGestureBar=false}
+        InsetsSourceControl: {29820001 mType=navigationBars initiallyVisible mSurfacePosition=Point(0, 2346) mInsetsHint=Insets{left=0, top=0, right=0, bottom=54} mLeash=Surface(name=Surface(name=860ad38 SideSlideGestureBar-Bottom 11-27 09:49:51.537#111)/@0x926d276 - animation-leash of insets_animation 11-28 20:27:05.914#52845)/@0x4d6d563 mRaiseGestureBar=true}
+    InsetsSourceProviders:
+      InsetsSourceProvider
+        mSource=InsetsSource id=29820024 type=systemGestures frame=[1008,0][1080,2400] visible=true flags= sideHint=RIGHT
+        mSourceFrame=Rect(1008, 0 - 1080, 2400)
+        mIsLeashInitialized=false mHasPendingPosition=false
+        mWin=Window{com.vivo.upslide:860ad38 u0 SideSlideGestureBar-Bottom type=2024}
+      InsetsSourceProvider
+        mSource=InsetsSource id=29820005 type=mandatorySystemGestures frame=[0,2346][1080,2400] visible=true flags= sideHint=BOTTOM
+        mSourceFrame=Rect(0, 2346 - 1080, 2400)
+        mIsLeashInitialized=false mHasPendingPosition=false
+        mWin=Window{com.vivo.upslide:860ad38 u0 SideSlideGestureBar-Bottom type=2024}
+      InsetsSourceProvider
+        mSource=InsetsSource id=29820004 type=systemGestures frame=[0,0][72,2400] visible=true flags= sideHint=LEFT
+        mSourceFrame=Rect(0, 0 - 72, 2400)
+        mIsLeashInitialized=false mHasPendingPosition=false
+        mWin=Window{com.vivo.upslide:860ad38 u0 SideSlideGestureBar-Bottom type=2024}
+      InsetsSourceProvider
+        mSource=InsetsSource id=29820001 type=navigationBars frame=[0,2346][1080,2400] visible=true flags=SUPPRESS_SCRIM|RAISE_GESTURE_BAR sideHint=BOTTOM
+        mSourceFrame=Rect(0, 2346 - 1080, 2400)
+        mControl=InsetsSourceControl mId=29820001 mType=navigationBars mLeash=Surface(name=Surface(name=860ad38 SideSlideGestureBar-Bottom 11-27 09:49:51.537#111)/@0x926d276 - animation-leash of insets_animation 11-28 20:27:05.914#52845)/@0x4d6d563 mInitiallyVisible=true mSurfacePosition=Point(0, 2346) mInsetsHint=Insets{left=0, top=0, right=0, bottom=54} mSkipAnimationOnce=false mImeStatsToken=null mRaiseGestureBar=true
+        mInsetsHint=Insets{left=0, top=0, right=0, bottom=54}
+        mIsLeashInitialized=true mHasPendingPosition=false
+        mWin=Window{com.vivo.upslide:860ad38 u0 SideSlideGestureBar-Bottom type=2024}
+        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=860ad38 SideSlideGestureBar-Bottom 11-27 09:49:51.537#111)/@0x926d276 - animation-leash of insets_animation 11-28 20:27:05.914#52845)/@0x4d6d563
+        mControlTarget=Window{1e45cfd u0 com.facebook.katana/com.facebook.katana.LoginActivity type=1}
+      InsetsSourceProvider
+        mSource=InsetsSource id=a type=aiIme frame=[0,0][0,0] visible=false flags=INVALID sideHint=NONE
+        mSourceFrame=Rect(0, 0 - 0, 0)
+        mInsetsHint=Insets{left=0, top=0, right=0, bottom=0} stale
+        mIsLeashInitialized=false mHasPendingPosition=false
+      ImeInsetsSourceProvider
+        mSource=InsetsSource id=3 type=ime frame=[0,0][0,0] visibleFrame=[0,2400][1080,2400] visible=false flags=INVALID sideHint=NONE
+        mSourceFrame=Rect(0, 2400 - 1080, 2400)
+        mControl=InsetsSourceControl mId=3 mType=ime mLeash=Surface(name=Surface(name=234ca35 InputMethod 11-27 15:44:46.824#10506)/@0xcb0e83b - animation-leash of insets_animation 11-28 20:27:05.934#52847)/@0x20f3560 mInitiallyVisible=false mSurfacePosition=Point(0, 118) mInsetsHint=Insets{left=0, top=0, right=0, bottom=835} mSkipAnimationOnce=false mImeStatsToken=null mRaiseGestureBar=false
+        mInsetsHint=Insets{left=0, top=0, right=0, bottom=835} stale
+        mIsLeashInitialized=true mHasPendingPosition=false
+        mWin=Window{com.akshaykadam.pixelboard:234ca35 u0 InputMethod type=2011}
+        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=234ca35 InputMethod 11-27 15:44:46.824#10506)/@0xcb0e83b - animation-leash of insets_animation 11-28 20:27:05.934#52847)/@0x20f3560
+        mControlTarget=Window{1e45cfd u0 com.facebook.katana/com.facebook.katana.LoginActivity type=1}
+        mImeShowing=false mLastDrawn=false
+      InsetsSourceProvider
+        mSource=InsetsSource id=b38e0006 type=tappableElement frame=[0,0][1080,118] visible=true flags= sideHint=TOP
+        mSourceFrame=Rect(0, 0 - 1080, 118)
+        mIsLeashInitialized=false mHasPendingPosition=false
+        mWin=Window{com.android.systemui:2f9fec0 u0 StatusBar type=2000}
+      InsetsSourceProvider
+        mSource=InsetsSource id=b38e0005 type=mandatorySystemGestures frame=[0,0][1080,141] visible=true flags= sideHint=TOP
+        mSourceFrame=Rect(0, 0 - 1080, 141)
+        mIsLeashInitialized=false mHasPendingPosition=false
+        mWin=Window{com.android.systemui:2f9fec0 u0 StatusBar type=2000}
+      InsetsSourceProvider
+        mSource=InsetsSource id=b38e0000 type=statusBars frame=[0,0][1080,118] visible=true flags= sideHint=TOP
+        mSourceFrame=Rect(0, 0 - 1080, 118)
+        mControl=InsetsSourceControl mId=b38e0000 mType=statusBars mLeash=Surface(name=Surface(name=2f9fec0 StatusBar 11-27 09:49:47.666#52)/@0x9a48f87 - animation-leash of insets_animation 11-28 20:27:05.914#52846)/@0x9a6b792 mInitiallyVisible=true mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=118, right=0, bottom=0} mSkipAnimationOnce=false mImeStatsToken=null mRaiseGestureBar=false
+        mInsetsHint=Insets{left=0, top=118, right=0, bottom=0}
+        mIsLeashInitialized=true mHasPendingPosition=false
+        mWin=Window{com.android.systemui:2f9fec0 u0 StatusBar type=2000}
+        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=2f9fec0 StatusBar 11-27 09:49:47.666#52)/@0x9a48f87 - animation-leash of insets_animation 11-28 20:27:05.914#52846)/@0x9a6b792
+        mControlTarget=Window{1e45cfd u0 com.facebook.katana/com.facebook.katana.LoginActivity type=1}
+  InsetsPolicy
+    status: WINDOW_STATE_SHOWING
+    nav: WINDOW_STATE_SHOWING
+
+  DisplayWindowSettingsProvider
+    SettingsEntry{mWindowingMode=0, mUserRotationMode=null, mUserRotation=null, mForcedWidth=1080, mForcedHeight=2400, mForcedDensity=450, mForcedDensityRatio=0.0, mForcedScalingMode=null, mRemoveContentMode=0, mShouldShowWithInsecureKeyguard=null, mShouldShowSystemDecors=null, mIsHomeSupported=null, mShouldShowIme=null, mFixedToUserRotation=null, mIgnoreOrientationRequest=null, mIgnoreDisplayCutout=null, mDontMoveToTop=null, mForceAppsUniversalResizable=null, mCanStealTopFocus=null}
+
+  KeyguardController:
+    mKeyguardShowing=false
+    mAodShowing=false
+    mKeyguardGoingAway=false
+   KeyguardShowing=false AodShowing=false KeyguardGoingAway=false DismissalRequested=false  Occluded=false DismissingKeyguardActivity=null TurnScreenOnActivity=null at display=0
+    mDismissalRequested=false
+
+  LockTaskController:
+    mLockTaskModeState=NONE
+    mStopLockTaskWithKeyguardShow=true
+    mStartLockPid=-1
+    mStartLockUid=-1
+    mLockTaskModeTasks=
+    mLockTaskPackages (userId:packages)=
+
+  mCurTaskIdForUser={0=12796}
+  mUserRootTaskInFront={}
+  mVisibilityTransactionDepth=0
+  isHomeRecentsComponent=true
+  mNoHistoryActivities=[]
+
+  TaskOrganizerController:
+      android.window.ITaskOrganizer$Stub$Proxy@8906ea0 uid=10076 (active):
+        (fullscreen) Task{b5ae15c #1 type=home} U=0 displayId=0 mode=fullscreen sz=1}
+        (multi-window) Task{e44908e #4 type=undefined I=com.vivo.multiwindow/stage} U=0 rootTaskId=3 displayId=0 mode=multi-window sz=0}
+        (multi-window) Task{31100af #5 type=undefined I=com.vivo.multiwindow/stage} U=0 rootTaskId=3 displayId=0 mode=multi-window sz=0}
+        (multi-window) Task{2ccccbc #6 type=undefined I=com.vivo.multiwindow/stage} U=0 rootTaskId=3 displayId=0 mode=multi-window sz=0}
+        (multi-window) Task{cfca445 #7 type=undefined I=com.vivo.multiwindow/stage} U=0 rootTaskId=3 displayId=0 mode=multi-window sz=0}
+        (fullscreen) Task{8d50889 #3 type=undefined I=com.vivo.multiwindow/root} U=0 displayId=0 mode=fullscreen sz=4}
+        (multi-window) Task{11da37e #8 name=Bubbles type=undefined} U=0 displayId=0 mode=multi-window sz=1}
+        (fullscreen) Task{ab2bfb1 #9 name=SplitRoot type=undefined} U=0 displayId=0 mode=fullscreen sz=2}
+        (multi-window) Task{83cb6b3 #10 name=main type=undefined} U=0 rootTaskId=9 displayId=0 mode=multi-window sz=0}
+        (multi-window) Task{b64c1d2 #11 name=side type=undefined} U=0 rootTaskId=9 displayId=0 mode=multi-window sz=0}
+        (vivo-multi-task) Task{c85717d #12 type=undefined} U=0 displayId=0 mode=vivo-multi-task sz=0}
+        (multi-window) Task{e640e58 #0 name=Bubbles-visibility-barrier type=undefined} U=0 rootTaskId=8 displayId=0 mode=multi-window sz=0}
+        (fullscreen) Task{8797f34 #12793 type=standard A=10373:com.facebook.orca} U=0 displayId=0 mode=fullscreen sz=1}
+        (fullscreen) Task{d444164 #12794 type=standard A=10389:org.microg.gms.settings} U=0 displayId=0 mode=fullscreen sz=1}
+        (fullscreen) Task{56e6b62 #12795 type=standard A=10339:app.morphe.android.youtube} U=0 displayId=0 mode=fullscreen sz=1}
+        (fullscreen) Task{d75e747 #12796 type=standard A=10368:com.facebook.katana} U=0 displayId=0 mode=fullscreen sz=1}
+
+  VisibleActivityProcess:[ ProcessRecord{23b0944 30868:com.facebook.katana/u0a368}]
+  NumNonAppVisibleWindowUidMap:[ 10076:1 1000:3]

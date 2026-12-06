@@ -1,0 +1,149 @@
+Steam supporting smaller max routable packet than engine expecting (0 vs 1200)
+ADOBO_CVAR_AUDIT_BEGIN menu 894766979 
+"mat_monitorgamma" = "2.000000" ( def. "2.2" ) min. 1.600000 max. 2.600000
+ archive
+ - monitor gamma (typically 2.2 for CRT and 1.7 for LCD)
+"mat_monitorgamma_tv_enabled" = "1" ( def. "0" )
+ archive
+"mat_picmip" = "0" min. -10.000000 max. 4.000000
+"r_rootlod" = "0"
+ - Root LOD
+"r_lod" = "0" ( def. "-1" )
+"mat_reducefillrate" = "0"
+"mat_specular" = "1"
+ - Enable/Disable specularity for perf testing.  Will cause a material reload upon change.
+"mat_bumpmap" = "1"
+"mat_phong" = "1"
+"r_decals" = "2048"
+"r_shadows" = "1"
+"r_shadowrendertotexture" = "1" ( def. "0" )
+"r_flashlightdepthtexture" = "1"
+"r_flashlightrender" = "1"
+"mat_supportflashlight" = "1" ( def. "-1" )
+ cheat
+ - 0 - do not support flashlight (don't load flashlight shader combos), 1 - flashlight is supported
+"mat_queue_mode" = "2" ( def. "-1" )
+ archive
+ - The queue/thread mode the material system should use: -1=default, 0=synchronous single thread, 2=queued multithreaded
+"mem_level" = "2"
+ - Memory Level - Default: High
+"mat_colorcorrection" = "1"
+"mat_hdr_level" = "2"
+ - Set to 0 for no HDR, 1 for LDR+bloom on HDR maps, and 2 for full HDR on HDR maps.
+"mat_motion_blur_enabled" = "0" ( def. "1" )
+"mat_forceaniso" = "0" ( def. "1" )
+"mat_antialias" = "0"
+"mat_vsync" = "0" ( def. "1" ) min. 0.000000 max. 1.000000
+ - Force sync to vertical retrace
+"mat_triplebuffered" = "0"
+ - This means we want triple buffering if we are fullscreen and vsync'd
+"r_dynamic" = "1"
+"mat_grain_scale_override" = "1" ( def. "1.0" )
+ archive
+ADOBO_CVAR_AUDIT_END menu 894766979 
+Parent cvar in server.dll not allowed (spit_scaling_min_scale)
+Game supporting (2) split screen players
+maxplayers set to 18
+UpdateSystemLevel: ConVar mat_queue_mode controlled by gpu_level/cpu_level must not be marked as FCVAR_ARCHIVE or FCVAR_CHEAT!
+Error: Material "debug/debugluxels" uses unknown shader "DebugLuxels"
+Couldn't find custom font file 'resource/marlett.ttf'
+Error: Material "___fillrate_0" uses unknown shader "FillRate"
+Error: Material "___debugnormalmap_1" uses unknown shader "DebugNormalMap"
+Error: Material "___debugdrawenvmapmask_2" uses unknown shader "DebugDrawEnvmapMask"
+Error: Material "___debugdepth_3" uses unknown shader "DebugDepth"
+Error: Material "___debugdepth_4" uses unknown shader "DebugDepth"
+Couldn't find custom font file 'resource/linux_fonts/DejaVuSans.ttf'
+Couldn't find custom font file 'resource/linux_fonts/DejaVuSans-Bold.ttf'
+Couldn't find custom font file 'resource/linux_fonts/DejaVuSans-BoldOblique.ttf'
+Couldn't find custom font file 'resource/linux_fonts/DejaVuSans-Oblique.ttf'
+Couldn't find custom font file 'resource/linux_fonts/LiberationSans-Regular.ttf'
+Couldn't find custom font file 'resource/linux_fonts/LiberationSans-Bold.ttf'
+Couldn't find custom font file 'resource/linux_fonts/LiberationMono-Regular.ttf'
+Steam config directory: C:\Left4Dead2\left4dead2.exe\platform\config
+UpdateSystemLevel: ConVar mat_queue_mode controlled by gpu_level/cpu_level must not be marked as FCVAR_ARCHIVE or FCVAR_CHEAT!
+Duplicate sequence 3 in sheet file
+Can't use cheat cvar nav_show_area_info in multiplayer, unless the server has sv_cheats set to 1.
+Can't use cheat cvar rr_thenany_score_slop in multiplayer, unless the server has sv_cheats set to 1.
+CAsyncWavDataCache:  0 .wavs total 0 bytes, 0.00 % of capacity
+CAsyncWavDataCache:  0 .wavs total 0 bytes, 0.00 % of capacity
+Using joystick 'L4D Xbox360 Joystick Configuration' configuration
+Advanced joystick settings initialized for joystick 1
+------------
+joy1 x axis:  strafe (absolute)
+joy1 y axis:  forward (absolute)
+joy1 z axis:  unmapped
+joy1 r axis:  pitch (absolute)
+joy1 u axis:  yaw (absolute)
+joy1 v axis:  unmapped
+Advanced joystick settings initialized for joystick 2
+------------
+joy2 x axis:  strafe (absolute)
+joy2 y axis:  forward (absolute)
+joy2 z axis:  unmapped
+joy2 r axis:  pitch (absolute)
+joy2 u axis:  yaw (absolute)
+joy2 v axis:  unmapped
+Using joystick 'L4D Xbox360 Joystick Configuration' configuration
+Advanced joystick settings initialized for joystick 1
+------------
+joy1 x axis:  strafe (absolute)
+joy1 y axis:  forward (absolute)
+joy1 z axis:  unmapped
+joy1 r axis:  pitch (absolute)
+joy1 u axis:  yaw (absolute)
+joy1 v axis:  unmapped
+Advanced joystick settings initialized for joystick 2
+------------
+joy2 x axis:  strafe (absolute)
+joy2 y axis:  forward (absolute)
+joy2 z axis:  unmapped
+joy2 r axis:  pitch (absolute)
+joy2 u axis:  yaw (absolute)
+joy2 v axis:  unmapped
+=================================== 
+=== L4D2 ANDROID AUTOEXEC START === 
+=================================== 
+Using joystick 'L4D Xbox360 Joystick Configuration' configuration
+Advanced joystick settings initialized for joystick 1
+------------
+joy1 x axis:  strafe (absolute)
+joy1 y axis:  forward (absolute)
+joy1 z axis:  unmapped
+joy1 r axis:  pitch (absolute)
+joy1 u axis:  yaw (absolute)
+joy1 v axis:  unmapped
+Advanced joystick settings initialized for joystick 2
+------------
+joy2 x axis:  strafe (absolute)
+joy2 y axis:  forward (absolute)
+joy2 z axis:  unmapped
+joy2 r axis:  pitch (absolute)
+joy2 u axis:  yaw (absolute)
+joy2 v axis:  unmapped
+Unknown command "cl_particle_fallback_base"
+Unknown command "r_waterforceexpensive"
+Unknown command "r_waterforcereflectentities"
+UpdateSystemLevel: ConVar mat_queue_mode controlled by gpu_level/cpu_level must not be marked as FCVAR_ARCHIVE or FCVAR_CHEAT!
+Using joystick 'L4D Xbox360 Joystick Configuration' configuration
+Advanced joystick settings initialized for joystick 1
+------------
+joy1 x axis:  strafe (absolute)
+joy1 y axis:  forward (absolute)
+joy1 z axis:  unmapped
+joy1 r axis:  pitch (absolute)
+joy1 u axis:  yaw (absolute)
+joy1 v axis:  unmapped
+Advanced joystick settings initialized for joystick 2
+------------
+joy2 x axis:  strafe (absolute)
+joy2 y axis:  forward (absolute)
+joy2 z axis:  unmapped
+joy2 r axis:  pitch (absolute)
+joy2 u axis:  yaw (absolute)
+joy2 v axis:  unmapped
+Opened Steam Socket NS_SERVER ( virtual port 27015 ) : listen socket handle( 1001 )
+Opened Steam Socket NS_CLIENT ( virtual port 27005 ) : listen socket handle( 1002 )
+Network: IP 192.168.1.101, mode MP, dedicated No, ports 27015 SV / 27005 CL
+Not playing a local game.
+BinkOpen( c:\left4dead2\left4dead2\media\l4d2_background04.bik )
+Executing addoninstaller to register with vpk files

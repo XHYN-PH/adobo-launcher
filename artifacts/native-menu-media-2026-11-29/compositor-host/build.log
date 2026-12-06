@@ -1,0 +1,13 @@
+/home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_media_test.cpp:26:10: error: misleading indentation; statement is not part of the previous 'for' [-Werror,-Wmisleading-indentation]
+   26 |         }return value;
+      |          ^
+/home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_media_test.cpp:23:23: note: previous statement is here
+   23 |         float value=0;for(unsigned j=0;j<2;++j)for(unsigned i=0;i<2;++i) {
+      |                       ^
+/home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_media_test.cpp:36:6: error: misleading indentation; statement is not part of the previous 'for' [-Werror,-Wmisleading-indentation]
+   36 |     }return maximum;
+      |      ^
+/home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_media_test.cpp:28:5: note: previous statement is here
+   28 |     for(unsigned y=0;y<h;y+=step)for(unsigned x=0;x<w;x+=step) {
+      |     ^
+2 errors generated.

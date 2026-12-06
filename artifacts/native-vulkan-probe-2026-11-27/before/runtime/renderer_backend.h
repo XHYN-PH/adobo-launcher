@@ -1,0 +1,20 @@
+#pragma once
+#include <stdint.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* Private startup configuration. Selection freezes before any guest objects. */
+int rt_renderer_option(const char *line);
+void rt_renderer_select(void);
+const char *rt_renderer_requested(void);
+const char *rt_renderer_active(void);
+const char *rt_renderer_mode(void);
+const char *rt_renderer_reason(void);
+void rt_renderer_presented(int32_t result);
+#ifdef __cplusplus
+}
+
+struct IDirect3D9;
+IDirect3D9 *rt_renderer_create_d3d9(unsigned sdk_version);
+#endif

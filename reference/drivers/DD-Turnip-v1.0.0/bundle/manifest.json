@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "package": "DD-Turnip",
+  "version": "1.0.0",
+  "tag": "DD-Turnip-v1.0.0",
+  "mesa": {
+    "version": "27.0.0-devel",
+    "commit": "edce88a39ed49284ad18b2745eb1b592fd5d0440",
+    "source": "https://gitlab.freedesktop.org/mesa/mesa"
+  },
+  "drivers": {
+    "android": {
+      "path": "android",
+      "library": "android/libvulkan_freedreno.so",
+      "meta": "android/meta.json",
+      "architecture": "aarch64",
+      "libc": "bionic",
+      "sha256": "14fbbab228d0183c95ddd906c3bd46cea5a327f86e441ef788acf4f24ec9cfb7"
+    },
+    "linux": {
+      "path": "linux",
+      "library": "linux/libvulkan_freedreno.so",
+      "meta": "linux/meta.json",
+      "architecture": "aarch64",
+      "libc": "glibc",
+      "sha256": "15557c85a8dff4f702b4fb23f7fe187ab8a464110f8956695117233d12648536"
+    }
+  }
+}

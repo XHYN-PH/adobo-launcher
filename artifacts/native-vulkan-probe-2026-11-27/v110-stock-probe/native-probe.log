@@ -1,0 +1,9 @@
+[NATIVE-VK] context driver=system GPU='Adreno (TM) 750' api=1.3.128 queues=0/0 frame_slots=2
+[NATIVE-VK] swapchain reason=startup rebuild=1 extent=2400x1080 SDL=2400x1080 current_transform=2 selected_transform=1 format=37 images=5 content=240,0,1920,1080 rotation=compositor
+[NATIVE-VK] swapchain reason=SDL-resize-or-resume rebuild=2 extent=2400x1080 SDL=2400x1080 current_transform=2 selected_transform=1 format=37 images=5 content=240,0,1920,1080 rotation=compositor
+Renderer first successful present: requested=native-vulkan active=native-vulkan driver=system mode=renderer-probe
+[NATIVE-VK] sample presents=300 rebuilds=2 suboptimal=300 out_of_date=0 background=0 foreground=0 input=0 handles_created=43 handles_destroyed=17 live=26 idle_waits=2 app_vk_memory_allocations=0
+[NATIVE-VK] input tap=1 content_x=0.500 content_y=0.500 in_content=1
+[NATIVE-VK] probe FAILED: SDL_Vulkan_CreateSurface: Android native window is not available for surface creation, usually because of backgrounding; no DXVK frame substituted
+[NATIVE-VK] probe-failed presents=501 rebuilds=2 suboptimal=501 out_of_date=0 background=0 foreground=0 input=1 handles_created=43 handles_destroyed=35 live=8 idle_waits=3 app_vk_memory_allocations=0
+[NATIVE-VK] teardown presents=501 rebuilds=2 suboptimal=501 out_of_date=0 background=0 foreground=0 input=1 handles_created=43 handles_destroyed=43 live=0 idle_waits=4 app_vk_memory_allocations=0

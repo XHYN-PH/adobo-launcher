@@ -1,0 +1,895 @@
+{
+  "scope": "6\u201310 first pass; essential checks complete; pause before 11\u201315",
+  "version": "0.140.0-performance-batch2",
+  "package": {
+    "apk_sha256": "8857c33540e3e73996787b0a26461063847a8fc34dc76ddb4e94cf8e5a59ddbe",
+    "native": [
+      {
+        "name": "lib/arm64-v8a/libSDL3.so",
+        "sha256": "7de7ece49cc546a2250b000933e9de3bfdc1a10bb70f03e61398e84ba9a17515",
+        "build_id": "8a2c5797fd40af935ba44f2ab96806a30b2d09a1",
+        "min_load_alignment": 16384,
+        "changed": false
+      },
+      {
+        "name": "lib/arm64-v8a/libc++_shared.so",
+        "sha256": "4397241b4bd20a8e579bfb41d21107857e12985f6a01ca0c2a5f83380d1270b4",
+        "build_id": "b04675a35ad96f8a9dcaa073e3bd31d4536f00ad",
+        "min_load_alignment": 16384,
+        "changed": false
+      },
+      {
+        "name": "lib/arm64-v8a/libdxvk_d3d9.so",
+        "sha256": "ac12595ddc6cc6277a0cda9392a51cecf8f73c646f784afee09785a734f75093",
+        "build_id": null,
+        "min_load_alignment": 16384,
+        "changed": false
+      },
+      {
+        "name": "lib/arm64-v8a/libfile_redirect_hook.so",
+        "sha256": "f9b5583035498bd66c1e48e00171e0a098503aad48ccfba5070018490da1a649",
+        "build_id": "97ce02cc8151224296e7a58c6b0aa32a4524171c",
+        "min_load_alignment": 16384,
+        "changed": false
+      },
+      {
+        "name": "lib/arm64-v8a/libgsl_alloc_hook.so",
+        "sha256": "e7b445f723f029370c9e216437fcfe8509217366ec5b82204a8a471a41e39855",
+        "build_id": "57a9f1883b7ea3517fb1f851c9123447ff4526b4",
+        "min_load_alignment": 16384,
+        "changed": false
+      },
+      {
+        "name": "lib/arm64-v8a/libhook_impl.so",
+        "sha256": "649de440eba3652d1146774607a889963c79a4e7860a26bf70bbdbe199fe2d4b",
+        "build_id": "4e33585715436e6f450303b12160fb4579b6d0ba",
+        "min_load_alignment": 16384,
+        "changed": false
+      },
+      {
+        "name": "lib/arm64-v8a/libl4d2_touchpreview.so",
+        "sha256": "81126b03bb361c00f72ae2d20e25154af2f0a69cc7935ccdca4323783ae42e07",
+        "build_id": "3fd4f5fc07ae2af5666b1ef39406ca6e4140a85f",
+        "min_load_alignment": 16384,
+        "changed": false
+      },
+      {
+        "name": "lib/arm64-v8a/libl4d2_vkcheck.so",
+        "sha256": "e638a374832f4a86392d64df2153d453533c3a5479956b6b0b4a6b62659f8ca7",
+        "build_id": "c39b268589d21dbd86cde3ef181b0f967f61ed8c",
+        "min_load_alignment": 16384,
+        "changed": false
+      },
+      {
+        "name": "lib/arm64-v8a/libmain.so",
+        "sha256": "f58174baa06fea24ef6c95bd3403084418b6bf6c64ce5c5815b1a64b06cfdde7",
+        "build_id": "d85c3dc5da21f871a52c0b8f3a53b57b9040277e",
+        "min_load_alignment": 16384,
+        "changed": true
+      },
+      {
+        "name": "lib/arm64-v8a/libmain_hook.so",
+        "sha256": "699a5e682688d97ecb8830e01fe2f67f295b0e3665c37c61c3978d86241855ec",
+        "build_id": "29e26d70f1036e0fe630afd7ccf9ffad4cd5d8e0",
+        "min_load_alignment": 16384,
+        "changed": false
+      },
+      {
+        "name": "lib/arm64-v8a/libvkd3d-shader.so",
+        "sha256": "45e64c687de7ec2e7026fe6f07c1b6a9cf6f3ad7be81b22c0cc31ff545a99ff9",
+        "build_id": null,
+        "min_load_alignment": 16384,
+        "changed": false
+      },
+      {
+        "name": "lib/arm64-v8a/libvulkan_freedreno.so",
+        "sha256": "f8944e289e6630ba3a1b7f82552b62ab7e949914530fde72ed67e3e3cbd232c1",
+        "build_id": "4291703723b142d62c0ec2913efe6e782095df3c",
+        "min_load_alignment": 16384,
+        "changed": false
+      },
+      {
+        "name": "lib/arm64-v8a/libl4d2_vulkan.so",
+        "sha256": "8a4289d8d8b1804131b2daed9f83dfb4cee44dcdf89826f78e648f20edeb03c8",
+        "build_id": "a39dbcfa28d5f14322d5cf0a1985ab7bf88f34a7",
+        "min_load_alignment": 16384,
+        "changed": true
+      }
+    ]
+  },
+  "checks": {
+    "stock-final": {
+      "menu_audit": {
+        "matched": 26,
+        "different": 0,
+        "unrecognized": 0,
+        "no_readback": 0,
+        "deferred": 4
+      },
+      "dxvk_options_match": true,
+      "gpl_feature": "0",
+      "live_modes": [
+        {
+          "mode": 1,
+          "same_pid": true,
+          "swapchain_events": 2,
+          "pipeline_events": 1,
+          "stable_after_settle": true
+        },
+        {
+          "mode": 2,
+          "same_pid": true,
+          "swapchain_events": 2,
+          "pipeline_events": 2,
+          "stable_after_settle": true
+        },
+        {
+          "mode": 3,
+          "same_pid": true,
+          "swapchain_events": 2,
+          "pipeline_events": 3,
+          "stable_after_settle": true
+        },
+        {
+          "mode": 0,
+          "same_pid": true,
+          "swapchain_events": 3,
+          "pipeline_events": 4,
+          "stable_after_settle": true
+        }
+      ],
+      "resume": {
+        "passed": true,
+        "same_pid": "24210",
+        "home_dwell_s": 6,
+        "home_focus": [
+          "topResumedActivity=ActivityRecord{15754351 u0 com.bbk.launcher2/.Launcher t13 d0}"
+        ],
+        "resume_focus": [
+          "topResumedActivity=ActivityRecord{7586029 u0 com.xhyn.adobo.launcher/.L4D2Activity t14448 d0}"
+        ],
+        "moving_screenshots": true,
+        "no_fatal_native_marker": true
+      }
+    },
+    "turnip-mode0": {
+      "menu_audit": {
+        "matched": 26,
+        "different": 0,
+        "unrecognized": 0,
+        "no_readback": 0,
+        "deferred": 4
+      },
+      "dxvk_options_match": true,
+      "gpl_feature": "1",
+      "live_modes": [
+        {
+          "mode": 1,
+          "same_pid": true,
+          "swapchain_events": 2,
+          "pipeline_events": 1,
+          "stable_after_settle": true
+        },
+        {
+          "mode": 2,
+          "same_pid": true,
+          "swapchain_events": 2,
+          "pipeline_events": 2,
+          "stable_after_settle": true
+        },
+        {
+          "mode": 3,
+          "same_pid": true,
+          "swapchain_events": 2,
+          "pipeline_events": 3,
+          "stable_after_settle": true
+        },
+        {
+          "mode": 0,
+          "same_pid": true,
+          "swapchain_events": 3,
+          "pipeline_events": 4,
+          "stable_after_settle": true
+        }
+      ],
+      "resume": {
+        "passed": true,
+        "same_pid": "23741",
+        "home_dwell_s": 6,
+        "home_focus": [
+          "topResumedActivity=ActivityRecord{15754351 u0 com.bbk.launcher2/.Launcher t13 d0}"
+        ],
+        "resume_focus": [
+          "topResumedActivity=ActivityRecord{64201518 u0 com.xhyn.adobo.launcher/.L4D2Activity t14359 d0}"
+        ],
+        "moving_screenshots": true,
+        "no_fatal_native_marker": true
+      }
+    },
+    "stock-final/map": {
+      "map_audit": {
+        "matched": 30,
+        "different": 0,
+        "unrecognized": 0,
+        "no_readback": 0,
+        "deferred": 0
+      },
+      "dxvk_options_match": true,
+      "gpl_feature": "0"
+    },
+    "perfetto": {
+      "map_audit": {
+        "matched": 30,
+        "different": 0,
+        "unrecognized": 0,
+        "no_readback": 0,
+        "deferred": 0
+      },
+      "dxvk_options_match": true,
+      "gpl_feature": "1"
+    },
+    "telemetry_lifecycle": {
+      "passed": true,
+      "pid": "20152",
+      "hud": {
+        "samples": 305,
+        "pss_reads": 77,
+        "cpu_reads": 305,
+        "ram_reads": 305,
+        "extended_reads": 77,
+        "mask": 7,
+        "thread": "adobo-telemetry"
+      },
+      "drawer": {
+        "samples": 310,
+        "pss_reads": 78,
+        "cpu_reads": 310,
+        "ram_reads": 310,
+        "extended_reads": 77,
+        "mask": 3,
+        "thread": "adobo-telemetry"
+      },
+      "drawer_later": {
+        "samples": 318,
+        "pss_reads": 80,
+        "cpu_reads": 318,
+        "ram_reads": 318,
+        "extended_reads": 77,
+        "mask": 3,
+        "thread": "adobo-telemetry"
+      },
+      "hud_restored": {
+        "samples": 322,
+        "pss_reads": 81,
+        "cpu_reads": 322,
+        "ram_reads": 322,
+        "extended_reads": 78,
+        "mask": 7,
+        "thread": "adobo-telemetry"
+      },
+      "home": {
+        "samples": 325,
+        "pss_reads": 82,
+        "cpu_reads": 325,
+        "ram_reads": 325,
+        "extended_reads": 79,
+        "mask": 0,
+        "thread": "adobo-telemetry"
+      },
+      "home_later": {
+        "samples": 325,
+        "pss_reads": 82,
+        "cpu_reads": 325,
+        "ram_reads": 325,
+        "extended_reads": 79,
+        "mask": 0,
+        "thread": "adobo-telemetry"
+      },
+      "resumed": {
+        "samples": 330,
+        "pss_reads": 84,
+        "cpu_reads": 330,
+        "ram_reads": 330,
+        "extended_reads": 81,
+        "mask": 7,
+        "thread": "adobo-telemetry"
+      }
+    },
+    "fps_only": {
+      "passed": true,
+      "pid": "21906",
+      "first": {
+        "samples": 0,
+        "pss_reads": 0,
+        "cpu_reads": 0,
+        "ram_reads": 0,
+        "extended_reads": 0,
+        "mask": 0,
+        "thread": "adobo-telemetry"
+      },
+      "later": {
+        "samples": 0,
+        "pss_reads": 0,
+        "cpu_reads": 0,
+        "ram_reads": 0,
+        "extended_reads": 0,
+        "mask": 0,
+        "thread": "adobo-telemetry"
+      }
+    },
+    "component_identity": {
+      "changed": [
+        "lib/arm64-v8a/libl4d2_vulkan.so"
+      ],
+      "others_identical": true,
+      "sha256": {
+        "classes.dex": "a49c71cfbd47c534222fc05ba9a3a6d866f251279ef8861ab2ec99f917ca9174",
+        "classes2.dex": "17a5b1c0bc09d9648b4fc3203da35fac2938753b363d38b71dc6a6fcf58ab219",
+        "classes3.dex": "5c65838fed2ac403fb958df60c24074451e75187bf29ff2ed079083a4084e35f",
+        "classes5.dex": "f3e0eb09a2912fea4708863317dbace25696aa99c0fbf7a9b1a2c4e4ce481dca",
+        "classes6.dex": "b2425fafd5c6e603067458fd73d972ee09cffa6f859230321578a93b0879566c",
+        "lib/arm64-v8a/libSDL3.so": "7de7ece49cc546a2250b000933e9de3bfdc1a10bb70f03e61398e84ba9a17515",
+        "lib/arm64-v8a/libc++_shared.so": "4397241b4bd20a8e579bfb41d21107857e12985f6a01ca0c2a5f83380d1270b4",
+        "lib/arm64-v8a/libdxvk_d3d9.so": "ac12595ddc6cc6277a0cda9392a51cecf8f73c646f784afee09785a734f75093",
+        "lib/arm64-v8a/libfile_redirect_hook.so": "f9b5583035498bd66c1e48e00171e0a098503aad48ccfba5070018490da1a649",
+        "lib/arm64-v8a/libgsl_alloc_hook.so": "e7b445f723f029370c9e216437fcfe8509217366ec5b82204a8a471a41e39855",
+        "lib/arm64-v8a/libhook_impl.so": "649de440eba3652d1146774607a889963c79a4e7860a26bf70bbdbe199fe2d4b",
+        "lib/arm64-v8a/libl4d2_touchpreview.so": "81126b03bb361c00f72ae2d20e25154af2f0a69cc7935ccdca4323783ae42e07",
+        "lib/arm64-v8a/libl4d2_vkcheck.so": "e638a374832f4a86392d64df2153d453533c3a5479956b6b0b4a6b62659f8ca7",
+        "lib/arm64-v8a/libl4d2_vulkan.so": "8a4289d8d8b1804131b2daed9f83dfb4cee44dcdf89826f78e648f20edeb03c8",
+        "lib/arm64-v8a/libmain.so": "f58174baa06fea24ef6c95bd3403084418b6bf6c64ce5c5815b1a64b06cfdde7",
+        "lib/arm64-v8a/libmain_hook.so": "699a5e682688d97ecb8830e01fe2f67f295b0e3665c37c61c3978d86241855ec",
+        "lib/arm64-v8a/libvkd3d-shader.so": "45e64c687de7ec2e7026fe6f07c1b6a9cf6f3ad7be81b22c0cc31ff545a99ff9",
+        "lib/arm64-v8a/libvulkan_freedreno.so": "f8944e289e6630ba3a1b7f82552b62ab7e949914530fde72ed67e3e3cbd232c1",
+        "classes4.dex": "5d58b9c4e0120166458dfe79e498a733b6109deee83ec3ffbb8871a7d519aca9"
+      }
+    }
+  },
+  "benchmark_policies": [
+    {
+      "observed_frames": 1714,
+      "p50_ms": 16.903281,
+      "p95_ms": 21.393698,
+      "p99_ms": 22.800469,
+      "max_ms": 3273.766144,
+      "over_ms": {
+        "50": 3,
+        "100": 3,
+        "250": 2
+      },
+      "dropped_events": 18,
+      "missing_frame_ids": 0,
+      "begin_ns": 213074700360072,
+      "end_ns": 213107426295893,
+      "observed_s": 32.725935821,
+      "pid": "10400",
+      "policy": "base",
+      "cache": "cold",
+      "ready_wall_s": 33.04043486199953,
+      "compiler_threads": 4,
+      "frame_pace": "max-frame-latency",
+      "cache_tag": "b2_a1012cbe_base",
+      "interval_rate_hz": 52.37436171038808,
+      "drop_counter_before": 2,
+      "drop_counter_end": 18,
+      "dropped_during_sample": 16,
+      "cache_metrics": [
+        {
+          "name": "l4d2-v1-20803-1124406273-109457507-37fa6b128e7fa058ec44b700dab5adcf.metrics.csv",
+          "loaded_bytes": 0,
+          "last": {
+            "elapsed_s": "70.143",
+            "calls": "1142",
+            "compile_ms": "13100.013",
+            "calls_over_16ms": "278",
+            "saved_bytes": "9034782",
+            "snapshot_ms": "10.858"
+          }
+        }
+      ],
+      "effective_policy_matches": true
+    },
+    {
+      "observed_frames": 1708,
+      "p50_ms": 16.954322,
+      "p95_ms": 21.472813,
+      "p99_ms": 22.794479,
+      "max_ms": 2808.828801,
+      "over_ms": {
+        "50": 3,
+        "100": 3,
+        "250": 2
+      },
+      "dropped_events": 29,
+      "missing_frame_ids": 0,
+      "begin_ns": 213449351099512,
+      "end_ns": 213481488028823,
+      "observed_s": 32.136929311,
+      "pid": "16677",
+      "policy": "base",
+      "cache": "warm",
+      "ready_wall_s": 31.026362090000475,
+      "compiler_threads": 4,
+      "frame_pace": "max-frame-latency",
+      "cache_tag": "b2_a1012cbe_base",
+      "interval_rate_hz": 53.14757933065423,
+      "drop_counter_before": 1,
+      "drop_counter_end": 29,
+      "dropped_during_sample": 28,
+      "cache_metrics": [
+        {
+          "name": "l4d2-v1-20803-1124406273-109457507-37fa6b128e7fa058ec44b700dab5adcf.metrics.csv",
+          "loaded_bytes": 9034782,
+          "last": {
+            "elapsed_s": "40.157",
+            "calls": "1142",
+            "compile_ms": "57.168",
+            "calls_over_16ms": "0",
+            "saved_bytes": "0",
+            "snapshot_ms": "7.032"
+          }
+        }
+      ],
+      "effective_policy_matches": true
+    },
+    {
+      "observed_frames": 1721,
+      "p50_ms": 16.91448,
+      "p95_ms": 21.38526,
+      "p99_ms": 22.484687,
+      "max_ms": 3093.080519,
+      "over_ms": {
+        "50": 3,
+        "100": 3,
+        "250": 2
+      },
+      "dropped_events": 24,
+      "missing_frame_ids": 1,
+      "begin_ns": 213226080962306,
+      "end_ns": 213258731609637,
+      "observed_s": 32.650647331,
+      "pid": "12737",
+      "policy": "lowpace",
+      "cache": "cold",
+      "ready_wall_s": 32.26307008200092,
+      "compiler_threads": 4,
+      "frame_pace": "low-latency",
+      "cache_tag": "b2_e4315609_lowpace",
+      "interval_rate_hz": 52.70952157711142,
+      "drop_counter_before": 2,
+      "drop_counter_end": 24,
+      "dropped_during_sample": 22,
+      "cache_metrics": [
+        {
+          "name": "l4d2-v1-20803-1124406273-109457507-37fa6b128e7fa058ec44b700dab5adcf.metrics.csv",
+          "loaded_bytes": 0,
+          "last": {
+            "elapsed_s": "70.145",
+            "calls": "1142",
+            "compile_ms": "12957.016",
+            "calls_over_16ms": "286",
+            "saved_bytes": "9034782",
+            "snapshot_ms": "7.660"
+          }
+        }
+      ],
+      "effective_policy_matches": true
+    },
+    {
+      "observed_frames": 1740,
+      "p50_ms": 16.976406,
+      "p95_ms": 21.522343,
+      "p99_ms": 22.694636,
+      "max_ms": 2812.690832,
+      "over_ms": {
+        "50": 3,
+        "100": 3,
+        "250": 2
+      },
+      "dropped_events": 25,
+      "missing_frame_ids": 0,
+      "begin_ns": 213299471614674,
+      "end_ns": 213332058074245,
+      "observed_s": 32.586459571,
+      "pid": "13511",
+      "policy": "lowpace",
+      "cache": "warm",
+      "ready_wall_s": 30.45190310900034,
+      "compiler_threads": 4,
+      "frame_pace": "low-latency",
+      "cache_tag": "b2_e4315609_lowpace",
+      "interval_rate_hz": 53.3964113594131,
+      "drop_counter_before": 1,
+      "drop_counter_end": 25,
+      "dropped_during_sample": 24,
+      "cache_metrics": [
+        {
+          "name": "l4d2-v1-20803-1124406273-109457507-37fa6b128e7fa058ec44b700dab5adcf.metrics.csv",
+          "loaded_bytes": 9034782,
+          "last": {
+            "elapsed_s": "40.148",
+            "calls": "1142",
+            "compile_ms": "58.066",
+            "calls_over_16ms": "0",
+            "saved_bytes": "0",
+            "snapshot_ms": "7.822"
+          }
+        }
+      ],
+      "effective_policy_matches": true
+    },
+    {
+      "observed_frames": 1696,
+      "p50_ms": 16.974167,
+      "p95_ms": 21.42625,
+      "p99_ms": 22.668958,
+      "max_ms": 3056.503436,
+      "over_ms": {
+        "50": 3,
+        "100": 3,
+        "250": 2
+      },
+      "dropped_events": 11,
+      "missing_frame_ids": 0,
+      "begin_ns": 213151163160251,
+      "end_ns": 213183537674822,
+      "observed_s": 32.374514571,
+      "pid": "11729",
+      "policy": "workers2",
+      "cache": "cold",
+      "ready_wall_s": 33.132122782000806,
+      "compiler_threads": 2,
+      "frame_pace": "max-frame-latency",
+      "cache_tag": "b2_e1a332e6_workers2",
+      "interval_rate_hz": 52.38688587223543,
+      "drop_counter_before": 1,
+      "drop_counter_end": 11,
+      "dropped_during_sample": 10,
+      "cache_metrics": [
+        {
+          "name": "l4d2-v1-20803-1124406273-109457507-37fa6b128e7fa058ec44b700dab5adcf.metrics.csv",
+          "loaded_bytes": 0,
+          "last": {
+            "elapsed_s": "70.146",
+            "calls": "1142",
+            "compile_ms": "11841.160",
+            "calls_over_16ms": "196",
+            "saved_bytes": "9034782",
+            "snapshot_ms": "7.423"
+          }
+        }
+      ],
+      "effective_policy_matches": true
+    },
+    {
+      "observed_frames": 1696,
+      "p50_ms": 16.886197,
+      "p95_ms": 21.561406,
+      "p99_ms": 22.649167,
+      "max_ms": 2980.785728,
+      "over_ms": {
+        "50": 3,
+        "100": 3,
+        "250": 2
+      },
+      "dropped_events": 21,
+      "missing_frame_ids": 0,
+      "begin_ns": 213375351189020,
+      "end_ns": 213407600277341,
+      "observed_s": 32.249088321,
+      "pid": "15168",
+      "policy": "workers2",
+      "cache": "warm",
+      "ready_wall_s": 32.75559741100005,
+      "compiler_threads": 2,
+      "frame_pace": "max-frame-latency",
+      "cache_tag": "b2_e1a332e6_workers2",
+      "interval_rate_hz": 52.59063397756881,
+      "drop_counter_before": 2,
+      "drop_counter_end": 21,
+      "dropped_during_sample": 19,
+      "cache_metrics": [
+        {
+          "name": "l4d2-v1-20803-1124406273-109457507-37fa6b128e7fa058ec44b700dab5adcf.metrics.csv",
+          "loaded_bytes": 9034782,
+          "last": {
+            "elapsed_s": "40.143",
+            "calls": "1142",
+            "compile_ms": "59.453",
+            "calls_over_16ms": "0",
+            "saved_bytes": "0",
+            "snapshot_ms": "6.624"
+          }
+        }
+      ],
+      "effective_policy_matches": true
+    }
+  ],
+  "system_trace_scheduling": [
+    {
+      "frame": "429",
+      "tid": "19551",
+      "observed_ms": "2593.475000",
+      "state": "Running",
+      "io_wait": "[NULL]",
+      "blocked_function": "[NULL]",
+      "state_ms": "2523.792000"
+    },
+    {
+      "frame": "429",
+      "tid": "19551",
+      "observed_ms": "2593.475000",
+      "state": "R",
+      "io_wait": "[NULL]",
+      "blocked_function": "[NULL]",
+      "state_ms": "11.693000"
+    },
+    {
+      "frame": "429",
+      "tid": "19551",
+      "observed_ms": "2593.475000",
+      "state": "S",
+      "io_wait": "[NULL]",
+      "blocked_function": "[NULL]",
+      "state_ms": "7.212000"
+    },
+    {
+      "frame": "429",
+      "tid": "19551",
+      "observed_ms": "2593.475000",
+      "state": "R+",
+      "io_wait": "[NULL]",
+      "blocked_function": "[NULL]",
+      "state_ms": "1.425000"
+    },
+    {
+      "frame": "429",
+      "tid": "19551",
+      "observed_ms": "2593.475000",
+      "state": "D",
+      "io_wait": "[NULL]",
+      "blocked_function": "[NULL]",
+      "state_ms": "1.169000"
+    },
+    {
+      "frame": "457",
+      "tid": "19551",
+      "observed_ms": "122.472000",
+      "state": "Running",
+      "io_wait": "[NULL]",
+      "blocked_function": "[NULL]",
+      "state_ms": "120.113000"
+    },
+    {
+      "frame": "457",
+      "tid": "19551",
+      "observed_ms": "122.472000",
+      "state": "S",
+      "io_wait": "[NULL]",
+      "blocked_function": "[NULL]",
+      "state_ms": "2.128000"
+    },
+    {
+      "frame": "457",
+      "tid": "19551",
+      "observed_ms": "122.472000",
+      "state": "R",
+      "io_wait": "[NULL]",
+      "blocked_function": "[NULL]",
+      "state_ms": "0.230000"
+    },
+    {
+      "frame": "458",
+      "tid": "19551",
+      "observed_ms": "878.191000",
+      "state": "Running",
+      "io_wait": "[NULL]",
+      "blocked_function": "[NULL]",
+      "state_ms": "723.069000"
+    },
+    {
+      "frame": "458",
+      "tid": "19551",
+      "observed_ms": "878.191000",
+      "state": "S",
+      "io_wait": "[NULL]",
+      "blocked_function": "[NULL]",
+      "state_ms": "124.787000"
+    },
+    {
+      "frame": "458",
+      "tid": "19551",
+      "observed_ms": "878.191000",
+      "state": "R",
+      "io_wait": "[NULL]",
+      "blocked_function": "[NULL]",
+      "state_ms": "30.109000"
+    },
+    {
+      "frame": "458",
+      "tid": "19551",
+      "observed_ms": "878.191000",
+      "state": "R+",
+      "io_wait": "[NULL]",
+      "blocked_function": "[NULL]",
+      "state_ms": "0.173000"
+    },
+    {
+      "frame": "458",
+      "tid": "19551",
+      "observed_ms": "878.191000",
+      "state": "D",
+      "io_wait": "[NULL]",
+      "blocked_function": "[NULL]",
+      "state_ms": "0.053000"
+    }
+  ],
+  "startup_demo_failure": {
+    "v139-trace-off": {
+      "crashed": true,
+      "map_ready": false,
+      "error": "Fatal native marker"
+    },
+    "v140-trace-off": {
+      "crashed": true,
+      "map_ready": false,
+      "error": "Fatal native marker"
+    }
+  },
+  "restoration": {
+    "restored": {
+      "left4dead2/addonlist.txt": true,
+      "save/dxvk.conf": true,
+      "left4dead2/cfg/adobo_graphics.cfg": true,
+      "left4dead2/cfg/autoexec.cfg": true,
+      "system_vulkan.txt": true,
+      "left4dead2/cfg/video.txt": true,
+      "left4dead2/cfg/config.cfg": true,
+      "left4dead2/console.log": true,
+      "prefs/l4d2_launcher_prefs.xml": true,
+      "prefs/l4d2_lan_prefs.xml": true,
+      "log.tag.L4D2-Native": true,
+      "log.tag.SDL": true,
+      "log.tag.L4D2-VkPost": true,
+      "persist.sys.log.ctrl": true,
+      "private/renderer-test.conf": true,
+      "private/stall-test.conf": true,
+      "removed/b2_92bb8c43_workers2": true,
+      "removed/b2_a1012cbe_base": true,
+      "removed/b2_abd4b014_base": true,
+      "removed/b2_c2756e78_lowpace": true,
+      "removed/b2_e1a332e6_workers2": true,
+      "removed/b2_e4315609_lowpace": true,
+      "removed/b2_record": true
+    },
+    "disabled_addons": 72,
+    "game_stopped": true,
+    "installed_apk_sha256": "8857c33540e3e73996787b0a26461063847a8fc34dc76ddb4e94cf8e5a59ddbe",
+    "package": "com.xhyn.adobo.launcher"
+  },
+  "source": {
+    "baseline_files": 41,
+    "expected_changed": [
+      "android/app/build.gradle",
+      "android/app/jni/vulkan_proxy.c",
+      "android/app/src/main/java/com/xhyn/adobo/launcher/InGameOverlayMenu.kt",
+      "android/app/src/main/java/com/xhyn/adobo/launcher/L4D2Activity.kt",
+      "android/app/src/main/java/com/xhyn/adobo/launcher/TouchHudView.kt",
+      "gen/d3d9_bridge_gen.cpp",
+      "runtime/d3d9_bridge.cpp",
+      "runtime/d3d9_shader.cpp",
+      "runtime/d3d9_vertex.cpp",
+      "runtime/perf.c",
+      "runtime/renderer_profile.c",
+      "runtime/stall_trace.c",
+      "runtime/stall_trace.h",
+      "runtime/turnip_env.c",
+      "tools/gen_d3d9_bridge.py"
+    ],
+    "protected_unchanged": [
+      "runtime/shims/input.c",
+      "android/app/src/main/java/com/xhyn/adobo/launcher/LauncherState.kt",
+      "android/app/src/main/java/com/xhyn/adobo/launcher/LauncherRepository.kt",
+      "android/app/src/main/java/com/xhyn/adobo/launcher/LauncherActivity.kt",
+      "android/app/src/main/java/com/xhyn/adobo/launcher/SettingsScreen.kt",
+      "tools/audit_renderer_settings.py",
+      "android/app/jni/vulkan_post.h",
+      "android/app/jni/CMakeLists.txt",
+      "tools/build_android.py",
+      "android/app/src/main/java/org/libsdl/app/HIDDevice.java",
+      "android/app/src/main/java/org/libsdl/app/HIDDeviceBLESteamController.java",
+      "android/app/src/main/java/org/libsdl/app/HIDDeviceManager.java",
+      "android/app/src/main/java/org/libsdl/app/HIDDeviceUSB.java",
+      "android/app/src/main/java/org/libsdl/app/SDL.java",
+      "android/app/src/main/java/org/libsdl/app/SDLActivity.java",
+      "android/app/src/main/java/org/libsdl/app/SDLAudioManager.java",
+      "android/app/src/main/java/org/libsdl/app/SDLControllerManager.java",
+      "android/app/src/main/java/org/libsdl/app/SDLDummyEdit.java",
+      "android/app/src/main/java/org/libsdl/app/SDLInputConnection.java",
+      "android/app/src/main/java/org/libsdl/app/SDLSensorManager.java",
+      "android/app/src/main/java/org/libsdl/app/SDLSurface.java",
+      "reference/prebuilts/libdxvk_d3d9.so",
+      "reference/prebuilts/libvulkan_freedreno.so",
+      "reference/renderer/android-arm64/lib/libdxvk_d3d9.so",
+      "artifacts/cpu-optimization-2026-11-26/training/manifest.json",
+      "runtime/perf.h"
+    ],
+    "hashes": {
+      "runtime/shims/input.c": "701c6ea2f52be841bcabf2892a81c192f6e2c769ee9f869d35bbbe8c1af3531d",
+      "android/app/build.gradle": "63a65ac5aad57e14457ba0fecc17823b7ed063879e7bfc7b991f1d8f91701668",
+      "android/app/src/main/java/com/xhyn/adobo/launcher/LauncherState.kt": "660a5b3aaf5052085744be1c530fc5bdf8b5995e25fc8a69ede20cb58e9b6268",
+      "android/app/src/main/java/com/xhyn/adobo/launcher/LauncherRepository.kt": "ba93f430f3e55f61d7c4f0af070d18dce96aaa8c0b3af2e0dfa408bc14724fe2",
+      "android/app/src/main/java/com/xhyn/adobo/launcher/LauncherActivity.kt": "682ff291c9599e981422f560a0186c5c0b26b17325f637ace4f82f5756d49bcc",
+      "android/app/src/main/java/com/xhyn/adobo/launcher/SettingsScreen.kt": "d6190a87c9a442a630516672659e0071efafb24227aee35c85cf77e1db9cbb4f",
+      "android/app/src/main/java/com/xhyn/adobo/launcher/InGameOverlayMenu.kt": "bb6125921679babc6975d8bad3d3c5708468ab19c6bcb7e4908cefe0ef664d4d",
+      "tools/audit_renderer_settings.py": "ed4bdd194558e448a70de61a3ebd5f5f5173d69bf34a566457f571239a69d344",
+      "runtime/turnip_env.c": "48fff690a1175f281ecded0d24bfb1b06a849fe14c066a2b4487f62e22690337",
+      "runtime/renderer_profile.c": "a05ee34a9846ad649322876b4cfc73cdaf2f07a2b2dba46d6bbe81bb6daa2cde",
+      "android/app/jni/vulkan_proxy.c": "7e38d3a0771279340091f901abfca03f4b90a1a23026515ef8c53bf561c81b9b",
+      "android/app/jni/vulkan_post.h": "ae88644733824eafa81c46b93c4d6d5f29d1e569388e5cea9b1e1f1be59475d0",
+      "android/app/jni/CMakeLists.txt": "a6b0850dfd33b153c63a21bceeb1fb0d2ba80cebd93f5e8a95a4c2d8e36c8ab3",
+      "tools/build_android.py": "2e690a41a12f73c1d791992eaeba789ba5cbf35f57fb3ade325409c9109b476c",
+      "android/app/src/main/java/org/libsdl/app/HIDDevice.java": "afdeaf583f051583eff5cc9dcbfb983e3e8923e66d1130ff3e30c21afc8f87f1",
+      "android/app/src/main/java/org/libsdl/app/HIDDeviceBLESteamController.java": "0392e60e3ac5d93163f93f742c3aa0541a81356ea056326d7f62d87f8e1f6d27",
+      "android/app/src/main/java/org/libsdl/app/HIDDeviceManager.java": "5bff9432726930a17cad9502191dd807da2e3cbcff2ad6990966b4b4bd9a7757",
+      "android/app/src/main/java/org/libsdl/app/HIDDeviceUSB.java": "6e45f6e71f44e48fc6c2dd38b1fade3877a9d3ae3fbc1b0ef48d7519f4816548",
+      "android/app/src/main/java/org/libsdl/app/SDL.java": "49d13bd76b65b40bc13b8f4ff1333ecf9fc5473a57bb2d216e2a60dc2e5973a4",
+      "android/app/src/main/java/org/libsdl/app/SDLActivity.java": "8fe0c3acd80926f11bc78aa4f4fed1ccd7a82b12bda766d3e58d9f5e9fce472e",
+      "android/app/src/main/java/org/libsdl/app/SDLAudioManager.java": "044f3f2d9d5f3102c4e543d26e4e7d453a0727b9b405eb718c32a58289e94159",
+      "android/app/src/main/java/org/libsdl/app/SDLControllerManager.java": "767477c8e5d5874b5ee394fca9d9b090d43ad7d30c0f609e54d90285c4f9bbce",
+      "android/app/src/main/java/org/libsdl/app/SDLDummyEdit.java": "fb777fa4b4cce4d328229014acf156c2c2f47445dacccd5f74f876a64cdf502b",
+      "android/app/src/main/java/org/libsdl/app/SDLInputConnection.java": "7079f65944ce0f6e8e3ca0293fc79c1e4e050f3b4290c39990723e3a0e40bc9b",
+      "android/app/src/main/java/org/libsdl/app/SDLSensorManager.java": "3ffd781744c54e6809ad61515d254af366d34b44e086db90a296c8f159f13dd7",
+      "android/app/src/main/java/org/libsdl/app/SDLSurface.java": "01fed793bb23420e5144dc36520e1857c6cc67c226540e7ef5ba3aa5f7d9044e",
+      "reference/prebuilts/libdxvk_d3d9.so": "a3099cd7ec774c743a2547f8aa49f8396f4393ec031da03f53de08f24a82044b",
+      "reference/prebuilts/libvulkan_freedreno.so": "f8944e289e6630ba3a1b7f82552b62ab7e949914530fde72ed67e3e3cbd232c1",
+      "reference/renderer/android-arm64/lib/libdxvk_d3d9.so": "d90dc70341aba27ca9502a57a7481c841e97a5d2cda90043d04190c30b14e7a1",
+      "artifacts/cpu-optimization-2026-11-26/training/manifest.json": "a0496c26334549397ca3fbb8e058d92d698d87a5e7c5159ee94c842bd74a64e6",
+      "runtime/perf.c": "b1a10373230e7f7e3e5a0e97ceb568322a2389d787538373fe38f044ed61a448",
+      "runtime/perf.h": "32af74d3d7d45b7a89e4a50a7c09c526d7ece8eee02a07baca0dbc02912e85ac",
+      "runtime/stall_trace.c": "d4a260f96af05471418a703e9775de106605a731e07ab07227e69d2d20a96119",
+      "runtime/stall_trace.h": "029b66f79e87c0e048b75c2e3be9397ad26145a97bcf9b270b52d394c55e2385",
+      "runtime/d3d9_bridge.cpp": "85c1c5b613b15aba2551d81f2901ae4f184bd011dec5cc4f64fdf58aacfad32a",
+      "runtime/d3d9_vertex.cpp": "9fe53fe06ee991611cd4e8438907e5bef0c305680aa881bbbd18deb054b797a0",
+      "runtime/d3d9_shader.cpp": "224f824095c7232590c3e2e2ee181a3e7b1efe7bcd44d6c4f1141109a67e96d2",
+      "gen/d3d9_bridge_gen.cpp": "9ab276bc03b72def8012808282df00e646c961de56fcf7047df6e0faa0c50a16",
+      "tools/gen_d3d9_bridge.py": "bded10d394f873ba057ca8da241dcef67468a40572d7f2bfa0f96da012ce0fe3",
+      "android/app/src/main/java/com/xhyn/adobo/launcher/TouchHudView.kt": "59788082b941b1b86e95de19519f56d1361e8461bb324858a93b51ba3fa8c72f",
+      "android/app/src/main/java/com/xhyn/adobo/launcher/L4D2Activity.kt": "b094727d412d4020bf47c543c319763999d137aebc7193c387041054d447f303"
+    },
+    "additional_hashes": {
+      "android/app/src/main/java/com/xhyn/adobo/launcher/GameTelemetry.kt": "0c0b0b68de54ccaef67b536cfa8ff2ccab9136a2e9e52dcdc9f617867a3c88ca",
+      "android/app/src/main/java/com/xhyn/adobo/launcher/TelemetryState.kt": "e15f451dc656b1c0c5c5b2c21c1f5417e3aaebab6c5645f3a7a2e6391cb13619",
+      "android/app/src/main/java/com/xhyn/adobo/launcher/HudTextCache.kt": "85bd4e7fc769b96f92bb3daa730a77bbdf80afac9da0d5ef1bf91b603333718b",
+      "runtime/vulkan_trace.h": "49314963b84c1f993000cd7f4ffddab5801b10c3d2bc54f7ec19a01532f2d0c7",
+      "android/app/jni/vulkan_trace_hooks.h": "df81f63dbeef0f530d3dca522a51f8c5d5415add6c2638988557dcc4859c153c",
+      "tools/analyze_hitches.py": "62434dea44eae784b821b5b8bdb5c11ea97794689d4b9c78ef63c4a4a734707e",
+      "tools/tests/telemetry_hud_test.py": "b3c8776267a4f5a6afac864af85067fb39cac8fd198186a05fccfc9255523c39",
+      "tools/tests/telemetry_hud_test.kt": "245ff963c9c1b7a80229dfd2cfe73a810946297a5f3561e8bc7ee37c3e6b7f91",
+      "tools/tests/hitch_analysis_test.py": "c790ce274ed4d42884b1849a135e7f67cb8bc19f3528e236f93463776c57bde3",
+      "tools/tests/vulkan_post_test.c": "66c5689946c3f9697d45d299f1244523cdfa79df2fd9a1ba99b196112a688ee8",
+      "tools/tests/stall_trace_test.c": "02beb7c57cebd95f09dfedd6ca28c1b754969ba62f3614e4dafd531de52ceaaa",
+      "PROJECT_HANDOFF.md": "68537f3f64628e8cdc628f93409382897f268d42b749fed6a33f8384f15d1a6c",
+      "docs/PERFORMANCE_BATCH2.md": "94d6e2583846eaf2a335caf27c5d616aab763ad2467065df74ca5a341f32bf28",
+      "docs/STABILITY_STATUS.md": "3e9c7cd3ed1dcd214cbb5eac24f5441ddecb6257ed673fa24bfb74955b09568a",
+      "docs/BUILD_GUIDE.md": "b57e5e292b25c7f6f3813f70d63c7ea80bcdde26a92a8dce262c7513ebccacb8",
+      "docs/GPL_ADRENO.md": "f5e2d175d072a38f0e7d59e5fa0192bec8b8149e90234ef345d981006cfd0efd",
+      "docs/DXVK_BACKEND_PLAN.md": "044be074c919cddca24574406c46b6d044c3598a5fd6c5671b390d77bb6e1ff8"
+    }
+  },
+  "retained_defaults": {
+    "compiler_threads": 4,
+    "frame_pace": "max-frame-latency",
+    "max_frame_latency": 1,
+    "present_interval": 0,
+    "persistent_caches": true,
+    "legacy_async": false
+  },
+  "limitations": [
+    "Long early-map pauses remain; sampled pauses are CPU-heavy but exact functions are unidentified.",
+    "No v139/v140 FPS uplift, full-game, sustained-combat, physical-Mali/other-Adreno or LAN acceptance.",
+    "Native SurfaceView latched cadence was not exposed by this FrameTimeline capture.",
+    "Direct startup +playdemo crashes on baseline v139 and v140; delayed console playback works.",
+    "One short sample per policy/cache condition, diagnostic overhead, thermal status0\u20131, native trace drops and partial boundary coverage."
+  ]
+}

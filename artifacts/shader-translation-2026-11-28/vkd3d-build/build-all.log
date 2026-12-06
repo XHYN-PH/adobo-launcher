@@ -1,0 +1,49 @@
+  PERL     include/private/foundation.h
+  PERL     include/private/appkit.h
+  PERL     include/private/quartzcore.h
+make  all-am
+make[1]: Entering directory '/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/vkd3d-build'
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-vkd3d_shader_main.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-hlsl.tab.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-hlsl.yy.lo
+libs/vkd3d-shader/hlsl.tab.c:10218:9: warning: variable 'hlsl_yynerrs' set but not used [-Wunused-but-set-variable]
+ 10218 |     int yynerrs = 0;
+       |         ^
+libs/vkd3d-shader/hlsl.tab.c:74:25: note: expanded from macro 'yynerrs'
+   74 | #define yynerrs         hlsl_yynerrs
+      |                         ^
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-preproc.tab.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-preproc.yy.lo
+libs/vkd3d-shader/preproc.tab.c:1520:9: warning: variable 'preproc_yynerrs' set but not used [-Wunused-but-set-variable]
+ 1520 |     int yynerrs = 0;
+      |         ^
+libs/vkd3d-shader/preproc.tab.c:74:25: note: expanded from macro 'yynerrs'
+   74 | #define yynerrs         preproc_yynerrs
+      |                         ^
+1 warning generated.
+  CC       libs/vkd3d-common/blob.lo
+1 warning generated.
+  CC       libs/vkd3d-common/debug.lo
+  CC       libs/vkd3d-common/error.lo
+  CC       libs/vkd3d-common/memory.lo
+  CC       libs/vkd3d-common/string.lo
+  GEN      libvkd3d.pc
+  GEN      libvkd3d-shader.pc
+  GEN      libvkd3d-utils.pc
+  CC       programs/vkd3d-dxbc/vkd3d_dxbc-main.o
+  CC       libs/vkd3d/libvkd3d_la-cache.lo
+  CC       libs/vkd3d/libvkd3d_la-command.lo
+  CC       libs/vkd3d/libvkd3d_la-device.lo
+  CC       libs/vkd3d/libvkd3d_la-resource.lo
+  CC       libs/vkd3d/libvkd3d_la-state.lo
+  CC       libs/vkd3d/libvkd3d_la-utils.lo
+  CC       libs/vkd3d/libvkd3d_la-vkd3d_main.lo
+  CC       libs/vkd3d-utils/libvkd3d_utils_la-reflection.lo
+  CC       libs/vkd3d-utils/libvkd3d_utils_la-vkd3d_utils_main.lo
+  CCLD     libvkd3d-common.la
+  CCLD     libvkd3d-shader.la
+  CCLD     libvkd3d.la
+  CCLD     vkd3d-compiler
+  CCLD     vkd3d-dxbc
+  CCLD     libvkd3d-utils.la
+make[1]: Leaving directory '/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/vkd3d-build'

@@ -1,0 +1,661 @@
+{
+  "requested_dxvk_options": {
+    "dxvk.enableAsync": {
+      "requested": "False",
+      "logged": "False",
+      "matches": true
+    },
+    "dxvk.enableGraphicsPipelineLibrary": {
+      "requested": "Auto",
+      "logged": "Auto",
+      "matches": true
+    },
+    "dxvk.gplAsyncCache": {
+      "requested": "True",
+      "logged": "True",
+      "matches": true
+    },
+    "dxvk.framePace": {
+      "requested": "max-frame-latency",
+      "logged": "max-frame-latency",
+      "matches": true
+    },
+    "dxvk.numCompilerThreads": {
+      "requested": "4",
+      "logged": "4",
+      "matches": true
+    },
+    "d3d9.maxFrameLatency": {
+      "requested": "1",
+      "logged": "1",
+      "matches": true
+    },
+    "d3d9.presentInterval": {
+      "requested": "0",
+      "logged": "0",
+      "matches": true
+    },
+    "d3d9.samplerAnisotropy": {
+      "requested": "-1",
+      "logged": "-1",
+      "matches": true
+    },
+    "d3d9.maxAvailableMemory": {
+      "requested": "1024",
+      "logged": "1024",
+      "matches": true
+    },
+    "d3d9.floatEmulation": {
+      "requested": "Auto",
+      "logged": "Auto",
+      "matches": true
+    },
+    "d3d9.enableShadowSamplers": {
+      "requested": "False",
+      "logged": "False",
+      "matches": true
+    },
+    "d3d9.hideAmdGpu": {
+      "requested": "False",
+      "logged": "False",
+      "matches": true
+    }
+  },
+  "all_requested_options_logged": true,
+  "driver_capability_reports": [
+    [
+      "turnip",
+      "1",
+      "1",
+      "1"
+    ]
+  ],
+  "dxvk_gpl_feature": "1",
+  "phase": "map",
+  "cvar_audits": [
+    {
+      "phase": "menu",
+      "id": "1210342239",
+      "complete": true,
+      "bounded_readbacks": true,
+      "cvars": {
+        "mat_monitorgamma": {
+          "requested": "2.00",
+          "setter_called": true,
+          "readback": "2.000000",
+          "status": "matched"
+        },
+        "mat_monitorgamma_tv_enabled": {
+          "requested": "1",
+          "setter_called": true,
+          "readback": "1",
+          "status": "matched"
+        },
+        "cl_viewmodelfovsurvivor": {
+          "requested": "68",
+          "setter_called": false,
+          "deferred_reason": "client_not_ready",
+          "readback": null,
+          "status": "deferred"
+        },
+        "mat_picmip": {
+          "requested": "0",
+          "setter_called": true,
+          "readback": "0",
+          "status": "matched"
+        },
+        "r_rootlod": {
+          "requested": "0",
+          "setter_called": true,
+          "readback": "0",
+          "status": "matched"
+        },
+        "r_lod": {
+          "requested": "0",
+          "setter_called": true,
+          "readback": "0",
+          "status": "matched"
+        },
+        "mat_reducefillrate": {
+          "requested": "0",
+          "setter_called": true,
+          "readback": "0",
+          "status": "matched"
+        },
+        "mat_specular": {
+          "requested": "1",
+          "setter_called": true,
+          "readback": "1",
+          "status": "matched"
+        },
+        "mat_bumpmap": {
+          "requested": "1",
+          "setter_called": true,
+          "readback": "1",
+          "status": "matched"
+        },
+        "mat_phong": {
+          "requested": "1",
+          "setter_called": true,
+          "readback": "1",
+          "status": "matched"
+        },
+        "cl_particle_fallback_base": {
+          "requested": "0",
+          "setter_called": false,
+          "deferred_reason": "client_not_ready",
+          "readback": null,
+          "status": "deferred"
+        },
+        "r_decals": {
+          "requested": "2048",
+          "setter_called": true,
+          "readback": "2048",
+          "status": "matched"
+        },
+        "r_waterforceexpensive": {
+          "requested": "1",
+          "setter_called": false,
+          "deferred_reason": "client_not_ready",
+          "readback": null,
+          "status": "deferred"
+        },
+        "r_waterforcereflectentities": {
+          "requested": "0",
+          "setter_called": false,
+          "deferred_reason": "client_not_ready",
+          "readback": null,
+          "status": "deferred"
+        },
+        "r_shadows": {
+          "requested": "1",
+          "setter_called": true,
+          "readback": "1",
+          "status": "matched"
+        },
+        "r_shadowrendertotexture": {
+          "requested": "1",
+          "setter_called": true,
+          "readback": "1",
+          "status": "matched"
+        },
+        "r_flashlightdepthtexture": {
+          "requested": "1",
+          "setter_called": true,
+          "readback": "1",
+          "status": "matched"
+        },
+        "r_flashlightrender": {
+          "requested": "1",
+          "setter_called": true,
+          "readback": "1",
+          "status": "matched"
+        },
+        "mat_supportflashlight": {
+          "requested": "1",
+          "setter_called": true,
+          "readback": "1",
+          "status": "matched"
+        },
+        "mat_queue_mode": {
+          "requested": "2",
+          "setter_called": true,
+          "readback": "2",
+          "status": "matched"
+        },
+        "mem_level": {
+          "requested": "2",
+          "setter_called": true,
+          "readback": "2",
+          "status": "matched"
+        },
+        "mat_colorcorrection": {
+          "requested": "1",
+          "setter_called": true,
+          "readback": "1",
+          "status": "matched"
+        },
+        "mat_hdr_level": {
+          "requested": "2",
+          "setter_called": true,
+          "readback": "2",
+          "status": "matched"
+        },
+        "mat_motion_blur_enabled": {
+          "requested": "0",
+          "setter_called": true,
+          "readback": "0",
+          "status": "matched"
+        },
+        "mat_forceaniso": {
+          "requested": "0",
+          "setter_called": true,
+          "readback": "0",
+          "status": "matched"
+        },
+        "mat_antialias": {
+          "requested": "0",
+          "setter_called": true,
+          "readback": "0",
+          "status": "matched"
+        },
+        "mat_vsync": {
+          "requested": "0",
+          "setter_called": true,
+          "readback": "0",
+          "status": "matched"
+        },
+        "mat_triplebuffered": {
+          "requested": "0",
+          "setter_called": true,
+          "readback": "0",
+          "status": "matched"
+        },
+        "r_dynamic": {
+          "requested": "1",
+          "setter_called": true,
+          "readback": "1",
+          "status": "matched"
+        },
+        "mat_grain_scale_override": {
+          "requested": "1.0",
+          "setter_called": true,
+          "readback": "1",
+          "status": "matched"
+        }
+      },
+      "cvar_status_counts": {
+        "matched": 26,
+        "different": 0,
+        "unrecognized": 0,
+        "no_readback": 0,
+        "deferred": 4
+      }
+    },
+    {
+      "phase": "map",
+      "id": "79255799605",
+      "complete": true,
+      "bounded_readbacks": true,
+      "cvars": {
+        "mat_monitorgamma": {
+          "requested": "2.00",
+          "setter_called": true,
+          "readback": "2.00",
+          "status": "matched"
+        },
+        "mat_monitorgamma_tv_enabled": {
+          "requested": "1",
+          "setter_called": true,
+          "readback": "1",
+          "status": "matched"
+        },
+        "cl_viewmodelfovsurvivor": {
+          "requested": "68",
+          "setter_called": true,
+          "readback": "68",
+          "status": "matched"
+        },
+        "mat_picmip": {
+          "requested": "0",
+          "setter_called": true,
+          "readback": "0",
+          "status": "matched"
+        },
+        "r_rootlod": {
+          "requested": "0",
+          "setter_called": true,
+          "readback": "0",
+          "status": "matched"
+        },
+        "r_lod": {
+          "requested": "0",
+          "setter_called": true,
+          "readback": "0",
+          "status": "matched"
+        },
+        "mat_reducefillrate": {
+          "requested": "0",
+          "setter_called": true,
+          "readback": "0",
+          "status": "matched"
+        },
+        "mat_specular": {
+          "requested": "1",
+          "setter_called": true,
+          "readback": "1",
+          "status": "matched"
+        },
+        "mat_bumpmap": {
+          "requested": "1",
+          "setter_called": true,
+          "readback": "1",
+          "status": "matched"
+        },
+        "mat_phong": {
+          "requested": "1",
+          "setter_called": true,
+          "readback": "1",
+          "status": "matched"
+        },
+        "cl_particle_fallback_base": {
+          "requested": "0",
+          "setter_called": true,
+          "readback": "0",
+          "status": "matched"
+        },
+        "r_decals": {
+          "requested": "2048",
+          "setter_called": true,
+          "readback": "2048",
+          "status": "matched"
+        },
+        "r_waterforceexpensive": {
+          "requested": "1",
+          "setter_called": true,
+          "readback": "1",
+          "status": "matched"
+        },
+        "r_waterforcereflectentities": {
+          "requested": "0",
+          "setter_called": true,
+          "readback": "0",
+          "status": "matched"
+        },
+        "r_shadows": {
+          "requested": "1",
+          "setter_called": true,
+          "readback": "1",
+          "status": "matched"
+        },
+        "r_shadowrendertotexture": {
+          "requested": "1",
+          "setter_called": true,
+          "readback": "1",
+          "status": "matched"
+        },
+        "r_flashlightdepthtexture": {
+          "requested": "1",
+          "setter_called": true,
+          "readback": "1",
+          "status": "matched"
+        },
+        "r_flashlightrender": {
+          "requested": "1",
+          "setter_called": true,
+          "readback": "1",
+          "status": "matched"
+        },
+        "mat_supportflashlight": {
+          "requested": "1",
+          "setter_called": true,
+          "readback": "1",
+          "status": "matched"
+        },
+        "mat_queue_mode": {
+          "requested": "2",
+          "setter_called": true,
+          "readback": "2",
+          "status": "matched"
+        },
+        "mem_level": {
+          "requested": "2",
+          "setter_called": true,
+          "readback": "2",
+          "status": "matched"
+        },
+        "mat_colorcorrection": {
+          "requested": "1",
+          "setter_called": true,
+          "readback": "1",
+          "status": "matched"
+        },
+        "mat_hdr_level": {
+          "requested": "2",
+          "setter_called": true,
+          "readback": "2",
+          "status": "matched"
+        },
+        "mat_motion_blur_enabled": {
+          "requested": "0",
+          "setter_called": true,
+          "readback": "0",
+          "status": "matched"
+        },
+        "mat_forceaniso": {
+          "requested": "0",
+          "setter_called": true,
+          "readback": "0",
+          "status": "matched"
+        },
+        "mat_antialias": {
+          "requested": "0",
+          "setter_called": true,
+          "readback": "0",
+          "status": "matched"
+        },
+        "mat_vsync": {
+          "requested": "0",
+          "setter_called": true,
+          "readback": "0",
+          "status": "matched"
+        },
+        "mat_triplebuffered": {
+          "requested": "0",
+          "setter_called": true,
+          "readback": "0",
+          "status": "matched"
+        },
+        "r_dynamic": {
+          "requested": "1",
+          "setter_called": true,
+          "readback": "1",
+          "status": "matched"
+        },
+        "mat_grain_scale_override": {
+          "requested": "1.0",
+          "setter_called": true,
+          "readback": "1.0",
+          "status": "matched"
+        }
+      },
+      "cvar_status_counts": {
+        "matched": 30,
+        "different": 0,
+        "unrecognized": 0,
+        "no_readback": 0,
+        "deferred": 0
+      }
+    }
+  ],
+  "cvars": {
+    "mat_monitorgamma": {
+      "requested": "2.00",
+      "setter_called": true,
+      "readback": "2.00",
+      "status": "matched"
+    },
+    "mat_monitorgamma_tv_enabled": {
+      "requested": "1",
+      "setter_called": true,
+      "readback": "1",
+      "status": "matched"
+    },
+    "cl_viewmodelfovsurvivor": {
+      "requested": "68",
+      "setter_called": true,
+      "readback": "68",
+      "status": "matched"
+    },
+    "mat_picmip": {
+      "requested": "0",
+      "setter_called": true,
+      "readback": "0",
+      "status": "matched"
+    },
+    "r_rootlod": {
+      "requested": "0",
+      "setter_called": true,
+      "readback": "0",
+      "status": "matched"
+    },
+    "r_lod": {
+      "requested": "0",
+      "setter_called": true,
+      "readback": "0",
+      "status": "matched"
+    },
+    "mat_reducefillrate": {
+      "requested": "0",
+      "setter_called": true,
+      "readback": "0",
+      "status": "matched"
+    },
+    "mat_specular": {
+      "requested": "1",
+      "setter_called": true,
+      "readback": "1",
+      "status": "matched"
+    },
+    "mat_bumpmap": {
+      "requested": "1",
+      "setter_called": true,
+      "readback": "1",
+      "status": "matched"
+    },
+    "mat_phong": {
+      "requested": "1",
+      "setter_called": true,
+      "readback": "1",
+      "status": "matched"
+    },
+    "cl_particle_fallback_base": {
+      "requested": "0",
+      "setter_called": true,
+      "readback": "0",
+      "status": "matched"
+    },
+    "r_decals": {
+      "requested": "2048",
+      "setter_called": true,
+      "readback": "2048",
+      "status": "matched"
+    },
+    "r_waterforceexpensive": {
+      "requested": "1",
+      "setter_called": true,
+      "readback": "1",
+      "status": "matched"
+    },
+    "r_waterforcereflectentities": {
+      "requested": "0",
+      "setter_called": true,
+      "readback": "0",
+      "status": "matched"
+    },
+    "r_shadows": {
+      "requested": "1",
+      "setter_called": true,
+      "readback": "1",
+      "status": "matched"
+    },
+    "r_shadowrendertotexture": {
+      "requested": "1",
+      "setter_called": true,
+      "readback": "1",
+      "status": "matched"
+    },
+    "r_flashlightdepthtexture": {
+      "requested": "1",
+      "setter_called": true,
+      "readback": "1",
+      "status": "matched"
+    },
+    "r_flashlightrender": {
+      "requested": "1",
+      "setter_called": true,
+      "readback": "1",
+      "status": "matched"
+    },
+    "mat_supportflashlight": {
+      "requested": "1",
+      "setter_called": true,
+      "readback": "1",
+      "status": "matched"
+    },
+    "mat_queue_mode": {
+      "requested": "2",
+      "setter_called": true,
+      "readback": "2",
+      "status": "matched"
+    },
+    "mem_level": {
+      "requested": "2",
+      "setter_called": true,
+      "readback": "2",
+      "status": "matched"
+    },
+    "mat_colorcorrection": {
+      "requested": "1",
+      "setter_called": true,
+      "readback": "1",
+      "status": "matched"
+    },
+    "mat_hdr_level": {
+      "requested": "2",
+      "setter_called": true,
+      "readback": "2",
+      "status": "matched"
+    },
+    "mat_motion_blur_enabled": {
+      "requested": "0",
+      "setter_called": true,
+      "readback": "0",
+      "status": "matched"
+    },
+    "mat_forceaniso": {
+      "requested": "0",
+      "setter_called": true,
+      "readback": "0",
+      "status": "matched"
+    },
+    "mat_antialias": {
+      "requested": "0",
+      "setter_called": true,
+      "readback": "0",
+      "status": "matched"
+    },
+    "mat_vsync": {
+      "requested": "0",
+      "setter_called": true,
+      "readback": "0",
+      "status": "matched"
+    },
+    "mat_triplebuffered": {
+      "requested": "0",
+      "setter_called": true,
+      "readback": "0",
+      "status": "matched"
+    },
+    "r_dynamic": {
+      "requested": "1",
+      "setter_called": true,
+      "readback": "1",
+      "status": "matched"
+    },
+    "mat_grain_scale_override": {
+      "requested": "1.0",
+      "setter_called": true,
+      "readback": "1.0",
+      "status": "matched"
+    }
+  },
+  "cvar_status_counts": {
+    "matched": 30,
+    "different": 0,
+    "unrecognized": 0,
+    "no_readback": 0,
+    "deferred": 0
+  },
+  "limits": "Readbacks establish values at query time, not full-game correctness or measured performance. Deferred menu settings require a map audit; legacy captures lack per-batch boundaries."
+}

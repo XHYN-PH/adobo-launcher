@@ -1,0 +1,10 @@
+artifacts/hitch-startup-fix-2026-12-03/hotpaths-arm64/test: 1 file pushed, 0 skipped. 157.3 MB/s (76152 bytes in 0.000s)
+Differential mismatch at 5625 (eax 00000000/00000000 edx 00008000/00008000)
+Traceback (most recent call last):
+  File "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_hotpaths_test.py", line 39, in <module>
+    subprocess.run(adb+['shell',remote],check=True,timeout=45)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['adb', '-s', '10CF9U16AP005KP', 'shell', '/data/local/tmp/adobo-hotpaths-cfc5d658ecf84d7da42e3070a9e23c9d']' returned non-zero exit status 134.

@@ -1,0 +1,339 @@
+--- a/runtime/entry.c
++++ b/runtime/entry.c
+@@ -8,6 +8,7 @@
+ #include "rt_table.h"
+ #include "perf.h"
+ #include "performance.h"
++#include "renderer_profile.h"
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+@@ -67,33 +68,6 @@
+     abort();
+ }
+ 
+-static void configure_dxvk_profile(void) {
+-    setenv("DXVK_WSI_DRIVER", "SDL3", 1);
+-    char dxvk_cfg[1100];
+-    snprintf(dxvk_cfg, sizeof(dxvk_cfg), "%s/dxvk.conf", g_save_dir);
+-    mkdir(g_save_dir, 0777);
+-    FILE *df = fopen(dxvk_cfg, "w");
+-    if (df) {
+-        fputs("# L4D2 ARM64 / SDL3 / selected Vulkan driver balanced profile\n"
+-              "dxvk.enableAsync = False\n"
+-              "dxvk.framePace = max-frame-latency\n"
+-              "dxvk.numCompilerThreads = 4\n"
+-              "d3d9.maxFrameLatency = 1\n"
+-              "d3d9.presentInterval = 0\n"
+-              "d3d9.samplerAnisotropy = 4\n"
+-              "d3d9.maxAvailableMemory = 2048\n"
+-              "d3d9.floatEmulation = Strict\n"
+-              "d3d9.enableShadowSamplers = False\n", df);
+-        fclose(df);
+-    }
+-    setenv("DXVK_CONFIG_FILE", dxvk_cfg, 1);
+-    setenv("DXVK_ASYNC", "0", 1);
+-    setenv("DXVK_FRAME_PACE", "max-frame-latency", 1);
+-    setenv("DXVK_STATE_CACHE_PATH", g_save_dir, 1);
+-    setenv("DXVK_LOG_PATH", g_save_dir, 1);
+-    setenv("DXVK_LOG_LEVEL", "warn", 1);
+-    LOG("Renderer baseline: SDL3 / source DXVK-GPLALL 2.6.9-1 / async off");
+-}
+ 
+ int main(int argc, char **argv) {
+     printf("============================================================\n");
+@@ -238,9 +212,10 @@
+     rt_install_mobile_config();
+     rt_init_shims();
+     rt_performance_configure();
++    rt_renderer_prepare();
+     extern void rt_vulkan_init(void);
+     rt_vulkan_init();
+-    configure_dxvk_profile();
++    rt_renderer_configure();
+     rt_perf_init();
+ 
+     /* 3. Platform & Input Setup */
+--- a/runtime/turnip_env.c
++++ b/runtime/turnip_env.c
+@@ -17,7 +17,7 @@
+ struct DriverInfo {
+     uint32_t vendor, api;
+     char name[VK_MAX_PHYSICAL_DEVICE_NAME_SIZE];
+-    int native_formats, gpl;
++    int native_formats, gpl, gpl_fast_link, gpl_interpolation;
+     VkDriverId id;
+ };
+ 
+@@ -59,8 +59,12 @@
+             PFN_vkGetPhysicalDeviceFeatures2 feats2 = (PFN_vkGetPhysicalDeviceFeatures2)proc(inst, "vkGetPhysicalDeviceFeatures2");
+             if (props2 && p.apiVersion >= VK_API_VERSION_1_2) {
+                 VkPhysicalDeviceDriverProperties driver = {.sType=VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DRIVER_PROPERTIES};
++                VkPhysicalDeviceGraphicsPipelineLibraryPropertiesEXT gpl = {.sType=VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GRAPHICS_PIPELINE_LIBRARY_PROPERTIES_EXT};
++                if (out->gpl) driver.pNext = &gpl;
+                 VkPhysicalDeviceProperties2 pp = {.sType=VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROPERTIES_2, .pNext=&driver};
+                 props2(gpu, &pp); out->id = driver.driverID;
++                out->gpl_fast_link = gpl.graphicsPipelineLibraryFastLinking;
++                out->gpl_interpolation = gpl.graphicsPipelineLibraryIndependentInterpolationDecoration;
+             }
+             if (out->gpl && feats2) {
+                 VkPhysicalDeviceGraphicsPipelineLibraryFeaturesEXT gpl = {.sType=VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GRAPHICS_PIPELINE_LIBRARY_FEATURES_EXT};
+@@ -117,9 +121,9 @@
+             } else LOG("vulkan: proxy unavailable; retaining system driver");
+         } else LOG("vulkan: DD-Turnip unavailable/unsupported; retaining system driver");
+     }
+-    LOG("vulkan: backend=%s GPU='%s' API=%u.%u.%u native_formats=%d GPL=%d async=off",
++    LOG("vulkan: backend=%s GPU='%s' API=%u.%u.%u native_formats=%d GPL=%d fast_link=%d independent_interp=%d",
+         backend, info.name, VK_API_VERSION_MAJOR(info.api), VK_API_VERSION_MINOR(info.api),
+-        VK_API_VERSION_PATCH(info.api), native_formats, info.gpl);
++        VK_API_VERSION_PATCH(info.api), native_formats, info.gpl, info.gpl_fast_link, info.gpl_interpolation);
+ }
+ const char *rt_vulkan_backend(void) { return backend; }
+ int rt_vertex_native_formats(void) { return native_formats; }
+--- /dev/null
++++ b/runtime/renderer_profile.c
+@@ -0,0 +1,106 @@
++#define _GNU_SOURCE
++#include "rt.h"
++#include "renderer_profile.h"
++#include "perf.h"
++#include <errno.h>
++#include <stdlib.h>
++#include <sys/stat.h>
++#ifdef __ANDROID__
++#include <SDL3/SDL.h>
++#endif
++
++/* Private, startup-only overrides for reproducible renderer comparisons.
++ * Normal play never creates this file. Cache tags cannot escape the cache dir. */
++static struct {
++    int gpl, mesa_cache;
++    char tag[33], autotune[24], state_path[1200];
++} profile = {-1, 1, "", "", ""};
++static int diagnostic;
++
++static int cache_dir(char *out, size_t size, const char *root, const char *leaf) {
++    int n = snprintf(out, size, "%s/%s", root, leaf);
++    return n > 0 && (size_t)n < size && (!mkdir(out, 0700) || errno == EEXIST);
++}
++
++void rt_renderer_prepare(void) {
++#ifdef __ANDROID__
++    const char *files = SDL_GetAndroidInternalStoragePath();
++    const char *cache = SDL_GetAndroidCachePath();
++#else
++    const char *files = NULL, *cache = NULL;
++#endif
++    char path[1200], line[160];
++    FILE *f = NULL;
++    if (files) {
++        snprintf(path, sizeof(path), "%s/renderer-test.conf", files);
++        f = fopen(path, "r");
++    }
++    diagnostic = f != NULL;
++    while (f && fgets(line, sizeof(line), f)) {
++        int n; char value[80], tail;
++        if (sscanf(line, "gpl=%d", &n) == 1 && n >= -1 && n <= 1) profile.gpl = n;
++        if (sscanf(line, "mesa_cache=%d", &n) == 1 && (n == 0 || n == 1)) profile.mesa_cache = n;
++        if (sscanf(line, "cache_tag=%79s %c", value, &tail) == 1 && strlen(value) <= 32 &&
++            strspn(value, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-") == strlen(value))
++            snprintf(profile.tag, sizeof(profile.tag), "%s", value);
++        if (sscanf(line, "autotune=%79s %c", value, &tail) == 1 &&
++            (!strcmp(value, "profiled") || !strcmp(value, "bandwidth") || !strcmp(value, "prefer_sysmem")))
++            snprintf(profile.autotune, sizeof(profile.autotune), "%s", value);
++    }
++    if (f) fclose(f);
++    if (cache) {
++        char root[1200];
++        snprintf(root, sizeof(root), "%s", cache);
++        if (profile.tag[0]) {
++            char tests[1200], tagged[1200];
++            if (cache_dir(tests, sizeof(tests), cache, "l4d2-renderer-tests") &&
++                cache_dir(tagged, sizeof(tagged), tests, profile.tag)) {
++                snprintf(root, sizeof(root), "%s", tagged);
++                if (cache_dir(path, sizeof(path), root, "vk")) setenv("DXVK_PIPELINE_CACHE_PATH", path, 1);
++                if (!cache_dir(profile.state_path, sizeof(profile.state_path), root, "state"))
++                    profile.state_path[0] = 0;
++            }
++        }
++        if (cache_dir(path, sizeof(path), root, "l4d2-mesa")) {
++            setenv("MESA_SHADER_CACHE_DIR", path, 1);
++            setenv("MESA_SHADER_CACHE_MAX_SIZE", "256M", 1);
++            setenv("MESA_SHADER_CACHE_DISABLE", profile.mesa_cache ? "false" : "true", 1);
++        }
++    }
++    // These must precede the first Turnip instance, including the driver probe.
++    if (profile.autotune[0]) setenv("TU_AUTOTUNE_ALGO", profile.autotune, 1);
++    setenv("DXVK_APPLICATION_NAME", "L4D2-Android", 1);
++    LOG("Renderer preparation: Mesa cache=%d tag='%s' autotune='%s'", profile.mesa_cache,
++        profile.tag, profile.autotune[0] ? profile.autotune : "driver-default");
++}
++
++void rt_renderer_configure(void) {
++    int turnip = !strcmp(rt_vulkan_backend(), "turnip");
++    const char *gpl = !turnip || profile.gpl == 0 ? "False" : profile.gpl == 1 ? "True" : "Auto";
++    char path[1200];
++    setenv("DXVK_WSI_DRIVER", "SDL3", 1);
++    mkdir(g_save_dir, 0777);
++    snprintf(path, sizeof(path), "%s/dxvk.conf", g_save_dir);
++    FILE *df = fopen(path, "w");
++    if (df) {
++        fprintf(df, "# L4D2 ARM64 / SDL3 / selected Vulkan driver\n"
++            "dxvk.enableAsync = False\ndxvk.enableGraphicsPipelineLibrary = %s\n"
++            "dxvk.gplAsyncCache = True\n", gpl);
++        fputs("dxvk.framePace = max-frame-latency\n"
++              "dxvk.numCompilerThreads = 4\n"
++              "d3d9.maxFrameLatency = 1\n"
++              "d3d9.presentInterval = 0\n"
++              "d3d9.samplerAnisotropy = 4\n"
++              "d3d9.maxAvailableMemory = 2048\n"
++              "d3d9.floatEmulation = Strict\n"
++              "d3d9.enableShadowSamplers = False\n", df);
++        fclose(df);
++    }
++    setenv("DXVK_CONFIG_FILE", path, 1);
++    setenv("DXVK_ASYNC", "0", 1);
++    setenv("DXVK_FRAME_PACE", "max-frame-latency", 1);
++    setenv("DXVK_STATE_CACHE_PATH", profile.state_path[0] ? profile.state_path : g_save_dir, 1);
++    setenv("DXVK_LOG_PATH", g_save_dir, 1);
++    setenv("DXVK_LOG_LEVEL", diagnostic ? "info" : "warn", 1);
++    LOG("Renderer: SDL3 / DXVK-GPLALL 2.6.9-1 / %s legacy-async=off GPL=%s", rt_vulkan_backend(), gpl);
++}
+--- /dev/null
++++ b/runtime/renderer_profile.h
+@@ -0,0 +1,4 @@
++#pragma once
++
++void rt_renderer_prepare(void);
++void rt_renderer_configure(void);
+--- a/tools/build_renderer.py
++++ b/tools/build_renderer.py
+@@ -137,6 +137,8 @@
+                  "submodules": submodules.strip().splitlines()},
+         "ndk": (args.ndk / "source.properties").read_text(),
+         "android_api": 31, "abi": "arm64-v8a", "vulkan": "DD-Turnip 1.0.0 / system fallback", "default_async": False,
++        "default_gpl": "Auto on Turnip, fast-link capability gated",
++        "mesa_disk_cache": "app-private, 256 MiB",
+         "patches": {str(p.relative_to(ROOT)): digest(p) for p in patches},
+         "libraries": {name: digest(prefix / "lib" / name) for name in ["libSDL3.so", "libdxvk_d3d9.so"]},
+     }
+--- a/android/app/build.gradle
++++ b/android/app/build.gradle
+@@ -13,8 +13,8 @@
+         applicationId "com.valvesoftware.l4d2"
+         minSdk 31 // Android 12+ required
+         targetSdk 34
+-        versionCode 91
+-        versionName "0.91.0-dd-turnip"
++        versionCode 94
++        versionName "0.94.0-gpl-adreno"
+ 
+         ndk {
+             abiFilters 'arm64-v8a'
+--- /dev/null
++++ b/tools/tests/gpl_prewarm_test.py
+@@ -0,0 +1,104 @@
++#!/usr/bin/env python3
++"""Verify the actual DXVK prewarm method releases the GPL instance lock before LTO."""
++import argparse
++from pathlib import Path
++import subprocess
++
++ROOT = Path(__file__).resolve().parents[2]
++ap = argparse.ArgumentParser(description=__doc__)
++ap.add_argument('--output', type=Path, required=True)
++ap.add_argument('--source', type=Path, default=ROOT/'reference/dxvk-gplall/src/dxvk/dxvk_graphics.cpp')
++ap.add_argument('--cc', default='clang++')
++args = ap.parse_args()
++args.output.mkdir(parents=True, exist_ok=True)
++source = args.source.read_text()
++method = source[source.index('  void DxvkGraphicsPipeline::compilePipeline('):
++                source.index('  void DxvkGraphicsPipeline::acquirePipeline()')]
++harness = r'''
++#include <atomic>
++#include <cassert>
++#include <chrono>
++#include <condition_variable>
++#include <cstdint>
++#include <mutex>
++#include <thread>
++#include <cstdio>
++namespace dxvk { using mutex = std::mutex; }
++using VkPipeline = uintptr_t;
++constexpr unsigned VK_TRUE = 1;
++enum class Tristate { False, True, Auto };
++enum class LogLevel { Error };
++struct DxvkGraphicsPipelineStateInfo { unsigned id; };
++struct Instance { std::atomic<VkPipeline> fastHandle{0}; std::atomic<unsigned> isCompiling{0}; };
++using DxvkGraphicsPipelineInstance = Instance;
++struct Config { Tristate enableGraphicsPipelineLibrary = Tristate::Auto; };
++struct Device { Config cfg; const Config& config() { return cfg; } };
++class DxvkGraphicsPipeline {
++public:
++ Device device; Device *m_device = &device;
++ bool gplAsyncCache = true, supportsBase = true;
++ std::atomic<bool> m_async{false};
++ dxvk::mutex m_mutex;
++ Instance entry;
++ std::atomic<Instance*> published{nullptr};
++ std::atomic<unsigned> creates{0}, optimized{0}, writes{0};
++ bool baseRequested = false;
++ std::mutex gate; std::condition_variable cond;
++ bool compiling = false, finish = false;
++ Instance* findInstance(const DxvkGraphicsPipelineStateInfo&) { return published.load(); }
++ bool validatePipelineState(const DxvkGraphicsPipelineStateInfo& s, bool) { return s.id != 0; }
++ bool canCreateBasePipeline(const DxvkGraphicsPipelineStateInfo&) { return supportsBase; }
++ Instance* createInstance(const DxvkGraphicsPipelineStateInfo& s, bool base) {
++   ++creates; baseRequested = base;
++   if (!base) entry.fastHandle = getOptimizedPipeline(s);
++   published.store(&entry); return &entry;
++ }
++ VkPipeline getOptimizedPipeline(const DxvkGraphicsPipelineStateInfo& s) {
++   ++optimized;
++   std::unique_lock lock(gate); compiling = true; cond.notify_all();
++   cond.wait(lock, [&] { return finish; });
++   return 1000 + s.id;
++ }
++ void logPipelineState(LogLevel, const DxvkGraphicsPipelineStateInfo&) { assert(false); }
++ void writePipelineStateToCache(const DxvkGraphicsPipelineStateInfo&, const DxvkGraphicsPipelineStateInfo&) { ++writes; }
++ void compilePipeline(const DxvkGraphicsPipelineStateInfo&);
++};
++'''
++test = r'''
++int main() {
++ DxvkGraphicsPipeline p;
++ std::thread worker([&] { p.compilePipeline({7}); });
++ {
++   std::unique_lock lock(p.gate);
++   assert(p.cond.wait_for(lock, std::chrono::seconds(2), [&] { return p.compiling; }));
++ }
++ // Simulate a render thread needing a different state of the same shader pair.
++ // It must not wait for the background monolithic compile while GPL is usable.
++ assert(p.m_mutex.try_lock());
++ p.m_mutex.unlock();
++ assert(p.published.load() != nullptr && p.baseRequested);
++ { std::lock_guard lock(p.gate); p.finish = true; } p.cond.notify_all();
++ worker.join();
++ assert(p.entry.fastHandle == 1007 && p.creates == 1 && p.optimized == 1 && p.writes == 1);
++ // Duplicate state-cache requests cannot compile a published state twice.
++ std::thread a([&] { p.compilePipeline({7}); }), b([&] { p.compilePipeline({7}); });
++ a.join(); b.join();
++ assert(p.creates == 1 && p.optimized == 1);
++ DxvkGraphicsPipeline invalid; invalid.compilePipeline({0}); assert(invalid.creates == 0);
++ DxvkGraphicsPipeline noCache; noCache.gplAsyncCache = false;
++ noCache.compilePipeline({1}); assert(noCache.creates == 0);
++ DxvkGraphicsPipeline forced; forced.device.cfg.enableGraphicsPipelineLibrary = Tristate::True;
++ forced.compilePipeline({1}); assert(forced.creates == 0);
++ // Without GPL, keep the full compile fallback.
++ DxvkGraphicsPipeline fallback; fallback.supportsBase = false; fallback.finish = true;
++ fallback.compilePipeline({3});
++ assert(!fallback.baseRequested && fallback.entry.fastHandle == 1003 && fallback.creates == 1);
++ std::puts("GPL prewarm: render lock released before optimization; duplicate/invalid/fallback checks passed");
++}
++'''
++cpp = args.output/'gpl_prewarm_test.cpp'
++cpp.write_text(harness + method + test)
++exe = args.output/'gpl_prewarm_test'
++subprocess.run([args.cc, '-std=c++17', '-O1', '-g', '-pthread', '-fsanitize=address,undefined',
++                str(cpp), '-o', str(exe)], check=True)
++subprocess.run([str(exe.resolve())], check=True, timeout=15)

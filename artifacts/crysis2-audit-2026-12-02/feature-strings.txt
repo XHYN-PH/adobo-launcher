@@ -1,0 +1,709 @@
+71ddeb ngfx-rec%d
+71ddf6 ngfx: command stream thread started
+71de1a ngfx: watched texture %p (%ux%u f%u) CopyResource from %p | frame %llu deferred %d producer %d
+71de79 ngfx: memory at the fault: %s
+71de97 ngfx: self-test depth read (format %d, layout %d): Load = %g %g %g %g, SampleLevel = %g %g %g %g (expect 0.5)
+71df05 with a draw without pixels after each pipeline change, without denorm modes
+71df51 with pipelines bound twice, without parallel pass recording
+71df8d with pipelines bound twice and a draw without pixels, without parallel pass recording
+71dfe3 ngfx: a draw without pixels after each pipeline change (ngfx_fskick)
+71e028 ngfx: deferred context created (recorded, replayed on the immediate context)
+71e075 ngfx-present
+71e0d2 ngfx probe: %s: submit %d, wait %d
+71e0f5 ngfx: view of a texture without a GPU image (format %u)
+71e15f ngfx: format test: format %d lost the device
+71e1ef Mali-G57 MC2 (Vulkan 1.1.177)
+71e5ad descriptorBindingUpdateUnusedWhilePending
+71e5d7 descriptorBindingPartiallyBound
+71ea0f ngfx: BUG: %s on a deferred pass command buffer (dropped)
+71ea49 ngfx_cache
+71ea69 ngfx: dynamic state set again after every pipeline change (Arm driver erratum 3809538)
+71eb14 as SPIR-V 1.3, all rewrites, the driver's BaseVertex
+71ec79 ngfx probe: memory failed
+71ec93 with the renderer's pipeline cache
+71ecb6 ngfx: descriptor set layout (%zu bindings) failed
+71ece8 ngfx:   VS %016llx PS %016llx batch %llu%s
+71ed1a ngfx: depth-typed images for depth-compare samples (ngfx_depth_compare)
+71ed62 ngfx: byte-colour vertex attributes %s
+71ed89 ngfx: %s shader %016llx created (not supported: draws using it are skipped)
+71ef20 Put driver packages here: .zip files in the AdrenoTools format (meta.json + the driver .so), as
+71efe1 Adreno, PanVK for Mali, ...): the phone maker's own driver packages do not load this way.
+71f160 Free up some space and start the game again, or play now: RUNTIME CACHE converts the textures as you play (some stutter when new areas appear).
+71f5f4 Stopping after this level - the levels done stay cached.
+71f9c2 /../ngfx_skip_draws
+71f9d6 NGFX_DEBUG_NODEPTHEQ
+71fa71 ngfx: mid-frame submit every %u draws (ngfx_split_draws)
+71faaa ngfx: clip distances %s, null descriptors %s%s
+71fad9 ngfx: pipeline cache %s: %zu KB loaded
+71fb42 ngfx: frame %llu dumped (%u passes)
+71fb98 translated vertex + pixel shaders
+71fbd7 ngfx: colour-coded pixel shaders, hash bits %d-%d (color_ps)
+71fc3b ngfx: format test done
+71fc52 ngfx: shader diff: uniform buffer binding %u from the game (%zu bytes)
+71fc99 vkResetDescriptorPool
+71fcaf vkUpdateDescriptorSets
+720355 eGsVertexCountIn
+7203ca NFSRE_SW_ngfx_mtrec
+720467 ngfx: completion thread: vkWaitSemaphores: %s
+720495 ngfx: device fault: vkGetDeviceFaultInfoEXT missing
+7204cb ngfx: descriptor set allocation failed
+7204f2 with y flipped in the vertex shaders, without culling
+720528 ngfx: CreateQuery type %d
+720542 ngfx: Present from thread %llu
+720561 ngfx:   submits per frame: %.1f (split %.1f, Flush %.1f, query poll %.1f, staging read %.1f)
+7205d4 ngfx-enc%d
+7205df ngfx: link ps %016llx vs %016llx
+720600 ngfx: diagnosis: debug-value variant of %016llx %s
+7206d6 vkCmdPushDescriptorSetKHR
+7206f0 vkCmdBindVertexBuffers2
+72077d Adreno720
+720914 GetAsyncKeyState
+720bb9 /precache_current
+720eba /../ngfx_nooverwrite_copy
+720ed4 ngfx: no memory for a %llu KB buffer slice
+720eff /../ngfx_sync_submit
+720f14 /../ngfx_fskick
+720f73 ngfx: UAV dimension %d not supported
+720f98 ngfx: input layout: instance step rate %u not supported
+720fd3 ngfx: pixel shader %016llx overridden (%zu words)
+72101b /../ngfx_complete
+721056 vkAllocateDescriptorSets
+721081 The open-source Adreno driver that ships with the game. Adreno GPUs only.
+721144 Adreno 710 / 720 / 722
+721560 descriptorIndexing
+7219c5 ngfx:   (pass timing of batch %llu: %s)
+721a66 ngfx: texture %ux%u format %u, %u mips dumped to %s
+721a9e ngfx: watched texture %p (%ux%u f%u) UpdateSubresource sub %u box %d (%u,%u)-(%u,%u) pitch %u | frame %llu deferred %d producer %d
+721b2c ngfx: validation requested but VK_LAYER_KHRONOS_validation is not installed
+721b78 sdre-ngfx
+721b82 ngfx:   batch %llu: no init buffer timing (%u init jobs)
+721bc9 /../ngfx_minimalpipe
+721bde ngfx: no depth-stencil format reads back correctly in shaders
+721c1c ngfx: presenter: vkQueueSubmit failed: %s
+721c46 ngfx: present draw: pipeline failed (blit)
+721c71 ngfx: present: the frame is drawn onto the swap chain image (format %d), no blit
+721cc2 ngfx: D24S8 textures use %s
+721d5c ngfx: 3D render targets are not supported yet
+721d8a ngfx: hang: batch %llu ran %zu shader pairs:
+721f48 low arena %llx-%llx reserved (%llu MB) for sub-4GB guest allocations
+72216a ID3D11VertexShader
+722271 descriptorBindingSampledImageUpdateAfterBind
+722746 NGFX_DEBUG_EQBIAS
+72276b /../ngfx_probe_px
+72277d vkCmdBindDescriptorSets (too many)
+7227a0 ngfx: diagnosis: render passes split every %u draws (ngfx_pass_split)
+7227e6 ngfx: device fault: %s "%s"
+722802 ngfx: GPU completion %s
+722831 with the driver's BaseVertex
+72284e ngfx: D24S8 textures use D32_SFLOAT_S8_UINT (d24_as_d32)
+722887 ngfx: ID3D11Device::QueryInterface %08lx-%04x-%04x: not supported
+7228c9 ngfx: nested D3D11/DXGI call during Vulkan start-up refused
+72290b ngfx: the queue cannot present to this window
+722a3d ngfx: graphics pipeline (VS %016llx, PS %016llx) failed: %s (%d) - %zu vertex bindings, %zu attributes, topology %u, %u colour targets, depth %d
+722ace ngfx:   (batch %llu no longer recorded)
+722af6 ngfx: compute pipeline %016llx failed: %s
+722b42 ngfx: vertex test done
+722b6d vkDestroyPipelineLayout
+7231b4 The cache is full - storage limit reached
+723406 ngfx:   (no pass timing for batch %llu)
+72344d ngfx: descriptor set cache: %zu pools, %zu sets
+7234b0 ngfx: diagnosis: draws %d..%d of passes c%d d%d skipped (ngfx_skip_draws)
+7235ba ngfx: VK_EXT_device_fault %s
+7235e5 ngfx: D3D11 device created (native Vulkan renderer)
+723619 /../ngfx_latency1
+72362b ngfx: surface creation failed
+723649 ngfx: present draw: setup failed (blit)
+723719 ngfx: vertex test: no shaders
+723779 vkAllocateMemory
+72405b ngfx:     %7.1f ms  pass %3zu  %4u draws  ps %016llx  %s
+7240a3 ngfx: BC upload without CPU data skipped
+7240cc ngfx: diagnosis: %zu probe pixels in the captured frame's G-buffer pass (ngfx_probe_px)
+724124 on the render worker (ngfx_sync_submit)
+72414c ngfx: GPU did not finish batch %llu in 5 s
+724177 ngfx: dummy images failed
+724191 without the pipeline cache, with dynamic rendering
+7241c4 ngfx:   per frame ms: acquire %.2f, queue present %.2f | command stream: worker busy %.2f, idle %.2f, present slot wait %.2f | game thread syncs %.1f (%.2f ms) | GPU sync query waits %.2f (%.2f ms)
+72428a ngfx: vkCreateImageView(format %d, type %d) failed: %s
+7242c1 ngfx: shader %016llx: conversion failed
+7242e9 ngfx: vertex attribute %s%u: format %d cannot be read by vertex fetch (skipped)
+72434c ngfx: shader diff: shader %016llx did not finish - stopping (the next start goes on)
+7243a1 ngfx: upscaling off (bilinear; <data>/upscale_on turns it on)
+724466 vkDestroyDescriptorPool
+7248fe graphics: native Vulkan renderer (ngfx) on %s
+724942 PRE-CACHE COMPLETE
+724adc pre-cache: %s done (%.1f s) - cache %llu MB, %llu textures
+724e21 ngfx:   BC textures from the cache: %llu (%.1f MB in %.0f ms)
+724ea1 ngfx:     untimed pass %3zu  %4u draws  ps %016llx  %s (start %s, end %s%s)
+724eed ngfx: dump %s: wait %.1f ms, read %.1f ms, write %.1f ms
+724f26 ngfx: readback of a BC texture stored decoded skipped
+724f5c ngfx: diagnosis: depth layout cycled before each pass (ngfx_depth_cycle)
+724fa5 ngfx: diagnosis: draws of %zu pixel shaders skipped (ngfx_skip_ps)
+72503c ngfx: batch %llu carries %u init jobs (uploads / layout work) - the most so far
+72508c ngfx: CPU readback %llu KB in cached memory%s
+7250ba ngfx: the frame drawn onto the swap chain image (ngfx_drawpresent)
+7250fd ngfx: pipelines with minimal fixed-function state (ngfx_minimalpipe)
+725142 /../ngfx_probepipe
+725155 ngfx: shaders %s from now on (the self-test draw is right that way)
+725199 fg: the game runs at %.0f fps with frame generation (under %.0f): frame generation off on this phone
+725242 ngfx: slow pipeline %.1f ms (VS %016llx, PS %016llx)
+725277 ngfx:   batch %llu VS %016llx PS %016llx
+7252a0 /../ngfx_qcom_shaders
+7252bb ngfx: shader diff: shaders drawn through the deferred lights' quad (light_quad)
+725338 vkFreeDescriptorSets
+725424 Crysis 2 needs a GPU with a Vulkan 1.3 driver: Qualcomm Snapdragon (Adreno 6xx or newer), or a recent Mali / Immortalis (MediaTek Dimensity, Google Tensor) with an up-to-date driver.
+725572 , Adreno: the built-in Turnip can be used
+7255a6 framegen %d
+7257df ID3D11Asynchronous
+72588d FRAME GENERATION ADDS AN IMAGE BETWEEN THE GAME'S FRAMES
+7259ff pre-cache: %s did not finish loading in 10 minutes - skipped
+725d51 ngfx: converted texture cache: %llu textures, %llu MB (%s)
+725d94 ngfx:       its %u vertex shaders:%s
+725e52 ngfx: vkQueueSubmit failed: %s
+725e83 without the pipeline cache, bound twice + a draw without pixels, no parallel recording
+725eda with plain pipeline state, no cache, bound twice + a draw without pixels
+725f23 ngfx: self-test draw %s: SV_Position read as (%g, %g) - wrong
+725f61 ngfx: presenter: presenter thread busy 3 s (stage %d)
+72600b ngfx: texture format %u is not supported
+72604e on the render thread (ngfx_sync_pipes)
+726096 ngfx: upscaling: setup failed (bilinear)
+726235 Adreno (TM) 722
+7269cf ngfx: watched texture %p (%ux%u f%u) CopySubresourceRegion sub %u at (%u,%u) from %p sub %u box %d | frame %llu deferred %d producer %d
+726a57 ngfx: GetData query type %d
+726ac0 with plain pipeline state, no cache, bound twice + a draw without pixels, no parallel recording
+726b20 NGFX_VALIDATION
+726b30 /../ngfx_dump
+726b3e ngfx: present check: frame pixels centre %u %u %u, top-left %u %u %u, top-right %u %u %u, bottom-left %u %u %u, bottom-right %u %u %u
+726bc4 frame_gen_auto_off
+726bdd ngfx-pipes
+726be8 ngfx: format test: no shaders
+726c20 vkCmdBindVertexBuffers
+726c37 vkCmdPipelineBarrier
+726d78 GPU: the phone's Vulkan driver reports no GPU, but /dev/kgsl-3d0 exists (Adreno): the bundled Turnip may run it
+72736f pre-cache: %s
+72737d Cancelled - the levels done so far stay cached
+72763f ngfx: BC textures converted on the CPU (no BC formats on this GPU): BC1/2/3/7 -> %s%s, BC4 -> R8, BC5 -> RG8, BC6H -> RGBA16F
+7276bd ngfx_mtrec
+7276c8 ngfx: draws from thread %llu (frame %llu)
+72770b /../ngfx_pass_split
+72771f ngfx: Vulkan library loaded
+72773b ngfx: Vulkan 1.3 required
+727762 ngfx: pipeline cache saved (%zu KB, %u new pipelines)
+727798 /../ngfx_diag
+7277a6 without the pipeline cache, pipelines bound twice and a draw without pixels
+7277f2 ngfx: D24S8 depth reads are broken on this GPU: D24S8 textures use D32_SFLOAT_S8_UINT
+727848 ngfx:   presenter thread: %llu frames presented since the last report, %llu generated
+72789e ngfx probe: image failed
+7278e8 two pixel shaders + pipelines bound twice
+727912 ngfx: vkCreateBufferView(format %d, %llu bytes) failed
+727949 ngfx: input layout for vs bytecode %016llx:%s
+727977 ngfx:   suspect VS %016llx PS %016llx
+7279b9 /../ngfx_sync_pipes
+7279cd ngfx: shader diff on driver %u (%s): %zu shaders, %u done before
+727a1c ngfx: upscaling: pipeline failed (%d): bilinear
+727a4c ngfx: upscaling: bicubic with anti-ringing and sharpening (%.2f)
+727a9d vkDestroyPipelineCache
+727ab4 vkCreateGraphicsPipelines
+728349 ngfx:   BC textures converted: %llu blocks (%llu direct to ASTC), %.1f MB -> %.1f MB in %.0f ms
+7283a9 ngfx:   batch %llu: in finished passes %u of %u draw timestamps written
+728417 NGFX_DEBUG_SKIP
+728427 /../ngfx_skip_ps
+728438 ngfx: memory reclaimed for a %llu KB allocation (try %d)
+728480 ngfx: shaderDrawParameters %d, multiDrawIndirect %d, drawIndirectFirstInstance %d
+7284d2 with the probe's pipeline, bound twice + a draw without pixels (expect 1, 0.5)
+728538 ngfx: acquire failed: %s
+728551 ngfx: present failed: %s
+72856a ngfx: present check: 8 s red screen (a clear), 8 s green frame (through the present), then the game
+7285ce ngfx: present draw not possible (frame copy view %d, descriptor pool %d, image %u of %zu): blit
+728632 fg: the back buffer changed size (%ux%u -> %ux%u): frame generation images made again
+7286c1 ngfx: UAV %ux%u dxgi %d (vk %d): storage image %s
+728b1f IAGetVertexBuffers
+728fae ngfx: parallel pass recording %s
+728fcf ngfx:       hung draw: VS %016llx PS %016llx %s
+729075 ngfx: diagnosis: pixel shaders with hash & %llx == %llx skipped by group ((hash >> %u) %% %u == (time / 3) %% %u)
+7290e7 ngfx: memory: %llu MB device-local, %llu MB of it host-visible%s
+729128 ngfx: batch %llu took %.0f ms on the GPU (submit to completion)
+729168 without the pipeline cache
+729183 every workaround (no cache, no sample mask, dynamic rendering, bound twice + a draw without pixels)
+72921f with y flipped in the vertex shaders
+729244 ngfx: every draw with the probe's trivial pipeline (ngfx_probepipe)
+729297 ngfx: presenter: acquire: %s - the swap chain is made again
+72930d fg: pipelines failed: frame generation off
+729338 fg: compute pipeline failed (%d)
+729359 fg: this phone was too slow for frame generation (frame_gen_auto_off): it stays off
+729406 ngfx probe: %s: left %s (%u %u %u %u), right %s (%u %u %u %u)
+729444 ngfx: shader store off (shader_store_off)
+72946e ngfx: shader diff: %u drawn, %u failed; results in %s
+7294ce vkCreateComputePipelines
+729632 Adreno722
+729af8 WSACancelAsyncRequest
+729b1c pre-cache: the game ended while loading %s last time - skipped (its textures are converted while playing)
+729e67 ngfx: watched texture %p (%ux%u f%u) Unmap sub %u | frame %llu deferred %d producer %d
+729ebe ngfx: %s
+729ed2 ngfx: no graphics+compute queue
+729f0e ngfx: dummy buffer memory failed
+729f2f /../ngfx_block_wait
+729f43 waited for in the driver (ngfx_block_wait)
+729f8a ngfx: shader rewrites %d for every shader (spv_fix_all)
+729fc2 ngfx: diagnosis: one frame in flight (ngfx_latency1)
+729ffc ngfx: B8G8R8A8 textures (sampled only) %s
+72a034 ngfx: view type %d made for a type-%d view (shader declaration)
+72a074 ngfx: DSV dimension %d not supported
+72a099 ngfx: shader %016llx: %u OpBitFieldInsert lowered
+72a296 precache %d
+72a362 low arena full: %llu MB requested, %llu MB free in %zu released ranges; allocations now go above 4 GB
+72a3c8 vulkan.adreno
+72a688 TEXTURE PRE-CACHE
+72a76e WSAAsyncGetHostByName
+72aa50 ngfx: diagnosis: draws with %zu state conditions skipped (ngfx_skip_state)
+72aacb with a draw without pixels after each pipeline change, without parallel pass recording
+72ab22 /../ngfx_presenttest
+72ab37 ngfx: all driver workarounds on (probe: previous pixel shader %d, pipeline cache draws nothing %d, sample mask draws nothing %d): no pipeline cache, no sample mask, pipelines bound twice + a draw without pixels, no parallel pass recording, frame drawn onto the swap chain image
+72ac4d /../ngfx_nothread
+72ac5f ngfx: vkCreateSwapchainKHR %ux%u failed: %s
+72ac8d native: vest vertex normals: %zu vertices, %u agree with their triangles, %u point against them, %u sideways (count %u)
+72ad55 ngfx: render target view of a buffer is not supported
+72adcb ngfx: compute shader %016llx overridden (%zu words)
+72adff /../ngfx_ps_debug
+72ae1e ngfx: clip-only pixel shader failed
+72ae7b vkCreatePipelineLayout
+72aee4 The open-source Adreno driver that ships with the game - the one this phone needs: its own driver can't run the game (
+72af78 texture pre-cache: %d of %d levels to do, %.1f GB free
+72b3b7 FRAME GENERATION
+72b72f EmitVertex
+72b8fc /../ngfx_dump_cb
+72b90d ngfx: diagnosis: no-overwrite maps copy-on-write (ngfx_nooverwrite_copy)
+72b956 ngfx: video-like upload %ux%u format %d (%s)
+72b983 /pipelines.bin
+72b9a2 ngfx:   address %s: %llx (precision %llu)
+72b9cc with pipelines bound twice
+72b9e7 with the probe's pipeline (expect 1, 0.5)
+72ba11 /../ngfx_drawpresent
+72ba3c ngfx: capture at scene frame %llu (now %llu)
+72ba69 /../ngfx_bgra_tex
+72ba9a ngfx: BC conversion of large textures %s
+72bac3 ngfx: hang: batch %llu - pairs not run by the 3 finished batches before it:
+72bb24 ngfx: shader store: %zu records (%s)
+72bb4f ngfx: clip distance in a block: not emulated
+72bb7c /../ngfx_depth_compare
+72c06f pre-cache: finished (%s)
+72c0a4 vVertexCountIn
+72c1e5 DescriptorLoad
+72c2e4 ngfx: %d pass recorder threads started (render passes recorded in parallel)
+72c338 ngfx:       its %u pixel shaders:%s
+72c3dd ngfx: loading Vulkan
+72c401 ngfx: no cached + coherent host memory: CPU readbacks stay uncached
+72c489 fg: the game runs at %.0f fps with frame generation: kept
+72c4e8 ngfx: shader %016llx: not DXBC
+72c520 ngfx: trivial ps %016llx
+72c539 ngfx: diagnosis: every vertex output read by its pixel shader (ngfx_complete)
+72c587 ngfx: upscaling: image failed (bilinear)
+72c60c precache %d
+72cfaf ngfx: vkAllocateMemory(%llu MB dedicated): %s
+72cff3 ngfx: diagnosis switch ngfx_diag %d
+72d017 with plain pipeline state
+72d031 with plain pipeline state, no pipeline cache
+72d06c ngfx: dynamic rendering, no parallel pass recording (ngfx_dynrender)
+72d0b1 ngfx: acquire: %s - swap chain recreated
+72d0da ngfx: frame %llu: %.1f fps | per frame: %u draws (%u skipped, %u cut by GRAPHICS), %u dispatches, %u passes (%u clears as load ops, %u clear cmds), %u copies, %u barriers, %u extra submits | %ux%u -> %ux%u
+72d1a8 ngfx: memory: %s
+72d1b9 ngfx: ResizeBuffers %ux%u format %u
+72d351 ngfx: render pass creation failed (%u colour, depth %d)
+72d389 ngfx:   batch %llu ran %zu shader pairs (VS/PS):%s
+72d3bc ngfx: trivial pixel shaders where (hash & %llx) %s %llx (triv_ps)
+72d40c /../ngfx_pack_color
+72d46f vkAllocateCommandBuffers
+72d53f /mali_sim
+72d7cb   -  FRAME GEN PAUSED
+72dc15 NFSRE_SW_ngfx_nobccache
+72dc2d D:/Ports/SD-Port/research/ngfx_dump
+72dc51 ngfx: sync from nfsmw+%lx (%.2f ms)
+72dc75 ngfx-cs
+72dca1 ngfx: Map NO_OVERWRITE buffer %u bytes bind %x
+72dcd0 ngfx: dynamic texture mapped: %ux%u format %d, %u mips
+72dd17 vkCmdBindVertexBuffers2 (too many)
+72dd3a ngfx: vkCreateInstance (%u extensions, %u layers)
+72de0a ngfx_d24
+72de91 translated vertex shader
+72dec8 ngfx: B8G8R8A8 texture %ux%u (dxgi %u, %u mips) stored as R8G8B8A8
+72df0b ngfx: vertex attribute %s%u: location %u used twice (skipped)
+72df5a ngfx: shader %016llx: %s
+72df98 ngfx: scene pipelines compiled %s
+72dfc9 vkCreatePipelineCache
+72e047 framegen %d
+72e0b5 /precache_skip_once
+72e337 IASetVertexBuffers
+72e383 %s/ngfx_cache
+72e540 frame generation paused
+72e675 vertex_id
+72e801 /../ngfx_depth_cycle
+72e81c ngfx: out of GPU memory: %llu KB (use %d, type %u) | %s
+72e854 ngfx: no Vulkan library
+72e8ba ngfx: batches submitted %s
+72e8d5 ngfx-done
+72e8e8  (own allocation)
+72e928 ngfx: CreateDXGIFactory
+72e970 ngfx probe: %s: no module
+72e98a ngfx probe: %s: pipeline failed (%d)
+72e9b3 ngfx: shader diff: shader %016llx lost the device last run (skipped)
+72ea4a vkCmdBindPipeline
+72eb70 texture pre-cache: not enough storage (needs about %s, %s free)
+72ee25 CreateVertexShader
+72ee86 RUNTIME CACHE skips to the game now: the rest is converted as you play. The levels done stay cached.
+72f448 NFSRE_SW_ngfx_nomtrec
+72f45e ngfx: copy between a BC texture stored decoded and another format skipped
+72f4cf ngfx: %s, Vulkan %u.%u.%u, driver %08x
+72f4f6 ngfx: driver %s (%s)%s
+72f566 with a draw without pixels after each pipeline change
+72f59c ngfx: presenter: present failed: %s
+72f5ed ngfx: %u pipelines
+72f682 vkCreateDescriptorSetLayout
+72f69e vkCreateDescriptorPool
+72f7d6 Not available on this phone: the built-in Turnip runs Adreno GPUs only.
+72f834 Adreno (TM) 720
+72fcfd Output range declared as per-vertex array.
+72ff11 allocator
+730008 without the pipeline cache and a sample mask
+730035 ngfx:   %u draws skipped for pipelines still compiling in the background
+73007e ngfx:   %s
+7300a8 ngfx: format %d cannot be filtered linearly here: sampled with nearest filtering
+73010f ngfx: shader diff: set-up failed
+730630 runtimeDescriptorArray
+73068c turnip: AHardwareBuffer_allocate failed
+730818 pre-cache: cancelled - the levels done so far stay cached
+730a70 ngfx: BC textures native
+730a89 ngfx:   parallel recording: %u passes, %u chunks (%u recorded by the worker itself), %.1f ms of recording in all
+730afa off (Adreno; ngfx_mtrec turns it on)
+730b31 vkCmdPipelineBarrier2
+730b8f ngfx: Map staging texture %ux%u fmt %u sub %u type %d flags %x (gpuWrite %llu, completed %llu)
+730bee /../ngfx_skip_state
+730c1b ngfx-submit
+730c37 ngfx:   vendor: "%s" code %llx data %llx
+730c82 with y flipped in the vertex shaders, the front face flipped
+730cbf /../ngfx_dynrender
+730cd2 fg: frame generation %s
+730cea fg: images failed: frame generation off
+730e2a ngfx: SRV dimension %d not supported
+730e4f ngfx: shader diff: no manifest
+730f36 Mesa Turnip 26.2.4 - Adreno 6xx / 7xx / 8xx
+731159 frame generation: %s
+7313d7 WSAAsyncSelect
+7315f1 WARMING
+731647 RUNTIME CACHE
+731b62 /../mali_sim
+731b9e /../ngfx_split_draws
+731c13 with pipelines bound twice and a draw without pixels
+731c8d ngfx: swap chain %ux%u, %u images, format %d, present mode %d
+731ccb ngfx: frame copy images failed: the back buffer is shown directly
+731d97 ngfx probe: %s: %s (pixel %u %u %u %u)
+731dbe ngfx: vkCreateImage(%ux%ux%u, format %d (dxgi %u), %u mips, %u layers, usage %x) failed: %s
+731e77 vkGetPipelineCacheData
+731e8e vkDestroyPipeline
+73268c , std::allocator<char>
+73275c NGFX_DEBUG_NOCULL
+73276e ngfx: Dispatch(%u, %u, %u) skipped
+732791 ngfx: Map staging buffer %u bytes type %d flags %x
+7327c4 ngfx: occlusion query: %u segments, %llu samples
+732824 ngfx:   batch %llu init buffer: %u jobs, %.1f ms on the GPU
+732860 ngfx: vkWaitSemaphores: %s
+73287b ngfx: dummy buffer failed
+732895 with the probe's pipeline, no parallel recording (expect 1, 0.5)
+7328d6 ngfx:   per frame calls: %.0f descriptor binds, %.0f vertex buffer binds, %.0f index buffer binds, %.0f pipeline binds, %.0f push constants, %.0f dynamic state updates
+73297e fg: frame generation ready (%ux%u, motion per 16x16 block: %ux%u)
+732ab7 fetched as R32_UINT, unpacked in the vertex shader
+732b0f vkDestroyDescriptorSetLayout
+732b51 vkCmdBindDescriptorSets
+732c61 Adreno (TM) 710
+733015 %d OF %d LEVELS   -   CACHE %.1f / %.0f GB   -   %llu TEXTURES   -   %02d:%02d
+73308d GPU check: BC textures %d, geometry shaders %d, depth clip control %d, clip distances %d, null descriptors %d
+733212 warming
+7334cd /../ngfx_nobccache
+7334e0 ngfx: converted texture cache off (test switch)
+733510 NGFX_DUMP_FRAME
+733520 ngfx:   batch %llu: %zu passes timed (%u not), %.1f ms in passes, span %.1f ms
+733598 /../ngfx_skip_cycle
+7335c1 NGFX_NOTHREAD
+7335cf ngfx:   per frame ms: draw prep %.2f (descriptors %.2f, pipelines %.2f), map %.2f, update %.2f, GPU wait %.2f | %.0f descriptor sets written, %.0f reused (%.0f patched, %zu cached), %.0f pipeline binds
+7336ad ngfx: RTV dimension %d not supported
+7336d2 ngfx: diagnosis: Qualcomm's shader rewrites on this driver too (ngfx_qcom_shaders)
+733725 ngfx: vertex shader %016llx:%s%s%s
+733e09 turnip: swapchain %ux%u, %u images (asynchronous present)
+73434b ngfx: no VK_EXT_robustness2: empty descriptor slots get dummy resources
+7343b8  (mali_sim)
+7343c4 ngfx: dev_features %d
+734407 ngfx: device ready (queue family %u, custom border colors %d, f32 denorm flush %d preserve %d, nan preserve %d)
+734477 ngfx: device fault: %s - %u address infos, %u vendor infos, %llu bytes vendor binary
+7344cc ngfx: dummy resources for empty descriptor slots ready
+734503 ngfx: CreateBuffer(%u bytes, bind %x, usage %d) failed
+73453a ngfx: swap chain for %ux%u, format %u, %u buffers
+73456c ngfx: depth format %d: attachment %d sampled %d linear %d compare %d
+7345d9 ngfx: %zu render passes
+7345f1 NFSRE_SW_ngfx_nobcasync
+734609 ngfx: hang: batch %llu - no shaders recorded
+734636 ngfx: hang at batch %llu - the last %u pipelines created (VS, PS, batch recorded then):
+73468e ngfx: diagnosis: pixel shader %016llx writes %zu of its values to output 0 (ngfx_ps_debug)
+7346e9 ngfx: pixel shader input widening off (widen_off)
+734813 Adreno710
+73486c Runtime cache|Close
+734955 FATAL: std::terminate (failed allocation or STL precondition; exceptions are disabled)
+734cb0 All levels cached
+734f95 NGFX_DEBUG_NOSTENCIL
+734fd4 ngfx: vkAllocateMemory(block %zu, type %u): %s
+735003 ngfx: %s failed: %s (%d)
+73501c ngfx: instance created
+735033 ngfx: no Vulkan device
+73504a ngfx-reset
+735055 without a sample mask, pipelines bound twice and a draw without pixels
+73509c without the pipeline cache and a sample mask, pipelines bound twice and a draw without pixels
+735173 ngfx: the probe's pipeline for the renderer failed
+7351ca ngfx_nobcasync
+7351e9 ngfx: HDAO compute shader: the version without shared memory (Mali)
+73522d SPV_EXT_descriptor_indexing
+735690 PRE-CACHE TEXTURES AT START
+735831 /precache_done
+73587b VertexId
+735a92 ngfx: no memory type for bits %x use %d
+735ad3 ngfx: vkCreateDescriptorPool failed
+735af7 without the pipeline cache, with dynamic rendering, bound twice + a draw without pixels
+735b4f ngfx: no shader variant draws the self-test right: the screen may stay black on this GPU
+735c66 NGFX_DEBUG_HOSTBUF
+735e1b texture pre-cache: skipped this start (RUNTIME CACHE)
+735e64 The texture pre-cache needs about 
+73630e pre-cache: %zu levels, %zu done already
+73666f ngfx_nomtrec
+7366a5 ngfx:       (next draw: VS %016llx PS %016llx %s)
+736711 ngfx: dynamicRendering %u synchronization2 %u timelineSemaphore %u hostQueryReset %u - required
+736771 with a draw without pixels after each pipeline change, without float controls, GLSL memory model
+7367d2 ngfx: present check on (ngfx_presenttest)
+73680c ngfx: capturing frame %llu to %s
+73682d ngfx_d32
+7368ca ngfx: framebuffer creation failed (%ux%u, %u views)
+73690e ngfx: shader rewrite %d (spv_fix)
+73694f ngfx: %u shaders compiled, %.1f ms average
+737fa8 N4ngfx8NContextE
+737fb9 N4ngfx5ChildI19ID3D11DeviceContextEE
+738054 N4ngfx6CsCmdTIZZNS_8NContext7GetDataEP18ID3D11AsynchronousPvjjENK3$_0clEvEUlRS1_E_EE
+7380a9 N4ngfx5CsCmdE
+7380b7 N4ngfx6CsCmdTIZZNS_8NContext7GetDataEP18ID3D11AsynchronousPvjjENK3$_0clEvEUlRS1_E0_EE
+73810d N4ngfx12NCommandListE
+738123 N4ngfx5ChildI17ID3D11CommandListEE
+73815a N4ngfx6CsCmdTIZNS_8NContext12FlushRenamesEvE3$_0EE
+73818d N4ngfx6CsCmdTIZNS_8NContext11EmitAndWaitERKNSt6__ndk18functionIFvRS1_EEEE3$_0EE
+7381dd N4ngfx6CsCmdTIZNS_8NContext6SetCBsENS_5StageEjjPKP12ID3D11BufferE3$_0EE
+738225 N4ngfx6CsCmdTIZNS_8NContext7SetSRVsENS_5StageEjjPKP24ID3D11ShaderResourceViewE3$_0EE
+73827a N4ngfx6CsCmdTIZNS_8NContext11SetSamplersENS_5StageEjjPKP18ID3D11SamplerStateE3$_0EE
+7382ce NSt6__ndk110__function6__funcIZN4ngfx8NContext6GetCBsENS2_5StageEjjPP12ID3D11BufferE3$_0NS_9allocatorIS8_EEFvRS3_EEE
+738343 NSt6__ndk110__function6__baseIFvRN4ngfx8NContextEEEE
+738378 ZN4ngfx8NContext6GetCBsENS_5StageEjjPP12ID3D11BufferE3$_0
+7383b2 NSt6__ndk110__function6__funcIZN4ngfx8NContext7GetSRVsENS2_5StageEjjPP24ID3D11ShaderResourceViewE3$_0NS_9allocatorIS8_EEFvRS3_EEE
+738434 ZN4ngfx8NContext7GetSRVsENS_5StageEjjPP24ID3D11ShaderResourceViewE3$_0
+73847b NSt6__ndk110__function6__funcIZN4ngfx8NContext11GetSamplersENS2_5StageEjjPP18ID3D11SamplerStateE3$_0NS_9allocatorIS8_EEFvRS3_EEE
+7384fc ZN4ngfx8NContext11GetSamplersENS_5StageEjjPP18ID3D11SamplerStateE3$_0
+738542 N4ngfx6CsCmdTIZNS_8NContext11VSSetShaderEP18ID3D11VertexShaderPKP19ID3D11ClassInstancejE3$_0EE
+7385a1 NSt6__ndk110__function6__funcIZN4ngfx8NContext11VSGetShaderEPP18ID3D11VertexShaderPP19ID3D11ClassInstancePjE3$_0NS_9allocatorISB_EEFvRS3_EEE
+73862e ZN4ngfx8NContext11VSGetShaderEPP18ID3D11VertexShaderPP19ID3D11ClassInstancePjE3$_0
+738681 N4ngfx6CsCmdTIZNS_8NContext11PSSetShaderEP17ID3D11PixelShaderPKP19ID3D11ClassInstancejE3$_0EE
+7386df NSt6__ndk110__function6__funcIZN4ngfx8NContext11PSGetShaderEPP17ID3D11PixelShaderPP19ID3D11ClassInstancePjE3$_0NS_9allocatorISB_EEFvRS3_EEE
+73876b ZN4ngfx8NContext11PSGetShaderEPP17ID3D11PixelShaderPP19ID3D11ClassInstancePjE3$_0
+7387bd N4ngfx6CsCmdTIZNS_8NContext11GSSetShaderEP20ID3D11GeometryShaderPKP19ID3D11ClassInstancejE3$_0EE
+73881e NSt6__ndk110__function6__funcIZN4ngfx8NContext11GSGetShaderEPP20ID3D11GeometryShaderPP19ID3D11ClassInstancePjE3$_0NS_9allocatorISB_EEFvRS3_EEE
+7388ad ZN4ngfx8NContext11GSGetShaderEPP20ID3D11GeometryShaderPP19ID3D11ClassInstancePjE3$_0
+738902 N4ngfx6CsCmdTIZNS_8NContext11HSSetShaderEP16ID3D11HullShaderPKP19ID3D11ClassInstancejE3$_0EE
+73895f NSt6__ndk110__function6__funcIZN4ngfx8NContext11HSGetShaderEPP16ID3D11HullShaderPP19ID3D11ClassInstancePjE3$_0NS_9allocatorISB_EEFvRS3_EEE
+7389ea ZN4ngfx8NContext11HSGetShaderEPP16ID3D11HullShaderPP19ID3D11ClassInstancePjE3$_0
+738a3b N4ngfx6CsCmdTIZNS_8NContext11DSSetShaderEP18ID3D11DomainShaderPKP19ID3D11ClassInstancejE3$_0EE
+738a9a NSt6__ndk110__function6__funcIZN4ngfx8NContext11DSGetShaderEPP18ID3D11DomainShaderPP19ID3D11ClassInstancePjE3$_0NS_9allocatorISB_EEFvRS3_EEE
+738b27 ZN4ngfx8NContext11DSGetShaderEPP18ID3D11DomainShaderPP19ID3D11ClassInstancePjE3$_0
+738b7a N4ngfx6CsCmdTIZNS_8NContext11CSSetShaderEP19ID3D11ComputeShaderPKP19ID3D11ClassInstancejE3$_0EE
+738bda NSt6__ndk110__function6__funcIZN4ngfx8NContext11CSGetShaderEPP19ID3D11ComputeShaderPP19ID3D11ClassInstancePjE3$_0NS_9allocatorISB_EEFvRS3_EEE
+738c68 ZN4ngfx8NContext11CSGetShaderEPP19ID3D11ComputeShaderPP19ID3D11ClassInstancePjE3$_0
+738cbc N4ngfx6CsCmdTIZNS_8NContext25CSSetUnorderedAccessViewsEjjPKP25ID3D11UnorderedAccessViewPKjE3$_0EE
+738d1e NSt6__ndk110__function6__funcIZN4ngfx8NContext25CSGetUnorderedAccessViewsEjjPP25ID3D11UnorderedAccessViewE3$_0NS_9allocatorIS7_EEFvRS3_EEE
+738da9 ZN4ngfx8NContext25CSGetUnorderedAccessViewsEjjPP25ID3D11UnorderedAccessViewE3$_0
+738dfa N4ngfx6CsCmdTIZNS_8NContext16IASetInputLayoutEP17ID3D11InputLayoutE3$_0EE
+738e44 N4ngfx6CsCmdTIZNS_8NContext18IASetVertexBuffersEjjPKP12ID3D11BufferPKjS7_E3$_0EE
+738e95 N4ngfx6CsCmdTIZNS_8NContext16IASetIndexBufferEP12ID3D11Buffer11DXGI_FORMATjE3$_0EE
+738ee8 N4ngfx6CsCmdTIZNS_8NContext22IASetPrimitiveTopologyE22D3D_PRIMITIVE_TOPOLOGYE3$_0EE
+738f3c NSt6__ndk110__function6__funcIZN4ngfx8NContext16IAGetInputLayoutEPP17ID3D11InputLayoutE3$_0NS_9allocatorIS7_EEFvRS3_EEE
+738fb4 ZN4ngfx8NContext16IAGetInputLayoutEPP17ID3D11InputLayoutE3$_0
+738ff2 NSt6__ndk110__function6__funcIZN4ngfx8NContext18IAGetVertexBuffersEjjPP12ID3D11BufferPjS7_E3$_0NS_9allocatorIS8_EEFvRS3_EEE
+73906e ZN4ngfx8NContext18IAGetVertexBuffersEjjPP12ID3D11BufferPjS4_E3$_0
+7390b0 NSt6__ndk110__function6__funcIZN4ngfx8NContext16IAGetIndexBufferEPP12ID3D11BufferP11DXGI_FORMATPjE3$_0NS_9allocatorISA_EEFvRS3_EEE
+739133 ZN4ngfx8NContext16IAGetIndexBufferEPP12ID3D11BufferP11DXGI_FORMATPjE3$_0
+73917c NSt6__ndk110__function6__funcIZN4ngfx8NContext22IAGetPrimitiveTopologyEP22D3D_PRIMITIVE_TOPOLOGYE3$_0NS_9allocatorIS6_EEFvRS3_EEE
+7391fe ZN4ngfx8NContext22IAGetPrimitiveTopologyEP22D3D_PRIMITIVE_TOPOLOGYE3$_0
+739246 N4ngfx6CsCmdTIZNS_8NContext18OMSetRenderTargetsEjPKP22ID3D11RenderTargetViewP22ID3D11DepthStencilViewE3$_0EE
+7392b3 N4ngfx6CsCmdTIZNS_8NContext41OMSetRenderTargetsAndUnorderedAccessViewsEjPKP22ID3D11RenderTargetViewP22ID3D11DepthStencilViewjjPKP25ID3D11UnorderedAccessViewPKjE3$_0EE
+73935a N4ngfx6CsCmdTIZNS_8NContext15OMSetBlendStateEP16ID3D11BlendStatePKfjE3$_0EE
+7393a6 N4ngfx6CsCmdTIZNS_8NContext22OMSetDepthStencilStateEP23ID3D11DepthStencilStatejE3$_0EE
+7393fd NSt6__ndk110__function6__funcIZN4ngfx8NContext18OMGetRenderTargetsEjPP22ID3D11RenderTargetViewPP22ID3D11DepthStencilViewE3$_0NS_9allocatorISA_EEFvRS3_EEE
+739497 ZN4ngfx8NContext18OMGetRenderTargetsEjPP22ID3D11RenderTargetViewPP22ID3D11DepthStencilViewE3$_0
+7394f7 NSt6__ndk110__function6__funcIZN4ngfx8NContext41OMGetRenderTargetsAndUnorderedAccessViewsEjPP22ID3D11RenderTargetViewPP22ID3D11DepthStencilViewjjPP25ID3D11UnorderedAccessViewE3$_0NS_9allocatorISD_EEFvRS3_EEE
+7395c7 ZN4ngfx8NContext41OMGetRenderTargetsAndUnorderedAccessViewsEjPP22ID3D11RenderTargetViewPP22ID3D11DepthStencilViewjjPP25ID3D11UnorderedAccessViewE3$_0
+73965d NSt6__ndk110__function6__funcIZN4ngfx8NContext15OMGetBlendStateEPP16ID3D11BlendStatePfPjE3$_0NS_9allocatorIS9_EEFvRS3_EEE
+7396d7 ZN4ngfx8NContext15OMGetBlendStateEPP16ID3D11BlendStatePfPjE3$_0
+739717 NSt6__ndk110__function6__funcIZN4ngfx8NContext22OMGetDepthStencilStateEPP23ID3D11DepthStencilStatePjE3$_0NS_9allocatorIS8_EEFvRS3_EEE
+73979d ZN4ngfx8NContext22OMGetDepthStencilStateEPP23ID3D11DepthStencilStatePjE3$_0
+7397e9 N4ngfx6CsCmdTIZNS_8NContext10RSSetStateEP21ID3D11RasterizerStateE3$_0EE
+739831 N4ngfx6CsCmdTIZNS_8NContext14RSSetViewportsEjPK14D3D11_VIEWPORTE3$_0EE
+739878 N4ngfx6CsCmdTIZNS_8NContext17RSSetScissorRectsEjPK4RECTE3$_0EE
+7398b7 NSt6__ndk110__function6__funcIZN4ngfx8NContext10RSGetStateEPP21ID3D11RasterizerStateE3$_0NS_9allocatorIS7_EEFvRS3_EEE
+73992d ZN4ngfx8NContext10RSGetStateEPP21ID3D11RasterizerStateE3$_0
+739969 NSt6__ndk110__function6__funcIZN4ngfx8NContext14RSGetViewportsEPjP14D3D11_VIEWPORTE3$_0NS_9allocatorIS7_EEFvRS3_EEE
+7399dd ZN4ngfx8NContext14RSGetViewportsEPjP14D3D11_VIEWPORTE3$_0
+739a17 NSt6__ndk110__function6__funcIZN4ngfx8NContext17RSGetScissorRectsEPjP4RECTE3$_0NS_9allocatorIS7_EEFvRS3_EEE
+739a83 ZN4ngfx8NContext17RSGetScissorRectsEPjP4RECTE3$_0
+739ab5 N4ngfx6CsCmdTIZNS_8NContext21ClearRenderTargetViewEP22ID3D11RenderTargetViewPKfE3$_0EE
+739b0c N4ngfx6CsCmdTIZNS_8NContext21ClearDepthStencilViewEP22ID3D11DepthStencilViewjfhE3$_0EE
+739b63 NSt6__ndk110__function6__funcIZN4ngfx8NContext11PrepareDrawEbE3$_0NS_9allocatorIS4_EEFvvEEE
+739be4 ZN4ngfx8NContext11PrepareDrawEbE3$_0
+739c0a N4ngfx6CsCmdTIZNS_8NContext4DrawEjjE3$_0EE
+739c35 N4ngfx6CsCmdTIZNS_8NContext11DrawIndexedEjjiE3$_0EE
+739c69 N4ngfx6CsCmdTIZNS_8NContext13DrawInstancedEjjjjE3$_0EE
+739ca0 N4ngfx6CsCmdTIZNS_8NContext20DrawIndexedInstancedEjjjijE3$_0EE
+739cdf N4ngfx6CsCmdTIZNS_8NContext28DrawIndexedInstancedIndirectEP12ID3D11BufferjE3$_0EE
+739d31 N4ngfx6CsCmdTIZNS_8NContext21DrawInstancedIndirectEP12ID3D11BufferjE3$_0EE
+739d7c N4ngfx6CsCmdTIZNS_8NContext8DispatchEjjjE3$_0EE
+739dac N4ngfx6CsCmdTIZNS_8NContext16DispatchIndirectEP12ID3D11BufferjE3$_0EE
+739df2 NSt6__ndk120__shared_ptr_emplaceINS_6vectorIhNS_9allocatorIhEEEENS2_IS4_EEEE
+739e3f N4ngfx6CsCmdTIZNS_8NContext3MapEP14ID3D11Resourcej9D3D11_MAPjP24D3D11_MAPPED_SUBRESOURCEE3$_1EE
+739e9f N4ngfx6CsCmdTIZNS_8NContext3MapEP14ID3D11Resourcej9D3D11_MAPjP24D3D11_MAPPED_SUBRESOURCEE3$_2EE
+739eff NSt6__ndk110__function6__funcIZN4ngfx8NContext3MapEP14ID3D11Resourcej9D3D11_MAPjP24D3D11_MAPPED_SUBRESOURCEE3$_0NS_9allocatorIS9_EEFvRS3_EEE
+739f8c ZN4ngfx8NContext3MapEP14ID3D11Resourcej9D3D11_MAPjP24D3D11_MAPPED_SUBRESOURCEE3$_0
+739fdf N4ngfx6CsCmdTIZNS_8NContext5UnmapEP14ID3D11ResourcejE3$_0EE
+73a01b N4ngfx6CsCmdTIZNS_8NContext5UnmapEP14ID3D11ResourcejE3$_1EE
+73a057 N4ngfx6CsCmdTIZNS_8NContext5UnmapEP14ID3D11ResourcejE3$_2EE
+73a093 NSt6__ndk110__function6__funcIZN4ngfx8NContext17CopyBufferToImageEPNS2_7TexBaseEjPK9D3D11_BOXRKNS2_5SliceEjjE3$_0NS_9allocatorISC_EEFvvEEE
+73a11e NSt6__ndk110__function6__funcIZZN4ngfx8NContext17CopyBufferToImageEPNS2_7TexBaseEjPK9D3D11_BOXRKNS2_5SliceEjjEN3$_0clEvEUlP17VkCommandBuffer_TE_NS_9allocatorISF_EEFvSE_EEE
+73a202 ZZN4ngfx8NContext17CopyBufferToImageEPNS_7TexBaseEjPK9D3D11_BOXRKNS_5SliceEjjEN3$_0clEvEUlP17VkCommandBuffer_TE_
+73a273 ZN4ngfx8NContext17CopyBufferToImageEPNS_7TexBaseEjPK9D3D11_BOXRKNS_5SliceEjjE3$_0
+73a2c5 NSt6__ndk110__function6__funcIZN4ngfx8NContext17CopyBufferToImageEPNS2_7TexBaseEjPK9D3D11_BOXRKNS2_5SliceEjjE3$_1NS_9allocatorISC_EEFvP17VkCommandBuffer_TEEE
+73a363 ZN4ngfx8NContext17CopyBufferToImageEPNS_7TexBaseEjPK9D3D11_BOXRKNS_5SliceEjjE3$_1
+73a3b5 N4ngfx6CsCmdTIZNS_8NContext17UpdateSubresourceEP14ID3D11ResourcejPK9D3D11_BOXPKvjjE3$_1EE
+73a40f NSt6__ndk110__function6__funcIZN4ngfx8NContext17UpdateSubresourceEP14ID3D11ResourcejPK9D3D11_BOXPKvjjE3$_0NS_9allocatorISB_EEFvP17VkCommandBuffer_TEEE
+73a4a6 ZN4ngfx8NContext17UpdateSubresourceEP14ID3D11ResourcejPK9D3D11_BOXPKvjjE3$_0
+73a4f3 NSt6__ndk120__shared_ptr_emplaceIZN4ngfx8NContext17UpdateSubresourceEP14ID3D11ResourcejPK9D3D11_BOXPKvjjE4HoldNS_9allocatorISA_EEEE
+73a577 N4ngfx6CsCmdTIZNS_8NContext17UpdateSubresourceEP14ID3D11ResourcejPK9D3D11_BOXPKvjjE3$_2EE
+73a5d1 N4ngfx6CsCmdTIZNS_8NContext17UpdateSubresourceEP14ID3D11ResourcejPK9D3D11_BOXPKvjjE3$_3EE
+73a62b N4ngfx6CsCmdTIZNS_8NContext21CopySubresourceRegionEP14ID3D11ResourcejjjjS3_jPK9D3D11_BOXE3$_0EE
+73a68b N4ngfx6CsCmdTIZNS_8NContext12CopyResourceEP14ID3D11ResourceS3_E3$_0EE
+73a6d1 N4ngfx6CsCmdTIZNS_8NContext18CopyStructureCountEP12ID3D11BufferjP25ID3D11UnorderedAccessViewE3$_0EE
+73a735 N4ngfx6CsCmdTIZNS_8NContext28ClearUnorderedAccessViewUintEP25ID3D11UnorderedAccessViewPKjE3$_0EE
+73a796 N4ngfx6CsCmdTIZNS_8NContext29ClearUnorderedAccessViewFloatEP25ID3D11UnorderedAccessViewPKfE3$_0EE
+73a7f8 N4ngfx6CsCmdTIZNS_8NContext12GenerateMipsEP24ID3D11ShaderResourceViewE3$_0EE
+73a845 N4ngfx6CsCmdTIZNS_8NContext18ResolveSubresourceEP14ID3D11ResourcejS3_j11DXGI_FORMATE3$_0EE
+73a8a0 N4ngfx6CsCmdTIZNS_8NContext5BeginEP18ID3D11AsynchronousE3$_0EE
+73a8df N4ngfx6CsCmdTIZNS_8NContext3EndEP18ID3D11AsynchronousE3$_0EE
+73a91c N4ngfx6CsCmdTIZNS_8NContext7GetDataEP18ID3D11AsynchronousPvjjE3$_1EE
+73a961 N4ngfx6CsCmdTIZNS_8NContext10ClearStateEvE3$_0EE
+73a992 N4ngfx6CsCmdTIZNS_8NContext10ClearStateEvE3$_1EE
+73a9c3 N4ngfx6CsCmdTIZNS_8NContext5FlushEvE3$_0EE
+73a9ee N4ngfx6CsCmdTIZNS_8NContext18ExecuteCommandListEP17ID3D11CommandListiE3$_0EE
+73aae4 NSt6__ndk110__function6__funcIZN4ngfx4Core6RetireEP10VkBuffer_TE3$_0NS_9allocatorIS6_EEFvvEEE
+73ab42 ZN4ngfx4Core6RetireEP10VkBuffer_TE3$_0
+73ab69 NSt6__ndk110__function6__funcIZN4ngfx4Core6RetireEP9VkImage_TE3$_0NS_9allocatorIS6_EEFvvEEE
+73abc5 ZN4ngfx4Core6RetireEP9VkImage_TE3$_0
+73abea NSt6__ndk110__function6__funcIZN4ngfx4Core6RetireEP13VkImageView_TE3$_0NS_9allocatorIS6_EEFvvEEE
+73ac4b ZN4ngfx4Core6RetireEP13VkImageView_TE3$_0
+73ac75 NSt6__ndk110__function6__funcIZN4ngfx4Core6RetireEP14VkBufferView_TE3$_0NS_9allocatorIS6_EEFvvEEE
+73acd7 ZN4ngfx4Core6RetireEP14VkBufferView_TE3$_0
+73ad02 NSt6__ndk110__function6__funcIZN4ngfx4Core6RetireERKNS2_10AllocationEE3$_0NS_9allocatorIS7_EEFvvEEE
+73ad66 ZN4ngfx4Core6RetireERKNS_10AllocationEE3$_0
+73ad92 NSt6__ndk110__function6__funcIZN4ngfx4Core11MakeDummiesEvE3$_0NS_9allocatorIS4_EEFvP17VkCommandBuffer_TEEE
+73ae18 ZN4ngfx4Core11MakeDummiesEvE3$_0
+73b28b ?N4ngfx7NDeviceE
+73b373 SV_VertexID
+73b917 N4ngfx8NTextureI15ID3D11Texture1D20D3D11_TEXTURE1D_DESCL24D3D11_RESOURCE_DIMENSION2EEE
+73b96e N4ngfx5ChildI15ID3D11Texture1DEE
+73b9b2 N4ngfx7TexBaseE
+73b9c2 N4ngfx12ResourceBaseE
+73b9d8 N4ngfx8NTextureI15ID3D11Texture2D20D3D11_TEXTURE2D_DESCL24D3D11_RESOURCE_DIMENSION3EEE
+73ba2f N4ngfx5ChildI15ID3D11Texture2DEE
+73ba62 N4ngfx8NTextureI15ID3D11Texture3D20D3D11_TEXTURE3D_DESCL24D3D11_RESOURCE_DIMENSION4EEE
+73bab9 N4ngfx5ChildI15ID3D11Texture3DEE
+73baec N4ngfx4NSRVE
+73baf9 N4ngfx5ChildI24ID3D11ShaderResourceViewEE
+73bb4b N4ngfx8ViewBaseE
+73bb5c N4ngfx4NRTVE
+73bb69 N4ngfx5ChildI22ID3D11RenderTargetViewEE
+73bbaa N4ngfx4NDSVE
+73bbb7 N4ngfx5ChildI22ID3D11DepthStencilViewEE
+73bbf8 N4ngfx6NDepthE
+73bc07 N4ngfx5ChildI23ID3D11DepthStencilStateEE
+73bc4a N4ngfx7NRasterE
+73bc5a N4ngfx5ChildI21ID3D11RasterizerStateEE
+73bc99 N4ngfx11NDxgiDeviceE
+73bcd9 N4ngfx8NAdapterE
+73bcea N4ngfx7DxgiObjI13IDXGIAdapter1EE
+73bd2a N4ngfx7NOutputE
+73bd3a N4ngfx7DxgiObjI11IDXGIOutputEE
+73bdc0 N4ngfx8NFactoryE
+73bdd1 N4ngfx7DxgiObjI13IDXGIFactory1EE
+73be11 N4ngfx10NSwapChainE
+73be25 N4ngfx7DxgiObjI14IDXGISwapChainEE
+73be6f N4ngfx6CsCmdTIZNS_10NSwapChain7PresentEjjEUlRNS_8NContextEE_EE
+73c7b8 NSt6__ndk110__function6__funcIZN4ngfx10NSwapChain13ResizeBuffersEjjj11DXGI_FORMATjEUlRNS2_8NContextEE_NS_9allocatorIS7_EEFvS6_EEE
+73c83a ZN4ngfx10NSwapChain13ResizeBuffersEjjj11DXGI_FORMATjEUlRNS_8NContextEE_
+740bf0 N4ngfx6CsCmdTIZNS_3nat12_GLOBAL__N_17OpenSegEbE3$_0EE
+740c40 N4ngfx6CsCmdTIZNS_3nat4DrawEbjjjiE3$_5EE
+740c69 N4ngfx6CsCmdTIZNS_3nat4DrawEbjjjiE3$_7EE
+740c92 N4ngfx6CsCmdTIZNS_3nat8QueryEndEPNS_6NQueryEE3$_0EE
+741220 NSt6__ndk110__function6__funcIZN4ngfx2rp8DropViewEP13VkImageView_TE3$_0NS_9allocatorIS6_EEFvvEEE
+741281 ZN4ngfx2rp8DropViewEP13VkImageView_TE3$_0
+7412c8 N4ngfx4NUAVE
+7412d5 N4ngfx5ChildI25ID3D11UnorderedAccessViewEE
+74131c N4ngfx8NSamplerE
+74132d N4ngfx5ChildI18ID3D11SamplerStateEE
+741366 N4ngfx6NQueryE
+741375 N4ngfx5ChildI11ID3D11QueryEE
+7413a0 18ID3D11Asynchronous
+7413b5 N4ngfx7NBufferE
+7413c5 N4ngfx5ChildI12ID3D11BufferEE
+7413f2 N4ngfx6NBlendE
+741401 N4ngfx5ChildI16ID3D11BlendStateEE
+741436 NSt6__ndk110__function6__funcIZN4ngfx12_GLOBAL__N_112RecordUploadEP9VkImage_Tjjj13VkImageLayoutbP10VkBuffer_TRKNS_6vectorI17VkBufferImageCopyNS_9allocatorISA_EEEEE3$_0NSB_ISG_EEFvP17VkCommandBuffer_TEEE
+741501 ZN4ngfx12_GLOBAL__N_112RecordUploadEP9VkImage_Tjjj13VkImageLayoutbP10VkBuffer_TRKNSt6__ndk16vectorI17VkBufferImageCopyNS6_9allocatorIS8_EEEEE3$_0
+741593 NSt6__ndk110__function6__funcIZN4ngfx7NBuffer4InitEPK22D3D11_SUBRESOURCE_DATAE3$_0NS_9allocatorIS7_EEFvP17VkCommandBuffer_TEEE
+741612 ZN4ngfx7NBuffer4InitEPK22D3D11_SUBRESOURCE_DATAE3$_0
+741647 NSt6__ndk110__function6__funcIZN4ngfx7NBuffer4InitEPK22D3D11_SUBRESOURCE_DATAE3$_1NS_9allocatorIS7_EEFvP17VkCommandBuffer_TEEE
+7416c6 ZN4ngfx7NBuffer4InitEPK22D3D11_SUBRESOURCE_DATAE3$_1
+7416fb NSt6__ndk120__shared_ptr_emplaceIN4ngfx12_GLOBAL__N_17ConvJobENS_9allocatorIS3_EEEE
+74174f NSt6__ndk110__function6__funcIZN4ngfx7TexBase6CreateEPNS2_7NDeviceEPK22D3D11_SUBRESOURCE_DATAE3$_0NS_9allocatorIS9_EEFvP17VkCommandBuffer_TEEE
+7417de ZN4ngfx7TexBase6CreateEPNS_7NDeviceEPK22D3D11_SUBRESOURCE_DATAE3$_0
+741822 NSt6__ndk110__function6__funcIZN4ngfx4NUAV4InitEP14ID3D11ResourceE3$_0NS_9allocatorIS6_EEFvP17VkCommandBuffer_TEEE
+741895 ZN4ngfx4NUAV4InitEP14ID3D11ResourceE3$_0
+7418be NSt6__ndk110__function6__funcIZN4ngfx6NQueryD1EvE3$_0NS_9allocatorIS4_EEFvvEEE
+74190d ZN4ngfx6NQueryD1EvE3$_0
+741b53 ;N4ngfx12_GLOBAL__N_112ShaderLoggerE
+76618c N4ngfx12_GLOBAL__N_17MappingE
+7661aa N4ngfx12NInputLayoutE
+7661c0 N4ngfx5ChildI17ID3D11InputLayoutEE
+7661f7 NSt6__ndk110__function6__funcIZN4ngfx10ShaderDataD1EvE3$_0NS_9allocatorIS4_EEFvvEEE
+76624b ZN4ngfx10ShaderDataD1EvE3$_0
+766268 NSt6__ndk120__shared_ptr_emplaceIN4ngfx10ShaderDataENS_9allocatorIS2_EEEE
+7662b2 N4ngfx7NShaderI18ID3D11VertexShaderLNS_5StageE0EEE
+7662e5 N4ngfx5ChildI18ID3D11VertexShaderEE
+766309 18ID3D11VertexShader
+76631e N4ngfx7NShaderI17ID3D11PixelShaderLNS_5StageE1EEE
+766350 N4ngfx5ChildI17ID3D11PixelShaderEE
+766387 N4ngfx7NShaderI19ID3D11ComputeShaderLNS_5StageE2EEE
+7663bb N4ngfx5ChildI19ID3D11ComputeShaderEE
+7663f6 N4ngfx7NShaderI20ID3D11GeometryShaderLNS_5StageE3EEE
+76642b N4ngfx5ChildI20ID3D11GeometryShaderEE
+766468 N4ngfx7NShaderI16ID3D11HullShaderLNS_5StageE4EEE
+766499 N4ngfx5ChildI16ID3D11HullShaderEE
+7664ce N4ngfx7NShaderI18ID3D11DomainShaderLNS_5StageE5EEE
+766501 N4ngfx5ChildI18ID3D11DomainShaderEE
+76653a NSt6__ndk110__function6__funcIZN4ngfx7NDevice21GraphicsPipelineAsyncERKNS2_11GraphicsKeyENS_8functionIFvvEEEE3$_0NS_9allocatorISA_EES8_EE
+7665c4 ZN4ngfx7NDevice21GraphicsPipelineAsyncERKNS_11GraphicsKeyENSt6__ndk18functionIFvvEEEE3$_0
+76661e NSt6__ndk110__function6__funcIZN4ngfx7NDevice16GraphicsPipelineERKNS2_11GraphicsKeyEPKNS2_10ShaderDataEPS7_PKNS2_12NInputLayoutEPKNS2_6NBlendEPKNS2_7NRasterEP18VkPipelineLayout_TE3$_0NS_9allocatorISM_EEFvvEEE
+7666ef ZN4ngfx7NDevice16GraphicsPipelineERKNS_11GraphicsKeyEPKNS_10ShaderDataEPS4_PKNS_12NInputLayoutEPKNS_6NBlendEPKNS_7NRasterEP18VkPipelineLayout_TE3$_0
+97eb91 ,V;'NSt6__ndk120__shared_ptr_emplaceIN12_GLOBAL__N_14PortENS_9allocatorIS2_EEEE
+9801dc NSt6__ndk120__shared_ptr_emplaceINS_5arrayIN8dxbc_spv2ir10OpMetadataELm4096EEENS_9allocatorIS5_EEEE
+980c8e NSt6__ndk120__shared_ptr_emplaceINS_5arrayIN8dxbc_spv2ir14DominanceGraph8NodeInfoELm4096EEENS_9allocatorIS6_EEEE
+981cab NSt6__ndk120__shared_ptr_emplaceINS_5arrayIN8dxbc_spv2ir18DivergenceAnalysis8NodeInfoELm4096EEENS_9allocatorIS6_EEEE
+982411 NSt6__ndk120__shared_ptr_emplaceINS_5arrayIN8dxbc_spv2ir6SsaDefELm4096EEENS_9allocatorIS5_EEEE
+9824a4 NSt6__ndk120__shared_ptr_emplaceINS_5arrayIN8dxbc_spv2ir15SsaExitPhiStateELm4096EEENS_9allocatorIS5_EEEE
+983851 NSt6__ndk115basic_stringbufIcNS_11char_traitsIcEENS_9allocatorIcEEEE
+983896 NSt6__ndk118basic_stringstreamIcNS_11char_traitsIcEENS_9allocatorIcEEEE
+9838de NSt6__ndk119basic_ostringstreamIcNS_11char_traitsIcEENS_9allocatorIcEEEE
+983927 NSt6__ndk119basic_istringstreamIcNS_11char_traitsIcEENS_9allocatorIcEEEE

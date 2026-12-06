@@ -1,0 +1,178 @@
+{
+  "status": "essential_checks_passed_cpu_stalls_open",
+  "scope": "Retain startup fix and semantically verified CPU optimizations; CPU-stall finding remains open; items11-15 paused",
+  "owner_latest_direction": "Continue device checks and current CPU/startup follow-up",
+  "apk": {
+    "apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/hitch-startup-fix-2026-12-03/Adobo-v148-hitch-fixes-arm64.apk",
+    "sha256": "92700a4ea1dd1d8091b02f5d23f3886d535d44aa9e9a9523f7cfed0421515c9a",
+    "native_vulkan_probe": true,
+    "cpu_profile_manifest": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/hitch-startup-fix-2026-12-03/training-revalidated/manifest.json",
+    "cpu_profile_manifest_sha256": "eef209eab5dd7ac0b51467fa42f07794748bce16f0b149714fdac06afd95426f"
+  },
+  "main_build_id": "9b35fa988e8bdfabc66699a6cbee4b89438d7666",
+  "host_checks": {
+    "full_cpu_and_stack_differential": {
+      "lightmap": 300000,
+      "shader_pool": 35002,
+      "symbol_comparator": 100004,
+      "sanitizers": [
+        "address",
+        "undefined"
+      ]
+    },
+    "steam_servers_abi": {
+      "slots": 17,
+      "original_getter_failure_reproduced": true,
+      "fixed_getter_passed": true
+    },
+    "path_key_cache": {
+      "original_alias_miss_reproduced": true,
+      "aliases_invalidation_negative_mutable_bypass_passed": true
+    },
+    "cpu_sampler": {
+      "off": {
+        "inactive": true
+      },
+      "reserved": {
+        "inactive": true
+      },
+      "unavailable": {
+        "inactive": true
+      },
+      "active": {
+        "samples": 249,
+        "expired": true,
+        "repeated_stop": true
+      }
+    },
+    "ndk_sampler_syntax": true,
+    "arm64_differential_executable_compiled": true,
+    "stall_trace_io_totals_and_concurrent_writer": true,
+    "signed_apk_crc_zip_alignment": true,
+    "native_libraries_aligned": 13,
+    "changed_native_libraries": [
+      "lib/arm64-v8a/libmain.so"
+    ],
+    "native_probe_and_retained_profile_enabled": true,
+    "strict_order_fallback_full_suite": true,
+    "physical_arm64_full_suite": true,
+    "protected_baseline_files_unchanged": 59
+  },
+  "earlier_device_evidence": {
+    "v144_direct_demo_turnip": {
+      "crashed": false,
+      "map_ready": true,
+      "same_pid": "10141",
+      "post_ready_seconds": 12
+    },
+    "quantizer_expanded_shader_differential": "passed physical ARM64 on earlier identical candidate bodies",
+    "final_full_symbol_comparator_physical_arm64": "passed final suite, including native shader replacement"
+  },
+  "performance": {
+    "large_pause_fixed": false,
+    "fps_gain_established": false,
+    "reliable_whole_pause_gain_established": false,
+    "paired_captures": {
+      "limits": "Two instrumented real-map runs per build, uncontrolled CPU frequency/thermal state; shader leaf samples are statistical, not exact time. No reliable end-to-end/FPS gain established. Late interval remains around3s.",
+      "captures": [
+        {
+          "capture": "v147-real-map",
+          "frame": 932,
+          "interval_ms": 3160.865363,
+          "samples": 771,
+          "shader_leaf_samples": 93,
+          "shader_inclusive_samples_in_top15": 109,
+          "sample_overruns": 380,
+          "sample_ring_dropped": 0
+        },
+        {
+          "capture": "v147-real-map-repeat",
+          "frame": 924,
+          "interval_ms": 3107.860208,
+          "samples": 761,
+          "shader_leaf_samples": 70,
+          "shader_inclusive_samples_in_top15": 85,
+          "sample_overruns": 353,
+          "sample_ring_dropped": 0
+        },
+        {
+          "capture": "v148-real-map",
+          "frame": 928,
+          "interval_ms": 2612.989426,
+          "samples": 638,
+          "shader_leaf_samples": 41,
+          "shader_inclusive_samples_in_top15": null,
+          "sample_overruns": 393,
+          "sample_ring_dropped": 0
+        },
+        {
+          "capture": "v148-real-map-repeat",
+          "frame": 926,
+          "interval_ms": 3151.036405,
+          "samples": 767,
+          "shader_leaf_samples": 42,
+          "shader_inclusive_samples_in_top15": null,
+          "sample_overruns": 330,
+          "sample_ring_dropped": 0
+        }
+      ]
+    },
+    "lookup_microbenchmark": {
+      "hint": {
+        "v147_median_ns": 28490,
+        "native_median_ns": 17187,
+        "native_over_v147": 0.6032643032643032
+      },
+      "first_byte_miss": {
+        "v147_median_ns": 3678177,
+        "native_median_ns": 2246146,
+        "native_over_v147": 0.6106682739846396
+      },
+      "short_prefix_miss": {
+        "v147_median_ns": 7886094,
+        "native_median_ns": 5763437,
+        "native_over_v147": 0.7308354427426302
+      },
+      "long_prefix_match": {
+        "v147_median_ns": 107932448,
+        "native_median_ns": 12177500,
+        "native_over_v147": 0.11282519970268812
+      }
+    }
+  },
+  "device": {
+    "v148_installed": true,
+    "restoration_complete": true,
+    "restoration_checks": 21,
+    "disabled_addons": 72,
+    "game_stopped": true,
+    "installed_apk_sha256": "92700a4ea1dd1d8091b02f5d23f3886d535d44aa9e9a9523f7cfed0421515c9a",
+    "drivers": {
+      "stock": {
+        "direct_startup": true,
+        "map_cvars": 30,
+        "menu_matched": 26,
+        "menu_deferred": 4,
+        "dxvk_options": 12,
+        "gpl": "0",
+        "live_filters": true,
+        "home_resume": true
+      },
+      "turnip": {
+        "direct_startup": true,
+        "map_cvars": 30,
+        "menu_matched": 26,
+        "menu_deferred": 4,
+        "dxvk_options": 12,
+        "gpl": "1",
+        "live_filters": true,
+        "home_resume": true
+      }
+    }
+  },
+  "pending": [
+    "Long CPU interval remains: further attribute model/material preparation, file/path and allocation costs before declaring stall work complete",
+    "Physical Mali, sustained combat and whole-game acceptance remain untested"
+  ],
+  "batch_11_15_authorized": false
+}

@@ -1,0 +1,801 @@
+--- before/PROJECT_HANDOFF.md
++++ PROJECT_HANDOFF.md
+@@ -4,7 +4,69 @@
+ this checkout. Read it with the current files; it is a dated snapshot, not proof
+ that a later contributor or device has not changed state.
+ 
+-## Current checkpoint — directory-cache OOM fix and profiling v151, December 3
++## Current checkpoint — directory-read recovery/model scope v152, December 3
++
++The owner authorized the post-v151 finding. [PATH_READ_RECOVERY.md](docs/PATH_READ_RECOVERY.md)
++owns changes, tests, measurements and limits. **Transient directory-read errors
++no longer poison asset caches; real multi-second CPU pauses remain.** Changes
++target all supported ARM64 Android devices including Mali/system Vulkan, with
++no phone/GPU gates. Physical coverage remains one Adreno750. Items11–15/native
++Vulkan/UI experiments remain paused; legacy async stays off.
++
++Installed/stopped/restored **v152 / 0.152.0-path-read-recovery**,
++`com.xhyn.adobo.launcher`. Signed APK:
++`artifacts/path-read-recovery-2026-12-03/Adobo-v152-path-read-recovery-arm64.apk`.
++SHA256 `3719ea470232a0cf0f86901eecc8728d4a25c5069f615ac18c49b00a1ce85ba8`;
++main BuildID `14290499f41f5e00ce0cdb04df2a29f91f8a3422`. Build/signing/CRC/ZIP
++alignment pass; all13 DSOs retain>=16KiB LOAD alignment. Only main differs from
++v151; matching compressed debug ELF retained. No dependency/SDL Java/driver
++rebuild or regeneration; DXVK-GPLALL2.6.9-1/SDL3/DD and pacing remain unchanged.
++Preserve all shared tracked/untracked HUD/input/LAN work.
++
++The cache/resolver distinguishes found, confirmed absent and unresolved I/O
++failure. readdir errno is reset per read; failed/partial listings stay invalid.
++stat/opendir/read errors propagate through OOM scanning and ancestor resolution,
++preventing missing-parent or complete-path publication. An uncertain primary /
++successful fallback is usable but not cached as preferred. Public rt_host_path
++stays boolean; next healthy lookup recovers without invalidation/restart.
++Ordinary negatives, aliases, mutable bypass, generations and OOM behavior remain.
++
++Host ASan/UBSan and physical ARM64 pass all36 read positions, five stat/open
++error classes, parent/component errors, OOM-fallback reads, stale errno,
++fallback precedence, confirmed misses and four concurrent readers/invalidation.
++All9 OOM growth failures,600k normal/180k allocator/filesystem contracts and path
++alias/generation/error tests pass. Actual40k-event writer and coarse-summary /
++frame-only checks pass. Original normal callee/helper/global SIMD tool unchanged.
++
++An opt-in model_batch scope measures f_2169CD0 at its two returns, not per
++vertex. The stripped scope body matches the original and studiorender20 is not
++in the24 trained PGO units. Private normal/frame-only modes remain inert; fine
++model detail stays explicitly off. Two light first-map captures measure771
++outer calls /443.79 and481.15ms in2179/2174ms intervals. These are nested scopes,
++not all model/animation work; do not sum them with child timings. Selected work
++summaries have zero drops; event traces retain8/2 cumulative drops. Frame-only
++sampling-off still has2243ms and2021ms late intervals. **No causal whole-pause /
++FPS gain claim**: uncontrolled clocks/caches and cooler30.4–31C session differ
++from historical v151. Client field/symbol-processing remains a next CPU target;
++measure outer setup before changing trained functions or caching mutable state.
++
++Stock/DD direct startup/demo/map, menu video, liveSGSR/FSR/CAS/Off and6-second
++Home/resume with the same PID pass. All30 map CVars/12 DXVK options match;
++menu26 match/four deferred; GPL0 stock/GPL1 DD. Both drivers' screenshots inspected.
++Diagnostics off for essential checks. Bounded Adreno750 only; physical Mali /
++16KiB-page/full-game/combat acceptance remains missing. **All21 restoration checks
++pass**: original prefs/config/driver marker/logging/four private files restored;
++one owned cache+CFG+demo removed; production caches retained. Exact72-off add-on
++list and installed SHA match, game stopped. Unbaselined diagnostics retained.
++Recheck actual phone/source before further work.
++
++Keep `artifacts/hitch-startup-fix-2026-12-03/training-revalidated/manifest.json`,
++SHA256 `eef209eab5dd7ac0b51467fa42f07794748bce16f0b149714fdac06afd95426f`, plus
++`--native-vulkan-probe`; original profile/order bytes unchanged. Evidence, tests,
++matching symbols, source snapshots/review, package/restoration and model-bound
++records are under `artifacts/path-read-recovery-2026-12-03/`. Pause before11–15.
++
++## Previous checkpoint — directory-cache OOM fix and profiling v151, December 3
+ 
+ The owner authorized the follow-up findings. [CACHE_OOM_PROFILE.md](docs/CACHE_OOM_PROFILE.md)
+ owns implementation, test protocol, measurements and limits. **The confirmed
+@@ -67,7 +129,9 @@
+ matching symbols, review/source snapshots, package and restoration records are
+ under `artifacts/cache-oom-profile-2026-12-03/`. Pause before the next batch.
+ 
+-## Post-v151 audit — transient directory-read errors, December 3
++## Previous post-v151 audit — transient directory-read errors, December 3
++
++This audit is historical; v152 above owns the retained recovery fix.
+ 
+ The owner asked for further findings before proceeding. Actual v151 cache/resolver
+ host ASan/UBSan fault injection confirms another pre-existing correctness issue:
+--- before/android/app/build.gradle
++++ android/app/build.gradle
+@@ -13,8 +13,8 @@
+         applicationId "com.xhyn.adobo.launcher"
+         minSdk 31 // Android 12+ required
+         targetSdk 34
+-        versionCode 151
+-        versionName "0.151.0-cache-oom-profile"
++        versionCode 152
++        versionName "0.152.0-path-read-recovery"
+ 
+         ndk {
+             abiFilters 'arm64-v8a'
+--- before/docs/BUILD_GUIDE.md
++++ docs/BUILD_GUIDE.md
+@@ -2,20 +2,21 @@
+ 
+ ## Current verified build — December 3
+ 
+-[Directory-cache OOM/profile follow-up](CACHE_OOM_PROFILE.md) records installed,
+-stopped and restored **v151 / 0.151.0-cache-oom-profile**. The allocation-failure
+-fallback passes host/ARM64; stock/DD startup/menu/filter/resume/settings and
+-restoration checks pass. Lower-overhead profiling still records multi-second
+-CPU pauses, including 2.7 seconds with sampling off. No reliable FPS or whole-pause
+-gain is claimed. Use the source-revalidated PGO manifest; original profile/order
+-bytes are retained:
++[Directory-read recovery](PATH_READ_RECOVERY.md) records installed, stopped and
++restored **v152 / 0.152.0-path-read-recovery**. Directory/path caches now avoid
++publishing unresolved filesystem errors as missing assets; host/ARM64 fault tests,
++stock/DD startup/menu/filter/resume/settings and restoration pass. A private outer
++model scope measures 444–481 ms across 771 calls within a roughly 2.17-second
++resource interval; a sampling-off capture still has a 2.24-second pause. No reliable
++FPS or causal whole-pause gain is claimed. Keep the source-revalidated PGO manifest
++and original profile/order bytes:
+ 
+ ```bash
+ python3 tools/build_android.py \
+   --cpu-profile artifacts/hitch-startup-fix-2026-12-03/training-revalidated/manifest.json \
+   --native-vulkan-probe \
+-  --output artifacts/cache-oom-profile-2026-12-03/Adobo-v151-cache-oom-profile-arm64.apk \
+-  --log-dir artifacts/cache-oom-profile-2026-12-03/build-v151
++  --output artifacts/path-read-recovery-2026-12-03/Adobo-v152-path-read-recovery-arm64.apk \
++  --log-dir artifacts/path-read-recovery-2026-12-03/build-v152
+ ```
+ 
+ The original November 26 manifest now correctly rejects the changed client17
+--- /dev/null
++++ docs/PATH_READ_RECOVERY.md
+@@ -0,0 +1,156 @@
++# Directory-read recovery and outer model timing — December 3
++
++The owner authorized fixing the [post-v151 finding](../artifacts/v151-followup-audit-2026-12-03/README.md)
++before continuing the measured CPU work. Changes target all supported ARM64
++Android devices, including Mali/system Vulkan, without phone/GPU gates.
++Physical checks use one Adreno750; that limits evidence, not support intent.
++All actual 72 add-ons remain off; LAN acceptance is deferred. Items 11–15,
++native Vulkan implementation and experimental UI remain paused.
++
++Evidence: [path-read-recovery artifact](../artifacts/path-read-recovery-2026-12-03/).
++Previous accepted checkpoint: [v151](CACHE_OOM_PROFILE.md).
++
++## Correctness fix
++
++The v151 cache treated `readdir` returning NULL with an I/O error as normal EOF.
++It could publish an empty/partial listing, then retain a false missing-asset
++result after the filesystem recovered. This was a pre-existing failure path
++reproduced with injected host EIO, not an observed phone crash.
++
++`runtime/shims/kernel32.c` now distinguishes internal results:
++
++- **Found**: the asset or matching component was resolved.
++- **Confirmed absent**: a completed listing has no match, or a checked path is
++  missing/not a directory.
++- **Unresolved error**: stat, directory open or directory read failed otherwise.
++
++Each directory read clears errno immediately before `readdir`, so EOF is
++distinct from an error and stale errno from allocation does not invalidate a
++healthy listing. Error/partial listings are discarded with their key invalid.
++The existing allocation-failure stream-scan fallback also propagates read errors.
++The next lookup can retry after recovery without invalidation or restarting.
++There is no unbounded retry loop.
++
++Missing-parent and complete-path caches publish only reliable resolutions. If
++the primary path fails but a lower-priority fallback succeeds, this lookup can
++still use that fallback, but it is not cached as the stable preferred path.
++The next healthy lookup discovers the primary. Public `rt_host_path` remains
++boolean, and ordinary aliases, fallback selection, confirmed negatives, mutable
++file bypass, generation checks and the v151 OOM fallback remain.
++
++[Actual-body recovery test](../tools/tests/directory_read_recovery_test.py) and
++[fixture](../tools/tests/fixtures/directory_read_recovery_main.c) pass host
++ASan/UBSan and physical ARM64:
++
++- Fault at all **36 directory-read positions**, including before/after entries
++  and at EOF; retry succeeds without cache invalidation.
++- Persistent read errors and five stat/open error classes: EIO, ENOMEM, EACCES,
++  EINTR and ESTALE; no false complete-path or missing-parent publication.
++- Errors at initial, parent and component stat stages; output separators remain
++  intact on failed parent resolution.
++- Allocation-fallback read failure, stale errno after successful allocation,
++  ordinary confirmed missing files, primary/fallback precedence and recovery.
++- Four concurrent readers plus cache invalidation exercise recovery with
++  per-thread injected failures. This is a bounded stress test, not a proof of
++  every possible scheduling interleaving.
++
++The prior all-nine-growth-failures OOM test passes host/ARM64 again. Existing
++600,000 full-state normal cases, 180,000 exact allocator operations and actual
++filesystem regression also pass host/ARM64. Path-key tests retain alias and
++generation checks and add error/fallback recovery. Original normal callee,
++guarded normal helper, global SIMD-cache tool and previous CPU algorithms remain
++unchanged. Successful fixtures and owned device executables clean themselves.
++
++## Lower-overhead model bound
++
++The measured model family now has one private trace scope around
++`f_2169CD0` in `gen/studiorender_20.c`. It records `model_batch` at its two return
++sites, rather than adding per-vertex work. The function body is byte-identical
++after removing the scope statements; the shard is not among the 24 trained PGO
++units. [Proof](../artifacts/path-read-recovery-2026-12-03/model-scope-proof.json).
++The normal/frame-only modes perform no scope timing. Existing fine model/normal
++timings remain off unless explicitly requested.
++
++The actual writer ASan/UBSan regression accounts for 40,000 concurrent events,
++frame/pipeline records, and below-threshold `model_batch` summary data while
++retaining frame-only suppression.
++
++Three serial DD-Turnip captures repeat the same scripted first-map
++`c1m1_hotel` load. These are resource/intro captures, not warmed combat or a
++comparison of production FPS. The two light captures, with fine vertex timing
++off and CPU sampling at 250 Hz, retain the same 771 outer model calls and asset
++read workload. Their matched model-bearing intervals are:
++
++| Capture | Whole interval | Outer model scope | Calls | Present |
++| --- | ---: | ---: | ---: | ---: |
++| Light | 2,179.06 ms | 443.79 ms | 771 | 3.67 ms |
++| Light repeat | 2,173.81 ms | 481.15 ms | 771 | 10.14 ms |
++
++Both selected work summaries have zero dropped summaries. The scope includes
++nested work: do not sum it with child timings or assume it represents all model,
++animation or renderer work. The interval still contains 317,946,502 bulk archive
++bytes in 2,174 reads, alongside the earlier small reads and 4,604 path queries.
++The event queues report eight/two cumulative event drops at those light frames;
++their matched frame events are retained. Frame-only captures report zero drops.
++
++With CPU sampling off and frame-only tracing, the largest late interval is still
++**2,242.67 ms**, followed by **2,020.67 ms**. The light runs also contain separate
++client-processing intervals around 2.15–2.17 seconds. Their sampled call chains
++retain the client field/symbol family `f_30703F0`/`f_31EB320`; model/datacache,
++shader-pool and file read/open/stat work remain visible elsewhere. Field/symbol
++processing is an inference from lifted source, not a recovered class name.
++
++**The real multi-second pause remains. No overall FPS or causal whole-pause
++improvement is established.** These runs are faster than some historical v151
++captures, but clocks/caches/scheduling were uncontrolled and battery temperatures
++were about 30.4–31.0 C versus roughly 32.2–32.9 C in that prior session. Do not
++attribute that difference to this correctness fix or diagnostic scope.
++[Model results](../artifacts/path-read-recovery-2026-12-03/model-scopes.json),
++[full sampling/interval analysis](../artifacts/path-read-recovery-2026-12-03/mode-analysis.json).
++The actual phone libc hash matches the retained symbol file; bounded symbol
++ranges and the matching v152 ELF are used without guessing across symbol gaps.
++
++Next CPU target: measure repeated client field/symbol setup at outer calls before
++changing it, then select a bounded semantic-preserving optimization. The 771-call
++model bound helps prioritize that work; it does not justify caching mutable
++entity state, changing callbacks, raising thread counts or adding unbounded
++prefetch. Changes to trained functions require valid PGO handling.
++
++## Package and current acceptance
++
++Signed **v152 / 0.152.0-path-read-recovery**, `com.xhyn.adobo.launcher`:
++[Adobo-v152-path-read-recovery-arm64.apk](../artifacts/path-read-recovery-2026-12-03/Adobo-v152-path-read-recovery-arm64.apk).
++SHA256 `3719ea470232a0cf0f86901eecc8728d4a25c5069f615ac18c49b00a1ce85ba8`;
++main BuildID `14290499f41f5e00ce0cdb04df2a29f91f8a3422`.
++Build/signature/ZIP alignment/CRC pass. All 13 DSOs retain at least 16 KiB LOAD
++alignment; only `libmain.so` changes from v151. Matching compressed debug ELF
++retained. No dependency, driver or SDL Java rebuild ran.
++
++Stock Vulkan and DD-Turnip both pass direct startup demo/map load, visible menu
++video, live SGSR/FSR/CAS/Off switching and six-second Home/resume with the same PID.
++All 30 map CVars and 12 DXVK options match; menu settings have 26 matches/four
++deferred. GPL is 0 on stock and 1 on DD. Diagnostics were off for these essential
++checks. Both drivers' map/menu screenshots were inspected. These are bounded
++single-phone smoke checks, not full-game acceptance.
++
++All **21 restoration checks pass**. Exact original preferences, game configs,
++driver marker, logging properties and four private diagnostic files are restored
++to their recorded states. One owned cache tag, CFG and demo are removed; production
++caches remain. Exact 72-off addonlist and installed v152 SHA match; the game is
++stopped. Unbaselined diagnostic output is retained. [Essential results](../artifacts/path-read-recovery-2026-12-03/essential-v152.json),
++[restoration](../artifacts/path-read-recovery-2026-12-03/device-final/restoration.json).
++
++```bash
++python3 tools/build_android.py \
++  --cpu-profile artifacts/hitch-startup-fix-2026-12-03/training-revalidated/manifest.json \
++  --native-vulkan-probe \
++  --output artifacts/path-read-recovery-2026-12-03/Adobo-v152-path-read-recovery-arm64.apk \
++  --log-dir artifacts/path-read-recovery-2026-12-03/build-v152
++```
++
++Manifest SHA256 remains
++`eef209eab5dd7ac0b51467fa42f07794748bce16f0b149714fdac06afd95426f`.
++Keep original profile/order bytes and the native-development flag. No
++SDL Java/renderer/driver rebuild or source regeneration ran. DXVK-GPLALL 2.6.9-1,
++SDL3, DD-Turnip, legacy-async-off and normal production pacing remain unchanged.
++No physical Mali/16 KiB-page, full-game or sustained-combat acceptance is claimed.
+--- before/docs/STABILITY_STATUS.md
++++ docs/STABILITY_STATUS.md
+@@ -9,7 +9,29 @@
+ isygold source audit is complete; experimental settings UI remains deferred.
+ Read that handoff before implementation or replacing the current build.
+ 
+-## Directory cache OOM/profile: v151 verified, stalls open — December 3
++## Directory-read recovery/model scope: v152 verified, stalls open — December 3
++
++[PATH_READ_RECOVERY.md](PATH_READ_RECOVERY.md) records installed/stopped/restored
++**v152**. Directory read EOF/errors are separated; partial listings and unresolved
++stat/open/read failures cannot poison path or missing-parent caches. Recovery
++needs no cache invalidation/restart. Public resolver behavior remains boolean;
++fallback precedence and the prior allocation-failure fix are retained. Host
++ASan/UBSan and ARM64 cover all36 read positions, five stat/open error classes,
++parent/component errors, OOM fallback, recovery and concurrent invalidation.
++
++A private outer model scope records771 calls/444–481ms within matched2.17s
++resource intervals; no fine vertex timing is enabled. The body is unchanged after
++removing instrumentation and its shard is not PGO trained. Sampling-off frame-only
++still records a2.24s pause. Client field/symbol and model/resource CPU work remain;
++cross-session variation prevents an overall FPS/whole-pause gain claim.
++
++Stock/DD startup/map/menu video/live filters/Home-resume/settings pass on
++Adreno750. All21 restoration checks pass; exact72-off addonlist/installed SHA
++match, game stopped. Changes remain GPU/model-agnostic for supported ARM64
++devices including Mali; physical Mali/16KiB-page/full-game/combat acceptance is
++still missing. **Items11–15 remain paused.**
++
++## Previous directory cache OOM/profile: v151 verified, stalls open — December 3
+ 
+ [CACHE_OOM_PROFILE.md](CACHE_OOM_PROFILE.md) records installed/stopped/restored
+ **v151**. A pre-existing unchecked directory-cache realloc NULL-write now falls
+--- before/gen/studiorender_20.c
++++ gen/studiorender_20.c
+@@ -1,5 +1,6 @@
+ #include "funcs_studiorender.h"
+ #include "lift_prelude.h"
++#include "stall_trace.h"
+ static __thread Xmm g_ymm_hi[8];
+ 
+ void f_2169330(CPU *c) {
+@@ -1056,6 +1057,7 @@
+ }
+ 
+ void f_2169CD0(CPU *c) {
++    uint64_t batch_begin=rt_stall_begin();
+     uint32_t eax = c->r[0], ecx = c->r[1], edx = c->r[2], ebx = c->r[3], esp = c->r[4], ebp = c->r[5], esi = c->r[6], edi = c->r[7];
+     Flags f = {0};
+     uint32_t jt_ = 0;
+@@ -1101,7 +1103,7 @@
+     { uint32_t v_ = M32(esp); esp += 4; ebx = (uint32_t)(v_); }
+     esp = (uint32_t)(ebp);
+     { uint32_t v_ = M32(esp); esp += 4; ebp = (uint32_t)(v_); }
+-    esp += 16; SPILL(); return;
++    esp += 16; if(batch_begin) rt_stall_finish(STALL_MODEL_BATCH,batch_begin,1); SPILL(); return;
+ L_2169D18:
+     TS32((uint32_t)(esi + 0xCu), (uint32_t)(edi));
+     M32((uint32_t)(ebp + 0xFFFFFFF4u)) = (uint32_t)(edi);
+@@ -1250,7 +1252,7 @@
+     { uint32_t v_ = M32(esp); esp += 4; ebx = (uint32_t)(v_); }
+     esp = (uint32_t)(ebp);
+     { uint32_t v_ = M32(esp); esp += 4; ebp = (uint32_t)(v_); }
+-    esp += 16; SPILL(); return;
++    esp += 16; if(batch_begin) rt_stall_finish(STALL_MODEL_BATCH,batch_begin,1); SPILL(); return;
+ }
+ 
+ void f_2169E90(CPU *c) {
+--- before/runtime/shims/kernel32.c
++++ runtime/shims/kernel32.c
+@@ -791,15 +791,20 @@
+ }
+ 
+ /* Finds `comp` in directory `dir` ignoring case; copies the real name into comp.
+-   When `known_st` is non-NULL, skips redundant stat(dir) syscall across FUSE. */
++   When `known_st` is non-NULL, skips redundant stat(dir) syscall across FUSE.
++   Returns 1 found, 0 confirmed absent, -1 unresolved due to a filesystem error. */
++static int path_absence_error(int error) { return error == ENOENT || error == ENOTDIR; }
++
+ static int dir_lookup_ci_st(const char *dir, const struct stat *known_st, char *comp, size_t compsz) {
+     uint64_t lookup_begin=rt_stall_begin(), comparisons=0;
+     struct stat st;
+     if (known_st) {
+         st = *known_st;
+     } else if (stat(dir, &st) != 0) {
++        int error = errno;
+         if (lookup_begin) rt_stall_finish(STALL_DIR_LOOKUP,lookup_begin,0);
+-        return 0;
++        errno = error;
++        return path_absence_error(error) ? 0 : -1;
+     }
+     pthread_mutex_lock(&g_dircache_mu);
+     DirCache *dc = NULL;
+@@ -812,17 +817,22 @@
+     if (!dc) {
+         DIR *d = opendir(dir);
+         if (!d) {
++            int error = errno;
+             pthread_mutex_unlock(&g_dircache_mu);
+             if (lookup_begin) rt_stall_finish(STALL_DIR_LOOKUP,lookup_begin,0);
+-            return 0;
++            errno = error;
++            return path_absence_error(error) ? 0 : -1;
+         }
+         dc = &g_dircache[g_dircache_next++ & (DIRCACHE_SLOTS - 1)];
+         free(dc->names);
+         dc->names = NULL; dc->len = 0; dc->dir[0] = 0;
+         size_t cap = 0;
+-        int cache_failed = 0;
++        int cache_failed = 0, read_error = 0;
+         struct dirent *de;
+-        while ((de = readdir(d))) {
++        for (;;) {
++            errno = 0;
++            de = readdir(d);
++            if (!de) { read_error = errno; break; }
+             size_t l = strlen(de->d_name) + 1;
+             if (l > SIZE_MAX - dc->len) { cache_failed = 1; break; }
+             size_t needed = dc->len + l;
+@@ -835,6 +845,16 @@
+             memcpy(dc->names + dc->len, de->d_name, l);
+             dc->len += l;
+         }
++        if (read_error) {
++            /* A short listing is not evidence that an asset is missing. Keep
++             * the key invalid and let the next lookup retry after recovery. */
++            free(dc->names); dc->names = NULL; dc->len = 0;
++            closedir(d);
++            pthread_mutex_unlock(&g_dircache_mu);
++            if (lookup_begin) rt_stall_finish(STALL_DIR_LOOKUP,lookup_begin,comparisons);
++            errno = read_error;
++            return -1;
++        }
+         if (cache_failed) {
+             /* The cache is optional. Never publish a partial listing or turn
+              * allocation failure into a missing asset. Reuse the open stream
+@@ -843,7 +863,10 @@
+             pthread_mutex_unlock(&g_dircache_mu);
+             rewinddir(d);
+             int hit = 0;
+-            while ((de = readdir(d))) {
++            for (;;) {
++                errno = 0;
++                de = readdir(d);
++                if (!de) { read_error = errno; break; }
+                 if (lookup_begin) ++comparisons;
+                 if (!strcasecmp(de->d_name, comp)) {
+                     snprintf(comp, compsz, "%s", de->d_name);
+@@ -852,6 +875,7 @@
+             }
+             closedir(d);
+             if (lookup_begin) rt_stall_finish(STALL_DIR_LOOKUP,lookup_begin,comparisons);
++            if (read_error) { errno = read_error; return -1; }
+             return hit;
+         }
+         closedir(d);
+@@ -883,11 +907,14 @@
+     *parent_exists=-1;
+     struct stat st;
+     if (stat(path, &st) == 0) { *parent_exists=1; return 1; }
++    if (!path_absence_error(errno)) return -1;
+     /* Common miss: the directory exists with the right case, the file doesn't. */
+     char *slash = strrchr(path, '/');
+     if (slash && slash != path) {
+         *slash = 0;
+-        int parent_ok = stat(path, &st) == 0 && S_ISDIR(st.st_mode);
++        int parent_status = stat(path, &st);
++        if (parent_status != 0 && !path_absence_error(errno)) { *slash = '/'; return -1; }
++        int parent_ok = parent_status == 0 && S_ISDIR(st.st_mode);
+         char comp[260];
+         int hit = 0;
+         if (parent_ok && strlen(slash + 1) < sizeof comp) {
+@@ -896,6 +923,7 @@
+         }
+         *slash = '/';
+         if (parent_ok) {
++            if (hit < 0) return -1;
+             *parent_exists=1;
+             if (hit) strcpy(slash + 1, comp);
+             return hit;
+@@ -917,7 +945,10 @@
+         char probe[1024];
+         snprintf(probe, sizeof probe, "%s%s", on ? out : "./", comp);
+         if (stat(probe, &st) != 0) {
+-            if (!dir_lookup_ci(on ? out : ".", comp, sizeof comp)) {
++            if (!path_absence_error(errno)) return -1;
++            int hit = dir_lookup_ci(on ? out : ".", comp, sizeof comp);
++            if (hit < 0) return -1;
++            if (!hit) {
+                 *parent_exists=e ? 0 : 1; return 0;
+             }
+         }
+@@ -930,13 +961,14 @@
+ }
+ 
+ static int resolve_ci(char *path) {
+-    int parent_exists; return resolve_ci_with_parent(path,&parent_exists);
++    int parent_exists; return resolve_ci_with_parent(path,&parent_exists) > 0;
+ }
+ static int resolve_asset_ci(char *path, int immutable) {
+     char parent[sizeof g_missing_parents[0].parent];
+     const char *slash=strrchr(path,'/');
+     size_t length=slash ? (size_t)(slash-path) : 0;
+-    if (!immutable || !length || length>=sizeof parent) return resolve_ci(path);
++    int parent_exists;
++    if (!immutable || !length || length>=sizeof parent) return resolve_ci_with_parent(path,&parent_exists);
+     memcpy(parent,path,length); parent[length]=0;
+     uint64_t hash=fnv1a_ci(parent); uint32_t generation;
+     unsigned index=(unsigned)hash & 255u;
+@@ -949,9 +981,8 @@
+         if (rt_stall_enabled) rt_stall_count(STALL_PARENT_HIT,1);
+         return 0;
+     }
+-    int parent_exists;
+     int result=resolve_ci_with_parent(path,&parent_exists);
+-    if (!result && parent_exists==0) {
++    if (result==0 && parent_exists==0) {
+         pthread_mutex_lock(&g_pathcache_mu);
+         if (generation==g_pathcache_gen) {
+             slot=&g_missing_parents[index];
+@@ -1011,17 +1042,20 @@
+     }
+     for (char *q = out; *q; q++) if (*q == '\\') *q = '/';
+     /* collapse "//" and "./" */
+-    int exists = resolve_asset_ci(out,can_cache);
++    int resolved = resolve_asset_ci(out,can_cache);
++    int exists = resolved > 0, reliable = resolved >= 0;
+     if (!exists && root == g_game_dir) {
+         char probe[1024];
+         snprintf(probe, sizeof probe, "%s/left4dead2/%s", g_game_dir, rel);
+         for (char *q = probe; *q; q++) if (*q == '\\') *q = '/';
+-        if (resolve_asset_ci(probe,can_cache)) {
++        int fallback = resolve_asset_ci(probe,can_cache);
++        reliable = reliable && fallback >= 0;
++        if (fallback > 0) {
+             snprintf(out, outsz, "%s", probe);
+             exists = 1;
+         }
+     }
+-    if (can_cache && strlen(out) < sizeof(g_pathcache[0].host)) {
++    if (can_cache && reliable && strlen(out) < sizeof(g_pathcache[0].host)) {
+         uint32_t idx = (uint32_t)(pc_hash & (PATHCACHE_SLOTS - 1));
+         pthread_mutex_lock(&g_pathcache_mu);
+         if (lookup_generation==g_pathcache_gen) {
+--- before/runtime/stall_trace.c
++++ runtime/stall_trace.c
+@@ -20,7 +20,7 @@
+     "vk_shader_module", "vk_graphics_pipeline", "vk_compute_pipeline", "vk_queue_submit", "vk_fence_wait",
+     "file_archive_small", "file_archive_bulk", "file_demo_small", "file_demo_bulk",
+     "file_other_small", "file_other_bulk", "file_path", "va_alloc", "model_normal",
+-    "model_vertex", "path_hit", "path_miss", "path_replace", "dir_lookup", "parent_hit", "va_fail"};
++    "model_vertex", "path_hit", "path_miss", "path_replace", "dir_lookup", "parent_hit", "va_fail", "model_batch"};
+ static struct { atomic_uint_fast64_t calls, ns, maximum, value; } totals[STALL_KINDS];
+ struct Event { uint64_t end, frame, duration, value; uint32_t tid, kind; };
+ static struct Event events[2048];
+--- before/runtime/stall_trace.h
++++ runtime/stall_trace.h
+@@ -18,7 +18,7 @@
+     STALL_FILE_OTHER_SMALL, STALL_FILE_OTHER_BULK, STALL_FILE_PATH,
+     STALL_VA_ALLOC, STALL_MODEL_NORMAL, STALL_MODEL_VERTEX,
+     STALL_PATH_HIT, STALL_PATH_MISS, STALL_PATH_REPLACE, STALL_DIR_LOOKUP, STALL_PARENT_HIT,
+-    STALL_VA_FAIL, STALL_KINDS
++    STALL_VA_FAIL, STALL_MODEL_BATCH, STALL_KINDS
+ };
+ extern int rt_stall_enabled, rt_vertex_ranges_enabled, rt_shadow_reuse_enabled;
+ extern int rt_stall_frame_only, rt_stall_model_detail;
+--- before/tools/tests/cpu_io_alloc_test.py
++++ tools/tests/cpu_io_alloc_test.py
+@@ -46,6 +46,7 @@
+ #include <sys/stat.h>
+ #include <unistd.h>
+ #include <fcntl.h>
++#include <errno.h>
+ #include "stall_trace.h"
+ int rt_stall_enabled=1; int rt_stall_frame_only=0, rt_stall_model_detail=0;static unsigned stat_calls,parent_hits;
+ static int counted_stat(const char *p,struct stat *s){++stat_calls;return stat(p,s);}
+--- /dev/null
++++ tools/tests/directory_read_recovery_test.py
+@@ -0,0 +1,64 @@
++#!/usr/bin/env python3
++"""Exercise real resolver bodies with per-thread filesystem fault injection."""
++from pathlib import Path
++import argparse,subprocess,uuid
++p=argparse.ArgumentParser()
++p.add_argument('--output',type=Path,required=True)
++p.add_argument('--cc',default='clang')
++p.add_argument('--android-serial')
++a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
++repo=Path(__file__).resolve().parents[2]
++s=(repo/'runtime/shims/kernel32.c').read_text()
++first=s.index('typedef struct { char dir[1024]');last=s.index('static void mkdirs_for',first)
++head=r'''#define _GNU_SOURCE
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <strings.h>
++#include <pthread.h>
++#include <stdatomic.h>
++#include <assert.h>
++#include <dirent.h>
++#include <sys/stat.h>
++#include <unistd.h>
++#include <fcntl.h>
++#include <errno.h>
++#include "stall_trace.h"
++int rt_stall_enabled,rt_stall_frame_only,rt_stall_model_detail;
++void rt_stall_finish(enum StallKind k,uint64_t b,uint64_t v){(void)k;(void)b;(void)v;}
++void rt_stall_count(enum StallKind k,uint64_t v){(void)k;(void)v;}
++static char g_game_dir[1024],g_save_dir[1024];
++static const char *k_win_game_prefix="\\left4dead2\\",*k_win_user_prefix="\\users\\player\\";
++static __thread int read_at,reads,persistent_read,open_errors,stat_errors,alloc_errors,taint_errno;
++static __thread int fault_errno;
++static __thread const char *stat_error_path;
++static atomic_uint total_reads;
++static void reset_faults(void){read_at=reads=persistent_read=open_errors=stat_errors=alloc_errors=taint_errno=0;fault_errno=EIO;stat_error_path=NULL;}
++static int consume(int *n){if(!*n)return 0;if(*n>0)--*n;return 1;}
++static int checked_stat(const char *p,struct stat *st){if(stat_errors && (!stat_error_path || !strcmp(p,stat_error_path)) && consume(&stat_errors)){errno=fault_errno;return -1;}return stat(p,st);}
++static DIR *checked_opendir(const char *p){if(consume(&open_errors)){errno=fault_errno;return NULL;}return opendir(p);}
++static struct dirent *checked_readdir(DIR *d){atomic_fetch_add(&total_reads,1);++reads;if(persistent_read || (read_at && reads==read_at)){read_at=0;errno=fault_errno;return NULL;}return readdir(d);}
++static void *checked_realloc(void *p,size_t n){if(consume(&alloc_errors)){errno=ENOMEM;return NULL;}void *q=realloc(p,n);if(taint_errno)errno=EIO;return q;}
++#define stat(...) checked_stat(__VA_ARGS__)
++#define opendir(p) checked_opendir(p)
++#define readdir(d) checked_readdir(d)
++#define realloc(p,n) checked_realloc(p,n)
++'''
++body=head+s[first:last]+'''\n#undef stat
++#undef opendir
++#undef readdir
++#undef realloc
++'''+(repo/'tools/tests/fixtures/directory_read_recovery_main.c').read_text()
++source=a.output/'directory-recovery.c';source.write_text(body);binary=source.with_suffix('')
++flags=['-O2','-g','-I'+str(repo/'runtime')]
++if not a.android_serial:flags+=['-fsanitize=address,undefined','-fno-omit-frame-pointer']
++subprocess.run([a.cc,*flags,str(source),'-lm','-pthread','-o',str(binary)],check=True)
++if a.android_serial:
++ adb=['adb','-s',a.android_serial];remote='/data/local/tmp/adobo-dirrecover-'+uuid.uuid4().hex
++ try:
++  subprocess.run(adb+['push',str(binary),remote],check=True)
++  subprocess.run(adb+['shell','chmod','700',remote],check=True)
++  subprocess.run(adb+['shell',remote],check=True,timeout=60)
++ finally:subprocess.run(adb+['shell','rm','-f',remote],check=False)
++else:subprocess.run([str(binary.resolve())],check=True,timeout=60)
+--- /dev/null
++++ tools/tests/fixtures/directory_read_recovery_main.c
+@@ -0,0 +1,102 @@
++static void fresh(void) { reset_faults(); dircache_forget(""); }
++static int lookup(const char *dir) {
++    char comp[260]="EXISTING.VMT";
++    int result=dir_lookup_ci(dir,comp,sizeof comp);
++    if (result>0) assert(!strcmp(comp,"Existing.vmt"));
++    assert(!pthread_mutex_trylock(&g_dircache_mu));pthread_mutex_unlock(&g_dircache_mu);
++    return result;
++}
++static void no_listing(const char *dir) {
++    for (unsigned i=0;i<DIRCACHE_SLOTS;++i) assert(strcmp(g_dircache[i].dir,dir));
++}
++static const char *win="C:\\Left4Dead2\\Assets\\EXISTING.VMT";
++static void *reader(void *unused) {
++    (void)unused;reset_faults();
++    for (unsigned i=0;i<80;++i) {
++        char out[1024];read_at=1;reads=0; /* may hit another thread's valid cache */
++        (void)rt_host_path(win,out,sizeof out);
++        reset_faults();assert(rt_host_path(win,out,sizeof out));
++    }
++    return NULL;
++}
++static void *invalidate(void *unused) {
++    (void)unused;for(unsigned i=0;i<400;++i)dircache_forget("");return NULL;
++}
++static void touch(const char *path) { FILE *f=fopen(path,"w");assert(f);assert(!fclose(f)); }
++int main(void) {
++    char root[]=
++#ifdef __ANDROID__
++        "/data/local/tmp/adobo-dirrecover-XXXXXX";
++#else
++        "/tmp/adobo-dirrecover-XXXXXX";
++#endif
++    assert(mkdtemp(root));printf("test_root=%s\n",root);fflush(stdout);
++    char dir[1024],file[1200],out[1024],primary[1200];
++    snprintf(g_game_dir,sizeof g_game_dir,"%s",root);snprintf(g_save_dir,sizeof g_save_dir,"%s/save",root);
++    snprintf(dir,sizeof dir,"%s/Assets",root);assert(!mkdir(dir,0700));
++    snprintf(primary,sizeof primary,"%s/Existing.vmt",dir);touch(primary);
++    for(unsigned i=0;i<32;++i){snprintf(file,sizeof file,"%s/Material_%02u.vmt",dir,i);touch(file);}
++    fresh();assert(lookup(dir)==1);unsigned entries=reads;assert(entries>32);
++    for(unsigned at=1;at<=entries;++at) {
++        fresh();read_at=(int)at;assert(lookup(dir)==-1);no_listing(dir);
++        unsigned n=atomic_load(&total_reads);reset_faults();assert(lookup(dir)==1);assert(atomic_load(&total_reads)>n);
++    }
++    fresh();persistent_read=1;assert(!rt_host_path(win,out,sizeof out));no_listing(dir);
++    reset_faults();assert(rt_host_path(win,out,sizeof out));assert(!strcmp(out,primary));
++
++    /* Errors while resolving a case-aliased ancestor must not poison the
++     * missing-parent cache or the complete-path negative cache. */
++    fresh();persistent_read=1;
++    assert(!rt_host_path("C:\\Left4Dead2\\assets\\EXISTING.VMT",out,sizeof out));
++    for(unsigned i=0;i<256;++i)assert(g_missing_parents[i].gen!=g_pathcache_gen);
++    reset_faults();assert(rt_host_path("C:\\Left4Dead2\\assets\\EXISTING.VMT",out,sizeof out));
++
++    const int errors[]={EIO,ENOMEM,EACCES,EINTR,ESTALE};
++    for(unsigned i=0;i<sizeof errors/sizeof errors[0];++i) {
++        fresh();fault_errno=errors[i];open_errors=-1;
++        assert(!rt_host_path(win,out,sizeof out));reset_faults();assert(rt_host_path(win,out,sizeof out));
++        fresh();fault_errno=errors[i];stat_errors=-1;
++        assert(!rt_host_path(win,out,sizeof out));reset_faults();assert(rt_host_path(win,out,sizeof out));
++    }
++    fresh();stat_error_path=dir;stat_errors=1;
++    assert(!rt_host_path(win,out,sizeof out));assert(!strcmp(strrchr(out,'/')+1,"EXISTING.VMT"));
++    reset_faults();assert(rt_host_path(win,out,sizeof out));
++    fresh();stat_error_path=root;stat_errors=1;
++    assert(!rt_host_path("C:\\Left4Dead2\\assets\\EXISTING.VMT",out,sizeof out));
++    reset_faults();assert(rt_host_path("C:\\Left4Dead2\\assets\\EXISTING.VMT",out,sizeof out));
++    /* Cache OOM is handled independently from a later stream read error. */
++    fresh();alloc_errors=-1;read_at=2;assert(lookup(dir)==-1);no_listing(dir);
++    reset_faults();assert(lookup(dir)==1);
++    /* Successful realloc may leave errno nonzero; normal EOF is still valid. */
++    fresh();taint_errno=1;assert(lookup(dir)==1);unsigned n=atomic_load(&total_reads);
++    reset_faults();assert(lookup(dir)==1);assert(atomic_load(&total_reads)==n);
++    fresh();assert(!rt_host_path("C:\\Left4Dead2\\Assets\\Absent.vmt",out,sizeof out));
++    n=atomic_load(&total_reads);assert(!rt_host_path("c:/left4dead2/assets/ABSENT.vmt",out,sizeof out));assert(atomic_load(&total_reads)==n);
++
++    fresh();pthread_t threads[5];
++    assert(!pthread_create(&threads[0],NULL,invalidate,NULL));
++    for(unsigned i=1;i<5;++i)assert(!pthread_create(&threads[i],NULL,reader,NULL));
++    for(unsigned i=0;i<5;++i)assert(!pthread_join(threads[i],NULL));
++
++    /* An uncertain primary must not publish the lower-priority fallback as a
++     * stable positive. The next healthy lookup must discover the primary. */
++    char nested[1024],alt[1200];snprintf(nested,sizeof nested,"%s/left4dead2",root);assert(!mkdir(nested,0700));
++    snprintf(nested,sizeof nested,"%s/left4dead2/Assets",root);assert(!mkdir(nested,0700));
++    snprintf(alt,sizeof alt,"%s/Existing.vmt",nested);touch(alt);
++    fresh();stat_error_path=primary;stat_errors=1;
++    assert(rt_host_path("C:\\Left4Dead2\\Assets\\Existing.vmt",out,sizeof out));assert(!strcmp(out,alt));
++    reset_faults();assert(rt_host_path("C:\\Left4Dead2\\Assets\\Existing.vmt",out,sizeof out));assert(!strcmp(out,primary));
++    /* A fallback error is not a confirmed miss either. */
++    char fallback_file[1200];snprintf(fallback_file,sizeof fallback_file,"%s/Fallback.vmt",nested);touch(fallback_file);
++    fresh();stat_error_path=fallback_file;stat_errors=1;
++    assert(!rt_host_path("C:\\Left4Dead2\\Assets\\Fallback.vmt",out,sizeof out));
++    reset_faults();assert(rt_host_path("C:\\Left4Dead2\\Assets\\Fallback.vmt",out,sizeof out));assert(!strcmp(out,fallback_file));
++
++    assert(!unlink(fallback_file));assert(!unlink(alt));assert(!rmdir(nested));
++    snprintf(nested,sizeof nested,"%s/left4dead2",root);assert(!rmdir(nested));
++    for(unsigned i=0;i<32;++i){snprintf(file,sizeof file,"%s/Material_%02u.vmt",dir,i);assert(!unlink(file));}
++    assert(!unlink(primary));assert(!rmdir(dir));assert(!rmdir(root));
++    for(unsigned i=0;i<DIRCACHE_SLOTS;++i)free(g_dircache[i].names);
++    printf("Directory recovery: all %u read positions, five stat/open error classes, OOM fallback, stale errno, cache/parent recovery, fallback precedence and concurrent readers/invalidation pass\n",entries);
++    return 0;
++}
+--- before/tools/tests/path_key_cache_test.py
++++ tools/tests/path_key_cache_test.py
+@@ -13,6 +13,7 @@
+ #include <assert.h>
+ static unsigned backing_calls;
+ static int trigger_epoch_change;
++static int resolution_errors;
+ static void change_epoch(void);
+ static char g_game_dir[1024]="/mock/game",g_save_dir[1024]="/mock/save";
+ static const char *k_win_game_prefix="\\left4dead2\\",*k_win_user_prefix="\\users\\player\\";
+@@ -23,7 +24,7 @@
+ #define STALL_PATH_REPLACE 3
+ static void rt_stall_count(int k,uint64_t v){(void)k;(void)v;}
+ static void rt_stall_finish(int k,uint64_t begin,uint64_t value){(void)k;(void)begin;(void)value;}
+-static int resolve_ci(char *path){backing_calls++;if(trigger_epoch_change){trigger_epoch_change=0;change_epoch();}return strstr(path,"missing")==NULL;}
++static int resolve_ci(char *path){backing_calls++;if(trigger_epoch_change){trigger_epoch_change=0;change_epoch();}if(resolution_errors){--resolution_errors;return -1;}return strstr(path,"missing")==NULL;}
+ static int resolve_asset_ci(char *path,int immutable){(void)immutable;return resolve_ci(path);}
+ '''
+ main=r'''static void change_epoch(void){++g_pathcache_gen;}
+@@ -38,7 +39,9 @@
+  n=backing_calls;assert(rt_host_path("C:\\Left4Dead2\\cfg\\test.cfg",out,sizeof(out)));assert(rt_host_path("c:/left4dead2/CFG/test.cfg",out,sizeof(out)));assert(backing_calls==n+2);
+  trigger_epoch_change=1;n=backing_calls;assert(rt_host_path("C:\\Left4Dead2\\race.vmt",out,sizeof(out)));unsigned after_race=backing_calls;assert(after_race>n);assert(rt_host_path("C:\\Left4Dead2\\race.vmt",out,sizeof(out)));assert(backing_calls>after_race);
+  trigger_epoch_change=1;n=backing_calls;assert(!rt_host_path("C:\\Left4Dead2\\missing_race.vmt",out,sizeof(out)));after_race=backing_calls;assert(after_race>n);assert(!rt_host_path("C:\\Left4Dead2\\missing_race.vmt",out,sizeof(out)));assert(backing_calls>after_race);
+- puts("Actual path cache: slash/case aliases, original fallback behavior, generation invalidation, negative cache and mutable bypass passed");return 0;}
++ resolution_errors=2;n=backing_calls;assert(!rt_host_path("C:\\Left4Dead2\\read_error.vmt",out,sizeof(out)));after_race=backing_calls;assert(after_race==n+2);assert(rt_host_path("C:\\Left4Dead2\\read_error.vmt",out,sizeof(out)));assert(backing_calls>after_race);
++ resolution_errors=1;assert(rt_host_path("C:\\Left4Dead2\\fallback_error.vmt",out,sizeof(out)));strcpy(first,out);after_race=backing_calls;assert(rt_host_path("C:\\Left4Dead2\\fallback_error.vmt",out,sizeof(out)));assert(backing_calls>after_race && strcmp(first,out));
++ puts("Actual path cache: aliases, generation races, negative/mutable policy and error/fallback recovery without stale publication passed");return 0;}
+ '''
+ # The raw Python string above deliberately carries C backslash escapes.
+ for old in (False,True):
+--- before/tools/tests/stall_trace_test.c
++++ tools/tests/stall_trace_test.c
+@@ -36,6 +36,7 @@
+         assert(pthread_create(&producers[i], NULL, produce, NULL) == 0);
+     for (unsigned i = 0; i < 4; ++i) assert(pthread_join(producers[i], NULL) == 0);
+     record(STALL_FILE_ARCHIVE_SMALL, 100000, 150000, 4096, 0);
++    record(STALL_MODEL_BATCH,100000,150000,1,0);
+     rt_stall_count(STALL_PATH_HIT,1);
+     rt_stall_frame_span(100000, 200000, 100); /* retained below the event threshold */
+     rt_stall_vulkan(L4D2_VK_GRAPHICS_PIPELINE, 100000, 2100000, 2);
+@@ -64,6 +65,7 @@
+     assert(atomic_load(&totals[STALL_VK_GRAPHICS_PIPELINE].calls) == 1);
+     assert(atomic_load(&totals[STALL_PATH_HIT].calls) == 1);
+     assert(atomic_load(&totals[STALL_MODEL_VERTEX].calls) == 0);
++    assert(atomic_load(&totals[STALL_MODEL_BATCH].calls) == 1);
+     snprintf(path, sizeof(path), "%s/stall_totals.csv", g_save_dir);
+     FILE *totals_file = fopen(path, "r");
+     assert(totals_file);
+@@ -73,12 +75,13 @@
+     fclose(totals_file);
+     assert(found);
+     snprintf(path,sizeof path,"%s/frame_totals.csv",g_save_dir);
+-    FILE *summary=fopen(path,"r");assert(summary);int io=0,hit=0;
++    FILE *summary=fopen(path,"r");assert(summary);int io=0,hit=0,batch=0;
+     while(fgets(line,sizeof line,summary)) {
+         io |= strstr(line,",file_archive_small,1,50000,4096,")!=NULL;
+         hit |= strstr(line,",path_hit,1,0,1,")!=NULL;
++        batch |= strstr(line,",model_batch,1,50000,1,")!=NULL;
+         assert(!strstr(line,",file_other_small,"));
+     }
+-    fclose(summary);assert(io && hit);
++    fclose(summary);assert(io && hit && batch);
+     printf("Stall trace: 40000 concurrent events plus frame/pipeline records accounted for (%u written); totals and shutdown passed\n", recorded);
+ }

@@ -1,0 +1,441 @@
+--- a/src/dxvk/dxvk_compute.cpp
++++ b/src/dxvk/dxvk_compute.cpp
+@@ -111,8 +111,7 @@
+     info.basePipelineIndex    = -1;
+ 
+     VkPipeline pipeline = VK_NULL_HANDLE;
+-    VkResult vr = vk->vkCreateComputePipelines(vk->device(),
+-          VK_NULL_HANDLE, 1, &info, nullptr, &pipeline);
++    VkResult vr = m_device->pipelineCache().compute(&info, &pipeline);
+ 
+     if (vr != VK_SUCCESS) {
+       Logger::err(str::format("DxvkComputePipeline: Failed to compile pipeline: ", vr));
+--- a/src/dxvk/dxvk_device.cpp
++++ b/src/dxvk/dxvk_device.cpp
+@@ -22,6 +22,7 @@
+     m_features          (caps.getFeatures()),
+     m_properties        (caps.getProperties()),
+     m_perfHints         (getPerfHints()),
++    m_pipelineCache     (vkd, m_properties.core.properties),
+     m_objects           (this),
+     m_submissionQueue   (this, queueCallback) {
+ 
+@@ -312,8 +313,7 @@
+ 
+     VkPipeline pipeline = VK_NULL_HANDLE;
+ 
+-    VkResult vr = m_vkd->vkCreateComputePipelines(m_vkd->device(),
+-      VK_NULL_HANDLE, 1, &pipelineInfo, nullptr, &pipeline);
++    VkResult vr = m_pipelineCache.compute(&pipelineInfo, &pipeline);
+ 
+     if (vr)
+       throw DxvkError(str::format("Failed to create built-in compute pipeline: ", vr));
+@@ -448,8 +448,7 @@
+ 
+     VkPipeline pipeline = VK_NULL_HANDLE;
+ 
+-    VkResult vr = m_vkd->vkCreateGraphicsPipelines(m_vkd->device(),
+-      VK_NULL_HANDLE, 1, &pipelineInfo, nullptr, &pipeline);
++    VkResult vr = m_pipelineCache.graphics(&pipelineInfo, &pipeline);
+ 
+     if (vr)
+       throw DxvkError(str::format("Failed to create built-in graphics pipeline: ", vr));
+--- a/src/dxvk/dxvk_device.h
++++ b/src/dxvk/dxvk_device.h
+@@ -14,6 +14,7 @@
+ #include "dxvk_meta_clear.h"
+ #include "dxvk_objects.h"
+ #include "dxvk_options.h"
++#include "dxvk_pipeline_cache.h"
+ #include "dxvk_pipemanager.h"
+ #include "dxvk_presenter.h"
+ #include "dxvk_queue.h"
+@@ -188,6 +189,8 @@
+      * device has been created for.
+      * \returns Adapter
+      */
++    DxvkPipelineCache& pipelineCache() const { return m_pipelineCache; }
++
+     Rc<DxvkAdapter> adapter() const {
+       return m_adapter;
+     }
+@@ -667,6 +670,7 @@
+     DxvkDeviceInfo              m_properties;
+     
+     DxvkDevicePerfHints         m_perfHints;
++    mutable DxvkPipelineCache   m_pipelineCache;
+     DxvkObjects                 m_objects;
+ 
+     sync::Spinlock              m_statLock;
+--- a/src/dxvk/dxvk_graphics.cpp
++++ b/src/dxvk/dxvk_graphics.cpp
+@@ -244,8 +244,7 @@
+     info.pDynamicState        = &dyInfo;
+     info.basePipelineIndex    = -1;
+ 
+-    VkResult vr = vk->vkCreateGraphicsPipelines(vk->device(),
+-      VK_NULL_HANDLE, 1, &info, nullptr, &m_pipeline);
++    VkResult vr = m_device->pipelineCache().graphics(&info, &m_pipeline);
+ 
+     if (vr)
+       throw DxvkError("Failed to create vertex input pipeline library");
+@@ -536,8 +535,7 @@
+     info.pDynamicState        = &dyInfo;
+     info.basePipelineIndex    = -1;
+ 
+-    VkResult vr = vk->vkCreateGraphicsPipelines(vk->device(),
+-      VK_NULL_HANDLE, 1, &info, nullptr, &m_pipeline);
++    VkResult vr = m_device->pipelineCache().graphics(&info, &m_pipeline);
+ 
+     if (vr)
+       throw DxvkError("Failed to create vertex input pipeline library");
+@@ -1398,7 +1396,7 @@
+     info.basePipelineIndex  = -1;
+ 
+     VkPipeline pipeline = VK_NULL_HANDLE;
+-    VkResult vr = vk->vkCreateGraphicsPipelines(vk->device(), VK_NULL_HANDLE, 1, &info, nullptr, &pipeline);
++    VkResult vr = m_device->pipelineCache().graphics(&info, &pipeline);
+ 
+     if (vr && vr != VK_PIPELINE_COMPILE_REQUIRED_EXT)
+       Logger::err(str::format("DxvkGraphicsPipeline: Failed to create base pipeline: ", vr));
+@@ -1493,7 +1491,7 @@
+     }
+ 
+     VkPipeline pipeline = VK_NULL_HANDLE;
+-    VkResult vr = vk->vkCreateGraphicsPipelines(vk->device(), VK_NULL_HANDLE, 1, &info, nullptr, &pipeline);
++    VkResult vr = m_device->pipelineCache().graphics(&info, &pipeline);
+ 
+     if (vr != VK_SUCCESS) {
+       Logger::err(str::format("DxvkGraphicsPipeline: Failed to compile pipeline: ", vr));
+--- a/src/dxvk/dxvk_shader.cpp
++++ b/src/dxvk/dxvk_shader.cpp
+@@ -1550,7 +1550,7 @@
+     info.basePipelineIndex    = -1;
+ 
+     VkPipeline pipeline = VK_NULL_HANDLE;
+-    VkResult vr = vk->vkCreateGraphicsPipelines(vk->device(), VK_NULL_HANDLE, 1, &info, nullptr, &pipeline);
++    VkResult vr = m_device->pipelineCache().graphics(&info, &pipeline);
+ 
+     if (vr && vr != VK_PIPELINE_COMPILE_REQUIRED_EXT)
+       Logger::err(str::format("DxvkShaderPipelineLibrary: Failed to create vertex shader pipeline: ", vr));
+@@ -1644,7 +1644,7 @@
+       info.pMultisampleState  = &msInfo;
+ 
+     VkPipeline pipeline = VK_NULL_HANDLE;
+-    VkResult vr = vk->vkCreateGraphicsPipelines(vk->device(), VK_NULL_HANDLE, 1, &info, nullptr, &pipeline);
++    VkResult vr = m_device->pipelineCache().graphics(&info, &pipeline);
+ 
+     if (vr && !(flags & VK_PIPELINE_CREATE_FAIL_ON_PIPELINE_COMPILE_REQUIRED_BIT))
+       Logger::err(str::format("DxvkShaderPipelineLibrary: Failed to create fragment shader pipeline: ", vr));
+@@ -1666,7 +1666,7 @@
+     info.basePipelineIndex = -1;
+ 
+     VkPipeline pipeline = VK_NULL_HANDLE;
+-    VkResult vr = vk->vkCreateComputePipelines(vk->device(), VK_NULL_HANDLE, 1, &info, nullptr, &pipeline);
++    VkResult vr = m_device->pipelineCache().compute(&info, &pipeline);
+ 
+     if (vr && vr != VK_PIPELINE_COMPILE_REQUIRED_EXT)
+       Logger::err(str::format("DxvkShaderPipelineLibrary: Failed to create compute shader pipeline: ", vr));
+--- a/src/dxvk/meson.build
++++ b/src/dxvk/meson.build
+@@ -103,6 +103,7 @@
+   'dxvk_options.cpp',
+   'dxvk_pipelayout.cpp',
+   'dxvk_pipemanager.cpp',
++  'dxvk_pipeline_cache.cpp',
+   'dxvk_platform_exts.cpp',
+   'dxvk_presenter.cpp',
+   'dxvk_queue.cpp',
+--- /dev/null
++++ b/src/dxvk/dxvk_pipeline_cache.cpp
+@@ -0,0 +1,149 @@
++#include "dxvk_pipeline_cache.h"
++#include "dxvk_pipeline_cache_file.h"
++#include "../util/util_env.h"
++#include "../util/log/log.h"
++#include "../util/util_string.h"
++
++namespace dxvk {
++
++  DxvkPipelineCache::DxvkPipelineCache(const Rc<vk::DeviceFn>& vk,
++      const VkPhysicalDeviceProperties& p) : m_vk(vk) {
++    std::string directory = env::getEnvVar("DXVK_PIPELINE_CACHE_PATH");
++    if (directory.empty()) return;
++    std::string uuid;
++    constexpr char hex[] = "0123456789abcdef";
++    for (auto b : p.pipelineCacheUUID) {
++      uuid += hex[b >> 4]; uuid += hex[b & 15];
++    }
++    m_path = directory + "/l4d2-v1-" + std::to_string(p.vendorID) + "-" +
++      std::to_string(p.deviceID) + "-" + std::to_string(p.driverVersion) + "-" + uuid;
++    bool enabled = env::getEnvVar("DXVK_PIPELINE_CACHE") != "0";
++    std::vector<char> data;
++    if (enabled) {
++      data = pipeline_cache_file::load(m_path + ".vkcache", p.vendorID,
++                                      p.deviceID, p.pipelineCacheUUID);
++      VkPipelineCacheCreateInfo info = {VK_STRUCTURE_TYPE_PIPELINE_CACHE_CREATE_INFO};
++      info.initialDataSize = data.size();
++      info.pInitialData = data.data();
++      VkResult result = m_vk->vkCreatePipelineCache(m_vk->device(), &info, nullptr, &m_cache);
++      if (result && !data.empty()) {
++        data.clear(); info.initialDataSize = 0; info.pInitialData = nullptr;
++        result = m_vk->vkCreatePipelineCache(m_vk->device(), &info, nullptr, &m_cache);
++      }
++      if (result) {
++        m_cache = VK_NULL_HANDLE;
++        Logger::warn(str::format("DXVK pipeline cache unavailable: ", result));
++      }
++      if (!data.empty()) {
++        m_savedHash = Sha1Hash::compute(data.data(), data.size());
++        m_haveHash = true;
++      }
++    }
++    // A small diagnostic file gives on-device evidence even at warn log level.
++    if (FILE* f = std::fopen((m_path + ".metrics.csv").c_str(), "w")) {
++      std::fprintf(f, "# enabled=%u loaded_bytes=%zu\n", unsigned(m_cache != VK_NULL_HANDLE), data.size());
++      std::fputs("elapsed_s,calls,compile_ms,calls_over_16ms,saved_bytes,snapshot_ms\n", f);
++      std::fclose(f);
++    }
++    try { m_worker = std::thread([this] {
++      env::setThreadName("dxvk-cache-save");
++      auto lastSave = Clock::now() - std::chrono::seconds(30);
++      std::unique_lock lock(m_workerLock);
++      while (!m_cond.wait_for(lock, std::chrono::seconds(2), [this] { return m_stop; })) {
++        auto now = Clock::now();
++        auto lastCompile = Clock::time_point(std::chrono::nanoseconds(m_lastCompile.load()));
++        if (now - lastSave < std::chrono::seconds(30) ||
++            now - lastCompile < std::chrono::seconds(2)) continue;
++        lock.unlock();
++        try { checkpoint(false); }
++        catch (const std::exception& e) {
++          Logger::warn(str::format("DXVK pipeline cache checkpoint skipped: ", e.what()));
++        }
++        lock.lock();
++        lastSave = now;
++      }
++    }); } catch (const std::system_error& e) {
++      Logger::warn(str::format("DXVK pipeline cache saver unavailable: ", e.what()));
++    }
++  }
++
++  DxvkPipelineCache::~DxvkPipelineCache() {
++    { std::lock_guard lock(m_workerLock); m_stop = true; }
++    m_cond.notify_one();
++    if (m_worker.joinable()) m_worker.join();
++    try { checkpoint(true); }
++    catch (const std::exception& e) {
++      Logger::warn(str::format("DXVK pipeline cache final checkpoint skipped: ", e.what()));
++    }
++    if (m_cache) m_vk->vkDestroyPipelineCache(m_vk->device(), m_cache, nullptr);
++  }
++
++  void DxvkPipelineCache::completed(Clock::time_point start, VkResult result) {
++    auto end = Clock::now();
++    auto ns = std::chrono::duration_cast<std::chrono::nanoseconds>(end - start).count();
++    m_calls.fetch_add(1, std::memory_order_relaxed);
++    m_nanoseconds.fetch_add(ns, std::memory_order_relaxed);
++    if (ns > 16000000) m_slow.fetch_add(1, std::memory_order_relaxed);
++    m_lastCompile.store(std::chrono::duration_cast<std::chrono::nanoseconds>(end.time_since_epoch()).count());
++    if (result == VK_SUCCESS) m_dirty.fetch_add(1);
++  }
++
++  VkResult DxvkPipelineCache::graphics(const VkGraphicsPipelineCreateInfo* info, VkPipeline* out) {
++    std::shared_lock lock(m_cacheLock);
++    auto start = Clock::now();
++    VkResult result = m_vk->vkCreateGraphicsPipelines(m_vk->device(), m_cache, 1, info, nullptr, out);
++    completed(start, result);
++    return result;
++  }
++
++  VkResult DxvkPipelineCache::compute(const VkComputePipelineCreateInfo* info, VkPipeline* out) {
++    std::shared_lock lock(m_cacheLock);
++    auto start = Clock::now();
++    VkResult result = m_vk->vkCreateComputePipelines(m_vk->device(), m_cache, 1, info, nullptr, out);
++    completed(start, result);
++    return result;
++  }
++
++  void DxvkPipelineCache::checkpoint(bool final) {
++    if (m_path.empty()) return;
++    auto generation = m_dirty.load();
++    if (!final && generation == m_saved) return;
++    auto start = Clock::now();
++    std::vector<char> data;
++    {
++      // Do not wait behind active compiler jobs or take a GPU-idle wait.
++      std::unique_lock lock(m_cacheLock, std::try_to_lock);
++      if (!lock) return;
++      if (m_cache && generation != m_saved) {
++        size_t size = 0;
++        if (m_vk->vkGetPipelineCacheData(m_vk->device(), m_cache, &size, nullptr) == VK_SUCCESS &&
++            size >= 32 && size <= pipeline_cache_file::MaxSize) {
++          data.resize(size);
++          if (m_vk->vkGetPipelineCacheData(m_vk->device(), m_cache, &size, data.data()) != VK_SUCCESS)
++            data.clear();
++          else data.resize(size);
++        }
++      }
++    }
++    double snapshotMs = std::chrono::duration<double, std::milli>(Clock::now() - start).count();
++    size_t saved = 0;
++    if (!data.empty()) {
++      auto hash = Sha1Hash::compute(data.data(), data.size());
++      // A successful cache hit does not imply new binary data. Avoid rewriting
++      // the entire warm cache when the driver returns the identical blob.
++      if (m_haveHash && hash == m_savedHash) {
++        m_saved = generation;
++      } else if (pipeline_cache_file::store(m_path + ".vkcache", data)) {
++        m_saved = generation; saved = data.size();
++        m_savedHash = hash; m_haveHash = true;
++      }
++    }
++    if (FILE* f = std::fopen((m_path + ".metrics.csv").c_str(), "a")) {
++      std::fprintf(f, "%.3f,%llu,%.3f,%llu,%zu,%.3f\n",
++        std::chrono::duration<double>(Clock::now() - m_start).count(),
++        (unsigned long long)m_calls.load(), m_nanoseconds.load() / 1e6,
++        (unsigned long long)m_slow.load(), saved, snapshotMs);
++      std::fclose(f);
++    }
++  }
++}
+--- /dev/null
++++ b/src/dxvk/dxvk_pipeline_cache.h
+@@ -0,0 +1,47 @@
++#pragma once
++
++#include <atomic>
++#include <chrono>
++#include <condition_variable>
++#include <mutex>
++#include <shared_mutex>
++#include <string>
++#include <thread>
++#include "../vulkan/vulkan_loader.h"
++#include "../util/sha1/sha1_util.h"
++
++namespace dxvk {
++
++  // Optional on-disk Vulkan cache. Ordinary Vulkan internal synchronization
++  // permits concurrent compiles; snapshots exclude them with a shared mutex.
++  // No draw is skipped and the DXVK state-cache precompiler remains unchanged.
++  class DxvkPipelineCache {
++  public:
++    DxvkPipelineCache(const Rc<vk::DeviceFn>& vk,
++                      const VkPhysicalDeviceProperties& properties);
++    ~DxvkPipelineCache();
++
++    VkResult graphics(const VkGraphicsPipelineCreateInfo* info, VkPipeline* out);
++    VkResult compute(const VkComputePipelineCreateInfo* info, VkPipeline* out);
++
++  private:
++    using Clock = std::chrono::steady_clock;
++    Rc<vk::DeviceFn> m_vk;
++    VkPipelineCache m_cache = VK_NULL_HANDLE;
++    std::string m_path;
++    std::shared_mutex m_cacheLock;
++    std::mutex m_workerLock;
++    std::condition_variable m_cond;
++    std::thread m_worker;
++    bool m_stop = false;
++    bool m_haveHash = false;
++    Sha1Hash m_savedHash;
++    uint64_t m_saved = 0;
++    std::atomic<uint64_t> m_dirty{0}, m_calls{0}, m_nanoseconds{0}, m_slow{0};
++    std::atomic<int64_t> m_lastCompile{0};
++    Clock::time_point m_start = Clock::now();
++
++    void completed(Clock::time_point start, VkResult result);
++    void checkpoint(bool final);
++  };
++}
+--- /dev/null
++++ b/src/dxvk/dxvk_pipeline_cache_file.h
+@@ -0,0 +1,88 @@
++#pragma once
++
++#include <cstdio>
++#include <cstdint>
++#include <cstdlib>
++#include <cstring>
++#include <new>
++#include <string>
++#include <vector>
++#include <unistd.h>
++#include "../util/sha1/sha1_util.h"
++
++namespace dxvk::pipeline_cache_file {
++
++  // The envelope detects truncated/corrupted opaque driver data before it
++  // reaches Vulkan. It is independent of compiler struct padding/endian.
++  constexpr size_t MaxSize = 64u * 1024u * 1024u;
++  constexpr size_t HeaderSize = 32;
++
++  inline uint32_t read32(const char* p) {
++    auto b = reinterpret_cast<const unsigned char*>(p);
++    return uint32_t(b[0]) | uint32_t(b[1]) << 8 |
++           uint32_t(b[2]) << 16 | uint32_t(b[3]) << 24;
++  }
++
++  inline void write32(char* p, uint32_t n) {
++    for (unsigned i = 0; i < 4; i++) p[i] = char(n >> (8 * i));
++  }
++
++  inline bool compatible(const std::vector<char>& data, uint32_t vendor,
++                         uint32_t device, const uint8_t* uuid) {
++    return data.size() >= 32 && data.size() <= MaxSize &&
++      read32(data.data()) == 32 && read32(data.data() + 4) == 1 &&
++      read32(data.data() + 8) == vendor && read32(data.data() + 12) == device &&
++      !std::memcmp(data.data() + 16, uuid, 16);
++  }
++
++  inline std::vector<char> load(const std::string& path, uint32_t vendor,
++                               uint32_t device, const uint8_t* uuid) {
++    FILE* f = std::fopen(path.c_str(), "rb");
++    if (!f) return {};
++    char header[HeaderSize];
++    std::vector<char> data;
++    if (std::fread(header, 1, sizeof(header), f) == sizeof(header) &&
++        !std::memcmp(header, "DXVKPC1\0", 8)) {
++      size_t size = read32(header + 8);
++      if (size >= 32 && size <= MaxSize) {
++        // Check the physical length before allocating from a file header.
++        if (!std::fseek(f, 0, SEEK_END) &&
++            std::ftell(f) == long(HeaderSize + size) &&
++            !std::fseek(f, HeaderSize, SEEK_SET)) {
++          try { data.resize(size); }
++          catch (const std::bad_alloc&) { std::fclose(f); return {}; }
++          bool ok = std::fread(data.data(), 1, size, f) == size;
++          if (ok) {
++            auto hash = Sha1Hash::compute(data.data(), data.size()).digest();
++            ok = !std::memcmp(header + 12, hash.data(), hash.size()) &&
++                 compatible(data, vendor, device, uuid);
++          }
++          if (!ok) data.clear();
++        }
++      }
++    }
++    std::fclose(f);
++    return data;
++  }
++
++  inline bool store(const std::string& path, const std::vector<char>& data) {
++    if (data.size() < 32 || data.size() > MaxSize) return false;
++    char header[HeaderSize] = {'D','X','V','K','P','C','1',0};
++    write32(header + 8, uint32_t(data.size()));
++    auto hash = Sha1Hash::compute(data.data(), data.size()).digest();
++    std::memcpy(header + 12, hash.data(), hash.size());
++    // mkstemp prevents two devices/processes from sharing a partial file.
++    std::string temp = path + ".tmp-XXXXXX";
++    int fd = mkstemp(temp.data());
++    if (fd < 0) return false;
++    FILE* f = fdopen(fd, "wb");
++    if (!f) { close(fd); unlink(temp.c_str()); return false; }
++    bool ok = std::fwrite(header, 1, sizeof(header), f) == sizeof(header) &&
++              std::fwrite(data.data(), 1, data.size(), f) == data.size() &&
++              !std::fflush(f) && !fsync(fd);
++    if (std::fclose(f)) ok = false;
++    if (ok) ok = !std::rename(temp.c_str(), path.c_str());
++    if (!ok) unlink(temp.c_str());
++    return ok;
++  }
++}

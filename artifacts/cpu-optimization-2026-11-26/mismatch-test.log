@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/build_sample_profile.py", line 156, in <module>
+    main()
+    ~~~~^^
+  File "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/build_sample_profile.py", line 72, in main
+    raise RuntimeError(f"ELF/profile build ID mismatch: {actual_id} != {expected_id}")
+RuntimeError: ELF/profile build ID mismatch: bfb0c8c5886159cb2d99528e86eb7c96ed4cc75d != 11d008be6c8eb2c36eb0145ef028db244ed720ae

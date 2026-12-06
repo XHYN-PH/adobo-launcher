@@ -1,0 +1,101 @@
+{
+  "observed_frames": 364,
+  "p50_ms": 16.977291,
+  "p95_ms": 22.151458,
+  "p99_ms": 140.84849,
+  "max_ms": 3377.193384,
+  "over_ms": {
+    "50": 5,
+    "100": 5,
+    "250": 3
+  },
+  "dropped_events": 23,
+  "missing_frame_ids": 0,
+  "slow_frames": [
+    {
+      "frame": 1146,
+      "end_ns": 213030646759151,
+      "interval_ms": 3377.193384,
+      "present_ms": 3.342292,
+      "main_thread_kind_max_ms": {
+        "shadow_alloc": 1.503021,
+        "present": 3.332604
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 10.830938,
+        "wait_objects": 3377.193384
+      },
+      "covered_main_ms": 6.818177,
+      "unattributed_ms": 3370.375207
+    },
+    {
+      "frame": 1142,
+      "end_ns": 213027056806965,
+      "interval_ms": 1156.104062,
+      "present_ms": 2.348125,
+      "main_thread_kind_max_ms": {
+        "present": 2.279167
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 1.206511,
+        "wait_objects": 1156.104062
+      },
+      "covered_main_ms": 2.279167,
+      "unattributed_ms": 1153.824895
+    },
+    {
+      "frame": 1173,
+      "end_ns": 213032226239828,
+      "interval_ms": 990.479479,
+      "present_ms": 1.890834,
+      "main_thread_kind_max_ms": {
+        "critical_section": 0.883802,
+        "shadow_alloc": 0.52401,
+        "draw_call": 20.880052,
+        "present": 1.881458
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 10.164948,
+        "wait_objects": 990.479479,
+        "vk_graphics_pipeline": 30.335834
+      },
+      "covered_main_ms": 29.429219,
+      "unattributed_ms": 961.05026
+    },
+    {
+      "frame": 1145,
+      "end_ns": 213027269565767,
+      "interval_ms": 177.490052,
+      "present_ms": 1.367812,
+      "main_thread_kind_max_ms": {
+        "present": 1.298855
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 1.011771,
+        "wait_objects": 177.490052
+      },
+      "covered_main_ms": 1.298855,
+      "unattributed_ms": 176.191197
+    },
+    {
+      "frame": 1172,
+      "end_ns": 213031235760349,
+      "interval_ms": 140.84849,
+      "present_ms": 1.696042,
+      "main_thread_kind_max_ms": {
+        "present": 1.593021
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 0.924063,
+        "wait_objects": 140.84849
+      },
+      "covered_main_ms": 1.593021,
+      "unattributed_ms": 139.255469
+    }
+  ],
+  "limits": "Host-call intervals only. Nested timings are not added; covered time is their union. Background overlap is correlation, not proof of blocking. Unattributed time can include guest work, pacing, scheduling, uninstrumented I/O or waits. Dropped rows limit coverage.",
+  "begin_ns": 213025900702903,
+  "end_ns": 213037800894773,
+  "observed_s": 11.90019187,
+  "pid": "9696"
+}

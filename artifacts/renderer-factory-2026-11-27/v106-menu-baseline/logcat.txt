@@ -1,0 +1,806 @@
+--------- beginning of main
+11-27 22:09:35.871  2139  2139 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10500/pid_2139
+11-27 22:09:35.875  2139  2139 I Zygote  : Process 2139 created for com.valvesoftware.l4d2
+11-27 22:09:35.875  2139  2139 I vesoftware.l4d2: Late-enabling -Xcheck:jni
+11-27 22:09:35.892  2139  2139 I vesoftware.l4d2: Using generational CollectorTypeCC GC.
+11-27 22:09:35.898  2139  2139 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-27 22:09:35.901  2139  2139 E libbinder.Binder: BBinder_init Processname  <pre-initialized>  
+11-27 22:09:35.901  2139  2139 E libbinder.Binder: BBinder_init hasGetProcessName  <pre-initialized>
+11-27 22:09:35.911  2139  2168 W VSPA    : Jni_setThreadSpeed write data pid = 2168, tid = 0, start = 1
+11-27 22:09:35.911  2139  2139 D CompatChangeReporter: Compat change id reported: 242716250; UID 10500; state: ENABLED
+11-27 22:09:35.923  2139  2139 D nativeloader: Configuring clns-9 for other apk /data/app/~~s6tbQ4ig8Wh33YrusERI0Q==/com.valvesoftware.l4d2-bm8Wi6NvrTSUp5EWXDMNLw==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~s6tbQ4ig8Wh33YrusERI0Q==/com.valvesoftware.l4d2-bm8Wi6NvrTSUp5EWXDMNLw==/lib/arm64:/data/app/~~s6tbQ4ig8Wh33YrusERI0Q==/com.valvesoftware.l4d2-bm8Wi6NvrTSUp5EWXDMNLw==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.valvesoftware.l4d2
+11-27 22:09:35.932  2139  2168 W VSPA    : Jni_setThreadSpeed write data pid = 2168, tid = 0, start = 0
+11-27 22:09:35.938  2139  2139 V GraphicsEnvironment: Currently set values for:
+11-27 22:09:35.938  2139  2139 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[com.android.angle]
+11-27 22:09:35.938  2139  2139 V GraphicsEnvironment:   angle_gl_driver_selection_values=[angle]
+11-27 22:09:35.938  2139  2139 V GraphicsEnvironment: com.valvesoftware.l4d2 is not listed in per-application setting
+11-27 22:09:35.938  2139  2139 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+11-27 22:09:35.939  2139  2139 V GraphicsEnvironment: Updatable production driver is not supported on the device.
+--------- beginning of system
+11-27 22:09:35.974  2139  2177 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+11-27 22:09:35.974  2139  2177 I GameManager: __progname=com.valvesoftware.l4d2
+11-27 22:09:35.975  2139  2172 W VSPA    : Jni_setThreadSpeed write data pid = 2172, tid = 0, start = 1
+11-27 22:09:35.975  2139  2172 W VSPA    : Jni_setThreadSpeed write data pid = 2172, tid = 0, start = 0
+11-27 22:09:35.975  2139  2177 I AdrenoGLES-0: QUALCOMM build                   : fbaa41a131, Ib9ac275061
+11-27 22:09:35.975  2139  2177 I AdrenoGLES-0: Build Date                       : 07/31/26
+11-27 22:09:35.975  2139  2177 I AdrenoGLES-0: OpenGL ES Shader Compiler Version: E031.45.02.43
+11-27 22:09:35.975  2139  2177 I AdrenoGLES-0: Local Branch                     : 
+11-27 22:09:35.975  2139  2177 I AdrenoGLES-0: Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.VENDOR.14.3.0.R1.00.00.00.000.225
+11-27 22:09:35.975  2139  2177 I AdrenoGLES-0: Remote Branch                    : NONE
+11-27 22:09:35.975  2139  2177 I AdrenoGLES-0: Reconstruct Branch               : NOTHING
+11-27 22:09:35.975  2139  2177 I AdrenoGLES-0: Build Config                     : S P 16.1.2 AArch64
+11-27 22:09:35.975  2139  2177 I AdrenoGLES-0: Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+11-27 22:09:35.975  2139  2177 I AdrenoGLES-0: Driver Version                   : 0762.49
+11-27 22:09:35.975  2139  2177 I AdrenoGLES-0: Process Name                     : com.valvesoftware.l4d2
+11-27 22:09:35.978  2139  2177 I AdrenoGLES-0: PFP: 0x01520181, ME: 0x01520023
+11-27 22:09:35.978  2139  2139 V ActivityThread: ActivityRecord{2220963 token=android.os.BinderProxy@3ee87eb {com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity}}: app=android.app.Application@32aff3a, activity=com.valvesoftware.l4d2.L4D2Activity@cec5960, appName=com.valvesoftware.l4d2, pkg=com.valvesoftware.l4d2, comp={com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity}, dir=/data/app/~~s6tbQ4ig8Wh33YrusERI0Q==/com.valvesoftware.l4d2-bm8Wi6NvrTSUp5EWXDMNLw==/base.apk
+11-27 22:09:35.983  2139  2177 I AdrenoUtils: <ReadGpuID:357>: Reading chip ID through GSL
+11-27 22:09:35.984  2139  2139 V SDL     : Manufacturer: vivo
+11-27 22:09:35.984  2139  2139 V SDL     : Device: PD2425
+11-27 22:09:35.984  2139  2139 V SDL     : Model: V2425A
+11-27 22:09:35.984  2139  2139 V SDL     : onCreate()
+11-27 22:09:35.988  2139  2139 D nativeloader: Load /data/app/~~s6tbQ4ig8Wh33YrusERI0Q==/com.valvesoftware.l4d2-bm8Wi6NvrTSUp5EWXDMNLw==/lib/arm64/libSDL3.so using class loader ns clns-9 (caller=/data/app/~~s6tbQ4ig8Wh33YrusERI0Q==/com.valvesoftware.l4d2-bm8Wi6NvrTSUp5EWXDMNLw==/base.apk!classes4.dex): ok
+11-27 22:09:35.992  2139  2139 D nativeloader: Load /data/app/~~s6tbQ4ig8Wh33YrusERI0Q==/com.valvesoftware.l4d2-bm8Wi6NvrTSUp5EWXDMNLw==/lib/arm64/libdxvk_d3d9.so using class loader ns clns-9 (caller=/data/app/~~s6tbQ4ig8Wh33YrusERI0Q==/com.valvesoftware.l4d2-bm8Wi6NvrTSUp5EWXDMNLw==/base.apk!classes4.dex): ok
+11-27 22:09:35.998  2139  2139 D nativeloader: Load /data/app/~~s6tbQ4ig8Wh33YrusERI0Q==/com.valvesoftware.l4d2-bm8Wi6NvrTSUp5EWXDMNLw==/lib/arm64/libmain.so using class loader ns clns-9 (caller=/data/app/~~s6tbQ4ig8Wh33YrusERI0Q==/com.valvesoftware.l4d2-bm8Wi6NvrTSUp5EWXDMNLw==/base.apk!classes4.dex): ok
+11-27 22:09:35.999  2139  2177 D HWUI    : DiskCache(/system/etc/shaders_cache/com.valvesoftware.l4d2.shaders_cache) load in 0.018437 ms
+11-27 22:09:35.999  2139  2177 D HWUI    : ShaderCache, gpu fingerprint match[loadBuiltin=0, userCacheValid=1, builtinMatch=0]
+11-27 22:09:35.999  2139  2177 D HWUI    : ShaderCache, load builtin shaders from /system/etc/shaders_cache/com.valvesoftware.l4d2.shaders_cache, builtInCnt=0, loadedCnt=0
+11-27 22:09:35.999  2139  2139 V SDL     : nativeSetupJNI()
+11-27 22:09:35.999  2139  2139 V SDL     : AUDIO nativeSetupJNI()
+11-27 22:09:35.999  2139  2139 V SDL     : CONTROLLER nativeSetupJNI()
+11-27 22:09:36.001  2139  2193 W VSPA    : Jni_setThreadSpeed write data pid = 2139, tid = 2193, start = 1
+11-27 22:09:36.002  2139  2139 W VSPA    : Jni_setThreadSpeed write data pid = 2139, tid = 2193, start = 1
+11-27 22:09:36.002  2139  2139 W VSPA    : Jni_setThreadSpeed write data pid = 2139, tid = 2193, start = 0
+11-27 22:09:36.009  2139  2172 V ActivityThread: updateVmProcessStateForGc sceneId =1000 state=-2038431744
+11-27 22:09:36.009  2139  2172 I vesoftware.l4d2: vart_impl, update=6800000, state=6800000
+11-27 22:09:36.014  2139  2139 W VSPA    : Jni_setThreadSpeed write data pid = 2139, tid = 0, start = 1
+11-27 22:09:36.015  2139  2139 W VSPA    : Jni_setThreadSpeed write data pid = 2139, tid = 0, start = 0
+11-27 22:09:36.015  2139  2139 W VSPA    : Jni_setThreadSpeed write data pid = 2139, tid = 0, start = 1
+11-27 22:09:36.015  2139  2139 W VSPA    : Jni_setThreadSpeed write data pid = 2139, tid = 0, start = 0
+11-27 22:09:36.030  2139  2139 W vesoftware.l4d2: no hideres.xml
+11-27 22:09:36.030  2139  2139 W vesoftware.l4d2: no hideres.xml
+11-27 22:09:36.030  2139  2139 W vesoftware.l4d2: no hideres.xml
+11-27 22:09:36.030  2139  2139 W vesoftware.l4d2: getRealid '26935303' failed, maps empty. return self
+11-27 22:09:36.034  2139  2139 I L4D2Activity: Device Total RAM: 10.93 GB
+11-27 22:09:36.035  2139  2139 I L4D2Activity: Detected 8 CPU cores.
+11-27 22:09:36.037  2139  2139 I L4D2Activity: cpu7: max freq 3302400 kHz
+11-27 22:09:36.037  2139  2139 I L4D2Activity: cpu5: max freq 2956800 kHz
+11-27 22:09:36.038  2139  2139 I L4D2Activity: cpu3: max freq 3148800 kHz
+11-27 22:09:36.038  2139  2139 I L4D2Activity: cpu1: max freq 2265600 kHz
+11-27 22:09:36.038  2139  2139 I L4D2Activity: cpu6: max freq 2956800 kHz
+11-27 22:09:36.038  2139  2139 I L4D2Activity: cpu4: max freq 3148800 kHz
+11-27 22:09:36.038  2139  2139 I L4D2Activity: cpu2: max freq 3148800 kHz
+11-27 22:09:36.039  2139  2139 I L4D2Activity: cpu0: max freq 2265600 kHz
+11-27 22:09:36.040  2139  2139 V SDL     : onStart()
+11-27 22:09:36.041  2139  2139 V SDL     : onResume()
+11-27 22:09:36.047  2139  2139 I L4D2Activity: Using saved game directory: /sdcard/Left4Dead2
+11-27 22:09:36.052  2139  2139 W libc    : Access denied finding property "persist.vivo.ltw.enabled"
+11-27 22:09:36.056  2139  2139 W vesoftware.l4d2: getRealid '26935303' failed, maps empty. return self
+11-27 22:09:36.057  2139  2139 D InsetsController: Setting requestedVisibleTypes to 1010 (was 1015)
+11-27 22:09:36.061  2139  2139 W VSPA    : Jni_setThreadSpeed write data pid = 2139, tid = 0, start = 1
+11-27 22:09:36.061  2139  2139 W VSPA    : Jni_setThreadSpeed write data pid = 2139, tid = 0, start = 0
+11-27 22:09:36.067  2139  2139 D VRI[L4D2Activity]: WindowInsets changed: 2293x1080 statusBars:[0,118,0,0] mandatorySystemGestures:[0,118,0,54] 
+11-27 22:09:36.068  2139  2139 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ViewRootImpl$$ExternalSyntheticLambda14@65fde08
+11-27 22:09:36.068  2139  2139 D InsetsController: Setting requestedVisibleTypes to 1015 (was 1010)
+11-27 22:09:36.074  2139  2139 D ViewRootImpl: AppSizeAfterRelayout, size: Point(2293, 1080), rotation: ROTATION_90
+11-27 22:09:36.076  2139  2139 I Surface : Creating surface for consumer unnamed-2139-0 with slotExpansion=1 for 64 slots
+11-27 22:09:36.077  2139  2139 I Surface : Creating surface for consumer VRI[L4D2Activity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+11-27 22:09:36.081  2139  2139 I Surface : Creating surface for consumer unnamed-2139-1 with slotExpansion=1 for 64 slots
+11-27 22:09:36.083  2139  2139 I Surface : Creating surface for consumer 4e397ab SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#1(BLAST Consumer)1 with slotExpansion=1 for 64 slots
+11-27 22:09:36.083  2139  2139 V SDL     : surfaceCreated()
+11-27 22:09:36.083  2139  2139 V SDL     : surfaceChanged()
+11-27 22:09:36.084  2139  2139 V SDL     : Window size: 2293x962
+11-27 22:09:36.084  2139  2139 V SDL     : Device size: 2400x1080
+11-27 22:09:36.087  2139  2207 V SDL     : nativeInitSDLThread() 1 time
+11-27 22:09:36.087  2139  2207 V SDL     : Running main function SDL_main from library /data/app/~~s6tbQ4ig8Wh33YrusERI0Q==/com.valvesoftware.l4d2-bm8Wi6NvrTSUp5EWXDMNLw==/lib/arm64/libmain.so
+11-27 22:09:36.087  2139  2139 W VSPA    : Jni_setThreadSpeed write data pid = 2139, tid = 0, start = 1
+11-27 22:09:36.088  2139  2139 W VSPA    : Jni_setThreadSpeed write data pid = 2139, tid = 0, start = 0
+11-27 22:09:36.091  2139  2177 I vesoftware.l4d2: [LayerV4l2StateWatcher] init, enabled=0
+11-27 22:09:36.092  2139  2207 I L4D2-Native: [*] Working directory switched to: /sdcard/Left4Dead2
+11-27 22:09:36.095  2139  2207 I L4D2-Native: [*] Raised RLIMIT_NOFILE soft limit to 65536
+11-27 22:09:36.096  2139  2177 E MEMCWrapper: MEMC_POST_PROCESSING_ENABLE_PROPERTY false.
+11-27 22:09:36.096  2139  2177 E LayerState: Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+11-27 22:09:36.099  2139  2139 I L4D2Activity: Using saved game directory: /sdcard/Left4Dead2
+11-27 22:09:36.100  2139  2139 W VSPA    : Jni_setThreadSpeed write data pid = 2139, tid = 0, start = 1
+11-27 22:09:36.122  2139  2207 I L4D2-Native: font_gdi: scanning fonts directory /sdcard/Left4Dead2/platform/vgui/fonts
+11-27 22:09:36.124  2139  2139 V SDL     : onWindowFocusChanged(): true
+11-27 22:09:36.124  2139  2139 V ImeFocusController: onWindowFocus: org.libsdl.app.SDLSurface{4e397ab VFE...... .F...... 0,0-2293,962} softInputMode=STATE_UNSPECIFIED|ADJUST_PAN|IS_FORWARD_NAVIGATION
+11-27 22:09:36.127  2139  2139 I ImeTracker: com.valvesoftware.l4d2:12384d3f: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-27 22:09:36.128  2139  2207 I L4D2-Native: font_gdi: loaded TTF 'Trebuchet MS' (family 'Trebuchet MS') from /sdcard/Left4Dead2/platform/vgui/fonts/trebuc.ttf (134108 bytes)
+11-27 22:09:36.133  2139  2207 I L4D2-Native: font_gdi: loaded TTF 'Arial' (family 'Arial') from /sdcard/Left4Dead2/platform/vgui/fonts/arial.ttf (367112 bytes)
+11-27 22:09:36.136  2139  2207 I L4D2-Native: font_gdi: loaded TTF 'Arial Bold' (family 'Arial') from /sdcard/Left4Dead2/platform/vgui/fonts/arialbd.ttf (352224 bytes)
+11-27 22:09:36.138  2139  2207 I L4D2-Native: font_gdi: loaded TTF 'Arial Narrow' (family 'Arial Narrow') from /sdcard/Left4Dead2/platform/vgui/fonts/arialn.ttf (134188 bytes)
+11-27 22:09:36.141  2139  2207 I L4D2-Native: font_gdi: loaded TTF 'Tahoma' (family 'Tahoma') from /sdcard/Left4Dead2/platform/vgui/fonts/tahoma.ttf (383140 bytes)
+11-27 22:09:36.143  2139  2207 I L4D2-Native: font_gdi: loaded TTF 'Verdana' (family 'Verdana') from /sdcard/Left4Dead2/platform/vgui/fonts/verdana.ttf (171792 bytes)
+11-27 22:09:36.145  2139  2207 I L4D2-Native: font_gdi: loaded TTF 'Marlett' (family 'Marlett') from /sdcard/Left4Dead2/platform/vgui/fonts/marlett.ttf (24124 bytes)
+11-27 22:09:36.148  2139  2207 I L4D2-Native: font_gdi: loaded TTF 'Lucida Console' (family 'Lucida Console') from /sdcard/Left4Dead2/platform/vgui/fonts/lucon.ttf (115068 bytes)
+11-27 22:09:36.151  2139  2207 I L4D2-Native: font_gdi: loaded TTF 'Courier New' (family 'Courier New') from /sdcard/Left4Dead2/platform/vgui/fonts/cour.ttf (303296 bytes)
+11-27 22:09:36.153  2139  2207 I L4D2-Native: font_gdi: loaded TTF 'Times New Roman' (family 'Times New Roman') from /sdcard/Left4Dead2/platform/vgui/fonts/times.ttf (409280 bytes)
+11-27 22:09:36.162  2139  2207 I L4D2-Native: font_gdi: loaded TTF 'Arial Unicode MS' (family 'Arial Unicode MS') from /sdcard/Left4Dead2/platform/vgui/fonts/xarialuni.ttf (6608540 bytes)
+11-27 22:09:36.162  2139  2207 I L4D2-Native: font_gdi: initialized with 11 TTF fonts
+11-27 22:09:36.164  2139  2207 I L4D2-Native: [*] Initialized CommandLine: "C:\Left4Dead2\left4dead2.exe" -game left4dead2 -steam -condebug +exec l4d2_android -w 1600 -h 720 +con_enable 1 +sv_allow_lobby_connect_only 0 +sv_lan 1
+11-27 22:09:36.164  2139  2207 I L4D2-Native: vaudio: Native VAudio002 registered (instance=0x20000060)
+11-27 22:09:36.164  2139  2207 I L4D2-Native: dsound: initialized and registered DirectSound shims
+11-27 22:09:36.169  2139  2207 I L4D2-Native: Stall controls: trace=0 ranges=1 shadow_reuse=1
+11-27 22:09:36.169  2139  2207 I L4D2-Native: Renderer preparation: Mesa cache=1 tag='' autotune='driver-default'
+11-27 22:09:36.180  2139  2207 D vulkan  : searching for layers in '/data/app/~~s6tbQ4ig8Wh33YrusERI0Q==/com.valvesoftware.l4d2-bm8Wi6NvrTSUp5EWXDMNLw==/lib/arm64'
+11-27 22:09:36.180  2139  2207 D vulkan  : searching for layers in '/data/app/~~s6tbQ4ig8Wh33YrusERI0Q==/com.valvesoftware.l4d2-bm8Wi6NvrTSUp5EWXDMNLw==/base.apk!/lib/arm64-v8a'
+11-27 22:09:36.186  2139  2207 I AdrenoVK-0: ===== BEGIN DUMP OF OVERRIDDEN SETTINGS =====
+11-27 22:09:36.186  2139  2207 I AdrenoVK-0: ===== END DUMP OF OVERRIDDEN SETTINGS =====
+11-27 22:09:36.188  2139  2207 I AdrenoVK-0: QUALCOMM build          : fbaa41a131, Ib9ac275061
+11-27 22:09:36.188  2139  2207 I AdrenoVK-0: Build Date              : 07/31/26
+11-27 22:09:36.188  2139  2207 I AdrenoVK-0: Shader Compiler Version : E031.45.02.43
+11-27 22:09:36.188  2139  2207 I AdrenoVK-0: Local Branch            : 
+11-27 22:09:36.188  2139  2207 I AdrenoVK-0: Remote Branch           : refs/tags/AU_LINUX_ANDROID_LA.VENDOR.14.3.0.R1.00.00.00.000.225
+11-27 22:09:36.188  2139  2207 I AdrenoVK-0: Remote Branch           : NONE
+11-27 22:09:36.188  2139  2207 I AdrenoVK-0: Reconstruct Branch      : NOTHING
+11-27 22:09:36.188  2139  2207 I AdrenoVK-0: Build Config            : S P 16.1.2 AArch64
+11-27 22:09:36.188  2139  2207 I AdrenoVK-0: Driver Path             : /vendor/lib64/hw/vulkan.adreno.so
+11-27 22:09:36.188  2139  2207 I AdrenoVK-0: Driver Version          : 0762.49
+11-27 22:09:36.188  2139  2207 I AdrenoVK-0: PFP                     : 0x01520181
+11-27 22:09:36.188  2139  2207 I AdrenoVK-0: ME                      : 0x01520023
+11-27 22:09:36.188  2139  2207 I AdrenoVK-0: Application Name    : L4D2 driver probe
+11-27 22:09:36.188  2139  2207 I AdrenoVK-0: Application Version : 0x00000000
+11-27 22:09:36.188  2139  2207 I AdrenoVK-0: Engine Name         : (null)
+11-27 22:09:36.188  2139  2207 I AdrenoVK-0: Engine Version      : 0x00000000
+11-27 22:09:36.188  2139  2207 I AdrenoVK-0: Api Version         : 0x00400000
+11-27 22:09:36.189  2139  2207 I L4D2-Native: vulkan: probing DD-Turnip 1.0.0 for 'Adreno (TM) 750' (all supported Adreno models)
+11-27 22:09:36.192  2139  2207 I hook_impl: hook_android_load_sphal_library: filename: vulkan.adreno.so
+11-27 22:09:36.192  2139  2207 I hook_impl: hook_android_dlopen_ext: filename: vulkan.adreno.so
+11-27 22:09:36.193  2139  2207 I hook_impl: hook_android_dlopen_ext: loading custom driver: /data/app/~~s6tbQ4ig8Wh33YrusERI0Q==/com.valvesoftware.l4d2-bm8Wi6NvrTSUp5EWXDMNLw==/lib/arm64/libvulkan_freedreno.so
+11-27 22:09:36.200  2139  2207 D vulkan  : searching for layers in '/data/app/~~s6tbQ4ig8Wh33YrusERI0Q==/com.valvesoftware.l4d2-bm8Wi6NvrTSUp5EWXDMNLw==/lib/arm64'
+11-27 22:09:36.200  2139  2207 D vulkan  : searching for layers in '/data/app/~~s6tbQ4ig8Wh33YrusERI0Q==/com.valvesoftware.l4d2-bm8Wi6NvrTSUp5EWXDMNLw==/base.apk!/lib/arm64-v8a'
+11-27 22:09:36.201  2139  2207 W libc    : Access denied finding property "vendor.mesa.fd.rd.dump"
+11-27 22:09:36.201  2139  2207 W libc    : Access denied finding property "vendor.mesa.fd.rd.dump.path"
+11-27 22:09:36.201  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.debug"
+11-27 22:09:36.201  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.debug.file"
+11-27 22:09:36.202  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.trace"
+11-27 22:09:36.202  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.trace.per.submit"
+11-27 22:09:36.202  2139  2207 W libc    : Access denied finding property "vendor.mesa.gallium.print.options"
+11-27 22:09:36.202  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.trace.frame"
+11-27 22:09:36.202  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.trace.trigger"
+11-27 22:09:36.202  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.dont.care.as.load"
+11-27 22:09:36.202  2139  2207 W libc    : Access denied finding property "vendor.mesa.force.vk.vendor"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.force.vk.devicename"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.wsi.force.bgra8.unorm.first"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.wsi.force.swapchain.to.current.extent"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.wsi.disable.unordered.submits"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.x11.ignore.suboptimal"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.x11.dedicated.event.connection"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.disable.conservative.lrz"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.dont.reserve.descriptor.set"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.allow.oob.indirect.ubo.loads"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.enable.d24s8.border.color.workaround"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.enable.fast.border.color.for.undefined.formats"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.use.tex.coord.round.nearest.even.mode"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.ignore.frag.depth.direction"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.enable.softfloat32"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.emulate.alpha.to.coverage"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.override.uncached.as.cache.coherent"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.expose.device.local.only.memory.type"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.restrict.subgroup.size.64"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.emulate.second.queue"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.override.graphics.shader.version"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.override.compute.shader.version"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.enable.texel.buffer.emulation"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.enable.ssbo.emulation"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.disable.conservative.fdm.binning"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.heap.memory.percent"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.allow.concurrent.binning"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.independent.icache.miss"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.autotune.algorithm"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.adaptive.sync"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.x11.override.min.image.count"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.x11.strict.image.count"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.x11.ensure.min.image.count"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.google.display.timing"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.driconf.executable.override"
+11-27 22:09:36.203  2139  2207 W libc    : Access denied finding property "vendor.mesa.process.name"
+11-27 22:09:36.204  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.gmem"
+11-27 22:09:36.204  2139  2207 W libc    : Access denied finding property "vendor.mesa.fd.dev.features"
+11-27 22:09:36.207  2139  2207 W libc    : Access denied finding property "vendor.mesa.log"
+11-27 22:09:36.207  2139  2207 W libc    : Access denied finding property "vendor.mesa.log.level"
+11-27 22:09:36.207  2139  2207 W libc    : Access denied finding property "vendor.mesa.log.prefix"
+11-27 22:09:36.207  2139  2207 W libc    : Access denied finding property "vendor.mesa.log.file.auto"
+11-27 22:09:36.207  2139  2207 W libc    : Access denied finding property "vendor.mesa.log.file"
+11-27 22:09:36.207  2139  2207 W MESA    : Gralloc doesn't support lock_ycbcr (video buffers won't be supported)
+11-27 22:09:36.207  2139  2207 I MESA    : Using fallback gralloc implementation
+11-27 22:09:36.207  2139  2207 W libc    : Access denied finding property "vendor.mesa.disk.cache.single.file"
+11-27 22:09:36.207  2139  2207 W libc    : Access denied finding property "vendor.mesa.disk.cache.database"
+11-27 22:09:36.207  2139  2207 W libc    : Access denied finding property "vendor.mesa.disk.cache.multi.file"
+11-27 22:09:36.207  2139  2207 W libc    : Access denied finding property "vendor.mesa.glsl.disable.io.opt"
+11-27 22:09:36.207  2139  2207 W libc    : Access denied finding property "vendor.mesa.shader.cache.show.stats"
+11-27 22:09:36.208  2139  2207 W libc    : Access denied finding property "vendor.mesa.disk.cache.combine.rw.with.ro.foz"
+11-27 22:09:36.208  2139  2220 W libc    : Access denied finding property "vendor.mesa.gallium.override.cpu.caps"
+11-27 22:09:36.208  2139  2220 W libc    : Access denied finding property "vendor.mesa.gallium.dump.cpu"
+11-27 22:09:36.209  2139  2207 I L4D2-Native: vulkan: backend=turnip GPU='Turnip Adreno (TM) 750' API=1.4.368 native_formats=1 GPL=1 fast_link=1 independent_interp=1
+11-27 22:09:36.210  2139  2207 I L4D2-Native: Renderer: SDL3 / DXVK-GPLALL 2.6.9-1 / turnip legacy-async=off GPL=Auto
+11-27 22:09:36.217  2139  2207 V hidapi  : initialize(true, false)
+11-27 22:09:36.220  2139  2207 V SDL     : setOrientation() requestedOrientation=6 width=2400 height=1080 resizable=false hint=
+11-27 22:09:36.225  2139  2139 D ViewRootImpl: AppSizeAfterRelayout, size: Point(2400, 1080), rotation: ROTATION_90
+11-27 22:09:36.226  2139  2139 D VRI[L4D2Activity]: WindowInsets changed: 2400x1080 
+11-27 22:09:36.230  2139  2177 E LayerState: Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+11-27 22:09:36.233  2139  2139 D InsetsController: Setting requestedVisibleTypes to 1008 (was 1015)
+11-27 22:09:36.234  2139  2139 D VRI[L4D2Activity]: WindowInsets changed: statusBars:null 
+11-27 22:09:36.256  2139  2176 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-27 22:09:36.449  2139  2163 I vesoftware.l4d2: Compiler allocated 7545KB to compile void android.view.ViewRootImpl.performTraversals(long)
+11-27 22:09:36.498  2139  2221 D InsetsAnimationCtrlImpl: notify control request finished for types: 3
+11-27 22:09:36.498  2139  2221 I ANDR-VIVO-PERF: vivo inside perf_lock_rel of client
+11-27 22:09:36.499  2139  2221 W InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=false, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.valvesoftware.l4d2
+11-27 22:09:36.722  2139  2207 I L4D2-Native: platform: SDL 3004020, window 2400x1080, Vulkan=turnip
+11-27 22:09:36.722  2139  2139 V SDL     : surfaceChanged()
+11-27 22:09:36.722  2139  2139 V SDL     : Window size: 2400x1080
+11-27 22:09:36.722  2139  2139 V SDL     : Device size: 2400x1080
+11-27 22:09:36.723  2139  2139 I Choreographer: Skipped 58 frames!  The application may be doing too much work on its main thread.
+11-27 22:09:36.729  2139  2207 I L4D2-Native: touch: loaded custom button layout (20/20 buttons)
+11-27 22:09:36.733  2139  2177 E LayerState: Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+11-27 22:09:36.734  2139  2207 I L4D2-Native: guest threads on the fast cores: 2 3 4 7 (3148800 kHz; save/allcores.txt uses all)
+11-27 22:09:36.734  2139  2207 I L4D2-Native: thread slot 0 taken (tid 260)
+11-27 22:09:36.734  2139  2207 I L4D2-Native: [*] Main thread TEB at 0x18000000, ESP at 0x103FFFC0
+11-27 22:09:36.734  2139  2207 I L4D2-Native: [*] Loading and relocating all 17 PE modules...
+11-27 22:09:36.740  2139  2207 I L4D2-Native: [LOADER] Loaded bin/tier0.dll at 0x01000000 (entry 0x010207EB, image 0x0007C000)
+11-27 22:09:36.742  2139  2247 I HWUI    : Using FreeType backend (prop=Auto)
+11-27 22:09:36.742  2139  2207 I L4D2-Native: [LOADER] Loaded bin/vstdlib.dll at 0x01100000 (entry 0x01112EF4, image 0x0009A000)
+11-27 22:09:36.742  2139  2139 W binder:2139_3: type=1400 audit(0.0:27335674): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:36.742  2139  2139 W binder:2139_3: type=1400 audit(0.0:27335675): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:36.754  2139  2207 I L4D2-Native: [LOADER] Loaded bin/engine.dll at 0x01200000 (entry 0x01515C88, image 0x0073F000)
+11-27 22:09:36.756  2139  2207 I L4D2-Native: [LOADER] Loaded bin/filesystem_stdio.dll at 0x01A00000 (entry 0x01A343A7, image 0x0005E000)
+11-27 22:09:36.760  2139  2207 I L4D2-Native: [LOADER] Loaded bin/materialsystem.dll at 0x01B00000 (entry 0x01B85389, image 0x0013D000)
+11-27 22:09:36.763  2139  2207 I L4D2-Native: [LOADER] Loaded bin/shaderapidx9.dll at 0x01D00000 (entry 0x01D617E0, image 0x000FF000)
+11-27 22:09:36.766  2139  2207 I L4D2-Native: [LOADER] Loaded bin/vphysics.dll at 0x01F00000 (entry 0x02037CC1, image 0x001B5000)
+11-27 22:09:36.768  2139  2207 I L4D2-Native: [LOADER] Loaded bin/studiorender.dll at 0x02100000 (entry 0x0216F745, image 0x00453000)
+11-27 22:09:36.770  2139  2207 I L4D2-Native: [LOADER] Loaded bin/soundemittersystem.dll at 0x02600000 (entry 0x026102C6, image 0x0002A000)
+11-27 22:09:36.771  2139  2207 I L4D2-Native: [LOADER] Loaded bin/datacache.dll at 0x02700000 (entry 0x0271D5DB, image 0x00049000)
+11-27 22:09:36.774  2139  2207 I L4D2-Native: [LOADER] Loaded bin/vgui2.dll at 0x02800000 (entry 0x0282BD46, image 0x00064000)
+11-27 22:09:36.778  2139  2207 I L4D2-Native: [LOADER] Loaded bin/vguimatsurface.dll at 0x02900000 (entry 0x029A2B0B, image 0x00172000)
+11-27 22:09:36.780  2139  2207 I L4D2-Native: [LOADER] Loaded left4dead2/bin/matchmaking.dll at 0x02B00000 (entry 0x02B3A42B, image 0x0008A000)
+11-27 22:09:36.784  2139  2207 I L4D2-Native: [LOADER] Loaded bin/serverbrowser.dll at 0x02C00000 (entry 0x02C7E0D7, image 0x000F6000)
+11-27 22:09:36.798  2139  2207 I L4D2-Native: [LOADER] Loaded left4dead2/bin/client.dll at 0x02D00000 (entry 0x0318305B, image 0x00963000)
+11-27 22:09:36.813  2139  2207 I L4D2-Native: [LOADER] Loaded left4dead2/bin/server.dll at 0x03700000 (entry 0x03C606DE, image 0x00982000)
+11-27 22:09:36.815  2139  2207 I L4D2-Native: [LOADER] Loaded bin/launcher.dll at 0x00E00000 (entry 0x00E11D7A, image 0x00030000)
+11-27 22:09:36.816  2139  2207 I L4D2-Native: [LOADER] Loaded bin/inputsystem.dll at 0x00E40000 (entry 0x00E49070, image 0x00028000)
+11-27 22:09:36.817  2139  2207 I L4D2-Native: [SHIM] Import GDI32!SetDIBits has no shim registered yet
+11-27 22:09:36.817  2139  2207 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamSetFormat has no shim registered yet
+11-27 22:09:36.817  2139  2207 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileExit has no shim registered yet
+11-27 22:09:36.817  2139  2207 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileInit has no shim registered yet
+11-27 22:09:36.817  2139  2207 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamGetFrame has no shim registered yet
+11-27 22:09:36.817  2139  2207 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileInfoA has no shim registered yet
+11-27 22:09:36.817  2139  2207 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamLength has no shim registered yet
+11-27 22:09:36.817  2139  2207 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileOpenA has no shim registered yet
+11-27 22:09:36.817  2139  2207 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamGetFrameClose has no shim registered yet
+11-27 22:09:36.817  2139  2207 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileGetStream has no shim registered yet
+11-27 22:09:36.817  2139  2207 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamStart has no shim registered yet
+11-27 22:09:36.817  2139  2207 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamGetFrameOpen has no shim registered yet
+11-27 22:09:36.817  2139  2207 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamWrite has no shim registered yet
+11-27 22:09:36.817  2139  2207 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileCreateStreamA has no shim registered yet
+11-27 22:09:36.817  2139  2207 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileRelease has no shim registered yet
+11-27 22:09:36.817  2139  2207 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamRelease has no shim registered yet
+11-27 22:09:36.817  2139  2207 I L4D2-Native: [SHIM] Import AVIFIL32!AVIMakeCompressedStream has no shim registered yet
+11-27 22:09:36.817  2139  2207 I L4D2-Native: [SHIM] Import AVIFIL32!AVISaveOptions has no shim registered yet
+11-27 22:09:36.817  2139  2207 I L4D2-Native: [LOADER] Loaded bin/valve_avi.dll at 0x00E80000 (entry 0x00E8A8B5, image 0x00023000)
+11-27 22:09:36.818  2139  2207 I L4D2-Native: [LOADER] Loaded bin/unicode.dll at 0x00EC0000 (entry 0x00EC1C56, image 0x00013000)
+11-27 22:09:36.819  2139  2207 I L4D2-Native: [LOADER] Loaded bin/scenefilecache.dll at 0x00F00000 (entry 0x00F03D7E, image 0x00018000)
+11-27 22:09:36.820  2139  2207 I L4D2-Native: [SHIM] Import KERNEL32!WinExec has no shim registered yet
+11-27 22:09:36.820  2139  2207 I L4D2-Native: [LOADER] Loaded bin/vscript.dll at 0x00F30000 (entry 0x00F74891, image 0x00088000)
+11-27 22:09:36.822  2139  2207 I L4D2-Native: [LOADER] Loaded bin/stdshader_dx9.dll at 0x01E00000 (entry 0x01E4DD90, image 0x000BA000)
+11-27 22:09:36.827  2139  2207 I L4D2-Native: [LOADER] Loaded bin/gameui.dll at 0x04100000 (entry 0x0423E401, image 0x00263000)
+11-27 22:09:36.829  2139  2207 I L4D2-Native: [LOADER] Loaded left4dead2.exe at 0x00400000 (entry 0x00401841, image 0x0005E000)
+11-27 22:09:36.829  2139  2207 I L4D2-Native: [LOADER] Initializing bin/tier0.dll (base 0x01000000, entry 0x010207EB)...
+11-27 22:09:36.832  2139  2207 I L4D2-Native: VirtualAlloc(00000000, 83886080, 1000) = 60000000
+11-27 22:09:36.833  2139  2207 I L4D2-Native: [CONSOLE] CDynamicFunction: Loading library 'Kernel32.dll' (00001004)
+11-27 22:09:36.833  2139  2207 I L4D2-Native: [CONSOLE] CDynamicFunction: Lookup of 'TryEnterCriticalSection' in 'Kernel32.dll': FF000860
+11-27 22:09:36.835  2139  2207 I L4D2-Native: [CONSOLE] CDynamicFunction: Loading library 'psapi.dll' (00001008)
+11-27 22:09:36.835  2139  2207 I L4D2-Native: [CONSOLE] CDynamicFunction: Lookup of 'GetProcessMemoryInfo' in 'psapi.dll': 00000000
+11-27 22:09:36.871  2139  2207 I L4D2-Native: VirtualAlloc(00000000, 37814272, 3000) = 65010000
+11-27 22:09:36.871  2139  2207 I L4D2-Native: [LOADER] Initialized bin/tier0.dll (ret 1, ebp 0x00000000)
+11-27 22:09:36.871  2139  2207 I L4D2-Native: [LOADER] Initializing bin/vstdlib.dll (base 0x01100000, entry 0x01112EF4)...
+11-27 22:09:36.874  2139  2207 I L4D2-Native: VirtualAlloc(00000000, 4194304, 2000) = 67420000
+11-27 22:09:36.874  2139  2207 I L4D2-Native: [LOADER] Initialized bin/vstdlib.dll (ret 1, ebp 0x00000000)
+11-27 22:09:36.874  2139  2207 I L4D2-Native: [LOADER] Initializing bin/engine.dll (base 0x01200000, entry 0x01515C88)...
+11-27 22:09:36.902  2139  2207 I L4D2-Native: [LOADER] Initialized bin/engine.dll (ret 1, ebp 0x00000000)
+11-27 22:09:36.902  2139  2207 I L4D2-Native: [LOADER] Initializing bin/filesystem_stdio.dll (base 0x01A00000, entry 0x01A343A7)...
+11-27 22:09:36.905  2139  2207 I L4D2-Native: [LOADER] Initialized bin/filesystem_stdio.dll (ret 1, ebp 0x00000000)
+11-27 22:09:36.905  2139  2207 I L4D2-Native: [LOADER] Initializing bin/materialsystem.dll (base 0x01B00000, entry 0x01B85389)...
+11-27 22:09:36.911  2139  2207 I L4D2-Native: VirtualAlloc(00000000, 8388608, 2000) = 67dd0000
+11-27 22:09:36.911  2139  2207 I L4D2-Native: VirtualAlloc(00000000, 8388608, 2000) = 685d0000
+11-27 22:09:36.912  2139  2207 I L4D2-Native: [LOADER] Initialized bin/materialsystem.dll (ret 1, ebp 0x00000000)
+11-27 22:09:36.912  2139  2207 I L4D2-Native: [LOADER] Initializing bin/shaderapidx9.dll (base 0x01D00000, entry 0x01D617E0)...
+11-27 22:09:36.917  2139  2207 I L4D2-Native: [LOADER] Initialized bin/shaderapidx9.dll (ret 1, ebp 0x00000000)
+11-27 22:09:36.917  2139  2207 I L4D2-Native: [LOADER] Initializing bin/vphysics.dll (base 0x01F00000, entry 0x02037CC1)...
+11-27 22:09:36.928  2139  2207 I L4D2-Native: [LOADER] Initialized bin/vphysics.dll (ret 1, ebp 0x00000000)
+11-27 22:09:36.928  2139  2207 I L4D2-Native: [LOADER] Initializing bin/studiorender.dll (base 0x02100000, entry 0x0216F745)...
+11-27 22:09:36.930  2139  2207 I L4D2-Native: [LOADER] Initialized bin/studiorender.dll (ret 1, ebp 0x00000000)
+11-27 22:09:36.930  2139  2207 I L4D2-Native: [LOADER] Initializing bin/soundemittersystem.dll (base 0x02600000, entry 0x026102C6)...
+11-27 22:09:36.931  2139  2207 I L4D2-Native: [LOADER] Initialized bin/soundemittersystem.dll (ret 1, ebp 0x00000000)
+11-27 22:09:36.931  2139  2207 I L4D2-Native: [LOADER] Initializing bin/datacache.dll (base 0x02700000, entry 0x0271D5DB)...
+11-27 22:09:36.932  2139  2207 I L4D2-Native: [LOADER] Initialized bin/datacache.dll (ret 1, ebp 0x00000000)
+11-27 22:09:36.932  2139  2207 I L4D2-Native: [LOADER] Initializing bin/vgui2.dll (base 0x02800000, entry 0x0282BD46)...
+11-27 22:09:36.935  2139  2207 I L4D2-Native: RegisterClassA wndproc=02812540
+11-27 22:09:36.935  2139  2207 I L4D2-Native: RegisterWindowMessageA 'ShutdownValvePlatform' -> 0xC001
+11-27 22:09:36.935  2139  2207 I L4D2-Native: [LOADER] Initialized bin/vgui2.dll (ret 1, ebp 0x00000000)
+11-27 22:09:36.935  2139  2207 I L4D2-Native: [LOADER] Initializing bin/vguimatsurface.dll (base 0x02900000, entry 0x029A2B0B)...
+11-27 22:09:36.940  2139  2207 I L4D2-Native: [LOADER] Initialized bin/vguimatsurface.dll (ret 1, ebp 0x00000000)
+11-27 22:09:36.940  2139  2207 I L4D2-Native: [LOADER] Initializing left4dead2/bin/matchmaking.dll (base 0x02B00000, entry 0x02B3A42B)...
+11-27 22:09:36.944  2139  2207 I L4D2-Native: [LOADER] Initialized left4dead2/bin/matchmaking.dll (ret 1, ebp 0x00000000)
+11-27 22:09:36.944  2139  2207 I L4D2-Native: [LOADER] Initializing bin/serverbrowser.dll (base 0x02C00000, entry 0x02C7E0D7)...
+11-27 22:09:36.947  2139  2207 I L4D2-Native: [LOADER] Initialized bin/serverbrowser.dll (ret 1, ebp 0x00000000)
+11-27 22:09:36.947  2139  2207 I L4D2-Native: [LOADER] Initializing left4dead2/bin/client.dll (base 0x02D00000, entry 0x0318305B)...
+11-27 22:09:36.986  2139  2207 I L4D2-Native: VirtualAlloc(00000000, 15794176, 103000) = 68f60000
+11-27 22:09:36.998  2139  2207 I L4D2-Native: [LOADER] Initialized left4dead2/bin/client.dll (ret 1, ebp 0x00000000)
+11-27 22:09:36.998  2139  2207 I L4D2-Native: [LOADER] Initializing left4dead2/bin/server.dll (base 0x03700000, entry 0x03C606DE)...
+11-27 22:09:37.040  2139  2207 I L4D2-Native: [LOADER] Initialized left4dead2/bin/server.dll (ret 1, ebp 0x00000000)
+11-27 22:09:37.040  2139  2207 I L4D2-Native: [LOADER] Initializing bin/launcher.dll (base 0x00E00000, entry 0x00E11D7A)...
+11-27 22:09:37.042  2139  2207 I L4D2-Native: [LOADER] Initialized bin/launcher.dll (ret 1, ebp 0x00000000)
+11-27 22:09:37.042  2139  2207 I L4D2-Native: [LOADER] Initializing bin/inputsystem.dll (base 0x00E40000, entry 0x00E49070)...
+11-27 22:09:37.043  2139  2207 I L4D2-Native: [LOADER] Initialized bin/inputsystem.dll (ret 1, ebp 0x00000000)
+11-27 22:09:37.043  2139  2207 I L4D2-Native: [LOADER] Initializing bin/valve_avi.dll (base 0x00E80000, entry 0x00E8A8B5)...
+11-27 22:09:37.044  2139  2207 I L4D2-Native: [LOADER] Initialized bin/valve_avi.dll (ret 1, ebp 0x00000000)
+11-27 22:09:37.044  2139  2207 I L4D2-Native: [LOADER] Initializing bin/unicode.dll (base 0x00EC0000, entry 0x00EC1C56)...
+11-27 22:09:37.044  2139  2207 I L4D2-Native: [LOADER] Initialized bin/unicode.dll (ret 1, ebp 0x00000000)
+11-27 22:09:37.044  2139  2207 I L4D2-Native: [LOADER] Initializing bin/scenefilecache.dll (base 0x00F00000, entry 0x00F03D7E)...
+11-27 22:09:37.045  2139  2207 I L4D2-Native: [LOADER] Initialized bin/scenefilecache.dll (ret 1, ebp 0x00000000)
+11-27 22:09:37.045  2139  2207 I L4D2-Native: [LOADER] Initializing bin/vscript.dll (base 0x00F30000, entry 0x00F74891)...
+11-27 22:09:37.045  2139  2207 I L4D2-Native: [LOADER] Initialized bin/vscript.dll (ret 1, ebp 0x00000000)
+11-27 22:09:37.045  2139  2207 I L4D2-Native: [LOADER] Initializing bin/stdshader_dx9.dll (base 0x01E00000, entry 0x01E4DD90)...
+11-27 22:09:37.049  2139  2207 I L4D2-Native: [LOADER] Initialized bin/stdshader_dx9.dll (ret 1, ebp 0x00000000)
+11-27 22:09:37.049  2139  2207 I L4D2-Native: [LOADER] Initializing bin/gameui.dll (base 0x04100000, entry 0x0423E401)...
+11-27 22:09:37.053  2139  2207 I L4D2-Native: [LOADER] Initialized bin/gameui.dll (ret 1, ebp 0x00000000)
+11-27 22:09:37.053  2139  2207 I L4D2-Native: [*] Booting Left 4 Dead 2 guest entry at 0x00401841...
+11-27 22:09:37.053  2139  2207 I L4D2-Native: LoadLibraryExA C:\Left4Dead2\bin\launcher.dll flags=0x8
+11-27 22:09:37.065  2139  2207 I L4D2-Native: [CONSOLE] Can't find steam.dll relative to executable path: C:\Left4Dead2\bin.
+11-27 22:09:37.065  2139  2207 I L4D2-Native: LoadLibraryExA C:\Left4Dead2\bin\filesystem_stdio.dll flags=0x8
+11-27 22:09:37.066  2139  2207 I L4D2-Native: CreateThread start=0101face param=20004db0
+11-27 22:09:37.066  2139  2261 I L4D2-Native: thread slot 1 taken (tid 264)
+11-27 22:09:37.066  2139  2207 I L4D2-Native: CreateThread start=0101face param=20005030
+11-27 22:09:37.066  2139  2262 I L4D2-Native: thread slot 2 taken (tid 268)
+11-27 22:09:37.066  2139  2207 I L4D2-Native: CreateThread start=0101face param=200052d0
+11-27 22:09:37.066  2139  2263 I L4D2-Native: thread slot 3 taken (tid 272)
+11-27 22:09:37.067  2139  2207 I L4D2-Native: CreateThread start=0101face param=20005570
+11-27 22:09:37.067  2139  2264 I L4D2-Native: thread slot 4 taken (tid 276)
+11-27 22:09:37.067  2139  2207 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\engine.dll flags=0x8
+11-27 22:09:37.067  2139  2207 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\inputsystem.dll flags=0x8
+11-27 22:09:37.067  2139  2207 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\materialsystem.dll flags=0x8
+11-27 22:09:37.067  2139  2207 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\datacache.dll flags=0x8
+11-27 22:09:37.067  2139  2207 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\studiorender.dll flags=0x8
+11-27 22:09:37.067  2139  2207 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\vphysics.dll flags=0x8
+11-27 22:09:37.067  2139  2207 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\vscript.dll flags=0x8
+11-27 22:09:37.068  2139  2207 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\valve_avi.dll flags=0x8
+11-27 22:09:37.068  2139  2207 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\vguimatsurface.dll flags=0x8
+11-27 22:09:37.068  2139  2207 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\vgui2.dll flags=0x8
+11-27 22:09:37.068  2139  2207 I L4D2-Native: [CONSOLE] AppFramework : Unable to create system Physics2 Interface v0.5!
+11-27 22:09:37.068  2139  2207 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\vstdlib.dll flags=0x8
+11-27 22:09:37.068  2139  2207 I L4D2-Native: [CONSOLE] Using shader api: shaderapidx9
+11-27 22:09:37.068  2139  2207 I L4D2-Native: LoadLibraryExA C:\Left4Dead2\.\bin\shaderapidx9.dll flags=0x8
+11-27 22:09:37.069  2139  2207 I L4D2-Native: Direct3DCreate9(32)
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.trace"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.trace.per.submit"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.trace.frame"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.trace.trigger"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.dont.care.as.load"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.force.vk.vendor"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.force.vk.devicename"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.wsi.force.bgra8.unorm.first"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.wsi.force.swapchain.to.current.extent"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.wsi.disable.unordered.submits"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.x11.ignore.suboptimal"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.x11.dedicated.event.connection"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.disable.conservative.lrz"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.dont.reserve.descriptor.set"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.allow.oob.indirect.ubo.loads"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.enable.d24s8.border.color.workaround"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.enable.fast.border.color.for.undefined.formats"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.use.tex.coord.round.nearest.even.mode"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.ignore.frag.depth.direction"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.enable.softfloat32"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.emulate.alpha.to.coverage"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.override.uncached.as.cache.coherent"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.expose.device.local.only.memory.type"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.restrict.subgroup.size.64"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.emulate.second.queue"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.override.graphics.shader.version"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.override.compute.shader.version"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.enable.texel.buffer.emulation"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.enable.ssbo.emulation"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.disable.conservative.fdm.binning"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.heap.memory.percent"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.allow.concurrent.binning"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.independent.icache.miss"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.autotune.algorithm"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.adaptive.sync"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.x11.override.min.image.count"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.x11.strict.image.count"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.x11.ensure.min.image.count"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.google.display.timing"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.enable.fast.border.color.for.undefined.formats"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.use.tex.coord.round.nearest.even.mode"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.emulate.alpha.to.coverage"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.autotune.algorithm"
+11-27 22:09:37.077  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.gmem"
+11-27 22:09:37.078  2139  2207 W libc    : Access denied finding property "vendor.mesa.fd.dev.features"
+11-27 22:09:37.078  2139  2207 W libc    : Access denied finding property "vendor.mesa.disk.cache.single.file"
+11-27 22:09:37.078  2139  2207 W libc    : Access denied finding property "vendor.mesa.disk.cache.database"
+11-27 22:09:37.078  2139  2207 W libc    : Access denied finding property "vendor.mesa.disk.cache.multi.file"
+11-27 22:09:37.078  2139  2207 W libc    : Access denied finding property "vendor.mesa.glsl.disable.io.opt"
+11-27 22:09:37.078  2139  2207 W libc    : Access denied finding property "vendor.mesa.shader.cache.show.stats"
+11-27 22:09:37.078  2139  2207 W libc    : Access denied finding property "vendor.mesa.disk.cache.combine.rw.with.ro.foz"
+11-27 22:09:37.086  2139  2207 I L4D2-Native: SteamInternal_CreateInterface(SteamClient020)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: [STEAM] steam_obj(8: ISteamClient) -> obj=0x20005EF0 vt=0x20005D60 (slots=41)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamUser021)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: [STEAM] steam_obj(0: ISteamUser) -> obj=0x200060A0 vt=0x20005F10 (slots=32)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamFriends017)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: [STEAM] steam_obj(5: ISteamFriends) -> obj=0x20006250 vt=0x200060C0 (slots=70)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamUtils010)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: [STEAM] steam_obj(2: ISteamUtils) -> obj=0x20006400 vt=0x20006270 (slots=33)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchMaking009)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: [STEAM] steam_obj(10: ISteamMatchmaking) -> obj=0x200065B0 vt=0x20006420 (slots=38)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchGameSearch001)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: [STEAM] steam_obj(12: ISteamMatchGameSearch) -> obj=0x20006760 vt=0x200065D0 (slots=0)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchMakingServers002)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: [STEAM] steam_obj(11: ISteamMatchMakingServers) -> obj=0x20006910 vt=0x20006780 (slots=0)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMUSERSTATS_INTERFACE_VERSION012)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: [STEAM] steam_obj(3: ISteamUserStats) -> obj=0x20006AC0 vt=0x20006930 (slots=32)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMAPPS_INTERFACE_VERSION008)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: [STEAM] steam_obj(1: ISteamApps) -> obj=0x20006C70 vt=0x20006AE0 (slots=25)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamNetworking006)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: [STEAM] steam_obj(9: ISteamNetworking) -> obj=0x20006E20 vt=0x20006C90 (slots=22)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMREMOTESTORAGE_INTERFACE_VERSION016)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: [STEAM] steam_obj(4: ISteamRemoteStorage) -> obj=0x20006FD0 vt=0x20006E40 (slots=96)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMSCREENSHOTS_INTERFACE_VERSION003)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: [STEAM] steam_obj(14: ISteamScreenshots) -> obj=0x20007180 vt=0x20006FF0 (slots=8)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMHTTP_INTERFACE_VERSION003)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: [STEAM] steam_obj(15: ISteamHTTP) -> obj=0x20007330 vt=0x200071A0 (slots=15)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamController008)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: [STEAM] steam_obj(7: ISteamController) -> obj=0x200074E0 vt=0x20007350 (slots=41)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMUGC_INTERFACE_VERSION016)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: [STEAM] steam_obj(13: ISteamUGC) -> obj=0x20007690 vt=0x20007500 (slots=4)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMAPPLIST_INTERFACE_VERSION001)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: [STEAM] steam_obj(16: ISteamAppList) -> obj=0x20007840 vt=0x200076B0 (slots=0)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMMUSIC_INTERFACE_VERSION001)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: [STEAM] steam_obj(21: ISteamMusic) -> obj=0x200079F0 vt=0x20007860 (slots=0)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMMUSICREMOTE_INTERFACE_VERSION001)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: [STEAM] steam_obj(22: ISteamMusicRemote) -> obj=0x20007BA0 vt=0x20007A10 (slots=0)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMHTMLSURFACE_INTERFACE_VERSION_005)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: [STEAM] steam_obj(17: ISteamHTMLSurface) -> obj=0x20007D50 vt=0x20007BC0 (slots=0)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMINVENTORY_INTERFACE_V003)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: [STEAM] steam_obj(18: ISteamInventory) -> obj=0x20007F00 vt=0x20007D70 (slots=0)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMVIDEO_INTERFACE_V007)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: [STEAM] steam_obj(19: ISteamVideo) -> obj=0x200080B0 vt=0x20007F20 (slots=0)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMPARENTALSETTINGS_INTERFACE_VERSION001)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: [STEAM] steam_obj(20: ISteamParentalSettings) -> obj=0x20008260 vt=0x200080D0 (slots=0)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamInput006)
+11-27 22:09:37.086  2139  2207 I L4D2-Native: [STEAM] steam_obj(6: ISteamInput) -> obj=0x20008410 vt=0x20008280 (slots=41)
+11-27 22:09:37.121  2139  2207 I L4D2-Native: VirtualAlloc(00000000, 4259840, 103000) = 6a150000
+11-27 22:09:37.133  2139  2207 I L4D2-Native: RegisterWindowMessageA 'MSWHEEL_ROLLMSG' -> 0xC002
+11-27 22:09:37.133  2139  2207 I L4D2-Native: LoadLibraryExA C:\Left4Dead2\.\bin\XInput1_4.dll flags=0x8
+11-27 22:09:37.133  2139  2207 I L4D2-Native: SteamInternal_CreateInterface(SteamClient020)
+11-27 22:09:37.133  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamUser021)
+11-27 22:09:37.133  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamFriends017)
+11-27 22:09:37.133  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamUtils010)
+11-27 22:09:37.133  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchMaking009)
+11-27 22:09:37.133  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchGameSearch001)
+11-27 22:09:37.133  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchMakingServers002)
+11-27 22:09:37.133  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMUSERSTATS_INTERFACE_VERSION012)
+11-27 22:09:37.133  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMAPPS_INTERFACE_VERSION008)
+11-27 22:09:37.133  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamNetworking006)
+11-27 22:09:37.133  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMREMOTESTORAGE_INTERFACE_VERSION016)
+11-27 22:09:37.133  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMSCREENSHOTS_INTERFACE_VERSION003)
+11-27 22:09:37.133  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMHTTP_INTERFACE_VERSION003)
+11-27 22:09:37.133  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamController008)
+11-27 22:09:37.133  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMUGC_INTERFACE_VERSION016)
+11-27 22:09:37.133  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMAPPLIST_INTERFACE_VERSION001)
+11-27 22:09:37.133  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMMUSIC_INTERFACE_VERSION001)
+11-27 22:09:37.133  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMMUSICREMOTE_INTERFACE_VERSION001)
+11-27 22:09:37.133  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMHTMLSURFACE_INTERFACE_VERSION_005)
+11-27 22:09:37.133  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMINVENTORY_INTERFACE_V003)
+11-27 22:09:37.133  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMVIDEO_INTERFACE_V007)
+11-27 22:09:37.133  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMPARENTALSETTINGS_INTERFACE_VERSION001)
+11-27 22:09:37.133  2139  2207 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamInput006)
+11-27 22:09:37.133  2139  2207 I L4D2-Native: LoadLibraryExA C:\Left4Dead2\.\bin\USER32.dll flags=0x8
+11-27 22:09:37.165  2139  2207 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\stdshader_dbg.dll flags=0x8
+11-27 22:09:37.165  2139  2207 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\stdshader_dx9.dll flags=0x8
+11-27 22:09:37.166  2139  2207 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\stdshader_dx10.dll flags=0x8
+11-27 22:09:37.166  2139  2207 I L4D2-Native: VirtualAlloc(00000000, 6553600, 2000) = 6a5a0000
+11-27 22:09:37.166  2139  2207 I L4D2-Native: VirtualAlloc(00000000, 6553600, 2000) = 6abe0000
+11-27 22:09:37.166  2139  2207 I L4D2-Native: VirtualAlloc(00000000, 16777216, 2000) = 6b220000
+11-27 22:09:37.166  2139  2207 I L4D2-Native: VirtualAlloc(00000000, 16777216, 2000) = 6c220000
+11-27 22:09:37.166  2139  2207 I L4D2-Native: VirtualAlloc(00000000, 16777216, 2000) = 6d220000
+11-27 22:09:37.166  2139  2207 I L4D2-Native: VirtualAlloc(00000000, 16777216, 2000) = 6e220000
+11-27 22:09:37.169  2139  2207 I L4D2-Native: [WARN] unimplemented import AVIFIL32!AVIFileInit called from 0x00E82ED0 (returning 0)
+11-27 22:09:37.171  2139  2207 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\chromehtml.dll flags=0x8
+11-27 22:09:37.171  2139  2207 I L4D2-Native: [CONSOLE] Could not find factory interface in library chromehtml
+11-27 22:09:37.175  2139  2207 I L4D2-Native: VirtualAlloc(00000000, 4259840, 103000) = 6f220000
+11-27 22:09:37.211  2139  2207 I L4D2-Native: display aspect 0:0
+11-27 22:09:37.270  2139  2207 I L4D2-Native: LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\game_shader_dx6.dll flags=0x8
+11-27 22:09:37.270  2139  2207 I L4D2-Native: LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\game_shader_dx7.dll flags=0x8
+11-27 22:09:37.270  2139  2207 I L4D2-Native: LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\game_shader_dx8.dll flags=0x8
+11-27 22:09:37.270  2139  2207 I L4D2-Native: LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\game_shader_dx9.dll flags=0x8
+11-27 22:09:37.270  2139  2207 I L4D2-Native: LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\game_shader_dx10.dll flags=0x8
+11-27 22:09:37.359  2139  2207 I L4D2-Native: [CONSOLE] Querying for subscribed files
+11-27 22:09:37.362  2139  2207 I L4D2-Native: [STEAM] ISteamRemoteStorage stub called with arg 0x00000000 (RET64 1)
+11-27 22:09:37.365  2139  2207 I L4D2-Native: LoadLibraryExA C:\Left4Dead2\.\bin\unicode.dll flags=0x8
+11-27 22:09:37.387  2139  2207 I L4D2-Native: [NET] gethostbyname('L4D2-Android') -> local LAN IP 192.168.1.101
+11-27 22:09:37.387  2139  2207 I L4D2-Native: [NET] bind(sock=1, fd=186, port=27015) SUCCESS
+11-27 22:09:37.387  2139  2207 I L4D2-Native: RegisterClassW wndproc=01404a10
+11-27 22:09:37.387  2139  2207 I L4D2-Native: CreateWindowExW 2400x1080
+11-27 22:09:37.387  2139  2207 I L4D2-Native: user32: SetWindowLong(GWL_WNDPROC, 0x014058a0) -> prev 0x01404a10
+11-27 22:09:37.387  2139  2207 I L4D2-Native: user32: SetWindowLong(GWL_WNDPROC, 0x00e42840) -> prev 0x014058a0
+11-27 22:09:37.387  2139  2207 I L4D2-Native: user32: SetWindowLong(GWL_WNDPROC, 0x029071b0) -> prev 0x00e42840
+11-27 22:09:37.387  2139  2207 I L4D2-Native: BC texture emulation off
+11-27 22:09:37.387  2139  2207 I L4D2-Native: CreateDevice 1600x720 fmt=21 ds=1/75 windowed(guest)=1 flags=52 interval=1
+11-27 22:09:37.388  2139  2207 W libc    : Access denied finding property "vendor.mesa.ir3.shader.debug"
+11-27 22:09:37.388  2139  2207 W libc    : Access denied finding property "vendor.mesa.ir3.shader.override.path"
+11-27 22:09:37.389  2139  2207 W libc    : Access denied finding property "vendor.mesa.ir3.shader.bisect.dump.ids.path"
+11-27 22:09:37.389  2139  2207 W libc    : Access denied finding property "vendor.mesa.ir3.shader.bisect.lo"
+11-27 22:09:37.389  2139  2207 W libc    : Access denied finding property "vendor.mesa.ir3.shader.bisect.hi"
+11-27 22:09:37.389  2139  2207 W libc    : Access denied finding property "vendor.mesa.ir3.shader.bisect.disasm"
+11-27 22:09:37.391  2139  2207 W libc    : Access denied finding property "vendor.mesa.gcm"
+11-27 22:09:37.396  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.enable.pipeline.cache"
+11-27 22:09:37.396  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.autotune.algo"
+11-27 22:09:37.396  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.autotune.flags"
+11-27 22:09:37.396  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.debug.stale.regs.range"
+11-27 22:09:37.396  2139  2207 W libc    : Access denied finding property "vendor.mesa.tu.gpu.tracepoint"
+11-27 22:09:37.396  2139  2207 W libc    : Access denied finding property "vendor.mesa.gpu.traces"
+11-27 22:09:37.396  2139  2207 W libc    : Access denied finding property "vendor.mesa.gpu.tracefile"
+11-27 22:09:37.480  2139  2207 W libc    : Access denied finding property "vendor.mesa.vk.enable.pipeline.cache"
+11-27 22:09:37.585  2139  2207 I L4D2-Native: CreateDevice -> 00000000
+11-27 22:09:37.586  2139  2207 I L4D2-Native: RegisterClassA ignored wndproc=01d28390 (locked to 0x029071b0)
+11-27 22:09:37.586  2139  2207 I L4D2-Native: CreateWindowExA 'shaderdx8' 0x0
+11-27 22:09:37.586  2139  2276 W libc    : Access denied finding property "vendor.mesa.vk.max.timeout"
+11-27 22:09:37.588  2139  2207 I L4D2-Native: CreateTexture 1x1 levels 0 usage 200 fmt 15 pool 0 -> 00000000
+11-27 22:09:37.588  2139  2207 I L4D2-Native: CreateTexture 1600x720 levels 1 usage 1 fmt 15 pool 0 -> 00000000
+11-27 22:09:37.589  2139  2207 I L4D2-Native: CreateTexture 512x512 levels 1 usage 1 fmt 71 pool 0 -> 00000000
+11-27 22:09:37.591  2139  2207 I L4D2-Native: CreateTexture 1x1 levels 1 usage 0 fmt 16 pool 1 -> 00000000
+11-27 22:09:37.591  2139  2207 I L4D2-Native: CreateTexture 1x1 levels 1 usage 0 fmt 15 pool 1 -> 00000000
+11-27 22:09:37.594  2139  2207 I L4D2-Native: CreateCubeTexture 32x32 levels 1 usage 0 fmt 3f pool 1 -> 00000000
+11-27 22:09:37.604  2139  2207 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\vaudio_miles.dll flags=0x8
+11-27 22:09:37.604  2139  2207 I L4D2-Native: vaudio: CreateInterface('VAudio002')
+11-27 22:09:37.605  2139  2207 I L4D2-Native: user32: cursor visibility changed to 0 (in_game=0)
+11-27 22:09:37.606  2139  2207 I L4D2-Native: user32: SDL relative mouse = 0 (cursor_vis=0 radial=0 in_game=0)
+11-27 22:09:37.609  2139  2207 I L4D2-Native: [CONSOLE] BinkOpen( c:\left4dead2\left4dead2\media\valve.bik )
+11-27 22:09:37.613  2139  2207 I SDL/APP : Low latency audio enabled
+11-27 22:09:37.613  2139  2207 I AAudio  : AAudioStreamBuilder_openStream() called ----------------------------------------
+11-27 22:09:37.613  2139  2207 I AudioStreamBuilder: rate   =  48000, channels  = 2, channelMask = 0x80000003, format   = 0x5, sharing = SH, dir = OUTPUT
+11-27 22:09:37.613  2139  2207 I AudioStreamBuilder: devices = AUDIO_PORT_HANDLE_NONE, sessionId = -1, perfMode = 12, callback: ON with frames = 960
+11-27 22:09:37.613  2139  2207 I AudioStreamBuilder: usage  =      0, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+11-27 22:09:37.613  2139  2207 I AudioStreamBuilder: privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+11-27 22:09:37.613  2139  2207 D AudioStreamBuilder: build, global mmap policy is 0
+11-27 22:09:37.614  2139  2207 D AudioSystem: onNewService: media.audio_policy service obtained 0xb400007ae88818e0
+11-27 22:09:37.614  2139  2207 D AudioSystem: getService: IAudioPolicyService retrieved: 0xb400007ae88818e0  cached: 0xb400007ae88818e0
+11-27 22:09:37.614  2139  2207 D AudioStreamBuilder: build, system mmap policy is 2
+11-27 22:09:37.614  2139  2207 D AudioStreamBuilder: build, final mmap policy is 2
+11-27 22:09:37.614  2139  2207 D AudioStreamBuilder: build, system mmap exclusive policy is 2
+11-27 22:09:37.614  2139  2207 D AudioStreamBuilder: build, final mmap exclusive policy is 2
+11-27 22:09:37.614  2139  2207 D AudioSystem: onNewServiceWithAdapter: media.audio_flinger service obtained 0xb400007af88ebbb0
+11-27 22:09:37.614  2139  2207 D AudioSystem: getService: IAudioFlingerService retrieved: 0xb400007ae88814d0  IAudioFlinger cached: 0xb400007af88ebbb0
+11-27 22:09:37.615  2139  2207 D vesoftware.l4d2: PlayerBase::PlayerBase()
+11-27 22:09:37.615  2139  2207 D AudioStreamTrack: open(), request notificationFrames = 0, frameCount = 1920
+11-27 22:09:37.615  2139  2207 I AudioTrack: set(): streamType -1, sampleRate 48000, format 0x5, channelMask 0x3, frameCount 1920, flags 0x104, notificationFrames 0, sessionId 0, transferType 1, uid -1, pid -1
+11-27 22:09:37.615  2139  2207 D AudioSystem: getPkgNameFromPid found client name com.valvesoftware.l4d2(2139)
+11-27 22:09:37.615  2139  2207 D AudioTrack: get APPSharePck NULL
+11-27 22:09:37.615  2139  2207 D AudioSystem: getPkgNameFromPid found client name com.valvesoftware.l4d2(2139)
+11-27 22:09:37.615  2139  2207 D AudioSystem: add vgclist = null clientPkg = com.valvesoftware.l4d2 vgcroname = ro.vivo.cust.incallmusic.whitelist.pkgs
+11-27 22:09:37.615  2139  2207 D AudioSystem: vgclist unavailable
+11-27 22:09:37.615  2139  2207 W AudioSystem: setParameters: PlaybackCaptureProtectSupport=com.valvesoftware.l4d2
+11-27 22:09:37.615  2139  2207 D AudioTrack: get APPSharePck NULL
+11-27 22:09:37.617  2139  2207 D AudioSystem: getPkgNameFromPid found client name com.valvesoftware.l4d2(2139)
+11-27 22:09:37.617  2139  2207 D AudioSystem: getPkgNameFromPid found client name com.valvesoftware.l4d2(2139)
+11-27 22:09:37.617  2139  2207 D AudioStreamTrack: open() flags changed from 0x00000104 to 0x00000000
+11-27 22:09:37.617  2139  2207 D AudioStreamTrack: open() perfMode changed from 12 to 10
+11-27 22:09:37.617  2139  2207 D AAudioStream: setState(s#1) from 0 to 2
+11-27 22:09:37.618  2139  2207 I AAudio  : AAudioStreamBuilder_openStream() got Legacy, devIds = [3], perf = NO, burst = 960
+11-27 22:09:37.618  2139  2207 I AAudio  : AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#1 ----------------
+11-27 22:09:37.618  2139  2207 D AAudio  : AAudioStream_requestStart(s#1) called --------------
+11-27 22:09:37.618  2139  2207 D AAudioStream: setState(s#1) from 2 to 3
+11-27 22:09:37.618  2139  2207 D AudioSystem: getPkgNameFromPid found client name com.valvesoftware.l4d2(2139)
+11-27 22:09:37.618  2139  2207 I AudioTrack: start(calling package is:com.valvesoftware.l4d2, portId:933, sessionId:1201801): prior state:STATE_STOPPED
+11-27 22:09:37.618  2139  2207 D AudioSystem: getPkgNameFromPid found client name com.valvesoftware.l4d2(2139)
+11-27 22:09:37.624  2139  2207 D AudioStreamTrack: requestStart_l  deviceIds 3
+11-27 22:09:37.624  2139  2207 D AAudio  : AAudioStream_requestStart(s#1) returned 0 ---------
+11-27 22:09:37.624  2139  2207 I L4D2-Native: Bink open: /sdcard/Left4Dead2/left4dead2/media/valve.bik 1280x720 303 frames 181800/7807 fps audio_tracks=1
+11-27 22:09:37.624  2139  2172 D AudioStreamLegacy: onAudioDeviceUpdate() devices 3 => 3
+11-27 22:09:37.624  2139  2172 D AudioStreamLegacy: onAudioDeviceUpdate, ignore device update as it is the same as the old one
+11-27 22:09:37.630  2139  2207 I L4D2-Native: CreateTexture 1280x720 levels 1 usage 0 fmt 32 pool 1 -> 00000000
+11-27 22:09:37.666  2139  2207 I L4D2-Native: input: XInputGetState(0) first call
+11-27 22:09:37.666  2139  2207 I L4D2-Native: input: SDL_GetJoysticks=0
+11-27 22:09:37.666  2139  2207 I L4D2-Native: input: XInputGetState(1) first call
+11-27 22:09:37.666  2139  2207 I L4D2-Native: input: XInputGetState(2) first call
+11-27 22:09:37.666  2139  2207 I L4D2-Native: input: XInputGetState(3) first call
+11-27 22:09:37.666  2139  2207 I L4D2-Native: input: posted WM_ACTIVATEAPP/WM_ACTIVATE/WM_SETFOCUS
+11-27 22:09:37.669  2139  2207 I L4D2-Native: Bink frame: 1/303 audio_nonzero=45821
+11-27 22:09:37.672  2139  2207 W qdgralloc: GetSize: Pixel format: 0x3b is not supported by gralloc
+11-27 22:09:37.672  2139  2207 W qdgralloc: gralloc failed to allocate buffer for size 0 format 59 AWxAH 1x1 usage 2816
+11-27 22:09:37.672  2139  2207 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 7
+11-27 22:09:37.672  2139  2207 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 2
+11-27 22:09:37.672  2139  2207 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -2), handle=0x0
+11-27 22:09:37.673  2139  2207 W qdgralloc: GetSize: Pixel format: 0x3b is not supported by gralloc
+11-27 22:09:37.673  2139  2207 W qdgralloc: gralloc failed to allocate buffer for size 0 format 59 AWxAH 1x1 usage 2816
+11-27 22:09:37.673  2139  2207 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 7
+11-27 22:09:37.673  2139  2207 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 2
+11-27 22:09:37.673  2139  2207 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -2), handle=0x0
+11-27 22:09:37.676  2139  2207 I L4D2-Native: [SCHED] foreground=1
+11-27 22:09:37.690  2139  2284 D AAudioStream: setState(s#1) from 3 to 4
+11-27 22:09:37.770  2139  2139 W binder:2139_3: type=1400 audit(0.0:27335883): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:37.770  2139  2139 W binder:2139_3: type=1400 audit(0.0:27335884): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:37.802  2139  2139 W binder:2139_3: type=1400 audit(0.0:27335886): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:38.232  2139  2207 I L4D2-Native: input: XInputGetState(0) 15 calls in 2020 ms
+11-27 22:09:38.798  2139  2139 W binder:2139_3: type=1400 audit(0.0:27335956): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:38.798  2139  2139 W binder:2139_3: type=1400 audit(0.0:27335957): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:38.830  2139  2139 W binder:2139_3: type=1400 audit(0.0:27335959): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:39.830  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336053): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:39.830  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336054): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:40.250  2139  2207 I L4D2-Native: input: XInputGetState(0) 47 calls in 2018 ms
+11-27 22:09:40.854  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336129): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:40.854  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336130): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:40.906  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336132): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:41.528  2139  2307 D ProfileInstaller: Installing profile for com.valvesoftware.l4d2
+11-27 22:09:41.882  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336202): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:41.882  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336203): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:41.934  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336205): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:42.268  2139  2207 I L4D2-Native: input: XInputGetState(0) 47 calls in 2018 ms
+11-27 22:09:42.698  2139  2207 I L4D2-Native: [PERF] turnip 1600x720 23.3 fps p50=42.95 p95=43.82 p99=44.11 ms present=1.45 failures=0
+11-27 22:09:42.910  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336275): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:42.910  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336276): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:42.962  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336278): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:43.958  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336348): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:43.958  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336349): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:43.990  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336351): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:44.286  2139  2207 I L4D2-Native: input: XInputGetState(0) 47 calls in 2018 ms
+11-27 22:09:44.986  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336421): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:44.986  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336422): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:45.018  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336424): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:46.014  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336494): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:46.014  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336495): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:46.046  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336497): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:46.306  2139  2207 I L4D2-Native: input: XInputGetState(0) 47 calls in 2020 ms
+11-27 22:09:47.042  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336567): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:47.042  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336568): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:47.094  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336570): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:47.722  2139  2207 I L4D2-Native: [PERF] turnip 1600x720 23.3 fps p50=42.96 p95=43.84 p99=44.15 ms present=1.62 failures=0
+11-27 22:09:47.894  2139  2207 I L4D2-Native: Bink work: frames=240 decode_mean=1.449 decode_max=4.503 copy_mean=0.279 ms over_budget=0
+11-27 22:09:47.894  2139  2207 I L4D2-Native: Bink frame: 240/303 audio_nonzero=787690
+11-27 22:09:48.070  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336640): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:48.070  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336641): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:48.122  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336643): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:48.324  2139  2207 I L4D2-Native: input: XInputGetState(0) 47 calls in 2018 ms
+11-27 22:09:49.098  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336713): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:49.098  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336714): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:49.150  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336716): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:50.130  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336786): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:50.130  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336787): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:50.178  2139  2139 W binder:2139_3: type=1400 audit(0.0:27336789): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:50.341  2139  2207 I L4D2-Native: input: XInputGetState(0) 47 calls in 2018 ms
+11-27 22:09:50.514  2139  2207 I L4D2-Native: frame 300
+11-27 22:09:50.663  2139  2207 I L4D2-Native: Bink work: frames=63 decode_mean=1.473 decode_max=4.735 copy_mean=0.336 ms over_budget=0
+11-27 22:09:50.663  2139  2207 I L4D2-Native: Bink close: frame=303/303 decoded=303 audio_nonzero=787690
+11-27 22:09:50.720  2139  2207 D AAudio  : AAudioStream_requestStop(s#1) called
+11-27 22:09:50.720  2139  2207 D AAudioStream: setState(s#1) from 4 to 9
+11-27 22:09:50.721  2139  2207 D AudioSystem: getPkgNameFromPid found client name com.valvesoftware.l4d2(2139)
+11-27 22:09:50.721  2139  2207 I AudioTrack: stop(calling package is:com.valvesoftware.l4d2, portId:933, sessionId:1201801): prior state:STATE_ACTIVE
+11-27 22:09:50.721  2139  2207 D AudioSystem: getPkgNameFromPid found client name com.valvesoftware.l4d2(2139)
+11-27 22:09:50.722  2139  2207 D AudioTrack: stop(933): called with 628806 frames delivered
+11-27 22:09:50.729  2139  2207 D AAudio  : AAudioStream_close(s#1) called ---------------
+11-27 22:09:50.729  2139  2207 D AAudioStream: setState(s#1) from 9 to 11
+11-27 22:09:50.729  2139  2207 D AudioSystem: getPkgNameFromPid found client name com.valvesoftware.l4d2(2139)
+11-27 22:09:50.729  2139  2207 I AudioTrack: stop(calling package is:com.valvesoftware.l4d2, portId:933, sessionId:1201801): prior state:STATE_STOPPED
+11-27 22:09:50.729  2139  2207 D AudioTrack: requestExitAndWait start
+11-27 22:09:50.729  2139  2207 D AudioTrack: requestExitAndWait end
+11-27 22:09:50.729  2139  2207 D AudioSystem: getPkgNameFromPid found client name com.valvesoftware.l4d2(2139)
+11-27 22:09:50.729  2139  2207 I AudioTrack: stop(calling package is:com.valvesoftware.l4d2, portId:933, sessionId:1201801): prior state:STATE_STOPPED
+11-27 22:09:50.733  2139  2207 D AAudioStream: setState(s#1) from 11 to 12
+11-27 22:09:50.733  2139  2207 D AAudioStream: ~AudioStream(s#1) mPlayerBase strongCount = 2
+11-27 22:09:50.733  2139  2207 D AAudio  : AAudioStream_close(s#1) returned 0 ---------
+11-27 22:09:50.739  2139  2207 I L4D2-Native: [CONSOLE] BinkOpen( c:\left4dead2\left4dead2\media\l4d2_intro.bik )
+11-27 22:09:50.744  2139  2207 I SDL/APP : Low latency audio enabled
+11-27 22:09:50.744  2139  2207 I AAudio  : AAudioStreamBuilder_openStream() called ----------------------------------------
+11-27 22:09:50.744  2139  2207 I AudioStreamBuilder: rate   =  48000, channels  = 2, channelMask = 0x80000003, format   = 0x5, sharing = SH, dir = OUTPUT
+11-27 22:09:50.744  2139  2207 I AudioStreamBuilder: devices = AUDIO_PORT_HANDLE_NONE, sessionId = -1, perfMode = 12, callback: ON with frames = 960
+11-27 22:09:50.744  2139  2207 I AudioStreamBuilder: usage  =      0, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+11-27 22:09:50.744  2139  2207 I AudioStreamBuilder: privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+11-27 22:09:50.744  2139  2207 D AudioStreamBuilder: build, global mmap policy is 0
+11-27 22:09:50.744  2139  2207 D AudioStreamBuilder: build, system mmap policy is 2
+11-27 22:09:50.744  2139  2207 D AudioStreamBuilder: build, final mmap policy is 2
+11-27 22:09:50.744  2139  2207 D AudioStreamBuilder: build, system mmap exclusive policy is 2
+11-27 22:09:50.745  2139  2207 D AudioStreamBuilder: build, final mmap exclusive policy is 2
+11-27 22:09:50.745  2139  2207 D vesoftware.l4d2: PlayerBase::PlayerBase()
+11-27 22:09:50.745  2139  2207 D AudioStreamTrack: open(), request notificationFrames = 0, frameCount = 1920
+11-27 22:09:50.745  2139  2207 I AudioTrack: set(): streamType -1, sampleRate 48000, format 0x5, channelMask 0x3, frameCount 1920, flags 0x104, notificationFrames 0, sessionId 0, transferType 1, uid -1, pid -1
+11-27 22:09:50.745  2139  2207 D AudioSystem: getPkgNameFromPid found client name com.valvesoftware.l4d2(2139)
+11-27 22:09:50.745  2139  2207 D AudioTrack: get APPSharePck NULL
+11-27 22:09:50.745  2139  2207 D AudioSystem: getPkgNameFromPid found client name com.valvesoftware.l4d2(2139)
+11-27 22:09:50.745  2139  2207 D AudioSystem: add vgclist = null clientPkg = com.valvesoftware.l4d2 vgcroname = ro.vivo.cust.incallmusic.whitelist.pkgs
+11-27 22:09:50.745  2139  2207 D AudioSystem: vgclist unavailable
+11-27 22:09:50.746  2139  2207 W AudioSystem: setParameters: PlaybackCaptureProtectSupport=com.valvesoftware.l4d2
+11-27 22:09:50.746  2139  2207 D AudioTrack: get APPSharePck NULL
+11-27 22:09:50.751  2139  2164 I vesoftware.l4d2: vart_key_suspend, key_thread_suspend_list = 2
+11-27 22:09:50.751  2139  2164 I vesoftware.l4d2: vart_key_suspend, key_thread_suspend_list = 2
+11-27 22:09:50.751  2139  2164 I vesoftware.l4d2: vart_key_suspend, wait other thread over
+11-27 22:09:50.751  2139  2164 I vesoftware.l4d2: key_suspend: WaitForThreadCritical
+11-27 22:09:50.751  2139  2164 I vesoftware.l4d2: vart_key_suspend, key_thread_suspend_list = 2, pending_key_threads = 2
+11-27 22:09:50.751  2139  2164 I vesoftware.l4d2: vart_key_suspend, wait key_thread over, key_thread_num= 2
+11-27 22:09:50.751  2139  2207 D AudioSystem: getPkgNameFromPid found client name com.valvesoftware.l4d2(2139)
+11-27 22:09:50.751  2139  2207 D AudioSystem: getPkgNameFromPid found client name com.valvesoftware.l4d2(2139)
+11-27 22:09:50.751  2139  2207 D AudioStreamTrack: open() flags changed from 0x00000104 to 0x00000000
+11-27 22:09:50.751  2139  2207 D AudioStreamTrack: open() perfMode changed from 12 to 10
+11-27 22:09:50.751  2139  2207 D AAudioStream: setState(s#2) from 0 to 2
+11-27 22:09:50.752  2139  2207 I AAudio  : AAudioStreamBuilder_openStream() got Legacy, devIds = [3], perf = NO, burst = 960
+11-27 22:09:50.752  2139  2207 I AAudio  : AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#2 ----------------
+11-27 22:09:50.752  2139  2207 D AAudio  : AAudioStream_requestStart(s#2) called --------------
+11-27 22:09:50.752  2139  2207 D AAudioStream: setState(s#2) from 2 to 3
+11-27 22:09:50.752  2139  2207 D AudioSystem: getPkgNameFromPid found client name com.valvesoftware.l4d2(2139)
+11-27 22:09:50.752  2139  2207 I AudioTrack: start(calling package is:com.valvesoftware.l4d2, portId:934, sessionId:1201809): prior state:STATE_STOPPED
+11-27 22:09:50.752  2139  2207 D AudioSystem: getPkgNameFromPid found client name com.valvesoftware.l4d2(2139)
+11-27 22:09:50.759  2139  2207 D AudioStreamTrack: requestStart_l  deviceIds 3
+11-27 22:09:50.759  2139  2207 D AAudio  : AAudioStream_requestStart(s#2) returned 0 ---------
+11-27 22:09:50.759  2139  2207 I L4D2-Native: Bink open: /sdcard/Left4Dead2/left4dead2/media/l4d2_intro.bik 1280x720 4175 frames 1199/50 fps audio_tracks=4
+11-27 22:09:50.759  2139  2164 I vesoftware.l4d2: vart_key_suspend, key_thread_suspend_list = 2
+11-27 22:09:50.759  2139  2164 I vesoftware.l4d2: vart_key_suspend, key_thread_suspend_list = 2
+11-27 22:09:50.759  2139  2164 I vesoftware.l4d2: vart_key_suspend, wait other thread over
+11-27 22:09:50.759  2139  2164 I vesoftware.l4d2: key_suspend: WaitForThreadCritical
+11-27 22:09:50.759  2139  2164 I vesoftware.l4d2: vart_key_suspend, key_thread_suspend_list = 2, pending_key_threads = 2
+11-27 22:09:50.759  2139  2164 I vesoftware.l4d2: vart_key_suspend, wait key_thread over, key_thread_num= 2
+11-27 22:09:50.768  2139  2164 I vesoftware.l4d2: vart_dgc, 8192KB,32MB,0.5
+11-27 22:09:50.768  2139  2164 I vesoftware.l4d2: Background concurrent copying GC freed 11MB AllocSpace bytes, 11(216KB) LOS objects, 90% free, 2708KB(1660KB_92KB)/26MB, 2Fd, itvl 14.854s, cpu 21.644ms, paused 107us,60us total 21.806ms
+11-27 22:09:50.768  2139  2164 I vesoftware.l4d2: vart_bigdata, last_report_time=1795788590768
+11-27 22:09:50.769  2139  2345 D AAudioStream: setState(s#2) from 3 to 4
+11-27 22:09:50.770  2139  2172 D AudioStreamLegacy: onAudioDeviceUpdate() devices 3 => 3
+11-27 22:09:50.770  2139  2172 D AudioStreamLegacy: onAudioDeviceUpdate, ignore device update as it is the same as the old one
+11-27 22:09:50.777  2139  2207 I L4D2-Native: Bink frame: 1/4175 audio_nonzero=47992
+11-27 22:09:51.158  2139  2139 W binder:2139_4: type=1400 audit(0.0:27336852): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:51.158  2139  2139 W binder:2139_4: type=1400 audit(0.0:27336853): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:51.206  2139  2139 W binder:2139_4: type=1400 audit(0.0:27336855): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:52.170  2139  2139 W binder:2139_4: type=1400 audit(0.0:27336925): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:52.170  2139  2139 W binder:2139_4: type=1400 audit(0.0:27336926): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:52.202  2139  2139 W binder:2139_4: type=1400 audit(0.0:27336928): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:52.364  2139  2207 I L4D2-Native: input: XInputGetState(0) 46 calls in 2022 ms
+11-27 22:09:52.739  2139  2207 I L4D2-Native: [PERF] turnip 1600x720 22.9 fps p50=42.62 p95=43.83 p99=43.96 ms present=1.95 failures=0
+11-27 22:09:53.198  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337001): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:53.198  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337002): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:53.250  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337004): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:54.210  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337074): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:54.210  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337075): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:54.242  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337077): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:54.365  2139  2207 I L4D2-Native: input: XInputGetState(0) 48 calls in 2002 ms
+11-27 22:09:55.254  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337150): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:55.254  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337151): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:55.286  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337153): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:56.286  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337230): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:56.286  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337231): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:56.334  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337233): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:56.367  2139  2207 I L4D2-Native: input: XInputGetState(0) 48 calls in 2001 ms
+11-27 22:09:57.294  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337303): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:57.294  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337304): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:57.326  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337306): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:57.743  2139  2207 I L4D2-Native: [PERF] turnip 1600x720 24.0 fps p50=41.65 p95=42.72 p99=43.18 ms present=1.53 failures=0
+11-27 22:09:58.342  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337379): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:58.342  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337380): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:58.369  2139  2207 I L4D2-Native: input: XInputGetState(0) 48 calls in 2002 ms
+11-27 22:09:58.374  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337382): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:59.370  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337455): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:59.370  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337456): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:09:59.418  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337458): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:10:00.371  2139  2207 I L4D2-Native: input: XInputGetState(0) 48 calls in 2002 ms
+11-27 22:10:00.382  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337532): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:10:00.382  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337533): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:10:00.414  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337535): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:10:00.705  2139  2207 I L4D2-Native: Bink work: frames=240 decode_mean=3.288 decode_max=9.245 copy_mean=0.369 ms over_budget=0
+11-27 22:10:00.705  2139  2207 I L4D2-Native: Bink frame: 240/4175 audio_nonzero=1003217
+11-27 22:10:01.426  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337608): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:10:01.426  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337609): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:10:01.458  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337611): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:10:02.372  2139  2207 I L4D2-Native: input: XInputGetState(0) 48 calls in 2001 ms
+11-27 22:10:02.454  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337684): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:10:02.454  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337685): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:10:02.506  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337687): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:10:02.747  2139  2207 I L4D2-Native: [PERF] turnip 1600x720 24.0 fps p50=41.66 p95=42.61 p99=43.01 ms present=1.53 failures=0
+11-27 22:10:03.165  2139  2207 I L4D2-Native: frame 600
+11-27 22:10:03.466  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337757): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:10:03.466  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337758): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:10:03.498  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337760): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:10:04.374  2139  2207 I L4D2-Native: input: XInputGetState(0) 48 calls in 2002 ms
+11-27 22:10:04.510  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337833): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:10:04.510  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337834): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:10:04.542  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337836): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:10:05.558  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337909): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:10:05.558  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337910): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:10:05.590  2139  2139 W binder:2139_4: type=1400 audit(0.0:27337912): avc:  denied  { ioctl } for  path="/proc/fas/render" dev="proc" ino=4026532165 ioctlcmd=0x6609 scontext=u:r:untrusted_app_34:s0:c244,c257,c512,c768 tcontext=u:object_r:proc_fas:s0 tclass=file permissive=0 app=com.valvesoftware.l4d2
+11-27 22:10:06.375  2139  2207 I L4D2-Native: input: XInputGetState(0) 48 calls in 2001 ms

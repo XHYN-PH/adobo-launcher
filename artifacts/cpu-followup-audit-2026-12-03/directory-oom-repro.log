@@ -1,0 +1,30 @@
+test_root=/tmp/adobo-path-E8yAqS
+AUDIT: injected directory-cache ENOMEM
+artifacts/cpu-followup-audit-2026-12-03/directory-oom-repro.c:137:20: runtime error: null pointer passed as argument 1, which is declared to never be null
+/usr/include/string.h:48:28: note: nonnull attribute specified here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior artifacts/cpu-followup-audit-2026-12-03/directory-oom-repro.c:137:20 
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==558393==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x7efc8b3afd5e bp 0x7ffef4a6e1f0 sp 0x7ffef4a6d9a8 T0)
+==558393==The signal is caused by a WRITE memory access.
+==558393==HINT: address points to the zero page.
+    #0 0x7efc8b3afd5e  (/usr/lib/libc.so.6+0x1afd5e) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #1 0x55f87b7c82e2 in __asan_memcpy (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cpu-followup-audit-2026-12-03/directory-oom-repro+0x1132e2) (BuildId: 2ab54034a78de17bf53da897b8a4f173ac50a20a)
+    #2 0x55f87b81477f in dir_lookup_ci_st /home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cpu-followup-audit-2026-12-03/directory-oom-repro.c:137:13
+    #3 0x55f87b813f1d in dir_lookup_ci /home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cpu-followup-audit-2026-12-03/directory-oom-repro.c:160:12
+    #4 0x55f87b813f1d in resolve_ci_with_parent /home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cpu-followup-audit-2026-12-03/directory-oom-repro.c:202:18
+    #5 0x55f87b81269b in resolve_asset_ci /home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cpu-followup-audit-2026-12-03/directory-oom-repro.c:235:16
+    #6 0x55f87b811b26 in rt_host_path /home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cpu-followup-audit-2026-12-03/directory-oom-repro.c:296:18
+    #7 0x55f87b812be6 in main /home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cpu-followup-audit-2026-12-03/directory-oom-repro.c:334:9
+    #8 0x7efc8b227ccd  (/usr/lib/libc.so.6+0x27ccd) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #9 0x7efc8b227e0a in __libc_start_main (/usr/lib/libc.so.6+0x27e0a) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8)
+    #10 0x55f87b6e5244 in _start (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cpu-followup-audit-2026-12-03/directory-oom-repro+0x30244) (BuildId: 2ab54034a78de17bf53da897b8a4f173ac50a20a)
+
+==558393==Register values:
+rax = 0x0000000000000000  rbx = 0x0000000000000000  rcx = 0x000000007fff802e  rdx = 0xfffffffffffffffe  
+rdi = 0x0000000000000000  rsi = 0x000000000000002e  rbp = 0x00007ffef4a6e1f0  rsp = 0x00007ffef4a6d9a8  
+ r8 = 0x0000000000000000   r9 = 0x0000000000000000  r10 = 0x0000000000000001  r11 = 0x000000007fff8000  
+r12 = 0x000000007fff8000  r13 = 0xffffffffffffffc1  r14 = 0x0000000000000002  r15 = 0x00007dcc8a3e0430  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV (/usr/lib/libc.so.6+0x1afd5e) (BuildId: 78e50f499365f967d6249585154c0ade819bfba8) 
+==558393==ABORTING

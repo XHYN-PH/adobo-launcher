@@ -1,0 +1,90 @@
+{
+  "device": "PD2425 / V2425A, SM8650 / Adreno 750",
+  "backend": "Qualcomm system Vulkan 0.762.49, DXVK-GPLALL 2.6.9-1",
+  "resolution": [
+    1600,
+    720
+  ],
+  "addons_enabled": 0,
+  "map": "c1m1_hotel",
+  "scene_setup": "artifacts/cpu-optimization-2026-11-26/apply_comparison_scene.py",
+  "measurement": "Last five complete warmed 5-second frame windows per build, without simpleperf recording",
+  "limitations": [
+    "One scene, not campaign-wide performance",
+    "Camera, weapon, and named survivor positions controlled; idle poses and outline state can vary",
+    "CPU sample shares are not GPU execution time"
+  ],
+  "candidate_build": {
+    "apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/bridge-optimization-2026-11-26/Left4Dead2-v81-bridge-arm64.apk",
+    "sha256": "177b27b572f1616af46de0c1a893ff4b119cf0a4be2e5c9c488aef97c98e75d5",
+    "cpu_profile_manifest": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cpu-optimization-2026-11-26/training/manifest.json",
+    "cpu_profile_manifest_sha256": "a0496c26334549397ca3fbb8e058d92d698d87a5e7c5159ee94c842bd74a64e6"
+  },
+  "source_hashes": {
+    "runtime/bridge_object_slots.h": "d3ec2ededd33316aa81e8a6ff50165983ae3049a4fefaad0abd1d2081947905b",
+    "runtime/d3d9_bridge.cpp": "57e68ed58f9a85d2d469f56743db2d820130d68b2fb0695fc7990f9922332346",
+    "runtime/d3d9_bridge.h": "41bc762915e93d70b9954fc9d4c072402efb98c2f5960a92b6038d775c1414da",
+    "runtime/d3d9_vertex.cpp": "2db49229c85a9c2e50bce5c48199b7b19cb5204086d4d579d0b029bfc38a21aa",
+    "tools/tests/bridge_object_slots_test.cpp": "9d81b43609760ba5f86eb064ccee8fd62205e54adc12c8cc13203129e56b0007",
+    "tools/tests/bridge_buffer_test.cpp": "9818f12e4802dcddc699c1cc42da5a14a87ca99025c6cf9b54d523fbbb17ed12",
+    "tools/tests/bridge_buffer_test.py": "58cceb7b6d8a2bb665b0ee3adeafc671a383187899af01dc47a0ef761665ec75"
+  },
+  "roadmap_item": 3,
+  "rejected_experiment": "v80 retained lock lists; slower than v79; removed in v81",
+  "native_identity": {
+    "v79": "e9c761d93a14dfe9914a41db01936f6dd7ebb6fb",
+    "v81": "e9c761d93a14dfe9914a41db01936f6dd7ebb6fb",
+    "identical_native_build": true
+  },
+  "final_device_state": {
+    "installed_apk_sha256": "177b27b572f1616af46de0c1a893ff4b119cf0a4be2e5c9c488aef97c98e75d5",
+    "normal_cmdline_restored": true,
+    "enabled_addons": 0,
+    "addon_entries": 73,
+    "original_addon_backup": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/bridge-optimization-2026-11-26/addonlist-before.txt",
+    "game_stopped_after_testing": true
+  },
+  "smoke_checks": {
+    "reset-low": {
+      "time": "2026-11-25T17:14:48.590009+00:00",
+      "serial": "10CF9U16AP005KP",
+      "initial_pid": "21396",
+      "final_pid": "21396",
+      "sample_seconds": 10,
+      "same_process_alive": true,
+      "fatal_detected": false,
+      "renderer_error_detected": false
+    },
+    "resume": {
+      "time": "2026-11-25T17:16:55.331143+00:00",
+      "serial": "10CF9U16AP005KP",
+      "initial_pid": "21396",
+      "final_pid": "21396",
+      "sample_seconds": 15,
+      "same_process_alive": true,
+      "fatal_detected": false,
+      "renderer_error_detected": false
+    },
+    "active-ai": {
+      "time": "2026-11-25T17:17:33.492049+00:00",
+      "serial": "10CF9U16AP005KP",
+      "initial_pid": "21396",
+      "final_pid": "21396",
+      "sample_seconds": 30,
+      "same_process_alive": true,
+      "fatal_detected": false,
+      "renderer_error_detected": false
+    }
+  },
+  "reset_log_verified_modes": [
+    [
+      1280,
+      576
+    ],
+    [
+      1600,
+      720
+    ]
+  ],
+  "reset_telemetry_note": "CSV dimension label does not update after in-process resets; verified DXVK log parameters instead"
+}

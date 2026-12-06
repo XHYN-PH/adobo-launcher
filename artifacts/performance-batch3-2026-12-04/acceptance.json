@@ -1,0 +1,44 @@
+{
+  "package": "com.xhyn.adobo.launcher",
+  "version_code": 155,
+  "version_name": "0.155.0-performance-batch3",
+  "apk_sha256": "9d6b3fa1d5ec464ee2256597bd74bf5ead99884a8a0150e78fdbaa2a5ed44092",
+  "batch": "11-15 first pass complete; pause before16-20",
+  "baseline_source_files": 290,
+  "changed_baseline_files": [
+    "PROJECT_HANDOFF.md",
+    "android/app/build.gradle",
+    "android/app/src/main/java/com/xhyn/adobo/launcher/CampaignAssetExtractor.kt",
+    "android/app/src/main/java/com/xhyn/adobo/launcher/DebugSessionLogger.kt",
+    "android/app/src/main/java/com/xhyn/adobo/launcher/DriverManager.kt",
+    "android/app/src/main/java/com/xhyn/adobo/launcher/InGameOverlayMenu.kt",
+    "android/app/src/main/java/com/xhyn/adobo/launcher/L4D2Activity.kt",
+    "android/app/src/main/java/com/xhyn/adobo/launcher/LauncherActivity.kt",
+    "android/app/src/main/java/com/xhyn/adobo/launcher/LauncherRepository.kt",
+    "docs/BUILD_GUIDE.md",
+    "docs/STABILITY_STATUS.md"
+  ],
+  "new_source_and_tests": [
+    "android/app/src/main/java/com/xhyn/adobo/launcher/BatchedDebugLog.kt",
+    "android/app/src/main/java/com/xhyn/adobo/launcher/GyroSampleStats.kt",
+    "tools/tests/launcher_batch3_test.py",
+    "tools/tests/launcher_batch3_test.kt"
+  ],
+  "other_baseline_files_unchanged": 279,
+  "stock_and_turnip_essential_checks": true,
+  "normal_launcher_debug_off_return": true,
+  "kotlin_contracts": true,
+  "batching_default_retained": 3,
+  "gyro_default_retained": "FASTEST",
+  "restoration_checks_passed": 23,
+  "addons_off": 72,
+  "game_stopped": true,
+  "limits": [
+    "one Adreno750",
+    "no physical Mali/older Adreno",
+    "no sustained combat/full-game acceptance",
+    "CPU setup/resource stalls remain",
+    "trace drops limit attribution",
+    "no proven FPS uplift"
+  ]
+}

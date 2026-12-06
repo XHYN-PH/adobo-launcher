@@ -1,0 +1,237 @@
+    27c Android
+    288 r27c
+    2c8 12479018
+    c91 __cxa_finalize
+    ca0 __cxa_atexit
+    cad __register_atfork
+    cbf adrenotools_get_bcn_type
+    cd8 adrenotools_patch_bcn
+    cee _ZNKSt6__ndk18ios_base6getlocEv
+    d0e _ZNSt6__ndk15ctypeIcE2idE
+    d28 _ZNKSt6__ndk16locale9use_facetERNS0_2idE
+    d51 _ZNSt6__ndk16localeD1Ev
+    d69 _ZNKSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEcm
+    db5 _Znwm
+    dbb memmove
+    dc3 strtoull
+    dcc _ZdlPv
+    dd3 _ZTTNSt6__ndk114basic_ifstreamIcNS_11char_traitsIcEEEE
+    e0a _ZNSt6__ndk113basic_filebufIcNS_11char_traitsIcEEED1Ev
+    e41 _ZNSt6__ndk113basic_istreamIcNS_11char_traitsIcEEED2Ev
+    e78 _ZNSt6__ndk19basic_iosIcNS_11char_traitsIcEEED2Ev
+    eaa getpagesize
+    eb6 mmap
+    ebb mprotect
+    ec4 memcpy
+    ecb __stack_chk_fail
+    edc _ZNSt6__ndk114basic_ifstreamIcNS_11char_traitsIcEEED1Ev
+    f14 _ZTVNSt6__ndk114basic_ifstreamIcNS_11char_traitsIcEEEE
+    f4b _ZNSt6__ndk18ios_base4initEPv
+    f69 _ZNSt6__ndk113basic_filebufIcNS_11char_traitsIcEEEC1Ev
+    fa0 _ZNSt6__ndk113basic_filebufIcNS_11char_traitsIcEEE4openEPKcj
+    fdd _ZNSt6__ndk18ios_base5clearEj
+    ffb __cxa_begin_catch
+   100d _ZSt9terminatev
+   101d _ZNSt6__ndk113basic_istreamIcNS_11char_traitsIcEEE6sentryC1ERS3_b
+   105f _ZNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc
+   10ae __cxa_end_catch
+   10be __cxa_rethrow
+   10cc __cxa_allocate_exception
+   10e5 _ZTISt12out_of_range
+   10fa _ZNSt12out_of_rangeD1Ev
+   1112 __cxa_throw
+   111e __cxa_free_exception
+   1133 _ZNSt11logic_errorC2EPKc
+   114c _ZTVSt12out_of_range
+   1161 _ZTISt12length_error
+   1176 _ZNSt12length_errorD1Ev
+   118e _ZTVSt12length_error
+   11a3 __gxx_personality_v0
+   11b8 adrenotools_open_libvulkan
+   11d3 android_get_device_api_level
+   11f0 strlen
+   11f7 _ZNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc
+   1245 stat
+   124a dlsym
+   1250 _ZN14HookImplParamsC2EiPKcS1_S1_S1_S1_P23adrenotools_gpu_mapping
+   1291 adrenotools_import_user_mem
+   12ad __open_2
+   12b6 ioctl
+   12bc close
+   12c2 adrenotools_mem_gpu_allocate
+   12df adrenotools_mem_cpu_map
+   12f7 adrenotools_validate_gpu_mapping
+   1318 adrenotools_set_turbo
+   132e dlopen
+   1335 __cxa_guard_acquire
+   1349 __cxa_guard_release
+   135d __cxa_guard_abort
+   136f android_dlopen_ext
+   1382 open
+   1387 __errno
+   138f syscall
+   1397 __vsnprintf_chk
+   13a7 ftruncate
+   13b1 __read_chk
+   13bc dl_iterate_phdr
+   13cc __sF
+   13d1 fprintf
+   13d9 fflush
+   13e0 abort
+   13e6 pthread_rwlock_wrlock
+   13fc pthread_rwlock_unlock
+   1412 malloc
+   1419 free
+   141e memset
+   1425 pthread_rwlock_rdlock
+   143b getpid
+   1442 fwrite
+   1449 libdl.so
+   1452 LIBC
+   1457 libc.so
+   145f LIBC_Q
+   1466 libandroid.so
+   1474 libm.so
+   147c libc++_shared.so
+   148d libadrenotools.so
+   2084 __loader_android_create_namespace
+   20a6 libunwind: %s - %s
+   20ba DW_EH_PE_funcrel pointer encoding not supported
+   20f2 /proc/self/maps
+   2102 getSavedFloatRegister
+   211c __loader_android_get_exported_namespace
+   2144 libunwind: malformed DW_CFA_def_cfa DWARF unwind, reg too big
+   218b libunwind: malformed DW_CFA_val_offset DWARF unwind, reg (%lu) out of range
+   21f1 CIE version is not 1 or 3
+   220b _Unwind_Resume() can't return
+   2229 libunwind: malformed DW_CFA_def_cfa_sf DWARF unwind, reg too big
+   226b Can't binary search on variable length encoded data.
+   22a8 getULEB128
+   22ba %03u
+   22bf libunwind: malformed DW_CFA_offset_extended DWARF unwind, reg too big
+   2309 FDE has zero length
+   231d adrenotools-libvulkan
+   2333 truncated uleb128 expression
+   2350 libunwind: unsupported .eh_frame_hdr version: %u at %lx
+   2399 unsupported arm64 register
+   23b4 unsupported restore location for register
+   23de getTableEntrySize
+   23f0 libhook_impl.so
+   2400 libmain_hook.so
+   2410 %s/%d_patched.so
+   2421 truncated sleb128 expression
+   243e DW_OP_piece not implemented
+   2464 evaluateExpression
+   247a unwind_phase2
+   2488 malformed uleb128 expression
+   24a5 unsupported restore location for float register
+   24dc libdl_android.so
+   24ed libunwind: malformed DW_CFA_register DWARF unwind, reg2 too big
+   252e DW_EH_PE_aligned pointer encoding not supported
+   255e getSavedRegister
+   2573 /proc/self/fd/%d
+   2584 getRegister
+   2598 FDE is really a CIE
+   25ac __loader_android_link_namespaces
+   25cd /dev/kgsl-3d0
+   25db libunwind: malformed DW_CFA_expression DWARF unwind, reg too big
+   2621 libunwind: malformed DW_CFA_offset_extended_sf DWARF unwind, reg too big
+   2672 unknown pointer encoding
+   268b getSLEB128
+   2696 DW_OP_deref_size with bad size
+   26bc __loader_android_link_namespaces_all_libs
+   26e6 during phase1 personality function said it would stop here, but now in phase2 it did not stop here
+   2749 libunwind: unsupported .eh_frame_hdr at %lx: need at least 4 bytes of data but only got %zd
+   27b1 /system/lib64/libvulkan.so
+   27cc setRegister
+   27dc ld-android.so
+   27ea libunwind: malformed DW_CFA_restore_extended DWARF unwind, reg too big
+   2832 DW_EH_PE_textrel pointer encoding not supported
+   2862 DWARF opcode not implemented
+   288a libunwind: malformed DW_CFA_val_expression DWARF unwind, reg too big
+   28f3 unknown register
+   2904 DW_EH_PE_datarel is invalid with a datarelBase of 0
+   2938 Unknown DWARF encoding for search table.
+   2965 basic_string
+   2972 libunwind: malformed DW_CFA_GNU_negative_offset_extended DWARF unwind, reg too big
+   29c6 libunwind: malformed DW_CFA_register DWARF unwind, reg too big
+   2a06 libunwind: malformed DW_CFA_def_cfa_register DWARF unwind, reg too big
+   2a52 default_copy
+   2a5f _Unwind_Resume
+   2a6e libunwind: malformed DW_CFA_undefined DWARF unwind, reg too big
+   2ab2 CIE ID is not zero
+   2ac5 CIE start does not match
+   2ade init_hook_param
+   2afb libunwind: malformed DW_CFA_val_offset_sf DWARF unwind, reg too big
+   2b40 getEncodedP
+   2b4c DW_OP_fbreg not implemented
+   2b74 libunwind: malformed DW_CFA_same_value DWARF unwind, reg too big
+   3d19 zPLR
+   3fae 	k	@
+   4120 ?k78
+   42bf R8}@
+   439b n!(a
+   4b99 c@9H
+   4e25 k:86
+   4ef4 _k88
+   4f60 ?k78
+   4fd1 k68tB
+   506f 6`&@
+   55a4 %CDy
+   561f 7$CDy
+   5a78 Jii8
+   611a @9	{
+   6199 1Mzk
+   6b7f 4h~@
+   702d zjxk	
+   703d b@9`
+   70cc `1Jz
+   70da 	*H}
+   715c `1Nz
+   73bf *i}	
+   7433 <	|	
+   74f5 q@9h
+   7768 `1Nz
+   789f <	|	
+   8005 1KzJ
+   805d %@x(
+   84ec M{kx
+   85b3 QhN(
+   8603 ThN+
+   8685 1Kz)
+   87c5 1KzJ
+   888a @9I	
+   891a @9I	
+   8b67 ThN 
+   8b8f TjN 
+   915b Tl	@
+   93a3 TIC@
+   a209 Linker: LLD 18.0.3
+   a21c Android (12470979, +pgo, +bolt, +lto, +mlgo, based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)
+   a2d4 Android (12470979, based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)
+   a373 .note.android.ident
+   a387 .note.gnu.build-id
+   a39a .dynsym
+   a3a2 .gnu.version
+   a3af .gnu.version_r
+   a3be .gnu.hash
+   a3c8 .dynstr
+   a3d0 .rela.dyn
+   a3da .rela.plt
+   a3e4 .gcc_except_table
+   a3f6 .rodata
+   a3fe .eh_frame_hdr
+   a40c .eh_frame
+   a416 .text
+   a41c .plt
+   a421 .data.rel.ro
+   a42e .fini_array
+   a43a .init_array
+   a446 .dynamic
+   a44f .got
+   a454 .got.plt
+   a45d .relro_padding
+   a46c .data
+   a472 .bss
+   a477 .comment
+   a480 .shstrtab

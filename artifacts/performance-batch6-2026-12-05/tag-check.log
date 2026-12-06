@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/performance-batch6-2026-12-05/tag_check.py", line 13, in <module>
+    before=snapshot();(r/'production-before-tag.json').write_text(json.dumps(before,indent=2)+'\n')
+  File "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/performance-batch6-2026-12-05/tag_check.py", line 10, in snapshot
+    data=c.shell('run-as',c.PKG,'sh','-c','find cache/l4d2-pipelines cache/l4d2-mesa -type f -exec sha256sum {} \\;').stdout
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/performance-batch6-2026-12-05/checkpoint.py", line 19, in shell
+    return run('shell', '-T', shlex.join(args), **kw)
+  File "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/performance-batch6-2026-12-05/checkpoint.py", line 16, in run
+    return subprocess.run(ADB + list(args), input=data, capture_output=True, check=check, timeout=40)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1221, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2154, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1268, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['adb', '-s', '10CF9U16AP005KP', 'shell', '-T', "run-as com.xhyn.adobo.launcher sh -c 'find cache/l4d2-pipelines cache/l4d2-mesa -type f -exec sha256sum {} \\;'"]' timed out after 40 seconds

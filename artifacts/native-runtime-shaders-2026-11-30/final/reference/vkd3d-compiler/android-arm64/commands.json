@@ -1,0 +1,42 @@
+{
+  "commands": [
+    [
+      "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/vkd3d-2.2/configure",
+      "--disable-tests",
+      "--disable-demos",
+      "--without-ncurses",
+      "--without-xcb",
+      "--without-spirv-tools",
+      "--disable-static",
+      "--enable-shared",
+      "--host=aarch64-linux-android",
+      "--build=x86_64-pc-linux-gnu"
+    ],
+    [
+      "make",
+      "-j3",
+      "include/private/vkd3d_version.h",
+      "include/private/spirv_grammar.h",
+      "libs/vkd3d-shader/hlsl.tab.c",
+      "libs/vkd3d-shader/hlsl.yy.c",
+      "libs/vkd3d-shader/preproc.tab.c",
+      "libs/vkd3d-shader/preproc.yy.c"
+    ],
+    [
+      "make",
+      "-j3",
+      "libvkd3d-shader.la",
+      "libvkd3d_shader_la_LDFLAGS=-avoid-version -Wl,--version-script=/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/vkd3d-2.2/libs/vkd3d-shader/vkd3d_shader.map -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384"
+    ]
+  ],
+  "environment": {
+    "CC": "/home/xhyn/.gemini/antigravity/scratch/android-sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang",
+    "CFLAGS": "-O2 -g -fPIC -fvisibility=hidden",
+    "CPPFLAGS": "-I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/dxvk-gplall/include/vulkan/include -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/spirv-headers/include",
+    "LDFLAGS": "-Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384",
+    "PERL5LIB": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/vkd3d-host-deps/JSON-4.10/lib",
+    "AR": "/home/xhyn/.gemini/antigravity/scratch/android-sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ar",
+    "RANLIB": "/home/xhyn/.gemini/antigravity/scratch/android-sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ranlib",
+    "PKG_CONFIG_LIBDIR": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/vkd3d-compiler/android-arm64/empty-pkgconfig"
+  }
+}

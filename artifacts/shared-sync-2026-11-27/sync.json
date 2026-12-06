@@ -1,0 +1,119 @@
+{
+  "recorded_local_date": "2026-11-27",
+  "checked_utc": "2026-11-27T10:06:06.067649+00:00",
+  "scope": "Read shared source/artifact changes and refresh coordination docs; no build/install/gameplay/audit resumption",
+  "git": {
+    "branch": "master",
+    "head": "6bb6d82d87fcb96f7187834e9fe146a7c183a337",
+    "remotes": [],
+    "fetch_pull_push_performed": false
+  },
+  "latest_shared_apk": {
+    "path": "/home/xhyn/Left4Dead2-v104-hud-arm64.apk",
+    "sha256": "7c7581d85a72de3d25e436724899b235c77d297a280f10fa0235ea542b8573e9",
+    "manifest_package": "package: name='com.valvesoftware.l4d2' versionCode='104' versionName='0.104.0-monochrome-hud' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'",
+    "matches_contributor_record": true
+  },
+  "libraries": {
+    "lib/arm64-v8a/libSDL3.so": {
+      "sha256": "7de7ece49cc546a2250b000933e9de3bfdc1a10bb70f03e61398e84ba9a17515",
+      "unchanged_from_v94": true,
+      "minimum_load_alignment": 16384
+    },
+    "lib/arm64-v8a/libc++_shared.so": {
+      "sha256": "4397241b4bd20a8e579bfb41d21107857e12985f6a01ca0c2a5f83380d1270b4",
+      "unchanged_from_v94": true,
+      "minimum_load_alignment": 16384
+    },
+    "lib/arm64-v8a/libdxvk_d3d9.so": {
+      "sha256": "ac12595ddc6cc6277a0cda9392a51cecf8f73c646f784afee09785a734f75093",
+      "unchanged_from_v94": true,
+      "minimum_load_alignment": 16384
+    },
+    "lib/arm64-v8a/libfile_redirect_hook.so": {
+      "sha256": "f9b5583035498bd66c1e48e00171e0a098503aad48ccfba5070018490da1a649",
+      "unchanged_from_v94": true,
+      "minimum_load_alignment": 16384
+    },
+    "lib/arm64-v8a/libgsl_alloc_hook.so": {
+      "sha256": "e7b445f723f029370c9e216437fcfe8509217366ec5b82204a8a471a41e39855",
+      "unchanged_from_v94": true,
+      "minimum_load_alignment": 16384
+    },
+    "lib/arm64-v8a/libhook_impl.so": {
+      "sha256": "649de440eba3652d1146774607a889963c79a4e7860a26bf70bbdbe199fe2d4b",
+      "unchanged_from_v94": true,
+      "minimum_load_alignment": 16384
+    },
+    "lib/arm64-v8a/libl4d2_vulkan.so": {
+      "sha256": "2d5c72d5fa746acaccc192f0f28848feab39aa534b9beae10c67cb3d81072782",
+      "unchanged_from_v94": true,
+      "minimum_load_alignment": 16384
+    },
+    "lib/arm64-v8a/libmain.so": {
+      "sha256": "11bf5fcedf833457b6c41c5c1780c582b716a5171915f05ce2486f432f162e36",
+      "unchanged_from_v94": false,
+      "minimum_load_alignment": 16384
+    },
+    "lib/arm64-v8a/libmain_hook.so": {
+      "sha256": "699a5e682688d97ecb8830e01fe2f67f295b0e3665c37c61c3978d86241855ec",
+      "unchanged_from_v94": true,
+      "minimum_load_alignment": 16384
+    },
+    "lib/arm64-v8a/libvulkan_freedreno.so": {
+      "sha256": "f8944e289e6630ba3a1b7f82552b62ab7e949914530fde72ed67e3e3cbd232c1",
+      "unchanged_from_v94": true,
+      "minimum_load_alignment": 16384
+    }
+  },
+  "adb_devices_at_sync": "List of devices attached\n\n",
+  "live_device_retest_performed": false,
+  "source_sha256": {
+    "android/app/build.gradle": "2d7ed8af0999fd76ce5b3752726ab91f80072184e70de527321124ed8b9eb28b",
+    "runtime/shims/touch.cpp": "25263d8501c8fddff398cfe2f8de7f84aaad264b7b6b7433c0ff071cb1c4e27b",
+    "runtime/shims/ctrl_icons.h": "f81ea2744584a2725b010ebc455176afc8e5fa64b023036904a0c94fc4c562c3",
+    "runtime/shims/hud_icons.h": "6a254fec49fe45ee3f3291b0be6d87bc10750b7137f431f256f6cc95fdf8ffdf",
+    "runtime/shims/input.c": "d76b44828c70f93219a307b17b03029b736f9159952cd39867420cc5a089e66a",
+    "runtime/shims/user32.c": "5c17854ba27145b1c290bbdaf8e37886effedde1a76dd433c68df9c35758afdc",
+    "runtime/platform_sdl.c": "ce58ec206ed2c66bec4c355bfa852cc8a5bb195f76683c5a5b32f404cbfde337",
+    "runtime/net_trace.h": "5858ee947f71dac4f6493cd6202c50cb068af67fb0ea3b762729b5363e52c44c",
+    "runtime/shims/ws2_32.c": "f7f0caa390e8c3df883974bd24437050c9b5cf5d27331a85610f94eeb6a86a55",
+    "runtime/shims/steam_api.c": "be1482ba7b91855a7e2acf7df011a13b2947b402be50ac6280626fac3899c618",
+    "runtime/renderer_profile.c": "596d3d4db56c133dce0b872d12518812bfbed7b58756af5cccc0238d6ca754ab",
+    "runtime/performance.c": "ea0c71684a575a47ae4ea5deda22b3dc8a6923e92d69191d766d1c26e52dcca5",
+    "runtime/turnip_env.c": "aa27e87a48fec522e1e8d56ebd09876eb80a616beb856e843734af25997f96f5",
+    "android/app/src/main/java/com/valvesoftware/l4d2/LanBrowser.kt": "c02160558634f4220805e36a5f8e4085a656006bb7593b043dec49edffb6b423",
+    "android/app/src/main/java/com/valvesoftware/l4d2/L4D2Activity.kt": "94152c7470c34b331afa1c2385901cacca550601979c66bb2b57f23d55e70122",
+    "tools/build_renderer.py": "3c49bc05db81c496e1ccaa5880ed8f460d28143042174153174057d177ca05c9",
+    "android/app/jni/cpu-profile.cmake": "5163bcac42d90d7c05106be043a41babc8bc511e2f0ecf679636f8b18a486d1c"
+  },
+  "sdl_java_sha256": {
+    "SDLControllerManager.java": "767477c8e5d5874b5ee394fca9d9b090d43ad7d30c0f609e54d90285c4f9bbce",
+    "SDLSurface.java": "6e5e67238a3de8169a1f3e5bbad528de11c6335d335c5be805882a5d0901cf54"
+  },
+  "known_rebuild_risk": "tools/build_renderer.py clears/copies upstream SDL Java; preserve/reapply current pointer-input changes before rerunning it",
+  "paused": [
+    "isygold repository audit"
+  ],
+  "deferred": [
+    "Advanced / Experimental settings UI"
+  ],
+  "reported_prior_tests": "LAN v95/v96 and controls/HUD v97-v104 are contributor records, not rerun in this sync",
+  "coordination_docs_sha256": {
+    "README.md": "bb37db026748f2673446f4b50007728409bea293380565eddd8cd3515876db20",
+    "AGENTS.md": "6bd729d32c3434f0ae96b5b43e8bf4683dd8dc6d04c9067186224fbed9b91238",
+    "GEMINI.md": "1275550f2234d70899606b40837cc08ed9f5761d7f8f52004a62347d8a18cd68",
+    "PROJECT_HANDOFF.md": "9e9e9f03ffc544c47692d6ca635e7ca126fc208081a843341b580a7b5d584e3d",
+    "docs/STABILITY_STATUS.md": "0574c7510d8f878c4b505e3b71b311fd22f6fd4fbde66ef0b0e01bbe33d25af4",
+    "docs/BUILD_GUIDE.md": "e1afb974a96ea5719556280d2c673924e436fa13faae87052edc7d47e79a6c10"
+  },
+  "sync_validation": {
+    "runtime_source_unchanged_during_sync": true,
+    "sdl_pointer_input_changes_preserved": true,
+    "coordination_links_exist": true,
+    "original_gemini_content_preserved_except_stale_version_pointer": true,
+    "experimental_settings_still_deferred": true,
+    "repository_audit_still_paused": true,
+    "sdl_preservation_diff_replays_exactly": true
+  }
+}

@@ -1,0 +1,2685 @@
+{
+  "format_version": 18,
+  "source_layout": {
+    "sizes": {
+      "shader_key": 24,
+      "ia": 2,
+      "il": 2,
+      "rs": 2,
+      "ms": 4,
+      "ds": 2,
+      "om": 2,
+      "rt": 8,
+      "stencil": 4,
+      "swizzle": 1,
+      "blend": 4
+    },
+    "source_sha256": {
+      "reference/dxvk-gplall/src/dxvk/dxvk_graphics_state.h": "581ee82ec276ebc79400f760ee5619cdb59f251a343d7d1b4751f6e9d63e6275",
+      "reference/dxvk-gplall/src/dxvk/dxvk_shader_key.h": "fc2fd97abc309e8769fd00a8c3282f5f7ebc4881ff7001c9d2cffa95d0ce338b",
+      "reference/dxvk-gplall/src/dxvk/dxvk_state_cache.cpp": "f3f0c96fbe2c73838cb2d60e1621ec4d59d8a5d6d4b55b5815e3f500793d7525"
+    }
+  },
+  "captures": {
+    "v157-cold-check": {
+      "menu": {
+        "sha256": "63f7ccbeb83f5c6324b2efd32a5c9a25995b2cec6f9cbae87e261b1278240756",
+        "bytes": 938,
+        "record_counts": {
+          "0": 5
+        },
+        "unique_records": 5,
+        "ignored_incomplete_final_append_bytes": 0,
+        "complete_record_checksums_valid": true
+      },
+      "map": {
+        "sha256": "41ac4ac6a5fd5ad486b400234bdc6734393c0393cb3c8799482ca0c2126d546e",
+        "bytes": 37926,
+        "record_counts": {
+          "0": 211
+        },
+        "unique_records": 211,
+        "ignored_incomplete_final_append_bytes": 0,
+        "complete_record_checksums_valid": true
+      },
+      "graphics_pipeline_calls": 1277,
+      "graphics_pipeline_sum_ns": 14154859304,
+      "graphics_pipeline_max_ns": 48825261,
+      "ex_mapping_calls": {
+        "read_file_ex": 0,
+        "write_file_ex": 0,
+        "file_mapping_read": 0
+      }
+    },
+    "v158-warm-check": {
+      "menu": {
+        "sha256": "48504b2b9d026ca8adc41c662371758bb918c894d080216679d5e19cc3d2f1bc",
+        "bytes": 42860,
+        "record_counts": {
+          "0": 238
+        },
+        "unique_records": 238,
+        "ignored_incomplete_final_append_bytes": 0,
+        "complete_record_checksums_valid": true
+      },
+      "map": {
+        "sha256": "44d9f52ffbf0067d12f5de7c743fa5afe6c5ff26f8ba1cb7988c2fad671c124e",
+        "bytes": 44470,
+        "record_counts": {
+          "0": 247
+        },
+        "unique_records": 247,
+        "ignored_incomplete_final_append_bytes": 0,
+        "complete_record_checksums_valid": true
+      },
+      "graphics_pipeline_calls": 1340,
+      "graphics_pipeline_sum_ns": 416286054,
+      "graphics_pipeline_max_ns": 50568229,
+      "ex_mapping_calls": {
+        "read_file_ex": 0,
+        "write_file_ex": 0,
+        "file_mapping_read": 0
+      }
+    }
+  },
+  "maps": {
+    "v157-cold-check": {
+      "map": "c1m1_hotel",
+      "new_records_after_menu": 206,
+      "new_pipeline_recipes": 206,
+      "new_library_keys": 0,
+      "records": [
+        {
+          "identity": "0:11:1d6aaba513cb850dad2117eaf4e7ec83e70d001e",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000003a36382a2a673db7a003581062f48671c1bf89e0",
+            "10000000ce08e8a87949fd161c4e88b370bf9bbf60829148"
+          ],
+          "payload_sha1": "1d6aaba513cb850dad2117eaf4e7ec83e70d001e",
+          "record_offset": 938,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:c804791a9c3092883464ee92805d55706b9a0ec6",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000bcef3b3e43617edfee655b01dede8a6bb504aad7",
+            "100000001ce1bd9221825f1809c43ee79b6340c116b64d6a"
+          ],
+          "payload_sha1": "c804791a9c3092883464ee92805d55706b9a0ec6",
+          "record_offset": 1116,
+          "payload_size": 138
+        },
+        {
+          "identity": "0:11:e4861633dfdad322531929819f8318e5c23d2e4b",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d0dfb904b899eb96dca0db5c29905106bbf62773",
+            "10000000be10ef42a7f6a4f9693f57ba2434ad359d7a97f1"
+          ],
+          "payload_sha1": "e4861633dfdad322531929819f8318e5c23d2e4b",
+          "record_offset": 1278,
+          "payload_size": 146
+        },
+        {
+          "identity": "0:11:61a7520752d3c969d870b4ecf979b05c65a13ffe",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000001a19a5ae7c04dec72b33837dd5035cdbde3b8b90",
+            "1000000053b5000d7781de21bbe7180668151563bd3f94f9"
+          ],
+          "payload_sha1": "61a7520752d3c969d870b4ecf979b05c65a13ffe",
+          "record_offset": 1448,
+          "payload_size": 142
+        },
+        {
+          "identity": "0:11:f73978f9e90944dda97a582e5fc592091da92fa2",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000231abb410d477d4bc86a1bd1bd0b52c5024e7f99",
+            "10000000d8f22e3f55ea038046d21b42c68f04de5bcf3cfd"
+          ],
+          "payload_sha1": "f73978f9e90944dda97a582e5fc592091da92fa2",
+          "record_offset": 1614,
+          "payload_size": 146
+        },
+        {
+          "identity": "0:11:46fe541f64e98bc6c6cdb87e58f9b1424aad04a1",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "0100000030191c6b2d94a5b44a803fdc1be4cdd857a3a734",
+            "10000000bc72f5d2ac5090297193189f5e374ae691956704"
+          ],
+          "payload_sha1": "46fe541f64e98bc6c6cdb87e58f9b1424aad04a1",
+          "record_offset": 1784,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:9f8b813be3f4613401377dc6f1677763003bbf31",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "0100000078bd54e54fc50e0d8d87885b60b357363e06d7c9",
+            "10000000ce08e8a87949fd161c4e88b370bf9bbf60829148"
+          ],
+          "payload_sha1": "9f8b813be3f4613401377dc6f1677763003bbf31",
+          "record_offset": 1962,
+          "payload_size": 162
+        },
+        {
+          "identity": "0:11:c9a6ecdb393efaae6dc093e81959ea5b114ceccb",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000f29e0e1eeb0d30b3e62e36574b1572b964559a09",
+            "1000000036743de0851f6e1e3abe182dede9738bb83423cb"
+          ],
+          "payload_sha1": "c9a6ecdb393efaae6dc093e81959ea5b114ceccb",
+          "record_offset": 2148,
+          "payload_size": 150
+        },
+        {
+          "identity": "0:11:45292e9f8a4d2934131cb07b51753e1037c79c09",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000046a60e72bf2f924d7878f558133d586a9af2fb8",
+            "10000000fe98c45cf4303fa0d035a200a752a0b1c953dd13"
+          ],
+          "payload_sha1": "45292e9f8a4d2934131cb07b51753e1037c79c09",
+          "record_offset": 2322,
+          "payload_size": 162
+        },
+        {
+          "identity": "0:11:2a094482094db419b1fcd3c0e71ca49099bfbf59",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000046a60e72bf2f924d7878f558133d586a9af2fb8",
+            "10000000fe98c45cf4303fa0d035a200a752a0b1c953dd13"
+          ],
+          "payload_sha1": "2a094482094db419b1fcd3c0e71ca49099bfbf59",
+          "record_offset": 2508,
+          "payload_size": 162
+        },
+        {
+          "identity": "0:11:a870adaf84627b4bb657b1fdfdf407506eda0f37",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000f29e0e1eeb0d30b3e62e36574b1572b964559a09",
+            "1000000036743de0851f6e1e3abe182dede9738bb83423cb"
+          ],
+          "payload_sha1": "a870adaf84627b4bb657b1fdfdf407506eda0f37",
+          "record_offset": 2694,
+          "payload_size": 150
+        },
+        {
+          "identity": "0:11:1940ff1f62eb01ad85f0caab91adc0c3f167b388",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d54d844afef4bec449fad2a334a9c30e3ab953df",
+            "100000002e8fc7bdc00f8d96d6a8adfb3aa880d4b6bc559e"
+          ],
+          "payload_sha1": "1940ff1f62eb01ad85f0caab91adc0c3f167b388",
+          "record_offset": 2868,
+          "payload_size": 138
+        },
+        {
+          "identity": "0:11:67ac57cf3247aa5d1e65d63e8640c35d728b087d",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a2dbfaf098a220584fc7c29cb219844e443c1c80",
+            "10000000d9c612a9eb1a56ac80ee33268eaa99fa28e858cb"
+          ],
+          "payload_sha1": "67ac57cf3247aa5d1e65d63e8640c35d728b087d",
+          "record_offset": 3030,
+          "payload_size": 146
+        },
+        {
+          "identity": "0:11:9be0108ebbdceaf1f5c9366925222342cf7f51f2",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000003b4fb8d31e337306b0f56dd2bef88ec683358b16",
+            "10000000e6191c5428d7d9caa7adb7fea8d832dfa27804cc"
+          ],
+          "payload_sha1": "9be0108ebbdceaf1f5c9366925222342cf7f51f2",
+          "record_offset": 3200,
+          "payload_size": 150
+        },
+        {
+          "identity": "0:11:3caa265fdb8697098facfdf9170e39063833a4b2",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000000e5ae6227d82dcaff296a401fcf032fd4470ac8a",
+            "10000000d8f22e3f55ea038046d21b42c68f04de5bcf3cfd"
+          ],
+          "payload_sha1": "3caa265fdb8697098facfdf9170e39063833a4b2",
+          "record_offset": 3374,
+          "payload_size": 146
+        },
+        {
+          "identity": "0:11:15dc3887e8f2def526093500635f38eb6b666ae0",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "100000005a2e88723a431c2e9d28d42ceafc084f6e418746"
+          ],
+          "payload_sha1": "15dc3887e8f2def526093500635f38eb6b666ae0",
+          "record_offset": 3544,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:33aa1fee5dae59273ac4dbc418649fd00603071f",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "1000000095ae4a89978cb7f480ff0ab9abf9434e45622068"
+          ],
+          "payload_sha1": "33aa1fee5dae59273ac4dbc418649fd00603071f",
+          "record_offset": 3734,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:d97d8b916e544f55739a8ed45cd2a82c32bf34a2",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "1000000095ae4a89978cb7f480ff0ab9abf9434e45622068"
+          ],
+          "payload_sha1": "d97d8b916e544f55739a8ed45cd2a82c32bf34a2",
+          "record_offset": 3924,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:a72acb2b736c180de4a4fe41af346e1551607786",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "0100000078bd54e54fc50e0d8d87885b60b357363e06d7c9",
+            "1000000026f665b2703a72293c584b148cddac7de786ec4a"
+          ],
+          "payload_sha1": "a72acb2b736c180de4a4fe41af346e1551607786",
+          "record_offset": 4114,
+          "payload_size": 162
+        },
+        {
+          "identity": "0:11:f0c63e5c7fe182192c00c983b7f8e1436d74136b",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "100000005d4684d4fc3b363412137be51ba1a9c1e1a0e611"
+          ],
+          "payload_sha1": "f0c63e5c7fe182192c00c983b7f8e1436d74136b",
+          "record_offset": 4300,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:9d134b4694b340675557a7dec776987f8ca71f21",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "1000000088bb3a40844ff7b1781174930c2930c4b36e9192"
+          ],
+          "payload_sha1": "9d134b4694b340675557a7dec776987f8ca71f21",
+          "record_offset": 4482,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:b5c648d8ed10007249a22ee828eaec3eb2440396",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "1000000088bb3a40844ff7b1781174930c2930c4b36e9192"
+          ],
+          "payload_sha1": "b5c648d8ed10007249a22ee828eaec3eb2440396",
+          "record_offset": 4672,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:e8d4571c9b90476fbd0d852a0562ec79e18fc727",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "10000000e4fa6cda3248ae2a33d963c97febe2db8027e8d7"
+          ],
+          "payload_sha1": "e8d4571c9b90476fbd0d852a0562ec79e18fc727",
+          "record_offset": 4862,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:4fda14d9c7ab82d45f9c4ff3e7f2308fd4b24e4b",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000007288fc568aa797fcb70f2d139fcd0f6f4dabeec3",
+            "100000001d7c270dc7d20817c219fcf42eea55f2387ffe70"
+          ],
+          "payload_sha1": "4fda14d9c7ab82d45f9c4ff3e7f2308fd4b24e4b",
+          "record_offset": 5052,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:888f0096d4c8bff89853d1530b47f94ee71a3665",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000eb47091808b70875a1cc1a1501fd5599adf617ee",
+            "1000000053b5000d7781de21bbe7180668151563bd3f94f9"
+          ],
+          "payload_sha1": "888f0096d4c8bff89853d1530b47f94ee71a3665",
+          "record_offset": 5230,
+          "payload_size": 146
+        },
+        {
+          "identity": "0:11:bf9189dd2e2a39bd50756a28cd8f2876d47b0840",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000008d2236c01e92670a1e857c3d0246aab0b7aa3daf",
+            "100000009f4824d2a3f0da2ea49eedc3504bd5e56befda4a"
+          ],
+          "payload_sha1": "bf9189dd2e2a39bd50756a28cd8f2876d47b0840",
+          "record_offset": 5400,
+          "payload_size": 146
+        },
+        {
+          "identity": "0:11:027affe73f0ea544d877398a70f4b0efa1c481ce",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000ed1ff639eac7f20a7524731cfe4a3daadc2d535c",
+            "10000000ce08e8a87949fd161c4e88b370bf9bbf60829148"
+          ],
+          "payload_sha1": "027affe73f0ea544d877398a70f4b0efa1c481ce",
+          "record_offset": 5570,
+          "payload_size": 162
+        },
+        {
+          "identity": "0:11:6dd71b32cf3192873988d224e78167407325ac2d",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "0100000016a2f58f724cd4fabf9be76738dba7603d895494",
+            "10000000aa6d14fde672e788950a5e37f4eaf72652ea197e"
+          ],
+          "payload_sha1": "6dd71b32cf3192873988d224e78167407325ac2d",
+          "record_offset": 5756,
+          "payload_size": 138
+        },
+        {
+          "identity": "0:11:1fb9ab9b591bf0dac8a3e33cd6e64cc40dab31ac",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000000d47f090f8bcc8dc629e8ae93aa8d6005b1cb42f",
+            "10000000d187cab072757345dfaa4e10b5c892442dfff824"
+          ],
+          "payload_sha1": "1fb9ab9b591bf0dac8a3e33cd6e64cc40dab31ac",
+          "record_offset": 5918,
+          "payload_size": 138
+        },
+        {
+          "identity": "0:11:b1c673fb7f2c488dc317946a7db0bdc1c417de49",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "0100000016a2f58f724cd4fabf9be76738dba7603d895494",
+            "1000000015955f5adf66a7198643aedee3a3fc8f8c819b88"
+          ],
+          "payload_sha1": "b1c673fb7f2c488dc317946a7db0bdc1c417de49",
+          "record_offset": 6080,
+          "payload_size": 138
+        },
+        {
+          "identity": "0:11:1f6116379d3ec1836ec7b9335a406925bbcc6a8a",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "0100000016a2f58f724cd4fabf9be76738dba7603d895494",
+            "10000000141eb26b56bd4e51d03b9b62646c4d8cb3d970f1"
+          ],
+          "payload_sha1": "1f6116379d3ec1836ec7b9335a406925bbcc6a8a",
+          "record_offset": 6242,
+          "payload_size": 138
+        },
+        {
+          "identity": "0:11:9f02d45810270cb393f976162961a481a90821f2",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "100000007270b88d64d238efb52937683622084808c321b5"
+          ],
+          "payload_sha1": "9f02d45810270cb393f976162961a481a90821f2",
+          "record_offset": 6404,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:682355df030bc13c7d3aeb0cbb479037c87a77cd",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "100000007270b88d64d238efb52937683622084808c321b5"
+          ],
+          "payload_sha1": "682355df030bc13c7d3aeb0cbb479037c87a77cd",
+          "record_offset": 6594,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:1efb2662ec7e2fe17ed542592b60fc91d1d07c33",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "100000007147958deadceb401a09878162be64360b18d7e0"
+          ],
+          "payload_sha1": "1efb2662ec7e2fe17ed542592b60fc91d1d07c33",
+          "record_offset": 6776,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:78f28b79b2124403dafdef2acea0e8dcfc37c55e",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "0100000016a2f58f724cd4fabf9be76738dba7603d895494",
+            "10000000a3f81982fcba5c0fd7125a517b197f767e57a752"
+          ],
+          "payload_sha1": "78f28b79b2124403dafdef2acea0e8dcfc37c55e",
+          "record_offset": 6958,
+          "payload_size": 138
+        },
+        {
+          "identity": "0:11:2ed16e4e6fa040e17175d11eba9eff3f666a53db",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "10000000ef69d6c860fdad34e79d82342512465b1c9d2db7"
+          ],
+          "payload_sha1": "2ed16e4e6fa040e17175d11eba9eff3f666a53db",
+          "record_offset": 7120,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:b57c2f23cee8e53b106317e2ea58ef98ad2ff0d9",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "100000009cb94e3363262851a5f0b81653598a2624fbc71f"
+          ],
+          "payload_sha1": "b57c2f23cee8e53b106317e2ea58ef98ad2ff0d9",
+          "record_offset": 7298,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:d1d52b5f51d22415c01f630dee12ce7a86d814be",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "100000009cb94e3363262851a5f0b81653598a2624fbc71f"
+          ],
+          "payload_sha1": "d1d52b5f51d22415c01f630dee12ce7a86d814be",
+          "record_offset": 7488,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:b1e37ffdec91efe42a8662373b9cb7664237a93a",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "100000007147958deadceb401a09878162be64360b18d7e0"
+          ],
+          "payload_sha1": "b1e37ffdec91efe42a8662373b9cb7664237a93a",
+          "record_offset": 7678,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:048e966bc4c6833f14aab22dbbcbe19acff89563",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000007288fc568aa797fcb70f2d139fcd0f6f4dabeec3",
+            "100000004eb0eecbb3793febe842474e10d3f999447de967"
+          ],
+          "payload_sha1": "048e966bc4c6833f14aab22dbbcbe19acff89563",
+          "record_offset": 7868,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:f68e19b51fac4f89f80e2a95a1ba8d23c02be458",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "10000000e4fa6cda3248ae2a33d963c97febe2db8027e8d7"
+          ],
+          "payload_sha1": "f68e19b51fac4f89f80e2a95a1ba8d23c02be458",
+          "record_offset": 8046,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:9759adc2cb8e9c0cb0db26887d2c8697ce08dc56",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000481ffb896763de97c7573143bd856f922dc7c45a",
+            "100000008f79b4dadfe413d37e0acdc2298921a20e1a1601"
+          ],
+          "payload_sha1": "9759adc2cb8e9c0cb0db26887d2c8697ce08dc56",
+          "record_offset": 8228,
+          "payload_size": 162
+        },
+        {
+          "identity": "0:11:d7cdedef2bfcec5982fe6da40a391d8d6fed98cf",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000948f564f3269b00a7f27b09cffd74c2fb13ad235",
+            "10000000d3f7b7f72e8bd0dbded608b768e9fc313952e93e"
+          ],
+          "payload_sha1": "d7cdedef2bfcec5982fe6da40a391d8d6fed98cf",
+          "record_offset": 8414,
+          "payload_size": 162
+        },
+        {
+          "identity": "0:11:99732157684472d0aaa8ea0d84d1fbdde4c01705",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000009e8ec9b5ea5fc5dfac3a653f1a960ac1362528d7",
+            "10000000ce08e8a87949fd161c4e88b370bf9bbf60829148"
+          ],
+          "payload_sha1": "99732157684472d0aaa8ea0d84d1fbdde4c01705",
+          "record_offset": 8600,
+          "payload_size": 162
+        },
+        {
+          "identity": "0:11:715c6905713f28e9d474949182e0ad481902df1c",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000009e8ec9b5ea5fc5dfac3a653f1a960ac1362528d7",
+            "10000000ce08e8a87949fd161c4e88b370bf9bbf60829148"
+          ],
+          "payload_sha1": "715c6905713f28e9d474949182e0ad481902df1c",
+          "record_offset": 8786,
+          "payload_size": 162
+        },
+        {
+          "identity": "0:11:62939a629726f7b2c8b57e3af565fecc01ccc38c",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "0100000039a5ceea912eb5faa7ce1823a337754f7b672fb6",
+            "10000000ce08e8a87949fd161c4e88b370bf9bbf60829148"
+          ],
+          "payload_sha1": "62939a629726f7b2c8b57e3af565fecc01ccc38c",
+          "record_offset": 8972,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:5c97d096d93cc4bcd83839baa906e0311cdd1615",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000004599a3e6ad08a04fee473a674027f0906cee8f80",
+            "10000000ef633acfb14fe90d4eb70b681bbf62fee3a1b653"
+          ],
+          "payload_sha1": "5c97d096d93cc4bcd83839baa906e0311cdd1615",
+          "record_offset": 9150,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:9600f30597daada4472e3a78f34607d63db249aa",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "0100000078bd54e54fc50e0d8d87885b60b357363e06d7c9",
+            "10000000ce08e8a87949fd161c4e88b370bf9bbf60829148"
+          ],
+          "payload_sha1": "9600f30597daada4472e3a78f34607d63db249aa",
+          "record_offset": 9328,
+          "payload_size": 162
+        },
+        {
+          "identity": "0:11:b62d684ad27081af7a88e7e339a4275709744e0e",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000194ef9b09ed72f56486a770b5376c9323be6f3aa",
+            "100000008a73cf4825a3f7c401feb1a2cd4f4bdb550a3670"
+          ],
+          "payload_sha1": "b62d684ad27081af7a88e7e339a4275709744e0e",
+          "record_offset": 9514,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:ad882f6e6c7e798c21fbd50acec80c2d56220a28",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000194ef9b09ed72f56486a770b5376c9323be6f3aa",
+            "10000000b874a0d5681df129f041e79696b842a30f6412ec"
+          ],
+          "payload_sha1": "ad882f6e6c7e798c21fbd50acec80c2d56220a28",
+          "record_offset": 9696,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:39500fc79a74498716980c67266d69da148858a8",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000107ca5daee6224993e6d7990ade3cd68e1455db6",
+            "1000000062e2469edab046433db7f77d74432e5d9fbf5de6"
+          ],
+          "payload_sha1": "39500fc79a74498716980c67266d69da148858a8",
+          "record_offset": 9878,
+          "payload_size": 146
+        },
+        {
+          "identity": "0:11:9568b7049be56908eb052896d7f654fc690508b2",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "10000000a0d606456a9de95e38d2feb1746f0bfe07be5cf7"
+          ],
+          "payload_sha1": "9568b7049be56908eb052896d7f654fc690508b2",
+          "record_offset": 10048,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:3f1a92442c04fadcc8792ffd9804d6404afbaeeb",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000481ffb896763de97c7573143bd856f922dc7c45a",
+            "100000001c0c8e377ac737fb54e8fdf42a6ba61c668b65cf"
+          ],
+          "payload_sha1": "3f1a92442c04fadcc8792ffd9804d6404afbaeeb",
+          "record_offset": 10230,
+          "payload_size": 162
+        },
+        {
+          "identity": "0:11:61e6c3b0583a2b70c405020a9b5c6fcba6c41e1f",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000dc3ee410d56cd913a61bc57c33b5da552b1327f5",
+            "10000000f70f2cb70f7b0eab1db1a14a09f4414e60c9aea0"
+          ],
+          "payload_sha1": "61e6c3b0583a2b70c405020a9b5c6fcba6c41e1f",
+          "record_offset": 10416,
+          "payload_size": 150
+        },
+        {
+          "identity": "0:11:0c956c42bfa857a70f9defa270cb0ff5bddf87ec",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "10000000a0d606456a9de95e38d2feb1746f0bfe07be5cf7"
+          ],
+          "payload_sha1": "0c956c42bfa857a70f9defa270cb0ff5bddf87ec",
+          "record_offset": 10590,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:a77514bc14c12cce23daeb37a901935e2637ebab",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "0100000078bd54e54fc50e0d8d87885b60b357363e06d7c9",
+            "10000000ce08e8a87949fd161c4e88b370bf9bbf60829148"
+          ],
+          "payload_sha1": "a77514bc14c12cce23daeb37a901935e2637ebab",
+          "record_offset": 10772,
+          "payload_size": 162
+        },
+        {
+          "identity": "0:11:6c4f64851114e54b17f1e6533f63b17aa465add0",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000107ca5daee6224993e6d7990ade3cd68e1455db6",
+            "1000000077c14ad9ff8b73856d59eddbd34e6df1989f2d9b"
+          ],
+          "payload_sha1": "6c4f64851114e54b17f1e6533f63b17aa465add0",
+          "record_offset": 10958,
+          "payload_size": 146
+        },
+        {
+          "identity": "0:11:121a8d4afed5aeccff6aaa8c766a317e671c918f",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "100000005a2e88723a431c2e9d28d42ceafc084f6e418746"
+          ],
+          "payload_sha1": "121a8d4afed5aeccff6aaa8c766a317e671c918f",
+          "record_offset": 11128,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:d54ef474b2505e79d846eb037e1e755a27338aca",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "0100000039a5ceea912eb5faa7ce1823a337754f7b672fb6",
+            "10000000ce08e8a87949fd161c4e88b370bf9bbf60829148"
+          ],
+          "payload_sha1": "d54ef474b2505e79d846eb037e1e755a27338aca",
+          "record_offset": 11310,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:736fd723c0b187fbd8a6616c1ad8f0707c2be363",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000004aed45a992582a94ac8b51b55162bd6a62d77259",
+            "10000000745572d0b2b03573ea26daef2124359a2346b98a"
+          ],
+          "payload_sha1": "736fd723c0b187fbd8a6616c1ad8f0707c2be363",
+          "record_offset": 11488,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:6295d1bde480ff8cb8501dccae7fb64d3e3d6add",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000002900f0b8c1d46b70e611198962b40b30e9521356",
+            "10000000339ab5a9f6f8165c71834fb4bcfba3c651b4b276"
+          ],
+          "payload_sha1": "6295d1bde480ff8cb8501dccae7fb64d3e3d6add",
+          "record_offset": 11666,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:49f61c9db95bc397c123707826e8703b2b326077",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "0100000078bd54e54fc50e0d8d87885b60b357363e06d7c9",
+            "10000000ce08e8a87949fd161c4e88b370bf9bbf60829148"
+          ],
+          "payload_sha1": "49f61c9db95bc397c123707826e8703b2b326077",
+          "record_offset": 11844,
+          "payload_size": 162
+        },
+        {
+          "identity": "0:11:0c6476cdaf62ddc4e921966c02a6bdee527f608a",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000002aae57a188018bf64b3039c576b4f4e26a4bd73e",
+            "100000000313c0a7e2a69cedb21bfdbb2f0bce683e7f5c6a"
+          ],
+          "payload_sha1": "0c6476cdaf62ddc4e921966c02a6bdee527f608a",
+          "record_offset": 12030,
+          "payload_size": 134
+        },
+        {
+          "identity": "0:11:e2e1d91ea9bf5c28af9a16aa904ee39026f9dddf",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000194ef9b09ed72f56486a770b5376c9323be6f3aa",
+            "10000000f63f2a3f95e2d3ba0e66600376e1d6c65f520d34"
+          ],
+          "payload_sha1": "e2e1d91ea9bf5c28af9a16aa904ee39026f9dddf",
+          "record_offset": 12188,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:4471477e7ed03a5e534b034fe5718b5dc46174ba",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "100000005a2e88723a431c2e9d28d42ceafc084f6e418746"
+          ],
+          "payload_sha1": "4471477e7ed03a5e534b034fe5718b5dc46174ba",
+          "record_offset": 12370,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:c47b167a23a873c21558028f6ff8db7471201d4f",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "0100000078bd54e54fc50e0d8d87885b60b357363e06d7c9",
+            "10000000b7b11bd9182edf8ac76a9cea928579b96868c781"
+          ],
+          "payload_sha1": "c47b167a23a873c21558028f6ff8db7471201d4f",
+          "record_offset": 12548,
+          "payload_size": 162
+        },
+        {
+          "identity": "0:11:cdb47a80eac510231fafec84cdfb92d9198f73d6",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000001a19a5ae7c04dec72b33837dd5035cdbde3b8b90",
+            "1000000053b5000d7781de21bbe7180668151563bd3f94f9"
+          ],
+          "payload_sha1": "cdb47a80eac510231fafec84cdfb92d9198f73d6",
+          "record_offset": 12734,
+          "payload_size": 142
+        },
+        {
+          "identity": "0:11:6fde14cbc01c27f68023bda067589c32299abfa3",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000598ba732c2245472303f6c1eb08318f49eb27280",
+            "10000000339ab5a9f6f8165c71834fb4bcfba3c651b4b276"
+          ],
+          "payload_sha1": "6fde14cbc01c27f68023bda067589c32299abfa3",
+          "record_offset": 12900,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:f5b02c7abf984cf717efec2e61293c05ab5d6944",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000002900f0b8c1d46b70e611198962b40b30e9521356",
+            "10000000cf3de748f2c98eba265efeb38d123951324eb9f2"
+          ],
+          "payload_sha1": "f5b02c7abf984cf717efec2e61293c05ab5d6944",
+          "record_offset": 13078,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:e06d58a20edba02d6f12b981b298c46c4c68b89e",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000aa46f819e19c6aa0ea5e29a4323ec73d5cf7759f",
+            "10000000c8844e6baa792ac35059d665f0efb1f3014945f8"
+          ],
+          "payload_sha1": "e06d58a20edba02d6f12b981b298c46c4c68b89e",
+          "record_offset": 13256,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:c86e4948287640d69ad9ec3b80ed9b4ac74af378",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000001363a1cbba614de6f7fc140464f648d384061e8e",
+            "10000000de752219df00b76c645ddba86807ad37e89920e6"
+          ],
+          "payload_sha1": "c86e4948287640d69ad9ec3b80ed9b4ac74af378",
+          "record_offset": 13446,
+          "payload_size": 142
+        },
+        {
+          "identity": "0:11:72c3e0e37ed410a1c1c5725e24d5e8fe760ee91a",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000194ef9b09ed72f56486a770b5376c9323be6f3aa",
+            "100000005ea48b2079cee2c6cd0bece83007ee0a2f1de09d"
+          ],
+          "payload_sha1": "72c3e0e37ed410a1c1c5725e24d5e8fe760ee91a",
+          "record_offset": 13612,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:ffcea170b9632415707ce40ba32b11da7d9d7fc2",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000107ca5daee6224993e6d7990ade3cd68e1455db6",
+            "10000000b7ca8fa624dd4b7bd6c0d7a8ad365fd5106b2bd6"
+          ],
+          "payload_sha1": "ffcea170b9632415707ce40ba32b11da7d9d7fc2",
+          "record_offset": 13794,
+          "payload_size": 146
+        },
+        {
+          "identity": "0:11:8e18adb92d95e858a4982ba480f9d8f5d2736e91",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000107ca5daee6224993e6d7990ade3cd68e1455db6",
+            "10000000b7ca8fa624dd4b7bd6c0d7a8ad365fd5106b2bd6"
+          ],
+          "payload_sha1": "8e18adb92d95e858a4982ba480f9d8f5d2736e91",
+          "record_offset": 13964,
+          "payload_size": 146
+        },
+        {
+          "identity": "0:11:ca1ef7984099b829a5e8c415602a5825eae3367d",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "10000000d231e303a4d24e9b684985fbe55ded8554e88e76"
+          ],
+          "payload_sha1": "ca1ef7984099b829a5e8c415602a5825eae3367d",
+          "record_offset": 14134,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:49d9c2d8fcff23533f54e34b86b409bd672ce3ec",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "1000000048f8d9a34566029286d236c18b485ec978d1e82a"
+          ],
+          "payload_sha1": "49d9c2d8fcff23533f54e34b86b409bd672ce3ec",
+          "record_offset": 14312,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:d3d1e63a57a9918a8ac2de9c5c22f93b32ae9822",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "1000000048f8d9a34566029286d236c18b485ec978d1e82a"
+          ],
+          "payload_sha1": "d3d1e63a57a9918a8ac2de9c5c22f93b32ae9822",
+          "record_offset": 14494,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:34531d895ed3ff1edf84549bc237968e6224e4dc",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "1000000014be86e106f6b75cbd98b0dd0800aeda332d920c"
+          ],
+          "payload_sha1": "34531d895ed3ff1edf84549bc237968e6224e4dc",
+          "record_offset": 14676,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:2757735573576f55b4fa5b4ed9c25ba19182643d",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "1000000014be86e106f6b75cbd98b0dd0800aeda332d920c"
+          ],
+          "payload_sha1": "2757735573576f55b4fa5b4ed9c25ba19182643d",
+          "record_offset": 14858,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:1265278ba2f22788ef172d22f8f49ed567653bd1",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "1000000014be86e106f6b75cbd98b0dd0800aeda332d920c"
+          ],
+          "payload_sha1": "1265278ba2f22788ef172d22f8f49ed567653bd1",
+          "record_offset": 15040,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:c53bfe5a535909160c8f8c703d96e2eea8f6795a",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "100000008dc006db4349fe84209ed861c1e9290cae658f47"
+          ],
+          "payload_sha1": "c53bfe5a535909160c8f8c703d96e2eea8f6795a",
+          "record_offset": 15222,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:a2c30a782975c83b37d78011b0f59104f1c757e8",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "100000008dc006db4349fe84209ed861c1e9290cae658f47"
+          ],
+          "payload_sha1": "a2c30a782975c83b37d78011b0f59104f1c757e8",
+          "record_offset": 15404,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:803f9f64c3e7b00dc6c27db9206f5248c970c0aa",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "100000008dc006db4349fe84209ed861c1e9290cae658f47"
+          ],
+          "payload_sha1": "803f9f64c3e7b00dc6c27db9206f5248c970c0aa",
+          "record_offset": 15586,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:c0edb0b6f4d4ad7d5c5a6521628d16d9f3e03805",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000481ffb896763de97c7573143bd856f922dc7c45a",
+            "100000001c0c8e377ac737fb54e8fdf42a6ba61c668b65cf"
+          ],
+          "payload_sha1": "c0edb0b6f4d4ad7d5c5a6521628d16d9f3e03805",
+          "record_offset": 15764,
+          "payload_size": 162
+        },
+        {
+          "identity": "0:11:9afe99b801738321133ad5d48210bb624db6a5a8",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b0871efd7e97b9afd18b84e72ffacc9fc7d26d4e",
+            "10000000708c6266a8225a6512644427b98b2047540f4cc6"
+          ],
+          "payload_sha1": "9afe99b801738321133ad5d48210bb624db6a5a8",
+          "record_offset": 15950,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:a83a27316b41ab4c23f26254ecb09450768733dc",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000ccf3b032ae083fe538cee42ac6adc8bddc942110",
+            "10000000d9c612a9eb1a56ac80ee33268eaa99fa28e858cb"
+          ],
+          "payload_sha1": "a83a27316b41ab4c23f26254ecb09450768733dc",
+          "record_offset": 16128,
+          "payload_size": 138
+        },
+        {
+          "identity": "0:11:540d873b6c26a8c6c207255c4bd1351ba91e83fd",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "10000000ffe03e20d8a896bd1546225a7687a382917bf91b"
+          ],
+          "payload_sha1": "540d873b6c26a8c6c207255c4bd1351ba91e83fd",
+          "record_offset": 16290,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:4d87a3168d0c729321e942ec89b4fa52790cf8d5",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000008ae3e4ceaba888b1339389f958983b5bfec5ddfb",
+            "100000008f79b4dadfe413d37e0acdc2298921a20e1a1601"
+          ],
+          "payload_sha1": "4d87a3168d0c729321e942ec89b4fa52790cf8d5",
+          "record_offset": 16472,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:d05dc1936c0cfd4706687636af06c6e34b367329",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "1000000095ae4a89978cb7f480ff0ab9abf9434e45622068"
+          ],
+          "payload_sha1": "d05dc1936c0cfd4706687636af06c6e34b367329",
+          "record_offset": 16650,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:d3a1a53b8a01e1686dd9902777f1a610ad5d4e98",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "10000000bee2df95a868f9dd313dd1ad4362f0cfa8dd9583"
+          ],
+          "payload_sha1": "d3a1a53b8a01e1686dd9902777f1a610ad5d4e98",
+          "record_offset": 16832,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:f25d99012112223a47bd49346619813310551809",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "10000000b7ca8fa624dd4b7bd6c0d7a8ad365fd5106b2bd6"
+          ],
+          "payload_sha1": "f25d99012112223a47bd49346619813310551809",
+          "record_offset": 17022,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:47f3465e87cba61bc54173bff9de570ffea84183",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "1000000038fb9144c8097377ab0ff2dd36af43d9a46cea59"
+          ],
+          "payload_sha1": "47f3465e87cba61bc54173bff9de570ffea84183",
+          "record_offset": 17200,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:45881c748756f14f015d9c441b1b866a109eda7c",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "100000001937d425de40de66284066ab034016e586f0a5c2"
+          ],
+          "payload_sha1": "45881c748756f14f015d9c441b1b866a109eda7c",
+          "record_offset": 17378,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:2e449051c9cd7e030fabb9dcd345e863a9863352",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "10000000d584dcfcc653b9ce163ab6bb029623241380e036"
+          ],
+          "payload_sha1": "2e449051c9cd7e030fabb9dcd345e863a9863352",
+          "record_offset": 17556,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:b4e1be1c74e2f8e5762eb5ec2e2692169a3e5cdd",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000000e086b463234a87026ec5e4c488e8ffb7ee75602",
+            "10000000ce08e8a87949fd161c4e88b370bf9bbf60829148"
+          ],
+          "payload_sha1": "b4e1be1c74e2f8e5762eb5ec2e2692169a3e5cdd",
+          "record_offset": 17734,
+          "payload_size": 162
+        },
+        {
+          "identity": "0:11:de462010867cdeca326d930898a41c6c11332bc2",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000005841060bc9f3afa0cf86b9c226136c389352dfe0",
+            "100000001c0c8e377ac737fb54e8fdf42a6ba61c668b65cf"
+          ],
+          "payload_sha1": "de462010867cdeca326d930898a41c6c11332bc2",
+          "record_offset": 17920,
+          "payload_size": 162
+        },
+        {
+          "identity": "0:11:d400976db9d2744992d83ea788d48627e30ff399",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000009e8ec9b5ea5fc5dfac3a653f1a960ac1362528d7",
+            "1000000026f665b2703a72293c584b148cddac7de786ec4a"
+          ],
+          "payload_sha1": "d400976db9d2744992d83ea788d48627e30ff399",
+          "record_offset": 18106,
+          "payload_size": 162
+        },
+        {
+          "identity": "0:11:ac46bddab44dc023b3b98a5577899cb581ee6301",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000000e086b463234a87026ec5e4c488e8ffb7ee75602",
+            "1000000026f665b2703a72293c584b148cddac7de786ec4a"
+          ],
+          "payload_sha1": "ac46bddab44dc023b3b98a5577899cb581ee6301",
+          "record_offset": 18292,
+          "payload_size": 162
+        },
+        {
+          "identity": "0:11:cca5cef03645314c8d8235d709765ba93865fdce",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000008ae3e4ceaba888b1339389f958983b5bfec5ddfb",
+            "100000001c0c8e377ac737fb54e8fdf42a6ba61c668b65cf"
+          ],
+          "payload_sha1": "cca5cef03645314c8d8235d709765ba93865fdce",
+          "record_offset": 18478,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:a6f95860bd75f4b56f480571b439777949e4e53a",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "10000000e4fa6cda3248ae2a33d963c97febe2db8027e8d7"
+          ],
+          "payload_sha1": "a6f95860bd75f4b56f480571b439777949e4e53a",
+          "record_offset": 18656,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:ef32e21586184be216a4c250759d8838d13e8c1d",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000008ae3e4ceaba888b1339389f958983b5bfec5ddfb",
+            "10000000d3f7b7f72e8bd0dbded608b768e9fc313952e93e"
+          ],
+          "payload_sha1": "ef32e21586184be216a4c250759d8838d13e8c1d",
+          "record_offset": 18838,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:a1be8fcc1fe846e91ffe6aacd42fec2c98070cdd",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "100000003cb742708f484ef27a953090a500e7726ce9b87e"
+          ],
+          "payload_sha1": "a1be8fcc1fe846e91ffe6aacd42fec2c98070cdd",
+          "record_offset": 19016,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:bb4372bf7de4fab9d167fd829b9515085ce8be17",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000002900f0b8c1d46b70e611198962b40b30e9521356",
+            "10000000c41af3fe977a5f693f9999b2127a586adbd2cb11"
+          ],
+          "payload_sha1": "bb4372bf7de4fab9d167fd829b9515085ce8be17",
+          "record_offset": 19198,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:f4342dbcc586f120102e491f2de60feb1a83539e",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "1000000086288df1c220a5e5f0202eea20f09b52ce93a80d"
+          ],
+          "payload_sha1": "f4342dbcc586f120102e491f2de60feb1a83539e",
+          "record_offset": 19376,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:a8ecf92570566283ff1dc9c6fb54eb894e6db07c",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "100000005d4684d4fc3b363412137be51ba1a9c1e1a0e611"
+          ],
+          "payload_sha1": "a8ecf92570566283ff1dc9c6fb54eb894e6db07c",
+          "record_offset": 19554,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:d09bbfb95e8a2ca3ebcba8adc9229c0b0b956ae7",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "100000005a2e88723a431c2e9d28d42ceafc084f6e418746"
+          ],
+          "payload_sha1": "d09bbfb95e8a2ca3ebcba8adc9229c0b0b956ae7",
+          "record_offset": 19736,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:b14ef623adf360b6527cc6a80cd297a0f702ff70",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000194ef9b09ed72f56486a770b5376c9323be6f3aa",
+            "10000000098f5a90420b3eddef31903baf839dd67eb30c7e"
+          ],
+          "payload_sha1": "b14ef623adf360b6527cc6a80cd297a0f702ff70",
+          "record_offset": 19926,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:cfc0e74762ab889db3b6eecead6f2b76c77ba747",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000798de52d65c1d67086c20af1b75c7f09e8dabc49",
+            "10000000745572d0b2b03573ea26daef2124359a2346b98a"
+          ],
+          "payload_sha1": "cfc0e74762ab889db3b6eecead6f2b76c77ba747",
+          "record_offset": 20108,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:80f3157fec09c4ec80af9949784ac6d85b530559",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000003a36382a2a673db7a003581062f48671c1bf89e0",
+            "10000000ce08e8a87949fd161c4e88b370bf9bbf60829148"
+          ],
+          "payload_sha1": "80f3157fec09c4ec80af9949784ac6d85b530559",
+          "record_offset": 20290,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:d3732ed8c6e0fdd251a14cf797d08eed821e5ed4",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "0100000096ed3e4973c03ae212c6df1e0935ecba912f1161",
+            "10000000745572d0b2b03573ea26daef2124359a2346b98a"
+          ],
+          "payload_sha1": "d3732ed8c6e0fdd251a14cf797d08eed821e5ed4",
+          "record_offset": 20468,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:71f9ba09c9d28d4636548b6f973f61ed9c49c5bc",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d4d30ad033a02ee3d53ee0f677918af978d4f6f2",
+            "10000000c8844e6baa792ac35059d665f0efb1f3014945f8"
+          ],
+          "payload_sha1": "71f9ba09c9d28d4636548b6f973f61ed9c49c5bc",
+          "record_offset": 20646,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:725bb16a2eb5d647356eb513687aa34f1a9af654",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d4d30ad033a02ee3d53ee0f677918af978d4f6f2",
+            "10000000c8844e6baa792ac35059d665f0efb1f3014945f8"
+          ],
+          "payload_sha1": "725bb16a2eb5d647356eb513687aa34f1a9af654",
+          "record_offset": 20836,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:586665ba5071470f72b8fc2b24acc85067761099",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "100000007270b88d64d238efb52937683622084808c321b5"
+          ],
+          "payload_sha1": "586665ba5071470f72b8fc2b24acc85067761099",
+          "record_offset": 21026,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:ff922d3a898feb38a073f6c31359d4d3b7b5af8d",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "100000002bd2b50072a8f2e59e5f25a7071c3ac3e368a079"
+          ],
+          "payload_sha1": "ff922d3a898feb38a073f6c31359d4d3b7b5af8d",
+          "record_offset": 21208,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:372fbe71e31a396c8152c84e2613a4f858f48937",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "100000007147958deadceb401a09878162be64360b18d7e0"
+          ],
+          "payload_sha1": "372fbe71e31a396c8152c84e2613a4f858f48937",
+          "record_offset": 21398,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:ee1488d3a2551b444173bf2cb78eaabcd8c3a703",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "0100000004f41f95e266d266ba1a3716c31ecf5f25b0f149",
+            "10000000d9c612a9eb1a56ac80ee33268eaa99fa28e858cb"
+          ],
+          "payload_sha1": "ee1488d3a2551b444173bf2cb78eaabcd8c3a703",
+          "record_offset": 21576,
+          "payload_size": 146
+        },
+        {
+          "identity": "0:11:ce8fdb6bf2ea694107aaed5fd86b619c9f50b521",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "10000000ef69d6c860fdad34e79d82342512465b1c9d2db7"
+          ],
+          "payload_sha1": "ce8fdb6bf2ea694107aaed5fd86b619c9f50b521",
+          "record_offset": 21746,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:104d62e6d9dcb4b2bf0885fc5ffb1624163168f2",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000003a36382a2a673db7a003581062f48671c1bf89e0",
+            "10000000ce08e8a87949fd161c4e88b370bf9bbf60829148"
+          ],
+          "payload_sha1": "104d62e6d9dcb4b2bf0885fc5ffb1624163168f2",
+          "record_offset": 21924,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:e37839a1ea768c989fda82fbcdb30e58ef742a3c",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000000d47f090f8bcc8dc629e8ae93aa8d6005b1cb42f",
+            "10000000b0c04ab71978c9d066d60ffd217c865f337f4fe1"
+          ],
+          "payload_sha1": "e37839a1ea768c989fda82fbcdb30e58ef742a3c",
+          "record_offset": 22102,
+          "payload_size": 138
+        },
+        {
+          "identity": "0:11:e06aebf92f1b4b1e422218c6cdcc756f68aabaff",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "0100000016a2f58f724cd4fabf9be76738dba7603d895494",
+            "100000005f8bfe073bd16eb82e069d94c55eb9f21dddfb24"
+          ],
+          "payload_sha1": "e06aebf92f1b4b1e422218c6cdcc756f68aabaff",
+          "record_offset": 22264,
+          "payload_size": 138
+        },
+        {
+          "identity": "0:11:f7935c570bb1f16e0e687fc95a392a89e29f8299",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "100000007147958deadceb401a09878162be64360b18d7e0"
+          ],
+          "payload_sha1": "f7935c570bb1f16e0e687fc95a392a89e29f8299",
+          "record_offset": 22426,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:4e61005e4a5c198a7fe049d70a7eff8cdd161252",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "100000007147958deadceb401a09878162be64360b18d7e0"
+          ],
+          "payload_sha1": "4e61005e4a5c198a7fe049d70a7eff8cdd161252",
+          "record_offset": 22608,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:aa4c4d3d2f597fca94de9b59f90af6b8091d63b5",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "1000000062e2469edab046433db7f77d74432e5d9fbf5de6"
+          ],
+          "payload_sha1": "aa4c4d3d2f597fca94de9b59f90af6b8091d63b5",
+          "record_offset": 22790,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:49e4b6e845818738c8fb965a3219eaeb1299987f",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "10000000a0a5123994e725c5ea874906b1098d2566b32fab"
+          ],
+          "payload_sha1": "49e4b6e845818738c8fb965a3219eaeb1299987f",
+          "record_offset": 22968,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:425163a204eed2d7455915b4371917716ee61651",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "100000000b810aec519918e3502ccc31491ee31301bb979e"
+          ],
+          "payload_sha1": "425163a204eed2d7455915b4371917716ee61651",
+          "record_offset": 23146,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:919c6dac957e5a7e7b3ccf6d86a2261848fdc13c",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "1000000077c14ad9ff8b73856d59eddbd34e6df1989f2d9b"
+          ],
+          "payload_sha1": "919c6dac957e5a7e7b3ccf6d86a2261848fdc13c",
+          "record_offset": 23324,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:36760ffa57089abd2c624c2167d3528ccfc83f93",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000481ffb896763de97c7573143bd856f922dc7c45a",
+            "100000008f79b4dadfe413d37e0acdc2298921a20e1a1601"
+          ],
+          "payload_sha1": "36760ffa57089abd2c624c2167d3528ccfc83f93",
+          "record_offset": 23502,
+          "payload_size": 162
+        },
+        {
+          "identity": "0:11:f98f7ca7b11e016b177a57daac5652485f2a391d",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "0100000096ed3e4973c03ae212c6df1e0935ecba912f1161",
+            "10000000745572d0b2b03573ea26daef2124359a2346b98a"
+          ],
+          "payload_sha1": "f98f7ca7b11e016b177a57daac5652485f2a391d",
+          "record_offset": 23688,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:4885ca24e8a12fd32e2fe4af076e1be40a1ead65",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000798de52d65c1d67086c20af1b75c7f09e8dabc49",
+            "10000000745572d0b2b03573ea26daef2124359a2346b98a"
+          ],
+          "payload_sha1": "4885ca24e8a12fd32e2fe4af076e1be40a1ead65",
+          "record_offset": 23866,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:f347a20298501d2507b6e3df6fd4bf5990509ac9",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000948f564f3269b00a7f27b09cffd74c2fb13ad235",
+            "100000002ac70c843a82d39fd88a8026473e6e351f2e348e"
+          ],
+          "payload_sha1": "f347a20298501d2507b6e3df6fd4bf5990509ac9",
+          "record_offset": 24048,
+          "payload_size": 162
+        },
+        {
+          "identity": "0:11:9cd3a2b03a3a16648714e2bd622feea6c46a5825",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "1000000062e2469edab046433db7f77d74432e5d9fbf5de6"
+          ],
+          "payload_sha1": "9cd3a2b03a3a16648714e2bd622feea6c46a5825",
+          "record_offset": 24234,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:469fa11845fe37483c990ce5c8b798bd5d3cba34",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "100000000b810aec519918e3502ccc31491ee31301bb979e"
+          ],
+          "payload_sha1": "469fa11845fe37483c990ce5c8b798bd5d3cba34",
+          "record_offset": 24412,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:6e4bd99e3f615f3edf3beacdfa5b1887041641e8",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "1000000070a31ad5591dd0d01a165ee2d4e5370f9c6da613"
+          ],
+          "payload_sha1": "6e4bd99e3f615f3edf3beacdfa5b1887041641e8",
+          "record_offset": 24590,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:0e3b0d292167908ffaef7fd51ffe1fcae774881e",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "10000000d584dcfcc653b9ce163ab6bb029623241380e036"
+          ],
+          "payload_sha1": "0e3b0d292167908ffaef7fd51ffe1fcae774881e",
+          "record_offset": 24780,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:e453a178889b40174a930ded5fbb58b90481609c",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "10000000b7ca8fa624dd4b7bd6c0d7a8ad365fd5106b2bd6"
+          ],
+          "payload_sha1": "e453a178889b40174a930ded5fbb58b90481609c",
+          "record_offset": 24958,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:cfde522c3f78d338a92009d1add04a39f495b85e",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000002900f0b8c1d46b70e611198962b40b30e9521356",
+            "10000000cf3de748f2c98eba265efeb38d123951324eb9f2"
+          ],
+          "payload_sha1": "cfde522c3f78d338a92009d1add04a39f495b85e",
+          "record_offset": 25136,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:bff8afa6eb818bf27aa69191eca134e13616fb79",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "0100000039a5ceea912eb5faa7ce1823a337754f7b672fb6",
+            "1000000026f665b2703a72293c584b148cddac7de786ec4a"
+          ],
+          "payload_sha1": "bff8afa6eb818bf27aa69191eca134e13616fb79",
+          "record_offset": 25314,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:e4020156ca43bd568313d79619dd8267659bac81",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b1e6ffbe806b04b468bb516192d759f63a5c15d2",
+            "10000000aaeaef726239fae89e6e83f072b81035b91ef17c"
+          ],
+          "payload_sha1": "e4020156ca43bd568313d79619dd8267659bac81",
+          "record_offset": 25492,
+          "payload_size": 146
+        },
+        {
+          "identity": "0:11:da9f7a7ef99b67ac0ae69144d3a771a17ba10d0a",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b1e6ffbe806b04b468bb516192d759f63a5c15d2",
+            "10000000aaeaef726239fae89e6e83f072b81035b91ef17c"
+          ],
+          "payload_sha1": "da9f7a7ef99b67ac0ae69144d3a771a17ba10d0a",
+          "record_offset": 25662,
+          "payload_size": 146
+        },
+        {
+          "identity": "0:11:9a96ab996056c007ef3b2adacd911ad473e1fc0a",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000003fd98757025273333db790f6481a590dc0c96113",
+            "10000000aaeaef726239fae89e6e83f072b81035b91ef17c"
+          ],
+          "payload_sha1": "9a96ab996056c007ef3b2adacd911ad473e1fc0a",
+          "record_offset": 25832,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:93e0e8a6bbd2e83e3c13bbb7a536f33f249cfad2",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b1e6ffbe806b04b468bb516192d759f63a5c15d2",
+            "10000000aaeaef726239fae89e6e83f072b81035b91ef17c"
+          ],
+          "payload_sha1": "93e0e8a6bbd2e83e3c13bbb7a536f33f249cfad2",
+          "record_offset": 26010,
+          "payload_size": 146
+        },
+        {
+          "identity": "0:11:62a129ae8463a2306b7dad03c62ef1a6e0074c91",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000fd1cd5a35ea3d729abd0e4114553b4963d6ae1c4",
+            "10000000aaeaef726239fae89e6e83f072b81035b91ef17c"
+          ],
+          "payload_sha1": "62a129ae8463a2306b7dad03c62ef1a6e0074c91",
+          "record_offset": 26180,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:685215d5bb7603906b6013802f1ec2b49dc598c6",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000004599a3e6ad08a04fee473a674027f0906cee8f80",
+            "1000000087df5305be11c2b9eb9bae8ff766b6a8e603a38e"
+          ],
+          "payload_sha1": "685215d5bb7603906b6013802f1ec2b49dc598c6",
+          "record_offset": 26358,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:4fe5bbe05e5e8e9aaae4b06eb3bfc96d96b9b179",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000ae603de8616185ab410492049561044e632cb9ad",
+            "1000000048372f05327c1664d1789d816c6221e35c522abe"
+          ],
+          "payload_sha1": "4fe5bbe05e5e8e9aaae4b06eb3bfc96d96b9b179",
+          "record_offset": 26536,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:2df721b2c5335eb91abf2bffb61ac88d9f5d17eb",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "1000000060e89a01cc774de6be8686bf04069da76aab852b"
+          ],
+          "payload_sha1": "2df721b2c5335eb91abf2bffb61ac88d9f5d17eb",
+          "record_offset": 26714,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:16c7834d4c5945a7ea9c61105005eb3a396942d8",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "1000000060e89a01cc774de6be8686bf04069da76aab852b"
+          ],
+          "payload_sha1": "16c7834d4c5945a7ea9c61105005eb3a396942d8",
+          "record_offset": 26904,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:b66dea95c2b51857531b842d228146759137df79",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "1000000060e89a01cc774de6be8686bf04069da76aab852b"
+          ],
+          "payload_sha1": "b66dea95c2b51857531b842d228146759137df79",
+          "record_offset": 27094,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:b1dc45c78a57b100df491d7520b30161914a4a28",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "10000000e2a1cfbec9ed64c218cc1fb534115577f2485d98"
+          ],
+          "payload_sha1": "b1dc45c78a57b100df491d7520b30161914a4a28",
+          "record_offset": 27276,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:b97273bed8947e7bb0745c043acf83d2f37622fa",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "10000000ca11a78e695046ffa91b54c39b7c3f28d81739e0"
+          ],
+          "payload_sha1": "b97273bed8947e7bb0745c043acf83d2f37622fa",
+          "record_offset": 27454,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:1bc35df89451fe65ee0f93ed88bf8b465ae9e3c6",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "10000000ca11a78e695046ffa91b54c39b7c3f28d81739e0"
+          ],
+          "payload_sha1": "1bc35df89451fe65ee0f93ed88bf8b465ae9e3c6",
+          "record_offset": 27632,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:16f785932644ee6490a71169819e4cdd66594605",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "10000000e2a1cfbec9ed64c218cc1fb534115577f2485d98"
+          ],
+          "payload_sha1": "16f785932644ee6490a71169819e4cdd66594605",
+          "record_offset": 27810,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:f5bd367bff8d84cf177e0b12b5be605d963b2a2b",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "1000000060e89a01cc774de6be8686bf04069da76aab852b"
+          ],
+          "payload_sha1": "f5bd367bff8d84cf177e0b12b5be605d963b2a2b",
+          "record_offset": 27988,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:a3d17997d7edb73091f19a7bd673528dc5f28db2",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000ae603de8616185ab410492049561044e632cb9ad",
+            "10000000c71b6186b12be71c6e3eb80d237728214103552b"
+          ],
+          "payload_sha1": "a3d17997d7edb73091f19a7bd673528dc5f28db2",
+          "record_offset": 28170,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:d2d208989e8ab95785e46bfae2ea1c4b4c99a2c1",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "100000007f73498bdf33aab40ef82ce74b2c530a4231343f"
+          ],
+          "payload_sha1": "d2d208989e8ab95785e46bfae2ea1c4b4c99a2c1",
+          "record_offset": 28348,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:ac5ce245c3bc42dd3ea703799a8993166b71b4ea",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "100000007f73498bdf33aab40ef82ce74b2c530a4231343f"
+          ],
+          "payload_sha1": "ac5ce245c3bc42dd3ea703799a8993166b71b4ea",
+          "record_offset": 28526,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:9d183fb67f946a4471289fe04e6439f035e1b090",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "10000000be7bfbb13b6c779ec51171a2746b91689cb6b4bd"
+          ],
+          "payload_sha1": "9d183fb67f946a4471289fe04e6439f035e1b090",
+          "record_offset": 28708,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:e8b8f104bf0530ca4e765c20886e10202d6dbed9",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "10000000be7bfbb13b6c779ec51171a2746b91689cb6b4bd"
+          ],
+          "payload_sha1": "e8b8f104bf0530ca4e765c20886e10202d6dbed9",
+          "record_offset": 28898,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:897c5253d0a270a4560e3192ebb63c5bd668f281",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "0100000006b601bc53d9d6e059cde153de1cf210c0998e4b",
+            "100000007cc4a85afd4e6a287a14c6129b2a01090014f402"
+          ],
+          "payload_sha1": "897c5253d0a270a4560e3192ebb63c5bd668f281",
+          "record_offset": 29088,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:9509e695a8da0b95d1b8919ddeccb9ec58714125",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "10000000568cb774d4b9305d06d628c350f8e305e0bcd39c"
+          ],
+          "payload_sha1": "9509e695a8da0b95d1b8919ddeccb9ec58714125",
+          "record_offset": 29266,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:18f8048d01f322edb8caa5ac5a8f6adff7859c70",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000fa91f7dfdfb462ee8fd3c7b6b19ba3436a75e797",
+            "1000000056318d560e7a0aafc47c4086b20831bc70acd722"
+          ],
+          "payload_sha1": "18f8048d01f322edb8caa5ac5a8f6adff7859c70",
+          "record_offset": 29456,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:8bc447a5123a2f1fa2751806456d05f9f0fdf012",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000009c881237cd4d4fce0a8cd1f5177cde18c04e4877",
+            "10000000aa2579c5585ed9dc86ef91222fff3d6e074fcfba"
+          ],
+          "payload_sha1": "8bc447a5123a2f1fa2751806456d05f9f0fdf012",
+          "record_offset": 29634,
+          "payload_size": 142
+        },
+        {
+          "identity": "0:11:428800b0cc03cc210c0fac515b116d992adf75ba",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000005d2f3439aa7466b8894e940e4c47be9a661b611c",
+            "1000000056b6b2099874c5350093876dff86404230095ee5"
+          ],
+          "payload_sha1": "428800b0cc03cc210c0fac515b116d992adf75ba",
+          "record_offset": 29800,
+          "payload_size": 150
+        },
+        {
+          "identity": "0:11:eb88319753b2144387aa15511c9728fff77ecc0d",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000009c881237cd4d4fce0a8cd1f5177cde18c04e4877",
+            "10000000aa2579c5585ed9dc86ef91222fff3d6e074fcfba"
+          ],
+          "payload_sha1": "eb88319753b2144387aa15511c9728fff77ecc0d",
+          "record_offset": 29974,
+          "payload_size": 142
+        },
+        {
+          "identity": "0:11:5fde6d7a268c15efea7350730203b763da57764c",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000ae603de8616185ab410492049561044e632cb9ad",
+            "1000000048372f05327c1664d1789d816c6221e35c522abe"
+          ],
+          "payload_sha1": "5fde6d7a268c15efea7350730203b763da57764c",
+          "record_offset": 30140,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:1815753d7a26c374fb100ccdf0453c2085040aa4",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000004b7379306fe4949d894960dbf9f09018751e780e",
+            "1000000048372f05327c1664d1789d816c6221e35c522abe"
+          ],
+          "payload_sha1": "1815753d7a26c374fb100ccdf0453c2085040aa4",
+          "record_offset": 30318,
+          "payload_size": 162
+        },
+        {
+          "identity": "0:11:fb0861c3219d65fb56ffb7f75d0e8902b155cffc",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000f29e0e1eeb0d30b3e62e36574b1572b964559a09",
+            "1000000036743de0851f6e1e3abe182dede9738bb83423cb"
+          ],
+          "payload_sha1": "fb0861c3219d65fb56ffb7f75d0e8902b155cffc",
+          "record_offset": 30504,
+          "payload_size": 150
+        },
+        {
+          "identity": "0:11:71d0dbcabb272d0ddc972b78cc41242dd3a3eddb",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000f29e0e1eeb0d30b3e62e36574b1572b964559a09",
+            "1000000036743de0851f6e1e3abe182dede9738bb83423cb"
+          ],
+          "payload_sha1": "71d0dbcabb272d0ddc972b78cc41242dd3a3eddb",
+          "record_offset": 30678,
+          "payload_size": 150
+        },
+        {
+          "identity": "0:11:9af6624552a1289a4ba6e0d283365a67d1efb58a",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "0100000016a2f58f724cd4fabf9be76738dba7603d895494",
+            "100000000360ca5b63324572bc26cf680d57e52c948b4a63"
+          ],
+          "payload_sha1": "9af6624552a1289a4ba6e0d283365a67d1efb58a",
+          "record_offset": 30852,
+          "payload_size": 138
+        },
+        {
+          "identity": "0:11:3fd2f5a43d968da29c35935f2ead4b7d7728c714",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "0100000016a2f58f724cd4fabf9be76738dba7603d895494",
+            "1000000005fa19fbcc26302aaec1319715f68799b99b9ea9"
+          ],
+          "payload_sha1": "3fd2f5a43d968da29c35935f2ead4b7d7728c714",
+          "record_offset": 31014,
+          "payload_size": 138
+        },
+        {
+          "identity": "0:11:4232d787c03cb7f8e452cfb6daf13c06660ec474",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000004b7379306fe4949d894960dbf9f09018751e780e",
+            "1000000048372f05327c1664d1789d816c6221e35c522abe"
+          ],
+          "payload_sha1": "4232d787c03cb7f8e452cfb6daf13c06660ec474",
+          "record_offset": 31176,
+          "payload_size": 162
+        },
+        {
+          "identity": "0:11:cbcc7284a4960f73bbcf7a0f499ff44f96231e49",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "1000000062e2469edab046433db7f77d74432e5d9fbf5de6"
+          ],
+          "payload_sha1": "cbcc7284a4960f73bbcf7a0f499ff44f96231e49",
+          "record_offset": 31362,
+          "payload_size": 150
+        },
+        {
+          "identity": "0:11:17164aa607b0c1fa8e2eed0131b0672534f45639",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "100000000b810aec519918e3502ccc31491ee31301bb979e"
+          ],
+          "payload_sha1": "17164aa607b0c1fa8e2eed0131b0672534f45639",
+          "record_offset": 31536,
+          "payload_size": 150
+        },
+        {
+          "identity": "0:11:834d49c81a61c575ddc93eeac74c805fcf5ea7fb",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "10000000a0d606456a9de95e38d2feb1746f0bfe07be5cf7"
+          ],
+          "payload_sha1": "834d49c81a61c575ddc93eeac74c805fcf5ea7fb",
+          "record_offset": 31710,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:610010667b983ee72e80c6a7505a275a70cf3174",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "10000000a0d606456a9de95e38d2feb1746f0bfe07be5cf7"
+          ],
+          "payload_sha1": "610010667b983ee72e80c6a7505a275a70cf3174",
+          "record_offset": 31900,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:4f277f15036a7b9a9f6b666093cb62c884e33dd0",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "100000003cb742708f484ef27a953090a500e7726ce9b87e"
+          ],
+          "payload_sha1": "4f277f15036a7b9a9f6b666093cb62c884e33dd0",
+          "record_offset": 32090,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:7db2f7a884c82e37be114195746479d37b1e22e2",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "10000000d584dcfcc653b9ce163ab6bb029623241380e036"
+          ],
+          "payload_sha1": "7db2f7a884c82e37be114195746479d37b1e22e2",
+          "record_offset": 32280,
+          "payload_size": 150
+        },
+        {
+          "identity": "0:11:038d474819a999846251723424638b52e7204c2d",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "10000000d584dcfcc653b9ce163ab6bb029623241380e036"
+          ],
+          "payload_sha1": "038d474819a999846251723424638b52e7204c2d",
+          "record_offset": 32454,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:995eeec98d2861683839d52e7500f2cd501dc2d1",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "10000000b7ca8fa624dd4b7bd6c0d7a8ad365fd5106b2bd6"
+          ],
+          "payload_sha1": "995eeec98d2861683839d52e7500f2cd501dc2d1",
+          "record_offset": 32632,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:2f2e0c81d054c7048a0266cd6e5c6765653625c9",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "1000000060e89a01cc774de6be8686bf04069da76aab852b"
+          ],
+          "payload_sha1": "2f2e0c81d054c7048a0266cd6e5c6765653625c9",
+          "record_offset": 32810,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:aab2605eb415d3cd659059165a3c98c2bce2a24d",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "10000000e2a1cfbec9ed64c218cc1fb534115577f2485d98"
+          ],
+          "payload_sha1": "aab2605eb415d3cd659059165a3c98c2bce2a24d",
+          "record_offset": 33000,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:def6dad59b5c744db694815a7f5a176f2f97a201",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "10000000ca11a78e695046ffa91b54c39b7c3f28d81739e0"
+          ],
+          "payload_sha1": "def6dad59b5c744db694815a7f5a176f2f97a201",
+          "record_offset": 33178,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:d0fc85058bb08ecbe38c7820729dcc366cdee842",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000344ef2785e78d6ffc29a39936446c486520bf504",
+            "10000000c57e7c134dcf107a540a13fb22afaa193df0a7ea"
+          ],
+          "payload_sha1": "d0fc85058bb08ecbe38c7820729dcc366cdee842",
+          "record_offset": 33356,
+          "payload_size": 146
+        },
+        {
+          "identity": "0:11:e4a10ccf6d9cf6948babe329bddab47be1a8534c",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "100000002dd46d5092c22448c12c3b8b6b4222a295e31fd2"
+          ],
+          "payload_sha1": "e4a10ccf6d9cf6948babe329bddab47be1a8534c",
+          "record_offset": 33526,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:62780f82b2f525b7c4156a3bceff074f6b71f3b2",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "100000007f73498bdf33aab40ef82ce74b2c530a4231343f"
+          ],
+          "payload_sha1": "62780f82b2f525b7c4156a3bceff074f6b71f3b2",
+          "record_offset": 33708,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:795b87252f1311413500975d2c63b4fa88a2f410",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "10000000bb3bce978d9e2e752918f795d6ca4ee154586363"
+          ],
+          "payload_sha1": "795b87252f1311413500975d2c63b4fa88a2f410",
+          "record_offset": 33890,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:68616b427f384af07fa66d540dee32cd2ce41ee3",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "10000000bb3bce978d9e2e752918f795d6ca4ee154586363"
+          ],
+          "payload_sha1": "68616b427f384af07fa66d540dee32cd2ce41ee3",
+          "record_offset": 34080,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:e9049ceda0828805efae79b5bbc5c25b8be36007",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "10000000ffe03e20d8a896bd1546225a7687a382917bf91b"
+          ],
+          "payload_sha1": "e9049ceda0828805efae79b5bbc5c25b8be36007",
+          "record_offset": 34270,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:b88c806f69866e6d9dedc60974c3abc0468240c8",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000007288fc568aa797fcb70f2d139fcd0f6f4dabeec3",
+            "10000000adce05ffaa0e783530d507cb3b264cea1f20cd43"
+          ],
+          "payload_sha1": "b88c806f69866e6d9dedc60974c3abc0468240c8",
+          "record_offset": 34460,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:076df9a830a525d0f53dd34009342b454e363950",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "100000001962576a734a2d250abb63e2ddde8312721732a2"
+          ],
+          "payload_sha1": "076df9a830a525d0f53dd34009342b454e363950",
+          "record_offset": 34638,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:56838d0fcc55d66d5aa4de983c3302a84177c9a0",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "10000000568cb774d4b9305d06d628c350f8e305e0bcd39c"
+          ],
+          "payload_sha1": "56838d0fcc55d66d5aa4de983c3302a84177c9a0",
+          "record_offset": 34828,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:242252f1e823848eee3ca6b96bc9c791f20b19f3",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "100000003cb742708f484ef27a953090a500e7726ce9b87e"
+          ],
+          "payload_sha1": "242252f1e823848eee3ca6b96bc9c791f20b19f3",
+          "record_offset": 35018,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:72131b7f57397755a651c2aa5c6bf4e9ce1b82b8",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "10000000e2a1cfbec9ed64c218cc1fb534115577f2485d98"
+          ],
+          "payload_sha1": "72131b7f57397755a651c2aa5c6bf4e9ce1b82b8",
+          "record_offset": 35208,
+          "payload_size": 150
+        },
+        {
+          "identity": "0:11:27fd2c8f576c874a266702ecfee2153f05f73b3d",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "10000000ca11a78e695046ffa91b54c39b7c3f28d81739e0"
+          ],
+          "payload_sha1": "27fd2c8f576c874a266702ecfee2153f05f73b3d",
+          "record_offset": 35382,
+          "payload_size": 150
+        },
+        {
+          "identity": "0:11:2b07165b6f73a9e676834526c1b317d6fab172bb",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "0100000096ed3e4973c03ae212c6df1e0935ecba912f1161",
+            "10000000d322b816587fae39548ab48647835dbc98288730"
+          ],
+          "payload_sha1": "2b07165b6f73a9e676834526c1b317d6fab172bb",
+          "record_offset": 35556,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:4ecb6b566f3352d00d109a5f1121caf9300691d9",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "100000003cb742708f484ef27a953090a500e7726ce9b87e"
+          ],
+          "payload_sha1": "4ecb6b566f3352d00d109a5f1121caf9300691d9",
+          "record_offset": 35734,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:23a9e640fdecb5ce33ce26c143ad6b3ddd784714",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "10000000be7bfbb13b6c779ec51171a2746b91689cb6b4bd"
+          ],
+          "payload_sha1": "23a9e640fdecb5ce33ce26c143ad6b3ddd784714",
+          "record_offset": 35924,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:509ecf4e6e786846e20f3877ad02cf559eb3d2dd",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "10000000be7bfbb13b6c779ec51171a2746b91689cb6b4bd"
+          ],
+          "payload_sha1": "509ecf4e6e786846e20f3877ad02cf559eb3d2dd",
+          "record_offset": 36114,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:d91e3a9b9d82845933f502dcf5281ab285fc3acb",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "10000000b7ca8fa624dd4b7bd6c0d7a8ad365fd5106b2bd6"
+          ],
+          "payload_sha1": "d91e3a9b9d82845933f502dcf5281ab285fc3acb",
+          "record_offset": 36304,
+          "payload_size": 150
+        },
+        {
+          "identity": "0:11:ad7ce223b067e33fbe3fbb50c8936e87e464be2d",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000008214589ed88e9e88859338a7e3bcc0888d2ee55a",
+            "1000000036743de0851f6e1e3abe182dede9738bb83423cb"
+          ],
+          "payload_sha1": "ad7ce223b067e33fbe3fbb50c8936e87e464be2d",
+          "record_offset": 36478,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:04c6850d9caeb843c3170e257755faef35063912",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000008214589ed88e9e88859338a7e3bcc0888d2ee55a",
+            "1000000036743de0851f6e1e3abe182dede9738bb83423cb"
+          ],
+          "payload_sha1": "04c6850d9caeb843c3170e257755faef35063912",
+          "record_offset": 36660,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:7498c04aa7a8fa2fd81b71763aba92f888e9de56",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "100000006856b4b9279aa2d702ec253b91f4df5929fb0d72"
+          ],
+          "payload_sha1": "7498c04aa7a8fa2fd81b71763aba92f888e9de56",
+          "record_offset": 36842,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:d44b68e56d14cfcddadd76fa04d7217ac913366d",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "10000000568cb774d4b9305d06d628c350f8e305e0bcd39c"
+          ],
+          "payload_sha1": "d44b68e56d14cfcddadd76fa04d7217ac913366d",
+          "record_offset": 37032,
+          "payload_size": 166
+        },
+        {
+          "identity": "0:11:a656a5e799de1728c22516b87505a46779f3916b",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000005a252a5e00780556b29328373005246e01f8f4d2",
+            "10000000a271f19cdd07346e258dd8f46ddb05a3d66c52a6"
+          ],
+          "payload_sha1": "a656a5e799de1728c22516b87505a46779f3916b",
+          "record_offset": 37222,
+          "payload_size": 146
+        },
+        {
+          "identity": "0:11:7bf484e4708fa3b3ef4eb3b58fc4a2e9ce74fdd3",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "010000004cb7ae073363c8bc19642e49ac96b22ef820153c",
+            "100000000b89c180c4d8047be2ded2b12141feb304d7a7ef"
+          ],
+          "payload_sha1": "7bf484e4708fa3b3ef4eb3b58fc4a2e9ce74fdd3",
+          "record_offset": 37392,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:e8c80e33b5feccd17adeb9f4fdd2a2fb3b667a8d",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "0100000039a5ceea912eb5faa7ce1823a337754f7b672fb6",
+            "1000000026f665b2703a72293c584b148cddac7de786ec4a"
+          ],
+          "payload_sha1": "e8c80e33b5feccd17adeb9f4fdd2a2fb3b667a8d",
+          "record_offset": 37570,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:d2e5a81a211cc767240607726c7c8dda06cfecda",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000ae603de8616185ab410492049561044e632cb9ad",
+            "10000000c71b6186b12be71c6e3eb80d237728214103552b"
+          ],
+          "payload_sha1": "d2e5a81a211cc767240607726c7c8dda06cfecda",
+          "record_offset": 37748,
+          "payload_size": 154
+        }
+      ]
+    },
+    "v158-warm-check": {
+      "map": "c1m1_hotel",
+      "new_records_after_menu": 9,
+      "new_pipeline_recipes": 9,
+      "new_library_keys": 0,
+      "records": [
+        {
+          "identity": "0:11:0cc3a512af0dec8395a45459b39c76153005133a",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "100000008dc006db4349fe84209ed861c1e9290cae658f47"
+          ],
+          "payload_sha1": "0cc3a512af0dec8395a45459b39c76153005133a",
+          "record_offset": 42860,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:732d00f1c9c362d827277ebd5a36f835374503a3",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "1000000048f8d9a34566029286d236c18b485ec978d1e82a"
+          ],
+          "payload_sha1": "732d00f1c9c362d827277ebd5a36f835374503a3",
+          "record_offset": 43042,
+          "payload_size": 154
+        },
+        {
+          "identity": "0:11:4b1ec8e5e9205585c45e378a1e13c48c1935b9f5",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000a0bf0159dda87f463f89dbe3d3f1c735c5a48eb5",
+            "10000000e0d63da06a799edd7a718f7e4bd1ba2db493c4d2"
+          ],
+          "payload_sha1": "4b1ec8e5e9205585c45e378a1e13c48c1935b9f5",
+          "record_offset": 43220,
+          "payload_size": 158
+        },
+        {
+          "identity": "0:11:b4cdfcf738769968552551312a55a856b9f9967a",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "10000000a0a5123994e725c5ea874906b1098d2566b32fab"
+          ],
+          "payload_sha1": "b4cdfcf738769968552551312a55a856b9f9967a",
+          "record_offset": 43402,
+          "payload_size": 150
+        },
+        {
+          "identity": "0:11:0874e1643aaf97128a27ed56588ef0647facc383",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "10000000d47edb2c483eb78e53ebc39921e0dbf477b36067"
+          ],
+          "payload_sha1": "0874e1643aaf97128a27ed56588ef0647facc383",
+          "record_offset": 43576,
+          "payload_size": 150
+        },
+        {
+          "identity": "0:11:7513d7aa9e5df90688b79f98a669cdd35982db02",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "1000000077c14ad9ff8b73856d59eddbd34e6df1989f2d9b"
+          ],
+          "payload_sha1": "7513d7aa9e5df90688b79f98a669cdd35982db02",
+          "record_offset": 43750,
+          "payload_size": 150
+        },
+        {
+          "identity": "0:11:3c756602d38049fdde3ea45c348f999ca2876106",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "1000000095ae4a89978cb7f480ff0ab9abf9434e45622068"
+          ],
+          "payload_sha1": "3c756602d38049fdde3ea45c348f999ca2876106",
+          "record_offset": 43924,
+          "payload_size": 162
+        },
+        {
+          "identity": "0:11:c297ecd83bb47d9928f2a7e364db2ed490b4f5c3",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000d1fc414da250c3ba664a32292225c95509b341f3",
+            "100000003cb742708f484ef27a953090a500e7726ce9b87e"
+          ],
+          "payload_sha1": "c297ecd83bb47d9928f2a7e364db2ed490b4f5c3",
+          "record_offset": 44110,
+          "payload_size": 162
+        },
+        {
+          "identity": "0:11:0bc903569d4acddebeb69bd5a63097d000a1d113",
+          "entry_type": 0,
+          "stage_mask": 17,
+          "shader_keys": [
+            "01000000b055f12d0c1be9ca25b3ec8a971768a540f64269",
+            "1000000080897f59c650bf8bde946931d4f208bd1943045f"
+          ],
+          "payload_sha1": "0bc903569d4acddebeb69bd5a63097d000a1d113",
+          "record_offset": 44296,
+          "payload_size": 150
+        }
+      ]
+    }
+  },
+  "scope": "One observed c1m1_hotel startup/encounter; no full-map coverage or automatic prewarm policy. Recipes are existing DXVK state-cache records, not compiled GPU binary bundles.",
+  "comparison_limit": "Cold v157 and subsequent warm v158 share identical DXVK/driver but different libmain and uncontrolled encounter timing. Summed pipeline durations run across workers and are not wall time, stutter savings or an FPS comparison."
+}

@@ -1,0 +1,14 @@
+In file included from /home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/performance-batch6-2026-12-05/storage-arm64/test.c:7:
+/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/performance-batch6-2026-12-05/storage-arm64/renderer_profile.c:12:10: error: 'SDL3/SDL.h' file not found with <angled> include; use "quotes" instead
+   12 | #include <SDL3/SDL.h>
+      |          ^~~~~~~~~~~~
+      |          "SDL3/SDL.h"
+1 error generated.
+Traceback (most recent call last):
+  File "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/renderer_storage_test.py", line 158, in <module>
+    subprocess.run([a.cc, *flags, str(out / 'test.c'), '-o', str(binary)], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang', '-std=c11', '-O2', '-g', '-D__ANDROID__', '-I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime', '/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/performance-batch6-2026-12-05/storage-arm64/test.c', '-o', '/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/performance-batch6-2026-12-05/storage-arm64/renderer-storage-test']' returned non-zero exit status 1.

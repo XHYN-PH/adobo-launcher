@@ -1,0 +1,344 @@
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+> Task :app:checkReleaseAarMetadata UP-TO-DATE
+> Task :app:generateReleaseResValues UP-TO-DATE
+> Task :app:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :app:generateReleaseResources UP-TO-DATE
+> Task :app:mergeReleaseResources UP-TO-DATE
+> Task :app:packageReleaseResources UP-TO-DATE
+> Task :app:parseReleaseLocalResources UP-TO-DATE
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease UP-TO-DATE
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:javaPreCompileRelease UP-TO-DATE
+> Task :app:mergeReleaseShaders UP-TO-DATE
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets UP-TO-DATE
+> Task :app:compressReleaseAssets UP-TO-DATE
+> Task :app:checkReleaseDuplicateClasses UP-TO-DATE
+> Task :app:desugarReleaseFileDependencies UP-TO-DATE
+> Task :app:mergeExtDexRelease UP-TO-DATE
+> Task :app:mergeLibDexRelease UP-TO-DATE
+> Task :app:configureCMakeRelWithDebInfo[arm64-v8a]
+
+> Task :app:buildCMakeRelWithDebInfo[arm64-v8a]
+C/C++: ninja: Entering directory `/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/.cxx/RelWithDebInfo/416q6i38/arm64-v8a'
+C/C++: /home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android31 --sysroot=/home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DANDROID -DL4D2_NATIVE_VULKAN_PROBE=1 -DL4D2_RECOMP -D__ANDROID__ -Dmain_EXPORTS -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/dxvk-gplall/include/vulkan/include -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/renderer/android-arm64/include -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/dxvk-gplall/include/native/directx -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/dxvk-gplall/include/native/windows -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/dxvk-gplall/include/native -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/dxvk-gplall/include -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/.cxx/RelWithDebInfo/416q6i38/arm64-v8a -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/gen -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/sdlinc -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/sdlinc/SDL2 -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/dxvk_include/native/directx -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/dxvk_include/native/windows -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/dxvk_include/native -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/dxvk_include -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/ffmpeg/android-arm64/include -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/libadrenotools/include -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/libadrenotools/lib/linkernsbypass/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O3 -std=c++17 -O2 -g -DNDEBUG -fPIC -O3 -fno-strict-aliasing -fwrapv -fsigned-char -fvisibility=hidden -fno-plt -Wno-everything -MD -MT CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp.o -MF CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp.o.d -o CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp.o -c /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:35:1: error: unknown type name 'Rect'; did you mean 'native_fixture::Rect'?
+C/C++:    35 | Rect fit_rect(uint32_t width, uint32_t height, uint32_t tw, uint32_t th) {
+C/C++:       | ^~~~
+C/C++:       | native_fixture::Rect
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.h:13:8: note: 'native_fixture::Rect' declared here
+C/C++:    13 | struct Rect {
+C/C++:       |        ^
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:36:5: error: use of undeclared identifier 'need'; did you mean 'native_fixture::need'?
+C/C++:    36 |     need(width && height && tw && th, "zero preview extent");
+C/C++:       |     ^~~~
+C/C++:       |     native_fixture::need
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:15:6: note: 'native_fixture::need' declared here
+C/C++:    15 | void need(bool value, const char *reason) {
+C/C++:       |      ^
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:50:1: error: unknown type name 'PresentOptions'; did you mean 'native_fixture::PresentOptions'?
+C/C++:    50 | PresentOptions presentation_extensions(PFN_vkGetInstanceProcAddr proc) {
+C/C++:       | ^~~~~~~~~~~~~~
+C/C++:       | native_fixture::PresentOptions
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.h:18:8: note: 'native_fixture::PresentOptions' declared here
+C/C++:    18 | struct PresentOptions {
+C/C++:       |        ^
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:51:5: error: unknown type name 'PresentOptions'; did you mean 'native_fixture::PresentOptions'?
+C/C++:    51 |     PresentOptions result;
+C/C++:       |     ^~~~~~~~~~~~~~
+C/C++:       |     native_fixture::PresentOptions
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.h:18:8: note: 'native_fixture::PresentOptions' declared here
+C/C++:    18 | struct PresentOptions {
+C/C++:       |        ^
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:54:5: error: use of undeclared identifier 'need'; did you mean 'native_fixture::need'?
+C/C++:    54 |     need(sdl && count, "SDL presentation extensions missing");
+C/C++:       |     ^~~~
+C/C++:       |     native_fixture::need
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:15:6: note: 'native_fixture::need' declared here
+C/C++:    15 | void need(bool value, const char *reason) {
+C/C++:       |      ^
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:58:5: error: use of undeclared identifier 'need'; did you mean 'native_fixture::need'?
+C/C++:    58 |     need(enumerate, "instance extension enumeration missing");
+C/C++:       |     ^~~~
+C/C++:       |     native_fixture::need
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:15:6: note: 'native_fixture::need' declared here
+C/C++:    15 | void need(bool value, const char *reason) {
+C/C++:       |      ^
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:59:5: error: use of undeclared identifier 'check'; did you mean 'native_fixture::check'?
+C/C++:    59 |     check(enumerate(nullptr, &count, nullptr), "count instance extensions");
+C/C++:       |     ^~~~~
+C/C++:       |     native_fixture::check
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:19:18: note: 'native_fixture::check' declared here
+C/C++:    19 | using native_vk::check;
+C/C++:       |                  ^
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:60:5: error: use of undeclared identifier 'need'; did you mean 'native_fixture::need'?
+C/C++:    60 |     need(count <= 1024, "instance extension bound");
+C/C++:       |     ^~~~
+C/C++:       |     native_fixture::need
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:15:6: note: 'native_fixture::need' declared here
+C/C++:    15 | void need(bool value, const char *reason) {
+C/C++:       |      ^
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:62:5: error: use of undeclared identifier 'check'; did you mean 'native_fixture::check'?
+C/C++:    62 |     check(enumerate(nullptr, &count, extensions.data()), "instance extensions");
+C/C++:       |     ^~~~~
+C/C++:       |     native_fixture::check
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:19:18: note: 'native_fixture::check' declared here
+C/C++:    19 | using native_vk::check;
+C/C++:       |                  ^
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:72:5: error: use of undeclared identifier 'need'; did you mean 'native_fixture::need'?
+C/C++:    72 |     need(has(VK_KHR_GET_SURFACE_CAPABILITIES_2_EXTENSION_NAME), "surface capabilities2 unavailable");
+C/C++:       |     ^~~~
+C/C++:       |     native_fixture::need
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:15:6: note: 'native_fixture::need' declared here
+C/C++:    15 | void need(bool value, const char *reason) {
+C/C++:       |      ^
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:80:5: error: use of undeclared identifier 'need'; did you mean 'native_fixture::need'?
+C/C++:    80 |     need(result.khr || result.ext, "native fixture preview requires surface maintenance1");
+C/C++:       |     ^~~~
+C/C++:       |     native_fixture::need
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:15:6: note: 'native_fixture::need' declared here
+C/C++:    15 | void need(bool value, const char *reason) {
+C/C++:       |      ^
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:83:1: error: use of undeclared identifier 'FixturePresent'; did you mean 'native_fixture::FixturePresent'?
+C/C++:    83 | FixturePresent::FixturePresent(Stats &s, SDL_Window *w, VkInstance i, PFN_vkGetInstanceProcAddr proc,
+C/C++:       | ^~~~~~~~~~~~~~
+C/C++:       | native_fixture::FixturePresent
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.h:25:8: note: 'native_fixture::FixturePresent' declared here
+C/C++:    25 | struct FixturePresent {
+C/C++:       |        ^
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:101:1: error: use of undeclared identifier 'FixturePresent'; did you mean 'native_fixture::FixturePresent'?
+C/C++:   101 | FixturePresent::~FixturePresent() {
+C/C++:       | ^~~~~~~~~~~~~~
+C/C++:       | native_fixture::FixturePresent
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.h:25:8: note: 'native_fixture::FixturePresent' declared here
+C/C++:    25 | struct FixturePresent {
+C/C++:       |        ^
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:106:6: error: use of undeclared identifier 'FixturePresent'; did you mean 'native_fixture::FixturePresent'?
+C/C++:   106 | bool FixturePresent::restore_surface() {
+C/C++:       |      ^~~~~~~~~~~~~~
+C/C++:       |      native_fixture::FixturePresent
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.h:25:8: note: 'native_fixture::FixturePresent' declared here
+C/C++:    25 | struct FixturePresent {
+C/C++:       |        ^
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:114:6: error: use of undeclared identifier 'FixturePresent'; did you mean 'native_fixture::FixturePresent'?
+C/C++:   114 | bool FixturePresent::supports(VkPhysicalDevice physical, uint32_t queue_family) {
+C/C++:       |      ^~~~~~~~~~~~~~
+C/C++:       |      native_fixture::FixturePresent
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.h:25:8: note: 'native_fixture::FixturePresent' declared here
+C/C++:    25 | struct FixturePresent {
+C/C++:       |        ^
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:120:6: error: use of undeclared identifier 'FixturePresent'; did you mean 'native_fixture::FixturePresent'?
+C/C++:   120 | void FixturePresent::prepare(VkPhysicalDevice physical) {
+C/C++:       |      ^~~~~~~~~~~~~~
+C/C++:       |      native_fixture::FixturePresent
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.h:25:8: note: 'native_fixture::FixturePresent' declared here
+C/C++:    25 | struct FixturePresent {
+C/C++:       |        ^
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:142:6: error: use of undeclared identifier 'FixturePresent'; did you mean 'native_fixture::FixturePresent'?
+C/C++:   142 | void FixturePresent::attach(VkDevice d, VkQueue q, uint32_t f, PFN_vkGetDeviceProcAddr proc) {
+C/C++:       |      ^~~~~~~~~~~~~~
+C/C++:       |      native_fixture::FixturePresent
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.h:25:8: note: 'native_fixture::FixturePresent' declared here
+C/C++:    25 | struct FixturePresent {
+C/C++:       |        ^
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:178:6: error: use of undeclared identifier 'FixturePresent'; did you mean 'native_fixture::FixturePresent'?
+C/C++:   178 | bool FixturePresent::retire(Frame &frame, uint64_t timeout) {
+C/C++:       |      ^~~~~~~~~~~~~~
+C/C++:       |      native_fixture::FixturePresent
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.h:25:8: note: 'native_fixture::FixturePresent' declared here
+C/C++:    25 | struct FixturePresent {
+C/C++:       |        ^
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:194:6: error: use of undeclared identifier 'FixturePresent'; did you mean 'native_fixture::FixturePresent'?
+C/C++:   194 | void FixturePresent::drain() {
+C/C++:       |      ^~~~~~~~~~~~~~
+C/C++:       |      native_fixture::FixturePresent
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.h:25:8: note: 'native_fixture::FixturePresent' declared here
+C/C++:    25 | struct FixturePresent {
+C/C++:       |        ^
+C/C++: fatal error: too many errors emitted, stopping now [-ferror-limit=]
+C/C++: 20 errors generated.
+
+> Task :app:buildCMakeRelWithDebInfo[arm64-v8a] FAILED
+> Task :app:processReleaseManifestForPackage
+
+[Incubating] Problems report is available at: file:///home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:buildCMakeRelWithDebInfo[arm64-v8a]'.
+> com.android.ide.common.process.ProcessException: ninja: Entering directory `/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/.cxx/RelWithDebInfo/416q6i38/arm64-v8a'
+  [0/2] Re-checking globbed directories...
+  [1/3] Building CXX object CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp.o
+  FAILED: CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp.o 
+  /home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android31 --sysroot=/home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DANDROID -DL4D2_NATIVE_VULKAN_PROBE=1 -DL4D2_RECOMP -D__ANDROID__ -Dmain_EXPORTS -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/dxvk-gplall/include/vulkan/include -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/renderer/android-arm64/include -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/dxvk-gplall/include/native/directx -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/dxvk-gplall/include/native/windows -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/dxvk-gplall/include/native -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/dxvk-gplall/include -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/.cxx/RelWithDebInfo/416q6i38/arm64-v8a -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/gen -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/sdlinc -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/sdlinc/SDL2 -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/dxvk_include/native/directx -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/dxvk_include/native/windows -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/dxvk_include/native -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/dxvk_include -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/ffmpeg/android-arm64/include -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/libadrenotools/include -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/libadrenotools/lib/linkernsbypass/. -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O3 -std=c++17 -O2 -g -DNDEBUG -fPIC -O3 -fno-strict-aliasing -fwrapv -fsigned-char -fvisibility=hidden -fno-plt -Wno-everything -MD -MT CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp.o -MF CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp.o.d -o CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp.o -c /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:35:1: error: unknown type name 'Rect'; did you mean 'native_fixture::Rect'?
+     35 | Rect fit_rect(uint32_t width, uint32_t height, uint32_t tw, uint32_t th) {
+        | ^~~~
+        | native_fixture::Rect
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.h:13:8: note: 'native_fixture::Rect' declared here
+     13 | struct Rect {
+        |        ^
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:36:5: error: use of undeclared identifier 'need'; did you mean 'native_fixture::need'?
+     36 |     need(width && height && tw && th, "zero preview extent");
+        |     ^~~~
+        |     native_fixture::need
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:15:6: note: 'native_fixture::need' declared here
+     15 | void need(bool value, const char *reason) {
+        |      ^
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:50:1: error: unknown type name 'PresentOptions'; did you mean 'native_fixture::PresentOptions'?
+     50 | PresentOptions presentation_extensions(PFN_vkGetInstanceProcAddr proc) {
+        | ^~~~~~~~~~~~~~
+        | native_fixture::PresentOptions
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.h:18:8: note: 'native_fixture::PresentOptions' declared here
+     18 | struct PresentOptions {
+        |        ^
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:51:5: error: unknown type name 'PresentOptions'; did you mean 'native_fixture::PresentOptions'?
+     51 |     PresentOptions result;
+        |     ^~~~~~~~~~~~~~
+        |     native_fixture::PresentOptions
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.h:18:8: note: 'native_fixture::PresentOptions' declared here
+     18 | struct PresentOptions {
+        |        ^
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:54:5: error: use of undeclared identifier 'need'; did you mean 'native_fixture::need'?
+     54 |     need(sdl && count, "SDL presentation extensions missing");
+        |     ^~~~
+        |     native_fixture::need
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:15:6: note: 'native_fixture::need' declared here
+     15 | void need(bool value, const char *reason) {
+        |      ^
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:58:5: error: use of undeclared identifier 'need'; did you mean 'native_fixture::need'?
+     58 |     need(enumerate, "instance extension enumeration missing");
+        |     ^~~~
+        |     native_fixture::need
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:15:6: note: 'native_fixture::need' declared here
+     15 | void need(bool value, const char *reason) {
+        |      ^
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:59:5: error: use of undeclared identifier 'check'; did you mean 'native_fixture::check'?
+     59 |     check(enumerate(nullptr, &count, nullptr), "count instance extensions");
+        |     ^~~~~
+        |     native_fixture::check
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:19:18: note: 'native_fixture::check' declared here
+     19 | using native_vk::check;
+        |                  ^
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:60:5: error: use of undeclared identifier 'need'; did you mean 'native_fixture::need'?
+     60 |     need(count <= 1024, "instance extension bound");
+        |     ^~~~
+        |     native_fixture::need
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:15:6: note: 'native_fixture::need' declared here
+     15 | void need(bool value, const char *reason) {
+        |      ^
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:62:5: error: use of undeclared identifier 'check'; did you mean 'native_fixture::check'?
+     62 |     check(enumerate(nullptr, &count, extensions.data()), "instance extensions");
+        |     ^~~~~
+        |     native_fixture::check
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:19:18: note: 'native_fixture::check' declared here
+     19 | using native_vk::check;
+        |                  ^
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:72:5: error: use of undeclared identifier 'need'; did you mean 'native_fixture::need'?
+     72 |     need(has(VK_KHR_GET_SURFACE_CAPABILITIES_2_EXTENSION_NAME), "surface capabilities2 unavailable");
+        |     ^~~~
+        |     native_fixture::need
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:15:6: note: 'native_fixture::need' declared here
+     15 | void need(bool value, const char *reason) {
+        |      ^
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:80:5: error: use of undeclared identifier 'need'; did you mean 'native_fixture::need'?
+     80 |     need(result.khr || result.ext, "native fixture preview requires surface maintenance1");
+        |     ^~~~
+        |     native_fixture::need
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:15:6: note: 'native_fixture::need' declared here
+     15 | void need(bool value, const char *reason) {
+        |      ^
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:83:1: error: use of undeclared identifier 'FixturePresent'; did you mean 'native_fixture::FixturePresent'?
+     83 | FixturePresent::FixturePresent(Stats &s, SDL_Window *w, VkInstance i, PFN_vkGetInstanceProcAddr proc,
+        | ^~~~~~~~~~~~~~
+        | native_fixture::FixturePresent
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.h:25:8: note: 'native_fixture::FixturePresent' declared here
+     25 | struct FixturePresent {
+        |        ^
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:101:1: error: use of undeclared identifier 'FixturePresent'; did you mean 'native_fixture::FixturePresent'?
+    101 | FixturePresent::~FixturePresent() {
+        | ^~~~~~~~~~~~~~
+        | native_fixture::FixturePresent
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.h:25:8: note: 'native_fixture::FixturePresent' declared here
+     25 | struct FixturePresent {
+        |        ^
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:106:6: error: use of undeclared identifier 'FixturePresent'; did you mean 'native_fixture::FixturePresent'?
+    106 | bool FixturePresent::restore_surface() {
+        |      ^~~~~~~~~~~~~~
+        |      native_fixture::FixturePresent
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.h:25:8: note: 'native_fixture::FixturePresent' declared here
+     25 | struct FixturePresent {
+        |        ^
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:114:6: error: use of undeclared identifier 'FixturePresent'; did you mean 'native_fixture::FixturePresent'?
+    114 | bool FixturePresent::supports(VkPhysicalDevice physical, uint32_t queue_family) {
+        |      ^~~~~~~~~~~~~~
+        |      native_fixture::FixturePresent
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.h:25:8: note: 'native_fixture::FixturePresent' declared here
+     25 | struct FixturePresent {
+        |        ^
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:120:6: error: use of undeclared identifier 'FixturePresent'; did you mean 'native_fixture::FixturePresent'?
+    120 | void FixturePresent::prepare(VkPhysicalDevice physical) {
+        |      ^~~~~~~~~~~~~~
+        |      native_fixture::FixturePresent
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.h:25:8: note: 'native_fixture::FixturePresent' declared here
+     25 | struct FixturePresent {
+        |        ^
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:142:6: error: use of undeclared identifier 'FixturePresent'; did you mean 'native_fixture::FixturePresent'?
+    142 | void FixturePresent::attach(VkDevice d, VkQueue q, uint32_t f, PFN_vkGetDeviceProcAddr proc) {
+        |      ^~~~~~~~~~~~~~
+        |      native_fixture::FixturePresent
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.h:25:8: note: 'native_fixture::FixturePresent' declared here
+     25 | struct FixturePresent {
+        |        ^
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:178:6: error: use of undeclared identifier 'FixturePresent'; did you mean 'native_fixture::FixturePresent'?
+    178 | bool FixturePresent::retire(Frame &frame, uint64_t timeout) {
+        |      ^~~~~~~~~~~~~~
+        |      native_fixture::FixturePresent
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.h:25:8: note: 'native_fixture::FixturePresent' declared here
+     25 | struct FixturePresent {
+        |        ^
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.cpp:194:6: error: use of undeclared identifier 'FixturePresent'; did you mean 'native_fixture::FixturePresent'?
+    194 | void FixturePresent::drain() {
+        |      ^~~~~~~~~~~~~~
+        |      native_fixture::FixturePresent
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture_present.h:25:8: note: 'native_fixture::FixturePresent' declared here
+     25 | struct FixturePresent {
+        |        ^
+  fatal error: too many errors emitted, stopping now [-ferror-limit=]
+  20 errors generated.
+  [2/3] Building CXX object CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture.cpp.o
+  ninja: build stopped: subcommand failed.
+  
+  C++ build system [build] failed while executing:
+      /home/xhyn/Android/Sdk/cmake/3.22.1/bin/ninja \
+        -C \
+        /home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/.cxx/RelWithDebInfo/416q6i38/arm64-v8a \
+        file_redirect_hook \
+        gsl_alloc_hook \
+        hook_impl \
+        l4d2_vulkan \
+        main \
+        main_hook
+    from /home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.12/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 3s
+22 actionable tasks: 7 executed, 15 up-to-date

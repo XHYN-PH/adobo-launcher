@@ -1,0 +1,60 @@
+{
+  "observed_frames": 1410,
+  "p50_ms": 17.113229,
+  "p95_ms": 22.261979,
+  "p99_ms": 23.926927,
+  "max_ms": 75.919115,
+  "over_ms": {
+    "50": 1,
+    "100": 0,
+    "250": 0
+  },
+  "dropped_events": 33,
+  "missing_frame_ids": 0,
+  "slow_frames": [
+    {
+      "frame": 1321,
+      "end_ns": 298559136889858,
+      "interval_ms": 75.919115,
+      "present_ms": 1.131302,
+      "main_thread_kind_max_ms": {
+        "file_archive_bulk": 1.280312,
+        "model_batch": 18.473177,
+        "present": 1.018386
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 2.679635,
+        "wait_objects": 75.919115
+      },
+      "covered_main_ms": 49.372813,
+      "unattributed_ms": 26.546302
+    }
+  ],
+  "limits": "Host-call intervals only. Nested timings are not added; covered time is their union. Background overlap is correlation, not proof of blocking. Unattributed time can include guest work, pacing, scheduling, uninstrumented I/O or waits. Dropped rows limit coverage.",
+  "policy": 4,
+  "active_readback": "L4D2 batching test: max_hint=2 strong_min=4",
+  "demo": "codexb3_8bf42f4a",
+  "begin_ns": 298554228410276,
+  "end_ns": 298578622438861,
+  "observed_s": 24.394028585,
+  "call_counts": {
+    "va_alloc": 23,
+    "guest_alloc": 591,
+    "file_archive_small": 1,
+    "file_archive_bulk": 5,
+    "file_path": 294,
+    "path_hit": 240,
+    "path_miss": 54,
+    "path_replace": 8,
+    "dir_lookup": 36,
+    "parent_hit": 72,
+    "model_batch": 4
+  },
+  "pid": "32138",
+  "dropped_before_window": 27,
+  "dropped_within_window": 6,
+  "observed_frame_rate": 57.80103089930031,
+  "battery_temperature_start_c": 34.5,
+  "battery_temperature_end_c": 34.6,
+  "name": "batch-B2"
+}

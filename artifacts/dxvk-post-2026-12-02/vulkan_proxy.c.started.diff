@@ -1,0 +1,190 @@
+--- before/android/app/jni/vulkan_proxy.c
+
++++ android/app/jni/vulkan_proxy.c
+
+@@ -123,12 +123,26 @@
+
+             slot->real_h = real_ci.imageExtent.height;
+             slot->fmt = real_ci.imageFormat;
+             slot->scaled_on_create = vpost_scale_wanted();
++            slot->post_on_create = vpost_needs_post_pass() ||
++                slot->dx_w != slot->real_w || slot->dx_h != slot->real_h;
+             slot->q_family = 0;
+-            if (!vpost_init_sw_res(slot)) {
++            if (slot->post_on_create && !vpost_init_sw_res(slot)) {
++                /* Preserve identity and requested routing when initialization
++                 * fails, so acquire does not enter an endless rebuild loop. */
++                VPostSw description = *slot;
+                 vpost_destroy_sw_res(slot);
+-                slot->sw = *pSw;
+-                slot->vdev = vd;
+-                slot->has_post = 0;
++                slot->sw = description.sw;
++                slot->vdev = description.vdev;
++                slot->dx_w = description.dx_w;
++                slot->dx_h = description.dx_h;
++                slot->real_w = description.real_w;
++                slot->real_h = description.real_h;
++                slot->fmt = description.fmt;
++                slot->scaled_on_create = description.scaled_on_create;
++                slot->post_on_create = description.post_on_create;
++                VPOST_LOG("Swapchain post unavailable; using existing presentation fallback");
++            } else if (!slot->post_on_create) {
++                VPOST_LOG("Swapchain post bypass: %ux%u (neutral settings)", slot->dx_w, slot->dx_h);
+             }
+             atomic_store_explicit(&g_vpost_cfg.upscaling_active,
+                 (slot->has_post && (slot->dx_w != slot->real_w || slot->dx_h != slot->real_h)) ? 1 : 0,
+@@ -179,6 +193,40 @@
+
+     return fn ? fn(device, swapchain, pCount, pImages) : VK_ERROR_INITIALIZATION_FAILED;
+ }
+ 
++/* Routing/extent changes are handled before acquiring an image. Returning an
++ * error from Present without queueing its waits would leave binary semaphores
++ * unconsumed. Already-acquired images always finish their existing route. */
++static int vpost_recreate_before_acquire(const VPostSw *e) {
++    int needs_post = vpost_needs_post_pass() || e->dx_w != e->real_w || e->dx_h != e->real_h;
++    return needs_post != e->post_on_create || vpost_scale_wanted() != e->scaled_on_create;
++}
++
++static VKAPI_ATTR VkResult VKAPI_CALL wrap_AcquireNextImageKHR(
++    VkDevice device, VkSwapchainKHR swapchain, uint64_t timeout,
++    VkSemaphore semaphore, VkFence fence, uint32_t *index) {
++    pthread_mutex_lock(&g_vpost_mtx);
++    VPostDev *vd = vpost_find_dev(device);
++    VPostSw *e = vpost_find_sw(swapchain);
++    PFN_vkAcquireNextImageKHR acquire = vd ? vd->acquire_next : NULL;
++    int recreate = e && vpost_recreate_before_acquire(e);
++    pthread_mutex_unlock(&g_vpost_mtx);
++    if (recreate) return VK_ERROR_OUT_OF_DATE_KHR;
++    return acquire ? acquire(device, swapchain, timeout, semaphore, fence, index)
++                   : VK_ERROR_INITIALIZATION_FAILED;
++}
++
++static VKAPI_ATTR VkResult VKAPI_CALL wrap_AcquireNextImage2KHR(
++    VkDevice device, const VkAcquireNextImageInfoKHR *info, uint32_t *index) {
++    pthread_mutex_lock(&g_vpost_mtx);
++    VPostDev *vd = vpost_find_dev(device);
++    VPostSw *e = info ? vpost_find_sw(info->swapchain) : NULL;
++    PFN_vkAcquireNextImage2KHR acquire = vd ? vd->acquire_next2 : NULL;
++    int recreate = e && vpost_recreate_before_acquire(e);
++    pthread_mutex_unlock(&g_vpost_mtx);
++    if (recreate) return VK_ERROR_OUT_OF_DATE_KHR;
++    return acquire ? acquire(device, info, index) : VK_ERROR_INITIALIZATION_FAILED;
++}
++
+ static VKAPI_ATTR VkResult VKAPI_CALL wrap_QueuePresentKHR(VkQueue queue, const VkPresentInfoKHR *pPresent) {
+     if (!pPresent || pPresent->swapchainCount == 0) return VK_SUCCESS;
+     pthread_mutex_lock(&g_vpost_mtx);
+@@ -194,11 +242,18 @@
+
+         pthread_mutex_unlock(&g_vpost_mtx);
+         return real_pres(queue, pPresent);
+     }
+-
+-    int want_scale = vpost_scale_wanted();
+-    if (want_scale != e->scaled_on_create) {
+-        pthread_mutex_unlock(&g_vpost_mtx);
+-        return VK_ERROR_OUT_OF_DATE_KHR;
++    if (e->submit_failure != VK_SUCCESS) {
++        VkResult failed = e->submit_failure;
++        pthread_mutex_unlock(&g_vpost_mtx);
++        return failed;
++    }
++
++    int mode = atomic_load_explicit(&g_vpost_cfg.mode, memory_order_relaxed);
++    if (mode < VPOST_OFF || mode > VPOST_CAS) mode = VPOST_OFF;
++    VkResult ready = vpost_ensure_pipeline(e, mode);
++    if (ready != VK_SUCCESS) {
++        pthread_mutex_unlock(&g_vpost_mtx);
++        return ready;
+     }
+ 
+     uint32_t idx = pPresent->pImageIndices[0];
+@@ -207,15 +262,16 @@
+
+         return real_pres(queue, pPresent);
+     }
+ 
+-    vd->wait_fences(vd->dev, 1, &e->fences[idx], VK_TRUE, UINT64_MAX);
+-    vd->reset_fences(vd->dev, 1, &e->fences[idx]);
++    VkResult wait = vd->wait_fences(vd->dev, 1, &e->fences[idx], VK_TRUE, UINT64_MAX);
++    if (wait != VK_SUCCESS) { pthread_mutex_unlock(&g_vpost_mtx); return wait; }
+ 
+     VkCommandBuffer cb = e->cbs[idx];
+     VkCommandBufferBeginInfo cbbi = {
+         .sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO,
+         .flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT
+     };
+-    vd->begin_cb(cb, &cbbi);
++    VkResult begin = vd->begin_cb(cb, &cbbi);
++    if (begin != VK_SUCCESS) { pthread_mutex_unlock(&g_vpost_mtx); return begin; }
+ 
+     /* Offscreen swapchain image written by DXVK enters in PRESENT_SRC_KHR */
+     VkImageMemoryBarrier b_in = {
+@@ -262,8 +318,6 @@
+
+     vd->cmd_viewport(cb, 0, 1, &vp);
+     vd->cmd_scissor(cb, 0, 1, &sc);
+ 
+-    int mode = atomic_load_explicit(&g_vpost_cfg.mode, memory_order_relaxed);
+-    if (mode < 0 || mode > 3) mode = 0;
+     vd->cmd_bind_pipe(cb, VK_PIPELINE_BIND_POINT_GRAPHICS, e->pipes[mode]);
+     vd->cmd_bind_ds(cb, VK_PIPELINE_BIND_POINT_GRAPHICS, e->pl, 0, 1, &e->desc_sets[idx], 0, NULL);
+ 
+@@ -294,10 +348,13 @@
+
+     };
+     vd->cmd_barrier(cb, VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,
+                     0, 0, NULL, 0, NULL, 1, &b_out);
+-    vd->end_cb(cb);
+-
+-    VkPipelineStageFlags wait_stages[8];
+-    uint32_t wcnt = pPresent->waitSemaphoreCount < 8 ? pPresent->waitSemaphoreCount : 8;
++    VkResult end = vd->end_cb(cb);
++    if (end != VK_SUCCESS) { pthread_mutex_unlock(&g_vpost_mtx); return end; }
++
++    VkPipelineStageFlags stack_stages[8];
++    uint32_t wcnt = pPresent->waitSemaphoreCount;
++    VkPipelineStageFlags *wait_stages = wcnt <= 8 ? stack_stages : malloc((size_t)wcnt * sizeof(*wait_stages));
++    if (!wait_stages) { pthread_mutex_unlock(&g_vpost_mtx); return VK_ERROR_OUT_OF_HOST_MEMORY; }
+     for (uint32_t i = 0; i < wcnt; i++) wait_stages[i] = VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT | VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
+     VkSubmitInfo si = {
+         .sType = VK_STRUCTURE_TYPE_SUBMIT_INFO,
+@@ -309,7 +366,16 @@
+
+         .signalSemaphoreCount = 1,
+         .pSignalSemaphores = &e->done_sems[idx]
+     };
++    VkResult reset = vd->reset_fences(vd->dev, 1, &e->fences[idx]);
++    if (reset != VK_SUCCESS) {
++        if (wait_stages != stack_stages) free(wait_stages);
++        pthread_mutex_unlock(&g_vpost_mtx); return reset;
++    }
+     VkResult sr = vd->queue_submit(queue, 1, &si, e->fences[idx]);
++    if (wait_stages != stack_stages) free(wait_stages);
++    /* A rejected submit cannot signal the reset fence. Do not block forever
++     * waiting for it on a later frame; propagate the failure until recreation. */
++    if (sr != VK_SUCCESS) e->submit_failure = sr;
+     VkSemaphore done_s = e->done_sems[idx];
+     pthread_mutex_unlock(&g_vpost_mtx);
+     if (sr != VK_SUCCESS) return sr;
+@@ -346,6 +412,8 @@
+
+         if (!strcmp(name, "vkCreateSwapchainKHR")) return (PFN_vkVoidFunction)wrap_CreateSwapchainKHR;
+         if (!strcmp(name, "vkDestroySwapchainKHR")) return (PFN_vkVoidFunction)wrap_DestroySwapchainKHR;
+         if (!strcmp(name, "vkGetSwapchainImagesKHR")) return (PFN_vkVoidFunction)wrap_GetSwapchainImagesKHR;
++        if (!strcmp(name, "vkAcquireNextImageKHR")) return (PFN_vkVoidFunction)wrap_AcquireNextImageKHR;
++        if (!strcmp(name, "vkAcquireNextImage2KHR") && gdpa(device, name)) return (PFN_vkVoidFunction)wrap_AcquireNextImage2KHR;
+         if (!strcmp(name, "vkQueuePresentKHR")) return (PFN_vkVoidFunction)wrap_QueuePresentKHR;
+         if (!strcmp(name, "vkDestroyDevice")) return (PFN_vkVoidFunction)wrap_DestroyDevice;
+     }
+@@ -373,6 +441,7 @@
+
+             RES(destroy_sw, vkDestroySwapchainKHR);
+             RES(get_sw_imgs, vkGetSwapchainImagesKHR);
+             RES(acquire_next, vkAcquireNextImageKHR);
++            RES(acquire_next2, vkAcquireNextImage2KHR);
+             RES(queue_present, vkQueuePresentKHR);
+             RES(destroy_dev, vkDestroyDevice);
+             RES(create_image, vkCreateImage);

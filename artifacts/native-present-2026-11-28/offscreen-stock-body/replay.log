@@ -1,0 +1,12 @@
+mode=replay renderer=native-vulkan driver=system warmup=120 attempts_per_class=24
+NATIVE_INPUT file=fixture category=body vertices=5800 triangles=7568 shader_inputs=7 preview=0
+NATIVE_FLOAT_CONTROLS SignedZeroInfNanPreserveFloat32=1 core=1
+NATIVE_DEVICE driver=system GPU=Adreno (TM) 750 api=1.3 profile=reference-any-denorm-signed-zero validation=off
+NATIVE_REFERENCE samplerAnisotropy=4 BC_feature=1 anisotropy_feature=1
+NATIVE_TEXTURE id=6 format=827611204 VkFormat=134 BC=native
+NATIVE_TEXTURE id=7 format=894720068 VkFormat=137 BC=native
+NATIVE_TEXTURE id=8 format=22 VkFormat=44 BC=none
+NATIVE_TEXTURE id=8 format=22 VkFormat=50 BC=none
+NATIVE_READBACK pixel_pass=1 max_error=0 tolerance=2 coverage=129959
+NATIVE_TEARDOWN created=67 destroyed=67 live=0 allocations=22 draws=1 completed=1
+NATIVE_COMPARE rendered=1 passed=1 max_error=0 tolerance=2 different_bytes=0 coverage=129959 DXVK_calls=0

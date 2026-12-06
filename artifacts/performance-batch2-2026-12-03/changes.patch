@@ -1,0 +1,1600 @@
+--- a/android/app/build.gradle
++++ b/android/app/build.gradle
+@@ -13,8 +13,8 @@
+         applicationId "com.xhyn.adobo.launcher"
+         minSdk 31 // Android 12+ required
+         targetSdk 34
+-        versionCode 139
+-        versionName "0.139.0-settings-readiness"
++        versionCode 140
++        versionName "0.140.0-performance-batch2"
+ 
+         ndk {
+             abiFilters 'arm64-v8a'
+--- a/android/app/jni/vulkan_proxy.c
++++ b/android/app/jni/vulkan_proxy.c
+@@ -3,6 +3,7 @@
+  * FidelityFX CAS) and real-time Gamma / Brightness / Digital Vibrance grading. */
+ #include "vulkan_post.h"
+ #include <stdlib.h>
++#include "vulkan_trace_hooks.h"
+ 
+ static _Atomic(PFN_vkGetInstanceProcAddr) get_proc;
+ 
+@@ -190,6 +191,7 @@
+ 
+ static void vpost_note_queue(VkDevice dev, uint32_t family, VkQueue queue) {
+     if (!queue) return;
++    trace_note_queue(dev, queue);
+     for (unsigned i = 0; i < sizeof(g_vqueues)/sizeof(*g_vqueues); ++i) {
+         if (!g_vqueues[i].queue || g_vqueues[i].queue == queue) {
+             g_vqueues[i] = (VPostQueue){queue, dev, family}; return;
+@@ -442,6 +444,7 @@
+     }
+     for (unsigned i = 0; i < sizeof(g_vqueues)/sizeof(*g_vqueues); ++i)
+         if (g_vqueues[i].dev == device) memset(&g_vqueues[i], 0, sizeof(g_vqueues[i]));
++    trace_forget_device(device);
+     if (vd) memset(vd, 0, sizeof(*vd));
+     vpost_refresh_upscaling();
+     pthread_mutex_unlock(&g_vpost_mtx);
+@@ -454,6 +457,8 @@
+     PFN_vkGetDeviceProcAddr gdpa = vd ? vd->real_gdpa : g_inst_gdpa;
+     pthread_mutex_unlock(&g_vpost_mtx);
+     if (!gdpa) return NULL;
++    PFN_vkVoidFunction traced = trace_lookup(name);
++    if (traced) return gdpa(device, name) ? traced : NULL;
+     if (name) {
+         if (!strcmp(name, "vkGetDeviceProcAddr")) return (PFN_vkVoidFunction)wrap_GetDeviceProcAddr;
+         if (!strcmp(name, "vkAcquireNextImageKHR") && gdpa(device, "vkAcquireNextImageKHR")) return (PFN_vkVoidFunction)wrap_AcquireNextImageKHR;
+@@ -558,6 +563,7 @@
+             RES(dev_wait_idle, vkDeviceWaitIdle);
+             RES(get_queue, vkGetDeviceQueue);
+             #undef RES
++            trace_note_device(*pDev, vd->real_gdpa);
+         }
+         pthread_mutex_unlock(&g_vpost_mtx);
+     }
+@@ -577,6 +583,8 @@
+         g_inst_create_dev = (PFN_vkCreateDevice)proc(instance, "vkCreateDevice");
+         g_inst_gdpa = (PFN_vkGetDeviceProcAddr)proc(instance, "vkGetDeviceProcAddr");
+     }
++    PFN_vkVoidFunction traced = trace_lookup(name);
++    if (traced) return proc(instance, name) ? traced : NULL;
+     if (name) {
+         if (!strcmp(name, "vkGetInstanceProcAddr")) return (PFN_vkVoidFunction)vkGetInstanceProcAddr;
+         if (!strcmp(name, "vkCreateDevice") && g_inst_create_dev) return (PFN_vkVoidFunction)wrap_CreateDevice;
+--- /dev/null
++++ b/android/app/jni/vulkan_trace_hooks.h
+@@ -0,0 +1,101 @@
++#pragma once
++#include "../../../runtime/vulkan_trace.h"
++#include <time.h>
++
++static _Atomic(L4D2VkTraceCallback) trace_callback;
++__attribute__((visibility("default")))
++void l4d2_vulkan_set_trace_callback(L4D2VkTraceCallback callback) {
++    atomic_store(&trace_callback, callback);
++}
++static uint64_t trace_now(void) {
++    struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts);
++    return (uint64_t)ts.tv_sec * 1000000000ull + ts.tv_nsec;
++}
++/* Publish dispatch metadata at device/queue creation. Diagnostic calls must
++ * never take the presentation mutex: a fence wait may depend on another thread
++ * submitting while presentation owns it. Vulkan requires calls to retire before
++ * their device is destroyed; atomics also keep independent-device access safe. */
++static struct { _Atomic(VkDevice) dev; _Atomic(PFN_vkGetDeviceProcAddr) proc; } trace_devices[MAX_VDEV];
++static struct { _Atomic(VkQueue) queue; _Atomic(VkDevice) dev; } trace_queues[128];
++static void trace_note_device(VkDevice device, PFN_vkGetDeviceProcAddr proc) {
++    for (unsigned i=0; i<MAX_VDEV; ++i) {
++        VkDevice old=atomic_load(&trace_devices[i].dev);
++        if (!old || old==device) {
++            atomic_store(&trace_devices[i].proc,proc);
++            atomic_store(&trace_devices[i].dev,device); return;
++        }
++    }
++}
++static void trace_note_queue(VkDevice device, VkQueue queue) {
++    for (unsigned i=0; i<128; ++i) {
++        VkQueue old=atomic_load(&trace_queues[i].queue);
++        if (!old || old==queue) {
++            atomic_store(&trace_queues[i].dev,device);
++            atomic_store(&trace_queues[i].queue,queue); return;
++        }
++    }
++}
++static void trace_forget_device(VkDevice device) {
++    for (unsigned i=0;i<128;++i)
++        if (atomic_load(&trace_queues[i].dev)==device) atomic_store(&trace_queues[i].queue,VK_NULL_HANDLE);
++    for (unsigned i=0;i<MAX_VDEV;++i)
++        if (atomic_load(&trace_devices[i].dev)==device) atomic_store(&trace_devices[i].dev,VK_NULL_HANDLE);
++}
++static PFN_vkVoidFunction trace_device_proc(VkDevice device, const char *name) {
++    for (unsigned i=0;i<MAX_VDEV;++i) if (atomic_load(&trace_devices[i].dev)==device) {
++        PFN_vkGetDeviceProcAddr proc=atomic_load(&trace_devices[i].proc);
++        return proc ? proc(device,name) : NULL;
++    }
++    return NULL;
++}
++static PFN_vkVoidFunction trace_queue_proc(VkQueue queue, const char *name) {
++    for (unsigned i=0;i<128;++i) if (atomic_load(&trace_queues[i].queue)==queue)
++        return trace_device_proc(atomic_load(&trace_queues[i].dev),name);
++    return NULL;
++}
++#define TRACE_CALL(sym, kind, resolve, count, args) \
++    PFN_##sym fn = (PFN_##sym)(resolve); \
++    if (!fn) return VK_ERROR_INITIALIZATION_FAILED; \
++    L4D2VkTraceCallback callback = atomic_load(&trace_callback); \
++    uint64_t begin = callback ? trace_now() : 0; \
++    VkResult result = fn args; \
++    if (callback) callback(kind, begin, trace_now(), count); \
++    return result
++static VKAPI_ATTR VkResult VKAPI_CALL trace_CreateShaderModule(VkDevice d, const VkShaderModuleCreateInfo *i, const VkAllocationCallbacks *a, VkShaderModule *o) {
++    TRACE_CALL(vkCreateShaderModule, L4D2_VK_SHADER, trace_device_proc(d, "vkCreateShaderModule"), i ? i->codeSize : 0, (d,i,a,o));
++}
++static VKAPI_ATTR VkResult VKAPI_CALL trace_CreateGraphicsPipelines(VkDevice d, VkPipelineCache c, uint32_t n, const VkGraphicsPipelineCreateInfo *i, const VkAllocationCallbacks *a, VkPipeline *o) {
++    TRACE_CALL(vkCreateGraphicsPipelines, L4D2_VK_GRAPHICS_PIPELINE, trace_device_proc(d, "vkCreateGraphicsPipelines"), n, (d,c,n,i,a,o));
++}
++static VKAPI_ATTR VkResult VKAPI_CALL trace_CreateComputePipelines(VkDevice d, VkPipelineCache c, uint32_t n, const VkComputePipelineCreateInfo *i, const VkAllocationCallbacks *a, VkPipeline *o) {
++    TRACE_CALL(vkCreateComputePipelines, L4D2_VK_COMPUTE_PIPELINE, trace_device_proc(d, "vkCreateComputePipelines"), n, (d,c,n,i,a,o));
++}
++static VKAPI_ATTR VkResult VKAPI_CALL trace_WaitForFences(VkDevice d, uint32_t n, const VkFence *f, VkBool32 all, uint64_t timeout) {
++    TRACE_CALL(vkWaitForFences, L4D2_VK_FENCE, trace_device_proc(d, "vkWaitForFences"), n, (d,n,f,all,timeout));
++}
++static VKAPI_ATTR VkResult VKAPI_CALL trace_WaitSemaphores(VkDevice d, const VkSemaphoreWaitInfo *i, uint64_t timeout) {
++    TRACE_CALL(vkWaitSemaphores, L4D2_VK_FENCE, trace_device_proc(d, "vkWaitSemaphores"), i ? i->semaphoreCount : 0, (d,i,timeout));
++}
++static VKAPI_ATTR VkResult VKAPI_CALL trace_WaitSemaphoresKHR(VkDevice d, const VkSemaphoreWaitInfo *i, uint64_t timeout) {
++    TRACE_CALL(vkWaitSemaphoresKHR, L4D2_VK_FENCE, trace_device_proc(d, "vkWaitSemaphoresKHR"), i ? i->semaphoreCount : 0, (d,i,timeout));
++}
++static VKAPI_ATTR VkResult VKAPI_CALL trace_QueueSubmit(VkQueue q, uint32_t n, const VkSubmitInfo *i, VkFence f) {
++    TRACE_CALL(vkQueueSubmit, L4D2_VK_SUBMIT, trace_queue_proc(q, "vkQueueSubmit"), n, (q,n,i,f));
++}
++static VKAPI_ATTR VkResult VKAPI_CALL trace_QueueSubmit2(VkQueue q, uint32_t n, const VkSubmitInfo2 *i, VkFence f) {
++    TRACE_CALL(vkQueueSubmit2, L4D2_VK_SUBMIT, trace_queue_proc(q, "vkQueueSubmit2"), n, (q,n,i,f));
++}
++static VKAPI_ATTR VkResult VKAPI_CALL trace_QueueSubmit2KHR(VkQueue q, uint32_t n, const VkSubmitInfo2 *i, VkFence f) {
++    TRACE_CALL(vkQueueSubmit2KHR, L4D2_VK_SUBMIT, trace_queue_proc(q, "vkQueueSubmit2KHR"), n, (q,n,i,f));
++}
++#undef TRACE_CALL
++static PFN_vkVoidFunction trace_lookup(const char *name) {
++    if (!atomic_load(&trace_callback) || !name) return NULL;
++#define TRACE_NAME(sym) if (!strcmp(name, "vk" #sym)) return (PFN_vkVoidFunction)trace_##sym
++    TRACE_NAME(CreateShaderModule); TRACE_NAME(CreateGraphicsPipelines);
++    TRACE_NAME(CreateComputePipelines); TRACE_NAME(WaitForFences);
++    TRACE_NAME(WaitSemaphores); TRACE_NAME(WaitSemaphoresKHR);
++    TRACE_NAME(QueueSubmit); TRACE_NAME(QueueSubmit2); TRACE_NAME(QueueSubmit2KHR);
++#undef TRACE_NAME
++    return NULL;
++}
+--- /dev/null
++++ b/android/app/src/main/java/com/xhyn/adobo/launcher/GameTelemetry.kt
+@@ -0,0 +1,164 @@
++package com.xhyn.adobo.launcher
++
++import android.app.ActivityManager
++import android.content.Context
++import android.content.Intent
++import android.content.IntentFilter
++import android.os.BatteryManager
++import android.os.Debug
++import android.os.Handler
++import android.os.HandlerThread
++import android.os.SystemClock
++import android.system.Os
++import android.system.OsConstants
++import java.io.File
++import java.util.Locale
++import kotlin.math.roundToInt
++
++/** One worker serves both consumers. No polling is scheduled without visible demand. */
++class GameTelemetry(context: Context, private val debugEnabled: () -> Boolean) {
++    private val context = context.applicationContext
++    private val am = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
++    private val battery = context.getSystemService(Context.BATTERY_SERVICE) as? BatteryManager
++    private val worker = HandlerThread("adobo-telemetry").apply { start() }
++    private val handler = Handler(worker.looper)
++    private val lock = Any()
++    private val demand = TelemetryDemand()
++    private var generation = 0
++    private var closed = false
++    @Volatile var snapshot = TelemetrySnapshot()
++        private set
++    private val cores = Runtime.getRuntime().availableProcessors().coerceAtLeast(1)
++    private val tickHz = runCatching { Os.sysconf(OsConstants._SC_CLK_TCK).toDouble() }.getOrDefault(100.0).coerceAtLeast(1.0)
++    private val memory = ActivityManager.MemoryInfo()
++    private val procStat = File("/proc/self/stat")
++    private val gpuBusy = File("/sys/class/kgsl/kgsl-3d0/gpu_busy_percentage")
++    private var gpuReadable = true
++    private var clocks: List<File>? = null
++    private var thermals: List<File>? = null
++    private var lastCpuTicks = -1L
++    private var lastCpuMs = 0L
++    private var lastPssMs = -2000L
++    private var lastExtendedMs = -2000L
++    private var samples = 0L
++    private var pssReads = 0L
++    private var cpuReads = 0L
++    private var ramReads = 0L
++    private var extendedReads = 0L
++    private var lastDebugMs = 0L
++
++    fun setForeground(value: Boolean) = update { setForeground(value) }
++    fun setHudDemand(mask: Int) = update { setHud(mask) }
++    fun setDrawerVisible(value: Boolean) = update {
++        setDrawer(if (value) TelemetryDemand.CPU or TelemetryDemand.RAM else 0)
++    }
++
++    private fun update(change: TelemetryDemand.() -> Unit) {
++        synchronized(lock) {
++            if (closed) return
++            val old = demand.mask
++            val foreground = demand.foreground
++            demand.change()
++            if (old == demand.mask && foreground == demand.foreground) return
++            generation++
++            handler.removeCallbacksAndMessages(null)
++            // Diagnostics are also written on the worker, including the stopped state.
++            val token = generation
++            handler.post { sample(token) }
++        }
++    }
++
++    private fun sample(token: Int) {
++        val mask = synchronized(lock) { if (closed || token != generation) return; demand.mask }
++        if (mask == 0) {
++            lastCpuTicks = -1L
++            writeDiagnostics(0, true)
++            return
++        }
++        val now = SystemClock.elapsedRealtime()
++        var next = snapshot
++        if (mask and TelemetryDemand.CPU != 0) {
++            cpuReads++
++            val ticks = runCatching {
++                // comm may contain spaces or parentheses; fields after the last ')' start at state.
++                val stat = procStat.readText()
++                val fields = stat.substring(stat.lastIndexOf(')') + 2).trim().split(Regex("\\s+"))
++                fields[11].toLong() + fields[12].toLong()
++            }.getOrDefault(-1L)
++            val pct = if (lastCpuTicks >= 0 && ticks >= lastCpuTicks && now > lastCpuMs)
++                (((ticks - lastCpuTicks) / tickHz) / ((now - lastCpuMs) / 1000.0) / cores * 100).roundToInt().coerceIn(0, 100)
++                else 0
++            lastCpuTicks = ticks; lastCpuMs = now
++            val paths = clocks ?: (0 until cores).map { File("/sys/devices/system/cpu/cpu$it/cpufreq/scaling_cur_freq") }
++                .filter { it.canRead() }.also { clocks = it }
++            val mhz = paths.maxOfOrNull { runCatching { it.readText().trim().toInt() / 1000 }.getOrDefault(0) } ?: 0
++            next = next.copy(cpuPct = pct, cpuMhz = mhz, cores = cores)
++        } else lastCpuTicks = -1L
++        if (mask and TelemetryDemand.RAM != 0) {
++            ramReads++
++            runCatching {
++                am?.getMemoryInfo(memory)
++                next = next.copy(totalGb = memory.totalMem / 1073741824.0, freeGb = memory.availMem / 1073741824.0)
++            }
++            if (now - lastPssMs >= 2000) {
++                pssReads++
++                runCatching { next = next.copy(pssMb = Debug.getPss() / 1024L) }
++                lastPssMs = now
++            }
++        }
++        if (mask and TelemetryDemand.EXTENDED != 0 && now - lastExtendedMs >= 2000) {
++            extendedReads++
++            val busy = if (gpuReadable) runCatching {
++                gpuBusy.readText().replace("%", "").trim().toInt()
++            }.getOrElse { gpuReadable = false; -1 } else -1
++            val paths = thermals ?: (0..15).mapNotNull { z ->
++                runCatching {
++                    val temp = File("/sys/class/thermal/thermal_zone$z/temp")
++                    val type = File("/sys/class/thermal/thermal_zone$z/type").readText().lowercase(Locale.ROOT)
++                    temp.takeIf { it.canRead() && (z < 4 || listOf("cpu", "gpu", "soc", "tsens").any(type::contains)) }
++                }.getOrNull()
++            }.also { thermals = it }
++            val temp = paths.maxOfOrNull { runCatching {
++                val raw = it.readText().trim().toFloat()
++                val value = if (raw > 1000f) raw / 1000f else if (raw > 150f) raw / 10f else raw
++                if (value in 15f..115f) value else -1f
++            }.getOrDefault(-1f) } ?: -1f
++            val power = runCatching {
++                val current = battery?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW) ?: 0
++                val voltage = context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
++                    ?.getIntExtra(BatteryManager.EXTRA_VOLTAGE, 3850) ?: 3850
++                if (current == 0 || current == Int.MIN_VALUE) -1
++                else (kotlin.math.abs(current.toLong()) * voltage / 1000000L).toInt()
++            }.getOrDefault(-1)
++            next = next.copy(gpuBusyPct = busy, tempC = temp, batteryMw = power)
++            lastExtendedMs = now
++        }
++        synchronized(lock) {
++            if (closed || token != generation) return
++            samples++
++            snapshot = next.copy(sequence = samples, sampledMs = now)
++            handler.postDelayed({ sample(token) }, 600L)
++        }
++        writeDiagnostics(mask, false)
++    }
++
++    private fun writeDiagnostics(mask: Int, force: Boolean) {
++        if (!debugEnabled()) return
++        val now = SystemClock.elapsedRealtime()
++        if (!force && now - lastDebugMs < 2000) return
++        lastDebugMs = now
++        runCatching {
++            File(context.filesDir, "telemetry-debug.json").writeText(
++                "{\"samples\":$samples,\"pss_reads\":$pssReads,\"cpu_reads\":$cpuReads,\"ram_reads\":$ramReads," +
++                "\"extended_reads\":$extendedReads,\"mask\":$mask,\"thread\":\"${Thread.currentThread().name}\"}")
++        }
++    }
++
++    fun close() {
++        synchronized(lock) {
++            closed = true; generation++
++            handler.removeCallbacksAndMessages(null)
++            worker.quitSafely()
++        }
++    }
++}
+--- /dev/null
++++ b/android/app/src/main/java/com/xhyn/adobo/launcher/HudTextCache.kt
+@@ -0,0 +1,73 @@
++package com.xhyn.adobo.launcher
++
++import kotlin.math.roundToInt
++
++/** Fixed-size native labels are decoded only when their bytes change. */
++class HudLabelCache(count: Int, bytes: Int) {
++    private val previous = Array(count) { ByteArray(bytes) }
++    private val labels = Array(count) { "" }
++    private val valid = BooleanArray(count)
++    fun text(index: Int, value: ByteArray): String {
++        if (!valid[index] || !previous[index].contentEquals(value)) {
++            value.copyInto(previous[index])
++            val end = value.indexOf(0).let { if (it < 0) value.size else it }
++            labels[index] = String(value, 0, end, Charsets.UTF_8)
++            valid[index] = true
++        }
++        return labels[index]
++    }
++}
++
++/** Reformat at the metric cadence, never for unchanged touch redraws. */
++class HudPerfText {
++    val lines = Array(3) { "" }
++    var count = 0
++        private set
++    var revision = 0
++        private set
++    private val builder = StringBuilder(128)
++    private var oldFps = Int.MIN_VALUE
++    private var oldMs = Int.MIN_VALUE
++    private var oldW = -1
++    private var oldH = -1
++    private var oldMask = -1
++    private var oldStats: TelemetrySnapshot? = null
++    private fun tenths(v: Double) {
++        val n = (v * 10).roundToInt()
++        builder.append(n / 10).append('.').append(kotlin.math.abs(n % 10))
++    }
++    private fun separator(text: String) { if (builder.isNotEmpty()) builder.append(text) }
++    private fun line() { if (builder.isNotEmpty()) lines[count++] = builder.toString(); builder.setLength(0) }
++    fun update(fps: Float, ms: Float, width: Int, height: Int, mask: Int, stats: TelemetrySnapshot) {
++        val f = if (fps > .1f && fps.isFinite()) fps.roundToInt() else -1
++        val m = if (ms > .1f && ms.isFinite()) (ms * 10).roundToInt() else -1
++        if (f == oldFps && m == oldMs && width == oldW && height == oldH && mask == oldMask && stats === oldStats) return
++        oldFps = f; oldMs = m; oldW = width; oldH = height; oldMask = mask; oldStats = stats
++        revision++; count = 0; builder.setLength(0)
++        if (mask and 1 != 0) {
++            if (f >= 0) builder.append(f) else builder.append("--")
++            builder.append(" FPS · ")
++            if (m >= 0) { builder.append(m / 10).append('.').append(m % 10) } else builder.append("--")
++            builder.append(" ms")
++        }
++        if (mask and 8 != 0 && width > 0 && height > 0) {
++            separator(" · "); builder.append(width).append('×').append(height)
++        }
++        line()
++        if (mask and 2 != 0) {
++            builder.append("CPU ").append(stats.cpuPct).append('%')
++            if (stats.cpuMhz > 0) builder.append(" @ ").append(stats.cpuMhz).append("MHz")
++        }
++        if (mask and 4 != 0) {
++            separator("  |  "); builder.append("RAM "); tenths(stats.freeGb); builder.append('/'); tenths(stats.totalGb)
++            builder.append("G · PSS ").append(stats.pssMb).append('M')
++        }
++        line()
++        if (mask and 16 != 0) {
++            if (stats.gpuBusyPct >= 0) builder.append("GPU ").append(stats.gpuBusyPct).append('%')
++            if (stats.tempC > 0) { separator(" · "); builder.append(stats.tempC.roundToInt()).append("°C") }
++            if (stats.batteryMw > 0) { separator(" · "); tenths(stats.batteryMw / 1000.0); builder.append('W') }
++        }
++        line()
++    }
++}
+--- a/android/app/src/main/java/com/xhyn/adobo/launcher/InGameOverlayMenu.kt
++++ b/android/app/src/main/java/com/xhyn/adobo/launcher/InGameOverlayMenu.kt
+@@ -4,7 +4,6 @@
+ import android.animation.AnimatorListenerAdapter
+ import android.animation.AnimatorSet
+ import android.animation.ObjectAnimator
+-import android.app.ActivityManager
+ import android.app.Dialog
+ import android.content.Context
+ import android.graphics.Canvas
+@@ -16,7 +15,6 @@
+ import android.graphics.drawable.ColorDrawable
+ import android.graphics.drawable.GradientDrawable
+ import android.graphics.drawable.LayerDrawable
+-import android.os.Debug
+ import android.os.Handler
+ import android.os.Looper
+ import android.text.TextUtils
+@@ -51,6 +49,7 @@
+  */
+ class InGameOverlayMenu(
+     private val context: Context,
++    private val telemetry: GameTelemetry,
+     private val onExecConsole: (String) -> Unit,
+     private val onApplyConVar: (name: String, value: String, isFloat: Boolean) -> Unit,
+     private val onReloadTouch: () -> Unit,
+@@ -120,8 +119,6 @@
+     private var drawerWidthPx: Int = 0
+     private var animatingOut: Boolean = false
+     private val handler = Handler(Looper.getMainLooper())
+-    private var lastProcCpuTicks: Long = -1L
+-    private var lastWallMs: Long = -1L
+     @Volatile
+     private var cachedLaunchState: LauncherUiState? = null
+ 
+@@ -155,6 +152,7 @@
+         val dlg = dialog ?: return
+         val panel = drawerView
+         if (animatingOut) return
++        telemetry.setDrawerVisible(false)
+         handler.removeCallbacks(statsTicker)
+         if (panel == null || !dlg.isShowing) {
+             runCatching { dlg.dismiss() }
+@@ -403,7 +401,8 @@
+                     negativeLabel = "Stay",
+                     destructive = true,
+                     onPositive = {
+-                        handler.removeCallbacks(statsTicker)
++                        telemetry.setDrawerVisible(false)
++        handler.removeCallbacks(statsTicker)
+                         runCatching { dlg.dismiss() }
+                         dialog = null
+                         drawerView = null
+@@ -1065,8 +1064,7 @@
+             }
+         }
+ 
+-        lastProcCpuTicks = readProcCpuTicks()
+-        lastWallMs = System.currentTimeMillis()
++        telemetry.setDrawerVisible(true)
+         updateLiveTelemetry()
+         handler.postDelayed(statsTicker, 750L)
+     }
+@@ -1113,61 +1111,23 @@
+         }
+     }
+ 
++    fun setForeground(visible: Boolean) {
++        handler.removeCallbacks(statsTicker)
++        if (visible && isShowing) {
++            updateLiveTelemetry()
++            handler.postDelayed(statsTicker, 750L)
++        }
++    }
++
+     private fun updateLiveTelemetry() {
+-        val am = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
+-        if (am != null) {
+-            val memInfo = ActivityManager.MemoryInfo()
+-            am.getMemoryInfo(memInfo)
+-            val totalGb = memInfo.totalMem / (1024.0 * 1024.0 * 1024.0)
+-            val availGb = memInfo.availMem / (1024.0 * 1024.0 * 1024.0)
+-            val usedPct = (((memInfo.totalMem - memInfo.availMem).toDouble() / memInfo.totalMem.coerceAtLeast(1L)) * 100.0).roundToInt()
+-            val pssMb = Debug.getPss() / 1024L
+-            ramLabel?.text = String.format(Locale.US, "%.1f/%.1fG · %dM", availGb, totalGb, pssMb)
+-            ramBar?.progress = usedPct.coerceIn(0, 100)
+-        }
+-
+-        val nowMs = System.currentTimeMillis()
+-        val nowTicks = readProcCpuTicks()
+-        val cores = Runtime.getRuntime().availableProcessors().coerceAtLeast(1)
+-        var cpuPct = 0
+-        if (lastProcCpuTicks >= 0 && nowTicks >= lastProcCpuTicks && nowMs > lastWallMs) {
+-            val dtSec = (nowMs - lastWallMs) / 1000.0
+-            val procSec = (nowTicks - lastProcCpuTicks) / 100.0
+-            cpuPct = ((procSec / (dtSec * cores)) * 100.0).roundToInt().coerceIn(0, 100)
+-        }
+-        lastProcCpuTicks = nowTicks
+-        lastWallMs = nowMs
+-
+-        val maxCurMhz = readPeakCpuCurMhz()
+-        val clkLabel = if (maxCurMhz > 0) "·${maxCurMhz}MHz" else ""
+-        cpuLabel?.text = "$cpuPct% (${cores}c)$clkLabel"
+-        cpuBar?.progress = cpuPct
+-
++        val stats = telemetry.snapshot
++        ramLabel?.text = String.format(Locale.US, "%.1f/%.1fG · %dM", stats.freeGb, stats.totalGb, stats.pssMb)
++        ramBar?.progress = if (stats.totalGb > 0) ((1.0 - stats.freeGb / stats.totalGb) * 100).roundToInt().coerceIn(0, 100) else 0
++        cpuLabel?.text = "${stats.cpuPct}% (${stats.cores}c)" + if (stats.cpuMhz > 0) "·${stats.cpuMhz}MHz" else ""
++        cpuBar?.progress = stats.cpuPct
+         val (fps, frameMs) = onGetLivePerf()
+         fpsLabel?.text = if (fps > 0.1f) String.format(Locale.US, "%.0f FPS", fps) else "-- FPS"
+         fpsSubLabel?.text = if (frameMs > 0.1f) String.format(Locale.US, "%.1f ms/frame", frameMs) else "Measuring..."
+-    }
+-
+-    private fun readProcCpuTicks(): Long {
+-        return runCatching {
+-            val parts = File("/proc/self/stat").readText().trim().split(Regex("\\s+"))
+-            val utime = parts.getOrNull(13)?.toLongOrNull() ?: 0L
+-            val stime = parts.getOrNull(14)?.toLongOrNull() ?: 0L
+-            utime + stime
+-        }.getOrDefault(-1L)
+-    }
+-
+-    private fun readPeakCpuCurMhz(): Int {
+-        return runCatching {
+-            var peakKhz = 0L
+-            for (i in 0 until 12) {
+-                val f = File("/sys/devices/system/cpu/cpu$i/cpufreq/scaling_cur_freq")
+-                if (!f.exists()) continue
+-                val khz = f.readText().trim().toLongOrNull() ?: 0L
+-                if (khz > peakKhz) peakKhz = khz
+-            }
+-            (peakKhz / 1000L).toInt()
+-        }.getOrDefault(0)
+     }
+ 
+     private fun styledProgressBar(fgColor: Int, bgColor: Int): ProgressBar {
+--- a/android/app/src/main/java/com/xhyn/adobo/launcher/L4D2Activity.kt
++++ b/android/app/src/main/java/com/xhyn/adobo/launcher/L4D2Activity.kt
+@@ -183,6 +183,8 @@
+         return arrayOf("SDL3", "dxvk_d3d9", "main")
+     }
+ 
++    private val telemetry by lazy { GameTelemetry(this) { debugLogsActive } }
++
+     override fun onCreate(savedInstanceState: Bundle?) {
+         super.onCreate(savedInstanceState)
+         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+@@ -193,6 +195,7 @@
+         registerRotationWatcher()
+         inGameMenu = InGameOverlayMenu(
+             context = this,
++            telemetry = telemetry,
+             onExecConsole = { cmd -> injectConsoleCommand(cmd) },
+             onApplyConVar = { name, value, isFloat -> runCatching { nativeApplyConVar(name, value, isFloat) } },
+             onReloadTouch = { runCatching { nativeReloadTouchConfig() } },
+@@ -276,6 +279,7 @@
+             )
+             val hud = TouchHudView(
+                 context = this,
++                telemetry = telemetry,
+                 gameDir = gDir,
+                 syncSnapshotFn = { buf -> nativeSyncTouchHudSnapshot(buf) },
+                 getSeqFn = { nativeGetTouchHudSeq() },
+@@ -618,6 +622,20 @@
+         verifyGameDirectory()
+     }
+ 
++    override fun onStart() {
++        super.onStart()
++        telemetry.setForeground(true)
++        touchHudView?.startLoop()
++        if (::inGameMenu.isInitialized) inGameMenu.setForeground(true)
++    }
++
++    override fun onStop() {
++        touchHudView?.stopLoop()
++        if (::inGameMenu.isInitialized) inGameMenu.setForeground(false)
++        telemetry.setForeground(false)
++        super.onStop()
++    }
++
+     override fun onResume() {
+         super.onResume()
+         acquireMulticastLock()
+@@ -637,6 +655,7 @@
+     }
+ 
+     override fun onDestroy() {
++        telemetry.close()
+         touchHudView?.stopLoop()
+         unregisterRotationWatcher()
+         unregisterHardwareInputWatcher()
+--- /dev/null
++++ b/android/app/src/main/java/com/xhyn/adobo/launcher/TelemetryState.kt
+@@ -0,0 +1,22 @@
++package com.xhyn.adobo.launcher
++
++/** One shared snapshot; publication never requires a UI-thread system read. */
++data class TelemetrySnapshot(
++    val sequence: Long = 0, val sampledMs: Long = 0,
++    val cpuPct: Int = 0, val cpuMhz: Int = 0, val cores: Int = 1,
++    val freeGb: Double = 0.0, val totalGb: Double = 0.0, val pssMb: Long = 0,
++    val gpuBusyPct: Int = -1, val tempC: Float = -1f, val batteryMw: Int = -1
++)
++
++/** Activity visibility, rather than window focus, controls background work. */
++class TelemetryDemand {
++    companion object { const val CPU = 1; const val RAM = 2; const val EXTENDED = 4 }
++    var foreground = false
++        private set
++    private var hud = 0
++    private var drawer = 0
++    val mask: Int get() = if (foreground) hud or drawer else 0
++    fun setForeground(value: Boolean) { foreground = value }
++    fun setHud(value: Int) { hud = value and 7 }
++    fun setDrawer(value: Int) { drawer = value and 7 }
++}
+--- a/android/app/src/main/java/com/xhyn/adobo/launcher/TouchHudView.kt
++++ b/android/app/src/main/java/com/xhyn/adobo/launcher/TouchHudView.kt
+@@ -1,9 +1,6 @@
+ package com.xhyn.adobo.launcher
+ 
+-import android.app.ActivityManager
+ import android.content.Context
+-import android.content.Intent
+-import android.content.IntentFilter
+ import android.graphics.Bitmap
+ import android.graphics.Canvas
+ import android.graphics.Color
+@@ -15,15 +12,12 @@
+ import android.graphics.Rect
+ import android.graphics.RectF
+ import android.graphics.Typeface
+-import android.os.BatteryManager
+-import android.os.Debug
+ import android.view.Choreographer
+ import android.view.MotionEvent
+ import android.view.View
+ import java.io.File
+ import java.nio.ByteBuffer
+ import java.nio.ByteOrder
+-import java.util.Locale
+ import kotlin.math.roundToInt
+ 
+ /**
+@@ -35,6 +29,7 @@
+ class TouchHudView(
+     context: Context,
+     private val gameDir: String,
++    private val telemetry: GameTelemetry? = null,
+     private val syncSnapshotFn: (ByteBuffer) -> Int,
+     private val getSeqFn: () -> Int,
+     private val getCtrlAtlasFn: (IntArray) -> Boolean,
+@@ -69,20 +64,17 @@
+     @Volatile
+     var showFrameGraph: Boolean = true
+ 
+-    private var kgslReadable: Boolean = true
+-
+     private var lastSeq = -1
+     private var lastTelemetryCheckMs = 0L
+-    private var lastCpuTicks = -1L
+-    private var lastCpuWallMs = -1L
+-    private var cachedCpuPct = 0
+-    private var cachedCpuMhz = 0
+-    private var cachedFreeGb = 0.0
+-    private var cachedTotalGb = 0.0
+-    private var cachedPssMb = 0L
+-    private var cachedGpuBusyPct = -1
+-    private var cachedTempC = -1f
+-    private var cachedBatteryMw = -1
++    private var samplerMask = 0
++    private var cachedTelemetry = TelemetrySnapshot()
++    private val labelBytes = ByteArray(16)
++    private val hintBytes = ByteArray(8)
++    private val labels = HudLabelCache(68, 16)
++    private val hints = HudLabelCache(68, 8)
++    private val perfText = HudPerfText()
++    @Volatile private var atlasGeneration = 0
++    private var atlasStartedGeneration = -1
+     private val frameHistoryMs = FloatArray(48)
+     private var frameHistoryHead = 0
+     private var frameHistoryCount = 0
+@@ -95,7 +87,6 @@
+     @Volatile private var telemetryWanted = false
+     @Volatile private var running = false
+     private var atlasWorkerThread: Thread? = null
+-    private var telemetryWorkerThread: Thread? = null
+ 
+     private var l4d2Font: Typeface = Typeface.DEFAULT
+     private var l4d2BoldFont: Typeface = Typeface.DEFAULT_BOLD
+@@ -198,24 +189,24 @@
+     fun startLoop() {
+         if (running) return
+         running = true
++        atlasGeneration++
+         startAtlasWorkerIfNeeded()
+-        startTelemetryWorkerIfNeeded()
+         Choreographer.getInstance().postFrameCallback(this)
+     }
+ 
+     fun stopLoop() {
+         running = false
++        atlasGeneration++
++        samplerMask = 0
++        telemetry?.setHudDemand(0)
+         Choreographer.getInstance().removeFrameCallback(this)
+         runCatching { atlasWorkerThread?.interrupt() }
+-        atlasWorkerThread = null
+-        runCatching { telemetryWorkerThread?.interrupt() }
+-        telemetryWorkerThread = null
+     }
+ 
+     override fun doFrame(frameTimeNanos: Long) {
+         if (!running) return
+         val seq = runCatching { getSeqFn() }.getOrDefault(lastSeq)
+-        val nowMs = System.currentTimeMillis()
++        val nowMs = android.os.SystemClock.elapsedRealtime()
+         val needPerfTick = telemetryWanted && (nowMs - lastTelemetryCheckMs) >= 350L
+         if (seq != lastSeq || needPerfTick) {
+             lastSeq = seq
+@@ -226,17 +217,36 @@
+             }
+             invalidate()
+         }
++        if (snapLen >= 8) {
++            val flags = snapBuf.getInt(4)
++            telemetryWanted = flags and (1 shl 7) != 0 && flags and ((1 shl 3) or (1 shl 10)) == 0 && !drawerOpen
++        }
++        var mask = 0
++        if (telemetryWanted) {
++            if (showCpuMetric) mask = mask or TelemetryDemand.CPU
++            if (showRamMetric) mask = mask or TelemetryDemand.RAM
++            if (showExtendedTelemetry) mask = mask or TelemetryDemand.EXTENDED
++        }
++        if (mask != samplerMask) {
++            samplerMask = mask
++            telemetry?.setHudDemand(mask)
++        }
++        cachedTelemetry = telemetry?.snapshot ?: cachedTelemetry
++        startAtlasWorkerIfNeeded()
+         Choreographer.getInstance().postFrameCallback(this)
+     }
+ 
+     private fun startAtlasWorkerIfNeeded() {
+         if (ctrlAtlasReady && hudAtlasReady) return
+-        if (atlasWorkerThread?.isAlive == true) return
++        if (atlasWorkerThread?.isAlive == true || atlasStartedGeneration == atlasGeneration) return
++        val generation = atlasGeneration
++        atlasStartedGeneration = generation
+         atlasWorkerThread = Thread({
+             val font = loadL4D2Font(gameDir)
+             if (font !== Typeface.DEFAULT_BOLD) {
+                 val bold = Typeface.create(font, Typeface.BOLD)
+                 post {
++                    if (generation != atlasGeneration || !running) return@post
+                     l4d2Font = font
+                     l4d2BoldFont = bold
+                     labelPaint.typeface = bold
+@@ -251,6 +261,7 @@
+                 if (runCatching { getCtrlAtlasFn(pixels) }.getOrDefault(false)) {
+                     val bmp = Bitmap.createBitmap(pixels, 512, 512, Bitmap.Config.ARGB_8888)
+                     post {
++                        if (generation != atlasGeneration || !running) { bmp.recycle(); return@post }
+                         ctrlAtlasBitmap = bmp
+                         ctrlAtlasReady = true
+                         invalidate()
+@@ -262,11 +273,12 @@
+                 val hudPixels = IntArray(1024 * 1024)
+                 val uvs = FloatArray(64 * 5)
+                 var attempts = 0
+-                while (running && !hudAtlasReady && attempts < 120) {
++                while (running && generation == atlasGeneration && !hudAtlasReady && attempts < 120) {
+                     attempts++
+                     if (runCatching { getHudAtlasFn(hudPixels, uvs) }.getOrDefault(false)) {
+                         val bmp = Bitmap.createBitmap(hudPixels, 1024, 1024, Bitmap.Config.ARGB_8888)
+                         post {
++                            if (generation != atlasGeneration || !running) { bmp.recycle(); return@post }
+                             System.arraycopy(uvs, 0, hudAtlasUvs, 0, hudAtlasUvs.size)
+                             hudAtlasBitmap = bmp
+                             hudAtlasReady = true
+@@ -284,117 +296,6 @@
+         }, "adobo-hud-atlas").apply {
+             isDaemon = true
+             start()
+-        }
+-    }
+-
+-    private fun startTelemetryWorkerIfNeeded() {
+-        if (telemetryWorkerThread?.isAlive == true) return
+-        telemetryWorkerThread = Thread({
+-            while (running) {
+-                if (telemetryWanted) {
+-                    sampleSystemStats(System.currentTimeMillis())
+-                }
+-                try {
+-                    Thread.sleep(600L)
+-                } catch (_: InterruptedException) {
+-                    break
+-                }
+-            }
+-        }, "adobo-hud-telemetry").apply {
+-            isDaemon = true
+-            start()
+-        }
+-    }
+-
+-    private fun sampleSystemStats(nowMs: Long) {
+-        var totalGb = cachedTotalGb
+-        var freeGb = cachedFreeGb
+-        var pssMb = cachedPssMb
+-        var cpuPct = cachedCpuPct
+-        val am = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
+-        if (am != null) {
+-            val mi = ActivityManager.MemoryInfo()
+-            am.getMemoryInfo(mi)
+-            totalGb = mi.totalMem / (1024.0 * 1024.0 * 1024.0)
+-            freeGb = mi.availMem / (1024.0 * 1024.0 * 1024.0)
+-            pssMb = Debug.getPss() / 1024L
+-        }
+-        val ticks = runCatching {
+-            val parts = File("/proc/self/stat").readText().trim().split(Regex("\\s+"))
+-            (parts.getOrNull(13)?.toLongOrNull() ?: 0L) + (parts.getOrNull(14)?.toLongOrNull() ?: 0L)
+-        }.getOrDefault(-1L)
+-        val cores = Runtime.getRuntime().availableProcessors().coerceAtLeast(1)
+-        if (lastCpuTicks >= 0 && ticks >= lastCpuTicks && nowMs > lastCpuWallMs) {
+-            val dt = (nowMs - lastCpuWallMs) / 1000.0
+-            val pSec = (ticks - lastCpuTicks) / 100.0
+-            cpuPct = ((pSec / (dt * cores)) * 100.0).roundToInt().coerceIn(0, 100)
+-        }
+-        lastCpuTicks = ticks
+-        lastCpuWallMs = nowMs
+-
+-        val cpuMhz = runCatching {
+-            var peak = 0L
+-            for (i in 0 until 12) {
+-                val f = File("/sys/devices/system/cpu/cpu$i/cpufreq/scaling_cur_freq")
+-                if (f.exists()) {
+-                    val v = f.readText().trim().toLongOrNull() ?: 0L
+-                    if (v > peak) peak = v
+-                }
+-            }
+-            (peak / 1000L).toInt()
+-        }.getOrDefault(0)
+-
+-        val gpuBusyPct = if (kgslReadable) {
+-            runCatching {
+-                val f = File("/sys/class/kgsl/kgsl-3d0/gpu_busy_percentage")
+-                if (!f.exists() || !f.canRead()) {
+-                    kgslReadable = false
+-                    -1
+-                } else {
+-                    f.readText().replace("%", "").trim().toIntOrNull() ?: -1
+-                }
+-            }.getOrElse {
+-                kgslReadable = false
+-                -1
+-            }
+-        } else -1
+-
+-        val tempC = runCatching {
+-            var maxT = -1f
+-            for (z in 0..15) {
+-                val tf = File("/sys/class/thermal/thermal_zone$z/temp")
+-                if (!tf.exists()) continue
+-                val typeF = File("/sys/class/thermal/thermal_zone$z/type")
+-                val typ = if (typeF.exists()) typeF.readText().lowercase(Locale.ROOT) else ""
+-                if (typ.contains("cpu") || typ.contains("gpu") || typ.contains("soc") || typ.contains("tsens") || z < 4) {
+-                    val raw = tf.readText().trim().toFloatOrNull() ?: continue
+-                    val degC = if (raw > 1000f) raw / 1000f else if (raw > 150f) raw / 10f else raw
+-                    if (degC in 15f..115f && degC > maxT) maxT = degC
+-                }
+-            }
+-            maxT
+-        }.getOrDefault(-1f)
+-
+-        val batteryMw = runCatching {
+-            val bm = context.getSystemService(Context.BATTERY_SERVICE) as? BatteryManager ?: return@runCatching -1
+-            val microA = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW)
+-            val battIntent = context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+-            val mv = battIntent?.getIntExtra(BatteryManager.EXTRA_VOLTAGE, 3850) ?: 3850
+-            if (microA != 0 && microA != Int.MIN_VALUE) {
+-                ((kotlin.math.abs(microA.toLong()) * mv.toLong()) / 1_000_000L).toInt()
+-            } else -1
+-        }.getOrDefault(-1)
+-
+-        post {
+-            cachedTotalGb = totalGb
+-            cachedFreeGb = freeGb
+-            cachedPssMb = pssMb
+-            cachedCpuPct = cpuPct
+-            cachedCpuMhz = cpuMhz
+-            cachedGpuBusyPct = gpuBusyPct
+-            cachedTempC = tempC
+-            cachedBatteryMw = batteryMw
+-            if (telemetryWanted) invalidate()
+         }
+     }
+ 
+@@ -505,8 +406,6 @@
+         }
+ 
+         // 3. Touch Action & Utility Buttons
+-        val labelBytes = ByteArray(16)
+-        val hintBytes = ByteArray(8)
+         for (i in 0 until btnCount) {
+             if (snapBuf.remaining() < 60) break
+             val bx = snapBuf.float * w
+@@ -521,8 +420,8 @@
+             snapBuf.get(labelBytes)
+             snapBuf.get(hintBytes)
+ 
+-            val label = cstr(labelBytes)
+-            val hint = cstr(hintBytes)
++            val label = labels.text(i, labelBytes)
++            val hint = hints.text(i, hintBytes)
+             val pressed = (bFlags and (1 shl 0)) != 0
+             val disabled = (bFlags and (1 shl 1)) != 0
+             val invActive = (bFlags and (1 shl 2)) != 0
+@@ -657,55 +556,34 @@
+             if (frameHistoryCount < frameHistoryMs.size) frameHistoryCount++
+         }
+ 
+-        val topParts = mutableListOf<String>()
+-        if (showFpsMetric) {
+-            val fpsTxt = if (fps > 0.1f) String.format(Locale.US, "%.0f FPS", fps) else "-- FPS"
+-            val msTxt = if (frameMs > 0.1f) String.format(Locale.US, "%.1f ms", frameMs) else "-- ms"
+-            topParts += "$fpsTxt · $msTxt"
+-        }
+-        if (showResMetric && gw > 0 && gh > 0) {
+-            topParts += "${gw}×${gh}"
+-        }
+-
+-        val midParts = mutableListOf<String>()
+-        if (showCpuMetric) {
+-            midParts += "CPU $cachedCpuPct%" + if (cachedCpuMhz > 0) " @ ${cachedCpuMhz}MHz" else ""
+-        }
+-        if (showRamMetric) {
+-            midParts += String.format(Locale.US, "RAM %.1f/%.1fG · PSS %dM", cachedFreeGb, cachedTotalGb, cachedPssMb)
+-        }
+-
+-        val extParts = mutableListOf<String>()
+-        if (showExtendedTelemetry) {
+-            if (cachedGpuBusyPct >= 0) extParts += "GPU $cachedGpuBusyPct%"
+-            if (cachedTempC > 0f) extParts += String.format(Locale.US, "%.0f°C", cachedTempC)
+-            if (cachedBatteryMw > 0) extParts += String.format(Locale.US, "%.1fW", cachedBatteryMw / 1000f)
+-        }
+-
+-        val lines = mutableListOf<String>()
+-        if (topParts.isNotEmpty()) lines += topParts.joinToString(" · ")
+-        if (midParts.isNotEmpty()) lines += midParts.joinToString("  |  ")
+-        if (extParts.isNotEmpty()) lines += extParts.joinToString(" · ")
+-        if (lines.isEmpty() && !showFrameGraph) return
++        val mask = (if (showFpsMetric) 1 else 0) or (if (showCpuMetric) 2 else 0) or
++            (if (showRamMetric) 4 else 0) or (if (showResMetric) 8 else 0) or
++            (if (showExtendedTelemetry) 16 else 0)
++        perfText.update(fps, frameMs, gw, gh, mask, cachedTelemetry)
++        val lines = perfText.lines
++        if (perfText.count == 0 && !showFrameGraph) return
+ 
+         val hasGraph = showFrameGraph && frameHistoryCount >= 4
+-        val textW = lines.maxOfOrNull { idxLine ->
+-            val p = if (lines.indexOf(idxLine) == 0 && showFpsMetric) perfTextPaint else perfSubPaint
+-            p.measureText(idxLine)
+-        } ?: 0f
++        var textW = 0f
++        for (idx in 0 until perfText.count) {
++            val paint = if (idx == 0 && showFpsMetric) perfTextPaint else perfSubPaint
++            textW = maxOf(textW, paint.measureText(lines[idx]))
++        }
+         val graphW = if (hasGraph) 56f * dp else 0f
+         val boxW = (textW + (if (hasGraph) graphW + (if (textW > 0f) 10f * dp else 0f) else 0f) + 20f * dp)
+             .coerceAtLeast(if (hasGraph) 76f * dp else 84f * dp)
+-        val lineCount = lines.size.coerceAtLeast(1)
++        val lineCount = perfText.count.coerceAtLeast(1)
+         val boxH = (12f + lineCount * 13.5f) * dp
+         val marginX = 12f * dp
+         val marginY = 10f * dp
+-        val (bx, by) = when (perfPosition) {
+-            PerfOverlayPosition.TOP_CENTER -> ((viewW - boxW) * 0.5f) to marginY
+-            PerfOverlayPosition.TOP_LEFT -> marginX to marginY
+-            PerfOverlayPosition.TOP_RIGHT -> (viewW - boxW - marginX) to marginY
+-            PerfOverlayPosition.BOTTOM_LEFT -> marginX to (viewH - boxH - marginY)
+-            PerfOverlayPosition.BOTTOM_RIGHT -> (viewW - boxW - marginX) to (viewH - boxH - marginY)
++        val bx = when (perfPosition) {
++            PerfOverlayPosition.TOP_CENTER -> (viewW - boxW) * 0.5f
++            PerfOverlayPosition.TOP_LEFT, PerfOverlayPosition.BOTTOM_LEFT -> marginX
++            else -> viewW - boxW - marginX
++        }
++        val by = when (perfPosition) {
++            PerfOverlayPosition.BOTTOM_LEFT, PerfOverlayPosition.BOTTOM_RIGHT -> viewH - boxH - marginY
++            else -> marginY
+         }
+ 
+         tmpRectF.set(bx, by, bx + boxW, by + boxH)
+@@ -719,7 +597,8 @@
+             else -> 0xFFF8FAFC.toInt()
+         }
+         var curY = by + 16f * dp
+-        lines.forEachIndexed { idx, line ->
++        for (idx in 0 until perfText.count) {
++            val line = lines[idx]
+             val p = if (idx == 0 && showFpsMetric) perfTextPaint else perfSubPaint
+             canvas.drawText(line, bx + 10f * dp, curY, p)
+             curY += 13.5f * dp
+@@ -749,9 +628,5 @@
+         return (a shl 24) or (argb and 0x00FFFFFF)
+     }
+ 
+-    private fun cstr(bytes: ByteArray): String {
+-        var len = 0
+-        while (len < bytes.size && bytes[len].toInt() != 0) len++
+-        return String(bytes, 0, len, Charsets.UTF_8)
+-    }
++
+ }
+--- a/gen/d3d9_bridge_gen.cpp
++++ b/gen/d3d9_bridge_gen.cpp
+@@ -1,5 +1,6 @@
+ // Generated by tools/gen_d3d9_bridge.py - do not edit.
+ #include "d3d9_bridge.h"
++#include "stall_trace.h"
+ 
+ static void B_IDirect3D9_QueryInterface(CPU *c) { com_QueryInterface(c); }
+ static void B_IDirect3D9_AddRef(CPU *c) { com_AddRef(c); }
+@@ -512,6 +513,7 @@
+ }
+ 
+ static void B_IDirect3DDevice9_DrawPrimitiveUP(CPU *c) {
++    StallScope scope(STALL_DRAW);
+     IDirect3DDevice9 *self = (IDirect3DDevice9 *)com_host(ARG(0));
+     if (g_d3d_trace) d3d_trace(c, "IDirect3DDevice9::DrawPrimitiveUP", 4);
+     if (g_bisect && d3d_skip_draw()) { RET(0, 5); return; }
+@@ -520,6 +522,7 @@
+ }
+ 
+ static void B_IDirect3DDevice9_DrawIndexedPrimitiveUP(CPU *c) {
++    StallScope scope(STALL_DRAW);
+     IDirect3DDevice9 *self = (IDirect3DDevice9 *)com_host(ARG(0));
+     if (g_d3d_trace) d3d_trace(c, "IDirect3DDevice9::DrawIndexedPrimitiveUP", 8);
+     if (g_bisect && d3d_skip_draw()) { RET(0, 9); return; }
+@@ -565,6 +568,7 @@
+ }
+ 
+ static void B_IDirect3DDevice9_CreateVertexShader(CPU *c) {
++    StallScope scope(STALL_SHADER_CREATE);
+     IDirect3DDevice9 *self = (IDirect3DDevice9 *)com_host(ARG(0));
+     if (g_d3d_trace) d3d_trace(c, "IDirect3DDevice9::CreateVertexShader", 2);
+     IDirect3DVertexShader9 *out1 = nullptr;
+@@ -678,6 +682,7 @@
+ }
+ 
+ static void B_IDirect3DDevice9_CreatePixelShader(CPU *c) {
++    StallScope scope(STALL_SHADER_CREATE);
+     IDirect3DDevice9 *self = (IDirect3DDevice9 *)com_host(ARG(0));
+     if (g_d3d_trace) d3d_trace(c, "IDirect3DDevice9::CreatePixelShader", 2);
+     IDirect3DPixelShader9 *out1 = nullptr;
+--- a/runtime/d3d9_bridge.cpp
++++ b/runtime/d3d9_bridge.cpp
+@@ -708,7 +708,10 @@
+     const RECT *dst = ARG(2) ? (const RECT *)GPTR(ARG(2)) : (up_active && g_bb_w > 0 && g_bb_h > 0 ? &full_bb : (has_subrect ? &vr : nullptr));
+     uint64_t present_begin = rt_perf_now();
+     rt_performance_before_present(present_begin);
+-    HRESULT hr = d->Present((const RECT *)GPTR(ARG(1)), dst, nullptr, (const RGNDATA *)GPTR(ARG(4)));
++    HRESULT hr;
++    { StallScope scope(STALL_PRESENT);
++      hr = d->Present((const RECT *)GPTR(ARG(1)), dst, nullptr, (const RGNDATA *)GPTR(ARG(4)));
++    }
+     rt_renderer_presented((int32_t)hr);
+     rt_draw_capture_frame();
+     rt_perf_frame(present_begin, (int32_t)hr);
+@@ -744,7 +747,10 @@
+     const RECT *dst = ARG(2) ? (const RECT *)GPTR(ARG(2)) : (up_active && g_bb_w > 0 && g_bb_h > 0 ? &full_bb : (has_subrect ? &vr : nullptr));
+     uint64_t present_begin = rt_perf_now();
+     rt_performance_before_present(present_begin);
+-    HRESULT hr = s->Present((const RECT *)GPTR(ARG(1)), dst, nullptr, (const RGNDATA *)GPTR(ARG(4)), ARG(5));
++    HRESULT hr;
++    { StallScope scope(STALL_PRESENT);
++      hr = s->Present((const RECT *)GPTR(ARG(1)), dst, nullptr, (const RGNDATA *)GPTR(ARG(4)), ARG(5));
++    }
+     rt_renderer_presented((int32_t)hr);
+     rt_draw_capture_frame();
+     rt_perf_frame(present_begin, (int32_t)hr);
+--- a/runtime/d3d9_shader.cpp
++++ b/runtime/d3d9_shader.cpp
+@@ -1,5 +1,6 @@
+ #include "d3d9_bridge.h"
+ #include "shader_vertex_normal.h"
++#include "stall_trace.h"
+ #include <map>
+ #include <mutex>
+ 
+@@ -21,7 +22,7 @@
+ bool vertex_shader_normal_variant(IDirect3DDevice9 *device, IDirect3DVertexShader9 *original,
+         uint32_t usages, IDirect3DVertexShader9 **out) {
+     if (!original) return false;
+-    std::lock_guard<std::mutex> guard(shader_lock);
++    StallGuard guard(shader_lock, STALL_SHADER_VARIANT_WAIT);
+     auto &shader = shaders[original];
+     shader.original = original;
+     if (!shader.read) {
+@@ -35,6 +36,7 @@
+     }
+     auto found = shader.variants.find(usages);
+     if (found == shader.variants.end()) {
++        StallScope variant_scope(STALL_SHADER_VARIANT);
+         std::vector<uint32_t> patched;
+         IDirect3DVertexShader9 *variant = nullptr;
+         bool valid = vertex_normal::patch(shader.code, usages, patched);
+@@ -54,6 +56,6 @@
+ }
+ 
+ void vertex_shader_forget(void *object) {
+-    std::lock_guard<std::mutex> guard(shader_lock);
++    StallGuard guard(shader_lock, STALL_SHADER_VARIANT_WAIT);
+     shaders.erase(object);
+ }
+--- a/runtime/d3d9_vertex.cpp
++++ b/runtime/d3d9_vertex.cpp
+@@ -257,6 +257,7 @@
+     state.prepare(vertex_draw_range(int64_t(int32_t(ARG(2))) + ARG(3), ARG(4)));
+     if(__atomic_load_n(&rt_draw_capture_enabled,__ATOMIC_RELAXED))
+         draw_capture_before(device,{1,ARG(1),ARG(6),int32_t(ARG(2)),ARG(3),ARG(4),ARG(5),0});
++    StallScope draw_scope(STALL_DRAW);
+     HRESULT hr = device->DrawIndexedPrimitive((D3DPRIMITIVETYPE)ARG(1), (INT)ARG(2), ARG(3), ARG(4), ARG(5), ARG(6));
+     RET(hr, 7);
+ }
+@@ -270,6 +271,7 @@
+     state.prepare(vertex_draw_range(ARG(2), vertex_primitive_count(ARG(1), ARG(3))));
+     if(__atomic_load_n(&rt_draw_capture_enabled,__ATOMIC_RELAXED))
+         draw_capture_before(device,{0,ARG(1),ARG(3),0,0,0,0,ARG(2)});
++    StallScope draw_scope(STALL_DRAW);
+     HRESULT hr = device->DrawPrimitive((D3DPRIMITIVETYPE)ARG(1), ARG(2), ARG(3));
+     RET(hr, 4);
+ }
+--- a/runtime/perf.c
++++ b/runtime/perf.c
+@@ -53,9 +53,10 @@
+ }
+ 
+ void rt_perf_frame(uint64_t present_begin, int32_t result) {
++    uint64_t now = rt_perf_now();
++    if (!perf.previous) { rt_stall_frame(); perf.previous = perf.window = perf.live_win_start = now; return; }
++    rt_stall_frame_span(perf.previous, now, now - present_begin);
+     rt_stall_frame();
+-    uint64_t now = rt_perf_now();
+-    if (!perf.previous) { perf.previous = perf.window = perf.live_win_start = now; return; }
+     double interval = (now - perf.previous) / 1000000.0;
+     perf.previous = now;
+     perf.intervals[perf.samples++] = interval;
+--- a/runtime/renderer_profile.c
++++ b/runtime/renderer_profile.c
+@@ -14,8 +14,10 @@
+  * Normal play never creates this file. Cache tags cannot escape the cache dir. */
+ static struct {
+     int gpl, mesa_cache;
++    int threads, latency, interval;
++    char pace[32];
+     char tag[33], autotune[24], state_path[1200];
+-} profile = {-1, 1, "", "", ""};
++} profile = {.gpl=-1, .mesa_cache=1, .threads=-1, .latency=-1, .interval=-1};
+ static int diagnostic;
+ 
+ static int cache_dir(char *out, size_t size, const char *root, const char *leaf) {
+@@ -49,6 +51,13 @@
+         int n; char value[80], tail;
+         if (sscanf(line, "gpl=%d", &n) == 1 && n >= -1 && n <= 1) profile.gpl = n;
+         if (sscanf(line, "mesa_cache=%d", &n) == 1 && (n == 0 || n == 1)) profile.mesa_cache = n;
++        if (sscanf(line, "compiler_threads=%d %c", &n, &tail) == 1 && n >= 1 && n <= 4) profile.threads = n;
++        if (sscanf(line, "max_frame_latency=%d %c", &n, &tail) == 1 && n >= 1 && n <= 3) profile.latency = n;
++        if (sscanf(line, "present_interval=%d %c", &n, &tail) == 1 && n >= 0 && n <= 1) profile.interval = n;
++        if (sscanf(line, "frame_pace=%79s %c", value, &tail) == 1 &&
++            (!strcmp(value, "max-frame-latency") || !strcmp(value, "low-latency")))
++            snprintf(profile.pace, sizeof(profile.pace), "%s", value);
++
+         if (sscanf(line, "cache_tag=%79s %c", value, &tail) == 1 && strlen(value) <= 32 &&
+             strspn(value, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-") == strlen(value))
+             snprintf(profile.tag, sizeof(profile.tag), "%s", value);
+@@ -147,8 +156,12 @@
+     const char *env_async = getenv("L4D2_DXVK_ASYNC");
+     int enable_async = (env_async && !strcmp(env_async, "1"));
+     const char *frame_pace = env_or("L4D2_DXVK_FRAME_PACE", "max-frame-latency");
++    if (profile.pace[0]) frame_pace = profile.pace;
+     const char *max_lat = env_or("L4D2_DXVK_MAX_FRAME_LATENCY", "1");
+     const char *pres_int = env_or("L4D2_DXVK_PRESENT_INTERVAL", "0");
++    char latency_value[8], interval_value[8];
++    if (profile.latency >= 1) { snprintf(latency_value, sizeof(latency_value), "%d", profile.latency); max_lat = latency_value; }
++    if (profile.interval >= 0) { snprintf(interval_value, sizeof(interval_value), "%d", profile.interval); pres_int = interval_value; }
+     const char *aniso = env_or("L4D2_DXVK_ANISO", "-1");
+     if (is_radv && strcmp(aniso, "-1") != 0 && !strcmp(aniso, "4")) {
+         /* Forced samplerAnisotropy on single-mip lightmaps breaks bilinear filtering on RADV Xclipse */
+@@ -160,6 +173,8 @@
+     const char *shad_samp = (shad_env && !strcmp(shad_env, "0")) ? "False" : "True";
+     const char *threads_env = getenv("L4D2_COMPILER_THREADS");
+     int comp_threads = (threads_env && atoi(threads_env) >= 1 && atoi(threads_env) <= 4) ? atoi(threads_env) : 4;
++
++    if (profile.threads >= 1) comp_threads = profile.threads;
+ 
+     char path[1200];
+     setenv("DXVK_WSI_DRIVER", "SDL3", 1);
+--- a/runtime/stall_trace.c
++++ b/runtime/stall_trace.c
+@@ -1,6 +1,7 @@
+ #define _GNU_SOURCE
+ #include "rt.h"
+ #include "stall_trace.h"
++#include "vulkan_trace.h"
+ #include <stdatomic.h>
+ #include <sys/syscall.h>
+ #include <unistd.h>
+@@ -13,7 +14,9 @@
+ int rt_shadow_reuse_enabled = 1;
+ static const char *names[STALL_KINDS] = {"shadow_mutex", "vertex_mutex", "buffer_lock",
+     "vertex_create", "vertex_upload", "shadow_alloc", "shadow_metadata_alloc",
+-    "heap_mutex", "guest_alloc", "critical_section", "wait_objects"};
++    "heap_mutex", "guest_alloc", "critical_section", "wait_objects", "frame_interval", "present",
++    "draw_call", "shader_create", "shader_variant_mutex", "shader_variant",
++    "vk_shader_module", "vk_graphics_pipeline", "vk_compute_pipeline", "vk_queue_submit", "vk_fence_wait"};
+ static struct { atomic_uint_fast64_t calls, ns, maximum, value; } totals[STALL_KINDS];
+ struct Event { uint64_t end, frame, duration, value; uint32_t tid, kind; };
+ static struct Event events[2048];
+@@ -25,8 +28,9 @@
+ static FILE *output;
+ static uint64_t threshold = 2000000;
+ 
+-void rt_stall_finish(enum StallKind kind, uint64_t begin, uint64_t value) {
+-    uint64_t end = rt_stall_begin(), duration = end - begin;
++static void record(enum StallKind kind, uint64_t begin, uint64_t end, uint64_t value, int force) {
++    if ((unsigned)kind >= STALL_KINDS || end < begin) return;
++    uint64_t duration = end - begin;
+     atomic_fetch_add_explicit(&totals[kind].calls, 1, memory_order_relaxed);
+     atomic_fetch_add_explicit(&totals[kind].ns, duration, memory_order_relaxed);
+     // Pointer identities are event values, not quantities to aggregate.
+@@ -36,7 +40,7 @@
+     uint64_t maximum = atomic_load_explicit(&totals[kind].maximum, memory_order_relaxed);
+     while (maximum < duration && !atomic_compare_exchange_weak_explicit(
+         &totals[kind].maximum, &maximum, duration, memory_order_relaxed, memory_order_relaxed)) {}
+-    if (duration < threshold) return;
++    if (!force && duration < threshold) return;
+     if (atomic_flag_test_and_set_explicit(&event_lock, memory_order_acquire)) {
+         atomic_fetch_add(&dropped, 1); return;
+     }
+@@ -44,6 +48,19 @@
+         value, (uint32_t)syscall(SYS_gettid), (uint32_t)kind};
+     else atomic_fetch_add(&dropped, 1);
+     atomic_flag_clear_explicit(&event_lock, memory_order_release);
++}
++
++void rt_stall_finish(enum StallKind kind, uint64_t begin, uint64_t value) {
++    if (rt_stall_enabled) record(kind, begin, rt_stall_begin(), value, 0);
++}
++void rt_stall_frame_span(uint64_t begin, uint64_t end, uint64_t present_ns) {
++    if (rt_stall_enabled && begin) record(STALL_FRAME_INTERVAL, begin, end, present_ns, 1);
++}
++void rt_stall_vulkan(int kind, uint64_t begin, uint64_t end, uint64_t value) {
++    static const enum StallKind kinds[] = {STALL_VK_SHADER, STALL_VK_GRAPHICS_PIPELINE,
++        STALL_VK_COMPUTE_PIPELINE, STALL_VK_SUBMIT, STALL_VK_FENCE};
++    if (rt_stall_enabled && (unsigned)kind < sizeof(kinds)/sizeof(*kinds))
++        record(kinds[kind], begin, end, value, 0);
+ }
+ 
+ void rt_stall_frame(void) { if (rt_stall_enabled) atomic_fetch_add(&frame, 1); }
+--- a/runtime/stall_trace.h
++++ b/runtime/stall_trace.h
+@@ -9,11 +9,16 @@
+     STALL_SHADOW_WAIT, STALL_VERTEX_WAIT, STALL_BUFFER_LOCK,
+     STALL_VERTEX_CREATE, STALL_VERTEX_UPLOAD, STALL_SHADOW_ALLOC,
+     STALL_SHADOW_METADATA, STALL_HEAP_WAIT, STALL_HEAP_ALLOC,
+-    STALL_CRITICAL_WAIT, STALL_OBJECT_WAIT, STALL_KINDS
++    STALL_CRITICAL_WAIT, STALL_OBJECT_WAIT, STALL_FRAME_INTERVAL, STALL_PRESENT,
++    STALL_DRAW, STALL_SHADER_CREATE, STALL_SHADER_VARIANT_WAIT, STALL_SHADER_VARIANT,
++    STALL_VK_SHADER, STALL_VK_GRAPHICS_PIPELINE, STALL_VK_COMPUTE_PIPELINE,
++    STALL_VK_SUBMIT, STALL_VK_FENCE, STALL_KINDS
+ };
+ extern int rt_stall_enabled, rt_vertex_ranges_enabled, rt_shadow_reuse_enabled;
+ void rt_stall_configure(void);
+ void rt_stall_frame(void);
++void rt_stall_frame_span(uint64_t begin, uint64_t end, uint64_t present_ns);
++void rt_stall_vulkan(int kind, uint64_t begin, uint64_t end, uint64_t value);
+ void rt_stall_finish(enum StallKind kind, uint64_t begin, uint64_t value);
+ static inline uint64_t rt_stall_begin(void) {
+     if (!rt_stall_enabled) return 0;
+--- a/runtime/turnip_env.c
++++ b/runtime/turnip_env.c
+@@ -1,3 +1,5 @@
++#include "stall_trace.h"
++#include "vulkan_trace.h"
+ #define _GNU_SOURCE
+ #include "rt.h"
+ #include "turnip_policy.h"
+@@ -123,6 +125,8 @@
+         return 0;
+     }
+     set_proc(proc);
++    void (*set_trace)(L4D2VkTraceCallback) = dlsym(proxy_loader, "l4d2_vulkan_set_trace_callback");
++    if (set_trace) set_trace(rt_stall_enabled ? rt_stall_vulkan : NULL);
+     /* SDL3 caches its environment; setting the C environment alone after JNI initialization
+      * does not update SDL hints. */
+     if (!SDL_SetHintWithPriority(SDL_HINT_VULKAN_LIBRARY, proxy, SDL_HINT_OVERRIDE)) {
+@@ -148,6 +152,8 @@
+     void (*set_proc)(PFN_vkGetInstanceProcAddr) = proxy_loader ? dlsym(proxy_loader, "l4d2_vulkan_set_proc") : NULL;
+     if (!set_proc) return;
+     set_proc(proc);
++    void (*set_trace)(L4D2VkTraceCallback) = dlsym(proxy_loader, "l4d2_vulkan_set_trace_callback");
++    if (set_trace) set_trace(rt_stall_enabled ? rt_stall_vulkan : NULL);
+     SDL_SetHintWithPriority(SDL_HINT_VULKAN_LIBRARY, proxy, SDL_HINT_OVERRIDE);
+     setenv("L4D2_VULKAN_LIBRARY", proxy, 1);
+ }
+--- /dev/null
++++ b/runtime/vulkan_trace.h
+@@ -0,0 +1,7 @@
++#pragma once
++#include <stdint.h>
++/* Private proxy/runtime diagnostic ABI. Times use CLOCK_MONOTONIC; durations
++ * measure host calls, never GPU execution or input-to-display latency. */
++enum L4D2VkTraceKind { L4D2_VK_SHADER, L4D2_VK_GRAPHICS_PIPELINE, L4D2_VK_COMPUTE_PIPELINE,
++    L4D2_VK_SUBMIT, L4D2_VK_FENCE };
++typedef void (*L4D2VkTraceCallback)(int kind, uint64_t begin, uint64_t end, uint64_t value);
+--- /dev/null
++++ b/tools/analyze_hitches.py
+@@ -0,0 +1,62 @@
++#!/usr/bin/env python3
++"""Correlate bounded host-call trace events with observed presentation intervals."""
++import argparse
++import csv
++import json
++from pathlib import Path
++
++
++def analyze(rows):
++    frames = sorted((r for r in rows if r['kind'] == 'frame_interval'), key=lambda r:r['end_ns'])
++    events = sorted((r for r in rows if r['kind'] != 'frame_interval'), key=lambda r:r['end_ns'])
++    intervals = sorted(r['duration_ns']/1e6 for r in frames)
++    def percentile(p):
++        return intervals[int((len(intervals)-1)*p)] if intervals else None
++    slow = []
++    for frame in frames:
++        if frame['duration_ns'] < 50_000_000:
++            continue
++        begin, end = frame['end_ns']-frame['duration_ns'], frame['end_ns']
++        spans, kinds, background = [], {}, {}
++        for event in events:
++            first, last = max(begin,event['end_ns']-event['duration_ns']), min(end,event['end_ns'])
++            if last <= first:
++                continue
++            target = kinds if event['tid'] == frame['tid'] else background
++            target[event['kind']] = max(target.get(event['kind'],0), (last-first)/1e6)
++            if event['tid'] == frame['tid']:
++                spans.append((first,last))
++        covered = 0; edge = begin
++        for first,last in sorted(spans):
++            covered += max(0,last-max(edge,first)); edge = max(edge,last)
++        slow.append({'frame':frame['frame'],'end_ns':end,'interval_ms':frame['duration_ns']/1e6,
++                     'present_ms':frame['value']/1e6,'main_thread_kind_max_ms':kinds,
++                     'background_kind_max_ms':background,'covered_main_ms':covered/1e6,
++                     'unattributed_ms':max(0,frame['duration_ns']-covered)/1e6})
++    ids = {r['frame'] for r in frames}
++    return {'observed_frames':len(frames), 'p50_ms':percentile(.5),'p95_ms':percentile(.95),
++            'p99_ms':percentile(.99),'max_ms':max(intervals) if intervals else None,
++            'over_ms':{str(n):sum(v>n for v in intervals) for n in (50,100,250)},
++            'dropped_events':max((r['dropped'] for r in rows),default=0),
++            'missing_frame_ids':max(ids)-min(ids)+1-len(ids) if ids else 0,
++            'slow_frames':sorted(slow,key=lambda r:r['interval_ms'],reverse=True)[:40],
++            'limits':'Host-call intervals only. Nested timings are not added; covered time is their union. '
++                     'Background overlap is correlation, not proof of blocking. Unattributed time can include '
++                     'guest work, pacing, scheduling, uninstrumented I/O or waits. Dropped rows limit coverage.'}
++
++
++def main():
++    p=argparse.ArgumentParser(description=__doc__);p.add_argument('trace',type=Path);p.add_argument('--output',type=Path,required=True)
++    p.add_argument('--begin-ns',type=int,default=0);p.add_argument('--end-ns',type=int,default=2**64-1);a=p.parse_args()
++    rows=[]
++    for row in csv.DictReader(a.trace.read_text().splitlines()):
++        try:
++            r={k:(v if k=='kind' else int(v)) for k,v in row.items()}
++            if a.begin_ns <= r['end_ns'] <= a.end_ns:rows.append(r)
++        except (ValueError,TypeError):
++            continue
++    result=analyze(rows);a.output.write_text(json.dumps(result,indent=2)+'\n')
++    print(json.dumps({k:v for k,v in result.items() if k not in ('slow_frames','limits')}))
++
++
++if __name__=='__main__':main()
+--- a/tools/gen_d3d9_bridge.py
++++ b/tools/gen_d3d9_bridge.py
+@@ -134,6 +134,7 @@
+     o = []
+     o.append("// Generated by tools/gen_d3d9_bridge.py - do not edit.")
+     o.append('#include "d3d9_bridge.h"')
++    o.append('#include "stall_trace.h"')
+     o.append("")
+     hand = []
+     for iface, methods in IFACES.items():
+@@ -151,6 +152,10 @@
+             o.append("static void %s(CPU *c) {" % fn)
+             o.append("    %s *self = (%s *)com_host(ARG(0));" % (iface, iface))
+             o.append("    if (g_d3d_trace) d3d_trace(c, \"%s::%s\", %d);" % (iface, name, len(args)))
++            if name in ("CreateVertexShader", "CreatePixelShader"):
++                o.append("    StallScope scope(STALL_SHADER_CREATE);")
++            if name in ("DrawPrimitiveUP", "DrawIndexedPrimitiveUP"):
++                o.append("    StallScope scope(STALL_DRAW);")
+             if name.startswith("Draw") and not name.endswith("Patch"):
+                 o.append("    if (g_bisect && d3d_skip_draw()) { RET(0, %d); return; }" % (len(args) + 1))
+             call = []
+--- /dev/null
++++ b/tools/tests/hitch_analysis_test.py
+@@ -0,0 +1,17 @@
++#!/usr/bin/env python3
++import importlib.util
++from pathlib import Path
++spec=importlib.util.spec_from_file_location('hitches',Path(__file__).resolve().parents[1]/'analyze_hitches.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
++def event(kind,end,duration,tid=1,frame=1,value=0):return dict(kind=kind,end_ns=end,duration_ns=duration,tid=tid,frame=frame,value=value,dropped=0)
++rows=[event('frame_interval',100_000_000,100_000_000,value=30_000_000),
++      event('present',100_000_000,30_000_000),event('vk_fence_wait',95_000_000,20_000_000),
++      event('shader_create',60_000_000,20_000_000),event('vk_graphics_pipeline',55_000_000,10_000_000),
++      event('vk_graphics_pipeline',100_000_000,80_000_000,tid=2)]
++r=m.analyze(rows);s=r['slow_frames'][0]
++assert s['covered_main_ms']==50 and s['unattributed_ms']==50 # nested scopes counted once
++assert s['background_kind_max_ms']['vk_graphics_pipeline']==80
++assert s['present_ms']==30 and r['over_ms']=={'50':1,'100':0,'250':0}
++rows.append(event('frame_interval',200_000_000,10_000_000,frame=3))
++assert m.analyze(rows)['missing_frame_ids']==1
++assert m.analyze([])['observed_frames']==0
++print('Hitch analysis: nested/overlapping main calls, background correlation, frame gaps and thresholds passed')
+--- a/tools/tests/stall_trace_test.c
++++ b/tools/tests/stall_trace_test.c
+@@ -31,6 +31,9 @@
+     for (unsigned i = 0; i < 4; ++i)
+         assert(pthread_create(&producers[i], NULL, produce, NULL) == 0);
+     for (unsigned i = 0; i < 4; ++i) assert(pthread_join(producers[i], NULL) == 0);
++    rt_stall_frame_span(100000, 200000, 100); /* retained below the event threshold */
++    rt_stall_vulkan(L4D2_VK_GRAPHICS_PIPELINE, 100000, 2100000, 2);
++    rt_stall_vulkan(999, 100000, 2100000, 2); /* invalid external kind ignored */
+     trace_close();
+     assert(atomic_load(&totals[STALL_SHADOW_METADATA].calls) == 40000);
+     assert(atomic_load(&totals[STALL_SHADOW_METADATA].value) == 40000);
+@@ -41,7 +44,9 @@
+     char line[512];
+     while (fgets(line, sizeof(line), events_file)) ++recorded;
+     fclose(events_file);
+-    assert(recorded + atomic_load(&dropped) == 40000);
++    assert(recorded + atomic_load(&dropped) == 40002);
++    assert(atomic_load(&totals[STALL_FRAME_INTERVAL].calls) == 1);
++    assert(atomic_load(&totals[STALL_VK_GRAPHICS_PIPELINE].calls) == 1);
+     snprintf(path, sizeof(path), "%s/stall_totals.csv", g_save_dir);
+     FILE *totals_file = fopen(path, "r");
+     assert(totals_file);
+@@ -50,5 +55,5 @@
+         found |= strstr(line, "shadow_metadata_alloc,40000,") != NULL;
+     fclose(totals_file);
+     assert(found);
+-    printf("Stall trace: 40000 concurrent events accounted for (%u written); totals and shutdown passed\n", recorded);
++    printf("Stall trace: 40000 concurrent events plus frame/pipeline records accounted for (%u written); totals and shutdown passed\n", recorded);
+ }
+--- /dev/null
++++ b/tools/tests/telemetry_hud_test.kt
+@@ -0,0 +1,48 @@
++package com.xhyn.adobo.launcher
++
++fun main() {
++    val demand = TelemetryDemand()
++    demand.setHud(TelemetryDemand.CPU or TelemetryDemand.EXTENDED)
++    check(demand.mask == 0)
++    demand.setForeground(true)
++    check(demand.mask == 5)
++    demand.setDrawer(TelemetryDemand.CPU or TelemetryDemand.RAM)
++    check(demand.mask == 7) // Consumers share a union, never duplicate sampling.
++    demand.setHud(0)
++    check(demand.mask == 3)
++    demand.setForeground(false)
++    check(demand.mask == 0)
++    demand.setForeground(true)
++    check(demand.mask == 3) // Opening a dialog does not change activity visibility.
++    demand.setDrawer(0)
++    check(demand.mask == 0)
++
++    val labels = HudLabelCache(2, 16)
++    val bytes = ByteArray(16)
++    "Reload".toByteArray().copyInto(bytes)
++    val first = labels.text(0, bytes)
++    check(first == "Reload")
++    repeat(10000) { check(labels.text(0, bytes) === first) }
++    bytes.fill(0); "Équip".toByteArray().copyInto(bytes)
++    check(labels.text(0, bytes) == "Équip")
++    check(labels.text(1, ByteArray(16)) == "")
++
++    val stats = TelemetrySnapshot(cpuPct=25, cpuMhz=2400, cores=8,
++        freeGb=3.54, totalGb=10.9, pssMb=700, gpuBusyPct=60, tempC=51f, batteryMw=2500)
++    val text = HudPerfText()
++    text.update(60f, 16.67f, 1600, 720, 31, stats)
++    check(text.count == 3)
++    check(text.lines[0] == "60 FPS · 16.7 ms · 1600×720")
++    check(text.lines[1] == "CPU 25% @ 2400MHz  |  RAM 3.5/10.9G · PSS 700M")
++    check(text.lines[2] == "GPU 60% · 51°C · 2.5W")
++    val line = text.lines[0]; val revision = text.revision
++    repeat(10000) { text.update(60.01f, 16.68f, 1600, 720, 31, stats) }
++    check(text.revision == revision && text.lines[0] === line)
++    text.update(60f, 16.67f, 1600, 720, 8, stats)
++    check(text.count == 1 && text.lines[0] == "1600×720")
++    text.update(Float.NaN, Float.NaN, 0, 0, 1, stats)
++    check(text.lines[0] == "-- FPS · -- ms")
++    text.update(60f, 16.67f, 1600, 720, 0, stats)
++    check(text.count == 0)
++    println("Telemetry demand visibility/union and 10000 unchanged HUD label/metric redraws passed")
++}
+--- /dev/null
++++ b/tools/tests/telemetry_hud_test.py
+@@ -0,0 +1,16 @@
++#!/usr/bin/env python3
++"""Compile actual Android-independent Kotlin policy/text helpers using the pinned compiler."""
++import argparse
++from pathlib import Path
++import os
++import subprocess
++p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
++root=Path(__file__).resolve().parents[2];cache=Path.home()/'.gradle/caches/modules-2/files-2.1'
++jars=[]
++for group,name in [('org.jetbrains.kotlin','kotlin-compiler-embeddable'),('org.jetbrains.kotlin','kotlin-stdlib'),('org.jetbrains.kotlin','kotlin-script-runtime'),('org.jetbrains.kotlin','kotlin-reflect'),('org.jetbrains.intellij.deps','trove4j'),('org.jetbrains','annotations')]:
++ candidates=sorted((cache/group/name).glob('*/*/*.jar'));assert candidates,(group,name);jars.append(candidates[-1])
++java=Path(os.environ.get('JAVA_HOME',Path.home()/'.local/share/jdk-17'))/'bin/java'
++cp=os.pathsep.join(map(str,jars));out=a.output/'classes';out.mkdir(exist_ok=True)
++base=root/'android/app/src/main/java/com/xhyn/adobo/launcher'
++subprocess.run([str(java),'-cp',cp,'org.jetbrains.kotlin.cli.jvm.K2JVMCompiler','-no-stdlib','-no-reflect','-classpath',cp,'-d',str(out),str(base/'TelemetryState.kt'),str(base/'HudTextCache.kt'),str(root/'tools/tests/telemetry_hud_test.kt')],check=True)
++subprocess.run([str(java),'-cp',str(out)+os.pathsep+cp,'com.xhyn.adobo.launcher.Telemetry_hud_testKt'],check=True)
+--- a/tools/tests/vulkan_post_test.c
++++ b/tools/tests/vulkan_post_test.c
+@@ -118,7 +118,16 @@
+ static void viewport(VkCommandBuffer c,uint32_t f,uint32_t n,const VkViewport *v){(void)c;(void)f;(void)n;assert(v->width>0);}
+ static void scissor(VkCommandBuffer c,uint32_t f,uint32_t n,const VkRect2D *r){(void)c;(void)f;(void)n;(void)r;}
+ static void draw(VkCommandBuffer c,uint32_t n,uint32_t i,uint32_t f,uint32_t fi){(void)c;(void)n;(void)i;(void)f;(void)fi;}
++static VkResult wait_sem(VkDevice d,const VkSemaphoreWaitInfo *i,uint64_t timeout){
++    assert(d==H(VkDevice,1)&&i->semaphoreCount==2&&timeout==17);
++    assert(i->pValues[0]==4&&i->pValues[1]==8);return VK_TIMEOUT;
++}
+ static PFN_vkVoidFunction gdpa(VkDevice d,const char *name){(void)d;
++    if(!strcmp(name,"vkWaitSemaphores"))return (PFN_vkVoidFunction)wait_sem;
++    if(!strcmp(name,"vkWaitForFences"))return (PFN_vkVoidFunction)wait_fences;
++    if(!strcmp(name,"vkCreateShaderModule"))return (PFN_vkVoidFunction)create_sm;
++    if(!strcmp(name,"vkCreateGraphicsPipelines"))return (PFN_vkVoidFunction)create_pipes;
++    if(!strcmp(name,"vkQueueSubmit"))return (PFN_vkVoidFunction)submit;
+     if(!strcmp(name,"vkAcquireNextImageKHR"))return (PFN_vkVoidFunction)acquire;
+     if(!strcmp(name,"vkAcquireNextImage2KHR"))return optional_acquire?(PFN_vkVoidFunction)acquire2:NULL;
+     if(!strcmp(name,"vkGetDeviceQueue"))return (PFN_vkVoidFunction)get_queue;
+@@ -144,6 +153,7 @@
+     v->cmd_barrier=barrier;v->cmd_begin_rp=begin_rp;v->cmd_end_rp=end_rp;v->cmd_bind_pipe=bind_pipe;v->cmd_bind_ds=bind_ds;v->cmd_push=push;v->cmd_viewport=viewport;v->cmd_scissor=scissor;v->cmd_draw=draw;
+     v->queue_submit=submit;ASSIGN(create_sem);ASSIGN(destroy_sem);ASSIGN(create_fence);ASSIGN(destroy_fence);ASSIGN(wait_fences);ASSIGN(reset_fences);v->dev_wait_idle=idle;ASSIGN(get_queue);
+ #undef ASSIGN
++    trace_note_device(device(), gdpa);
+     VkQueue q;wrap_GetDeviceQueue(device(),3,0,&q);assert(q==queue());
+     atomic_store(&get_proc,gipa);g_vpost_inst=H(VkInstance,1);g_inst_gdpa=gdpa;g_inst_get_surf_caps=caps;g_inst_get_surf_caps2=caps2;
+ }
+@@ -158,7 +168,34 @@
+ }
+ static void retire(VkSwapchainKHR sw){wrap_DestroySwapchainKHR(device(),sw,NULL);}
+ static void no_leaks(void){for(unsigned i=1;i<=next_id;++i)assert(!live[i]);}
++static unsigned trace_hits[5];
++static void trace_check(int kind,uint64_t begin,uint64_t end,uint64_t value){
++    assert(kind>=0&&kind<5&&begin&&end>=begin);(void)value;trace_hits[kind]++;
++}
+ int main(void){
++    setup();
++    assert(wrap_GetDeviceProcAddr(device(),"vkQueueSubmit")== (PFN_vkVoidFunction)submit);
++    l4d2_vulkan_set_trace_callback(trace_check);
++    assert(!wrap_GetDeviceProcAddr(device(),"vkQueueSubmit2"));
++    assert(!vkGetInstanceProcAddr(H(VkInstance,1),"vkQueueSubmit2KHR"));
++    PFN_vkCreateShaderModule sm=(PFN_vkCreateShaderModule)wrap_GetDeviceProcAddr(device(),"vkCreateShaderModule");
++    VkShaderModule shader;VkShaderModuleCreateInfo sci={.sType=VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO,.codeSize=4};
++    assert(sm(device(),&sci,NULL,&shader)==VK_SUCCESS&&trace_hits[L4D2_VK_SHADER]==1);destroy_sm(device(),shader,NULL);
++    fail_at=calls+1;
++    assert(sm(device(),&sci,NULL,&shader)==VK_ERROR_OUT_OF_DEVICE_MEMORY&&trace_hits[L4D2_VK_SHADER]==2);
++    VkSubmitInfo submit_info={.sType=VK_STRUCTURE_TYPE_SUBMIT_INFO};submit_error=VK_ERROR_DEVICE_LOST;
++    PFN_vkQueueSubmit qs=(PFN_vkQueueSubmit)vkGetInstanceProcAddr(H(VkInstance,1),"vkQueueSubmit");
++    assert(qs(queue(),1,&submit_info,VK_NULL_HANDLE)==VK_ERROR_DEVICE_LOST&&trace_hits[L4D2_VK_SUBMIT]==1);
++    VkSemaphore semaphores[2]={H(VkSemaphore,1),H(VkSemaphore,2)};uint64_t values[2]={4,8};
++    VkSemaphoreWaitInfo wi={.sType=VK_STRUCTURE_TYPE_SEMAPHORE_WAIT_INFO,.semaphoreCount=2,.pSemaphores=semaphores,.pValues=values};
++    PFN_vkWaitSemaphores ws=(PFN_vkWaitSemaphores)wrap_GetDeviceProcAddr(device(),"vkWaitSemaphores");
++    pthread_mutex_lock(&g_vpost_mtx); /* tracing must not re-enter the presentation lock */
++    assert(ws(device(),&wi,17)==VK_TIMEOUT&&trace_hits[L4D2_VK_FENCE]==1);
++    assert(qs(queue(),1,&submit_info,VK_NULL_HANDLE)==VK_ERROR_DEVICE_LOST);
++    pthread_mutex_unlock(&g_vpost_mtx);
++    assert(!wrap_GetDeviceProcAddr(device(),"vkWaitSemaphoresKHR"));
++    l4d2_vulkan_set_trace_callback(NULL);no_leaks();
++
+     setup();VkSwapchainKHR sw=make_sw(640,360);assert(calls==1&&pipelines==0&&!vpost_find_sw(sw)->has_post);
+     uint32_t n=2;VkImage imgs[2];assert(wrap_GetSwapchainImagesKHR(device(),sw,&n,imgs)==VK_SUCCESS&&imgs[0]==H(VkImage,9000));
+     assert(show(&sw,1,12)==VK_SUCCESS&&submits==0&&presents==1);

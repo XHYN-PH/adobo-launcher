@@ -1,0 +1,40 @@
+{
+  "android_build": true,
+  "signature_alignment_crc": true,
+  "installed_apk_sha_matches": true,
+  "native_driver_acceptance": [
+    {
+      "driver": "turnip",
+      "presents": 6338,
+      "cycles": 10,
+      "same_pid_all_cycles": true,
+      "teardown": "[NATIVE-VK] teardown presents=6338 rebuilds=12 suboptimal=6334 out_of_date=0 background=10 foreground=10 input=1 handles_created=223 handles_destroyed=223 live=0 idle_waits=32 app_vk_memory_allocations=0",
+      "version_code": 112,
+      "passed": true
+    },
+    {
+      "driver": "system",
+      "presents": 6341,
+      "cycles": 10,
+      "same_pid_all_cycles": true,
+      "teardown": "[NATIVE-VK] teardown presents=6341 rebuilds=12 suboptimal=6333 out_of_date=0 background=10 foreground=10 input=1 handles_created=223 handles_destroyed=223 live=0 idle_waits=30 app_vk_memory_allocations=0",
+      "version_code": 112,
+      "passed": true
+    }
+  ],
+  "host_factory_asan_ubsan_cases": 44,
+  "host_factory_tsan_cases": 44,
+  "host_compiled_probe_route_cases": 6,
+  "host_actual_frame_dispatch_asan_ubsan": true,
+  "existing_bridge_vertex_regression": true,
+  "added_implementation_lines_whitespace_clean": true,
+  "global_git_diff_check": {
+    "exit_code": 2,
+    "preexisting_unmodified_file": "GEMINI.md",
+    "reason": "Existing CRLF/trailing-whitespace diff, present before this work; not reformatted."
+  },
+  "explicit_d3d9_video_mode_reset_forced": false,
+  "gpu_validation_layers": false,
+  "full_campaign_other_gpu_lan_acceptance": false,
+  "game_fps_gain_established": false
+}

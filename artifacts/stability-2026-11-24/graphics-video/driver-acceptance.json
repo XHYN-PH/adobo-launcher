@@ -1,0 +1,39 @@
+{
+  "apk": "Left4Dead2-v32-arm64.apk",
+  "apk_sha256": "9658a9f5bcc149cc75102e064cc28878ca0bbb1fa5a15aecfd9081393858e2d9",
+  "driver": "DroidDeck Turnip v0.9.1",
+  "mesa_commit": "0c418c5054a1223668c73614227c5f4cb67addaf",
+  "adrenotools_commit": "8fae8ce254dfc1344527e05301e43f37dea2df80",
+  "gpu": "Turnip Adreno (TM) 750",
+  "packed_vertex_formats_native": true,
+  "system_driver_fallback": "cached float weights plus normalized byte normals and shader variants",
+  "completed": [
+    "APK build, alignment and signature",
+    "Installed APK hash matches",
+    "Native packed-vertex A/B",
+    "GPU skinning and normal shading",
+    "Animated Tank and common infected, 20-second sample",
+    "Touch movement and firing",
+    "Valve 303/303 frames",
+    "Intro display and nonzero decoded audio",
+    "Intro tap-to-skip",
+    "Menu background repeated loops",
+    "Full L4D2 intro natural end, 4175/4175 frames, nonzero decoded audio"
+  ],
+  "not_established": [
+    "Full campaign stability",
+    "No Mercy netchannel callback repair",
+    "Maximum sustained performance",
+    "MP3 menu music support",
+    "LAN acceptance"
+  ],
+  "evidence": [
+    "v32-graphics-settings.txt",
+    "v32-infected-motion/result.json",
+    "v32-infected-motion/window-summary.json",
+    "v32-touch-gameplay/result.json",
+    "v32-intro-replay/result.json",
+    "v32-menu-ready/result.json",
+    "v32-intro-complete/result.json"
+  ]
+}

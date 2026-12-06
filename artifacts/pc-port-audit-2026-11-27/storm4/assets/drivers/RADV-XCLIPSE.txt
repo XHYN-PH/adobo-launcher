@@ -1,0 +1,16 @@
+RADV Xclipse: Mesa 27.0.0-devel-fe9b894, packageVersion 19
+Author: JimVulkan
+Source: https://github.com/JimVulkan/radv-xclipse
+Android: ARM64, API 34 (Android 14) or newer
+
+The bundled ZIP contains the original meta.json, vulkan.radeon.so and NOTICE.txt
+provided by the user. The driver binary is unmodified.
+Binary SHA-256: c9c78a7856924aa990b8fe4c92a42270c1dfab68e30ccdddb1a152406dced625
+
+The launcher installs this package in its private files/gpu_drivers directory
+on Xclipse devices. On the first launch after this update it selects RADV;
+subsequent manual driver choices persist. Other GPU families keep their driver.
+
+The upstream compatibility list includes Xclipse 530, 540, 550, 920, 940, 950
+and 960. Hardware performance and loading still require device testing.
+See NOTICE.txt inside the ZIP for the driver and dependency license notices.

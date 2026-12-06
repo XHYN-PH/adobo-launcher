@@ -1,0 +1,38 @@
+mode=capture renderer=dxvk driver=turnip warmup=3600 attempts_per_class=64
+CANDIDATE class=opaque frame=5833 vs=fffe0200 ps=ffff0201 zseed=0 primitives=128
+class=opaque attempt=1 frame=5833 primitives=128 shaders=152/223 buffers=3 textures=3 bytes=6191720 coverage=43452 different_bytes=0
+SAVED class=opaque crc32=41dab66f
+CANDIDATE class=skinned frame=6046 vs=fffe0300 ps=ffff0300 zseed=0 primitives=1204
+REJECT class=skinned attempt=1 reason=isolated draw has insufficient visible RGB pixels (minimum 4096)
+CANDIDATE class=skinned frame=6351 vs=fffe0300 ps=ffff0300 zseed=0 primitives=5700
+REJECT class=skinned attempt=2 reason=isolated draw has insufficient visible RGB pixels (minimum 4096)
+CANDIDATE class=skinned frame=7274 vs=fffe0300 ps=ffff0300 zseed=0 primitives=1204
+REJECT class=skinned attempt=3 reason=isolated draw has insufficient visible RGB pixels (minimum 4096)
+CANDIDATE class=skinned frame=7328 vs=fffe0300 ps=ffff0300 zseed=0 primitives=2846
+REJECT class=skinned attempt=4 reason=isolated draw has insufficient visible RGB pixels (minimum 4096)
+CANDIDATE class=skinned frame=7393 vs=fffe0300 ps=ffff0300 zseed=0 primitives=1204
+REJECT class=skinned attempt=5 reason=isolated draw has insufficient visible RGB pixels (minimum 4096)
+CANDIDATE class=skinned frame=7468 vs=fffe0300 ps=ffff0300 zseed=0 primitives=2846
+REJECT class=skinned attempt=6 reason=isolated draw has insufficient visible RGB pixels (minimum 4096)
+CANDIDATE class=skinned frame=7501 vs=fffe0300 ps=ffff0300 zseed=0 primitives=2846
+REJECT class=skinned attempt=7 reason=isolated draw has insufficient visible RGB pixels (minimum 4096)
+CANDIDATE class=skinned frame=7542 vs=fffe0300 ps=ffff0300 zseed=0 primitives=1204
+REJECT class=skinned attempt=8 reason=isolated draw has insufficient visible RGB pixels (minimum 4096)
+CANDIDATE class=skinned frame=7591 vs=fffe0300 ps=ffff0300 zseed=0 primitives=2846
+REJECT class=skinned attempt=9 reason=isolated draw has insufficient visible RGB pixels (minimum 4096)
+CANDIDATE class=skinned frame=7667 vs=fffe0300 ps=ffff0300 zseed=0 primitives=2846
+REJECT class=skinned attempt=10 reason=isolated draw has insufficient visible RGB pixels (minimum 4096)
+CANDIDATE class=skinned frame=7721 vs=fffe0300 ps=ffff0300 zseed=0 primitives=1204
+REJECT class=skinned attempt=11 reason=isolated draw has insufficient visible RGB pixels (minimum 4096)
+CANDIDATE class=skinned frame=7789 vs=fffe0300 ps=ffff0300 zseed=0 primitives=5700
+REJECT class=skinned attempt=12 reason=isolated draw has insufficient visible RGB pixels (minimum 4096)
+CANDIDATE class=skinned frame=7830 vs=fffe0300 ps=ffff0300 zseed=0 primitives=5700
+REJECT class=skinned attempt=13 reason=isolated draw has insufficient visible RGB pixels (minimum 4096)
+CANDIDATE class=skinned frame=7885 vs=fffe0300 ps=ffff0300 zseed=0 primitives=5700
+REJECT class=skinned attempt=14 reason=isolated draw has insufficient visible RGB pixels (minimum 4096)
+CANDIDATE class=skinned frame=7956 vs=fffe0300 ps=ffff0300 zseed=0 primitives=5700
+REJECT class=skinned attempt=15 reason=isolated draw has insufficient visible RGB pixels (minimum 4096)
+CANDIDATE class=skinned frame=8035 vs=fffe0300 ps=ffff0300 zseed=0 primitives=8088
+class=skinned attempt=16 frame=8035 primitives=8088 shaders=817/584 buffers=4 textures=3 bytes=13478256 coverage=5594 different_bytes=0
+SAVED class=skinned crc32=ff976b8f
+CAPTURE_COMPLETE opaque=1 skinned=1 attempts=1/16

@@ -1,0 +1,19 @@
+--- before handoff
++++ current handoff
+@@ -3,6 +3,16 @@
+ This is the continuation record for another developer or coding agent opening
+ this checkout. Read it with the current files; it is a dated snapshot, not proof
+ that a later contributor or device has not changed state.
++
++## Latest Launcher / UI checkpoint — landscape M3E on v127 (2026-11-28)
++
++Installed APK on `10CF9U16AP005KP` is `/home/xhyn/Left4Dead2-v127-launcher-arm64.apk`
++(SHA-256 `694157cb7b4f253c3e6055c2c06bf49c0ad725b07ab0e86045b64dfd6b864b83`, built with
++retained PGO manifest + `--native-vulkan-probe`). Added the landscape Material You 3 /
++3E Launcher (`Play`, `Mods`, `Data`, two-pane `Settings`), `:game` process isolation on
++`L4D2Activity`, `L4D2_HAPTICS` / Nintendo hint fixes, and non-blocking `cmdline.txt` merge
++(`EXTRA_FROM_LAUNCHER` gating so direct `adb am start` runs keep using `cmdline.txt`).
++Verified all 4 Launcher tabs, `:game` launch, and `0/73` disabled add-ons on device.
+ 
+ ## Latest source checkpoint — native GPU texture uploads, v127 unchanged (2026-11-28)
+ 

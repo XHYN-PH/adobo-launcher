@@ -1,0 +1,1878 @@
+--- a/PROJECT_HANDOFF.md
++++ b/PROJECT_HANDOFF.md
+@@ -3,6 +3,81 @@
+ This is the continuation record for another developer or coding agent opening
+ this checkout. Read it with the current files; it is a dated snapshot, not proof
+ that a later contributor or device has not changed state.
++
++## Current checkpoint — v112 renderer factory / native presentation probe (2026-11-27)
++
++Source and installed development APK are **v112 / `0.112.0-native-probe`**.
++Read [NATIVE_VULKAN_STATUS.md](docs/NATIVE_VULKAN_STATUS.md),
++[the roadmap](docs/NATIVE_VULKAN_ROADMAP.md), and
++[raw evidence](artifacts/native-vulkan-probe-2026-11-27/README.md).
++
++- APK: `artifacts/native-vulkan-probe-2026-11-27/Left4Dead2-v112-native-probe-arm64.apk`.
++- SHA-256: `6060d00a406186c65fb04987177509d0cebe1955ddb9ea0919825f2f63a7734b`;
++  the installed APK hash matches.
++- Retained PGO manifest SHA-256:
++  `a0496c26334549397ca3fbb8e058d92d698d87a5e7c5159ee94c842bd74a64e6`.
++- Only `libmain.so` differs among the ten native libraries versus v106; all
++  retain at least 16 KB ELF LOAD alignment. SDL3, DXVK and DD-Turnip were not
++  rebuilt; the packaged proxy and local SDL Java pointer-input work are unchanged.
++
++M1 now has an actual renderer boundary, DXVK adapter and independently owned
++native Vulkan context/presentation/lifecycle probe. **DXVK is still the game
++default. Native L4D2 rendering is not implemented.** Native game requests
++explicitly route to DXVK before publishing guest objects. Probe failures do
++not substitute DXVK frames, and no mid-game/resource-sharing fallback exists.
++Renderer request/actual identity is separate from driver identity in logs/CSV.
++
++The same v112 APK presented **6,341 stock / 6,338 Turnip frames**, survived
++**ten background/foreground cycles per driver** in the same respective process,
++and destroyed all **223 tracked native handles** on each clean Escape exit.
++Colour corners, letterboxing, changing pattern and normalized touch were
++checked using colour-managed screenshots. This is one Adreno 750 / 4 KB-page
++phone, not cross-device or full-game stability. No GPU validation layer ran.
++Core idle-based teardown still needs present-completion-fence hardening;
++identity/compositor rotation is deliberate in this first probe.
++
++The probe requires/query-checks Vulkan 1.1 and graphics/present capabilities.
++A 1.0 prototype hit a loader null call while querying surface formats on
++Turnip. v112 passed both driver tests after the version change. Earlier failed
++collections/builds and the symbolized crash are retained and clearly excluded
++from v112 acceptance in `build-attempts.json`.
++
++Host checks: 44 actual factory/parser/adapter ASan/UBSan cases, the same 44
++GCC TSan cases, six compiled-probe routing/failure cases, and actual native
++frame-loop dispatch/order fault tests. Existing bridge/vertex regression
++checks also pass. These do not establish GPU validation or whole-game gains.
++
++Normal v112 DXVK movies, Hotel survivors/HUD, touch look/movement/fire, a
++confirmed horde command with combat/damage/ragdolls, and same-PID resume
++passed bounded smoke checks. The game returned to its moving main menu in
++PID **27657**. An explicit D3D9 video-mode Reset was not separately forced.
++No repeatable FPS gain or resolution of the existing stalls is claimed.
++
++Final phone state and cleanup: all **73 add-ons disabled**; private test
++overrides and forced-driver markers absent; original command-line file restored;
++DXVK/Turnip, GPL configured Auto and legacy async off. The running process was
++initially launched with an extra Hotel map command for this test; it is now at
++the menu and the next launch uses the restored original file. Own temporary
++combat/console CFGs are removed. The temporary log-tag setting was restored.
++See `artifacts/native-vulkan-probe-2026-11-27/final-device-state.json`.
++
++Rebuild the development package with both `--cpu-profile` and
++`--native-vulkan-probe`. The generated `android/app/jni/native-renderer.cmake`
++currently selects ON. Omitting the flag in the Python builder writes OFF;
++direct Gradle reuses the last generated configuration. No experimental UI was
++added. Do not run the renderer dependency builder casually: its SDL Java
++overwrite issue remains as documented.
++
++Baseline snapshots and v106/v107 symbols are in
++`artifacts/renderer-factory-2026-11-27/`; exact v111 and v112 native symbols
++are preserved compressed in `artifacts/native-vulkan-probe-2026-11-27/`.
++The v112 symbols metadata records the uncompressed hash and ELF build ID.
++
++**Next:** M2 bounded real L4D2 draw/resource capture and shader-translation
++comparison, then opaque/skinned draw replay against DXVK. The game-facing
++native D3D9 adapter, media/HUD/gameplay coverage, performance attribution and
++promotion gates remain open. Keep the mods off; LAN acceptance and experimental
++settings UI remain deferred. Earlier planning/audit checkpoints follow below.
+ 
+ ## Native Vulkan reference follow-up completed — 2026-11-27
+ 
+--- a/README.md
++++ b/README.md
+@@ -13,15 +13,19 @@
+ - [GPL / Adreno changes and measurements](docs/GPL_ADRENO.md)
+ - [Completed isygold renderer/driver source audit](docs/ISYGOLD_AUDIT.md)
+ - [Static PC-port comparison and ranked refinements](docs/PC_PORT_AUDIT.md)
+-- [Native Vulkan backend roadmap — Step 1 planned](docs/NATIVE_VULKAN_ROADMAP.md)
++- [Native Vulkan implementation, configuration and limits](docs/NATIVE_VULKAN_STATUS.md)
++- [Native Vulkan backend roadmap — M1 foundation implemented](docs/NATIVE_VULKAN_ROADMAP.md)
+ - [Further renderer references, including T6 Requiem](docs/NATIVE_VULKAN_REFERENCES.md)
+ - [Agent startup instructions](AGENTS.md)
+ 
+-Latest installed package: **v106 / 0.106.0-vertex-sync**, preserving the v104
+-controls/HUD/LAN work and v94 Turnip/GPL/PGO base. It adds bounded vertex-range
+-conversion, reusable upload buffers and lock metadata, and opt-in stall traces.
+-See [the implementation report](docs/VERTEX_SYNC.md) and
+-[device/host evidence](artifacts/vertex-sync-2026-11-27/README.md).
++Latest installed package: **v112 / 0.112.0-native-probe**. It adds a startup
++renderer factory and a separate native Vulkan presentation/lifecycle probe,
++while DXVK remains the game default. Both stock and Turnip probe paths passed
++ten resume cycles on the available phone. Native game rendering is still pending.
++See [the implementation report](docs/NATIVE_VULKAN_STATUS.md) and
++[device/host evidence](artifacts/native-vulkan-probe-2026-11-27/README.md).
++The v106 vertex/upload changes, newer controls/HUD/LAN work, SDL3 and retained
++Turnip/GPL/PGO baseline are preserved.
+ 
+ Focused CPU/allocation checks improved; a reliable whole-game FPS gain is not
+ established. Short combat freezes and long loading stalls remain. All 73
+--- a/android/app/build.gradle
++++ b/android/app/build.gradle
+@@ -13,8 +13,8 @@
+         applicationId "com.valvesoftware.l4d2"
+         minSdk 31 // Android 12+ required
+         targetSdk 34
+-        versionCode 106
+-        versionName "0.106.0-vertex-sync"
++        versionCode 112
++        versionName "0.112.0-native-probe"
+ 
+         ndk {
+             abiFilters 'arm64-v8a'
+--- a/android/app/jni/CMakeLists.txt
++++ b/android/app/jni/CMakeLists.txt
+@@ -37,7 +37,24 @@
+ target_compile_options(l4d2_shards PRIVATE -O3 -fno-strict-aliasing -fwrapv -fsigned-char -fvisibility=hidden -fno-plt -w -fPIC)
+ 
+ # 2. Main shared library
+-add_library(main SHARED ${RUNTIME_C} ${RUNTIME_CXX} ${GEN_CXX} $<TARGET_OBJECTS:l4d2_shards>)
++add_library(main SHARED ${RUNTIME_C} ${RUNTIME_CXX} ${GEN_CXX}
++    ${PORT_ROOT}/runtime/renderers/dxvk/adapter.cpp
++    $<TARGET_OBJECTS:l4d2_shards>)
++# Like PGO, keep this out of AGP arguments so toggling the development module
++# reuses unchanged generated game objects instead of creating another cache.
++set(NATIVE_RENDERER_CONFIG ${CMAKE_CURRENT_SOURCE_DIR}/native-renderer.cmake)
++set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${NATIVE_RENDERER_CONFIG})
++if(EXISTS ${NATIVE_RENDERER_CONFIG})
++    include(${NATIVE_RENDERER_CONFIG})
++endif()
++option(L4D2_NATIVE_VULKAN_PROBE "Build the development-only native presentation probe" OFF)
++if(L4D2_NATIVE_VULKAN_PROBE)
++    target_sources(main PRIVATE
++        ${PORT_ROOT}/runtime/renderers/native_vulkan/context.cpp
++        ${PORT_ROOT}/runtime/renderers/native_vulkan/presentation.cpp
++        ${PORT_ROOT}/runtime/renderers/native_vulkan/probe.cpp)
++    target_compile_definitions(main PRIVATE L4D2_NATIVE_VULKAN_PROBE=1)
++endif()
+ set_property(TARGET main PROPERTY JOB_POOL_COMPILE gen)
+ set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${PORT_ROOT}/runtime/mobile.cfg)
+ file(READ ${PORT_ROOT}/runtime/mobile.cfg L4D2_MOBILE_CONFIG)
+--- /dev/null
++++ b/android/app/jni/native-renderer.cmake
+@@ -0,0 +1,2 @@
++# Generated by tools/build_android.py; do not edit.
++set(L4D2_NATIVE_VULKAN_PROBE ON)
+--- a/docs/BUILD_GUIDE.md
++++ b/docs/BUILD_GUIDE.md
+@@ -55,6 +55,15 @@
+ ```
+ 
+ ## Sampled CPU optimization
++
++For the native Vulkan development probe, keep the same PGO argument and add
++`--native-vulkan-probe` to `tools/build_android.py`. This explicitly includes the
++new module; DXVK remains the game default. The builder writes a recognized
++`android/app/jni/native-renderer.cmake` include with ON/OFF, avoiding a separate
++AGP native-build cache. Omitting the flag writes OFF for an ordinary build.
++Private startup selection, device smoke checks and limitations are documented
++in [NATIVE_VULKAN_STATUS.md](NATIVE_VULKAN_STATUS.md). Do not rebuild SDL/DXVK or
++regenerate guest bridges merely to include the probe.
+ 
+ The two audited model-rendering routines (`f_2110F30`, `f_2111170`) cache
+ SIMD state between guest calls. `tools/lift.py` reapplies this transformation
+--- a/docs/NATIVE_VULKAN_REFERENCES.md
++++ b/docs/NATIVE_VULKAN_REFERENCES.md
+@@ -7,8 +7,9 @@
+ 
+ This pass inspected public source and the official T6 APK statically. No external
+ native code was executed, no APK was installed, and no L4D2 runtime/driver code
+-changed. Native Vulkan implementation is still pending; v106 remains the source
+-and last live-verified package baseline.
++changed during this audit. At audit completion, implementation was pending
++and v106 was the baseline. The subsequent v112 M1 work is recorded separately
++in [NATIVE_VULKAN_STATUS.md](NATIVE_VULKAN_STATUS.md).
+ 
+ ## Reference map
+ 
+--- a/docs/NATIVE_VULKAN_ROADMAP.md
++++ b/docs/NATIVE_VULKAN_ROADMAP.md
+@@ -1,10 +1,12 @@
+ # L4D2 native Vulkan backend — roadmap, November 27, 2026
+ 
+-Status: **Step 1 planned; implementation has not started.**
++Status: **M1 factory/presentation foundation implemented and smoke-tested.**
++See [the implementation and acceptance limits](NATIVE_VULKAN_STATUS.md).
+ Further reference checking is recorded in
+ [NATIVE_VULKAN_REFERENCES.md](NATIVE_VULKAN_REFERENCES.md). The owner selected
+ building a second backend and requested this roadmap before implementation.
+-The current source and last verified APK remain v106 / `0.106.0-vertex-sync`.
++The current source and installed development APK are v112 / `0.112.0-native-probe`.
++Native game rendering remains M2 onward; DXVK is still the game default.
+ 
+ The first deliverable is a renderer boundary plus a working native Vulkan
+ presentation probe. Native L4D2 gameplay follows in later milestones. A clear
+@@ -63,8 +65,8 @@
+    mode=game
+    ```
+ 
+-   Proposed development values are `renderer=native-vulkan` and
+-   `mode=renderer-probe`. These keys do not exist yet. Missing or invalid renderer
++   Implemented development values are `renderer=native-vulkan` and
++   `mode=renderer-probe`. Missing or invalid renderer
+    values retain DXVK and produce a clear diagnostic. No settings UI is added.
+ 4. Separate renderer identity from driver identity in logs and telemetry. Current
+    `rt_vulkan_backend()` and the historical CSV `backend` field describe the
+@@ -130,10 +132,11 @@
+ failure requires a clean restart; it cannot silently continue the same frame in
+ DXVK. The existing driver fallback policy is a separate mechanism.
+ 
+-## Planned file ownership
+-
+-These names describe the proposed implementation; they are not files already
+-implemented by this planning pass.
++## M1 file ownership and later work
++
++The M1 factory, DXVK adapter, context, presentation and probe files now exist.
++The game-facing native D3D9 adapter remains later work. See the implementation
++report for exact configuration, checks and package identity.
+ 
+ | Area | Planned responsibility |
+ | --- | --- |
+--- /dev/null
++++ b/docs/NATIVE_VULKAN_STATUS.md
+@@ -0,0 +1,140 @@
++# Native Vulkan foundation — November 27, 2026
++
++Source/package: **v112 / 0.112.0-native-probe**. The M1 factory/presentation foundation
++is implemented and passed bounded checks on both available driver paths. Native L4D2
++gameplay is not implemented yet. DXVK remains the normal game renderer.
++
++## What exists
++
++The bridge now calls a renderer factory. Its DXVK adapter preserves the original
++Direct3DCreate9 behavior, including the bounded exception retry and affinity scope.
++Guest object wrapping, generated D3D9 marshalling, character fixes, upload caching,
++movies and controls retain their existing implementations.
++
++The second module is an actual in-app Vulkan presentation probe. It runs after SDL
++window creation and before loading the guest game. It creates its own Vulkan
++instance/device/queues/surface/swapchain through the SDL-selected system or AdrenoTools
++proxy loader, and presents a moving asymmetric colour pattern with distinct corner
++markers. It never publishes a fake game-facing native D3D9 object.
++
++Renderer request and actual renderer are separate from driver identity. A native
++**game** request explicitly falls back to DXVK before publishing objects. A native
++**probe** failure reports failure and exits its path; a DXVK frame is never substituted
++and labelled native. No per-draw or mid-game fallback is implemented.
++
++The existing CSV `backend` column still means driver. Appended fields are `renderer`,
++`requested_renderer`, and `requested_mode`; existing field order is preserved. The v107
++intermediate used `renderer_mode` for the last field, corrected to `requested_mode` in
++the probe builds.
++
++## Ownership and lifecycle
++
++- Two preallocated frame slots own command pools/buffers, acquire semaphores and
++  submission fences. Command pools reset only after their frame fence signals; failed
++  acquisition/recording does not reset a fence prematurely.
++- Present wait semaphores belong to acquired swapchain images, rather than frame
++  indices. The swapchain is bounded to 16 images; GPU and surface format/queue
++  enumerations are bounded too. See [Khronos semaphore reuse
++  guidance](https://docs.vulkan.org/guide/latest/swapchain_semaphore_reuse.html).
++- Native code makes no vkAllocateMemory calls for this shaderless attachment-clear
++  probe. Its counters track explicit owned handles, not driver allocations, total GPU
++  memory or all loader/SDL objects. Swapchain images and command buffers have
++  parent-owned lifetimes.
++- No GPU-idle wait occurs in the ordinary draw loop. Rebuild/background/teardown use an
++  idle boundary. **Limit:** core Vulkan's idle functions do not formally prove
++  presentation completion during teardown; the [maintenance-extension
++  discussion](https://docs.vulkan.org/guide/latest/swapchain_semaphore_reuse.html#_vk_ext_swapchain_maintenance1_extension)
++  explains this. Present-completion fences remain a hardening task before promotion.
++- SDL3 application lifecycle events are watcher-only. The watcher publishes atomic
++  flags; Vulkan destruction/recreation stays on the probe loop. Nonblocking Android
++  pause is enabled before SDL initialization only for the selected probe. Normal DXVK
++  retains its original pause behavior.
++- Android may remove its native window before the pause notification. Surface loss
++  releases owned state and defers recreation to the loop after pumping SDL events. A
++  focused foreground restore has a five-second timeout; background waiting does not
++  busy-spin or count as successful presentation.
++- The initial probe deliberately uses supported identity/compositor rotation, with 16:9
++  letterboxing. It reports current/selected transforms and extent. Unsupported identity
++  surfaces fail explicitly. Application pre-rotation and its projection/input transforms
++  remain future work; this probe is not an optimized game presentation path.
++- SUBOPTIMAL results retain valid presentation and are counted; they do not cause a
++  rebuild loop. Rebuilds follow SDL resize/resume, OUT_OF_DATE or surface loss.
++
++Probe diagnostics also write `save/native_probe.log`, bounded to approximately 128 KiB
++with a reserved failure/teardown record. Normal gameplay does not open this file. This
++avoids relying on app logcat messages, which were absent in some phone sessions.
++
++## Development configuration
++
++The ordinary game does not create a test configuration. For a deliberate probe
++experiment, the app-private `files/renderer-test.conf` contains:
++
++```ini
++renderer=native-vulkan
++mode=renderer-probe
++```
++
++Default/missing values select `renderer=dxvk` and `mode=game`. Invalid requests select
++safe defaults with a diagnostic. Requests freeze at process startup; force-stop/restart
++for a new experiment. There is no experimental settings UI.
++
++Build the development module explicitly, retaining the PGO profile:
++
++```bash
++python3 tools/build_android.py \
++  --cpu-profile artifacts/cpu-optimization-2026-11-26/training/manifest.json \
++  --native-vulkan-probe \
++  --output artifacts/native-vulkan-probe-2026-11-27/Left4Dead2-v112-native-probe-arm64.apk \
++  --log-dir artifacts/native-vulkan-probe-2026-11-27/build-v112
++```
++
++Omit `--native-vulkan-probe` for an ordinary build without the module. The CMake option
++defaults OFF; the builder writes a recognized generated `native-renderer.cmake` include
++containing ON/OFF. This avoids an AGP argument change that would unnecessarily create a
++separate game-shard build cache. The current development APK includes the module; its
++default game path is still DXVK.
++
++The probe requires a capability-checked Vulkan 1.1 loader and physical device,
++graphics/present queues, a colour-attachment surface and a supported identity transform.
++No Adreno-model allowlist was added. This changes the development probe's floor, not the
++existing game/driver selection policy.
++
++A 1.0-instance prototype crashed in the phone's custom Android loader surface-format
++query. Symbolization and the preserved v111 symbols are in the evidence directory. v112
++requests 1.1 and checks support first. The exact internal null callback was not
++established; the checked AOSP main-branch source is additional reference, not a matching
++Vivo binary source.
++
++With a configured probe and the expected APK already installed:
++
++```bash
++python3 tools/tests/native_probe_device_test.py \
++  --serial 10CF9U16AP005KP --driver turnip --version-code 112 --cycles 10 \
++  --output artifacts/native-vulkan-probe-2026-11-27/v112-turnip-probe-approved
++```
++
++The collector checks the moving pattern, normalized touch, ten same-process Home/resume
++cycles, and clean Escape teardown. It saves the previous probe log before resetting it.
++Screenshot colour checks use the embedded ICC profile: this phone encodes Display-P3
++values that differ from sRGB bytes.
++
++## Verification and remaining work
++
++The same v112 APK completed 6,341 stock-driver and 6,338 Turnip presents, ten
++same-process background/foreground cycles per driver, and clean tracked-handle
++teardown (223 created / 223 destroyed each). Normal DXVK movies, Hotel models,
++HUD/touch, a short horde smoke and resume were also checked. The phone is back
++at the moving menu with all 73 add-ons disabled and private overrides removed.
++An explicit D3D9 video-mode Reset was not separately forced.
++
++See [raw evidence and package
++identity](../artifacts/native-vulkan-probe-2026-11-27/README.md) and [factory-only
++checkpoint](../artifacts/renderer-factory-2026-11-27/README.md). This foundation does
++not establish a game FPS gain, full-game stability, GPU validation-layer acceptance, 16
++KB-page-device execution, or support on other physical GPUs.
++
++Next is M2 in [the roadmap](NATIVE_VULKAN_ROADMAP.md): bounded actual L4D2 draw/resource
++captures, shader-translation comparison, and an opaque/skinned draw replay checked
++against DXVK. The game-facing D3D9 resource/state/shader adapter, media/HUD coverage and
++gameplay milestones are still pending. Keep all 73 add-ons disabled; LAN acceptance and
++experimental settings UI remain deferred.
+--- a/docs/STABILITY_STATUS.md
++++ b/docs/STABILITY_STATUS.md
+@@ -9,7 +9,7 @@
+ isygold source audit is complete; experimental settings UI remains deferred.
+ Read that handoff before implementation or replacing the current build.
+ 
+-## Native Vulkan backend: Step 1 planned (2026-11-27)
++## Native Vulkan M1 foundation: v112 (2026-11-27)
+ 
+ The owner selected a second native Vulkan backend and asked for a roadmap first.
+ [Further reference checking](NATIVE_VULKAN_REFERENCES.md) includes the official
+@@ -17,8 +17,20 @@
+ limits and the resulting roadmap refinements are recorded there.
+ [NATIVE_VULKAN_ROADMAP.md](NATIVE_VULKAN_ROADMAP.md) defines the factory boundary,
+ separate renderer/driver selection, in-app native presentation probe and later
+-shader/gameplay acceptance gates. Implementation has not started. DXVK remains
+-the default; no package/device state changed and no new FPS claim is made.
++shader/gameplay acceptance gates. The factory and actual presentation probe
++are implemented in v112; see [implementation and limits](NATIVE_VULKAN_STATUS.md).
++The same installed APK presented 6,341 frames on stock Vulkan and 6,338 on
++DD-Turnip, survived ten background/foreground cycles per driver, and destroyed
++all 223 tracked native handles after each run. These are presentation/lifecycle
++smokes on one Adreno 750, not native L4D2 gameplay or full stability acceptance.
++
++DXVK stays the game default. Movies, Hotel survivors/HUD, a short horde/touch
++smoke and same-process resume were checked through the new factory. Probe
++overrides and forced-driver markers are removed; all 73 add-ons stay disabled.
++No FPS gain is established. Next is bounded actual-draw capture/replay and
++shader evaluation for M2, with game adapter/resource/media coverage still open.
++Exact package and device evidence are in the handoff and
++[raw results](../artifacts/native-vulkan-probe-2026-11-27/README.md).
+ 
+ ## Static PC-port reference audit (2026-11-27)
+ 
+--- a/runtime/d3d9_bridge.cpp
++++ b/runtime/d3d9_bridge.cpp
+@@ -9,6 +9,7 @@
+ void shadow_forget(void *obj);
+ #include "d3d9_bridge.h"
+ #include "perf.h"
++#include "renderer_backend.h"
+ #include "performance.h"
+ #include "stall_trace.h"
+ #include "bridge_object_slots.h"
+@@ -549,6 +550,7 @@
+     uint64_t present_begin = rt_perf_now();
+     rt_performance_before_present(present_begin);
+     HRESULT hr = d->Present((const RECT *)GPTR(ARG(1)), dst, nullptr, (const RGNDATA *)GPTR(ARG(4)));
++    rt_renderer_presented((int32_t)hr);
+     rt_perf_frame(present_begin, (int32_t)hr);
+     platform_present_hook();
+     rt_performance_after_present();
+@@ -575,6 +577,7 @@
+     uint64_t present_begin = rt_perf_now();
+     rt_performance_before_present(present_begin);
+     HRESULT hr = s->Present((const RECT *)GPTR(ARG(1)), dst, nullptr, (const RGNDATA *)GPTR(ARG(4)), ARG(5));
++    rt_renderer_presented((int32_t)hr);
+     rt_perf_frame(present_begin, (int32_t)hr);
+     platform_present_hook();
+     rt_performance_after_present();
+@@ -1242,28 +1245,7 @@
+     static bool init = false;
+     if (!init) { d3d9_register_vtables(); init = true; }
+     LOG("Direct3DCreate9(%u)", ARG(0));
+-    rt_host_affinity_begin();
+-
+-    IDirect3D9 *d3d = nullptr;
+-    // First attempt: use Turnip/DXVK as normal
+-    try {
+-        d3d = Direct3DCreate9(D3D_SDK_VERSION);
+-    } catch (...) {
+-        // DxvkInstance::createInstance() threw DxvkError (usually a missing
+-        // Vulkan extension on this Turnip build). Fall back: clear the
+-        // Kisak_GetVkGetInstanceProcAddr result so DXVK uses the system Vulkan
+-        // loader, then retry once.
+-        LOG("[D3D9] DxvkError on first Direct3DCreate9 — clearing Turnip pointer, retrying with system Vulkan");
+-        // Force Turnip off for the retry by overriding the env
+-        setenv("KISAK_NO_BUNDLED_DRIVER", "1", 1);
+-        try {
+-            d3d = Direct3DCreate9(D3D_SDK_VERSION);
+-        } catch (...) {
+-            LOG("[D3D9] Direct3DCreate9 failed even with system Vulkan — aborting");
+-        }
+-    }
+-
+-    rt_host_affinity_end();
++    IDirect3D9 *d3d = rt_renderer_create_d3d9(D3D_SDK_VERSION);
+     RET(d3d9_wrap(d3d, IFACE_IDirect3D9), 1);
+ }
+ 
+--- a/runtime/entry.c
++++ b/runtime/entry.c
+@@ -9,6 +9,7 @@
+ #include "perf.h"
+ #include "performance.h"
+ #include "renderer_profile.h"
++#include "renderer_backend.h"
+ #include "stall_trace.h"
+ #include <stdio.h>
+ #include <stdlib.h>
+@@ -222,6 +223,13 @@
+ 
+     /* 3. Platform & Input Setup */
+     platform_init();
++    extern void *platform_window(void);
++    int probe_result = rt_renderer_run_probe(platform_window());
++    if (probe_result >= 0) {
++        extern void platform_shutdown(void);
++        platform_shutdown();
++        return probe_result;
++    }
+ 
+     /* 4. Setup Virtual CPU */
+     CPU *c = rt_new_cpu();
+--- a/runtime/perf.c
++++ b/runtime/perf.c
+@@ -1,5 +1,6 @@
+ #include "rt.h"
+ #include "perf.h"
++#include "renderer_backend.h"
+ #include "stall_trace.h"
+ #include <time.h>
+ #include <sys/stat.h>
+@@ -26,7 +27,7 @@
+     snprintf(path, sizeof(path), "%s/perf_report.csv", g_save_dir);
+     perf.file = fopen(path, "w");
+     if (perf.file) {
+-        fprintf(perf.file, "elapsed_s,backend,width,height,frames,fps,p50_ms,p95_ms,p99_ms,max_ms,present_mean_ms,present_failures,audio_bytes,audio_nonzero_samples,audio_peak\n");
++        fprintf(perf.file, "elapsed_s,backend,width,height,frames,fps,p50_ms,p95_ms,p99_ms,max_ms,present_mean_ms,present_failures,audio_bytes,audio_nonzero_samples,audio_peak,renderer,requested_renderer,requested_mode\n");
+         fflush(perf.file);
+     }
+     perf.start = perf.window = rt_perf_now();
+@@ -65,16 +66,17 @@
+     uint32_t audio_peak;
+     rt_audio_snapshot(&audio_bytes, &audio_nonzero, &audio_peak);
+     if (perf.file) {
+-        fprintf(perf.file, "%.3f,%s,%u,%u,%llu,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%u,%llu,%llu,%u\n",
++        fprintf(perf.file, "%.3f,%s,%u,%u,%llu,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%u,%llu,%llu,%u,%s,%s,%s\n",
+             (now - perf.start) / 1000000000.0, rt_vulkan_backend(), perf.width, perf.height,
+             (unsigned long long)perf.frames, fps, p50, p95, p99, perf.intervals[n - 1],
+             perf.present_ms / perf.frames, perf.failures,
+-            (unsigned long long)audio_bytes, (unsigned long long)audio_nonzero, audio_peak);
++            (unsigned long long)audio_bytes, (unsigned long long)audio_nonzero, audio_peak,
++            rt_renderer_active(), rt_renderer_requested(), rt_renderer_mode());
+         fflush(perf.file);
+     }
+-    LOG("[PERF] %s %ux%u %.1f fps p50=%.2f p95=%.2f p99=%.2f ms present=%.2f failures=%u",
++    LOG("[PERF] %s %ux%u %.1f fps p50=%.2f p95=%.2f p99=%.2f ms present=%.2f failures=%u renderer=%s requested=%s",
+         rt_vulkan_backend(), perf.width, perf.height, fps, p50, p95, p99,
+-        perf.present_ms / perf.frames, perf.failures);
++        perf.present_ms / perf.frames, perf.failures, rt_renderer_active(), rt_renderer_requested());
+     perf.samples = perf.frames = perf.failures = 0;
+     perf.present_ms = 0;
+     perf.window = now;
+--- a/runtime/platform_sdl.c
++++ b/runtime/platform_sdl.c
+@@ -3,6 +3,7 @@
+ #include "game.h"
+ #include "rt.h"
+ #include "performance.h"
++#include "renderer_backend.h"
+ #include <SDL3/SDL.h>
+ #ifndef __ANDROID__
+ #include <fcntl.h>
+@@ -22,6 +23,8 @@
+ }
+ 
+ void platform_init(void) {
++    if (rt_renderer_probe_selected())
++        SDL_SetHint(SDL_HINT_ANDROID_BLOCK_ON_PAUSE, "0");
+     SDL_SetHint(SDL_HINT_TOUCH_MOUSE_EVENTS, "0");
+     SDL_SetHint(SDL_HINT_MOUSE_TOUCH_EVENTS, "0");
+     if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_GAMEPAD | SDL_INIT_EVENTS))
+@@ -46,6 +49,10 @@
+ }
+ 
+ void *platform_window(void) { return g_window; }
++void platform_shutdown(void) {
++    if (g_window) { SDL_DestroyWindow(g_window); g_window = NULL; }
++    SDL_Quit();
++}
+ 
+ /* Scripted input for automated runs: LB_KEYS="frame:Key[:frames],..." holds
+  * the SDL-named key (e.g. Return, Space, Left) from that frame on. */
+--- a/runtime/renderer_backend.cpp
++++ b/runtime/renderer_backend.cpp
+@@ -8,6 +8,9 @@
+ #include <string_view>
+ 
+ IDirect3D9 *rt_dxvk_create_d3d9(unsigned sdk_version);
++#ifdef L4D2_NATIVE_VULKAN_PROBE
++int rt_native_vulkan_probe(void *window);
++#endif
+ 
+ namespace {
+ enum Renderer { Pending, Dxvk, NativeVulkan, Failed };
+@@ -17,6 +20,7 @@
+ std::mutex startup_mutex;
+ bool frozen;
+ bool invalid_renderer, invalid_mode;
++bool native_probe_selected;
+ 
+ const char *name(Renderer renderer) {
+     switch (renderer) {
+@@ -58,13 +62,17 @@
+     std::lock_guard<std::mutex> lock(startup_mutex);
+     if (frozen) return;
+     frozen = true;
++#ifdef L4D2_NATIVE_VULKAN_PROBE
++    native_probe_selected = probe && requested == NativeVulkan;
++#endif
+     // The game-facing native provider is deliberately unavailable until its
+     // D3D9/resource/shader gates pass. No native object may escape this boundary.
+     reason = invalid_renderer ? "invalid-renderer" : invalid_mode ? "invalid-mode" :
+-        probe ? "probe-not-built" : requested == NativeVulkan ? "native-game-unavailable" :
++        native_probe_selected ? "native-presentation-probe" :
++        probe ? "probe-unavailable" : requested == NativeVulkan ? "native-game-unavailable" :
+         "default-or-explicit-dxvk";
+-    LOG("Renderer selection: requested=%s mode=%s selected=dxvk active=%s driver=%s reason=%s",
+-        rt_renderer_requested(), rt_renderer_mode(), rt_renderer_active(),
++    LOG("Renderer selection: requested=%s mode=%s selected=%s active=%s driver=%s reason=%s",
++        rt_renderer_requested(), rt_renderer_mode(), native_probe_selected ? "native-vulkan-probe" : "dxvk", rt_renderer_active(),
+         rt_vulkan_backend(), rt_renderer_reason());
+ }
+ 
+@@ -72,9 +80,14 @@
+ const char *rt_renderer_active(void) { return name(active.load()); }
+ const char *rt_renderer_mode(void) { return probe ? "renderer-probe" : "game"; }
+ const char *rt_renderer_reason(void) { return reason.load(); }
++int rt_renderer_probe_selected(void) { return native_probe_selected; }
+ 
+ IDirect3D9 *rt_renderer_create_d3d9(unsigned sdk_version) {
+     rt_renderer_select();
++    if (native_probe_selected) {
++        LOG("Renderer factory rejected: native presentation probe cannot publish guest D3D9 objects");
++        return nullptr;
++    }
+     IDirect3D9 *object = rt_dxvk_create_d3d9(sdk_version);
+     if (object) {
+         active = Dxvk;
+@@ -89,7 +102,27 @@
+ }
+ 
+ void rt_renderer_presented(int32_t result) {
+-    if (result < 0 || active != Dxvk || first_present.exchange(true)) return;
++    if (result < 0 || first_present.load(std::memory_order_relaxed) || active != Dxvk || first_present.exchange(true)) return;
+     LOG("Renderer first successful present: requested=%s active=%s driver=%s",
+         rt_renderer_requested(), rt_renderer_active(), rt_vulkan_backend());
+ }
++
++int rt_renderer_run_probe(void *window) {
++    rt_renderer_select();
++#ifdef L4D2_NATIVE_VULKAN_PROBE
++    if (native_probe_selected) {
++        const int result = rt_native_vulkan_probe(window);
++        if (result) active = Failed;
++        return result;
++    }
++#endif
++    return -1;
++}
++
++void rt_renderer_native_presented(void) {
++    if (!native_probe_selected) return;
++    active = NativeVulkan;
++    if (!first_present.exchange(true))
++        LOG("Renderer first successful present: requested=%s active=%s driver=%s mode=renderer-probe",
++            rt_renderer_requested(), rt_renderer_active(), rt_vulkan_backend());
++}
+--- a/runtime/renderer_backend.h
++++ b/runtime/renderer_backend.h
+@@ -12,6 +12,10 @@
+ const char *rt_renderer_mode(void);
+ const char *rt_renderer_reason(void);
+ void rt_renderer_presented(int32_t result);
++/* -1: ordinary game startup; 0/1: probe completed/failed, do not load guest. */
++int rt_renderer_run_probe(void *window);
++int rt_renderer_probe_selected(void);
++void rt_renderer_native_presented(void);
+ #ifdef __cplusplus
+ }
+ 
+--- a/runtime/renderer_profile.c
++++ b/runtime/renderer_profile.c
+@@ -1,6 +1,7 @@
+ #define _GNU_SOURCE
+ #include "rt.h"
+ #include "renderer_profile.h"
++#include "renderer_backend.h"
+ #include "perf.h"
+ #include <errno.h>
+ #include <stdlib.h>
+@@ -37,6 +38,14 @@
+     }
+     diagnostic = f != NULL;
+     while (f && fgets(line, sizeof(line), f)) {
++        /* Never interpret the prefix of a truncated renderer/mode request. */
++        if (!strchr(line, '\n') && !feof(f)) {
++            int ch;
++            while ((ch = fgetc(f)) != '\n' && ch != EOF) {}
++            char *equals = strchr(line, '=');
++            if (equals) snprintf(equals + 1, sizeof(line) - (size_t)(equals + 1 - line), "<overlong>");
++        }
++        if (rt_renderer_option(line)) continue;
+         int n; char value[80], tail;
+         if (sscanf(line, "gpl=%d", &n) == 1 && n >= -1 && n <= 1) profile.gpl = n;
+         if (sscanf(line, "mesa_cache=%d", &n) == 1 && (n == 0 || n == 1)) profile.mesa_cache = n;
+@@ -103,4 +112,5 @@
+     setenv("DXVK_LOG_PATH", g_save_dir, 1);
+     setenv("DXVK_LOG_LEVEL", diagnostic ? "info" : "warn", 1);
+     LOG("Renderer: SDL3 / DXVK-GPLALL 2.6.9-1 / %s legacy-async=off GPL=%s", rt_vulkan_backend(), gpl);
++    rt_renderer_select();
+ }
+--- /dev/null
++++ b/runtime/renderers/dxvk/adapter.cpp
+@@ -0,0 +1,26 @@
++#include <d3d9.h>
++extern "C" {
++#include "rt.h"
++}
++
++IDirect3D9 *rt_dxvk_create_d3d9(unsigned sdk_version) {
++    struct AffinityScope {
++        AffinityScope() { rt_host_affinity_begin(); }
++        ~AffinityScope() { rt_host_affinity_end(); }
++    } affinity;
++    try {
++        return Direct3DCreate9(sdk_version);
++    } catch (...) {
++        // Preserve the legacy one-retry behavior. This environment variable is
++        // not consumed by our selected-loader proxy, so it does not establish
++        // a system-driver switch. Driver identity remains the selector's value.
++        LOG("[DXVK] Direct3DCreate9 threw; retrying once on the selected Vulkan loader");
++        setenv("KISAK_NO_BUNDLED_DRIVER", "1", 1);
++        try {
++            return Direct3DCreate9(sdk_version);
++        } catch (...) {
++            LOG("[DXVK] Direct3DCreate9 retry failed; returning null");
++            return nullptr;
++        }
++    }
++}
+--- /dev/null
++++ b/runtime/renderers/native_vulkan/context.cpp
+@@ -0,0 +1,219 @@
++#include "context.h"
++#include <SDL3/SDL_vulkan.h>
++#include <cstring>
++#include <cstdarg>
++#include <cstdio>
++#include <stdexcept>
++#include <string>
++extern "C" {
++#include "rt.h"
++}
++#include "perf.h"
++
++namespace native_vk {
++namespace {
++FILE *diagnostic_file;
++size_t diagnostic_bytes;
++}
++DiagnosticLog::DiagnosticLog() {
++    char path[1200];
++    snprintf(path, sizeof(path), "%s/native_probe.log", g_save_dir);
++    diagnostic_file = fopen(path, "w");
++    diagnostic_bytes = 0;
++}
++DiagnosticLog::~DiagnosticLog() {
++    if (diagnostic_file) fclose(diagnostic_file);
++    diagnostic_file = nullptr;
++}
++void diagnostic(const char *format, ...) {
++    char message[1200];
++    va_list arguments;
++    va_start(arguments, format);
++    vsnprintf(message, sizeof(message), format, arguments);
++    va_end(arguments);
++    LOG("%s", message);
++    // Probe-only, bounded diagnostic output. Reserve the final record even if
++    // a long unattended probe reaches its ordinary 124 KiB log limit.
++    if (diagnostic_file && (diagnostic_bytes < 124 * 1024 ||
++                           strstr(message, "teardown ") || strstr(message, "FAILED:"))) {
++        int written = fprintf(diagnostic_file, "%s\n", message);
++        if (written > 0) diagnostic_bytes += size_t(written);
++        fflush(diagnostic_file);
++    }
++}
++void check(VkResult result, const char *operation) {
++    if (result != VK_SUCCESS)
++        throw std::runtime_error(std::string(operation) + " result=" + std::to_string(result));
++}
++void Context::create_surface() {
++    if (!try_create_surface())
++        throw std::runtime_error(std::string("SDL_Vulkan_CreateSurface: ") + SDL_GetError());
++}
++bool Context::try_create_surface() {
++    if (!SDL_Vulkan_CreateSurface(window, instance, nullptr, &surface)) return false;
++    ++created;
++    return true;
++}
++void Context::initialize(SDL_Window *w) {
++    window = w;
++    auto proc = reinterpret_cast<PFN_vkGetInstanceProcAddr>(SDL_Vulkan_GetVkGetInstanceProcAddr());
++    if (!proc) throw std::runtime_error("SDL-selected Vulkan loader has no vkGetInstanceProcAddr");
++    auto create = reinterpret_cast<PFN_vkCreateInstance>(proc(nullptr, "vkCreateInstance"));
++    if (!create) throw std::runtime_error("SDL-selected Vulkan loader has no vkCreateInstance");
++    auto version = reinterpret_cast<PFN_vkEnumerateInstanceVersion>(proc(nullptr, "vkEnumerateInstanceVersion"));
++    uint32_t loader_version = VK_API_VERSION_1_0;
++    if (version) check(version(&loader_version), "vkEnumerateInstanceVersion");
++    if (loader_version < VK_API_VERSION_1_1)
++        throw std::runtime_error("native Android presentation probe requires a Vulkan 1.1 loader");
++    uint32_t count{};
++    const char *const *extensions = SDL_Vulkan_GetInstanceExtensions(&count);
++    if (!extensions || !count) throw std::runtime_error(SDL_GetError());
++    VkApplicationInfo app{VK_STRUCTURE_TYPE_APPLICATION_INFO};
++    app.pApplicationName = "L4D2 native presentation probe";
++    // Android's selected-loader surface-format path needs the core properties2
++    // dispatch provided by 1.1. A 1.0 instance reached a null loader callback
++    // with DD-Turnip; do not assume a non-null WSI entry point is sufficient.
++    app.apiVersion = VK_API_VERSION_1_1;
++    VkInstanceCreateInfo ci{VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO};
++    ci.pApplicationInfo = &app;
++    ci.enabledExtensionCount = count;
++    ci.ppEnabledExtensionNames = extensions;
++    check(create(&ci, nullptr, &instance), "vkCreateInstance");
++    ++created;
++#define LOAD(name) name = reinterpret_cast<PFN_vk##name>(proc(instance, "vk" #name)); \
++    if (!name) throw std::runtime_error("missing instance function vk" #name);
++    INSTANCE_FUNCTIONS(LOAD)
++#undef LOAD
++    // Resolve destruction before creating a device, including partial startup.
++    DestroyDevice = reinterpret_cast<PFN_vkDestroyDevice>(proc(instance, "vkDestroyDevice"));
++    create_surface();
++    std::array<VkPhysicalDevice, 16> devices{};
++    count = devices.size();
++    check(EnumeratePhysicalDevices(instance, &count, devices.data()), "vkEnumeratePhysicalDevices (bounded to 16)");
++    bool found = false;
++    for (uint32_t n = 0; n < count && !found; ++n) {
++        VkPhysicalDeviceProperties properties{};
++        GetPhysicalDeviceProperties(devices[n], &properties);
++        if (properties.apiVersion < VK_API_VERSION_1_1) continue;
++        std::array<VkExtensionProperties, 1024> exts{};
++        uint32_t ext_count = exts.size();
++        check(EnumerateDeviceExtensionProperties(devices[n], nullptr, &ext_count, exts.data()), "device extensions");
++        bool swap = false;
++        for (uint32_t x = 0; x < ext_count; ++x)
++            swap |= !strcmp(exts[x].extensionName, VK_KHR_SWAPCHAIN_EXTENSION_NAME);
++        if (!swap) continue;
++        std::array<VkQueueFamilyProperties, 64> queues{};
++        uint32_t queue_count = 0;
++        GetPhysicalDeviceQueueFamilyProperties(devices[n], &queue_count, nullptr);
++        if (!queue_count || queue_count > queues.size()) continue;
++        GetPhysicalDeviceQueueFamilyProperties(devices[n], &queue_count, queues.data());
++        uint32_t g = UINT32_MAX, p = UINT32_MAX;
++        for (uint32_t q = 0; q < queue_count; ++q) {
++            VkBool32 supported{};
++            check(GetPhysicalDeviceSurfaceSupportKHR(devices[n], q, surface, &supported), "surface queue support");
++            if (queues[q].queueCount && (queues[q].queueFlags & VK_QUEUE_GRAPHICS_BIT)) g = q;
++            if (queues[q].queueCount && supported) p = q;
++            if (queues[q].queueCount && supported && (queues[q].queueFlags & VK_QUEUE_GRAPHICS_BIT)) {
++                g = p = q;
++                break;
++            }
++        }
++        if (g != UINT32_MAX && p != UINT32_MAX) {
++            gpu = devices[n]; graphics_family = g; present_family = p; found = true;
++        }
++    }
++    if (!found) throw std::runtime_error("no graphics/presentation queues with VK_KHR_swapchain");
++    const float priority = 1.0f;
++    VkDeviceQueueCreateInfo queues[2]{{VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO},
++                                     {VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO}};
++    queues[0].queueFamilyIndex = graphics_family;
++    queues[1].queueFamilyIndex = present_family;
++    for (auto &queue : queues) { queue.queueCount = 1; queue.pQueuePriorities = &priority; }
++    const char *swap_extension = VK_KHR_SWAPCHAIN_EXTENSION_NAME;
++    VkDeviceCreateInfo dc{VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO};
++    dc.queueCreateInfoCount = graphics_family == present_family ? 1 : 2;
++    dc.pQueueCreateInfos = queues;
++    dc.enabledExtensionCount = 1;
++    dc.ppEnabledExtensionNames = &swap_extension;
++    check(CreateDevice(gpu, &dc, nullptr, &device), "vkCreateDevice");
++    ++created;
++#define LOAD(name) name = reinterpret_cast<PFN_vk##name>(GetDeviceProcAddr(device, "vk" #name)); \
++    if (!name) throw std::runtime_error("missing device function vk" #name);
++    DEVICE_FUNCTIONS(LOAD)
++#undef LOAD
++    GetDeviceQueue(device, graphics_family, 0, &graphics);
++    GetDeviceQueue(device, present_family, 0, &present);
++    VkPhysicalDeviceProperties properties{};
++    GetPhysicalDeviceProperties(gpu, &properties);
++    diagnostic("[NATIVE-VK] context driver=%s GPU='%s' api=%u.%u.%u queues=%u/%u frame_slots=%u",
++        rt_vulkan_backend(), properties.deviceName, VK_VERSION_MAJOR(properties.apiVersion),
++        VK_VERSION_MINOR(properties.apiVersion), VK_VERSION_PATCH(properties.apiVersion),
++        graphics_family, present_family, FrameCount);
++    for (auto &frame : frames) {
++        VkCommandPoolCreateInfo pool{VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO};
++        pool.queueFamilyIndex = graphics_family;
++        check(CreateCommandPool(device, &pool, nullptr, &frame.pool), "vkCreateCommandPool"); ++created;
++        VkCommandBufferAllocateInfo buffer{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};
++        buffer.commandPool = frame.pool;
++        buffer.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
++        buffer.commandBufferCount = 1;
++        check(AllocateCommandBuffers(device, &buffer, &frame.command), "vkAllocateCommandBuffers");
++        VkSemaphoreCreateInfo sem{VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO};
++        check(CreateSemaphore(device, &sem, nullptr, &frame.acquired), "vkCreateSemaphore acquire"); ++created;
++        VkFenceCreateInfo fence{VK_STRUCTURE_TYPE_FENCE_CREATE_INFO};
++        fence.flags = VK_FENCE_CREATE_SIGNALED_BIT;
++        check(CreateFence(device, &fence, nullptr, &frame.fence), "vkCreateFence"); ++created;
++    }
++    rebuild("startup");
++}
++void Context::wait_idle() {
++    if (device && DeviceWaitIdle) {
++        ++idle_waits;
++        check(DeviceWaitIdle(device), "vkDeviceWaitIdle (rebuild/teardown only)");
++    }
++}
++void Context::release_swapchain() {
++    for (auto &image : images) {
++        if (image.framebuffer) { DestroyFramebuffer(device, image.framebuffer, nullptr); ++destroyed; }
++        if (image.view) { DestroyImageView(device, image.view, nullptr); ++destroyed; }
++        if (image.rendered) { DestroySemaphore(device, image.rendered, nullptr); ++destroyed; }
++        image = {};
++    }
++    if (render_pass) { DestroyRenderPass(device, render_pass, nullptr); ++destroyed; render_pass = {}; }
++    if (swapchain) { DestroySwapchainKHR(device, swapchain, nullptr); ++destroyed; swapchain = {}; }
++    image_count = 0;
++}
++void Context::release_surface() {
++    wait_idle();
++    release_swapchain();
++    if (surface) {
++        SDL_Vulkan_DestroySurface(instance, surface, nullptr);
++        ++destroyed; surface = {};
++    }
++}
++Context::~Context() {
++    // Core Vulkan has no present-completion fence. Per-image semaphore reuse is
++    // guaranteed during steady presentation; teardown uses the conventional
++    // idle boundary. Present-fence maintenance extensions are a later gate.
++    if (device && DeviceWaitIdle) { ++idle_waits; DeviceWaitIdle(device); }
++    if (device) {
++        release_swapchain();
++        for (auto &frame : frames) {
++            if (frame.fence) { DestroyFence(device, frame.fence, nullptr); ++destroyed; }
++            if (frame.acquired) { DestroySemaphore(device, frame.acquired, nullptr); ++destroyed; }
++            if (frame.pool) { DestroyCommandPool(device, frame.pool, nullptr); ++destroyed; }
++        }
++        if (DestroyDevice) { DestroyDevice(device, nullptr); ++destroyed; }
++    }
++    if (surface) { SDL_Vulkan_DestroySurface(instance, surface, nullptr); ++destroyed; }
++    if (instance && DestroyInstance) { DestroyInstance(instance, nullptr); ++destroyed; }
++    report("teardown");
++}
++void Context::report(const char *why) const {
++    diagnostic("[NATIVE-VK] %s presents=%llu rebuilds=%llu suboptimal=%llu out_of_date=%llu background=%llu foreground=%llu input=%llu handles_created=%llu handles_destroyed=%llu live=%llu idle_waits=%llu app_vk_memory_allocations=0",
++        why, (unsigned long long)presented, (unsigned long long)rebuilds, (unsigned long long)suboptimal,
++        (unsigned long long)out_of_date, (unsigned long long)background_events, (unsigned long long)foreground_events,
++        (unsigned long long)input_events, (unsigned long long)created, (unsigned long long)destroyed,
++        (unsigned long long)(created - destroyed), (unsigned long long)idle_waits);
++}
++} // namespace native_vk
+--- /dev/null
++++ b/runtime/renderers/native_vulkan/context.h
+@@ -0,0 +1,76 @@
++#pragma once
++#define VK_NO_PROTOTYPES
++#include <vulkan/vulkan.h>
++#include <SDL3/SDL.h>
++#include <array>
++#include <cstdint>
++
++namespace native_vk {
++struct DiagnosticLog {
++    DiagnosticLog();
++    ~DiagnosticLog();
++};
++void diagnostic(const char *format, ...) __attribute__((format(printf, 1, 2)));
++constexpr unsigned FrameCount = 2, MaxImages = 16;
++#define INSTANCE_FUNCTIONS(X) \
++    X(DestroyInstance) X(EnumeratePhysicalDevices) X(GetPhysicalDeviceProperties) \
++    X(GetPhysicalDeviceQueueFamilyProperties) X(GetPhysicalDeviceSurfaceSupportKHR) \
++    X(GetPhysicalDeviceSurfaceCapabilitiesKHR) X(GetPhysicalDeviceSurfaceFormatsKHR) \
++    X(EnumerateDeviceExtensionProperties) X(CreateDevice) X(GetDeviceProcAddr)
++#define DEVICE_FUNCTIONS(X) \
++    X(DestroyDevice) X(GetDeviceQueue) X(DeviceWaitIdle) X(CreateSwapchainKHR) \
++    X(DestroySwapchainKHR) X(GetSwapchainImagesKHR) X(AcquireNextImageKHR) X(QueuePresentKHR) \
++    X(CreateImageView) X(DestroyImageView) X(CreateRenderPass) X(DestroyRenderPass) \
++    X(CreateFramebuffer) X(DestroyFramebuffer) X(CreateCommandPool) X(DestroyCommandPool) \
++    X(ResetCommandPool) X(AllocateCommandBuffers) X(BeginCommandBuffer) X(EndCommandBuffer) \
++    X(CmdBeginRenderPass) X(CmdEndRenderPass) X(CmdClearAttachments) \
++    X(CreateSemaphore) X(DestroySemaphore) X(CreateFence) X(DestroyFence) \
++    X(WaitForFences) X(ResetFences) X(QueueSubmit)
++
++struct Frame {
++    VkCommandPool pool{};
++    VkCommandBuffer command{};
++    VkSemaphore acquired{};
++    VkFence fence{};
++};
++struct Image {
++    VkImage image{}; // borrowed from swapchain
++    VkImageView view{};
++    VkFramebuffer framebuffer{};
++    VkSemaphore rendered{}; // indexed by acquired image, never by frame slot
++};
++struct Context {
++#define FIELD(name) PFN_vk##name name{};
++    INSTANCE_FUNCTIONS(FIELD)
++    DEVICE_FUNCTIONS(FIELD)
++#undef FIELD
++    SDL_Window *window{};
++    VkInstance instance{};
++    VkSurfaceKHR surface{};
++    VkPhysicalDevice gpu{};
++    VkDevice device{};
++    VkQueue graphics{}, present{};
++    uint32_t graphics_family{}, present_family{};
++    VkSwapchainKHR swapchain{};
++    VkRenderPass render_pass{};
++    VkExtent2D extent{};
++    VkSurfaceTransformFlagBitsKHR transform{};
++    std::array<Frame, FrameCount> frames{};
++    std::array<Image, MaxImages> images{};
++    uint32_t image_count{}, frame_index{};
++    uint64_t created{}, destroyed{}, presented{}, suboptimal{}, out_of_date{}, rebuilds{}, idle_waits{};
++    uint64_t background_events{}, foreground_events{}, input_events{};
++    bool suboptimal_reported{}, tap{};
++    ~Context();
++    void initialize(SDL_Window *);
++    void create_surface();
++    bool try_create_surface();
++    void release_surface();
++    void rebuild(const char *reason);
++    void release_swapchain();
++    void wait_idle();
++    bool draw();
++    void report(const char *reason) const;
++};
++void check(VkResult, const char *);
++} // namespace native_vk
+--- /dev/null
++++ b/runtime/renderers/native_vulkan/pattern.h
+@@ -0,0 +1,23 @@
++#pragma once
++#include <algorithm>
++#include <cstdint>
++
++namespace native_vk {
++struct Rect { uint32_t x, y, w, h; };
++/* Logical 16:9 content on the full SDL surface, with observable side bars.
++ * Integer arithmetic also covers tiny/minimized extents without overflow. */
++inline Rect content_rect(uint32_t width, uint32_t height) {
++    if (!width || !height) return {};
++    uint32_t w = width, h = height;
++    if (uint64_t(width) * 9 > uint64_t(height) * 16)
++        w = std::max(1u, uint32_t(uint64_t(height) * 16 / 9));
++    else
++        h = std::max(1u, uint32_t(uint64_t(width) * 9 / 16));
++    return {(width - w) / 2, (height - h) / 2, w, h};
++}
++inline Rect corner_rect(Rect content, unsigned corner) {
++    const auto w = std::max(1u, content.w / 12), h = std::max(1u, content.h / 9);
++    return {content.x + ((corner & 1) ? content.w - w : 0),
++            content.y + ((corner & 2) ? content.h - h : 0), w, h};
++}
++} // namespace native_vk
+--- /dev/null
++++ b/runtime/renderers/native_vulkan/presentation.cpp
+@@ -0,0 +1,185 @@
++#include "context.h"
++#include "pattern.h"
++#include <algorithm>
++#include <stdexcept>
++extern "C" {
++#include "rt.h"
++}
++#include "perf.h"
++#include "renderer_backend.h"
++
++namespace native_vk {
++void Context::rebuild(const char *why) {
++    wait_idle();
++    release_swapchain();
++    VkSurfaceCapabilitiesKHR caps{};
++    check(GetPhysicalDeviceSurfaceCapabilitiesKHR(gpu, surface, &caps), "surface capabilities");
++    if (!(caps.supportedUsageFlags & VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT))
++        throw std::runtime_error("surface cannot be a colour attachment");
++    // The initial probe uses compositor rotation. Pre-rotated game rendering
++    // needs its own tested projection/input transform in later milestones.
++    if (!(caps.supportedTransforms & VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR))
++        throw std::runtime_error("probe requires identity surface transform");
++    transform = VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR;
++    int width{}, height{};
++    SDL_GetWindowSizeInPixels(window, &width, &height);
++    extent = caps.currentExtent;
++    if (extent.width == UINT32_MAX) {
++        extent.width = std::clamp(uint32_t(std::max(0, width)), caps.minImageExtent.width, caps.maxImageExtent.width);
++        extent.height = std::clamp(uint32_t(std::max(0, height)), caps.minImageExtent.height, caps.maxImageExtent.height);
++    }
++    if (!extent.width || !extent.height) return;
++    std::array<VkSurfaceFormatKHR, 128> formats{};
++    uint32_t count = formats.size();
++    check(GetPhysicalDeviceSurfaceFormatsKHR(gpu, surface, &count, formats.data()), "surface formats (bounded to 128)");
++    if (!count) throw std::runtime_error("surface has no formats");
++    VkSurfaceFormatKHR format = formats[0];
++    if (count == 1 && format.format == VK_FORMAT_UNDEFINED)
++        format.format = VK_FORMAT_B8G8R8A8_UNORM;
++    for (uint32_t n = 0; n < count; ++n)
++        if (formats[n].colorSpace == VK_COLOR_SPACE_SRGB_NONLINEAR_KHR &&
++            (formats[n].format == VK_FORMAT_B8G8R8A8_UNORM || formats[n].format == VK_FORMAT_R8G8B8A8_UNORM)) {
++            format = formats[n]; break;
++        }
++    uint32_t image_total = caps.minImageCount + 1;
++    if (caps.maxImageCount) image_total = std::min(image_total, caps.maxImageCount);
++    if (!image_total || image_total > MaxImages) throw std::runtime_error("swapchain image bound exceeds 16");
++    VkCompositeAlphaFlagBitsKHR alpha = VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR;
++    for (auto candidate : {VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR, VK_COMPOSITE_ALPHA_PRE_MULTIPLIED_BIT_KHR,
++                           VK_COMPOSITE_ALPHA_POST_MULTIPLIED_BIT_KHR, VK_COMPOSITE_ALPHA_INHERIT_BIT_KHR})
++        if (caps.supportedCompositeAlpha & candidate) { alpha = candidate; break; }
++    uint32_t families[]{graphics_family, present_family};
++    VkSwapchainCreateInfoKHR ci{VK_STRUCTURE_TYPE_SWAPCHAIN_CREATE_INFO_KHR};
++    ci.surface = surface; ci.minImageCount = image_total;
++    ci.imageFormat = format.format; ci.imageColorSpace = format.colorSpace;
++    ci.imageExtent = extent; ci.imageArrayLayers = 1; ci.imageUsage = VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;
++    ci.imageSharingMode = graphics_family == present_family ? VK_SHARING_MODE_EXCLUSIVE : VK_SHARING_MODE_CONCURRENT;
++    if (ci.imageSharingMode == VK_SHARING_MODE_CONCURRENT) { ci.queueFamilyIndexCount = 2; ci.pQueueFamilyIndices = families; }
++    ci.preTransform = transform; ci.compositeAlpha = alpha;
++    ci.presentMode = VK_PRESENT_MODE_FIFO_KHR; ci.clipped = VK_TRUE;
++    check(CreateSwapchainKHR(device, &ci, nullptr, &swapchain), "vkCreateSwapchainKHR"); ++created;
++    std::array<VkImage, MaxImages> handles{};
++    image_count = handles.size();
++    check(GetSwapchainImagesKHR(device, swapchain, &image_count, handles.data()), "swapchain images (bounded to 16)");
++    if (!image_count) throw std::runtime_error("swapchain has no images");
++    VkAttachmentDescription attachment{};
++    attachment.format = format.format; attachment.samples = VK_SAMPLE_COUNT_1_BIT;
++    attachment.loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR; attachment.storeOp = VK_ATTACHMENT_STORE_OP_STORE;
++    attachment.stencilLoadOp = VK_ATTACHMENT_LOAD_OP_DONT_CARE; attachment.stencilStoreOp = VK_ATTACHMENT_STORE_OP_DONT_CARE;
++    attachment.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED; attachment.finalLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
++    VkAttachmentReference colour{0, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL};
++    VkSubpassDescription subpass{};
++    subpass.pipelineBindPoint = VK_PIPELINE_BIND_POINT_GRAPHICS; subpass.colorAttachmentCount = 1;
++    subpass.pColorAttachments = &colour;
++    VkSubpassDependency dependency{};
++    dependency.srcSubpass = VK_SUBPASS_EXTERNAL; dependency.dstSubpass = 0;
++    dependency.srcStageMask = dependency.dstStageMask = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
++    dependency.dstAccessMask = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
++    VkRenderPassCreateInfo pass{VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO};
++    pass.attachmentCount = 1; pass.pAttachments = &attachment; pass.subpassCount = 1; pass.pSubpasses = &subpass;
++    pass.dependencyCount = 1; pass.pDependencies = &dependency;
++    check(CreateRenderPass(device, &pass, nullptr, &render_pass), "vkCreateRenderPass"); ++created;
++    for (uint32_t n = 0; n < image_count; ++n) {
++        auto &image = images[n];
++        image.image = handles[n];
++        VkImageViewCreateInfo view{VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO};
++        view.image = image.image; view.viewType = VK_IMAGE_VIEW_TYPE_2D; view.format = format.format;
++        view.subresourceRange = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1};
++        check(CreateImageView(device, &view, nullptr, &image.view), "vkCreateImageView"); ++created;
++        VkFramebufferCreateInfo fb{VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO};
++        fb.renderPass = render_pass; fb.attachmentCount = 1; fb.pAttachments = &image.view;
++        fb.width = extent.width; fb.height = extent.height; fb.layers = 1;
++        check(CreateFramebuffer(device, &fb, nullptr, &image.framebuffer), "vkCreateFramebuffer"); ++created;
++        VkSemaphoreCreateInfo sem{VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO};
++        check(CreateSemaphore(device, &sem, nullptr, &image.rendered), "vkCreateSemaphore present"); ++created;
++    }
++    ++rebuilds;
++    rt_perf_display(extent.width, extent.height);
++    const auto content = content_rect(extent.width, extent.height);
++    diagnostic("[NATIVE-VK] swapchain reason=%s rebuild=%llu extent=%ux%u SDL=%dx%d current_transform=%u selected_transform=%u format=%u images=%u content=%u,%u,%u,%u rotation=compositor",
++        why, (unsigned long long)rebuilds, extent.width, extent.height, width, height,
++        caps.currentTransform, transform, format.format, image_count, content.x, content.y, content.w, content.h);
++}
++
++bool Context::draw() {
++    if (!swapchain) return false;
++    auto &frame = frames[frame_index];
++    auto result = WaitForFences(device, 1, &frame.fence, VK_TRUE, 100000000);
++    if (result == VK_TIMEOUT) return false;
++    check(result, "frame fence wait");
++    uint32_t index{};
++    result = AcquireNextImageKHR(device, swapchain, 100000000, frame.acquired, {}, &index);
++    if (result == VK_TIMEOUT || result == VK_NOT_READY) return false;
++    if (result == VK_ERROR_OUT_OF_DATE_KHR) { ++out_of_date; rebuild("acquire-out-of-date"); return false; }
++    if (result == VK_ERROR_SURFACE_LOST_KHR) {
++        release_surface();
++        diagnostic("[NATIVE-VK] acquire surface lost; restore after SDL lifecycle pump");
++        return false;
++    }
++    if (result == VK_SUBOPTIMAL_KHR) {
++        ++suboptimal;
++        if (!suboptimal_reported) { diagnostic("[NATIVE-VK] suboptimal acquire retained; rebuild on resize/out-of-date"); suboptimal_reported = true; }
++    } else check(result, "vkAcquireNextImageKHR");
++    if (index >= image_count) throw std::runtime_error("acquired image outside swapchain bounds");
++    auto &image = images[index];
++    check(ResetCommandPool(device, frame.pool, 0), "vkResetCommandPool after frame fence");
++    VkCommandBufferBeginInfo begin{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};
++    begin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
++    check(BeginCommandBuffer(frame.command, &begin), "vkBeginCommandBuffer");
++    VkClearValue black{};
++    black.color.float32[3] = 1;
++    VkRenderPassBeginInfo pass{VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO};
++    pass.renderPass = render_pass; pass.framebuffer = image.framebuffer;
++    pass.renderArea.extent = extent; pass.clearValueCount = 1; pass.pClearValues = &black;
++    CmdBeginRenderPass(frame.command, &pass, VK_SUBPASS_CONTENTS_INLINE);
++    auto clear = [&](Rect rect, float red, float green, float blue) {
++        VkClearAttachment colour{};
++        colour.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT; colour.colorAttachment = 0;
++        colour.clearValue.color = {{red, green, blue, 1}};
++        VkClearRect region{{{int32_t(rect.x), int32_t(rect.y)}, {rect.w, rect.h}}, 0, 1};
++        CmdClearAttachments(frame.command, 1, &colour, 1, &region);
++    };
++    const auto box = content_rect(extent.width, extent.height);
++    clear(box, tap ? 0.20f : 0.06f, 0.08f, 0.16f);
++    clear(corner_rect(box, 0), 1, 0, 0);
++    clear(corner_rect(box, 1), 0, 1, 0);
++    clear(corner_rect(box, 2), 0, 0, 1);
++    clear(corner_rect(box, 3), 1, 1, 0);
++    const uint32_t bar = std::max(1u, box.w / 40), range = box.w - bar + 1;
++    clear({box.x + uint32_t((SDL_GetTicks() / 8) % range), box.y + box.h / 3,
++           bar, std::max(1u, box.h / 3)}, 1, 1, 1);
++    CmdEndRenderPass(frame.command);
++    check(EndCommandBuffer(frame.command), "vkEndCommandBuffer");
++    // Reset only after acquiring/recording successfully: timeout/out-of-date
++    // paths must leave a signaled fence available for the next attempt.
++    check(ResetFences(device, 1, &frame.fence), "vkResetFences");
++    VkPipelineStageFlags stage = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
++    VkSubmitInfo submit{VK_STRUCTURE_TYPE_SUBMIT_INFO};
++    submit.waitSemaphoreCount = 1; submit.pWaitSemaphores = &frame.acquired; submit.pWaitDstStageMask = &stage;
++    submit.commandBufferCount = 1; submit.pCommandBuffers = &frame.command;
++    submit.signalSemaphoreCount = 1; submit.pSignalSemaphores = &image.rendered;
++    check(QueueSubmit(graphics, 1, &submit, frame.fence), "vkQueueSubmit");
++    VkPresentInfoKHR show{VK_STRUCTURE_TYPE_PRESENT_INFO_KHR};
++    show.waitSemaphoreCount = 1; show.pWaitSemaphores = &image.rendered;
++    show.swapchainCount = 1; show.pSwapchains = &swapchain; show.pImageIndices = &index;
++    const uint64_t start = rt_perf_now();
++    result = QueuePresentKHR(present, &show);
++    frame_index = (frame_index + 1) % FrameCount;
++    if (result == VK_ERROR_OUT_OF_DATE_KHR) { ++out_of_date; rebuild("present-out-of-date"); return false; }
++    if (result == VK_ERROR_SURFACE_LOST_KHR) {
++        release_surface();
++        diagnostic("[NATIVE-VK] present surface lost; restore after SDL lifecycle pump");
++        return false;
++    }
++    if (result == VK_SUBOPTIMAL_KHR) ++suboptimal;
++    else check(result, "vkQueuePresentKHR");
++    ++presented;
++    rt_renderer_native_presented();
++    if (presented == 1)
++        diagnostic("Renderer first successful present: requested=%s active=%s driver=%s mode=renderer-probe",
++            rt_renderer_requested(), rt_renderer_active(), rt_vulkan_backend());
++    rt_perf_frame(start, 0);
++    if (!(presented % 300)) report("sample");
++    return true;
++}
++} // namespace native_vk
+--- /dev/null
++++ b/runtime/renderers/native_vulkan/probe.cpp
+@@ -0,0 +1,104 @@
++#include "context.h"
++#include "pattern.h"
++#include <atomic>
++#include <exception>
++#include <stdexcept>
++#include <string>
++extern "C" {
++#include "rt.h"
++}
++
++namespace {
++struct Lifecycle {
++    std::atomic<bool> paused{false};
++    std::atomic<unsigned> background{0}, foreground{0};
++};
++bool SDLCALL lifecycle_event(void *userdata, SDL_Event *event) {
++    auto &state = *static_cast<Lifecycle *>(userdata);
++    // SDL3 lifecycle events are watcher-only. Watchers can run on another
++    // thread: publish flags here, keep all Vulkan ownership on the probe loop.
++    if (event->type == SDL_EVENT_WILL_ENTER_BACKGROUND) {
++        state.paused = true; ++state.background;
++    }
++    if (event->type == SDL_EVENT_DID_ENTER_FOREGROUND) {
++        state.paused = false; ++state.foreground;
++    }
++    return true;
++}
++struct EventWatch {
++    Lifecycle state;
++    bool installed = SDL_AddEventWatch(lifecycle_event, &state);
++    ~EventWatch() { if (installed) SDL_RemoveEventWatch(lifecycle_event, &state); }
++};
++}
++
++int rt_native_vulkan_probe(void *window) {
++    native_vk::DiagnosticLog diagnostic_log;
++    native_vk::Context context;
++    EventWatch watch;
++    try {
++        if (!watch.installed) throw std::runtime_error("SDL_AddEventWatch failed");
++        SDL_SetEventEnabled(SDL_EVENT_WILL_ENTER_BACKGROUND, true);
++        SDL_SetEventEnabled(SDL_EVENT_DID_ENTER_FOREGROUND, true);
++        context.initialize(static_cast<SDL_Window *>(window));
++        bool quit = false, resize = false;
++        uint64_t surface_wait_start = 0;
++        while (!quit) {
++            SDL_Event event;
++            while (SDL_PollEvent(&event)) {
++                if (event.type == SDL_EVENT_QUIT ||
++                    (event.type == SDL_EVENT_KEY_DOWN &&
++                     (event.key.scancode == SDL_SCANCODE_ESCAPE || event.key.scancode == SDL_SCANCODE_AC_BACK))) quit = true;
++                if (event.type == SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED) resize = true;
++                if (event.type == SDL_EVENT_FINGER_DOWN) {
++                    ++context.input_events; context.tap = !context.tap;
++                    auto box = native_vk::content_rect(context.extent.width, context.extent.height);
++                    const float x = event.tfinger.x * context.extent.width - box.x;
++                    const float y = event.tfinger.y * context.extent.height - box.y;
++                    native_vk::diagnostic("[NATIVE-VK] input tap=%llu content_x=%.3f content_y=%.3f in_content=%d",
++                        (unsigned long long)context.input_events, box.w ? x / box.w : 0, box.h ? y / box.h : 0,
++                        x >= 0 && y >= 0 && x < box.w && y < box.h);
++                }
++            }
++            if (quit) break;
++            const auto background = watch.state.background.exchange(0);
++            if (background) {
++                context.background_events += background;
++                context.release_surface();
++                context.report("background");
++            }
++            const auto foreground = watch.state.foreground.exchange(0);
++            if (foreground) {
++                context.foreground_events += foreground;
++                resize = true;
++            }
++            if (watch.state.paused) { surface_wait_start = 0; SDL_Delay(20); continue; }
++            if (!context.surface) {
++                if (!context.try_create_surface()) {
++                    if (!surface_wait_start) {
++                        surface_wait_start = SDL_GetTicks();
++                        native_vk::diagnostic("[NATIVE-VK] surface unavailable; waiting for Android window: %s", SDL_GetError());
++                    }
++                    if ((SDL_GetWindowFlags(context.window) & SDL_WINDOW_INPUT_FOCUS) &&
++                        SDL_GetTicks() - surface_wait_start > 5000)
++                        throw std::runtime_error(std::string("surface restore timed out: ") + SDL_GetError());
++                    SDL_Delay(20);
++                    continue;
++                }
++                surface_wait_start = 0;
++                resize = true;
++            }
++            if (resize) { context.rebuild("SDL-resize-or-resume"); resize = false; }
++            if (!context.draw()) SDL_Delay(1);
++        }
++        context.report("probe-complete");
++        return 0;
++    } catch (const std::exception &error) {
++        native_vk::diagnostic("[NATIVE-VK] probe FAILED: %s; no DXVK frame substituted", error.what());
++        context.report("probe-failed");
++        return 1;
++    } catch (...) {
++        native_vk::diagnostic("[NATIVE-VK] probe FAILED: unknown exception; no DXVK frame substituted");
++        return 1;
++    }
++}
+--- a/tools/build_android.py
++++ b/tools/build_android.py
+@@ -11,6 +11,8 @@
+ ROOT = Path(__file__).resolve().parents[1]
+ CPU_CONFIG = ROOT / "android/app/jni/cpu-profile.cmake"
+ CPU_CONFIG_HEADER = "# Generated by tools/build_android.py --cpu-profile; do not edit.\n"
++NATIVE_CONFIG = ROOT / "android/app/jni/native-renderer.cmake"
++NATIVE_CONFIG_HEADER = "# Generated by tools/build_android.py; do not edit.\n"
+ 
+ 
+ def configure_cpu_profile(manifest_path):
+@@ -60,7 +62,14 @@
+     parser.add_argument("--log-dir", type=Path, default=ROOT / "artifacts/build")
+     parser.add_argument("--cpu-profile", type=Path,
+                         help="Validated sample-profile manifest; omit for an ordinary build")
++    parser.add_argument("--native-vulkan-probe", action="store_true",
++                        help="Include the private native presentation probe; normal game remains DXVK")
+     args = parser.parse_args()
++    if NATIVE_CONFIG.exists() and not NATIVE_CONFIG.read_text().startswith(NATIVE_CONFIG_HEADER):
++        raise ValueError(f"Refusing to replace an unrecognized config: {NATIVE_CONFIG}")
++    native_config = NATIVE_CONFIG_HEADER + "set(L4D2_NATIVE_VULKAN_PROBE " + ("ON" if args.native_vulkan_probe else "OFF") + ")\n"
++    if not NATIVE_CONFIG.exists() or NATIVE_CONFIG.read_text() != native_config:
++        NATIVE_CONFIG.write_text(native_config)
+     dest = args.output.resolve()
+     logs = args.log_dir.resolve()
+     logs.mkdir(parents=True, exist_ok=True)
+@@ -104,6 +113,7 @@
+             raise RuntimeError(f"APK CRC failure: {bad}")
+     (logs / "build.json").write_text(json.dumps({
+         "apk": str(dest), "sha256": hashlib.sha256(dest.read_bytes()).hexdigest(),
++        "native_vulkan_probe": args.native_vulkan_probe,
+         "cpu_profile_manifest": str(args.cpu_profile.resolve()) if args.cpu_profile else None,
+         "cpu_profile_manifest_sha256": hashlib.sha256(args.cpu_profile.read_bytes()).hexdigest()
+             if args.cpu_profile else None,
+--- /dev/null
++++ b/tools/tests/native_probe_device_test.py
+@@ -0,0 +1,144 @@
++#!/usr/bin/env python3
++"""Check an explicitly configured in-app native probe, then exit it cleanly.
++
++Requires files/renderer-test.conf to request native-vulkan/renderer-probe.
++Resets its own probe log after saving the prior contents. Does not change
++renderer configuration, driver markers, game settings or add-ons.
++This is a presentation/lifecycle smoke test, not game or performance acceptance.
++"""
++import argparse
++import io
++import json
++from pathlib import Path
++import re
++import subprocess
++import time
++from PIL import Image, ImageCms
++
++PACKAGE = "com.valvesoftware.l4d2"
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--serial", required=True)
++    parser.add_argument("--driver", choices=["system", "turnip"], required=True)
++    parser.add_argument("--cycles", type=int, default=10)
++    parser.add_argument("--version-code", type=int, help="Reject an unexpected installed build")
++    parser.add_argument("--output", type=Path, required=True)
++    args = parser.parse_args()
++    if not 0 <= args.cycles <= 10:
++        parser.error("cycles must be 0–10")
++    args.output.mkdir(parents=True, exist_ok=True)
++    adb = ["adb", "-s", args.serial]
++    pid = ""
++    metadata = {"driver": args.driver, "cycles": [], "passed": False}
++
++    def run(*command, binary=False):
++        result = subprocess.run(adb + list(command), capture_output=True, text=not binary, timeout=30, check=True)
++        return result.stdout
++
++    def logs():
++        # Some devices suppress app logcat output. The probe also keeps its
++        # own bounded file; retain both sources without depending on log tags.
++        native = subprocess.run(adb + ["shell", "cat", "/sdcard/Left4Dead2/save/native_probe.log"],
++                                capture_output=True, text=True, timeout=15)
++        return native.stdout if native.returncode == 0 else run("logcat", "-d", "--pid=" + pid, "-v", "threadtime")
++
++    def until(predicate, seconds=12):
++        end = time.monotonic() + seconds
++        while time.monotonic() < end:
++            log = logs()
++            assert "probe FAILED:" not in log and "Fatal signal " not in log and "[FATAL]" not in log, log[-4000:]
++            if predicate(log):
++                return log
++            time.sleep(0.2)
++        raise AssertionError("Probe did not reach the required checkpoint")
++
++    def counts(log):
++        matches = re.findall(r"\[NATIVE-VK\] (?:sample|background|probe-complete) presents=(\d+)", log)
++        return max(map(int, matches), default=0)
++
++    def screen(name):
++        data = run("exec-out", "screencap", "-p", binary=True)
++        (args.output / name).write_bytes(data)
++        picture = Image.open(io.BytesIO(data))
++        # Android can encode screenshots in Display-P3. Compare in sRGB rather
++        # than mistaking the profile's encoded primaries for renderer errors.
++        if picture.info.get("icc_profile"):
++            profile = ImageCms.ImageCmsProfile(io.BytesIO(picture.info["icc_profile"]))
++            return ImageCms.profileToProfile(picture, profile, ImageCms.createProfile("sRGB"), outputMode="RGB")
++        return picture.convert("RGB")
++
++    def check_pattern(picture, log):
++        matches = re.findall(r"\[NATIVE-VK\] swapchain .*extent=(\d+)x(\d+).* content=(\d+),(\d+),(\d+),(\d+)", log)
++        assert matches, "No swapchain extent/content report"
++        width, height, x, y, w, h = map(int, matches[-1])
++        assert picture.size == (width, height), (picture.size, width, height)
++        corners = [(x + w // 24, y + h // 18), (x + w - w // 24 - 1, y + h // 18),
++                   (x + w // 24, y + h - h // 18 - 1), (x + w - w // 24 - 1, y + h - h // 18 - 1)]
++        expected = [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 0)]
++        values = [picture.getpixel(p) for p in corners]
++        assert all(max(abs(a - b) for a, b in zip(actual, target)) <= 25
++                   for actual, target in zip(values, expected)), values
++        if x > 10:
++            assert max(picture.getpixel((x // 2, height // 2))) <= 10
++        metadata["pattern"] = {"extent": [width, height], "content": [x, y, w, h], "corners_rgb": values}
++
++    try:
++        package = run("shell", "dumpsys", "package", PACKAGE)
++        metadata["version_code"] = int(re.search(r"versionCode=(\d+)", package)[1])
++        metadata["version_name"] = re.search(r"versionName=([^\s]+)", package)[1]
++        if args.version_code is not None:
++            assert metadata["version_code"] == args.version_code, metadata
++        run("shell", "am", "force-stop", PACKAGE)
++        previous = subprocess.run(adb + ["shell", "cat", "/sdcard/Left4Dead2/save/native_probe.log"],
++                                  capture_output=True, text=True, timeout=15)
++        if previous.returncode == 0:
++            (args.output / "prior-probe.log").write_text(previous.stdout)
++        run("shell", "rm", "-f", "/sdcard/Left4Dead2/save/native_probe.log")
++        run("shell", "am", "start", "-W", "-n", PACKAGE + "/.L4D2Activity")
++        for _ in range(25):
++            pid = run("shell", "pidof", PACKAGE).strip()
++            if pid:
++                break
++            time.sleep(0.2)
++        assert pid
++        metadata["pid"] = pid
++        log = until(lambda text: counts(text) >= 300)
++        assert f"active=native-vulkan driver={args.driver} mode=renderer-probe" in log
++        assert "Renderer factory: " not in log and "Loading and relocating all 17" not in log
++        first = screen("initial.png")
++        check_pattern(first, log)
++        time.sleep(0.25)
++        second = screen("animation.png")
++        assert first.tobytes() != second.tobytes(), "Pattern did not visibly change"
++        run("shell", "input", "tap", str(first.width // 2), str(first.height // 2))
++        until(lambda text: "[NATIVE-VK] input tap=1 " in text)
++        for cycle in range(args.cycles):
++            run("shell", "input", "keyevent", "KEYCODE_HOME")
++            background = until(lambda text: text.count("[NATIVE-VK] background presents=") >= cycle + 1)
++            previous = counts(background)
++            run("shell", "am", "start", "-W", "-n", PACKAGE + "/.L4D2Activity")
++            log = until(lambda text: counts(text) >= previous + 300 and
++                        len(re.findall(r"reason=SDL-resize-or-resume", text)) >= cycle + 1)
++            assert run("shell", "pidof", PACKAGE).strip() == pid
++            metadata["cycles"].append({"cycle": cycle + 1, "same_pid": True, "presents": counts(log)})
++            print(json.dumps(metadata["cycles"][-1]), flush=True)
++        check_pattern(screen("resumed.png"), log)
++        run("shell", "input", "keyevent", "KEYCODE_ESCAPE")
++        log = until(lambda text: "[NATIVE-VK] teardown " in text)
++        teardown = re.findall(r"\[NATIVE-VK\] teardown .+", log)[-1]
++        assert " live=0 " in teardown, teardown
++        assert "[NATIVE-VK] probe-complete " in log
++        assert "ERROR: AddressSanitizer" not in log and "VK_ERROR_DEVICE_LOST" not in log
++        metadata.update({"passed": True, "presents": counts(log), "teardown": teardown})
++    finally:
++        if pid:
++            (args.output / "native-probe.log").write_text(logs())
++            (args.output / "logcat.txt").write_text(run("logcat", "-d", "--pid=" + pid, "-v", "threadtime"))
++        (args.output / "result.json").write_text(json.dumps(metadata, indent=2) + "\n")
++    print(json.dumps(metadata), flush=True)
++
++
++if __name__ == "__main__":
++    main()
+--- /dev/null
++++ b/tools/tests/native_probe_frame_test.cpp
+@@ -0,0 +1,129 @@
++/* Real Context::draw(), with only dispatch/platform calls fault-injected.
++ * This checks host ordering/bounds, not driver or GPU execution. */
++#include "native-draw.inc"
++#include <cassert>
++#include <vector>
++
++int g_log_level = 0;
++static uint64_t tick;
++extern "C" Uint64 SDL_GetTicks(void) { return tick += 16; }
++extern "C" uint64_t rt_perf_now(void) { return tick * 1000000; }
++static unsigned successful, measured, rebuilds, releases, surfaces, resets, submits;
++extern "C" void rt_perf_frame(uint64_t, int32_t result) { assert(!result); ++measured; }
++extern "C" void rt_renderer_native_presented(void) { ++successful; }
++extern "C" const char *rt_renderer_requested(void) { return "native-vulkan"; }
++extern "C" const char *rt_renderer_active(void) { return "native-vulkan"; }
++extern "C" const char *rt_vulkan_backend(void) { return "mock"; }
++namespace native_vk {
++void diagnostic(const char *, ...) {}
++void check(VkResult result, const char *operation) {
++    if (result != VK_SUCCESS) throw std::runtime_error(operation);
++}
++Context::~Context() {}
++void Context::report(const char *) const {}
++void Context::rebuild(const char *) { ++::rebuilds; }
++void Context::release_surface() { ++releases; }
++void Context::create_surface() { ++surfaces; }
++}
++using namespace native_vk;
++template<class T> T h(unsigned n) { return (T)(uintptr_t)n; }
++static VkResult fence_result, acquire_result, end_result, submit_result, present_result;
++static uint32_t acquired;
++static unsigned stage;
++static Context *current;
++static void reset_faults() {
++    fence_result = acquire_result = end_result = submit_result = present_result = VK_SUCCESS;
++    stage = 0;
++}
++int main() {
++    // Letterboxing and all corners stay inside the content for extreme/tiny
++    // extents, including dimensions that overflow 32-bit aspect products.
++    for (uint32_t width : {1u, 2u, 16u, 1080u, 2400u, UINT32_MAX})
++        for (uint32_t height : {1u, 9u, 720u, 1080u, 2400u, UINT32_MAX}) {
++            auto b = content_rect(width, height);
++            assert(b.w && b.h && uint64_t(b.x) + b.w <= width && uint64_t(b.y) + b.h <= height);
++            for (unsigned corner = 0; corner < 4; ++corner) {
++                auto r = corner_rect(b, corner);
++                assert(r.w && r.h && r.x >= b.x && r.y >= b.y &&
++                       uint64_t(r.x) + r.w <= uint64_t(b.x) + b.w &&
++                       uint64_t(r.y) + r.h <= uint64_t(b.y) + b.h);
++            }
++        }
++    auto box = content_rect(2400, 1080);
++    assert(box.x == 240 && box.y == 0 && box.w == 1920 && box.h == 1080);
++    Context c;
++    current = &c;
++    c.swapchain = h<VkSwapchainKHR>(1); c.extent = {2400, 1080}; c.image_count = 3;
++    for (unsigned i = 0; i < FrameCount; ++i) {
++        c.frames[i].pool = h<VkCommandPool>(10 + i); c.frames[i].command = h<VkCommandBuffer>(20 + i);
++        c.frames[i].acquired = h<VkSemaphore>(30 + i); c.frames[i].fence = h<VkFence>(40 + i);
++    }
++    for (unsigned i = 0; i < c.image_count; ++i) c.images[i].rendered = h<VkSemaphore>(50 + i);
++    c.WaitForFences = [](VkDevice, uint32_t n, const VkFence *f, VkBool32 all, uint64_t timeout) -> VkResult {
++        assert(n == 1 && all && timeout == 100000000 && *f == current->frames[current->frame_index].fence);
++        assert(stage == 0); stage = 1; return fence_result;
++    };
++    c.AcquireNextImageKHR = [](VkDevice, VkSwapchainKHR, uint64_t timeout, VkSemaphore sem, VkFence, uint32_t *image) -> VkResult {
++        assert(stage == 1 && timeout == 100000000 && sem == current->frames[current->frame_index].acquired);
++        stage = 2; *image = acquired; return acquire_result;
++    };
++    c.ResetCommandPool = [](VkDevice, VkCommandPool pool, VkCommandPoolResetFlags) -> VkResult {
++        assert(stage == 2 && pool == current->frames[current->frame_index].pool); stage = 3; return VK_SUCCESS;
++    };
++    c.BeginCommandBuffer = [](VkCommandBuffer command, const VkCommandBufferBeginInfo *) -> VkResult {
++        assert(stage == 3 && command == current->frames[current->frame_index].command); stage = 4; return VK_SUCCESS;
++    };
++    c.CmdBeginRenderPass = [](VkCommandBuffer, const VkRenderPassBeginInfo *, VkSubpassContents) { assert(stage == 4); };
++    c.CmdClearAttachments = [](VkCommandBuffer, uint32_t a, const VkClearAttachment *, uint32_t n, const VkClearRect *r) {
++        assert(stage == 4 && a == 1 && n == 1 && r->rect.extent.width && r->rect.extent.height);
++        assert(r->rect.offset.x >= 0 && r->rect.offset.y >= 0);
++        assert(uint64_t(r->rect.offset.x) + r->rect.extent.width <= current->extent.width);
++        assert(uint64_t(r->rect.offset.y) + r->rect.extent.height <= current->extent.height);
++    };
++    c.CmdEndRenderPass = [](VkCommandBuffer) { assert(stage == 4); };
++    c.EndCommandBuffer = [](VkCommandBuffer) -> VkResult { assert(stage == 4); stage = 5; return end_result; };
++    c.ResetFences = [](VkDevice, uint32_t n, const VkFence *f) -> VkResult {
++        assert(stage == 5 && n == 1 && *f == current->frames[current->frame_index].fence);
++        ++resets; stage = 6; return VK_SUCCESS;
++    };
++    c.QueueSubmit = [](VkQueue, uint32_t n, const VkSubmitInfo *info, VkFence fence) -> VkResult {
++        assert(stage == 6 && n == 1 && fence == current->frames[current->frame_index].fence);
++        assert(info->waitSemaphoreCount == 1 && info->commandBufferCount == 1 && info->signalSemaphoreCount == 1);
++        assert(*info->pWaitSemaphores == current->frames[current->frame_index].acquired);
++        assert(*info->pCommandBuffers == current->frames[current->frame_index].command);
++        assert(*info->pSignalSemaphores == current->images[acquired].rendered);
++        assert(*info->pWaitDstStageMask == VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT);
++        ++submits; stage = 7; return submit_result;
++    };
++    c.QueuePresentKHR = [](VkQueue, const VkPresentInfoKHR *info) -> VkResult {
++        assert(stage == 7 && info->waitSemaphoreCount == 1 && *info->pImageIndices == acquired);
++        assert(*info->pWaitSemaphores == current->images[acquired].rendered); stage = 8; return present_result;
++    };
++    for (unsigned i = 0; i < 120; ++i) {
++        reset_faults(); acquired = (i * 2 + 1) % c.image_count;
++        assert(c.draw()); assert(stage == 8 && c.frame_index == (i + 1) % FrameCount);
++    }
++    assert(successful == 120 && measured == 120 && resets == 120 && submits == 120 && !rebuilds);
++    reset_faults(); fence_result = VK_TIMEOUT; assert(!c.draw() && stage == 1 && resets == 120);
++    reset_faults(); acquire_result = VK_TIMEOUT; assert(!c.draw() && stage == 2 && resets == 120);
++    reset_faults(); acquire_result = VK_ERROR_OUT_OF_DATE_KHR; assert(!c.draw() && rebuilds == 1 && resets == 120);
++    reset_faults(); acquire_result = VK_ERROR_SURFACE_LOST_KHR;
++    assert(!c.draw() && releases == 1 && surfaces == 0 && rebuilds == 1 && resets == 120);
++    reset_faults(); acquire_result = VK_SUBOPTIMAL_KHR; assert(c.draw() && rebuilds == 1);
++    reset_faults(); present_result = VK_SUBOPTIMAL_KHR; assert(c.draw() && rebuilds == 1);
++    reset_faults(); present_result = VK_ERROR_OUT_OF_DATE_KHR; assert(!c.draw() && rebuilds == 2);
++    for (unsigned fault = 0; fault < 4; ++fault) {
++        reset_faults(); unsigned previous_resets = resets;
++        if (fault == 0) acquired = c.image_count;
++        if (fault == 1) end_result = VK_ERROR_OUT_OF_HOST_MEMORY;
++        if (fault == 2) submit_result = VK_ERROR_DEVICE_LOST;
++        if (fault == 3) present_result = VK_ERROR_DEVICE_LOST;
++        bool threw = false;
++        try { c.draw(); } catch (const std::exception &) { threw = true; }
++        assert(threw);
++        if (fault <= 1) assert(resets == previous_resets);
++        acquired = 0;
++    }
++    assert(c.idle_waits == 0 && successful == 122 && measured == 122);
++    puts("Native frame ordering, per-image semaphores, bounded clear rectangles, timeouts, resize/loss and fault propagation passed");
++}
+--- /dev/null
++++ b/tools/tests/native_probe_frame_test.py
+@@ -0,0 +1,45 @@
++#!/usr/bin/env python3
++"""Exercise actual native draw() dispatch/order and pattern bounds without a GPU."""
++import argparse
++from pathlib import Path
++import subprocess
++
++ROOT = Path(__file__).resolve().parents[2]
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--output", type=Path, required=True)
++    args = parser.parse_args()
++    output = args.output.resolve()
++    output.mkdir(parents=True, exist_ok=True)
++    source = (ROOT / "runtime/renderers/native_vulkan/presentation.cpp").read_text()
++    start = source.index("bool Context::draw()")
++    end = source.rindex("} // namespace native_vk")
++    prefix = '''#include "context.h"
++#include "pattern.h"
++#include <algorithm>
++#include <stdexcept>
++extern "C" {
++#include "rt.h"
++}
++#include "perf.h"
++#include "renderer_backend.h"
++namespace native_vk {
++'''
++    (output / "native-draw.inc").write_text(prefix + source[start:end] + "}\n")
++    command = ["clang++", "-std=c++17", "-O1", "-g", "-fsanitize=address,undefined",
++               "-I", str(output), "-I", str(ROOT / "runtime"),
++               "-I", str(ROOT / "runtime/renderers/native_vulkan"),
++               "-I", str(ROOT / "reference/renderer/android-arm64/include"),
++               "-I", str(ROOT / "reference/dxvk-gplall/include/vulkan/include"),
++               str(ROOT / "tools/tests/native_probe_frame_test.cpp"), "-o", str(output / "frame-test")]
++    subprocess.run(command, check=True)
++    result = subprocess.run([str(output / "frame-test")], capture_output=True, text=True)
++    (output / "result.txt").write_text(result.stdout + result.stderr)
++    print(result.stdout + result.stderr, end="")
++    result.check_returncode()
++
++
++if __name__ == "__main__":
++    main()
+--- /dev/null
++++ b/tools/tests/native_probe_route_test.cpp
+@@ -0,0 +1,39 @@
++#include "renderer_backend.h"
++#include <cassert>
++#include <cstdlib>
++#include <cstring>
++extern "C" {
++int g_log_level = 1;
++const char *rt_vulkan_backend(void) { return "test-selected-driver"; }
++}
++static unsigned game_calls, probe_calls;
++static int failure;
++IDirect3D9 *rt_dxvk_create_d3d9(unsigned) {
++    ++game_calls;
++    return reinterpret_cast<IDirect3D9 *>(uintptr_t(0x1000));
++}
++int rt_native_vulkan_probe(void *window) {
++    assert(window == reinterpret_cast<void *>(uintptr_t(0x2000)));
++    ++probe_calls;
++    assert(!strcmp(rt_renderer_active(), "uninitialized"));
++    if (!failure) rt_renderer_native_presented();
++    return failure;
++}
++int main(int argc, char **argv) {
++    assert(argc == 3);
++    failure = atoi(argv[1]);
++    rt_renderer_option("renderer=native-vulkan");
++    rt_renderer_option(argv[2]);
++    rt_renderer_select();
++    const bool probe = !strcmp(rt_renderer_mode(), "renderer-probe");
++    const int result = rt_renderer_run_probe(reinterpret_cast<void *>(uintptr_t(0x2000)));
++    if (probe) {
++        assert(result == failure && probe_calls == 1 && !game_calls);
++        assert(!strcmp(rt_renderer_active(), failure ? "failed" : "native-vulkan"));
++        assert(!rt_renderer_create_d3d9(32) && !game_calls);
++    } else {
++        assert(result == -1 && !probe_calls);
++        assert(rt_renderer_create_d3d9(32) && game_calls == 1);
++        assert(!strcmp(rt_renderer_active(), "dxvk"));
++    }
++}
+--- /dev/null
++++ b/tools/tests/renderer_factory_test.cpp
+@@ -0,0 +1,71 @@
++/* Link the actual selection/factory/DXVK adapter; substitute only the host D3D
++ * factory and platform hooks to exercise failures without a Vulkan driver. */
++#include "renderer_backend.h"
++#include <d3d9.h>
++#include <atomic>
++#include <cassert>
++#include <cstdlib>
++#include <cstring>
++#include <stdexcept>
++#include <thread>
++#include <vector>
++
++extern "C" {
++int g_log_level = 1;
++static std::atomic<unsigned> begins{0}, ends{0}, calls{0};
++static int fault;
++void rt_host_affinity_begin(void) { ++begins; }
++void rt_host_affinity_end(void) { ++ends; }
++const char *rt_vulkan_backend(void) { return "test-selected-driver"; }
++IDirect3D9 *WINAPI Direct3DCreate9(UINT sdk) {
++    assert(sdk == D3D_SDK_VERSION);
++    auto n = ++calls;
++    if (fault == 1 || (fault == 2 && n == 1)) throw std::runtime_error("injected startup failure");
++    if (fault == 3) return nullptr;
++    return reinterpret_cast<IDirect3D9 *>(uintptr_t(0x1000));
++}
++}
++
++int main(int argc, char **argv) {
++    assert(argc >= 2);
++    fault = atoi(argv[1]);
++    for (int i = 2; i < argc; ++i) assert(rt_renderer_option(argv[i]) == 1);
++    assert(!strcmp(rt_renderer_active(), "uninitialized"));
++    assert(rt_renderer_option("gpl=1") == 0);
++    rt_renderer_select();
++    // Neither an unsuccessful present nor an attempted late config selects an
++    // active renderer. Objects and successful presents are the evidence.
++    rt_renderer_presented(-1);
++    rt_renderer_option("renderer=native-vulkan");
++    auto *object = rt_renderer_create_d3d9(D3D_SDK_VERSION);
++    assert(object == ((fault == 1 || fault == 3) ? nullptr : reinterpret_cast<IDirect3D9 *>(uintptr_t(0x1000))));
++    assert(begins == 1 && ends == 1);
++    assert(calls == (fault == 1 || fault == 2 ? 2u : 1u));
++    assert(!strcmp(rt_renderer_active(), object ? "dxvk" : "failed"));
++    if (object) {
++        rt_renderer_presented(-1);
++        rt_renderer_presented(0);
++        rt_renderer_presented(0);
++        // Failed subsequent creations cannot relabel existing DXVK objects.
++        fault = 3;
++        assert(!rt_renderer_create_d3d9(D3D_SDK_VERSION));
++        assert(!strcmp(rt_renderer_active(), "dxvk"));
++    } else {
++        // A later successful factory can recover the initial null result.
++        fault = 0;
++        assert(rt_renderer_create_d3d9(D3D_SDK_VERSION));
++        assert(!strcmp(rt_renderer_active(), "dxvk"));
++        rt_renderer_presented(0);
++    }
++    fault = 0;
++    std::vector<std::thread> threads;
++    for (unsigned i = 0; i < 8; ++i) threads.emplace_back([] {
++        for (unsigned n = 0; n < 8; ++n) {
++            assert(rt_renderer_create_d3d9(D3D_SDK_VERSION));
++            rt_renderer_presented(0);
++        }
++    });
++    for (auto &thread : threads) thread.join();
++    assert(begins == ends);
++    assert(!strcmp(rt_renderer_active(), "dxvk"));
++}
+--- /dev/null
++++ b/tools/tests/renderer_factory_test.py
+@@ -0,0 +1,57 @@
++#!/usr/bin/env python3
++"""Fault-inject the real renderer factory and adapter; preserve logs as evidence."""
++import argparse
++import json
++from pathlib import Path
++import subprocess
++
++ROOT = Path(__file__).resolve().parents[2]
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--output", type=Path, required=True)
++    parser.add_argument("--tsan", action="store_true")
++    args = parser.parse_args()
++    output = args.output.resolve()
++    output.mkdir(parents=True, exist_ok=True)
++    include = ROOT / "reference/dxvk-gplall/include"
++    flags = ["-fsanitize=thread", "-no-pie"] if args.tsan else ["-fsanitize=address,undefined"]
++    exe = output / "factory-test"
++    command = ["g++" if args.tsan else "clang++", "-std=c++17", "-O1", "-g", "-pthread", *flags,
++               "-I", str(ROOT / "runtime")]
++    for path in [include / "native/directx", include / "native/windows", include / "native", include]:
++        command += ["-I", str(path)]
++    command += [str(ROOT / p) for p in ["runtime/renderer_backend.cpp", "runtime/renderers/dxvk/adapter.cpp",
++                                       "tools/tests/renderer_factory_test.cpp"]]
++    subprocess.run([*command, "-o", str(exe)], check=True)
++    cases = [
++        ("default", [], "dxvk", "game", "default-or-explicit-dxvk"),
++        ("explicit", ["renderer=dxvk", "mode=game"], "dxvk", "game", "default-or-explicit-dxvk"),
++        ("native-unavailable", ["renderer=native-vulkan"], "native-vulkan", "game", "native-game-unavailable"),
++        ("probe-unavailable", ["renderer=native-vulkan", "mode=renderer-probe"], "native-vulkan", "renderer-probe", "probe-unavailable"),
++        ("invalid-renderer", ["renderer=native-vulkan junk"], "dxvk", "game", "invalid-renderer"),
++        ("empty-renderer", ["renderer="], "dxvk", "game", "invalid-renderer"),
++        ("missing-equals", ["renderer"], "dxvk", "game", "invalid-renderer"),
++        ("invalid-mode", ["mode=game junk"], "dxvk", "game", "invalid-mode"),
++        ("duplicates", ["renderer=native-vulkan", "renderer=broken"], "dxvk", "game", "invalid-renderer"),
++        ("whitespace", [" \trenderer = dxvk\r\n", "mode = game\n"], "dxvk", "game", "default-or-explicit-dxvk"),
++        ("long-value", ["renderer=" + "x" * 512], "dxvk", "game", "invalid-renderer"),
++    ]
++    results = []
++    for name, options, requested, mode, reason in cases:
++        for fault in range(4):
++            result = subprocess.run([str(exe), str(fault), *options], capture_output=True, text=True)
++            log = result.stdout + result.stderr
++            (output / f"{name}-{fault}.log").write_text(log)
++            assert result.returncode == 0, (name, fault, log)
++            assert f"requested={requested} mode={mode} selected=dxvk active=uninitialized driver=test-selected-driver reason={reason}" in log
++            assert log.count("Renderer first successful present:") == 1
++            assert "ERROR: AddressSanitizer" not in log and "runtime error:" not in log
++            results.append({"case": name, "fault": fault, "passed": True})
++    (output / "result.json").write_text(json.dumps(results, indent=2) + "\n")
++    print(f"{len(results)} factory/parser/failure/concurrency cases passed")
++
++
++if __name__ == "__main__":
++    main()

@@ -1,0 +1,371 @@
+--------- beginning of crash
+11-23 12:38:55.684 29361 29440 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 29440 (SDLThread), pid 29361 (SDLActivity)
+11-23 12:38:56.017 29731 29731 F DEBUG   : Softversion: PD2425_A_17.2.12.0.W10.V000L1
+11-23 12:38:56.017 29731 29731 F DEBUG   : Time: 2026-11-23 12:38:56
+11-23 12:38:56.017 29731 29731 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-23 12:38:56.017 29731 29731 F DEBUG   : Build fingerprint: 'vivo/PD2425/PD2425:17/CP2A.260605.016_V000L1/261106211417:user/release-keys'
+11-23 12:38:56.017 29731 29731 F DEBUG   : Kernel Release: '6.1.172-android14-11-maybe-dirty'
+11-23 12:38:56.017 29731 29731 F DEBUG   : Revision: '0'
+11-23 12:38:56.017 29731 29731 F DEBUG   : ABI: 'arm64'
+11-23 12:38:56.017 29731 29731 F DEBUG   : Timestamp: 2026-11-23 12:38:55.814155653+0800
+11-23 12:38:56.017 29731 29731 F DEBUG   : Process uptime: 5s
+11-23 12:38:56.017 29731 29731 F DEBUG   : Executable: /system/bin/app_process64
+11-23 12:38:56.017 29731 29731 F DEBUG   : Cmdline: com.valvesoftware.l4d2
+11-23 12:38:56.017 29731 29731 F DEBUG   : pid: 29361, ppid: 19940, tid: 29440, name: SDLThread  >>> com.valvesoftware.l4d2 <<<
+11-23 12:38:56.017 29731 29731 F DEBUG   : uid: 10497
+11-23 12:38:56.017 29731 29731 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+11-23 12:38:56.017 29731 29731 F DEBUG   : pac_enabled_keys: 000000000000000f (PR_PAC_APIAKEY, PR_PAC_APIBKEY, PR_PAC_APDAKEY, PR_PAC_APDBKEY)
+11-23 12:38:56.017 29731 29731 F DEBUG   : esr: 0000000092000006 (Data Abort Exception 0x24)
+11-23 12:38:56.017 29731 29731 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+11-23 12:38:56.017 29731 29731 F DEBUG   :     x0  0000000000000000  x1  0000000000007300  x2  0000000000000006  x3  00000071221df9e0
+11-23 12:38:56.017 29731 29731 F DEBUG   :     x4  0000000018f08080  x5  0000000018f08080  x6  0000000018f08080  x7  0000000018f08090
+11-23 12:38:56.017 29731 29731 F DEBUG   :     x8  00000000000000f0  x9  73689691089351d5  x10 000000ff00000020  x11 0000000000000000
+11-23 12:38:56.017 29731 29731 F DEBUG   :     x12 000000003fffffff  x13 0000000000000065  x14 0000000000000008  x15 0000000000000008
+11-23 12:38:56.017 29731 29731 F DEBUG   :     x16 00000073e059c150  x17 00000073e057f2c0  x18 0000007091e1c000  x19 00000000000072b1
+11-23 12:38:56.017 29731 29731 F DEBUG   :     x20 0000000000007300  x21 00000000ffffffff  x22 000000709c1774c8  x23 0000000000000000
+11-23 12:38:56.017 29731 29731 F DEBUG   :     x24 0000000000000000  x25 0000000000000000  x26 00000071221e22c0  x27 000000709c0a22cc
+11-23 12:38:56.017 29731 29731 F DEBUG   :     x28 000000709c09d775  x29 00000071221dfa60
+11-23 12:38:56.017 29731 29731 F DEBUG   :     lr  00000073e051bda8  sp  00000071221df9e0  pc  00000073e051bdcc  pst 0000000000001000
+11-23 12:38:56.017 29731 29731 F DEBUG   :     esr 0000000092000006  vg  0000000000000000
+11-23 12:38:56.017 29731 29731 F DEBUG   : 16 total frames
+11-23 12:38:56.017 29731 29731 F DEBUG   : backtrace:
+11-23 12:38:56.017 29731 29731 F DEBUG   :       #00 pc 00000000000c2dcc  /apex/com.android.runtime/lib64/bionic/libc.so (abort+160) (BuildId: bcf7afb8b0a293a74a779944e3ea283b)
+11-23 12:38:56.017 29731 29731 F DEBUG   :       #01 pc 000000000895c6ac  /data/app/~~adIOLZLlory0B9GaQb2nyg==/com.valvesoftware.l4d2-QfRoZ03cksSj6dmzFVZV6g==/base.apk!libmain.so (offset 0x12d0000) (rt_fatal+224) (BuildId: e63261effccad4c655db79c557049f7c1d72dd65)
+11-23 12:38:56.017 29731 29731 F DEBUG   :       #02 pc 000000000896c254  /data/app/~~adIOLZLlory0B9GaQb2nyg==/com.valvesoftware.l4d2-QfRoZ03cksSj6dmzFVZV6g==/base.apk!libmain.so (offset 0x12d0000) (rt_load_pe+1548) (BuildId: e63261effccad4c655db79c557049f7c1d72dd65)
+11-23 12:38:56.017 29731 29731 F DEBUG   :       #03 pc 000000000896c378  /data/app/~~adIOLZLlory0B9GaQb2nyg==/com.valvesoftware.l4d2-QfRoZ03cksSj6dmzFVZV6g==/base.apk!libmain.so (offset 0x12d0000) (rt_load_all_modules+124) (BuildId: e63261effccad4c655db79c557049f7c1d72dd65)
+11-23 12:38:56.017 29731 29731 F DEBUG   :       #04 pc 000000000895cddc  /data/app/~~adIOLZLlory0B9GaQb2nyg==/com.valvesoftware.l4d2-QfRoZ03cksSj6dmzFVZV6g==/base.apk!libmain.so (offset 0x12d0000) (SDL_main+1836) (BuildId: e63261effccad4c655db79c557049f7c1d72dd65)
+11-23 12:38:56.017 29731 29731 F DEBUG   :       #05 pc 0000000000121ae0  /data/app/~~adIOLZLlory0B9GaQb2nyg==/com.valvesoftware.l4d2-QfRoZ03cksSj6dmzFVZV6g==/base.apk!libSDL2.so (offset 0x4000) (Java_org_libsdl_app_SDLActivity_nativeRunMain+708) (BuildId: b0594f96ef82140ab77076944322e311616f97fc)
+11-23 12:38:56.017 29731 29731 F DEBUG   :       #06 pc 00000000002fe7a0  /apex/com.android.art/lib64/libart.so (art_quick_generic_jni_trampoline+144) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-23 12:38:56.017 29731 29731 F DEBUG   :       #07 pc 00000000002e7660  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+640) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-23 12:38:56.017 29731 29731 F DEBUG   :       #08 pc 0000000000893204  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>(art::ArtMethod*, art::Thread*, art::ShadowFrame&, art::Instruction const*, unsigned short, bool, art::JValue*)+1888) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-23 12:38:56.017 29731 29731 F DEBUG   :       #09 pc 0000000000704abc  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>(art::interpreter::SwitchImplContext*)+300) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-23 12:38:56.017 29731 29731 F DEBUG   :       #10 pc 00000000002952b8  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+8) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-23 12:38:56.017 29731 29731 F DEBUG   :       #11 pc 000000000000d12c  /data/app/~~adIOLZLlory0B9GaQb2nyg==/com.valvesoftware.l4d2-QfRoZ03cksSj6dmzFVZV6g==/base.apk (offset 0xa975000) (org.libsdl.app.SDLMain.run+0)
+11-23 12:38:56.017 29731 29731 F DEBUG   :       #12 pc 0000000000294ee8  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute(art::Thread*, art::CodeItemDataAccessor const&, art::ShadowFrame&, art::JValue, bool, bool) (.__uniq.112435418011751916792819755956732575238.llvm.10287617511623236656)+356) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-23 12:38:56.017 29731 29731 F DEBUG   :       #13 pc 0000000000294870  /apex/com.android.art/lib64/libart.so (artQuickToInterpreterBridge+916) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-23 12:38:56.017 29731 29731 F DEBUG   :       #14 pc 00000000002fe8d8  /apex/com.android.art/lib64/libart.so (art_quick_to_interpreter_bridge+88) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-23 12:38:56.017 29731 29731 F DEBUG   :       #15 pc 0000000002025394  /memfd:jit-cache (deleted) (offset 0x2000000)
+11-23 12:38:56.017 29731 29731 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+11-23 12:38:56.017 29731 29731 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: FATAL EXCEPTION: main
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: Process: nu.gpu.nagramxturbo:widgets:org.telegram.utils.twidget.WidgetEngineService, PID: 26206
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: java.lang.ExceptionInInitializerError
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at org.telegram.messenger.LocaleController.<clinit>(LocaleController.java:438)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at org.telegram.messenger.ApplicationLoader.onConfigurationChanged(ApplicationLoader.java:473)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:336)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChangedInner(ConfigurationController.java:310)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:183)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:158)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at android.app.ActivityThread.handleConfigurationChanged(ActivityThread.java:8326)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at android.app.servertransaction.ConfigurationChangeItem.execute(ConfigurationChangeItem.java:56)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:181)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:144)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:121)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3587)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:147)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:316)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:422)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10945)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:620)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1010)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: Caused by: java.lang.IllegalStateException: SharedPreferences cannot be accessed if UserManager is not available. (e.g. from inside an isolated process)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at android.app.ContextImpl.credentialProtectedStorageCheck(ContextImpl.java:698)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:676)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:664)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.getPreferences(NekoConfig.java:68)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.loadConfig(NekoConfig.java:234)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.init(NekoConfig.java:212)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.<clinit>(NekoConfig.java:208)
+11-23 12:43:07.339 26206 26206 E AndroidRuntime: 	... 20 more
+11-23 13:29:21.234 18216 18216 E AndroidRuntime: FATAL EXCEPTION: main
+11-23 13:29:21.234 18216 18216 E AndroidRuntime: Process: android:ui, PID: 18216
+11-23 13:29:21.234 18216 18216 E AndroidRuntime: java.lang.IllegalArgumentException: Package root does not exist!
+11-23 13:29:21.234 18216 18216 E AndroidRuntime: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3414)
+11-23 13:29:21.234 18216 18216 E AndroidRuntime: 	at android.os.Parcel.createException(Parcel.java:3394)
+11-23 13:29:21.234 18216 18216 E AndroidRuntime: 	at android.os.Parcel.readException(Parcel.java:3377)
+11-23 13:29:21.234 18216 18216 E AndroidRuntime: 	at android.os.Parcel.readException(Parcel.java:3319)
+11-23 13:29:21.234 18216 18216 E AndroidRuntime: 	at android.app.usage.IUsageStatsManager$Stub$Proxy.reportUserInteraction(IUsageStatsManager.java:1459)
+11-23 13:29:21.234 18216 18216 E AndroidRuntime: 	at android.app.usage.UsageStatsManager.reportUserInteraction(UsageStatsManager.java:1213)
+11-23 13:29:21.234 18216 18216 E AndroidRuntime: 	at com.android.internal.app.SuspendedAppActivity.onClick(SuspendedAppActivity.java:359)
+11-23 13:29:21.234 18216 18216 E AndroidRuntime: 	at com.android.internal.app.AlertController$ButtonHandler.handleMessage(AlertController.java:262)
+11-23 13:29:21.234 18216 18216 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:147)
+11-23 13:29:21.234 18216 18216 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+11-23 13:29:21.234 18216 18216 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:316)
+11-23 13:29:21.234 18216 18216 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:422)
+11-23 13:29:21.234 18216 18216 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10945)
+11-23 13:29:21.234 18216 18216 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-23 13:29:21.234 18216 18216 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:620)
+11-23 13:29:21.234 18216 18216 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1010)
+11-23 13:29:21.234 18216 18216 E AndroidRuntime: Caused by: android.os.RemoteException: Remote stack trace:
+11-23 13:29:21.234 18216 18216 E AndroidRuntime: 	at com.android.server.usage.UsageStatsService$BinderService.reportUserInteractionInnerHelper(UsageStatsService.java:2548)
+11-23 13:29:21.234 18216 18216 E AndroidRuntime: 	at com.android.server.usage.UsageStatsService$BinderService.reportUserInteraction(UsageStatsService.java:3102)
+11-23 13:29:21.234 18216 18216 E AndroidRuntime: 	at android.app.usage.IUsageStatsManager$Stub.onTransact(IUsageStatsManager.java:784)
+11-23 13:29:21.234 18216 18216 E AndroidRuntime: 	at android.os.Binder.execTransactInternal(Binder.java:1381)
+11-23 13:29:21.234 18216 18216 E AndroidRuntime: 	at android.os.Binder.execTransact(Binder.java:1340)
+11-23 13:53:03.327  9503  9503 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 9503 (init), pid 9503 (init)
+11-23 13:53:03.456  9503  9503 F libc    : Crash due to signal: crash_dump helper failed to exec, or was killed
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: FATAL EXCEPTION: main
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: Process: nu.gpu.nagramxturbo:widgets:org.telegram.utils.twidget.WidgetEngineService, PID: 17780
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: java.lang.ExceptionInInitializerError
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at org.telegram.messenger.LocaleController.<clinit>(LocaleController.java:438)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at org.telegram.messenger.ApplicationLoader.onConfigurationChanged(ApplicationLoader.java:473)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:336)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChangedInner(ConfigurationController.java:310)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:183)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:158)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at android.app.ActivityThread.handleConfigurationChanged(ActivityThread.java:8326)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at android.app.servertransaction.ConfigurationChangeItem.execute(ConfigurationChangeItem.java:56)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:181)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:144)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:121)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3587)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:147)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:316)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:422)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10945)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:620)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1010)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: Caused by: java.lang.IllegalStateException: SharedPreferences cannot be accessed if UserManager is not available. (e.g. from inside an isolated process)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at android.app.ContextImpl.credentialProtectedStorageCheck(ContextImpl.java:698)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:676)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:664)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.getPreferences(NekoConfig.java:68)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.loadConfig(NekoConfig.java:234)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.init(NekoConfig.java:212)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.<clinit>(NekoConfig.java:208)
+11-23 15:28:16.347 17780 17780 E AndroidRuntime: 	... 20 more
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: FATAL EXCEPTION: main
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: Process: nu.gpu.nagramxturbo:widgets:org.telegram.utils.twidget.WidgetEngineService, PID: 18294
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: java.lang.ExceptionInInitializerError
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at org.telegram.messenger.LocaleController.<clinit>(LocaleController.java:438)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at org.telegram.messenger.ApplicationLoader.onConfigurationChanged(ApplicationLoader.java:473)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:336)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChangedInner(ConfigurationController.java:310)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:183)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:158)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at android.app.ActivityThread.handleConfigurationChanged(ActivityThread.java:8326)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at android.app.servertransaction.ConfigurationChangeItem.execute(ConfigurationChangeItem.java:56)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:181)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:144)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:121)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3587)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:147)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:316)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:422)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10945)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:620)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1010)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: Caused by: java.lang.IllegalStateException: SharedPreferences cannot be accessed if UserManager is not available. (e.g. from inside an isolated process)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at android.app.ContextImpl.credentialProtectedStorageCheck(ContextImpl.java:698)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:676)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:664)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.getPreferences(NekoConfig.java:68)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.loadConfig(NekoConfig.java:234)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.init(NekoConfig.java:212)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.<clinit>(NekoConfig.java:208)
+11-23 17:01:29.535 18294 18294 E AndroidRuntime: 	... 20 more
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: FATAL EXCEPTION: main
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: Process: nu.gpu.nagramxturbo:widgets:org.telegram.utils.twidget.WidgetEngineService, PID: 31628
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: java.lang.ExceptionInInitializerError
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at org.telegram.messenger.LocaleController.<clinit>(LocaleController.java:438)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at org.telegram.messenger.ApplicationLoader.onConfigurationChanged(ApplicationLoader.java:473)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:336)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChangedInner(ConfigurationController.java:310)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:183)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:158)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at android.app.ActivityThread.handleConfigurationChanged(ActivityThread.java:8326)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at android.app.servertransaction.ConfigurationChangeItem.execute(ConfigurationChangeItem.java:56)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:181)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:144)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:121)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3587)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:147)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:316)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:422)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10945)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:620)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1010)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: Caused by: java.lang.IllegalStateException: SharedPreferences cannot be accessed if UserManager is not available. (e.g. from inside an isolated process)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at android.app.ContextImpl.credentialProtectedStorageCheck(ContextImpl.java:698)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:676)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:664)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.getPreferences(NekoConfig.java:68)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.loadConfig(NekoConfig.java:234)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.init(NekoConfig.java:212)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.<clinit>(NekoConfig.java:208)
+11-23 19:19:37.945 31628 31628 E AndroidRuntime: 	... 20 more
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: FATAL EXCEPTION: main
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: Process: nu.gpu.nagramxturbo:widgets:org.telegram.utils.twidget.WidgetEngineService, PID: 30062
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: java.lang.ExceptionInInitializerError
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at org.telegram.messenger.LocaleController.<clinit>(LocaleController.java:438)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at org.telegram.messenger.ApplicationLoader.onConfigurationChanged(ApplicationLoader.java:473)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:336)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChangedInner(ConfigurationController.java:310)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:183)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:158)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at android.app.ActivityThread.handleConfigurationChanged(ActivityThread.java:8326)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at android.app.servertransaction.ConfigurationChangeItem.execute(ConfigurationChangeItem.java:56)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:181)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:144)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:121)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3587)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:147)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:316)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:422)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10945)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:620)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1010)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: Caused by: java.lang.IllegalStateException: SharedPreferences cannot be accessed if UserManager is not available. (e.g. from inside an isolated process)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at android.app.ContextImpl.credentialProtectedStorageCheck(ContextImpl.java:698)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:676)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:664)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.getPreferences(NekoConfig.java:68)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.loadConfig(NekoConfig.java:234)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.init(NekoConfig.java:212)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.<clinit>(NekoConfig.java:208)
+11-23 21:42:37.496 30062 30062 E AndroidRuntime: 	... 20 more
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: FATAL EXCEPTION: main
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: Process: nu.gpu.nagramxturbo:widgets:org.telegram.utils.twidget.WidgetEngineService, PID: 2733
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: java.lang.ExceptionInInitializerError
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at org.telegram.messenger.LocaleController.<clinit>(LocaleController.java:438)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at org.telegram.messenger.ApplicationLoader.onConfigurationChanged(ApplicationLoader.java:473)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:336)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChangedInner(ConfigurationController.java:310)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:183)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:158)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at android.app.ActivityThread.handleConfigurationChanged(ActivityThread.java:8326)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at android.app.servertransaction.ConfigurationChangeItem.execute(ConfigurationChangeItem.java:56)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:181)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:144)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:121)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3587)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:147)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:316)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:422)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10945)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:620)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1010)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: Caused by: java.lang.IllegalStateException: SharedPreferences cannot be accessed if UserManager is not available. (e.g. from inside an isolated process)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at android.app.ContextImpl.credentialProtectedStorageCheck(ContextImpl.java:698)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:676)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:664)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.getPreferences(NekoConfig.java:68)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.loadConfig(NekoConfig.java:234)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.init(NekoConfig.java:212)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.<clinit>(NekoConfig.java:208)
+11-24 00:29:05.484  2733  2733 E AndroidRuntime: 	... 20 more
+11-24 01:16:41.738 11075 11163 F libc    : Fatal signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x7165400000 in tid 11163 (SDLThread), pid 11075 (SDLActivity)
+11-24 01:16:42.164 11579 11579 F DEBUG   : Softversion: PD2425_A_17.2.12.0.W10.V000L1
+11-24 01:16:42.164 11579 11579 F DEBUG   : Time: 2026-11-24 01:16:42
+11-24 01:16:42.164 11579 11579 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-24 01:16:42.164 11579 11579 F DEBUG   : Build fingerprint: 'vivo/PD2425/PD2425:17/CP2A.260605.016_V000L1/261106211417:user/release-keys'
+11-24 01:16:42.164 11579 11579 F DEBUG   : Kernel Release: '6.1.172-android14-11-maybe-dirty'
+11-24 01:16:42.164 11579 11579 F DEBUG   : Revision: '0'
+11-24 01:16:42.164 11579 11579 F DEBUG   : ABI: 'arm64'
+11-24 01:16:42.164 11579 11579 F DEBUG   : Timestamp: 2026-11-24 01:16:41.942451248+0800
+11-24 01:16:42.164 11579 11579 F DEBUG   : Process uptime: 56s
+11-24 01:16:42.164 11579 11579 F DEBUG   : Executable: /system/bin/app_process64
+11-24 01:16:42.164 11579 11579 F DEBUG   : Cmdline: com.valvesoftware.l4d2
+11-24 01:16:42.164 11579 11579 F DEBUG   : pid: 11075, ppid: 6197, tid: 11163, name: SDLThread  >>> com.valvesoftware.l4d2 <<<
+11-24 01:16:42.164 11579 11579 F DEBUG   : uid: 10500
+11-24 01:16:42.164 11579 11579 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+11-24 01:16:42.164 11579 11579 F DEBUG   : pac_enabled_keys: 000000000000000f (PR_PAC_APIAKEY, PR_PAC_APIBKEY, PR_PAC_APDAKEY, PR_PAC_APDBKEY)
+11-24 01:16:42.164 11579 11579 F DEBUG   : esr: 0000000092000046 (Data Abort Exception 0x24)
+11-24 01:16:42.164 11579 11579 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x0000007165400000 (write)
+11-24 01:16:42.164 11579 11579 F DEBUG   :     x0  0000007145a0101c  x1  00000071cf4bf1f0  x2  00000000e0600fac  x3  00000071653fffdc
+11-24 01:16:42.164 11579 11579 F DEBUG   :     x4  00000072afac022c  x5  0000007245a01018  x6  4393800c42a96665  x7  42796e424393800c
+11-24 01:16:42.164 11579 11579 F DEBUG   :     x8  0000000000000010  x9  0000000000000010  x10 00000073281e7ec0  x11 0000000000000010
+11-24 01:16:42.164 11579 11579 F DEBUG   :     x12 0000000000000000  x13 0000000000000000  x14 0000000000000000  x15 000000000002d330
+11-24 01:16:42.164 11579 11579 F DEBUG   :     x16 00000072a4e80248  x17 00000075fc0ba1c0  x18 0000007292b50000  x19 0000007145a01000
+11-24 01:16:42.164 11579 11579 F DEBUG   :     x20 00000071afac0220  x21 b4000073d8e4ca20  x22 00000000fffffffc  x23 0000000000000000
+11-24 01:16:42.164 11579 11579 F DEBUG   :     x24 000000000000001c  x25 b400007458fc2140  x26 00000071afac0230  x27 000000000000000c
+11-24 01:16:42.164 11579 11579 F DEBUG   :     x28 b400007458fc2130  x29 00000073281e7ed0
+11-24 01:16:42.164 11579 11579 F DEBUG   :     lr  00000072a4a69550  sp  00000073281e7df0  pc  00000075fc0ba2d0  pst 0000000020001000
+11-24 01:16:42.164 11579 11579 F DEBUG   :     esr 0000000092000046  vg  0000000000000000
+11-24 01:16:42.164 11579 11579 F DEBUG   : 65 total frames
+11-24 01:16:42.164 11579 11579 F DEBUG   : backtrace:
+11-24 01:16:42.164 11579 11579 F DEBUG   :       #00 pc 00000000000b62d0  /apex/com.android.runtime/lib64/bionic/libc.so (__memcpy_aarch64_simd+272) (BuildId: bcf7afb8b0a293a74a779944e3ea283b)
+11-24 01:16:42.164 11579 11579 F DEBUG   :       #01 pc 00000000089de54c  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.164 11579 11579 F DEBUG   :       #02 pc 00000000089ddf04  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (B_IDirect3DDevice9_DrawIndexedPrimitive(CPU*)+180) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.164 11579 11579 F DEBUG   :       #03 pc 00000000071d35d8  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_1D0B140+788) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.164 11579 11579 F DEBUG   :       #04 pc 00000000071d522c  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_1D0B5F0+172) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.164 11579 11579 F DEBUG   :       #05 pc 0000000007255afc  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_1D25000+780) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.164 11579 11579 F DEBUG   :       #06 pc 0000000004cdaf0c  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_1B3E100+272) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.164 11579 11579 F DEBUG   :       #07 pc 0000000007628a24  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_1E4B780+404) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.164 11579 11579 F DEBUG   :       #08 pc 00000000075e4088  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_1E3AC10+88856) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.164 11579 11579 F DEBUG   :       #09 pc 00000000075ebc00  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_1E3FCC0+1472) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.164 11579 11579 F DEBUG   :       #10 pc 00000000075cb678  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_1E390D0+832) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.164 11579 11579 F DEBUG   :       #11 pc 00000000076246ec  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_1E4AAC0+488) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.164 11579 11579 F DEBUG   :       #12 pc 0000000004cde840  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_1B3E840+2248) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.164 11579 11579 F DEBUG   :       #13 pc 0000000004ba3e80  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_1B04AB0+596) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #14 pc 0000000007255044  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_1D24D00+2248) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #15 pc 00000000071c6a68  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_1D08A40+1244) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #16 pc 00000000071f7fec  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_1D11C70+676) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #17 pc 000000000789a15c  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_2161650+1432) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #18 pc 00000000078aa234  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_2164A60+1628) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #19 pc 00000000078cae08  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_216A5E0+1956) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #20 pc 000000000195a868  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_2E434E0+2484) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #21 pc 000000000196645c  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_2E44A20+3208) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #22 pc 0000000001c1b810  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_2ED23A0+8024) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #23 pc 0000000001c236c4  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_2ED3CC0+6576) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #24 pc 0000000001c244dc  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_2ED4380+780) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #25 pc 0000000001bec3d4  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_2EC9DA0+208) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #26 pc 0000000001c34fc0  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_2ED6D80+5868) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #27 pc 0000000001ba64fc  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_2EBB820+7104) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #28 pc 000000000166ad54  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_2DA8BF0+756) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #29 pc 00000000033e0e5c  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_1316320+3652) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #30 pc 00000000032617b8  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_12D35B0+6016) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #31 pc 000000000364cbb8  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_138E500+1772) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #32 pc 000000000365e54c  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_1390670+13572) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #33 pc 000000000365f818  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_1391160+1412) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #34 pc 00000000036bb408  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_13A0810+740) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #35 pc 00000000036bc52c  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_13A08F0+1136) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #36 pc 00000000036bcbd4  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_13A0A70+188) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #37 pc 000000000388fb88  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_1401500+3384) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #38 pc 00000000038836a4  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_13FFA50+2160) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #39 pc 0000000003884438  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_13FFB80+1440) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #40 pc 000000000399a224  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_1434040+260) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #41 pc 00000000038893ec  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_14005D0+568) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #42 pc 000000000388df08  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_14011A0+1508) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #43 pc 00000000049098fc  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_E08E30+256) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #44 pc 00000000049098fc  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_E08E30+256) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #45 pc 00000000048f8ef4  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_E05510+6772) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #46 pc 000000000499b624  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_4010B0+2272) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #47 pc 000000000499e338  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (f_401841+2048) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #48 pc 000000000899f1a8  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libmain.so (offset 0x1dbc000) (SDL_main+2272) (BuildId: 943d04bdf1072f59f1e75d6703408c3d04bedfae)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #49 pc 0000000000121ae0  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk!libSDL2.so (offset 0x9a0000) (Java_org_libsdl_app_SDLActivity_nativeRunMain+708) (BuildId: b0594f96ef82140ab77076944322e311616f97fc)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #50 pc 00000000002fe7a0  /apex/com.android.art/lib64/libart.so (art_quick_generic_jni_trampoline+144) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #51 pc 00000000002e7660  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+640) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #52 pc 0000000000893204  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>(art::ArtMethod*, art::Thread*, art::ShadowFrame&, art::Instruction const*, unsigned short, bool, art::JValue*)+1888) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #53 pc 0000000000704abc  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>(art::interpreter::SwitchImplContext*)+300) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #54 pc 00000000002952b8  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+8) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #55 pc 000000000000d2f4  /data/app/~~7w46-F6l6hNmm58HIDrZzw==/com.valvesoftware.l4d2-417bfXfs4Xu94Tu5UZ_9Sw==/base.apk (offset 0x986000) (org.libsdl.app.SDLMain.run+0)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #56 pc 0000000000294ee8  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute(art::Thread*, art::CodeItemDataAccessor const&, art::ShadowFrame&, art::JValue, bool, bool) (.__uniq.112435418011751916792819755956732575238.llvm.10287617511623236656)+356) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #57 pc 0000000000294870  /apex/com.android.art/lib64/libart.so (artQuickToInterpreterBridge+916) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #58 pc 00000000002fe8d8  /apex/com.android.art/lib64/libart.so (art_quick_to_interpreter_bridge+88) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #59 pc 0000000002005424  /memfd:jit-cache (deleted) (offset 0x2000000) (java.lang.Thread.run+148)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #60 pc 00000000002e7394  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+612) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #61 pc 00000000002e56b8  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+148) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #62 pc 0000000000421c14  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback(void*)+1484) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #63 pc 00000000000d5c38  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)+184) (BuildId: bcf7afb8b0a293a74a779944e3ea283b)
+11-24 01:16:42.165 11579 11579 F DEBUG   :       #64 pc 00000000000c6d08  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+68) (BuildId: bcf7afb8b0a293a74a779944e3ea283b)
+11-24 01:16:42.165 11579 11579 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+11-24 01:16:42.165 11579 11579 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb

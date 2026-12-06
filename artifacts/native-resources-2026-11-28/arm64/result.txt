@@ -1,0 +1,8 @@
+COM identity, device/container/surface lifetime, managed LOD/priority and facade retirement passed
+Private data sizing/copy/interface replacement, AddRef/Get/Free/destruction and surface isolation passed
+Padded/subrect locks, snapshot ownership/generations, independent consumers, history eviction, dynamic mip discard, odd mip tails and invalid locks passed
+UpdateTexture matching mip tails, dirty policy, independent copies, UpdateSurface padded-row rectangles and foreign/invalid rejection passed
+Bounds/format/usage/budget rejection and 16 injected texture allocation rollbacks, snapshot/private-data OOM passed
+4000 concurrent texture writes/snapshot consistency and 50000 atomic reference pairs passed
+Actual decoded Y/Cb/Cr plane resource copies: frames=48 dimensions=1280x720 hash=48ab00cfbb66feb8 passed (CPU only)
+Native texture resource suite passed; no Vulkan or DXVK rendering executed

@@ -1,0 +1,81 @@
+diff --git a/src/dxvk/dxvk_device.cpp b/src/dxvk/dxvk_device.cpp
+index a745083..9277ff6 100644
+--- a/src/dxvk/dxvk_device.cpp
++++ b/src/dxvk/dxvk_device.cpp
+@@ -300,19 +300,15 @@ namespace dxvk {
+   VkPipeline DxvkDevice::createBuiltInComputePipeline(
+     const DxvkPipelineLayout*             layout,
+     const util::DxvkBuiltInShaderStage&   stage) {
+-    VkShaderModuleCreateInfo moduleInfo = { VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO };
+-    moduleInfo.codeSize = stage.size;
+-    moduleInfo.pCode = stage.code;
++    DxvkShaderStageInfo stageInfo(this);
++    stageInfo.addStage(VK_SHADER_STAGE_COMPUTE_BIT,
++      SpirvCodeBuffer(stage.size / sizeof(uint32_t), stage.code), stage.spec);
+ 
+     VkComputePipelineCreateInfo pipelineInfo = { VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO };
+     pipelineInfo.layout = layout->getPipelineLayout(false);
+     pipelineInfo.basePipelineIndex = -1;
+ 
+-    VkPipelineShaderStageCreateInfo& stageInfo = pipelineInfo.stage;
+-    stageInfo = { VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, &moduleInfo };
+-    stageInfo.stage = VK_SHADER_STAGE_COMPUTE_BIT;
+-    stageInfo.pName = "main";
+-    stageInfo.pSpecializationInfo = stage.spec;
++    pipelineInfo.stage = *stageInfo.getStageInfos();
+ 
+     VkPipeline pipeline = VK_NULL_HANDLE;
+ 
+@@ -338,24 +334,11 @@ namespace dxvk {
+     if (state.gs.code) stages.push_back({ VK_SHADER_STAGE_GEOMETRY_BIT, state.gs });
+     if (state.fs.code) stages.push_back({ VK_SHADER_STAGE_FRAGMENT_BIT, state.fs });
+ 
+-    small_vector<VkShaderModuleCreateInfo, MaxStages> moduleInfos;
+-
+-    for (size_t i = 0; i < stages.size(); i++) {
+-      auto& info = moduleInfos.emplace_back();
+-      info.sType = VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO;
+-      info.codeSize = stages[i].second.size;
+-      info.pCode = stages[i].second.code;
+-    }
+-
+-    small_vector<VkPipelineShaderStageCreateInfo, MaxStages> stageInfos;
+-
++    DxvkShaderStageInfo stageInfos(this);
+     for (size_t i = 0; i < stages.size(); i++) {
+-      auto& info = stageInfos.emplace_back();
+-      info.sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;
+-      info.pNext = &moduleInfos[i];
+-      info.stage = stages[i].first;
+-      info.pName = "main";
+-      info.pSpecializationInfo = stages[i].second.spec;
++      const auto& stage = stages[i];
++      stageInfos.addStage(stage.first,
++        SpirvCodeBuffer(stage.second.size / sizeof(uint32_t), stage.second.code), stage.second.spec);
+     }
+ 
+     // Attachment format infos, useful to set up state
+@@ -450,8 +433,8 @@ namespace dxvk {
+       renderingInfo.stencilAttachmentFormat = state.depthFormat;
+ 
+     VkGraphicsPipelineCreateInfo pipelineInfo = { VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO, &renderingInfo };
+-    pipelineInfo.stageCount = stageInfos.size();
+-    pipelineInfo.pStages = stageInfos.data();
++    pipelineInfo.stageCount = stageInfos.getStageCount();
++    pipelineInfo.pStages = stageInfos.getStageInfos();
+     pipelineInfo.pVertexInputState = state.viState ? state.viState : &viState;
+     pipelineInfo.pInputAssemblyState = state.iaState ? state.iaState : &iaState;
+     pipelineInfo.pViewportState = &vpState;
+diff --git a/src/dxvk/dxvk_shader.cpp b/src/dxvk/dxvk_shader.cpp
+index 15d2479..7dbfa7e 100644
+--- a/src/dxvk/dxvk_shader.cpp
++++ b/src/dxvk/dxvk_shader.cpp
+@@ -1164,7 +1164,7 @@ namespace dxvk {
+     auto& stageInfo = m_stageInfos[m_stageCount];
+     stageInfo = { VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO };
+ 
+-    if (!stageInfo.module)
++    if (!shaderModule)
+       stageInfo.pNext = &moduleInfo;
+ 
+     stageInfo.stage = stage;

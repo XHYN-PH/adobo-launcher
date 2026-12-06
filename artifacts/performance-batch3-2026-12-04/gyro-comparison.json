@@ -1,0 +1,31 @@
+{
+  "scope": "Stationary/menu callback cost and sensor-to-Java delivery; excludes first10s startup window. Not end-to-end aim latency or cross-device acceptance.",
+  "results": [
+    {
+      "capture": "v155-gyro-fastest-logged",
+      "windows": 4,
+      "sensor_hz": 488.0475,
+      "callback_mean_us": 13.97,
+      "delivery_mean_us": 861.4225,
+      "max_delivery_us": 6582.29
+    },
+    {
+      "capture": "v155-gyro-120",
+      "windows": 7,
+      "sensor_hz": 122.01,
+      "callback_mean_us": 23.771428571428572,
+      "delivery_mean_us": 3163.88,
+      "max_delivery_us": 18881.39
+    },
+    {
+      "capture": "v155-gyro-60",
+      "windows": 5,
+      "sensor_hz": 61.01,
+      "callback_mean_us": 40.574,
+      "delivery_mean_us": 7396.22,
+      "max_delivery_us": 12603.95
+    }
+  ],
+  "retained_default": "SENSOR_DELAY_FASTEST unchanged",
+  "reason": "Lower rates reduce callback volume but increase delivery interval; no physical aiming acceptance for a universal rate change."
+}

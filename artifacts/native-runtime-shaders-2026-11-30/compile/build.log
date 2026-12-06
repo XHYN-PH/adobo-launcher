@@ -1,0 +1,62 @@
+runtime/renderers/native_vulkan/shader_compiler.cpp:99:10: error: misleading indentation; statement is not part of the previous 'for' [-Werror,-Wmisleading-indentation]
+   99 |         }return result;
+      |          ^
+runtime/renderers/native_vulkan/shader_compiler.cpp:95:9: note: previous statement is here
+   95 |         for(uint32_t id=1;id<nodes.size();++id)if(nodes[id].op==59 && args(nodes[id])[2]==storage) {
+      |         ^
+runtime/renderers/native_vulkan/shader_compiler.cpp:171:37: error: cannot combine with previous 'type-name' declaration specifier
+  171 |         vkd3d_shader_interface_info interface{};interface.type=VKD3D_SHADER_STRUCTURE_TYPE_INTERFACE_INFO;interface.next=&target;interface.bindings=bindings.data();interface.binding_count=bindings.size();
+      |                                     ^
+reference/dxvk-gplall/include/native/windows/windows_base.h:219:19: note: expanded from macro 'interface'
+  219 | #define interface struct
+      |                   ^
+runtime/renderers/native_vulkan/shader_compiler.cpp:171:9: error: declaration does not declare anything [-Werror,-Wmissing-declarations]
+  171 |         vkd3d_shader_interface_info interface{};interface.type=VKD3D_SHADER_STRUCTURE_TYPE_INTERFACE_INFO;interface.next=&target;interface.bindings=bindings.data();interface.binding_count=bindings.size();
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+runtime/renderers/native_vulkan/shader_compiler.cpp:171:49: error: declaration of anonymous struct must be a definition
+  171 |         vkd3d_shader_interface_info interface{};interface.type=VKD3D_SHADER_STRUCTURE_TYPE_INTERFACE_INFO;interface.next=&target;interface.bindings=bindings.data();interface.binding_count=bindings.size();
+      |                                                 ^
+reference/dxvk-gplall/include/native/windows/windows_base.h:219:19: note: expanded from macro 'interface'
+  219 | #define interface struct
+      |                   ^
+runtime/renderers/native_vulkan/shader_compiler.cpp:171:49: error: declaration does not declare anything [-Werror,-Wmissing-declarations]
+reference/dxvk-gplall/include/native/windows/windows_base.h:219:19: note: expanded from macro 'interface'
+  219 | #define interface struct
+      |                   ^
+runtime/renderers/native_vulkan/shader_compiler.cpp:171:107: error: declaration of anonymous struct must be a definition
+  171 |         vkd3d_shader_interface_info interface{};interface.type=VKD3D_SHADER_STRUCTURE_TYPE_INTERFACE_INFO;interface.next=&target;interface.bindings=bindings.data();interface.binding_count=bindings.size();
+      |                                                                                                           ^
+reference/dxvk-gplall/include/native/windows/windows_base.h:219:19: note: expanded from macro 'interface'
+  219 | #define interface struct
+      |                   ^
+runtime/renderers/native_vulkan/shader_compiler.cpp:171:107: error: declaration does not declare anything [-Werror,-Wmissing-declarations]
+reference/dxvk-gplall/include/native/windows/windows_base.h:219:19: note: expanded from macro 'interface'
+  219 | #define interface struct
+      |                   ^
+runtime/renderers/native_vulkan/shader_compiler.cpp:171:130: error: declaration of anonymous struct must be a definition
+  171 |         vkd3d_shader_interface_info interface{};interface.type=VKD3D_SHADER_STRUCTURE_TYPE_INTERFACE_INFO;interface.next=&target;interface.bindings=bindings.data();interface.binding_count=bindings.size();
+      |                                                                                                                                  ^
+reference/dxvk-gplall/include/native/windows/windows_base.h:219:19: note: expanded from macro 'interface'
+  219 | #define interface struct
+      |                   ^
+runtime/renderers/native_vulkan/shader_compiler.cpp:171:130: error: declaration does not declare anything [-Werror,-Wmissing-declarations]
+reference/dxvk-gplall/include/native/windows/windows_base.h:219:19: note: expanded from macro 'interface'
+  219 | #define interface struct
+      |                   ^
+runtime/renderers/native_vulkan/shader_compiler.cpp:171:165: error: declaration of anonymous struct must be a definition
+  171 |         vkd3d_shader_interface_info interface{};interface.type=VKD3D_SHADER_STRUCTURE_TYPE_INTERFACE_INFO;interface.next=&target;interface.bindings=bindings.data();interface.binding_count=bindings.size();
+      |                                                                                                                                                                     ^
+reference/dxvk-gplall/include/native/windows/windows_base.h:219:19: note: expanded from macro 'interface'
+  219 | #define interface struct
+      |                   ^
+runtime/renderers/native_vulkan/shader_compiler.cpp:171:165: error: declaration does not declare anything [-Werror,-Wmissing-declarations]
+reference/dxvk-gplall/include/native/windows/windows_base.h:219:19: note: expanded from macro 'interface'
+  219 | #define interface struct
+      |                   ^
+runtime/renderers/native_vulkan/shader_compiler.cpp:172:55: error: expected expression
+  172 |         target.next=stage?nullptr:&mapping;info.next=&interface;info.source=stage?vkd3d_shader_code{p,pn*4}:vkd3d_shader_code{v,vn*4};
+      |                                                       ^
+reference/dxvk-gplall/include/native/windows/windows_base.h:219:19: note: expanded from macro 'interface'
+  219 | #define interface struct
+      |                   ^
+12 errors generated.

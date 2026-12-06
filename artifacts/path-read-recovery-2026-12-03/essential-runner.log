@@ -1,0 +1,22 @@
+/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/performance-batch2-2026-12-03/demo/codexbatchtwo.dem: 1 file pushed, 0 skipped. 365.7 MB/s (3441708 bytes in 0.009s)
+Checking stock direct startup
+{'crashed': False, 'map_ready': True, 'same_pid': '16078', 'post_ready_seconds': 12}
+stock map: 30 CVars/12 DXVK options match
+{"ready": true, "pid": "16847", "driver": "stock", "effect": 0, "directory": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/path-read-recovery-2026-12-03/v152-stock-menu"}
+{'mode': 1, 'same_pid': True, 'swapchain_events': 2, 'pipeline_events': 1, 'stable_after_settle': True}
+{'mode': 2, 'same_pid': True, 'swapchain_events': 2, 'pipeline_events': 2, 'stable_after_settle': True}
+{'mode': 3, 'same_pid': True, 'swapchain_events': 2, 'pipeline_events': 3, 'stable_after_settle': True}
+{'mode': 0, 'same_pid': True, 'swapchain_events': 3, 'pipeline_events': 4, 'stable_after_settle': True}
+v152-stock-menu live modes passed; run resume_check.py separately.
+{"passed": true, "same_pid": "16847", "home_dwell_s": 6, "home_focus": ["topResumedActivity=ActivityRecord{15754351 u0 com.bbk.launcher2/.Launcher t13 d0}"], "resume_focus": ["topResumedActivity=ActivityRecord{112052952 u0 com.xhyn.adobo.launcher/.L4D2Activity t14555 d0}"], "moving_screenshots": true, "no_fatal_native_marker": true}
+Checking turnip direct startup
+{'crashed': False, 'map_ready': True, 'same_pid': '18129', 'post_ready_seconds': 12}
+turnip map: 30 CVars/12 DXVK options match
+{"ready": true, "pid": "18636", "driver": "turnip", "effect": 0, "directory": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/path-read-recovery-2026-12-03/v152-turnip-menu"}
+{'mode': 1, 'same_pid': True, 'swapchain_events': 2, 'pipeline_events': 1, 'stable_after_settle': True}
+{'mode': 2, 'same_pid': True, 'swapchain_events': 2, 'pipeline_events': 2, 'stable_after_settle': True}
+{'mode': 3, 'same_pid': True, 'swapchain_events': 2, 'pipeline_events': 3, 'stable_after_settle': True}
+{'mode': 0, 'same_pid': True, 'swapchain_events': 3, 'pipeline_events': 4, 'stable_after_settle': True}
+v152-turnip-menu live modes passed; run resume_check.py separately.
+{"passed": true, "same_pid": "18636", "home_dwell_s": 6, "home_focus": ["topResumedActivity=ActivityRecord{15754351 u0 com.bbk.launcher2/.Launcher t13 d0}"], "resume_focus": ["topResumedActivity=ActivityRecord{151646684 u0 com.xhyn.adobo.launcher/.L4D2Activity t14557 d0}"], "moving_screenshots": true, "no_fatal_native_marker": true}
+Both driver essential checks passed; restoration still required.

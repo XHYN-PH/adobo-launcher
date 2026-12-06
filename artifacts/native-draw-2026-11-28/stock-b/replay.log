@@ -1,0 +1,4 @@
+mode=replay renderer=native-vulkan driver=system warmup=120 attempts_per_class=24
+NATIVE_DEVICE driver=system GPU=Adreno (TM) 750 api=1.3 profile=portable-any-denorm BC=CPU-decode validation=off
+NATIVE_TEARDOWN created=53 destroyed=53 live=0 allocations=16 draws=1 completed=1
+NATIVE_COMPARE rendered=1 passed=0 max_error=26 tolerance=2 different_bytes=29892 coverage=12148 DXVK_calls=0

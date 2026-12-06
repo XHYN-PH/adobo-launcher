@@ -1,0 +1,43 @@
+{
+  "capture": "stock-background-first/screen.mp4",
+  "picture_crop": "1920:1080:240:0",
+  "crop_command": [
+    "ffmpeg",
+    "-v",
+    "error",
+    "-i",
+    "artifacts/native-menu-media-2026-11-29/stock-background-first/screen.mp4",
+    "-vf",
+    "crop=1920:1080:240:0",
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-crf",
+    "0",
+    "-fps_mode",
+    "passthrough",
+    "-an",
+    "artifacts/native-menu-media-2026-11-29/stock-background-first/picture-only.mp4"
+  ],
+  "matcher_command": [
+    "python3",
+    "tools/tests/bink_capture_test.py",
+    "--capture",
+    "artifacts/native-menu-media-2026-11-29/stock-background-first/picture-only.mp4",
+    "--reference",
+    "artifacts/video-smoothing-2026-11-26/l4d2_background02.bik",
+    "--output",
+    "artifacts/native-menu-media-2026-11-29/stock-background-first/visible-cadence.json"
+  ],
+  "reference_sha256": "8c6b609eb35bb4be73888312ea8c99a5370d985202b44aaae031798c3da2b086",
+  "interior_recorded_source_hold_ms": {
+    "count": 142,
+    "p50": 41.372000000000185,
+    "p95": 50.90869999999992,
+    "max": 53.122000000000114
+  },
+  "source_index_jumps_gt_one": 0,
+  "rejected_attempt": "FFV1 picture-only.mkv had no stream duration; existing matcher raised KeyError duration. Repeated crop as lossless H.264 MP4. Matcher/threshold unchanged.",
+  "scope": "Recorded pixels only, no panel scanout/game FPS/performance gain."
+}

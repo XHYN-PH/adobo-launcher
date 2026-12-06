@@ -1,0 +1,83 @@
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+> Task :app:checkReleaseAarMetadata UP-TO-DATE
+> Task :app:generateReleaseResValues UP-TO-DATE
+> Task :app:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :app:generateReleaseResources UP-TO-DATE
+> Task :app:mergeReleaseResources UP-TO-DATE
+> Task :app:packageReleaseResources UP-TO-DATE
+> Task :app:parseReleaseLocalResources UP-TO-DATE
+> Task :app:createReleaseCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksRelease UP-TO-DATE
+> Task :app:processReleaseMainManifest UP-TO-DATE
+> Task :app:processReleaseManifest UP-TO-DATE
+> Task :app:processReleaseManifestForPackage UP-TO-DATE
+> Task :app:javaPreCompileRelease UP-TO-DATE
+> Task :app:mergeReleaseShaders UP-TO-DATE
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets
+> Task :app:checkReleaseDuplicateClasses UP-TO-DATE
+> Task :app:desugarReleaseFileDependencies UP-TO-DATE
+> Task :app:mergeExtDexRelease UP-TO-DATE
+> Task :app:mergeLibDexRelease UP-TO-DATE
+> Task :app:configureCMakeRelWithDebInfo[arm64-v8a]
+> Task :app:processReleaseResources
+> Task :app:buildCMakeRelWithDebInfo[arm64-v8a]
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:validateSigningRelease UP-TO-DATE
+> Task :app:writeReleaseAppMetadata UP-TO-DATE
+> Task :app:writeReleaseSigningConfigVersions UP-TO-DATE
+> Task :app:mergeReleaseNativeLibs
+> Task :app:stripReleaseDebugSymbols
+> Task :app:compileReleaseKotlin
+
+> Task :app:compileReleaseJavaWithJavac FAILED
+/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/src/main/java/org/libsdl/app/SDLActivity.java:1536: error: cannot find symbol
+                    SDLInputConnection.nativeCommitText(String.valueOf((char) event.getUnicodeChar()), 1);
+                    ^
+  symbol:   variable SDLInputConnection
+  location: class SDLActivity
+/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/src/main/java/org/libsdl/app/SDLDummyEdit.java:57: error: cannot find symbol
+        ic = new SDLInputConnection(this, true);
+                 ^
+  symbol:   class SDLInputConnection
+  location: class SDLDummyEdit
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+2 errors
+
+[Incubating] Problems report is available at: file:///home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileReleaseJavaWithJavac'.
+> Compilation failed; see the compiler output below.
+  Note: Recompile with -Xlint:deprecation for details./home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/src/main/java/org/libsdl/app/SDLActivity.java:1536: error: cannot find symbol
+                      SDLInputConnection.nativeCommitText(String.valueOf((char) event.getUnicodeChar()), 1);
+                      ^
+    symbol:   variable SDLInputConnection
+    location: class SDLActivity
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/src/main/java/org/libsdl/app/SDLDummyEdit.java:57: error: cannot find symbol
+          ic = new SDLInputConnection(this, true);
+                   ^
+    symbol:   class SDLInputConnection
+    location: class SDLDummyEditNote: Some input files use or override a deprecated API.
+  2 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.12/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 15s
+31 actionable tasks: 11 executed, 20 up-to-date

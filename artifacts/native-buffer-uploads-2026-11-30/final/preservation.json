@@ -1,0 +1,30 @@
+{
+  "baseline_files": 119,
+  "unchanged_baseline_files": 106,
+  "intentional_changes": {
+    "PROJECT_HANDOFF.md": "continuation and built-versus-installed evidence",
+    "android/app/build.gradle": "v133 identity",
+    "android/app/jni/CMakeLists.txt": "native geometry source in existing opt-in module",
+    "docs/BUILD_GUIDE.md": "upload validation and opt-in instructions",
+    "docs/NATIVE_VULKAN_ROADMAP.md": "host uploads complete, device/live menu work pending",
+    "docs/NATIVE_VULKAN_STATUS.md": "current source/build and deferred acceptance",
+    "docs/STABILITY_STATUS.md": "bounded new checks and uninstalled APK",
+    "runtime/renderer_backend.cpp": "private startup upload option",
+    "runtime/renderer_backend.h": "private option accessor",
+    "runtime/renderers/native_vulkan/fixture.cpp": "actual resident indexed draw integration",
+    "tools/tests/native_fixture_gpu_test.cpp": "explicit host resident option",
+    "tools/tests/native_object_gpu_test.py": "module linkage and retired draw checks",
+    "tools/tests/renderer_factory_test.py": "eight new upload-option/default/failure checks"
+  },
+  "new_files": [
+    "runtime/renderers/native_vulkan/buffer_upload.h",
+    "runtime/renderers/native_vulkan/buffer_upload.cpp",
+    "tools/tests/native_buffer_upload_test.cpp",
+    "tools/tests/native_buffer_upload_test.py",
+    "tools/tests/native_buffer_gpu_test.cpp",
+    "tools/tests/native_buffer_gpu_test.py",
+    "docs/NATIVE_BUFFER_UPLOADS.md"
+  ],
+  "unexpected_changes": [],
+  "scope": "Selected 119-file baseline, not a clean whole checkout. Shared tracked/untracked work retained."
+}

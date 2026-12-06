@@ -1,0 +1,132 @@
+{
+  "passed": true,
+  "apk_sha256": "6ae55ce0620c6ba8f3342a3c6b001f353b6bf62b6db6a18862ca84683a28742d",
+  "installed_sha256": "6ae55ce0620c6ba8f3342a3c6b001f353b6bf62b6db6a18862ca84683a28742d",
+  "symbols_build_id": "3dff2458e2c1292645dfa25d79b71810bba595e1",
+  "baseline_files_checked": 66,
+  "intentionally_changed_baseline_paths": [
+    "PROJECT_HANDOFF.md",
+    "android/app/build.gradle",
+    "android/app/jni/CMakeLists.txt",
+    "docs/BUILD_GUIDE.md",
+    "docs/NATIVE_VULKAN_ROADMAP.md",
+    "docs/NATIVE_VULKAN_STATUS.md",
+    "docs/STABILITY_STATUS.md",
+    "runtime/renderer_backend.cpp",
+    "tools/tests/native_texture_upload_test.py"
+  ],
+  "unchanged_baseline_count": 57,
+  "compositor_test_source_hashes_match_final": true,
+  "factory_cases": 56,
+  "native_route_cases": 10,
+  "phone_runs": {
+    "stock-background-first": {
+      "passed": true,
+      "driver": "system",
+      "decoded": 288,
+      "gpu_submitted": 288,
+      "skipped": 0,
+      "presented": 752,
+      "present_retired": 752,
+      "gpu_allocations": 6,
+      "gpu_live_handles": 0,
+      "wsi_live_handles": 0,
+      "audio_samples": 0,
+      "audio_nonzero": 0
+    },
+    "turnip-background-clean": {
+      "passed": true,
+      "driver": "turnip",
+      "decoded": 288,
+      "gpu_submitted": 288,
+      "skipped": 0,
+      "presented": 756,
+      "present_retired": 756,
+      "gpu_allocations": 6,
+      "gpu_live_handles": 0,
+      "wsi_live_handles": 0,
+      "audio_samples": 0,
+      "audio_nonzero": 0
+    },
+    "turnip-background-resume": {
+      "passed": true,
+      "driver": "turnip",
+      "decoded": 360,
+      "gpu_submitted": 356,
+      "skipped": 4,
+      "presented": 1047,
+      "present_retired": 1047,
+      "gpu_allocations": 6,
+      "gpu_live_handles": 0,
+      "wsi_live_handles": 0,
+      "audio_samples": 0,
+      "audio_nonzero": 0
+    },
+    "stock-intro": {
+      "passed": true,
+      "driver": "system",
+      "decoded": 288,
+      "gpu_submitted": 288,
+      "skipped": 0,
+      "presented": 754,
+      "present_retired": 754,
+      "gpu_allocations": 6,
+      "gpu_live_handles": 0,
+      "wsi_live_handles": 0,
+      "audio_samples": 610560,
+      "audio_nonzero": 1193897
+    },
+    "turnip-intro-resume": {
+      "passed": true,
+      "driver": "turnip",
+      "decoded": 360,
+      "gpu_submitted": 359,
+      "skipped": 1,
+      "presented": 1059,
+      "present_retired": 1059,
+      "gpu_allocations": 6,
+      "gpu_live_handles": 0,
+      "wsi_live_handles": 0,
+      "audio_samples": 756480,
+      "audio_nonzero": 1485514
+    }
+  },
+  "device_fields_identical_except_version": {
+    "pid": true,
+    "shared_prefs/l4d2_launcher_prefs.xml": true,
+    "shared_prefs/l4d2_lan_prefs.xml": true,
+    "files/gamedir.txt": true,
+    "private_files": true,
+    "/sdcard/Left4Dead2/cmdline.txt": true,
+    "/sdcard/Left4Dead2/left4dead2/addonlist.txt": true,
+    "addons": true,
+    "system_marker": true
+  },
+  "addons_final": {
+    "disabled": 73,
+    "enabled": 0
+  },
+  "normal_game_same_process_resume": {
+    "before_home": "1832",
+    "after_home": "1832",
+    "same_process": true
+  },
+  "app_stopped_final": true,
+  "private_configs_removed": true,
+  "system_marker_restored": true,
+  "packaged_native_libraries_changed": [
+    "lib/arm64-v8a/libmain.so"
+  ],
+  "all_ten_ELF_LOAD_alignments_ge_16384": true,
+  "cpu_profile_manifest_sha256": "a0496c26334549397ca3fbb8e058d92d698d87a5e7c5159ee94c842bd74a64e6",
+  "snapshot_files": 77,
+  "new_report_links_checked": 34,
+  "limitations": [
+    "Bounded single-file native playback, no interactive native menu/game provider.",
+    "Home/resume + recording skips four background / one intro source frames.",
+    "PCM queued, no listening/loopback/lip-sync/full-intro acceptance.",
+    "One Adreno 750 only; other Adreno/Mali untested.",
+    "No GPU validation layer or physically induced permanent loss.",
+    "No native gameplay performance/full stability acceptance."
+  ]
+}

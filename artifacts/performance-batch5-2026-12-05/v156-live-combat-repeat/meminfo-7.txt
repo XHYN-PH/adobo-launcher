@@ -1,0 +1,67 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 320775115 Realtime: 435876626
+
+** MEMINFO in pid 12034 [com.xhyn.adobo.launcher:game] **
+                   Pss  Private  Private  SwapPss      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap   278719   278676       12       52   280420   309736   284541    21640
+  Dalvik Heap     7883     2924     4792       19     9400    27186     2610    24576
+ Dalvik Other    11693     1740       28        1    21792                           
+        Stack     1748     1748        0        0     1756                           
+       Ashmem       32        0        0        0      672                           
+      Gfx dev   665872   665872        0        0   665876                           
+    Other dev      275       52       56        0     1264                           
+     .so mmap    91019     3728    83008        6   149096                           
+    .jar mmap     2556        0      220        0    62196                           
+    .apk mmap     7114        0     6776        0     9308                           
+    .ttf mmap      112        0      112        0      112                           
+    .dex mmap       50        0        0        0     1228                           
+    .oat mmap       97        0        0        0     2076                           
+    .art mmap    11843     9436     1696       47    25084                           
+   Other mmap       39        4        4        0     1552                           
+   EGL mtrack    93044    93044        0        0    93044                           
+    GL mtrack   672708   672708        0        0   672708                           
+      Unknown   518127   517976      116        5   518796                           
+        TOTAL  2363061  2247908    96820      130  2516380   336922   287151    46216
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    14056                          34484
+         Native Heap:   278676                         280420
+                Code:    93932                         243928
+               Stack:     1748                           1756
+            Graphics:  1431624                        1431628
+       Private Other:   524692
+              System:    18333
+             Unknown:                                  524164
+ 
+           TOTAL PSS:  2363061            TOTAL RSS:  2516380       TOTAL SWAP PSS:      130
+ 
+ Objects
+               Views:       30         ViewRootImpl:        1
+         AppContexts:        5           Activities:        1
+              Assets:       16        AssetManagers:        0
+       Local Binders:       22        Proxy Binders:       92
+       Parcel memory:       13         Parcel count:       51
+    Death Recipients:        0             WebViews:        0
+ 
+ Native Allocations
+                         Count                       Total(kB)
+                        ------                         ------
+    Other (malloced):      510                             47
+ Other (nonmalloced):      124                             90
+   Bitmap (malloced):        6                           5120
+ 
+ Mapped Bitmaps
+                         Count                       Size(KB)
+                        ------                         ------
+              Mapped:        0                              0
+              Unique:        0                              0
+ 
+ SQL
+         MEMORY_USED:        0
+  PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0
+ 
+ 

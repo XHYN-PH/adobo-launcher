@@ -1,0 +1,337 @@
+Steam supporting smaller max routable packet than engine expecting (0 vs 1200)
+ADOBO_CVAR_AUDIT_BEGIN menu 921032031 
+"mat_monitorgamma" = "1.640000" ( def. "2.2" ) min. 1.600000 max. 2.600000
+ archive
+ - monitor gamma (typically 2.2 for CRT and 1.7 for LCD)
+"mat_monitorgamma_tv_enabled" = "1" ( def. "0" )
+ archive
+"mat_picmip" = "1" ( def. "0" ) min. -10.000000 max. 4.000000
+"r_rootlod" = "1" ( def. "0" )
+ - Root LOD
+"r_lod" = "1" ( def. "-1" )
+"mat_reducefillrate" = "0"
+"mat_specular" = "1"
+ - Enable/Disable specularity for perf testing.  Will cause a material reload upon change.
+"mat_bumpmap" = "1"
+"mat_phong" = "1"
+"r_decals" = "2048"
+"r_shadows" = "1"
+"r_shadowrendertotexture" = "1" ( def. "0" )
+"r_flashlightdepthtexture" = "1"
+"r_flashlightrender" = "1"
+"mat_supportflashlight" = "1" ( def. "-1" )
+ cheat
+ - 0 - do not support flashlight (don't load flashlight shader combos), 1 - flashlight is supported
+"mat_queue_mode" = "2" ( def. "-1" )
+ archive
+ - The queue/thread mode the material system should use: -1=default, 0=synchronous single thread, 2=queued multithreaded
+"mem_level" = "0" ( def. "2" )
+ - Memory Level - Default: High
+"mat_colorcorrection" = "1"
+"mat_hdr_level" = "2"
+ - Set to 0 for no HDR, 1 for LDR+bloom on HDR maps, and 2 for full HDR on HDR maps.
+"mat_motion_blur_enabled" = "0" ( def. "1" )
+"mat_forceaniso" = "0" ( def. "1" )
+"mat_antialias" = "0"
+"mat_vsync" = "0" ( def. "1" ) min. 0.000000 max. 1.000000
+ - Force sync to vertical retrace
+"mat_triplebuffered" = "0"
+ - This means we want triple buffering if we are fullscreen and vsync'd
+"r_dynamic" = "1"
+"mat_grain_scale_override" = "1" ( def. "1.0" )
+ archive
+ADOBO_CVAR_AUDIT_END menu 921032031 
+Parent cvar in server.dll not allowed (spit_scaling_min_scale)
+Game supporting (2) split screen players
+maxplayers set to 18
+UpdateSystemLevel: ConVar mat_queue_mode controlled by gpu_level/cpu_level must not be marked as FCVAR_ARCHIVE or FCVAR_CHEAT!
+Error: Material "debug/debugluxels" uses unknown shader "DebugLuxels"
+Couldn't find custom font file 'resource/marlett.ttf'
+Error: Material "___fillrate_0" uses unknown shader "FillRate"
+Error: Material "___debugnormalmap_1" uses unknown shader "DebugNormalMap"
+Error: Material "___debugdrawenvmapmask_2" uses unknown shader "DebugDrawEnvmapMask"
+Error: Material "___debugdepth_3" uses unknown shader "DebugDepth"
+Error: Material "___debugdepth_4" uses unknown shader "DebugDepth"
+Couldn't find custom font file 'resource/linux_fonts/DejaVuSans.ttf'
+Couldn't find custom font file 'resource/linux_fonts/DejaVuSans-Bold.ttf'
+Couldn't find custom font file 'resource/linux_fonts/DejaVuSans-BoldOblique.ttf'
+Couldn't find custom font file 'resource/linux_fonts/DejaVuSans-Oblique.ttf'
+Couldn't find custom font file 'resource/linux_fonts/LiberationSans-Regular.ttf'
+Couldn't find custom font file 'resource/linux_fonts/LiberationSans-Bold.ttf'
+Couldn't find custom font file 'resource/linux_fonts/LiberationMono-Regular.ttf'
+Steam config directory: C:\Left4Dead2\left4dead2.exe\platform\config
+UpdateSystemLevel: ConVar mat_queue_mode controlled by gpu_level/cpu_level must not be marked as FCVAR_ARCHIVE or FCVAR_CHEAT!
+Error: Material "___fillrate_0" uses unknown shader "FillRate"
+Error: Material "___debugnormalmap_1" uses unknown shader "DebugNormalMap"
+Error: Material "___debugdrawenvmapmask_2" uses unknown shader "DebugDrawEnvmapMask"
+Error: Material "___debugdepth_3" uses unknown shader "DebugDepth"
+Error: Material "___debugdepth_4" uses unknown shader "DebugDepth"
+Error: Material "debug/debugluxels" uses unknown shader "DebugLuxels"
+Duplicate sequence 3 in sheet file
+Can't use cheat cvar nav_show_area_info in multiplayer, unless the server has sv_cheats set to 1.
+Can't use cheat cvar rr_thenany_score_slop in multiplayer, unless the server has sv_cheats set to 1.
+UpdateSystemLevel: ConVar mat_queue_mode controlled by gpu_level/cpu_level must not be marked as FCVAR_ARCHIVE or FCVAR_CHEAT!
+CAsyncWavDataCache:  0 .wavs total 0 bytes, 0.00 % of capacity
+CAsyncWavDataCache:  0 .wavs total 0 bytes, 0.00 % of capacity
+Using joystick 'L4D Xbox360 Joystick Configuration' configuration
+Advanced joystick settings initialized for joystick 1
+------------
+joy1 x axis:  strafe (absolute)
+joy1 y axis:  forward (absolute)
+joy1 z axis:  unmapped
+joy1 r axis:  pitch (absolute)
+joy1 u axis:  yaw (absolute)
+joy1 v axis:  unmapped
+Advanced joystick settings initialized for joystick 2
+------------
+joy2 x axis:  strafe (absolute)
+joy2 y axis:  forward (absolute)
+joy2 z axis:  unmapped
+joy2 r axis:  pitch (absolute)
+joy2 u axis:  yaw (absolute)
+joy2 v axis:  unmapped
+Using joystick 'L4D Xbox360 Joystick Configuration' configuration
+Advanced joystick settings initialized for joystick 1
+------------
+joy1 x axis:  strafe (absolute)
+joy1 y axis:  forward (absolute)
+joy1 z axis:  unmapped
+joy1 r axis:  pitch (absolute)
+joy1 u axis:  yaw (absolute)
+joy1 v axis:  unmapped
+Advanced joystick settings initialized for joystick 2
+------------
+joy2 x axis:  strafe (absolute)
+joy2 y axis:  forward (absolute)
+joy2 z axis:  unmapped
+joy2 r axis:  pitch (absolute)
+joy2 u axis:  yaw (absolute)
+joy2 v axis:  unmapped
+=================================== 
+=== L4D2 ANDROID AUTOEXEC START === 
+=================================== 
+Using joystick 'L4D Xbox360 Joystick Configuration' configuration
+Advanced joystick settings initialized for joystick 1
+------------
+joy1 x axis:  strafe (absolute)
+joy1 y axis:  forward (absolute)
+joy1 z axis:  unmapped
+joy1 r axis:  pitch (absolute)
+joy1 u axis:  yaw (absolute)
+joy1 v axis:  unmapped
+Advanced joystick settings initialized for joystick 2
+------------
+joy2 x axis:  strafe (absolute)
+joy2 y axis:  forward (absolute)
+joy2 z axis:  unmapped
+joy2 r axis:  pitch (absolute)
+joy2 u axis:  yaw (absolute)
+joy2 v axis:  unmapped
+Unknown command "cl_particle_fallback_base"
+Unknown command "r_waterforceexpensive"
+Unknown command "r_waterforcereflectentities"
+UpdateSystemLevel: ConVar mat_queue_mode controlled by gpu_level/cpu_level must not be marked as FCVAR_ARCHIVE or FCVAR_CHEAT!
+Using joystick 'L4D Xbox360 Joystick Configuration' configuration
+Advanced joystick settings initialized for joystick 1
+------------
+joy1 x axis:  strafe (absolute)
+joy1 y axis:  forward (absolute)
+joy1 z axis:  unmapped
+joy1 r axis:  pitch (absolute)
+joy1 u axis:  yaw (absolute)
+joy1 v axis:  unmapped
+Advanced joystick settings initialized for joystick 2
+------------
+joy2 x axis:  strafe (absolute)
+joy2 y axis:  forward (absolute)
+joy2 z axis:  unmapped
+joy2 r axis:  pitch (absolute)
+joy2 u axis:  yaw (absolute)
+joy2 v axis:  unmapped
+Opened Steam Socket NS_SERVER ( virtual port 27015 ) : listen socket handle( 1001 )
+Opened Steam Socket NS_CLIENT ( virtual port 27005 ) : listen socket handle( 1002 )
+Network: IP 192.168.1.101, mode MP, dedicated No, ports 27015 SV / 27005 CL
+Not playing a local game.
+Error: Material "___fillrate_0" uses unknown shader "FillRate"
+Error: Material "___debugnormalmap_1" uses unknown shader "DebugNormalMap"
+Error: Material "___debugdrawenvmapmask_2" uses unknown shader "DebugDrawEnvmapMask"
+Error: Material "___debugdepth_3" uses unknown shader "DebugDepth"
+Error: Material "___debugdepth_4" uses unknown shader "DebugDepth"
+Error: Material "debug/debugluxels" uses unknown shader "DebugLuxels"
+BinkOpen( c:\left4dead2\left4dead2\media\l4d2_background02.bik )
+Executing addoninstaller to register with vpk files
+BENCH_4f7bc67b1970 
+---- Host_NewGame ----
+CAsyncWavDataCache:  1 .wavs total 0 bytes, 0.00 % of capacity
+Host_NewGame on map c1m1_hotel
+Executing listen server config file
+VSCRIPT: Running mapspawn.nut
+SCRIPT PERF WARNING --- "main" ran long at 6.739114ms
+CSpeechScriptBridge initializing...
+SCRIPT PERF WARNING --- "main" ran long at 5.365209ms
+	HSCRIPT loaded successfully
+SCRIPT PERF WARNING --- "ScriptMode_Init" ran long at 15.958906ms
+Initializing Director's script
+Couldn't find any entities named fire13_timer, which point_template fire13_template is specifying.
+Couldn't find any entities named fire13_clip, which point_template fire13_template is specifying.
+Couldn't find any entities named fire13_smoke, which point_template fire13_template is specifying.
+Couldn't find any entities named fire13_fog_volume, which point_template fire13_template is specifying.
+Couldn't find any entities named fire14_timer, which point_template fire14_template is specifying.
+Couldn't find any entities named fire14_clip, which point_template fire14_template is specifying.
+Couldn't find any entities named fire14_smoke, which point_template fire14_template is specifying.
+Couldn't find any entities named fire14_fog_volume, which point_template fire14_template is specifying.
+Couldn't find any entities named fire15_timer, which point_template fire15_template is specifying.
+Couldn't find any entities named fire15_clip, which point_template fire15_template is specifying.
+Couldn't find any entities named fire15_smoke, which point_template fire15_template is specifying.
+Couldn't find any entities named fire15_fog_volume, which point_template fire15_template is specifying.
+Couldn't find any entities named fire16_timer, which point_template fire16_template is specifying.
+Couldn't find any entities named fire16_clip, which point_template fire16_template is specifying.
+Couldn't find any entities named fire16_smoke, which point_template fire16_template is specifying.
+Couldn't find any entities named fire16_fog_volume, which point_template fire16_template is specifying.
+Couldn't find any entities named sound, which point_template fire_ballroom_07-template is specifying.
+Couldn't find any entities named fire03-sound, which point_template fire03-template is specifying.
+Couldn't find any entities named fire04-sound, which point_template fire04-template is specifying.
+Couldn't find any entities named fire10-sound, which point_template fire10-template is specifying.
+Couldn't find any entities named fire27-sound, which point_template fire27-template is specifying.
+Couldn't find any entities named fire28-sound, which point_template fire28-template is specifying.
+Couldn't find any entities named fire_ballroom_02-sound, which point_template fire_ballroom_02-template is specifying.
+Couldn't find any entities named fire_ballroom_01-sound, which point_template fire_ballroom_01-template is specifying.
+Couldn't find any entities named fire_ballroom_03-sound, which point_template fire_ballroom_03-template is specifying.
+Couldn't find any entities named fire_ballroom_04-sound, which point_template fire_ballroom_04-template is specifying.
+Couldn't find any entities named fire_ballroom_05-sound, which point_template fire_ballroom_05-template is specifying.
+Couldn't find any entities named fire_ballroom_06-sound, which point_template fire_ballroom_06-template is specifying.
+Couldn't find any entities named fire_ballroom_07-particles, which point_template fire_ballroom_07-template is specifying.
+Couldn't find any entities named fire_ballroom_07-point1, which point_template fire_ballroom_07-template is specifying.
+Couldn't find any entities named fire_ballroom_07-point3, which point_template fire_ballroom_07-template is specifying.
+Couldn't find any entities named fire_ballroom_07-point5, which point_template fire_ballroom_07-template is specifying.
+Couldn't find any entities named fire_ballroom_07-point6, which point_template fire_ballroom_07-template is specifying.
+Couldn't find any entities named fire_ballroom_07-hurt, which point_template fire_ballroom_07-template is specifying.
+Couldn't find any entities named fire_ballroom_07-sound, which point_template fire_ballroom_07-template is specifying.
+Couldn't find any entities named fire_ballroom_08-sound, which point_template fire_ballroom_08-template is specifying.
+Couldn't find any entities named fire_ballroom_09-sound, which point_template fire_ballroom_09-template is specifying.
+Couldn't find any entities named fire_ballroom_10-sound, which point_template fire_ballroom_10-template is specifying.
+Couldn't find any entities named fire_ballroom_11-sound, which point_template fire_ballroom_11-template is specifying.
+Couldn't find any entities named inferno02-sound, which point_template inferno02-template is specifying.
+prop_door_rotating has Door model (models/props_downtown/metal_door_112_dm03_01.mdl) with no door_options! Verify that SKIN is valid, and has a corresponding options block in the model QC file
+prop_door_rotating has Door model (models/props_downtown/metal_door_112_dm03_01.mdl) with no door_options! Verify that SKIN is valid, and has a corresponding options block in the model QC file
+Commentary: Loading commentary data from maps/c1m1_hotel_commentary.txt. 
+SCRIPT PERF WARNING --- "ScriptMode_Init" ran long at 13.059114ms
+Initializing Director's script
+SCRIPT PERF WARNING --- "main" ran long at 1.580520ms
+Heartbeat is disabled (usually developer or cheats is on).
+Invalid counterterrorist spawnpoint at (1735.1,1184.0,1184.0)
+Invalid counterterrorist spawnpoint at (1698.3,1184.0,1184.0)
+Invalid counterterrorist spawnpoint at (1750.6,1184.0,1184.0)
+Invalid counterterrorist spawnpoint at (1762.1,1184.0,1184.0)
+Invalid counterterrorist spawnpoint at (1699.3,1184.0,1184.0)
+Invalid counterterrorist spawnpoint at (1742.4,1184.0,1184.0)
+Invalid counterterrorist spawnpoint at (1693.5,1184.0,1184.0)
+Invalid counterterrorist spawnpoint at (2608.0,1184.0,1184.0)
+Invalid counterterrorist spawnpoint at (2539.3,1184.0,1184.0)
+Invalid counterterrorist spawnpoint at (2560.1,1184.0,1184.0)
+Invalid counterterrorist spawnpoint at (2514.1,1184.0,1184.0)
+Invalid counterterrorist spawnpoint at (2440.0,1184.0,1184.0)
+Invalid counterterrorist spawnpoint at (1859.7,1184.0,1184.0)
+Invalid counterterrorist spawnpoint at (1797.5,1184.0,1184.0)
+Invalid counterterrorist spawnpoint at (1772.1,1184.0,1184.0)
+Invalid counterterrorist spawnpoint at (2144.0,2656.0,2656.0)
+Invalid counterterrorist spawnpoint at (2072.0,2656.0,2656.0)
+Invalid counterterrorist spawnpoint at (908.8,2817.0,2817.0)
+Invalid counterterrorist spawnpoint at (2303.4,2816.0,2816.0)
+VSCRIPT: Running anv_mapfixes.nut
+SCRIPT PERF WARNING --- "main" ran long at 1.982187ms
+Sending UDP connect to public IP 127.0.0.1:27015
+Server using '<none>' lobbies, requiring pw no, lobby id 0
+RememberIPAddressForLobby: lobby 0 from address loopback
+CSteam3Client::InitiateConnection: loopback
+String Table dictionary for downloadables should be rebuilt, only found 75 of 89 strings in dictionary
+String Table dictionary for soundprecache should be rebuilt, only found 9712 of 19091 strings in dictionary
+String Table dictionary for Scenes should be rebuilt, only found 6728 of 15775 strings in dictionary
+
+Left 4 Dead 2
+Map: c1m1_hotel
+Players: 1 (0 bots) / 4 humans
+Build: 9477
+Server Number: 1
+
+CAsyncWavDataCache:  1 .wavs total 0 bytes, 0.00 % of capacity
+No pure server whitelist. sv_pure = 0
+Error: Material "___fillrate_0" uses unknown shader "FillRate"
+Error: Material "___debugnormalmap_1" uses unknown shader "DebugNormalMap"
+Error: Material "___debugdrawenvmapmask_2" uses unknown shader "DebugDrawEnvmapMask"
+Error: Material "___debugdepth_3" uses unknown shader "DebugDepth"
+Error: Material "___debugdepth_4" uses unknown shader "DebugDepth"
+Error: Material "debug/debugluxels" uses unknown shader "DebugLuxels"
+Redownloading all lightmaps
+#Cstrike_TitlesTXT_Game_connected
+Receiving uncompressed update from server
+Error: Material "___fillrate_0" uses unknown shader "FillRate"
+Error: Material "___debugnormalmap_1" uses unknown shader "DebugNormalMap"
+Error: Material "___debugdrawenvmapmask_2" uses unknown shader "DebugDrawEnvmapMask"
+Error: Material "___debugdepth_3" uses unknown shader "DebugDepth"
+Error: Material "___debugdepth_4" uses unknown shader "DebugDepth"
+Error: Material "debug/debugluxels" uses unknown shader "DebugLuxels"
+Redownloading all lightmaps
+ADOBO_CVAR_AUDIT_BEGIN map 42965048681 
+"mat_monitorgamma" = "1.64" ( def. "2.2" ) min. 1.600000 max. 2.600000
+ archive
+ - monitor gamma (typically 2.2 for CRT and 1.7 for LCD)
+"mat_monitorgamma_tv_enabled" = "1" ( def. "0" )
+ archive
+"cl_viewmodelfovsurvivor" = "68" ( def. "51" )
+ client archive
+"mat_picmip" = "1" ( def. "0" ) min. -10.000000 max. 4.000000
+"r_rootlod" = "1" ( def. "0" )
+ - Root LOD
+"r_lod" = "1" ( def. "-1" )
+"mat_reducefillrate" = "0"
+"mat_specular" = "1"
+ - Enable/Disable specularity for perf testing.  Will cause a material reload upon change.
+"mat_bumpmap" = "1"
+"mat_phong" = "1"
+"cl_particle_fallback_base" = "1" ( def. "0" )
+ client
+ - Base for falling back to cheaper effects under load.
+"r_decals" = "2048"
+"r_waterforceexpensive" = "1" ( def. "0" )
+ client
+"r_waterforcereflectentities" = "0"
+ client
+"r_shadows" = "1"
+"r_shadowrendertotexture" = "1" ( def. "0" )
+"r_flashlightdepthtexture" = "1"
+"r_flashlightrender" = "1"
+"mat_supportflashlight" = "1" ( def. "-1" )
+ cheat
+ - 0 - do not support flashlight (don't load flashlight shader combos), 1 - flashlight is supported
+"mat_queue_mode" = "2" ( def. "-1" )
+ archive
+ - The queue/thread mode the material system should use: -1=default, 0=synchronous single thread, 2=queued multithreaded
+"mem_level" = "0" ( def. "2" )
+ - Memory Level - Default: High
+"mat_colorcorrection" = "1"
+"mat_hdr_level" = "2"
+ - Set to 0 for no HDR, 1 for LDR+bloom on HDR maps, and 2 for full HDR on HDR maps.
+"mat_motion_blur_enabled" = "0" ( def. "1" )
+"mat_forceaniso" = "0" ( def. "1" )
+"mat_antialias" = "0"
+"mat_vsync" = "0" ( def. "1" ) min. 0.000000 max. 1.000000
+ - Force sync to vertical retrace
+"mat_triplebuffered" = "0"
+ - This means we want triple buffering if we are fullscreen and vsync'd
+"r_dynamic" = "1"
+"mat_grain_scale_override" = "1.0"
+ archive
+ADOBO_CVAR_AUDIT_END map 42965048681 
+Anniversary Map Fixes: Restart with Launch Option -dev to reveal verbose entity debug dumps.
+Anniversary Demo Mode: Run "script_execute z_developer_showupdate" >> "script ShowUpdate()".
+SCRIPT PERF WARNING --- "__RunGameEventCallbacks" ran long at 3.302500ms
+NextBot tickrate changed from 0 (0.000ms) to 3 (0.100ms)
+Initiating Reserved Wanderers
+Achievements disabled: cheats turned on in this app session.
+Achievements disabled, ignoring achievement progress for GLOBAL_GNOME_ALONE
+Redownloading all lightmaps
+Achievements disabled: cheats turned on in this app session.
+Achievements disabled, ignoring achievement progress for GLOBAL_GNOME_ALONE
+Achievements disabled: cheats turned on in this app session.
+Achievements disabled, ignoring achievement progress for GLOBAL_GNOME_ALONE

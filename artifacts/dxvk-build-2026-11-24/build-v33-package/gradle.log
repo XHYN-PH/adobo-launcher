@@ -1,0 +1,125 @@
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors
+> Task :app:checkReleaseAarMetadata UP-TO-DATE
+> Task :app:generateReleaseResValues UP-TO-DATE
+> Task :app:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :app:generateReleaseResources UP-TO-DATE
+> Task :app:mergeReleaseResources UP-TO-DATE
+> Task :app:packageReleaseResources UP-TO-DATE
+> Task :app:parseReleaseLocalResources UP-TO-DATE
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease UP-TO-DATE
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:javaPreCompileRelease UP-TO-DATE
+> Task :app:mergeReleaseShaders UP-TO-DATE
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets
+> Task :app:checkReleaseDuplicateClasses UP-TO-DATE
+> Task :app:desugarReleaseFileDependencies UP-TO-DATE
+> Task :app:mergeExtDexRelease UP-TO-DATE
+> Task :app:mergeLibDexRelease UP-TO-DATE
+> Task :app:configureCMakeRelWithDebInfo[arm64-v8a]
+
+> Task :app:buildCMakeRelWithDebInfo[arm64-v8a]
+C/C++: ninja: Entering directory `/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/.cxx/RelWithDebInfo/416q6i38/arm64-v8a'
+C/C++: /home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android31 --sysroot=/home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DANDROID -DL4D2_RECOMP -D__ANDROID__ -Dmain_EXPORTS -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/renderer/android-arm64/include -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/dxvk-gplall/include/native/directx -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/dxvk-gplall/include/native/windows -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/dxvk-gplall/include/native -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/dxvk-gplall/include -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/.cxx/RelWithDebInfo/416q6i38/arm64-v8a -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/gen -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/sdlinc -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/sdlinc/SDL2 -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/dxvk_include/native/directx -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/dxvk_include/native/windows -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/dxvk_include/native -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/dxvk_include -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/ffmpeg/android-arm64/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O3 -std=c++17 -O2 -g -DNDEBUG -fPIC -O3 -fno-strict-aliasing -fwrapv -fsigned-char -Wno-everything -MD -MT CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/shims/touch.cpp.o -MF CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/shims/touch.cpp.o.d -o CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/shims/touch.cpp.o -c /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/shims/touch.cpp
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/shims/touch.cpp:302:61: error: no member named 'fingerId' in 'SDL_TouchFingerEvent'; did you mean 'fingerID'?
+C/C++:   302 |         x = e->tfinger.x; y = e->tfinger.y; id = e->tfinger.fingerId;
+C/C++:       |                                                             ^~~~~~~~
+C/C++:       |                                                             fingerID
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/renderer/android-arm64/include/SDL3/SDL_events.h:787:18: note: 'fingerID' declared here
+C/C++:   787 |     SDL_FingerID fingerID;
+C/C++:       |                  ^
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/shims/touch.cpp:306:61: error: no member named 'fingerId' in 'SDL_TouchFingerEvent'; did you mean 'fingerID'?
+C/C++:   306 |         x = e->tfinger.x; y = e->tfinger.y; id = e->tfinger.fingerId;
+C/C++:       |                                                             ^~~~~~~~
+C/C++:       |                                                             fingerID
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/renderer/android-arm64/include/SDL3/SDL_events.h:787:18: note: 'fingerID' declared here
+C/C++:   787 |     SDL_FingerID fingerID;
+C/C++:       |                  ^
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/shims/touch.cpp:311:61: error: no member named 'fingerId' in 'SDL_TouchFingerEvent'; did you mean 'fingerID'?
+C/C++:   311 |         x = e->tfinger.x; y = e->tfinger.y; id = e->tfinger.fingerId;
+C/C++:       |                                                             ^~~~~~~~
+C/C++:       |                                                             fingerID
+C/C++: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/renderer/android-arm64/include/SDL3/SDL_events.h:787:18: note: 'fingerID' declared here
+C/C++:   787 |     SDL_FingerID fingerID;
+C/C++:       |                  ^
+C/C++: 3 errors generated.
+
+> Task :app:buildCMakeRelWithDebInfo[arm64-v8a] FAILED
+> Task :app:processReleaseManifestForPackage
+
+[Incubating] Problems report is available at: file:///home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:buildCMakeRelWithDebInfo[arm64-v8a]'.
+> com.android.ide.common.process.ProcessException: ninja: Entering directory `/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/.cxx/RelWithDebInfo/416q6i38/arm64-v8a'
+  [0/2] Re-checking globbed directories...
+  [1/27] Building CXX object CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/mobile_config.cpp.o
+  [2/27] Building C object CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/shims/misc.c.o
+  [3/27] Building C object CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/shims/input.c.o
+  [4/27] Building C object CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/shims/shims.c.o
+  [5/27] Building CXX object CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/shims/touch.cpp.o
+  FAILED: CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/shims/touch.cpp.o 
+  /home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android31 --sysroot=/home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DANDROID -DL4D2_RECOMP -D__ANDROID__ -Dmain_EXPORTS -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/renderer/android-arm64/include -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/dxvk-gplall/include/native/directx -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/dxvk-gplall/include/native/windows -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/dxvk-gplall/include/native -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/dxvk-gplall/include -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/.cxx/RelWithDebInfo/416q6i38/arm64-v8a -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/gen -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/sdlinc -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/sdlinc/SDL2 -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/dxvk_include/native/directx -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/dxvk_include/native/windows -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/dxvk_include/native -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/jni/dxvk_include -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/ffmpeg/android-arm64/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -O3 -std=c++17 -O2 -g -DNDEBUG -fPIC -O3 -fno-strict-aliasing -fwrapv -fsigned-char -Wno-everything -MD -MT CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/shims/touch.cpp.o -MF CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/shims/touch.cpp.o.d -o CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/shims/touch.cpp.o -c /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/shims/touch.cpp
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/shims/touch.cpp:302:61: error: no member named 'fingerId' in 'SDL_TouchFingerEvent'; did you mean 'fingerID'?
+    302 |         x = e->tfinger.x; y = e->tfinger.y; id = e->tfinger.fingerId;
+        |                                                             ^~~~~~~~
+        |                                                             fingerID
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/renderer/android-arm64/include/SDL3/SDL_events.h:787:18: note: 'fingerID' declared here
+    787 |     SDL_FingerID fingerID;
+        |                  ^
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/shims/touch.cpp:306:61: error: no member named 'fingerId' in 'SDL_TouchFingerEvent'; did you mean 'fingerID'?
+    306 |         x = e->tfinger.x; y = e->tfinger.y; id = e->tfinger.fingerId;
+        |                                                             ^~~~~~~~
+        |                                                             fingerID
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/renderer/android-arm64/include/SDL3/SDL_events.h:787:18: note: 'fingerID' declared here
+    787 |     SDL_FingerID fingerID;
+        |                  ^
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/shims/touch.cpp:311:61: error: no member named 'fingerId' in 'SDL_TouchFingerEvent'; did you mean 'fingerID'?
+    311 |         x = e->tfinger.x; y = e->tfinger.y; id = e->tfinger.fingerId;
+        |                                                             ^~~~~~~~
+        |                                                             fingerID
+  /home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/renderer/android-arm64/include/SDL3/SDL_events.h:787:18: note: 'fingerID' declared here
+    787 |     SDL_FingerID fingerID;
+        |                  ^
+  3 errors generated.
+  [6/27] Building C object CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/shims/steam_api.c.o
+  [7/27] Building C object CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/shims/user32.c.o
+  [8/27] Building CXX object CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/gen/d3d9_bridge_gen.cpp.o
+  [9/27] Building CXX object CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/d3d9_shader.cpp.o
+  [10/27] Building C object CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/shims/kernel32.c.o
+  [11/27] Building CXX object CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/bink_video.cpp.o
+  [12/27] Building CXX object CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/d3d9_bcemu.cpp.o
+  [13/27] Building CXX object CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/d3d9_vertex.cpp.o
+  [14/27] Building CXX object CMakeFiles/main.dir/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/d3d9_bridge.cpp.o
+  ninja: build stopped: subcommand failed.
+  
+  C++ build system [build] failed while executing:
+      /home/xhyn/Android/Sdk/cmake/3.22.1/bin/ninja \
+        -C \
+        /home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app/.cxx/RelWithDebInfo/416q6i38/arm64-v8a \
+        main
+    from /home/xhyn/.gemini/antigravity/scratch/l4d2-android/android/app
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.12/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 8s
+22 actionable tasks: 9 executed, 13 up-to-date

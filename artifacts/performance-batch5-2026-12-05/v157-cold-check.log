@@ -1,0 +1,10 @@
+{"internal_dimensions": [1600, 720], "present_output_sizes": [["2400", "1080"]], "perf_rows": 2, "renderer": "dxvk", "present_failures": 0, "addons_off": 72}
+v157-cold-check: live encounter and I/O census;30s dwell.
+Traceback (most recent call last):
+  File "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/performance-batch5-2026-12-05/runtime_check.py", line 60, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--name',required=True);p.add_argument('--pressure',action='store_true');a=p.parse_args();run(a.name,a.pressure)
+                                                                                                                                         ~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/performance-batch5-2026-12-05/runtime_check.py", line 41, in run
+    else:raise RuntimeError('No SDL memory-trim delivery observed')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: No SDL memory-trim delivery observed

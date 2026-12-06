@@ -1,0 +1,90 @@
+{
+  "status": "host_verified_device_pending",
+  "scope": "Fix v140 startup crash and investigate CPU stalls before items 11-15",
+  "owner_latest_direction": "Finish host work for now",
+  "apk": {
+    "apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/hitch-startup-fix-2026-12-03/Adobo-v147-hitch-fixes-arm64.apk",
+    "sha256": "e2b40c0477bcb28977ad87609b43fb911d3095114273fed476939c3d86712b9d",
+    "native_vulkan_probe": true,
+    "cpu_profile_manifest": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/hitch-startup-fix-2026-12-03/training-revalidated/manifest.json",
+    "cpu_profile_manifest_sha256": "eef209eab5dd7ac0b51467fa42f07794748bce16f0b149714fdac06afd95426f"
+  },
+  "main_build_id": "bb6bf2aa7ba2679efdd2689cdb4e2a75a654d0f0",
+  "host_checks": {
+    "full_cpu_and_stack_differential": {
+      "lightmap": 300000,
+      "shader_pool": 5002,
+      "symbol_comparator": 100004,
+      "sanitizers": [
+        "address",
+        "undefined"
+      ]
+    },
+    "steam_servers_abi": {
+      "slots": 17,
+      "original_getter_failure_reproduced": true,
+      "fixed_getter_passed": true
+    },
+    "path_key_cache": {
+      "original_alias_miss_reproduced": true,
+      "aliases_invalidation_negative_mutable_bypass_passed": true
+    },
+    "cpu_sampler": {
+      "off": {
+        "inactive": true
+      },
+      "reserved": {
+        "inactive": true
+      },
+      "unavailable": {
+        "inactive": true
+      },
+      "active": {
+        "samples": 249,
+        "expired": true,
+        "repeated_stop": true
+      }
+    },
+    "ndk_sampler_syntax": true,
+    "arm64_differential_executable_compiled": true,
+    "stall_trace_io_totals_and_concurrent_writer": true,
+    "signed_apk_crc_zip_alignment": true,
+    "native_libraries_aligned": 13,
+    "changed_native_libraries": [
+      "lib/arm64-v8a/libmain.so"
+    ],
+    "native_probe_and_retained_profile_enabled": true
+  },
+  "earlier_device_evidence": {
+    "v144_direct_demo_turnip": {
+      "crashed": false,
+      "map_ready": true,
+      "same_pid": "10141",
+      "post_ready_seconds": 12
+    },
+    "quantizer_expanded_shader_differential": "passed physical ARM64 on earlier identical candidate bodies",
+    "final_full_symbol_comparator_physical_arm64": "pending"
+  },
+  "performance": {
+    "large_pause_fixed": false,
+    "fps_gain_established": false,
+    "v145_real_map_late_interval_ms": 3253.13,
+    "v147_phone_measurements": null
+  },
+  "device": {
+    "v147_installed": false,
+    "last_observed_build": 145,
+    "current_state": "unverified after disconnection",
+    "restoration_complete": false,
+    "temporary_settings_still_pending_restoration": true,
+    "last_checked_disabled_addons": 72
+  },
+  "pending": [
+    "Inspect phone state and install verified v147",
+    "Physical ARM64 final differential test",
+    "Stock and DD direct startup/menu/live filters/Home-resume/map-settings checks",
+    "Matched repeat CPU timings; fix remaining long pause if it persists",
+    "Restore captured settings/private files/owned artifacts, verify 72-off add-ons and game stopped"
+  ],
+  "batch_11_15_authorized": false
+}

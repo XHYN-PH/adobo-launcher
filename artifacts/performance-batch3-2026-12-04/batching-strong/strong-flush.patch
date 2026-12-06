@@ -1,0 +1,43 @@
+--- a/src/util/util_flush.cpp
++++ b/src/util/util_flush.cpp
+@@ -1,6 +1,20 @@
+ #include "util_flush.h"
++#include "log/log.h"
++#include <cstdlib>
+ 
+ namespace dxvk {
++
++  namespace {
++    uint32_t testStrongMinimum() {
++      static const uint32_t value = [] {
++        const char* text = std::getenv("L4D2_TEST_STRONG_HINT_CHUNKS");
++        return text && (text[0] == '3' || text[0] == '4') && !text[1]
++          ? uint32_t(text[0] - '0') : 0u;
++      }();
++      return value;
++    }
++  }
++
+ 
+   std::atomic<uint32_t> GpuFlushTracker::m_minPendingSubmissions = { 2 };
+   std::atomic<uint32_t> GpuFlushTracker::m_minChunkCount         = { 3 };
+@@ -8,7 +22,9 @@
+ 
+   GpuFlushTracker::GpuFlushTracker(GpuFlushType maxType)
+   : m_maxType(maxType) {
+-
++    if (testStrongMinimum())
++      Logger::info("L4D2 batching test: max_hint=" + std::to_string(uint32_t(maxType))
++        + " strong_min=" + std::to_string(testStrongMinimum()));
+   }
+ 
+   bool GpuFlushTracker::considerFlush(
+@@ -42,7 +58,7 @@
+ 
+       case GpuFlushType::ImplicitStrongHint: {
+         // Flush aggressively with a strong hint to reduce readback latency.
+-        return chunkCount >= m_minChunkCount;
++        return chunkCount >= (testStrongMinimum() ? testStrongMinimum() : m_minChunkCount.load());
+       }
+ 
+       case GpuFlushType::ImplicitWeakHint: {

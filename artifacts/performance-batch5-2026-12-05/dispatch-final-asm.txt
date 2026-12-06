@@ -1,0 +1,33 @@
+
+android/app/build/intermediates/cxx/RelWithDebInfo/416q6i38/obj/arm64-v8a/libmain.so:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+00000000082d5a00 <rt_has_fn>:
+ 82d5a00:      	cmp	w0, #0x400, lsl #12     // =0x400000
+ 82d5a04:      	b.hs	0x82d5a10 <rt_has_fn+0x10>
+ 82d5a08:      	mov	w0, wzr
+ 82d5a0c:      	ret
+ 82d5a10:      	lsr	w8, w0, #24
+ 82d5a14:      	cmp	w8, #0xfe
+ 82d5a18:      	b.ls	0x82d5a24 <rt_has_fn+0x24>
+ 82d5a1c:      	mov	w0, #0x1                // =1
+ 82d5a20:      	ret
+ 82d5a24:      	eor	w8, w0, w0, lsr #13
+ 82d5a28:      	and	w1, w8, #0xffff
+ 82d5a2c:      	adrp	x8, 0x888a000 <g_thunks+0x1f770>
+ 82d5a30:      	add	x8, x8, #0x9a0
+ 82d5a34:      	ldr	x8, [x8, w1, uxtw #3]
+ 82d5a38:      	cbz	x8, 0x82d5a50 <rt_has_fn+0x50>
+ 82d5a3c:      	ldr	w8, [x8]
+ 82d5a40:      	cmp	w8, w0
+ 82d5a44:      	b.ne	0x82d5a50 <rt_has_fn+0x50>
+ 82d5a48:      	mov	w0, #0x1                // =1
+ 82d5a4c:      	ret
+ 82d5a50:      	stp	x29, x30, [sp, #-0x10]!
+ 82d5a54:      	mov	x29, sp
+ 82d5a58:      	bl	0x82d66a0 <lookup_entry_slow>
+ 82d5a5c:      	cmp	x0, #0x0
+ 82d5a60:      	cset	w0, ne
+ 82d5a64:      	ldp	x29, x30, [sp], #0x10
+ 82d5a68:      	ret

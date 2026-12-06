@@ -1,0 +1,35 @@
+{
+  "observed_frames": 1435,
+  "p50_ms": 16.881146,
+  "p95_ms": 21.778229,
+  "p99_ms": 22.902604,
+  "max_ms": 65.450886,
+  "over_ms": {
+    "50": 1,
+    "100": 0,
+    "250": 0
+  },
+  "dropped_events": 0,
+  "missing_frame_ids": 0,
+  "slow_frames": [
+    {
+      "frame": 1283,
+      "end_ns": 319545802677894,
+      "interval_ms": 65.450886,
+      "present_ms": 0.904948,
+      "main_thread_kind_max_ms": {},
+      "background_kind_max_ms": {},
+      "covered_main_ms": 0.0,
+      "unattributed_ms": 65.450886
+    }
+  ],
+  "limits": "Host-call intervals only. Nested timings are not added; covered time is their union. Background overlap is correlation, not proof of blocking. Unattributed time can include guest work, pacing, scheduling, uninstrumented I/O or waits. Dropped rows limit coverage.",
+  "policy": 0,
+  "stats": 0,
+  "begin_ns": 319540806777167,
+  "end_ns": 319564852729345,
+  "observed_s": 24.045952178,
+  "active_readback": "B4CONST active policy=0 stats=0",
+  "pid": "4006",
+  "demo": "codexb4_f01c9b7d"
+}

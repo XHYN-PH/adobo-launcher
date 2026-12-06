@@ -1,0 +1,8 @@
+{
+  "repo": "https://github.com/isygold/procinsight",
+  "branch": "master",
+  "sha": "aa87fafb715432cba56354a5dc6cd0057b5be2d5",
+  "commit": "Rewrite ProcessMonitor with 9-layer fallback for cross-process visibility\n\nOn Android 11+ MIUI, SELinux blocks /proc/[pid]/stat for cross-UID reads,\nonly showing our own process. Added multi-layer extraction:\n- /proc/[pid]/cmdline (different SELinux label, often works on MIUI)\n- /proc/[pid]/status for UID + Name + Threads\n- /proc/[pid]/comm minimal fallback\n- ps -A via Runtime.exec\n- /proc/net/tcp + /proc/net/tcp6 (always world-readable) mapped via PackageManager\n- UsageStats always merged\nUI shows 3 tiers: full CPU data, name only, UsageStats",
+  "date": "2026-06-17T01:53:40Z",
+  "tree_truncated": false
+}

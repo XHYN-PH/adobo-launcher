@@ -1,0 +1,18 @@
+{
+  "sha256": {
+    "runtime/draw_fixture.h": "6a4279a5142d8d6062c0e64a799751c0a84c9d97caade307f64bc4d8c73dd188",
+    "runtime/draw_capture.h": "fd72e4513b7ca114268047aca107a3c2ffcfb8b3ada56473f01b58fedf8194e4",
+    "runtime/draw_capture_guard.h": "35d2440c8a93f81e775672449c77119c37d4b24f39e0bb15e52b153765cfb773",
+    "runtime/draw_capture.cpp": "adebdc1587657fffc53b7e79dfeb878dfcf18af8d8fe7ff2e4e1a63869986154",
+    "runtime/draw_replay.cpp": "c16eb5000e7b1e3943d8763d6c0f7c9c956ee21d75016e18341e956162138dc9"
+  },
+  "host_checks": [
+    "codec/state-guard ASan+UBSan",
+    "6000 repaired-CRC corruption cases",
+    "query concurrency ASan+UBSan and GCC TSan",
+    "bridge buffer regression",
+    "vertex range regression"
+  ],
+  "native_game_rendering": false,
+  "performance_gain_claimed": false
+}

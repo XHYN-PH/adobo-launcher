@@ -1,0 +1,136 @@
+{
+  "scope": "isolated actual draw input/reference; no whole-scene or FPS acceptance",
+  "device": "Vivo V2425A / Adreno 750 / 4 KB pages",
+  "dxvk": "GPLALL 2.6.9-1 e9a8af02fa6412a4cd30d7abb7cc8c99c3c228b4",
+  "turnip": "DD 1.0.0 / Mesa edce88a39ed49284ad18b2745eb1b592fd5d0440",
+  "fixtures": [
+    {
+      "driver": "turnip",
+      "capture_version_code": 118,
+      "game_build": 9477,
+      "fixture": "artifacts/draw-replay-2026-11-27/turnip-character-capture/opaque.l4draw",
+      "sha256": "01a97621b208d3ad1ca7ca95dd7f3bb227ffe7afcf0c76024414215575a1c2b8",
+      "bytes": 6191720,
+      "native_vertices": 1,
+      "primitives": 128,
+      "visible_rgb_pixels": 43452,
+      "shaders": {
+        "vs": {
+          "bytes": 608,
+          "sha256": "abbfaf5f39e170e8beaa0173322f65c080374ad7f905f5e3057cb8d64f3c7c52",
+          "version": "fffe0200"
+        },
+        "ps": {
+          "bytes": 892,
+          "sha256": "183f3e773ac2e9b70ec84971b101f139f6736dc2822933c6dd5b5ce63998ed49",
+          "version": "ffff0201"
+        }
+      },
+      "seed_depth": 0
+    },
+    {
+      "driver": "turnip",
+      "capture_version_code": 118,
+      "game_build": 9477,
+      "fixture": "artifacts/draw-replay-2026-11-27/turnip-character-capture/skinned.l4draw",
+      "sha256": "db5fae5b6b560e1d6a955ecfa7104d21ab039eb082fd0170d0a8809b6a244139",
+      "bytes": 13478256,
+      "native_vertices": 1,
+      "primitives": 8088,
+      "visible_rgb_pixels": 5594,
+      "shaders": {
+        "vs": {
+          "bytes": 3268,
+          "sha256": "149c60569507ca934d0374759c8f998fa1ce0794937375a7a21b55549f8c7089",
+          "version": "fffe0300"
+        },
+        "ps": {
+          "bytes": 2336,
+          "sha256": "e1101366be51627000267dbeb90353407668cea2a304693920acfde2ae6f89ce",
+          "version": "ffff0300"
+        }
+      },
+      "seed_depth": 0
+    },
+    {
+      "driver": "system",
+      "capture_version_code": 119,
+      "game_build": 9477,
+      "fixture": "artifacts/draw-replay-2026-11-27/stock-character-capture/opaque.l4draw",
+      "sha256": "72da278ecc36b0ada7cfe97e229885404ae9de110c7fb5a8d7f65f0f6087f55b",
+      "bytes": 6191720,
+      "native_vertices": 0,
+      "primitives": 128,
+      "visible_rgb_pixels": 12148,
+      "shaders": {
+        "vs": {
+          "bytes": 608,
+          "sha256": "abbfaf5f39e170e8beaa0173322f65c080374ad7f905f5e3057cb8d64f3c7c52",
+          "version": "fffe0200"
+        },
+        "ps": {
+          "bytes": 892,
+          "sha256": "183f3e773ac2e9b70ec84971b101f139f6736dc2822933c6dd5b5ce63998ed49",
+          "version": "ffff0201"
+        }
+      },
+      "seed_depth": 0
+    },
+    {
+      "driver": "system",
+      "capture_version_code": 119,
+      "game_build": 9477,
+      "fixture": "artifacts/draw-replay-2026-11-27/stock-character-capture/skinned.l4draw",
+      "sha256": "489d2c8f8d90406176b2ccafe2f7bf88776836e0c86fb134d71aae67b64ac3a5",
+      "bytes": 13748780,
+      "native_vertices": 0,
+      "primitives": 7568,
+      "visible_rgb_pixels": 129959,
+      "shaders": {
+        "vs": {
+          "bytes": 3424,
+          "sha256": "0206659ca5e9f887375bfaad8aad22506e2d68a71192f7fb1496d6fc0fc4b209",
+          "version": "fffe0300"
+        },
+        "ps": {
+          "bytes": 2336,
+          "sha256": "e1101366be51627000267dbeb90353407668cea2a304693920acfde2ae6f89ce",
+          "version": "ffff0300"
+        }
+      },
+      "seed_depth": 0
+    }
+  ],
+  "replays": {
+    "turnip-standalone": {
+      "passed": true,
+      "renderer": "dxvk",
+      "driver": "turnip",
+      "different_bytes": [
+        0,
+        0
+      ],
+      "preview_presents": 38743
+    },
+    "turnip-standalone-v119": {
+      "passed": true,
+      "renderer": "dxvk",
+      "driver": "turnip",
+      "different_bytes": [
+        0,
+        0
+      ],
+      "preview_presents": 27035
+    },
+    "stock-standalone-v119": {
+      "passed": true,
+      "renderer": "dxvk",
+      "driver": "system",
+      "different_bytes": [
+        0,
+        0
+      ],
+      "preview_presents": 23471
+    }
+  }
+}

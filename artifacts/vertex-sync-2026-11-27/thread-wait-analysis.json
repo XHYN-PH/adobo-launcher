@@ -1,0 +1,94 @@
+{
+  "turnip-trace": {
+    "render_tid_from_startup": 18697,
+    "incomplete_final_rows_excluded": 1,
+    "render_thread": {
+      "shadow_alloc": {
+        "events": 19,
+        "max_ms": 1.901406
+      },
+      "wait_objects": {
+        "events": 2,
+        "max_ms": 0.618854
+      },
+      "buffer_lock": {
+        "events": 2,
+        "max_ms": 7.620729
+      },
+      "critical_section": {
+        "events": 21,
+        "max_ms": 1.089323
+      }
+    },
+    "other_threads": {
+      "wait_objects": {
+        "events": 15807,
+        "max_ms": 36113.709882
+      }
+    }
+  },
+  "stock-character-full": {
+    "render_tid_from_startup": 21731,
+    "incomplete_final_rows_excluded": 1,
+    "render_thread": {
+      "shadow_alloc": {
+        "events": 17,
+        "max_ms": 1.813073
+      },
+      "wait_objects": {
+        "events": 3,
+        "max_ms": 0.848958
+      },
+      "buffer_lock": {
+        "events": 2,
+        "max_ms": 7.757448
+      },
+      "critical_section": {
+        "events": 11,
+        "max_ms": 0.763125
+      },
+      "vertex_upload": {
+        "events": 2,
+        "max_ms": 0.691406
+      }
+    },
+    "other_threads": {
+      "wait_objects": {
+        "events": 12944,
+        "max_ms": 34189.019674
+      }
+    }
+  },
+  "stock-character-ranges": {
+    "render_tid_from_startup": 22724,
+    "incomplete_final_rows_excluded": 1,
+    "render_thread": {
+      "shadow_alloc": {
+        "events": 18,
+        "max_ms": 1.955521
+      },
+      "wait_objects": {
+        "events": 3,
+        "max_ms": 1.098593
+      },
+      "buffer_lock": {
+        "events": 2,
+        "max_ms": 8.63276
+      },
+      "critical_section": {
+        "events": 6,
+        "max_ms": 0.948958
+      },
+      "vertex_upload": {
+        "events": 2,
+        "max_ms": 0.663698
+      }
+    },
+    "other_threads": {
+      "wait_objects": {
+        "events": 13289,
+        "max_ms": 34845.818841
+      }
+    }
+  }
+}

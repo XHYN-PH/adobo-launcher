@@ -1,0 +1,12 @@
+{"internal_dimensions": [1600, 720], "present_output_sizes": [["2400", "1080"]], "perf_rows": 2, "renderer": "dxvk", "present_failures": 0, "addons_off": 72}
+Traceback (most recent call last):
+  File "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/performance-batch3-2026-12-04/batch_bench.py", line 88, in <module>
+    else: bench(a.name,a.policy)
+          ~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/performance-batch3-2026-12-04/batch_bench.py", line 63, in bench
+    begin=max(x['end_ns'] for x in rows(c.text('cat',c.GAME+'/save/stall_trace.csv')) if x['kind']=='frame_interval')
+                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/performance-batch3-2026-12-04/batch_bench.py", line 22, in rows
+    return [{k:(v if k=='kind' else int(v)) for k,v in x.items()}
+                                    ~~~^^^
+TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'

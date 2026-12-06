@@ -1,0 +1,179 @@
+Cleaning... 0 files.
+The Meson build system
+Version: 1.7.2
+Source dir: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/dxvk-gplall
+Build dir: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/build_renderer/dxvk
+Build type: cross build
+Project name: dxvk
+Project version: 2.6.9
+C compiler for the host machine: /home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang (clang 18.0.3 "Android (12470979, +pgo, +bolt, +lto, +mlgo, based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)")
+C linker for the host machine: /home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang ld.lld 18.0.3
+C++ compiler for the host machine: /home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang++ (clang 18.0.3 "Android (12470979, +pgo, +bolt, +lto, +mlgo, based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)")
+C++ linker for the host machine: /home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang++ ld.lld 18.0.3
+C compiler for the build machine: cc (gcc 16.2.1 "cc (GCC) 16.2.1 20260810")
+C linker for the build machine: cc ld.bfd 2.47
+C++ compiler for the build machine: c++ (gcc 16.2.1 "c++ (GCC) 16.2.1 20260810")
+C++ linker for the build machine: c++ ld.bfd 2.47
+Build machine cpu family: x86_64
+Build machine cpu: x86_64
+Host machine cpu family: aarch64
+Host machine cpu: armv8-a
+Target machine cpu family: aarch64
+Target machine cpu: armv8-a
+Found pkg-config: YES (/usr/bin/pkg-config) 3.0.10
+Dependency libdisplay-info found: NO. Found 0.3.0 but need: '< 0.2.0' ; matched: '>= 0.0.0'
+Found CMake: NO
+Run-time dependency libdisplay-info found: NO (tried pkgconfig and cmake)
+Looking for a fallback subproject for the dependency libdisplay-info
+
+Executing subproject libdisplay-info 
+
+libdisplay-info| Project name: libdisplay-info
+libdisplay-info| Project version: 0.0.0
+libdisplay-info| C compiler for the host machine: /home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang (clang 18.0.3 "Android (12470979, +pgo, +bolt, +lto, +mlgo, based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)")
+libdisplay-info| C linker for the host machine: /home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang ld.lld 18.0.3
+libdisplay-info| C compiler for the build machine: cc (gcc 16.2.1 "cc (GCC) 16.2.1 20260810")
+libdisplay-info| C linker for the build machine: cc ld.bfd 2.47
+libdisplay-info| Program tool/gen-search-table.py found: YES (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/dxvk-gplall/subprojects/libdisplay-info/tool/gen-search-table.py)
+libdisplay-info| Library m found: YES
+libdisplay-info| Compiler for C supports arguments -Wundef: YES (cached)
+libdisplay-info| Compiler for C supports arguments -Wmissing-prototypes: YES (cached)
+libdisplay-info| Compiler for C supports arguments -Walloca: YES (cached)
+libdisplay-info| Compiler for C supports arguments -Wdeclaration-after-statement: YES (cached)
+libdisplay-info| Compiler for C supports arguments -Wconversion: YES (cached)
+libdisplay-info| Compiler for C supports arguments -Wno-unused-parameter: YES (cached)
+libdisplay-info| Compiler for C supports arguments -Wno-missing-field-initializers: YES (cached)
+libdisplay-info| Compiler for C supports arguments -Werror=implicit: YES (cached)
+libdisplay-info| Build targets in project: 2
+libdisplay-info| Subproject libdisplay-info finished.
+
+Dependency libdisplay-info from subproject subprojects/libdisplay-info found: YES 0.0.0
+Program touch found: YES (/usr/bin/touch)
+Dependency sdl3 found: YES 3.4.20 (cached)
+Dependency sdl2 skipped: feature native_sdl2 disabled
+Dependency glfw3 skipped: feature native_glfw disabled
+Compiler for C++ supports arguments -O3: YES (cached)
+Compiler for C++ supports arguments -pipe: YES (cached)
+Compiler for C++ supports arguments -march=x86-64: NO (cached)
+Compiler for C++ supports arguments -mtune=amdfam10: NO (cached)
+Compiler for C++ supports arguments -msse: NO (cached)
+Compiler for C++ supports arguments -msse2: NO (cached)
+Compiler for C++ supports arguments -mfpmath=sse: NO (cached)
+Compiler for C++ supports arguments -mstackrealign: YES (cached)
+Compiler for C++ supports arguments -fwrapv: YES (cached)
+Compiler for C++ supports arguments -fno-strict-aliasing: YES (cached)
+Compiler for C++ supports arguments -fno-semantic-interposition: YES (cached)
+Compiler for C++ supports arguments -favoid-store-forwarding: NO (cached)
+Compiler for C++ supports arguments -flive-range-shrinkage: NO (cached)
+Compiler for C++ supports arguments -fira-algorithm=CB: NO (cached)
+Compiler for C++ supports arguments -fira-region=all: NO (cached)
+Compiler for C++ supports arguments -fira-hoist-pressure: NO (cached)
+Compiler for C++ supports arguments -fira-loop-pressure: NO (cached)
+Compiler for C++ supports arguments -fipa-pta: NO (cached)
+Compiler for C++ supports arguments -fipa-reorder-for-locality: NO (cached)
+Compiler for C++ supports arguments -fsched-pressure: NO (cached)
+Compiler for C++ supports arguments -fsched-spec-load: NO (cached)
+Compiler for C++ supports arguments -fgraphite-identity: NO (cached)
+Compiler for C++ supports arguments -floop-nest-optimize: NO (cached)
+Compiler for C++ supports arguments -ftree-loop-im: NO (cached)
+Compiler for C++ supports arguments -ftree-loop-ivcanon: NO (cached)
+Compiler for C++ supports arguments -fvect-cost-model=cheap: NO (cached)
+Compiler for C++ supports arguments -ftracer: NO (cached)
+Compiler for C++ supports arguments -flto=auto: YES (cached)
+Compiler for C++ supports arguments -ffunction-sections: YES (cached)
+Compiler for C++ supports arguments -fdata-sections: YES (cached)
+Compiler for C++ supports arguments -fdevirtualize-at-ltrans: NO (cached)
+Compiler for C++ supports arguments -fext-dce: NO (cached)
+Compiler for C++ supports arguments -Wimplicit-fallthrough: YES (cached)
+Compiler for C++ supports arguments -Wno-deprecated: YES (cached)
+Compiler for C++ supports arguments -Wno-switch: YES (cached)
+Compiler for C++ supports arguments -fuse-linker-plugin: NO (cached)
+Compiler for C++ supports arguments -Wno-missing-field-initializers: YES (cached)
+Compiler for C++ supports arguments -Wno-unused-parameter: YES (cached)
+Compiler for C++ supports arguments -Wno-misleading-indentation: YES (cached)
+Compiler for C++ supports arguments -Wno-cast-function-type: YES (cached)
+Compiler for C++ supports arguments -fwhole-program-vtables: NO (cached)
+Compiler for C++ supports arguments -Wno-unused-private-field: YES (cached)
+Compiler for C++ supports arguments -Wno-microsoft-exception-spec: YES (cached)
+Compiler for C++ supports arguments -Wno-extern-c-compat: YES (cached)
+Compiler for C++ supports arguments -Wno-unused-const-variable: YES (cached)
+Compiler for C++ supports arguments -Wno-missing-braces: YES (cached)
+Compiler for C++ supports arguments -DDXVK_WSI_SDL3: YES (cached)
+reference/dxvk-gplall/meson.build:249: WARNING: Consider using the built-in optimization level instead of using "-O3".
+Compiler for C supports arguments -O3: YES (cached)
+Compiler for C supports arguments -pipe: YES (cached)
+Compiler for C supports arguments -march=x86-64: NO (cached)
+Compiler for C supports arguments -mtune=amdfam10: NO (cached)
+Compiler for C supports arguments -msse: NO (cached)
+Compiler for C supports arguments -msse2: NO (cached)
+Compiler for C supports arguments -mfpmath=sse: NO (cached)
+Compiler for C supports arguments -mstackrealign: YES (cached)
+Compiler for C supports arguments -fwrapv: YES (cached)
+Compiler for C supports arguments -fno-strict-aliasing: YES (cached)
+Compiler for C supports arguments -fno-semantic-interposition: YES (cached)
+Compiler for C supports arguments -favoid-store-forwarding: NO (cached)
+Compiler for C supports arguments -flive-range-shrinkage: NO (cached)
+Compiler for C supports arguments -fira-algorithm=CB: NO (cached)
+Compiler for C supports arguments -fira-region=all: NO (cached)
+Compiler for C supports arguments -fira-hoist-pressure: NO (cached)
+Compiler for C supports arguments -fira-loop-pressure: NO (cached)
+Compiler for C supports arguments -fipa-pta: NO (cached)
+Compiler for C supports arguments -fipa-reorder-for-locality: NO (cached)
+Compiler for C supports arguments -fsched-pressure: NO (cached)
+Compiler for C supports arguments -fsched-spec-load: NO (cached)
+Compiler for C supports arguments -fgraphite-identity: NO (cached)
+Compiler for C supports arguments -floop-nest-optimize: NO (cached)
+Compiler for C supports arguments -ftree-loop-im: NO (cached)
+Compiler for C supports arguments -ftree-loop-ivcanon: NO (cached)
+Compiler for C supports arguments -fvect-cost-model=cheap: NO (cached)
+Compiler for C supports arguments -ftracer: NO (cached)
+Compiler for C supports arguments -flto=auto: YES (cached)
+Compiler for C supports arguments -ffunction-sections: YES (cached)
+Compiler for C supports arguments -fdata-sections: YES (cached)
+Compiler for C supports arguments -fdevirtualize-at-ltrans: NO (cached)
+Compiler for C supports arguments -fext-dce: NO (cached)
+Compiler for C supports arguments -Wimplicit-fallthrough: YES (cached)
+Compiler for C supports arguments -Wno-deprecated: YES (cached)
+Compiler for C supports arguments -Wno-switch: YES (cached)
+Compiler for C supports arguments -fuse-linker-plugin: NO (cached)
+Compiler for C supports arguments -Wno-missing-field-initializers: YES (cached)
+Compiler for C supports arguments -Wno-unused-parameter: YES (cached)
+Compiler for C supports arguments -Wno-misleading-indentation: YES (cached)
+Compiler for C supports arguments -Wno-cast-function-type: YES (cached)
+Compiler for C supports arguments -fwhole-program-vtables: NO (cached)
+Compiler for C supports arguments -Wno-unused-private-field: YES (cached)
+Compiler for C supports arguments -Wno-microsoft-exception-spec: YES (cached)
+Compiler for C supports arguments -Wno-extern-c-compat: YES (cached)
+Compiler for C supports arguments -Wno-unused-const-variable: YES (cached)
+Compiler for C supports arguments -Wno-missing-braces: YES (cached)
+Compiler for C supports arguments -DDXVK_WSI_SDL3: YES (cached)
+reference/dxvk-gplall/meson.build:250: WARNING: Consider using the built-in optimization level instead of using "-O3".
+Compiler for C++ supports link arguments -s: YES (cached)
+Compiler for C++ supports link arguments -Wl,--gc-sections: YES (cached)
+Compiler for C supports link arguments -s: YES (cached)
+Compiler for C supports link arguments -Wl,--gc-sections: YES (cached)
+Program glslang found: YES (/usr/bin/glslang)
+Configuring buildenv.h using configuration
+Dependency threads found: YES unknown (cached)
+Dependency threads found: YES unknown (cached)
+Build targets in project: 10
+
+dxvk 2.6.9
+
+  Subprojects
+    libdisplay-info: YES
+
+  User defined options
+    Cross files    : /home/xhyn/.gemini/antigravity/scratch/l4d2-android/build_renderer/android-arm64.ini
+    buildtype      : release
+    enable_d3d10   : false
+    enable_d3d11   : false
+    enable_d3d8    : false
+    enable_d3d9    : true
+    enable_dxgi    : false
+    native_glfw    : disabled
+    native_sdl2    : disabled
+    native_sdl3    : enabled
+    prefix         : /home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/renderer/android-arm64
+
+Found ninja-1.13.2 at /usr/bin/ninja

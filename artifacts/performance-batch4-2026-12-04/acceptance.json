@@ -1,0 +1,48 @@
+{
+  "package": "com.xhyn.adobo.launcher",
+  "version_code": 156,
+  "version_name": "0.156.0-performance-batch4",
+  "apk_sha256": "68c0a6080172baf8747772be89257ccac85a2df766e5fb0a5e17369c5aca3949",
+  "checkpoint": "16-20 first pass; ask before21-25",
+  "retained": "0014 effective unchanged D3D9 constant updates",
+  "investigated_not_implemented": [
+    "dynamic blend",
+    "Mali ASTC/cache",
+    "native Sarek backend"
+  ],
+  "normal_variant_locking": "unchanged after profiling",
+  "phone_test_policy": "DD-Turnip only after owner steering; existing fallbacks preserved",
+  "contract_cases_each_host_arm64": 36082,
+  "host_sanitizers": [
+    "ASan",
+    "UBSan"
+  ],
+  "final_dd_essential_checks": true,
+  "debug_off_startup": true,
+  "source_baseline_files": 301,
+  "expected_changes": [
+    "PROJECT_HANDOFF.md",
+    "android/app/build.gradle",
+    "docs/BUILD_GUIDE.md",
+    "docs/GPL_ADRENO.md",
+    "docs/STABILITY_STATUS.md",
+    "reference/dxvk-gplall/src/d3d9/d3d9_device.cpp",
+    "reference/dxvk-gplall/src/d3d9/d3d9_state.h",
+    "reference/renderer/android-arm64/lib/libdxvk_d3d9.so"
+  ],
+  "other_baseline_files_unchanged": 293,
+  "restoration_checks": 23,
+  "addons_off": 72,
+  "original_resolution_restored": [
+    320,
+    240
+  ],
+  "game_stopped": true,
+  "limits": [
+    "one Adreno750",
+    "no physical Mali/full-game acceptance",
+    "short fixed demo, not sustained combat/thermal",
+    "no proven FPS/whole-stall gain",
+    "counter windows have up to5s boundary skew"
+  ]
+}

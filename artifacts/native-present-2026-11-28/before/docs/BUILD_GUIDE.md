@@ -1,0 +1,369 @@
+# Build Guide: Clean-Environment Toolchain Setup
+
+## Shared-checkout rebuild note (v101–v104)
+
+Read [PROJECT_HANDOFF.md](../PROJECT_HANDOFF.md) before running the clean-build
+pipeline against this shared, modified checkout. The current
+`tools/build_renderer.py` deletes the app's SDL Java files and copies upstream
+versions. The local `SDLControllerManager.java` and `SDLSurface.java` now contain
+relative-pointer input fixes that are absent upstream; an unprotected renderer
+rebuild would remove them. Preserve and reapply those edits before packaging.
+Exact copies, hashes, and a preservation diff are recorded in
+[the sync checkpoint](../artifacts/shared-sync-2026-11-27/README.md).
+Automatic application by the build script is not implemented yet.
+
+## 1. Toolchain Prerequisites
+
+The build environment is pinned to reproducible standards without machine-specific absolute paths:
+
+- **Host OS**: Linux x86_64
+- **Android NDK**: Version **r27** (NDK 27.x, Clang 18+)
+- **Build Systems**: CMake 3.22+, Ninja 1.11+, Gradle 8.x, Meson 1.7.2
+- **Shader Tools**: glslangValidator and pkg-config
+- **Host Tools**: Python 3.10+, Capstone 5.0+, Unicorn 2.1+, pefile 2024.8+
+- **Android Target**: `arm64-v8a` only, `minSdkVersion 31` (Android 12+), `targetSdkVersion 34`
+
+---
+
+## 2. Directory Layout & Pipeline Execution
+
+```bash
+# 1. Activate Python virtual environment
+source .venv/bin/activate
+
+# 2. Run instruction differential fuzzing and memory litmus tests
+./tools/pipeline.py
+
+# 3. Generate D3D9 COM vtable bridge stubs
+python3 tools/gen_d3d9_bridge.py gen/
+
+# 4. Audit Left 4 Dead 2 game directory (PE32 check and VPK scan)
+python3 tools/pe_scan.py <path_to_l4d2_steam_dir> --output analysis/pe_audit.json
+python3 tools/vpk_scan.py <path_to_l4d2_steam_dir>/left4dead2/pak01_dir.vpk
+
+# 5. Discover CFGs and Lift to C Shards
+python3 tools/discover.py <path_to_l4d2_steam_dir>/left4dead2.exe analysis/exe.json
+python3 tools/lift.py <path_to_l4d2_steam_dir>/left4dead2.exe analysis/exe.json gen/ exe
+
+# 6. Build the pinned native Bink decoder once (LGPL; no game movies bundled)
+python3 tools/build_media.py
+python3 tools/build_renderer.py --jobs 3
+
+# 7. Build Android APK via Gradle
+cd android
+./gradlew assembleRelease
+```
+
+## Sampled CPU optimization
+
+For the native Vulkan development probe, keep the same PGO argument and add
+`--native-vulkan-probe` to `tools/build_android.py`. This explicitly includes the
+new module; DXVK remains the game default. The builder writes a recognized
+`android/app/jni/native-renderer.cmake` include with ON/OFF, avoiding a separate
+AGP native-build cache. Omitting the flag writes OFF for an ordinary build.
+Private startup selection, device smoke checks and limitations are documented
+in [NATIVE_VULKAN_STATUS.md](NATIVE_VULKAN_STATUS.md). Do not rebuild SDL/DXVK or
+regenerate guest bridges merely to include the probe.
+
+The v119 launcher development package also retains the bounded M2A draw-input
+capture/independent DXVK replay harness; see [DRAW_CAPTURE.md](DRAW_CAPTURE.md).
+It is disabled without its private test configuration and needs no dependency
+rebuild or experimental settings UI. The launcher's `L4D2_CMDLINE` environment
+value takes precedence over `cmdline.txt`; controlled device map tests must
+record/pass the complete `extra_cmdline` intent argument while preserving
+launcher preferences. Actual native L4D2 rendering is still pending.
+
+M2B's offline translator tools have a separate
+[host build workflow](../tools/shader_compare/README.md). They compile the
+captured bytecode using pinned DXSO/vkd3d sources without touching the Android
+package, SDL Java or driver binaries. Keep the ordinary APK baseline intact
+while using these tools; native GPU execution is a subsequent milestone.
+
+The subsequent v121 [native world-fixture harness](NATIVE_WORLD_FIXTURE.md)
+executes paired vkd3d SPIR-V directly through Vulkan. It shares the existing
+`--native-vulkan-probe` build flag and retained PGO manifest. Its private
+`mode=fixture-replay` requires an exact `.l4draw` plus an explicitly packed
+`.l4vk` companion in a fresh test directory. Default game rendering and the
+launcher remain DXVK; no renderer/dependency rebuild or SDL Java replacement
+is needed. Native character/scene/game-facing support is still incomplete.
+
+The subsequent v123 [body fixture](NATIVE_BODY_FIXTURE.md) uses the same flags
+and canonical `fixture.l4draw`/`fixture.l4vk` inputs, retaining the old world
+filenames as a fallback. Its host packer repairs dynamically indexed constant
+banks and can explicitly select `--compiler-profile portable-reference` from
+the recorded body compiler report. This profile requires float controls and
+native capability checks; it is not automatically selected for the game.
+
+The two audited model-rendering routines (`f_2110F30`, `f_2111170`) cache
+SIMD state between guest calls. `tools/lift.py` reapplies this transformation
+when lifting `studiorender`; other routines require a separate boundary audit.
+The differential reference is retained in `tools/tests/fixtures/`.
+
+```bash
+python3 tools/tests/lifted_xmm_cache_test.py --output artifacts/xmm-test
+# To verify the same cases on ARM64, add both:
+# --cc "$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang"
+# --android-serial DEVICE_SERIAL
+```
+
+Sample PGO is optional. Collect warmed gameplay samples with the unstripped
+`libmain.so` from the exact installed build, and retain that library before
+rebuilding. The converter rejects a mismatched ELF build ID. Training should
+include different views and active AI; keep a separate scene for validation.
+
+```bash
+python3 tools/profile_android.py --serial DEVICE_SERIAL --seconds 20 \
+  --symbols artifacts/training-symbols --output artifacts/training-scene
+python3 tools/build_sample_profile.py \
+  --input artifacts/training-scene/cpu.data \
+  --symbols artifacts/training-symbols --output artifacts/cpu-profile --max-units 24
+python3 tools/build_android.py --cpu-profile artifacts/cpu-profile/manifest.json \
+  --output artifacts/cpu-optimized.apk --log-dir artifacts/cpu-build
+```
+
+The manifest records sample coverage, input hashes, and selected source hashes.
+Clang uses context-free line samples on the selected generated files; LLD uses
+the measured function order. Missing branch traces and discriminator values
+are not fabricated. Changes to selected source or profile files require
+retraining. This does not enable fast math or change renderer settings.
+
+`build_android.py` writes `android/app/jni/cpu-profile.cmake`; a direct Gradle
+build uses that configuration and validates its input hashes. Omit
+`--cpu-profile` when using the Python builder to remove its generated profile
+configuration and build normally. Build logs retain the profile manifest,
+APK checksum, signature check, and 16 KB ZIP alignment check.
+
+## Bridge regression checks
+
+```bash
+mkdir -p artifacts/bridge-tests
+clang++ -std=c++17 -O2 -g -pthread -fsanitize=address,undefined -Iruntime \
+  tools/tests/bridge_object_slots_test.cpp -o artifacts/bridge-tests/slots
+artifacts/bridge-tests/slots
+python3 tools/tests/bridge_buffer_test.py --output artifacts/bridge-tests/buffers
+```
+
+The slot test covers concurrent publication, page growth, retirement, reuse,
+and invalid IDs. The buffer test extracts the actual bridge shadow/mirror code
+and verifies dirty generations, read-only and partial writes, nested locks,
+cross-thread unlock selection, resource isolation, and persistent texture
+pointers, including 10,000 repeated read-only lock cycles. Both also ran under
+ThreadSanitizer and on the ARM64 phone during v79–v81 validation.
+For the buffer test on a device, pass `--android-serial SERIAL` and `--cc` pointing
+to the NDK's `aarch64-linux-android31-clang++`.
+
+The COM registry's creation/removal paths remain serialized. Atomic lookups
+require normal COM ownership; they do not make a released object valid.
+Buffer generations share the mirror's existing mutex, and required guest/host
+copies and D3D state calls remain intact.
+
+## Vulkan cache and Android scheduling
+
+The pinned renderer now applies `0006-persistent-vulkan-pipeline-cache.patch`
+and `0007-deduplicate-state-cache-prewarm.patch`. Finish the renderer build
+before building the APK so Gradle packages the updated imported library:
+
+```bash
+python3 tools/build_renderer.py --jobs 3
+python3 tools/build_android.py --cpu-profile artifacts/cpu-profile/manifest.json \
+  --output artifacts/optimized.apk --log-dir artifacts/optimized-build
+```
+
+The Vulkan binary cache lives in the app's private cache directory under
+`l4d2-pipelines/`. Filenames include GPU vendor/device, driver version, and
+pipeline-cache UUID. Loading validates a size limit, checksum, and Vulkan
+header before passing opaque data to the driver. Invalid data or a rejected
+cache falls back to ordinary compilation. Snapshots run on a background
+thread after compilation has been quiet, without a GPU-idle wait; atomic
+replacement preserves the previous complete file. Identical warm blobs are
+not rewritten. Each file is limited to 64 MiB. Android may evict app cache.
+
+The existing DXVK state cache remains in the save directory. Prewarming
+queues each shader set once and still compiles every recorded state. Async
+draw skipping stays disabled. `*.metrics.csv` in the private cache directory
+records pipeline-call durations and snapshots. Pipeline-call durations can
+overlap across threads; their sum is not elapsed load time or GPU time.
+
+```bash
+python3 tools/tests/pipeline_cache_test.py --output artifacts/cache-tests/api
+python3 tools/tests/state_cache_prewarm_test.py --output artifacts/cache-tests/prewarm
+python3 tools/tests/frame_threads_test.py --output artifacts/cache-tests/frame-threads
+mkdir -p artifacts/cache-tests
+clang -O2 -c reference/dxvk-gplall/src/util/sha1/sha1.c \
+  -o artifacts/cache-tests/sha1.o
+clang++ -std=c++17 -O2 -g -pthread -fsanitize=address,undefined \
+  -Ireference/dxvk-gplall/src/dxvk tools/tests/pipeline_cache_file_test.cpp \
+  reference/dxvk-gplall/src/util/sha1/sha1_util.cpp artifacts/cache-tests/sha1.o \
+  -o artifacts/cache-tests/files
+artifacts/cache-tests/files
+clang -std=c11 -O2 -g -fsanitize=address,undefined -Iruntime \
+  tools/tests/frame_work_test.c -o artifacts/cache-tests/frame-work
+artifacts/cache-tests/frame-work
+```
+
+The API fixture compiles the actual cache implementation with fault-injecting
+Vulkan callbacks. It covers rejected seeds, unavailable caches, incomplete and
+allocation-failed snapshots, concurrent compilation, unchanged data, and
+periodic persistence without destructor execution. The prewarm fixture
+extracts the actual queue methods. Both Python runners accept `--cc` pointing
+to the NDK's `aarch64-linux-android31-clang++` plus `--android-serial SERIAL`.
+The frame-thread fixture checks actual procfs IDs, excludes background shader
+workers, and checks worker teardown. Its native run uses the NDK C compiler.
+
+Native Android performance hints resolve API 33 functions dynamically. The
+API 31 minimum is retained; unavailable services leave ordinary scheduling
+in place. Hint sessions include the main guest/render caller and DXVK's
+command/submission threads, exclude the caller's
+presentation wait and explicit guest pacing sleeps from reported work, and
+close on focus loss and device reset. Durations are estimates of wall work, not measured CPU
+or GPU execution time. Long loading/resume gaps are discarded.
+
+For development comparisons, an optional app-private
+`files/performance-test.conf` accepts `pipeline_cache=0|1`,
+`performance_hints=0|1`, and `hint_target_fps=30..240`. Cache selection applies
+at startup; scheduling keys are re-read every five seconds. A hint target
+does not change the game's FPS cap. Remove the diagnostic file after testing.
+Normal launches do not create it. Production code retains the pre-existing
+guest/host affinity policy; the v84 placement overrides used for measurement
+are retained only with the experiment artifacts.
+
+References: [Vulkan cache data](https://docs.vulkan.org/refpages/latest/refpages/source/vkGetPipelineCacheData.html),
+[Vulkan cache identity](https://docs.vulkan.org/refpages/latest/refpages/source/VkPipelineCacheHeaderVersionOne.html),
+[Android performance hints](https://developer.android.com/ndk/reference/group/a-performance-hint).
+
+## Bink playback
+
+`tools/build_media.py` pins FFmpeg 7.1.1 and enables only Bink video/audio,
+file input, and resampling. It now uses `--disable-small --optflags=-O3`;
+the earlier `--enable-small` selected Clang's `-Oz` and increased hot-loop
+call overhead. Finish the media build before packaging an APK:
+
+```bash
+python3 tools/build_media.py --jobs 4
+python3 tools/build_android.py --cpu-profile artifacts/cpu-optimization-2026-11-26/training/manifest.json \
+  --output artifacts/video.apk --log-dir artifacts/video-build
+python3 tools/tests/bink_wait_test.py --output artifacts/bink-wait-tests
+```
+
+Fullscreen playback decodes the next requested frame during BinkWait's idle
+time, then publishes guest Y/Cb/Cr planes in BinkDoFrame. The menu readiness
+query does not sleep or decode early on the UI thread. There is no decoder
+worker or unbounded frame queue. Selected audio tracks retain their decoder,
+downmix, and clock; per-track PCM scratch buffers are reused. Bink work logs
+report decode/copy durations and frames whose decode exceeded the source
+frame period. These are CPU work measurements, not displayed frame latency.
+
+Pause rebasing applies in both BinkWait and BinkShouldSkip. Android can pause
+inside the rendering/event pump after Wait returns; the engine may enter its
+skip loop before calling Wait again. Rebasing only in Wait fast-forwards the
+video across the paused interval while SDL audio resumes its earlier position.
+The readiness regression test covers this ordering and retains ordinary
+late-frame skipping for short stalls.
+
+The registered guest `BINKFRAMEBUFFERS.FrameNum` must be published after the
+selected planes are copied. Updating only the native structure leaves the
+engine's texture regenerators reading buffer zero and drops every second
+visible movie frame, despite the decoder and presentation counters reaching
+24 FPS. The registration address belongs to the engine's persistent movie
+object; retain it until close or re-registration.
+
+```bash
+python3 tools/tests/bink_frame_buffers_test.py --output artifacts/bink-frame-tests
+```
+
+This test extracts the actual plane-copy and registration implementations.
+It emulates the engine reading the guest selector across 60 unique frames,
+checks Y/Cb/Cr planes, seeking, re-registration, and single-buffer playback,
+and runs under AddressSanitizer/UndefinedBehaviorSanitizer. Replaying the
+previous plane-copy method fails on frame 2.
+
+`tools/tests/bink_capture_test.py` can independently verify visible movie
+cadence from an ADB screen recording and its original background `.bik` file.
+It matches an unobstructed region of recorded pixels against source frames
+after the engine's center-cover crop, reports correlation and source-index
+steps, and counts visible movie changes. It requires host FFmpeg/ffprobe and
+NumPy. This measures recorded movie updates, not panel scanout latency:
+
+```bash
+OPENBLAS_NUM_THREADS=2 python3 tools/tests/bink_capture_test.py \
+  --capture artifacts/menu.mp4 --reference /path/to/l4d2_background02.bik \
+  --output artifacts/menu-visible-cadence.json
+```
+
+`tools/tests/bink_decode_test.c` links against a selected media library build
+and decodes the supplied `.bik` file, checking every video plane and audio
+stream with deterministic hashes. Its optional second argument limits the
+video frame count. Decode timings exclude hashing and rendering. Run decoder
+comparisons sequentially, with the game stopped and identical affinity;
+verify stream counts and hashes before interpreting timings. Preserve old
+static libraries outside the install prefix before rebuilding for an A/B.
+
+The original intro is approximately 23.98 FPS and menu backgrounds are 24 FPS.
+Faster decoding improves headroom without increasing the source frame rate.
+
+## DD-Turnip and system fallback
+
+The app uses DD-Turnip 1.0.0, Mesa `edce88a39ed49284ad18b2745eb1b592fd5d0440`,
+on supported Adreno devices. Selection checks the system GPU vendor/name,
+then verifies the custom driver's Mesa Turnip identity and Vulkan version.
+There is no Adreno 750 whitelist. Unsupported GPUs, non-Adreno devices, and
+custom-loader/probe failures retain system Vulkan. This is startup fallback;
+it does not recover transparently from a driver crash during gameplay.
+
+Create `system_vulkan.txt` in the game root and restart to force the system
+driver. Remove that marker and restart to restore automatic selection.
+The vertex-format compatibility path follows the selected driver's format
+properties. GPL feature, fast-linking, and independent interpolation properties are queried
+and logged. On Turnip, `dxvk.enableGraphicsPipelineLibrary=Auto` uses GPL when
+those capabilities are available; the stock-driver profile keeps GPL off.
+Legacy async remains disabled. The host enables Mesa's disk shader cache in a
+private 256 MiB cache directory before probing Turnip. See
+[GPL_ADRENO.md](GPL_ADRENO.md) for the local DXVK patches, fork audit, measured
+limits, and diagnostic controls.
+
+SDL3 and DXVK both load `libl4d2_vulkan.so`, a small dispatch proxy initialized
+with AdrenoTools' isolated Android Vulkan loader. The Mesa HAL itself is not
+used as a Vulkan loader. The Kotlin activity supplies its actual private
+files directory and `applicationInfo.nativeLibraryDir` before SDL's main
+thread starts. AdrenoTools stays pinned at
+`8fae8ce254dfc1344527e05301e43f37dea2df80`.
+
+The upstream DD Android binary has 4 KB ELF LOAD alignment. Build its exact
+source and Android patch series with API 31 and 16 KB alignment for the app:
+
+```bash
+.venv/bin/pip install mako pyyaml packaging
+python3 tools/setup_gpu.py
+python3 tools/build_turnip.py --jobs 3 --log-dir artifacts/turnip-build
+python3 tools/build_renderer.py --jobs 3
+python3 tools/build_android.py --cpu-profile artifacts/cpu-optimization-2026-11-26/training/manifest.json \
+  --output artifacts/l4d2-turnip.apk --log-dir artifacts/turnip-apk-build
+```
+
+Finish library builds before building the APK. `setup_gpu.py` deliberately
+stages the official binary; rerun `build_turnip.py` afterward for the 16 KB
+source build. The Mesa builder verifies the source archive and patched core
+tree, preserves downloaded Meson wraps separately, and records its source,
+toolchain, script and output checksums. It uses the DD Android patch series
+without Faux123 patches or GPU-model-specific L4D2 tuning. Its build manifest
+is packaged as `assets/licenses/turnip-build.json`.
+
+All packaged native libraries must retain at least 16 KB ELF LOAD alignment.
+This also loads on 4 KB devices; static alignment checks do not replace an
+actual 16 KB hardware test. The available physical test device is Adreno 750;
+other Adreno generations require their own acceptance runs.
+
+## Vertex-range and stall diagnostics (v106)
+
+See [VERTEX_SYNC.md](VERTEX_SYNC.md) for retained range caching, shadow-metadata
+reuse, startup-only `files/stall-test.conf` controls, and test scope. Normal
+launches keep both optimizations enabled and detailed tracing disabled.
+
+```bash
+python3 tools/tests/bridge_buffer_test.py --output artifacts/bridge-tests
+python3 tools/tests/vertex_draw_range_test.py --output artifacts/draw-tests
+```
+
+The checked D3D mock executes the actual DrawState implementation; it does not
+replace on-device stock-driver/character acceptance. Compare FPS with detailed
+tracing off and retain ordinary GPU buffer synchronization.

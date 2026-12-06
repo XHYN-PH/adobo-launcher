@@ -1,0 +1,50 @@
+mode=capture renderer=dxvk driver=turnip warmup=120 attempts_per_class=24
+REJECT class=opaque attempt=1 reason=SM2/SM3 shader version/stage
+REJECT class=opaque attempt=2 reason=SM2/SM3 shader version/stage
+REJECT class=skinned attempt=1 reason=vertex binding
+REJECT class=skinned attempt=2 reason=vertex binding
+REJECT class=skinned attempt=3 reason=vertex binding
+REJECT class=skinned attempt=4 reason=vertex binding
+REJECT class=skinned attempt=5 reason=isolated draw has insufficient visible RGB pixels
+REJECT class=skinned attempt=6 reason=isolated draw has insufficient visible RGB pixels
+REJECT class=skinned attempt=7 reason=isolated draw has insufficient visible RGB pixels
+REJECT class=skinned attempt=8 reason=isolated draw has insufficient visible RGB pixels
+REJECT class=skinned attempt=9 reason=isolated draw has insufficient visible RGB pixels
+REJECT class=skinned attempt=10 reason=isolated draw has insufficient visible RGB pixels
+REJECT class=skinned attempt=11 reason=isolated draw has insufficient visible RGB pixels
+REJECT class=opaque attempt=3 reason=SM2/SM3 shader version/stage
+REJECT class=opaque attempt=4 reason=SM2/SM3 shader version/stage
+REJECT class=opaque attempt=5 reason=SM2/SM3 shader version/stage
+REJECT class=skinned attempt=12 reason=vertex binding
+REJECT class=skinned attempt=13 reason=vertex binding
+REJECT class=skinned attempt=14 reason=vertex binding
+REJECT class=skinned attempt=15 reason=vertex binding
+REJECT class=skinned attempt=16 reason=isolated draw has insufficient visible RGB pixels
+REJECT class=skinned attempt=17 reason=isolated draw has insufficient visible RGB pixels
+REJECT class=skinned attempt=18 reason=isolated draw has insufficient visible RGB pixels
+REJECT class=skinned attempt=19 reason=isolated draw has insufficient visible RGB pixels
+REJECT class=skinned attempt=20 reason=isolated draw has insufficient visible RGB pixels
+REJECT class=skinned attempt=21 reason=isolated draw has insufficient visible RGB pixels
+REJECT class=skinned attempt=22 reason=isolated draw has insufficient visible RGB pixels
+REJECT class=opaque attempt=6 reason=SM2/SM3 shader version/stage
+REJECT class=opaque attempt=7 reason=SM2/SM3 shader version/stage
+REJECT class=opaque attempt=8 reason=SM2/SM3 shader version/stage
+REJECT class=skinned attempt=23 reason=vertex binding
+REJECT class=skinned attempt=24 reason=vertex binding
+REJECT class=opaque attempt=9 reason=SM2/SM3 shader version/stage
+REJECT class=opaque attempt=10 reason=SM2/SM3 shader version/stage
+REJECT class=opaque attempt=11 reason=SM2/SM3 shader version/stage
+REJECT class=opaque attempt=12 reason=SM2/SM3 shader version/stage
+REJECT class=opaque attempt=13 reason=SM2/SM3 shader version/stage
+REJECT class=opaque attempt=14 reason=SM2/SM3 shader version/stage
+REJECT class=opaque attempt=15 reason=SM2/SM3 shader version/stage
+REJECT class=opaque attempt=16 reason=SM2/SM3 shader version/stage
+REJECT class=opaque attempt=17 reason=SM2/SM3 shader version/stage
+REJECT class=opaque attempt=18 reason=SM2/SM3 shader version/stage
+REJECT class=opaque attempt=19 reason=SM2/SM3 shader version/stage
+REJECT class=opaque attempt=20 reason=SM2/SM3 shader version/stage
+REJECT class=opaque attempt=21 reason=SM2/SM3 shader version/stage
+REJECT class=opaque attempt=22 reason=SM2/SM3 shader version/stage
+REJECT class=opaque attempt=23 reason=SM2/SM3 shader version/stage
+REJECT class=opaque attempt=24 reason=SM2/SM3 shader version/stage
+CAPTURE_COMPLETE opaque=0 skinned=0 attempts=24/24

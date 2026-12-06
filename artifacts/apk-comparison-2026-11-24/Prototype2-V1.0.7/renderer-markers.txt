@@ -1,0 +1,122 @@
+vkpddi: vkCreateGraphicsPipelines %s
+vkpddi: per frame: vk present %.2f ms, d3d present %.2f ms, rest of the frame %.2f ms
+vkpddi: StretchRect %08x -> %08x (filter %u): %s
+shaderClipDistance
+/%016llx.%s.spv
+/flat.ps.spv
+vkpddi: %s %08x unlocked without a lock on this thread: whole buffer uploaded
+vkpddi: copy pipeline for format %d failed: copies by vkCmdCopyImage
+vkpddi:   %s
+ngfx: clip distances %s, null descriptors %s%s
+ngfx: shaderDrawParameters %d, multiDrawIndirect %d, drawIndirectFirstInstance %d, textureCompressionBC %d, ETC2 %d, ASTC %d
+ngfx: pipeline cache %s: %zu KB loaded
+vkpddi: display mode %u: %ux%u
+ngfx: completion thread: vkWaitSemaphores: %s
+ngfx: descriptor set allocation failed
+vkpddi: D3D format %u (0x%08x) not supported
+vkpddi: draw left out: vs %08x%s ps %08x%s decl %08x%s
+P2RE_VKSPIRV
+ngfx: no memory for a %llu KB buffer slice
+ngfx: validation requested but VK_LAYER_KHRONOS_validation is not installed
+vkpddi: frame pace up to %d fps (%s)
+vkpddi: render target %08x %ux%u d3d format %u (vk %d)%s
+vkpddi: back buffer %ux%u
+vkpddi: pipeline (vs %08x ps %08x) failed to compile: its draws are left out
+vkpddi: no render target: %u colors (%08x %08x), depth %d %08x
+vkpddi: texture %08x made at first use (%ux%u format %u, %u levels, type %u)
+ngfx: GPU did not finish batch %llu in 5 s
+ngfx: dummy images failed
+vkpddi: frame generation %s (frame cap %d)
+vkpddi: frame pace down to %d fps (%u of 90 frames late)
+vkpddi: skip plan window %d (%s) at %.1f s
+D:/P2-Port/research/spirv
+vkpddi: render target surface %08x unresolved: map %08x, level of a null texture %d (%08x level %u face %u), vkpddi texture %08x, standalone %d
+ngfx: vkQueueSubmit failed: %s
+vkpddi: upscale: the back buffer's depth %s
+vkpddi: out of buffer memory (%u bytes)
+vkpddi: draw left out: no render pass (vs %08x ps %08x)
+vkpddi: vertex format %d not fetchable on this GPU
+vkpddi: texture %08x (type %u) on a sampler of type %u (slot %u): empty texture
+ngfx: Vulkan library loaded
+ngfx: Vulkan 1.3 required
+ngfx: pipeline cache saved (%zu KB, %u new pipelines)
+ngfx: BC textures converted on the CPU (no BC formats on this GPU): BC1/2/3/7 -> %s%s, BC4 -> R8, BC5 -> RG8, BC6H -> RGBA16F
+vkpddi: upscale images %ux%u failed
+vkpddi: IB lock %08x ptr %08x isize %u count %u/%u handle %08x
+ngfx: memory reclaimed for a %llu KB allocation (try %d)
+ngfx:   BC textures converted: %llu blocks (%llu direct to ASTC), %.1f MB -> %.1f MB in %.0f ms
+vkpddi: no Vulkan 1.3 device
+vkpddi: shader %016llx: effect off (graphics LOW)
+vkpddi: no SPIR-V for shader %016llx (%s): convert it (tools/sm3)
+ngfx: memory: %llu MB device-local, %llu MB of it host-visible%s
+vkpddi: ready (%s mode), back buffer %ux%u
+vkpddi: driver: %s
+ngfx: no graphics+compute queue
+ngfx: dummy buffer memory failed
+vkpddi: surface creation failed
+vkpddi: VB lock %08x: no vertex count, its whole size %u bytes
+vkpddi: standalone surface %08x: %ux%u format %u as a render target texture
+.light.spv
+ngfx: loading Vulkan
+vkpddi: shader %08x = %016llx.%s
+/%016llx.%s%s.spv
+vkpddi: overlay pipeline failed
+ngfx: vkAllocateMemory(%llu MB dedicated): %s
+ngfx: diagnosis switch ngfx_diag %d
+vkpddi: a draw samples its own render target (%ux%u format %d): sampling a copy
+vkpddi: screenshot %s
+ngfx: vkCreateInstance (%u extensions, %u layers)
+vkpddi: upscale: the game's %ux%u picture to %ux%u (FSR 1), HUD and menus at %ux%u
+vkpddi: upscale pipeline failed: UPSCALE off
+vkpddi: acquire %s
+ngfx: out of GPU memory: %llu KB (use %d, type %u) | %s
+ngfx: no Vulkan library
+vkpddi: frame generation: %u in-between images shown; ms this second: submit %.1f, in-between present %.1f, second present %.1f, waited for it %.1f
+.low.spv
+ngfx: %s, Vulkan %u.%u.%u, driver %08x
+  missing for the native renderer: %s
+vkpddi: present %s
+vkpddi: FVF %08x -> %zu elements, %u bytes
+D3DCOMPILER_43
+GPU check: %s: DXVK %s, native renderer %s
+vkpddi: format %d cannot be filtered linearly: nearest
+vkpddi: overlay font failed
+ngfx: BC textures native
+vkpddi: queue family cannot present
+vkpddi: swapchain %ux%u, %u images, format %d, transform %x (current %x), composite alpha %x (supported %x)
+vkpddi: draw left out: no pipeline (vs %08x ps %08x decl %08x)
+vkpddi: prewarmed %u pipelines in %.1f s
+vkpddi: VB %08x written by a direct lock (%u bytes at %u)
+vkpddi: null D3D9 device (replace mode), screen %ux%u
+vkpddi: vkCreateSwapchainKHR %s
+ngfx: vkWaitSemaphores: %s
+ngfx: dummy buffer failed
+vkpddi: new window %p
+vkpddi: no staging memory (%llu bytes)
+vkpddi: hitch %.0f ms at %.3f s (monotonic): render thread busy %.1f ms, game frames %u (%.1f ms, waited for the render thread %.1f ms), pipelines compiled where drawn %u (%.1f ms), texture creates %u (%.1f ms), texture uploads %u (%.1f ms)
+vkpddi: draw left out: stream %u buffer %08x %s (%u bytes, stride %u, vs %08x)
+vkpddi: pipelines compiled in the background (3 threads)
+ngfx: no VK_EXT_robustness2: empty descriptor slots get dummy resources
+ngfx: dev_features %d
+ngfx: device ready (queue family %u, custom border colors %d, f32 denorm flush %d preserve %d, nan preserve %d)
+ngfx: dummy resources for empty descriptor slots ready
+vkpddi: %u fps (worst frame %.1f ms, %u hitches), %u clears (%u as load ops), %u passes, acquire %llu us, present %llu us; %s; %s
+vkpddi: surface for the new window failed
+vkpddi: vkCreateImage failed (%ux%u format %u type %u)
+vkpddi: shader %016llx: light variant
+vkpddi: prewarming %zu pipelines from the last runs
+vkpddi: render thread %s
+vkpddi: VB lock %08x ptr %08x stride %u count %u size %u handle %08x
+ngfx: vkAllocateMemory(block %zu, type %u): %s
+ngfx: %s failed: %s (%d)
+ngfx: instance created
+ngfx: no Vulkan device
+vkpddi: occlusion queries %s%s
+vkpddi: out of image memory
+ngfx: no memory type for bits %x use %d
+ngfx: vkCreateDescriptorPool failed
+spirv
+vkpddi: GetRenderTargetData %08x (%ux%u vk %d) -> %ux%u d3d format %u, pitch %u
+vkpddi: occlusion queries: up to %u Vulkan queries a frame, %u left uncounted
+vkpddi: display modes %s (screen %ux%u)
+ngfx: dynamicRendering %u synchronization2 %u timelineSemaphore %u hostQueryReset %u - required

@@ -1,0 +1,17 @@
+diff --git a/src/dxvk/dxvk_device_info.cpp b/src/dxvk/dxvk_device_info.cpp
+index 8c9f737..de67222 100644
+--- a/src/dxvk/dxvk_device_info.cpp
++++ b/src/dxvk/dxvk_device_info.cpp
+@@ -718,8 +718,10 @@ namespace dxvk {
+       VK_QUEUE_GRAPHICS_BIT | VK_QUEUE_COMPUTE_BIT | VK_QUEUE_TRANSFER_BIT,
+       VK_QUEUE_TRANSFER_BIT);
+ 
+-    if (m_queueMapping.transfer.family == VK_QUEUE_FAMILY_IGNORED)
+-      m_queueMapping.transfer.family = computeQueue;
++    if (m_properties.vk12.driverID == VK_DRIVER_ID_QUALCOMM_PROPRIETARY ||
++        m_properties.core.properties.vendorID == 0x5143 ||
++        m_queueMapping.transfer.family == VK_QUEUE_FAMILY_IGNORED)
++      m_queueMapping.transfer.family = m_queueMapping.graphics.family;
+ 
+     // Prefer using the graphics queue as a sparse binding queue if possible
+     auto& graphicsQueue = m_queuesAvailable[m_queueMapping.graphics.family].core;

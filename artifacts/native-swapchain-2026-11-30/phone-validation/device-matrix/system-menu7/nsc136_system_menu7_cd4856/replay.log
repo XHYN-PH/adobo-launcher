@@ -1,0 +1,16 @@
+mode=replay renderer=native-vulkan driver=system warmup=120 attempts_per_class=24
+scope=scene
+NATIVE_COMPILER source=runtime version=vkd3d-2.2 profile=1 compilations=1 hits=0 offline_pack_reads=0
+NATIVE_INPUT file=fixture category=menu vertices=4 triangles=2 shader_inputs=5 preview=0
+NATIVE_DEVICE driver=system GPU=Adreno (TM) 750 api=1.3 profile=portable-any-denorm validation=off
+NATIVE_CLEAR_GPU full=1 partial=1 viewport_clip=1 ignores_scissor=1 preserved_outside=1
+NATIVE_REFERENCE samplerAnisotropy=4 BC_feature=1 anisotropy_feature=1
+NATIVE_TEXTURE id=4 format=827611204 VkFormat=134 BC=native
+NATIVE_COM_DRAW indexed=1 input_roundtrip=1 runtime_shader_identity=1 captured_textures=1
+NATIVE_READBACK pixel_pass=1 max_error=0 tolerance=2 coverage=16630
+NATIVE_BUFFERS allocations=18 updates=6 copied_bytes=73920 clean=0 busy=0 renames=0 submitted=4 retired=4 live=0 unsafe=0
+NATIVE_TARGETS allocations=2 targets=0 live=0 unsafe=0
+NATIVE_FRAME clears=3/3 presents=0/0
+NATIVE_COM factories=1/1 devices=1/1 indexed=1 completed=1 unavailable=0 live_objects=0 live_textures=0
+NATIVE_TEARDOWN created=79 destroyed=79 live=0 allocations=26 draws=1 completed=1
+NATIVE_COMPARE rendered=1 passed=1 max_error=0 tolerance=2 different_bytes=0 coverage=16630 DXVK_calls=0

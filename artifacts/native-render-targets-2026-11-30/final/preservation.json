@@ -1,0 +1,30 @@
+{
+  "baseline_files": 133,
+  "unchanged_baseline_files": 118,
+  "intentional_changes": {
+    "PROJECT_HANDOFF.md": "installed v134 continuation and verified scope",
+    "android/app/build.gradle": "v134 identity",
+    "android/app/jni/CMakeLists.txt": "new target module in private native build",
+    "docs/BUILD_GUIDE.md": "combined target checks",
+    "docs/NATIVE_VULKAN_ROADMAP.md": "target stage and remaining live device integration",
+    "docs/NATIVE_VULKAN_STATUS.md": "current package and evidence",
+    "docs/STABILITY_STATUS.md": "bounded target acceptance",
+    "runtime/renderers/native_vulkan/buffer_upload.cpp": "target leases under actual draw fence and quarantine",
+    "runtime/renderers/native_vulkan/buffer_upload.h": "typed target retention in existing batch",
+    "runtime/renderers/native_vulkan/fixture.cpp": "owned target creation/binding/raster/teardown",
+    "tools/tests/native_buffer_gpu_test.cpp": "shared selected-driver dispatch for target tests, explicit return in reusable test main",
+    "tools/tests/native_buffer_gpu_test.py": "combined target/GPU runner and linkage",
+    "tools/tests/native_buffer_upload_test.cpp": "explicit return for reusable test main",
+    "tools/tests/native_buffer_upload_test.py": "combined target ownership runner and linkage",
+    "tools/tests/native_object_gpu_test.py": "target linkage/fingerprints/retirement assertions"
+  },
+  "new_files": [
+    "runtime/renderers/native_vulkan/render_targets.h",
+    "runtime/renderers/native_vulkan/render_targets.cpp",
+    "tools/tests/native_target_test.cpp",
+    "tools/tests/native_target_gpu_test.cpp",
+    "docs/NATIVE_RENDER_TARGETS.md"
+  ],
+  "unexpected_changes": [],
+  "runtime_sources_not_edited_during_or_after_APK_build": true
+}

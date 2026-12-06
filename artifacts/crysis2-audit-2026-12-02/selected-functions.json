@@ -1,0 +1,412 @@
+[
+  {
+    "name": "NgfxSetFrameGen",
+    "value": 179815444,
+    "size": 52,
+    "ndx": 15,
+    "type": 2,
+    "demangled": "NgfxSetFrameGen",
+    "direct_calls": [
+      "_ZN4ngfx3LogEPKcz"
+    ]
+  },
+  {
+    "name": "_ZN4ngfx3nat17BeforeForeignCallERNS_8NContextE",
+    "value": 179864736,
+    "size": 200,
+    "ndx": 15,
+    "type": 2,
+    "demangled": "ngfx::nat::BeforeForeignCall(ngfx::NContext&)",
+    "direct_calls": [
+      "_ZNSt6__ndk115recursive_mutex4lockEv",
+      "_ZNSt6__ndk115recursive_mutex6unlockEv"
+    ]
+  },
+  {
+    "name": "_ZN4ngfx15ReportSlowBatchEm",
+    "value": 179555536,
+    "size": 1948,
+    "ndx": 15,
+    "type": 2,
+    "demangled": "ngfx::ReportSlowBatch(unsigned long)",
+    "direct_calls": [
+      "_ZN4ngfx3LogEPKcz",
+      "_ZN4ngfx5VkErrE8VkResult",
+      "_ZNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc",
+      "_ZNSt6__ndk15mutex4lockEv",
+      "_ZNSt6__ndk15mutex6unlockEv",
+      "_ZdlPvm",
+      "_Znwm",
+      "__stack_chk_fail@plt",
+      "memcpy@plt",
+      "memset@plt"
+    ]
+  },
+  {
+    "name": "_ZN4ngfx9BcConvertE8VkFormatS0_PKhjjjjjPh",
+    "value": 179473360,
+    "size": 2540,
+    "ndx": 15,
+    "type": 2,
+    "demangled": "ngfx::BcConvert(VkFormat, VkFormat, unsigned char const*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char*)",
+    "direct_calls": [
+      "_ZNSt6__ndk115__thread_structC2Ev",
+      "_ZNSt6__ndk118condition_variable10notify_oneEv",
+      "_ZNSt6__ndk118condition_variable4waitERNS_11unique_lockINS_5mutexEEE",
+      "_ZNSt6__ndk120__throw_system_errorEiPKc",
+      "_ZNSt6__ndk15dequeINS_4pairINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_6vectorIhNS5_IhEEEEEENS5_ISB_EEE12emplace_backIJRS7_SA_EEERSB_DpOT_",
+      "_ZNSt6__ndk15mutex4lockEv",
+      "_ZNSt6__ndk15mutex6unlockEv",
+      "_ZNSt6__ndk16chrono12steady_clock3nowEv",
+      "_ZNSt6__ndk16thread20hardware_concurrencyEv",
+      "_ZNSt6__ndk16thread4joinEv",
+      "_ZNSt6__ndk16threadD2Ev",
+      "_ZdlPvm",
+      "_Znwm",
+      "__stack_chk_fail@plt",
+      "fclose@plt",
+      "fopen@plt",
+      "fread@plt",
+      "memcpy@plt",
+      "memmove@plt",
+      "pthread_create@plt",
+      "strlen@plt"
+    ]
+  },
+  {
+    "name": "_ZN4ngfx3nat7SyncNowEv",
+    "value": 179864540,
+    "size": 164,
+    "ndx": 15,
+    "type": 2,
+    "demangled": "ngfx::nat::SyncNow()",
+    "direct_calls": [
+      "_ZNSt6__ndk115recursive_mutex4lockEv",
+      "_ZNSt6__ndk115recursive_mutex6unlockEv"
+    ]
+  },
+  {
+    "name": "_ZN4ngfx6BcInitEb",
+    "value": 179470972,
+    "size": 2020,
+    "ndx": 15,
+    "type": 2,
+    "demangled": "ngfx::BcInit(bool)",
+    "direct_calls": [
+      "_ZN3tcx9astc_initEv",
+      "_ZN4ngfx3LogEPKcz",
+      "_ZNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc",
+      "_ZNSt6__ndk115__thread_structC2Ev",
+      "_ZNSt6__ndk120__throw_system_errorEiPKc",
+      "_ZNSt6__ndk16thread6detachEv",
+      "_ZNSt6__ndk16threadD2Ev",
+      "_ZdlPvm",
+      "_Znwm",
+      "__stack_chk_fail@plt",
+      "access@plt",
+      "closedir@plt",
+      "fclose@plt",
+      "fopen@plt",
+      "fscanf@plt",
+      "getenv@plt",
+      "memcpy@plt",
+      "memmove@plt",
+      "mkdir@plt",
+      "opendir@plt",
+      "pthread_create@plt",
+      "readdir@plt",
+      "stat@plt",
+      "statvfs@plt",
+      "strlen@plt"
+    ]
+  },
+  {
+    "name": "_Z20CryInflateFastNativeP3Cpu",
+    "value": 180735068,
+    "size": 708,
+    "ndx": 15,
+    "type": 2,
+    "demangled": "CryInflateFastNative(Cpu*)",
+    "direct_calls": [
+      "_Z12ModuleByNameRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE",
+      "_Z3LogPKcz",
+      "_Z5NowNsv",
+      "_Z8DataRootv",
+      "_ZN12inflate_core11InflateFastEPhjPKS0_jj",
+      "_ZdlPvm",
+      "__cxa_guard_acquire",
+      "__cxa_guard_release",
+      "__stack_chk_fail@plt",
+      "access@plt"
+    ]
+  },
+  {
+    "name": "_Z8DispatchP3Cpum",
+    "value": 179457520,
+    "size": 804,
+    "ndx": 15,
+    "type": 2,
+    "demangled": "Dispatch(Cpu*, unsigned long)",
+    "direct_calls": [
+      "_Z11RecompFatalPKc",
+      "_Z12HostDispatchP3Cpum",
+      "_Z17HostUnknownTargetP3Cpum",
+      "_Z19LookupGuestFunctionm",
+      "_Z7HostLogPKcz",
+      "__stack_chk_fail@plt"
+    ]
+  },
+  {
+    "name": "_Z12PrecacheTickm",
+    "value": 180880520,
+    "size": 3056,
+    "ndx": 15,
+    "type": 2,
+    "demangled": "PrecacheTick(unsigned long)",
+    "direct_calls": [
+      "NgfxBcCacheBlocking",
+      "NgfxBcStats",
+      "_Z11RestartGamev",
+      "_Z12GameFrontEndv",
+      "_Z14GameLevelStatev",
+      "_Z16CurrentLevelNamev",
+      "_Z3LogPKcz",
+      "_Z9AudioMuteb",
+      "_ZNSt6__ndk15mutex4lockEv",
+      "_ZNSt6__ndk15mutex6unlockEv",
+      "_ZNSt6__ndk16chrono12steady_clock3nowEv",
+      "_ZdlPvm",
+      "__stack_chk_fail@plt",
+      "memcmp@plt"
+    ]
+  },
+  {
+    "name": "_ZN4ngfx17ShaderStoreReportEv",
+    "value": 179943992,
+    "size": 268,
+    "ndx": 15,
+    "type": 2,
+    "demangled": "ngfx::ShaderStoreReport()",
+    "direct_calls": [
+      "_ZNSt6__ndk15mutex4lockEv",
+      "_ZNSt6__ndk15mutex6unlockEv",
+      "_Znwm",
+      "__stack_chk_fail@plt",
+      "memcpy@plt",
+      "strlen@plt"
+    ]
+  },
+  {
+    "name": "_ZN4ngfx7NDevice21GraphicsPipelineAsyncERKNS_11GraphicsKeyENSt6__ndk18functionIFvvEEE",
+    "value": 180032468,
+    "size": 1136,
+    "ndx": 15,
+    "type": 2,
+    "demangled": "ngfx::NDevice::GraphicsPipelineAsync(ngfx::GraphicsKey const&, std::__ndk1::function<void ()>)",
+    "direct_calls": [
+      "_ZNSt6__ndk112__hash_tableIN4ngfx11GraphicsKeyENS1_7KeyHashENS_8equal_toIS2_EENS_9allocatorIS2_EEE25__emplace_unique_key_argsIS2_JRKS2_EEENS_4pairINS_15__hash_iteratorIPNS_11__hash_nodeIS2_PvEEEEbEERKT_DpOT0_",
+      "_ZNSt6__ndk115__thread_structC2Ev",
+      "_ZNSt6__ndk118condition_variable10notify_oneEv",
+      "_ZNSt6__ndk120__throw_system_errorEiPKc",
+      "_ZNSt6__ndk15mutex4lockEv",
+      "_ZNSt6__ndk15mutex6unlockEv",
+      "_ZNSt6__ndk16thread6detachEv",
+      "_ZNSt6__ndk16threadD2Ev",
+      "_Znwm",
+      "__stack_chk_fail@plt",
+      "memcmp@plt",
+      "pthread_create@plt"
+    ]
+  },
+  {
+    "name": "NgfxSetFrameGenWanted",
+    "value": 179781528,
+    "size": 20,
+    "ndx": 15,
+    "type": 2,
+    "demangled": "NgfxSetFrameGenWanted",
+    "direct_calls": []
+  },
+  {
+    "name": "_ZN4ngfx4Core17SavePipelineCacheEbb",
+    "value": 179722400,
+    "size": 248,
+    "ndx": 15,
+    "type": 2,
+    "demangled": "ngfx::Core::SavePipelineCache(bool, bool)",
+    "direct_calls": [
+      "_ZNSt6__ndk115__thread_structC2Ev",
+      "_ZNSt6__ndk120__throw_system_errorEiPKc",
+      "_ZNSt6__ndk16thread6detachEv",
+      "_ZNSt6__ndk16threadD2Ev",
+      "_Znwm",
+      "__stack_chk_fail@plt",
+      "pthread_create@plt"
+    ]
+  },
+  {
+    "name": "_Z19CryBucketSizeNativeP3Cpu",
+    "value": 180734392,
+    "size": 676,
+    "ndx": 15,
+    "type": 2,
+    "demangled": "CryBucketSizeNative(Cpu*)",
+    "direct_calls": [
+      "_Z12ModuleByNameRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE",
+      "_ZNSt6__ndk111__introsortINS_17_ClassicAlgPolicyERNS_6__lessIvvEEPNS_4pairImmEELb0EEEvT1_S8_T0_NS_15iterator_traitsIS8_E15difference_typeEb",
+      "_ZNSt6__ndk15mutex4lockEv",
+      "_ZNSt6__ndk15mutex6unlockEv",
+      "_ZdlPvm",
+      "_Znwm",
+      "__stack_chk_fail@plt"
+    ]
+  },
+  {
+    "name": "_ZN4ngfx9SlicePool7CollectEm",
+    "value": 179712640,
+    "size": 880,
+    "ndx": 15,
+    "type": 2,
+    "demangled": "ngfx::SlicePool::Collect(unsigned long)",
+    "direct_calls": [
+      "_ZN4ngfx9Allocator4FreeERNS_10AllocationE",
+      "_ZN4ngfx9SlicePool13FlushReleasesEv",
+      "_ZNSt6__ndk15mutex4lockEv",
+      "_ZNSt6__ndk15mutex6unlockEv",
+      "_ZNSt6__ndk16chrono12steady_clock3nowEv",
+      "_ZdlPvm",
+      "__stack_chk_fail@plt"
+    ]
+  },
+  {
+    "name": "_Z17PrecacheAtStartOnv",
+    "value": 180168916,
+    "size": 16,
+    "ndx": 15,
+    "type": 2,
+    "demangled": "PrecacheAtStartOn()",
+    "direct_calls": []
+  },
+  {
+    "name": "_ZN4ngfx11DriverProbeERKNSt6__ndk16vectorIjNS0_9allocatorIjEEEES6_",
+    "value": 179891164,
+    "size": 6884,
+    "ndx": 15,
+    "type": 2,
+    "demangled": "ngfx::DriverProbe(std::__ndk1::vector<unsigned int, std::__ndk1::allocator<unsigned int> > const&, std::__ndk1::vector<unsigned int, std::__ndk1::allocator<unsigned int> > const&)",
+    "direct_calls": [
+      "_ZN4ngfx3LogEPKcz",
+      "_ZN4ngfx4Core11QueueAccessEv",
+      "_ZN4ngfx4Core12FreeReadbackERKNS_5SliceE",
+      "_ZN4ngfx4Core8ReadbackEm",
+      "_ZN4ngfx9Allocator4FreeERNS_10AllocationE",
+      "_ZN4ngfx9Allocator8AllocateERK20VkMemoryRequirementsNS_6MemUseEb",
+      "_ZNSt6__ndk15mutex6unlockEv",
+      "_ZNSt6__ndk16vectorI14VkDynamicStateNS_9allocatorIS1_EEE18__assign_with_sizeB8nn210000IPKS1_S7_EEvT_T0_l",
+      "_ZNSt6__ndk16vectorI14VkDynamicStateNS_9allocatorIS1_EEE18__insert_with_sizeB8nn210000IPKS1_S7_EENS_11__wrap_iterIPS1_EENS8_IS7_EET_T0_l",
+      "_ZdlPvm",
+      "__stack_chk_fail@plt",
+      "memset@plt"
+    ]
+  },
+  {
+    "name": "_Z12HostDispatchP3Cpum",
+    "value": 180302928,
+    "size": 752,
+    "ndx": 15,
+    "type": 2,
+    "demangled": "HostDispatch(Cpu*, unsigned long)",
+    "direct_calls": [
+      "_Z3LogPKcz",
+      "_ZNSt6__ndk111__call_onceERVmPvPFvS2_E",
+      "__cxa_atexit@plt",
+      "__cxa_guard_acquire",
+      "__cxa_guard_release",
+      "__stack_chk_fail@plt",
+      "clock_gettime@plt",
+      "strcmp@plt"
+    ]
+  },
+  {
+    "name": "_ZN4ngfx3nat7EnabledEv",
+    "value": 179824264,
+    "size": 96,
+    "ndx": 15,
+    "type": 2,
+    "demangled": "ngfx::nat::Enabled()",
+    "direct_calls": [
+      "__cxa_guard_acquire",
+      "__cxa_guard_release"
+    ]
+  },
+  {
+    "name": "NgfxBcCacheBlocking",
+    "value": 179477564,
+    "size": 32,
+    "ndx": 15,
+    "type": 2,
+    "demangled": "NgfxBcCacheBlocking",
+    "direct_calls": [
+      "_ZNSt6__ndk118condition_variable10notify_allEv"
+    ]
+  },
+  {
+    "name": "_ZN4ngfx9SlicePool3GetEm",
+    "value": 179706504,
+    "size": 980,
+    "ndx": 15,
+    "type": 2,
+    "demangled": "ngfx::SlicePool::Get(unsigned long)",
+    "direct_calls": [
+      "_ZN4ngfx3LogEPKcz",
+      "_ZN4ngfx4Core7ReclaimEv",
+      "_ZN4ngfx9SlicePool6GetBigEm",
+      "_ZN4ngfx9SlicePool9GetLockedEj",
+      "_ZNSt6__ndk15mutex4lockEv",
+      "_ZNSt6__ndk15mutex6unlockEv",
+      "__cxa_thread_atexit",
+      "__stack_chk_fail@plt"
+    ]
+  },
+  {
+    "name": "_ZN4ngfx15BcConvertedSizeE8VkFormatjjj",
+    "value": 179473252,
+    "size": 108,
+    "ndx": 15,
+    "type": 2,
+    "demangled": "ngfx::BcConvertedSize(VkFormat, unsigned int, unsigned int, unsigned int)",
+    "direct_calls": []
+  },
+  {
+    "name": "_ZN4ngfx8SetCache4FindEPKmj",
+    "value": 179566296,
+    "size": 352,
+    "ndx": 15,
+    "type": 2,
+    "demangled": "ngfx::SetCache::Find(unsigned long const*, unsigned int)",
+    "direct_calls": [
+      "memcmp@plt"
+    ]
+  },
+  {
+    "name": "_Z19LookupGuestFunctionm",
+    "value": 179456696,
+    "size": 308,
+    "ndx": 15,
+    "type": 2,
+    "demangled": "LookupGuestFunction(unsigned long)",
+    "direct_calls": []
+  },
+  {
+    "name": "_ZN4ngfx16AsyncPipelinesOnEv",
+    "value": 180033604,
+    "size": 96,
+    "ndx": 15,
+    "type": 2,
+    "demangled": "ngfx::AsyncPipelinesOn()",
+    "direct_calls": [
+      "__cxa_guard_acquire",
+      "__cxa_guard_release"
+    ]
+  }
+]

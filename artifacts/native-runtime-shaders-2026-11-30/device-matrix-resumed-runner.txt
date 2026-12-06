@@ -1,0 +1,13 @@
+REUSE_VERIFIED system-menu0
+REUSE_VERIFIED system-menu1
+REUSE_VERIFIED system-menu2
+VERIFIED_EXISTING_READBACK system-menu3
+{"case": "system-menu4", "driver": "system", "rendered": true, "passed": true, "max_error": 0, "native_baseline_byte_exact": true}
+Traceback (most recent call last):
+  File "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-runtime-shaders-2026-11-30/device_suite.py", line 75, in <module>
+    run('pull',remote,str(local));row=validate(name,driver,packet,prior,local,tag,profile,aniso);results.append(row);print(json.dumps({k:row[k] for k in ['case','driver','rendered','passed','max_error','native_baseline_byte_exact']}),flush=True)
+                                      ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-runtime-shaders-2026-11-30/device_suite.py", line 36, in validate
+    previous=json.loads((prior/'native-result.json').read_text());assert current['max_error']==previous['max_error'] and current['passed']==previous['passed']
+                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

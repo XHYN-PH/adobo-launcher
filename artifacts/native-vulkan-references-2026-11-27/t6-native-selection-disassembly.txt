@@ -1,0 +1,526 @@
+
+artifacts/native-vulkan-references-2026-11-27/t6-apk/lib/arm64-v8a/libt6host.so:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000023dff4 <GfxApi_VulkanAsyncPipelines>:
+  23dff4: a9be7bfd     	stp	x29, x30, [sp, #-0x20]!
+  23dff8: f9000bf3     	str	x19, [sp, #0x10]
+  23dffc: 910003fd     	mov	x29, sp
+  23e000: b0000c48     	adrp	x8, 0x3c7000 <vk+0x62c0>
+  23e004: 91344108     	add	x8, x8, #0xd10
+  23e008: 08dffd09     	ldarb	w9, [x8]
+  23e00c: b0000c48     	adrp	x8, 0x3c7000 <vk+0x62c0>
+  23e010: 360000a9     	tbz	w9, #0x0, 0x23e024 <GfxApi_VulkanAsyncPipelines+0x30>
+  23e014: b94d0900     	ldr	w0, [x8, #0xd08]
+  23e018: f9400bf3     	ldr	x19, [sp, #0x10]
+  23e01c: a8c27bfd     	ldp	x29, x30, [sp], #0x20
+  23e020: d65f03c0     	ret
+  23e024: b0000c40     	adrp	x0, 0x3c7000 <vk+0x62c0>
+  23e028: 91344000     	add	x0, x0, #0xd10
+  23e02c: 940446d5     	bl	0x34fb80 <__cxa_guard_acquire@plt>
+  23e030: b0000c48     	adrp	x8, 0x3c7000 <vk+0x62c0>
+  23e034: 34ffff00     	cbz	w0, 0x23e014 <GfxApi_VulkanAsyncPipelines+0x20>
+  23e038: d0fff440     	adrp	x0, 0xc8000
+  23e03c: 910f6400     	add	x0, x0, #0x3d9
+  23e040: 940446c8     	bl	0x34fb60 <getenv@plt>
+  23e044: b40000a0     	cbz	x0, 0x23e058 <GfxApi_VulkanAsyncPipelines+0x64>
+  23e048: 39400008     	ldrb	w8, [x0]
+  23e04c: 7100c11f     	cmp	w8, #0x30
+  23e050: 1a9f07e8     	cset	w8, ne
+  23e054: 14000002     	b	0x23e05c <GfxApi_VulkanAsyncPipelines+0x68>
+  23e058: 52800028     	mov	w8, #0x1                // =1
+  23e05c: b0000c53     	adrp	x19, 0x3c7000 <vk+0x62c0>
+  23e060: b0000c40     	adrp	x0, 0x3c7000 <vk+0x62c0>
+  23e064: 91344000     	add	x0, x0, #0xd10
+  23e068: b90d0a68     	str	w8, [x19, #0xd08]
+  23e06c: 940446c9     	bl	0x34fb90 <__cxa_guard_release@plt>
+  23e070: aa1303e8     	mov	x8, x19
+  23e074: 17ffffe8     	b	0x23e014 <GfxApi_VulkanAsyncPipelines+0x20>
+
+0000000000244988 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window>:
+  244988: d10283ff     	sub	sp, sp, #0xa0
+  24498c: a9057bfd     	stp	x29, x30, [sp, #0x50]
+  244990: a90667fa     	stp	x26, x25, [sp, #0x60]
+  244994: a9075ff8     	stp	x24, x23, [sp, #0x70]
+  244998: a90857f6     	stp	x22, x21, [sp, #0x80]
+  24499c: a9094ff4     	stp	x20, x19, [sp, #0x90]
+  2449a0: 910143fd     	add	x29, sp, #0x50
+  2449a4: d53bd058     	mrs	x24, TPIDR_EL0
+  2449a8: f0000c0a     	adrp	x10, 0x3c7000 <vk+0x62c0>
+  2449ac: f9401708     	ldr	x8, [x24, #0x28]
+  2449b0: f81f83a8     	stur	x8, [x29, #-0x8]
+  2449b4: 39400039     	ldrb	w25, [x1]
+  2449b8: f9400428     	ldr	x8, [x1, #0x8]
+  2449bc: f9071542     	str	x2, [x10, #0xe28]
+  2449c0: 5280010a     	mov	w10, #0x8               // =8
+  2449c4: 390037ff     	strb	wzr, [sp, #0xd]
+  2449c8: d341ff29     	lsr	x9, x25, #1
+  2449cc: 7200033f     	tst	w25, #0x1
+  2449d0: 390023ea     	strb	w10, [sp, #0x8]
+  2449d4: 9a880135     	csel	x21, x9, x8, eq
+  2449d8: 528f0c88     	mov	w8, #0x7864             // =30820
+  2449dc: 910036ba     	add	x26, x21, #0xd
+  2449e0: 72a62628     	movk	w8, #0x3131, lsl #16
+  2449e4: b100435f     	cmn	x26, #0x10
+  2449e8: b80093e8     	stur	w8, [sp, #0x9]
+  2449ec: 540016e2     	b.hs	0x244cc8 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x340>
+  2449f0: aa0103f4     	mov	x20, x1
+  2449f4: aa0003f3     	mov	x19, x0
+  2449f8: f1005f5f     	cmp	x26, #0x17
+  2449fc: 54000142     	b.hs	0x244a24 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x9c>
+  244a00: 910083e9     	add	x9, sp, #0x20
+  244a04: 531f7b48     	lsl	w8, w26, #1
+  244a08: a9027fff     	stp	xzr, xzr, [sp, #0x20]
+  244a0c: b2400136     	orr	x22, x9, #0x1
+  244a10: f9001bff     	str	xzr, [sp, #0x30]
+  244a14: aa1603f7     	mov	x23, x22
+  244a18: 390083e8     	strb	w8, [sp, #0x20]
+  244a1c: b5000195     	cbnz	x21, 0x244a4c <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0xc4>
+  244a20: 14000011     	b	0x244a64 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0xdc>
+  244a24: b2400f48     	orr	x8, x26, #0xf
+  244a28: 91000517     	add	x23, x8, #0x1
+  244a2c: aa1703e0     	mov	x0, x23
+  244a30: 94042ef8     	bl	0x350610 <_Znwm@plt>
+  244a34: b24002e8     	orr	x8, x23, #0x1
+  244a38: 910083e9     	add	x9, sp, #0x20
+  244a3c: aa0003f6     	mov	x22, x0
+  244a40: a90283fa     	stp	x26, x0, [sp, #0x28]
+  244a44: b2400137     	orr	x23, x9, #0x1
+  244a48: f90013e8     	str	x8, [sp, #0x20]
+  244a4c: f9400a88     	ldr	x8, [x20, #0x10]
+  244a50: 7200033f     	tst	w25, #0x1
+  244a54: aa1603e0     	mov	x0, x22
+  244a58: aa1503e2     	mov	x2, x21
+  244a5c: 9a941501     	csinc	x1, x8, x20, ne
+  244a60: 94043044     	bl	0x350b70 <memmove@plt>
+  244a64: 90fff4c8     	adrp	x8, 0xdc000
+  244a68: 91128908     	add	x8, x8, #0x4a2
+  244a6c: 8b1502ca     	add	x10, x22, x21
+  244a70: f9400109     	ldr	x9, [x8]
+  244a74: f8405108     	ldur	x8, [x8, #0x5]
+  244a78: 3900355f     	strb	wzr, [x10, #0xd]
+  244a7c: d0fff4e1     	adrp	x1, 0xe2000
+  244a80: 9101a421     	add	x1, x1, #0x69
+  244a84: 910023f9     	add	x25, sp, #0x8
+  244a88: f9000149     	str	x9, [x10]
+  244a8c: f8005148     	stur	x8, [x10, #0x5]
+  244a90: 394083fa     	ldrb	w26, [sp, #0x20]
+  244a94: f9401bf6     	ldr	x22, [sp, #0x30]
+  244a98: 7200035f     	tst	w26, #0x1
+  244a9c: 9a9602e0     	csel	x0, x23, x22, eq
+  244aa0: 94042c40     	bl	0x34fba0 <fopen@plt>
+  244aa4: aa0003f5     	mov	x21, x0
+  244aa8: 3600007a     	tbz	w26, #0x0, 0x244ab4 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x12c>
+  244aac: aa1603e0     	mov	x0, x22
+  244ab0: 94042ee8     	bl	0x350650 <_ZdlPv@plt>
+  244ab4: b2400336     	orr	x22, x25, #0x1
+  244ab8: b4000635     	cbz	x21, 0x244b7c <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x1f4>
+  244abc: 6f00e400     	movi	v0.2d, #0000000000000000
+  244ac0: 910083e0     	add	x0, sp, #0x20
+  244ac4: 52800401     	mov	w1, #0x20               // =32
+  244ac8: aa1503e2     	mov	x2, x21
+  244acc: ad0103e0     	stp	q0, q0, [sp, #0x20]
+  244ad0: 94042c3c     	bl	0x34fbc0 <fgets@plt>
+  244ad4: b4000080     	cbz	x0, 0x244ae4 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x15c>
+  244ad8: 910023e0     	add	x0, sp, #0x8
+  244adc: 910083e1     	add	x1, sp, #0x20
+  244ae0: 94042e0c     	bl	0x350310 <_ZNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc@plt>
+  244ae4: aa1503e0     	mov	x0, x21
+  244ae8: 94042c42     	bl	0x34fbf0 <fclose@plt>
+  244aec: 394023f5     	ldrb	w21, [sp, #0x8]
+  244af0: f9400be8     	ldr	x8, [sp, #0x10]
+  244af4: d341fea9     	lsr	x9, x21, #1
+  244af8: 720002bf     	tst	w21, #0x1
+  244afc: 1a9f17eb     	cset	w11, eq
+  244b00: 9a88012a     	csel	x10, x9, x8, eq
+  244b04: b40003ea     	cbz	x10, 0x244b80 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x1f8>
+  244b08: d2848009     	mov	x9, #0x2400             // =9216
+  244b0c: 52800028     	mov	w8, #0x1                // =1
+  244b10: f2c00029     	movk	x9, #0x1, lsl #32
+  244b14: 1400000c     	b	0x244b44 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x1bc>
+  244b18: 531f794b     	lsl	w11, w10, #1
+  244b1c: aa1603ec     	mov	x12, x22
+  244b20: 390023eb     	strb	w11, [sp, #0x8]
+  244b24: 382a699f     	strb	wzr, [x12, x10]
+  244b28: 394023f5     	ldrb	w21, [sp, #0x8]
+  244b2c: f9400bea     	ldr	x10, [sp, #0x10]
+  244b30: d341feab     	lsr	x11, x21, #1
+  244b34: 720002bf     	tst	w21, #0x1
+  244b38: 9a8a016a     	csel	x10, x11, x10, eq
+  244b3c: 1a9f17eb     	cset	w11, eq
+  244b40: b400020a     	cbz	x10, 0x244b80 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x1f8>
+  244b44: f9400fec     	ldr	x12, [sp, #0x18]
+  244b48: 7200017f     	tst	w11, #0x1
+  244b4c: 9a8c12cd     	csel	x13, x22, x12, ne
+  244b50: 8b0a01ad     	add	x13, x13, x10
+  244b54: 385ff1ad     	ldurb	w13, [x13, #-0x1]
+  244b58: 9acd210e     	lsl	x14, x8, x13
+  244b5c: 710081bf     	cmp	w13, #0x20
+  244b60: 8a0901cd     	and	x13, x14, x9
+  244b64: fa4099a4     	ccmp	x13, #0x0, #0x4, ls
+  244b68: 540000c0     	b.eq	0x244b80 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x1f8>
+  244b6c: d100054a     	sub	x10, x10, #0x1
+  244b70: 3707fd4b     	tbnz	w11, #0x0, 0x244b18 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x190>
+  244b74: f9000bea     	str	x10, [sp, #0x10]
+  244b78: 17ffffeb     	b	0x244b24 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x19c>
+  244b7c: 52800115     	mov	w21, #0x8               // =8
+  244b80: d0fff420     	adrp	x0, 0xca000
+  244b84: 9117c800     	add	x0, x0, #0x5f2
+  244b88: 94042bf6     	bl	0x34fb60 <getenv@plt>
+  244b8c: b40000a0     	cbz	x0, 0x244ba0 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x218>
+  244b90: aa0003e1     	mov	x1, x0
+  244b94: 910023e0     	add	x0, sp, #0x8
+  244b98: 94042dde     	bl	0x350310 <_ZNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc@plt>
+  244b9c: 394023f5     	ldrb	w21, [sp, #0x8]
+  244ba0: f9400fe8     	ldr	x8, [sp, #0x18]
+  244ba4: 720002bf     	tst	w21, #0x1
+  244ba8: d0fff420     	adrp	x0, 0xca000
+  244bac: 9117c800     	add	x0, x0, #0x5f2
+  244bb0: 9a8802d5     	csel	x21, x22, x8, eq
+  244bb4: 94042beb     	bl	0x34fb60 <getenv@plt>
+  244bb8: f0fff4a8     	adrp	x8, 0xdb000
+  244bbc: 911d0d08     	add	x8, x8, #0x743
+  244bc0: f100001f     	cmp	x0, #0x0
+  244bc4: f0fff429     	adrp	x9, 0xcb000
+  244bc8: 91294d29     	add	x9, x9, #0xa53
+  244bcc: 9a880122     	csel	x2, x9, x8, eq
+  244bd0: b0fff4e0     	adrp	x0, 0xe1000
+  244bd4: 910ce800     	add	x0, x0, #0x33a
+  244bd8: aa1503e1     	mov	x1, x21
+  244bdc: 94042b7d     	bl	0x34f9d0 <_ZN9t6android3logEPKcz@plt>
+  244be0: 394023e8     	ldrb	w8, [sp, #0x8]
+  244be4: f9400be9     	ldr	x9, [sp, #0x10]
+  244be8: d341fd0a     	lsr	x10, x8, #1
+  244bec: 7200011f     	tst	w8, #0x1
+  244bf0: 9a890149     	csel	x9, x10, x9, eq
+  244bf4: f100193f     	cmp	x9, #0x6
+  244bf8: 54000181     	b.ne	0x244c28 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x2a0>
+  244bfc: f9400fe9     	ldr	x9, [sp, #0x18]
+  244c00: 7200011f     	tst	w8, #0x1
+  244c04: 528eaeca     	mov	w10, #0x7576            // =30070
+  244c08: 72ad6d8a     	movk	w10, #0x6b6c, lsl #16
+  244c0c: 9a8902c8     	csel	x8, x22, x9, eq
+  244c10: b9400109     	ldr	w9, [x8]
+  244c14: 79400908     	ldrh	w8, [x8, #0x4]
+  244c18: 6b0a013f     	cmp	w9, w10
+  244c1c: 528dcc29     	mov	w9, #0x6e61             // =28257
+  244c20: 7a490100     	ccmp	w8, w9, #0x0, eq
+  244c24: 540002a0     	b.eq	0x244c78 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x2f0>
+  244c28: 90fff4a0     	adrp	x0, 0xd8000
+  244c2c: 9125c400     	add	x0, x0, #0x971
+  244c30: 94042b68     	bl	0x34f9d0 <_ZN9t6android3logEPKcz@plt>
+  244c34: 2a1f03f3     	mov	w19, wzr
+  244c38: 394023e8     	ldrb	w8, [sp, #0x8]
+  244c3c: 36000068     	tbz	w8, #0x0, 0x244c48 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x2c0>
+  244c40: f9400fe0     	ldr	x0, [sp, #0x18]
+  244c44: 94042e83     	bl	0x350650 <_ZdlPv@plt>
+  244c48: f9401708     	ldr	x8, [x24, #0x28]
+  244c4c: f85f83a9     	ldur	x9, [x29, #-0x8]
+  244c50: eb09011f     	cmp	x8, x9
+  244c54: 54000621     	b.ne	0x244d18 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x390>
+  244c58: 2a1303e0     	mov	w0, w19
+  244c5c: a9494ff4     	ldp	x20, x19, [sp, #0x90]
+  244c60: a94857f6     	ldp	x22, x21, [sp, #0x80]
+  244c64: a9475ff8     	ldp	x24, x23, [sp, #0x70]
+  244c68: a94667fa     	ldp	x26, x25, [sp, #0x60]
+  244c6c: a9457bfd     	ldp	x29, x30, [sp, #0x50]
+  244c70: 910283ff     	add	sp, sp, #0xa0
+  244c74: d65f03c0     	ret
+  244c78: 39400288     	ldrb	w8, [x20]
+  244c7c: f9400a89     	ldr	x9, [x20, #0x10]
+  244c80: 7200011f     	tst	w8, #0x1
+  244c84: 9a941521     	csinc	x1, x9, x20, ne
+  244c88: d0fff420     	adrp	x0, 0xca000
+  244c8c: 91320c00     	add	x0, x0, #0xc83
+  244c90: 2a1f03e2     	mov	w2, wzr
+  244c94: 94042bb7     	bl	0x34fb70 <setenv@plt>
+  244c98: 90000008     	adrp	x8, 0x244000 <_ZN10VknAdapter14QueryInterfaceERK4GUIDPPv+0xe0>
+  244c9c: 9134710a     	add	x10, x8, #0xd1c
+  244ca0: d503201f     	nop
+  244ca4: 10001809     	adr	x9, 0x244fa4 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x61c>
+  244ca8: d503201f     	nop
+  244cac: 10000908     	adr	x8, 0x244dcc <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x444>
+  244cb0: f9000a68     	str	x8, [x19, #0x10]
+  244cb4: a901aa69     	stp	x9, x10, [x19, #0x18]
+  244cb8: 52800033     	mov	w19, #0x1               // =1
+  244cbc: 394023e8     	ldrb	w8, [sp, #0x8]
+  244cc0: 3707fc08     	tbnz	w8, #0x0, 0x244c40 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x2b8>
+  244cc4: 17ffffe1     	b	0x244c48 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x2c0>
+  244cc8: f9401708     	ldr	x8, [x24, #0x28]
+  244ccc: f85f83a9     	ldur	x9, [x29, #-0x8]
+  244cd0: eb09011f     	cmp	x8, x9
+  244cd4: 54000221     	b.ne	0x244d18 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x390>
+  244cd8: 910083e0     	add	x0, sp, #0x20
+  244cdc: 97fd037d     	bl	0x185ad0 <_ZNSt6__ndk117__compressed_pairINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE5__repES5_EC2B8ne180000INS_18__default_init_tagERKS5_EEOT_OT0_+0xec>
+  244ce0: 14000003     	b	0x244cec <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x364>
+  244ce4: 14000002     	b	0x244cec <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x364>
+  244ce8: 14000001     	b	0x244cec <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x364>
+  244cec: 394023e8     	ldrb	w8, [sp, #0x8]
+  244cf0: aa0003f3     	mov	x19, x0
+  244cf4: 36000068     	tbz	w8, #0x0, 0x244d00 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x378>
+  244cf8: f9400fe0     	ldr	x0, [sp, #0x18]
+  244cfc: 94042e55     	bl	0x350650 <_ZdlPv@plt>
+  244d00: f9401708     	ldr	x8, [x24, #0x28]
+  244d04: f85f83a9     	ldur	x9, [x29, #-0x8]
+  244d08: eb09011f     	cmp	x8, x9
+  244d0c: 54000061     	b.ne	0x244d18 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x390>
+  244d10: aa1303e0     	mov	x0, x19
+  244d14: 940419da     	bl	0x34b47c <elf_soname_patch+0x15b0>
+  244d18: 94042b26     	bl	0x34f9b0 <__stack_chk_fail@plt>
+  244d1c: d10143ff     	sub	sp, sp, #0x50
+  244d20: a9027bfd     	stp	x29, x30, [sp, #0x20]
+  244d24: a90357f6     	stp	x22, x21, [sp, #0x30]
+  244d28: a9044ff4     	stp	x20, x19, [sp, #0x40]
+  244d2c: 910083fd     	add	x29, sp, #0x20
+  244d30: d53bd056     	mrs	x22, TPIDR_EL0
+  244d34: f94016c8     	ldr	x8, [x22, #0x28]
+  244d38: f81f83a8     	stur	x8, [x29, #-0x8]
+  244d3c: b40002e1     	cbz	x1, 0x244d98 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x410>
+  244d40: aa0003f4     	mov	x20, x0
+  244d44: 52800300     	mov	w0, #0x18               // =24
+  244d48: aa0103f3     	mov	x19, x1
+  244d4c: 94042e31     	bl	0x350610 <_Znwm@plt>
+  244d50: d0000968     	adrp	x8, 0x372000 <_ZN3xsk3arc2t69hash_listE+0xee78>
+  244d54: 910003e1     	mov	x1, sp
+  244d58: aa1303e2     	mov	x2, x19
+  244d5c: f9444508     	ldr	x8, [x8, #0x888]
+  244d60: aa0003f5     	mov	x21, x0
+  244d64: 91004108     	add	x8, x8, #0x10
+  244d68: a9007c08     	stp	x8, xzr, [x0]
+  244d6c: 52800028     	mov	w8, #0x1                // =1
+  244d70: b9001008     	str	w8, [x0, #0x10]
+  244d74: 3dc00280     	ldr	q0, [x20]
+  244d78: 3d8003e0     	str	q0, [sp]
+  244d7c: 94043ce9     	bl	0x354120 <_ZN10VknFactory14QueryInterfaceERK4GUIDPPv@plt>
+  244d80: f94002a8     	ldr	x8, [x21]
+  244d84: 2a0003f3     	mov	w19, w0
+  244d88: aa1503e0     	mov	x0, x21
+  244d8c: f9400908     	ldr	x8, [x8, #0x10]
+  244d90: d63f0100     	blr	x8
+  244d94: 14000003     	b	0x244da0 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x418>
+  244d98: 52800af3     	mov	w19, #0x57              // =87
+  244d9c: 72b000f3     	movk	w19, #0x8007, lsl #16
+  244da0: f94016c8     	ldr	x8, [x22, #0x28]
+  244da4: f85f83a9     	ldur	x9, [x29, #-0x8]
+  244da8: eb09011f     	cmp	x8, x9
+  244dac: 540000e1     	b.ne	0x244dc8 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x440>
+  244db0: 2a1303e0     	mov	w0, w19
+  244db4: a9444ff4     	ldp	x20, x19, [sp, #0x40]
+  244db8: a94357f6     	ldp	x22, x21, [sp, #0x30]
+  244dbc: a9427bfd     	ldp	x29, x30, [sp, #0x20]
+  244dc0: 910143ff     	add	sp, sp, #0x50
+  244dc4: d65f03c0     	ret
+  244dc8: 94042afa     	bl	0x34f9b0 <__stack_chk_fail@plt>
+  244dcc: d101c3ff     	sub	sp, sp, #0x70
+  244dd0: a9017bfd     	stp	x29, x30, [sp, #0x10]
+  244dd4: a9026ffc     	stp	x28, x27, [sp, #0x20]
+  244dd8: a90367fa     	stp	x26, x25, [sp, #0x30]
+  244ddc: a9045ff8     	stp	x24, x23, [sp, #0x40]
+  244de0: a90557f6     	stp	x22, x21, [sp, #0x50]
+  244de4: a9064ff4     	stp	x20, x19, [sp, #0x60]
+  244de8: 910043fd     	add	x29, sp, #0x10
+  244dec: f0000c15     	adrp	x21, 0x3c7000 <vk+0x62c0>
+  244df0: 913842b5     	add	x21, x21, #0xe10
+  244df4: 2a0603f6     	mov	w22, w6
+  244df8: 394002aa     	ldrb	w10, [x21]
+  244dfc: f94006a8     	ldr	x8, [x21, #0x8]
+  244e00: a9476fbc     	ldp	x28, x27, [x29, #0x70]
+  244e04: d341fd49     	lsr	x9, x10, #1
+  244e08: a94653b9     	ldp	x25, x20, [x29, #0x60]
+  244e0c: 7200014a     	ands	w10, w10, #0x1
+  244e10: 9a88012b     	csel	x11, x9, x8, eq
+  244e14: b400086b     	cbz	x11, 0x244f20 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x598>
+  244e18: b81fc3b6     	stur	w22, [x29, #-0x4]
+  244e1c: 7100015f     	cmp	w10, #0x0
+  244e20: 528800b5     	mov	w21, #0x4005            // =16389
+  244e24: 9a880128     	csel	x8, x9, x8, eq
+  244e28: 72b00015     	movk	w21, #0x8000, lsl #16
+  244e2c: b50005c8     	cbnz	x8, 0x244ee4 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x55c>
+  244e30: 90fff408     	adrp	x8, 0xc4000
+  244e34: 913cfd08     	add	x8, x8, #0xf3f
+  244e38: f0000c00     	adrp	x0, 0x3c7000 <vk+0x62c0>
+  244e3c: 91384000     	add	x0, x0, #0xe10
+  244e40: b9000be1     	str	w1, [sp, #0x8]
+  244e44: aa0803e1     	mov	x1, x8
+  244e48: 2a0503f7     	mov	w23, w5
+  244e4c: aa0403f8     	mov	x24, x4
+  244e50: 2a0303f6     	mov	w22, w3
+  244e54: aa0203fa     	mov	x26, x2
+  244e58: aa0703f3     	mov	x19, x7
+  244e5c: 94042d2d     	bl	0x350310 <_ZNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc@plt>
+  244e60: f0fff3e0     	adrp	x0, 0xc3000
+  244e64: 911c5800     	add	x0, x0, #0x716
+  244e68: 94042ada     	bl	0x34f9d0 <_ZN9t6android3logEPKcz@plt>
+  244e6c: 90fff4c0     	adrp	x0, 0xdc000
+  244e70: 9137b400     	add	x0, x0, #0xded
+  244e74: 94042ad7     	bl	0x34f9d0 <_ZN9t6android3logEPKcz@plt>
+  244e78: d0fff520     	adrp	x0, 0xea000
+  244e7c: 91273400     	add	x0, x0, #0x9cd
+  244e80: 90fff401     	adrp	x1, 0xc4000
+  244e84: 913cfc21     	add	x1, x1, #0xf3f
+  244e88: 94042ad2     	bl	0x34f9d0 <_ZN9t6android3logEPKcz@plt>
+  244e8c: f0000c08     	adrp	x8, 0x3c7000 <vk+0x62c0>
+  244e90: b9400be1     	ldr	w1, [sp, #0x8]
+  244e94: aa1303e7     	mov	x7, x19
+  244e98: 397b9108     	ldrb	w8, [x8, #0xee4]
+  244e9c: aa1a03e2     	mov	x2, x26
+  244ea0: 2a1603e3     	mov	w3, w22
+  244ea4: aa1803e4     	mov	x4, x24
+  244ea8: 2a1703e5     	mov	w5, w23
+  244eac: 350001c8     	cbnz	w8, 0x244ee4 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x55c>
+  244eb0: f0000c00     	adrp	x0, 0x3c7000 <vk+0x62c0>
+  244eb4: 913ac000     	add	x0, x0, #0xeb0
+  244eb8: 94042b8e     	bl	0x34fcf0 <_ZN9t6android9load_dxvkERNS_7DxvkApiE@plt>
+  244ebc: b9400be1     	ldr	w1, [sp, #0x8]
+  244ec0: aa1303e7     	mov	x7, x19
+  244ec4: aa1a03e2     	mov	x2, x26
+  244ec8: 2a1603e3     	mov	w3, w22
+  244ecc: aa1803e4     	mov	x4, x24
+  244ed0: 2a1703e5     	mov	w5, w23
+  244ed4: 12000008     	and	w8, w0, #0x1
+  244ed8: f0000c09     	adrp	x9, 0x3c7000 <vk+0x62c0>
+  244edc: 393b9128     	strb	w8, [x9, #0xee4]
+  244ee0: 360003a0     	tbz	w0, #0x0, 0x244f54 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x5cc>
+  244ee4: f0000c08     	adrp	x8, 0x3c7000 <vk+0x62c0>
+  244ee8: f9476108     	ldr	x8, [x8, #0xec0]
+  244eec: b4000348     	cbz	x8, 0x244f54 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x5cc>
+  244ef0: a9076fbc     	stp	x28, x27, [x29, #0x70]
+  244ef4: aa1f03e0     	mov	x0, xzr
+  244ef8: a90653b9     	stp	x25, x20, [x29, #0x60]
+  244efc: b85fc3a6     	ldur	w6, [x29, #-0x4]
+  244f00: a9464ff4     	ldp	x20, x19, [sp, #0x60]
+  244f04: a94557f6     	ldp	x22, x21, [sp, #0x50]
+  244f08: a9445ff8     	ldp	x24, x23, [sp, #0x40]
+  244f0c: a94367fa     	ldp	x26, x25, [sp, #0x30]
+  244f10: a9426ffc     	ldp	x28, x27, [sp, #0x20]
+  244f14: a9417bfd     	ldp	x29, x30, [sp, #0x10]
+  244f18: 9101c3ff     	add	sp, sp, #0x70
+  244f1c: d61f0100     	br	x8
+  244f20: 290087e3     	stp	w3, w1, [sp, #0x4]
+  244f24: aa0203fa     	mov	x26, x2
+  244f28: aa0403f8     	mov	x24, x4
+  244f2c: aa0703e0     	mov	x0, x7
+  244f30: aa1903e1     	mov	x1, x25
+  244f34: aa1403e2     	mov	x2, x20
+  244f38: aa1c03e3     	mov	x3, x28
+  244f3c: aa1b03e4     	mov	x4, x27
+  244f40: 2a0503f7     	mov	w23, w5
+  244f44: aa0703f3     	mov	x19, x7
+  244f48: 9400094c     	bl	0x247478 <_ZNSt6__ndk112__hash_tableINS_17__hash_value_typeIPvP10VknContextEENS_22__unordered_map_hasherIS2_S5_NS_4hashIS2_EENS_8equal_toIS2_EELb1EEENS_21__unordered_map_equalIS2_S5_SA_S8_Lb1EEENS_9allocatorIS5_EEE11__do_rehashILb1EEEvm+0x15c>
+  244f4c: 37f80160     	tbnz	w0, #0x1f, 0x244f78 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x5f0>
+  244f50: 2a1f03f5     	mov	w21, wzr
+  244f54: 2a1503e0     	mov	w0, w21
+  244f58: a9464ff4     	ldp	x20, x19, [sp, #0x60]
+  244f5c: a94557f6     	ldp	x22, x21, [sp, #0x50]
+  244f60: a9445ff8     	ldp	x24, x23, [sp, #0x40]
+  244f64: a94367fa     	ldp	x26, x25, [sp, #0x30]
+  244f68: a9426ffc     	ldp	x28, x27, [sp, #0x20]
+  244f6c: a9417bfd     	ldp	x29, x30, [sp, #0x10]
+  244f70: 9101c3ff     	add	sp, sp, #0x70
+  244f74: d65f03c0     	ret
+  244f78: b81fc3b6     	stur	w22, [x29, #-0x4]
+  244f7c: 394002aa     	ldrb	w10, [x21]
+  244f80: f94006a8     	ldr	x8, [x21, #0x8]
+  244f84: 294087e3     	ldp	w3, w1, [sp, #0x4]
+  244f88: d341fd49     	lsr	x9, x10, #1
+  244f8c: 1200014a     	and	w10, w10, #0x1
+  244f90: 2a1703e5     	mov	w5, w23
+  244f94: aa1803e4     	mov	x4, x24
+  244f98: aa1a03e2     	mov	x2, x26
+  244f9c: aa1303e7     	mov	x7, x19
+  244fa0: 17ffff9f     	b	0x244e1c <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x494>
+  244fa4: a9ba7bfd     	stp	x29, x30, [sp, #-0x60]!
+  244fa8: a9016ffc     	stp	x28, x27, [sp, #0x10]
+  244fac: a90267fa     	stp	x26, x25, [sp, #0x20]
+  244fb0: a9035ff8     	stp	x24, x23, [sp, #0x30]
+  244fb4: a90457f6     	stp	x22, x21, [sp, #0x40]
+  244fb8: a9054ff4     	stp	x20, x19, [sp, #0x50]
+  244fbc: 910003fd     	mov	x29, sp
+  244fc0: f0000c1c     	adrp	x28, 0x3c7000 <vk+0x62c0>
+  244fc4: 9138439c     	add	x28, x28, #0xe10
+  244fc8: aa0703f3     	mov	x19, x7
+  244fcc: 3940038a     	ldrb	w10, [x28]
+  244fd0: f9400788     	ldr	x8, [x28, #0x8]
+  244fd4: 2a0603f4     	mov	w20, w6
+  244fd8: a9466fb9     	ldp	x25, x27, [x29, #0x60]
+  244fdc: 2a0503f5     	mov	w21, w5
+  244fe0: d341fd49     	lsr	x9, x10, #1
+  244fe4: 7200014a     	ands	w10, w10, #0x1
+  244fe8: aa0403f6     	mov	x22, x4
+  244fec: 2a0303f7     	mov	w23, w3
+  244ff0: aa0203f8     	mov	x24, x2
+  244ff4: 2a0103fa     	mov	w26, w1
+  244ff8: 9a88012b     	csel	x11, x9, x8, eq
+  244ffc: b400066b     	cbz	x11, 0x2450c8 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x740>
+  245000: 7100015f     	cmp	w10, #0x0
+  245004: 528800bc     	mov	w28, #0x4005            // =16389
+  245008: 9a880128     	csel	x8, x9, x8, eq
+  24500c: 72b0001c     	movk	w28, #0x8000, lsl #16
+  245010: b5000368     	cbnz	x8, 0x24507c <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x6f4>
+  245014: d0000c00     	adrp	x0, 0x3c7000 <vk+0x62c0>
+  245018: 91384000     	add	x0, x0, #0xe10
+  24501c: b0fff4e1     	adrp	x1, 0xe2000
+  245020: 912a4c21     	add	x1, x1, #0xa93
+  245024: 94042cbb     	bl	0x350310 <_ZNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc@plt>
+  245028: d0fff3e0     	adrp	x0, 0xc3000
+  24502c: 911c5800     	add	x0, x0, #0x716
+  245030: 94042a68     	bl	0x34f9d0 <_ZN9t6android3logEPKcz@plt>
+  245034: f0fff4a0     	adrp	x0, 0xdc000
+  245038: 9137b400     	add	x0, x0, #0xded
+  24503c: 94042a65     	bl	0x34f9d0 <_ZN9t6android3logEPKcz@plt>
+  245040: b0fff520     	adrp	x0, 0xea000
+  245044: 91273400     	add	x0, x0, #0x9cd
+  245048: b0fff4e1     	adrp	x1, 0xe2000
+  24504c: 912a4c21     	add	x1, x1, #0xa93
+  245050: 94042a60     	bl	0x34f9d0 <_ZN9t6android3logEPKcz@plt>
+  245054: d0000c08     	adrp	x8, 0x3c7000 <vk+0x62c0>
+  245058: 397b9108     	ldrb	w8, [x8, #0xee4]
+  24505c: 35000108     	cbnz	w8, 0x24507c <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x6f4>
+  245060: d0000c00     	adrp	x0, 0x3c7000 <vk+0x62c0>
+  245064: 913ac000     	add	x0, x0, #0xeb0
+  245068: 94042b22     	bl	0x34fcf0 <_ZN9t6android9load_dxvkERNS_7DxvkApiE@plt>
+  24506c: 12000008     	and	w8, w0, #0x1
+  245070: d0000c09     	adrp	x9, 0x3c7000 <vk+0x62c0>
+  245074: 393b9128     	strb	w8, [x9, #0xee4]
+  245078: 36000380     	tbz	w0, #0x0, 0x2450e8 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x760>
+  24507c: d0000c08     	adrp	x8, 0x3c7000 <vk+0x62c0>
+  245080: f9476508     	ldr	x8, [x8, #0xec8]
+  245084: b4000328     	cbz	x8, 0x2450e8 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x760>
+  245088: a9066fb9     	stp	x25, x27, [x29, #0x60]
+  24508c: aa1f03e0     	mov	x0, xzr
+  245090: 2a1a03e1     	mov	w1, w26
+  245094: aa1803e2     	mov	x2, x24
+  245098: 2a1703e3     	mov	w3, w23
+  24509c: aa1603e4     	mov	x4, x22
+  2450a0: 2a1503e5     	mov	w5, w21
+  2450a4: 2a1403e6     	mov	w6, w20
+  2450a8: aa1303e7     	mov	x7, x19
+  2450ac: a9454ff4     	ldp	x20, x19, [sp, #0x50]
+  2450b0: a94457f6     	ldp	x22, x21, [sp, #0x40]
+  2450b4: a9435ff8     	ldp	x24, x23, [sp, #0x30]
+  2450b8: a94267fa     	ldp	x26, x25, [sp, #0x20]
+  2450bc: a9416ffc     	ldp	x28, x27, [sp, #0x10]
+  2450c0: a8c67bfd     	ldp	x29, x30, [sp], #0x60
+  2450c4: d61f0100     	br	x8
+  2450c8: aa1f03e0     	mov	x0, xzr
+  2450cc: aa1f03e1     	mov	x1, xzr
+  2450d0: aa1303e2     	mov	x2, x19
+  2450d4: aa1903e3     	mov	x3, x25
+  2450d8: aa1b03e4     	mov	x4, x27
+  2450dc: 940008e7     	bl	0x247478 <_ZNSt6__ndk112__hash_tableINS_17__hash_value_typeIPvP10VknContextEENS_22__unordered_map_hasherIS2_S5_NS_4hashIS2_EENS_8equal_toIS2_EELb1EEENS_21__unordered_map_equalIS2_S5_SA_S8_Lb1EEENS_9allocatorIS5_EEE11__do_rehashILb1EEEvm+0x15c>
+  2450e0: 37f80140     	tbnz	w0, #0x1f, 0x245108 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x780>
+  2450e4: 2a1f03fc     	mov	w28, wzr
+  2450e8: 2a1c03e0     	mov	w0, w28
+  2450ec: a9454ff4     	ldp	x20, x19, [sp, #0x50]
+  2450f0: a94457f6     	ldp	x22, x21, [sp, #0x40]
+  2450f4: a9435ff8     	ldp	x24, x23, [sp, #0x30]
+  2450f8: a94267fa     	ldp	x26, x25, [sp, #0x20]
+  2450fc: a9416ffc     	ldp	x28, x27, [sp, #0x10]
+  245100: a8c67bfd     	ldp	x29, x30, [sp], #0x60
+  245104: d65f03c0     	ret
+  245108: 3940038a     	ldrb	w10, [x28]
+  24510c: f9400788     	ldr	x8, [x28, #0x8]
+  245110: d341fd49     	lsr	x9, x10, #1
+  245114: 1200014a     	and	w10, w10, #0x1
+  245118: 17ffffba     	b	0x245000 <_ZN9t6android16vknative_installERNS_7DxvkApiERKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP10SDL_Window+0x678>

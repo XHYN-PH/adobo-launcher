@@ -1,0 +1,19 @@
+{
+  "gpl_prewarm_actual_method": {
+    "asan_ubsan": "passed",
+    "gcc_tsan": "passed",
+    "original_method": "failed try_lock assertion as expected"
+  },
+  "ndk_renderer_startup_declarations": "passed",
+  "dxvk_patch_replay": "13 patches, affected files byte-identical to active source",
+  "diagnostic_v92_failure": {
+    "result": "rejected",
+    "cause": "renderer startup omitted perf.h prototype; implicit int truncated the backend pointer on ARM64",
+    "fixed_in": "v93 and later",
+    "scope": "new diagnostic code only"
+  },
+  "final_package": "v94 installed hash matches; 10 libs >=16KB alignment",
+  "final_startup_checks": "renderer_profile.c and turnip_env.c strict NDK syntax passed",
+  "final_device_checks": "Hotel survivor/weapon visuals, same-process resume, forced system startup, normal intro/menu loop passed",
+  "all_mods_disabled": 73
+}

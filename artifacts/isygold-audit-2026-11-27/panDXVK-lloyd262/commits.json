@@ -1,0 +1,986 @@
+[
+  {
+    "sha": "dd31b1165e037f366f543e494c6148ad8dbff386",
+    "node_id": "C_kwDOU_eW2toAKGRkMzFiMTE2NWUwMzdmMzY2ZjU0M2U0OTRjNjE0OGFkOGRiZmYzODY",
+    "commit": {
+      "author": {
+        "name": "AGBOOLA ISRAEL OLUWAGBOGO",
+        "email": "israelagboola53@gmail.com",
+        "date": "2026-10-08T12:51:21Z"
+      },
+      "committer": {
+        "name": "AGBOOLA ISRAEL OLUWAGBOGO",
+        "email": "israelagboola53@gmail.com",
+        "date": "2026-10-08T12:51:21Z"
+      },
+      "message": "perf(util): parallelize the BC->ASTC block encode\n\nGTA V stutters because texture creation blocks the render thread on a\nsynchronous CPU encode. Measured on this encoder at -O2 with non-uniform\ncontent, every BC format costs ~2.95 us/block, and one session created\n9387 textures: 62144 subresources, 125.7M blocks, 368 s of CPU on one\nthread. A single 2048x2048 BC2 upload stalled 786 ms -- about 47 dropped\nframes at 60 fps -- and 99.98% of those uploads landed in the last 20% of\nthe session, i.e. during gameplay, not loading.\n\nBlocks are independent: each reads only its own source block and writes\ndstData + by*dstRowPitch + bx*16. Splitting by ROW hands each worker\ndisjoint destination lines, so no two can touch the same byte; the\nper-block scratch buffers therefore live inside the row lambda.\n\nShared state found by inspection and made atomic, since TSan cannot run\nin this environment (bionic breaks ThreadIgnoreEnd's invariant; a trivial\ncontrol fails identically):\n  - AstcEncodeStats, Bc7DecodeStats counters -> std::atomic, relaxed\n  - the bc7CallCount/astcCallCount statics   -> std::atomic\nThe quintEncodeTable static is a magic static: thread-safe init, then\nread-only. Logger has its own mutex and is never reached from a worker.\n\nPANDXVK_TRANSCODE_THREADS=1 restores the original serial loop exactly;\nbelow 1024 blocks (64x64) the serial path always runs.\n\nVerified: output byte-identical across serial/auto/forced-8 for BC1, BC2,\nBC4 and BC7 at both 512x512 and 48x48; 40 rounds x 8 concurrent transcodes\nper format (1280 total) matched the serial reference with 0 mismatches;\n6 d3d11 TUs compile clean in both -DNDEBUG and debug.",
+      "tree": {
+        "sha": "15ec638ee3d6d3f797d86bde503d6135490385ee",
+        "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/git/trees/15ec638ee3d6d3f797d86bde503d6135490385ee"
+      },
+      "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/git/commits/dd31b1165e037f366f543e494c6148ad8dbff386",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/dd31b1165e037f366f543e494c6148ad8dbff386",
+    "html_url": "https://github.com/isygold/panDXVK-lloyd262/commit/dd31b1165e037f366f543e494c6148ad8dbff386",
+    "comments_url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/dd31b1165e037f366f543e494c6148ad8dbff386/comments",
+    "author": {
+      "login": "isygold",
+      "id": 177369319,
+      "node_id": "U_kgDOCpJw5w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/177369319?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/isygold",
+      "html_url": "https://github.com/isygold",
+      "followers_url": "https://api.github.com/users/isygold/followers",
+      "following_url": "https://api.github.com/users/isygold/following{/other_user}",
+      "gists_url": "https://api.github.com/users/isygold/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/isygold/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/isygold/subscriptions",
+      "organizations_url": "https://api.github.com/users/isygold/orgs",
+      "repos_url": "https://api.github.com/users/isygold/repos",
+      "events_url": "https://api.github.com/users/isygold/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/isygold/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "isygold",
+      "id": 177369319,
+      "node_id": "U_kgDOCpJw5w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/177369319?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/isygold",
+      "html_url": "https://github.com/isygold",
+      "followers_url": "https://api.github.com/users/isygold/followers",
+      "following_url": "https://api.github.com/users/isygold/following{/other_user}",
+      "gists_url": "https://api.github.com/users/isygold/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/isygold/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/isygold/subscriptions",
+      "organizations_url": "https://api.github.com/users/isygold/orgs",
+      "repos_url": "https://api.github.com/users/isygold/repos",
+      "events_url": "https://api.github.com/users/isygold/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/isygold/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "2bb50129111b390dab88adf93a8350d816dc58f5",
+        "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/2bb50129111b390dab88adf93a8350d816dc58f5",
+        "html_url": "https://github.com/isygold/panDXVK-lloyd262/commit/2bb50129111b390dab88adf93a8350d816dc58f5"
+      }
+    ]
+  },
+  {
+    "sha": "2bb50129111b390dab88adf93a8350d816dc58f5",
+    "node_id": "C_kwDOU_eW2toAKDJiYjUwMTI5MTExYjM5MGRhYjg4YWRmOTNhODM1MGQ4MTZkYzU4ZjU",
+    "commit": {
+      "author": {
+        "name": "AGBOOLA ISRAEL OLUWAGBOGO",
+        "email": "israelagboola53@gmail.com",
+        "date": "2026-10-07T16:44:16Z"
+      },
+      "committer": {
+        "name": "AGBOOLA ISRAEL OLUWAGBOGO",
+        "email": "israelagboola53@gmail.com",
+        "date": "2026-10-07T16:44:16Z"
+      },
+      "message": "ci(wcp): stop emitting a literal expression opener from the profile script\n\nThe previous change wrote \"${{{0}}}/{1}\" to build the install target, and\nGitHub's workflow parser scans raw block-scalar text for an opening\ndollar-plus-two-braces sequence, so it read \"{0\" as an expression and\nrejected the file: dispatch failed with HTTP 422 \"Unexpected symbol: '{0'\"\nand the push-triggered run failed in 0s.\n\nBuild the target by concatenation instead, and reword the comment that\nalso contained the literal sequence \u2014 a comment inside a run block is\nscanned the same way and would have matched the next closer several lines\ndown.\n\nVerified: every expression opener in the file now closes before the next\nopener (18 total, all legitimate); the extracted script contains no\nopener after Actions substitution; the happy path still yields 10 entries\nwith target \"${system32}/d3d10core.dll\".",
+      "tree": {
+        "sha": "11598d4b02d330cfa6d3c05bc24a322576562187",
+        "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/git/trees/11598d4b02d330cfa6d3c05bc24a322576562187"
+      },
+      "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/git/commits/2bb50129111b390dab88adf93a8350d816dc58f5",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/2bb50129111b390dab88adf93a8350d816dc58f5",
+    "html_url": "https://github.com/isygold/panDXVK-lloyd262/commit/2bb50129111b390dab88adf93a8350d816dc58f5",
+    "comments_url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/2bb50129111b390dab88adf93a8350d816dc58f5/comments",
+    "author": {
+      "login": "isygold",
+      "id": 177369319,
+      "node_id": "U_kgDOCpJw5w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/177369319?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/isygold",
+      "html_url": "https://github.com/isygold",
+      "followers_url": "https://api.github.com/users/isygold/followers",
+      "following_url": "https://api.github.com/users/isygold/following{/other_user}",
+      "gists_url": "https://api.github.com/users/isygold/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/isygold/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/isygold/subscriptions",
+      "organizations_url": "https://api.github.com/users/isygold/orgs",
+      "repos_url": "https://api.github.com/users/isygold/repos",
+      "events_url": "https://api.github.com/users/isygold/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/isygold/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "isygold",
+      "id": 177369319,
+      "node_id": "U_kgDOCpJw5w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/177369319?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/isygold",
+      "html_url": "https://github.com/isygold",
+      "followers_url": "https://api.github.com/users/isygold/followers",
+      "following_url": "https://api.github.com/users/isygold/following{/other_user}",
+      "gists_url": "https://api.github.com/users/isygold/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/isygold/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/isygold/subscriptions",
+      "organizations_url": "https://api.github.com/users/isygold/orgs",
+      "repos_url": "https://api.github.com/users/isygold/repos",
+      "events_url": "https://api.github.com/users/isygold/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/isygold/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "c0bed5f7ff14c665283fc6995e7a2e07cfe87110",
+        "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/c0bed5f7ff14c665283fc6995e7a2e07cfe87110",
+        "html_url": "https://github.com/isygold/panDXVK-lloyd262/commit/c0bed5f7ff14c665283fc6995e7a2e07cfe87110"
+      }
+    ]
+  },
+  {
+    "sha": "c0bed5f7ff14c665283fc6995e7a2e07cfe87110",
+    "node_id": "C_kwDOU_eW2toAKGMwYmVkNWY3ZmYxNGM2NjUyODNmYzY5OTVlN2EyZTA3Y2ZlODcxMTA",
+    "commit": {
+      "author": {
+        "name": "AGBOOLA ISRAEL OLUWAGBOGO",
+        "email": "israelagboola53@gmail.com",
+        "date": "2026-10-07T16:32:06Z"
+      },
+      "committer": {
+        "name": "AGBOOLA ISRAEL OLUWAGBOGO",
+        "email": "israelagboola53@gmail.com",
+        "date": "2026-10-07T16:32:06Z"
+      },
+      "message": "ci(wcp): derive profile.json files[] from the DLLs actually built\n\nThe files[] list was hardcoded against DXVK 1.10.3's DLL set, so it\ndrifted from the 2.4.1 build: 1.10.3's src/d3d10/meson.build defines\nd3d10, d3d10_1 and d3d10core, while 2.4.1's defines only d3d10core, so\nthe profile referenced two sources that do not exist; and 2.4.1 builds\nd3d8.dll, which the list omitted entirely. The resulting .wcp declared 12\nsources for 10 shipped files.\n\nGenerate files[] by globbing workdir/system32 and workdir/syswow64 at\npackage time, and fail the step if either directory is missing or empty\nrather than emitting a profile that cannot install. Inputs move to env\nvars so the description cannot break the script, and json.dump uses\nensure_ascii=False to keep the UTF-8 arrow the heredoc used to emit.\n\nVerified locally: YAML parses; the extracted script yields 10 entries\nfor the real 2.4.1 DLL set with a round-tripping description; an empty\nor absent directory exits 1.",
+      "tree": {
+        "sha": "5ff20bb1951dd8424711eea19adbb3d442154b7c",
+        "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/git/trees/5ff20bb1951dd8424711eea19adbb3d442154b7c"
+      },
+      "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/git/commits/c0bed5f7ff14c665283fc6995e7a2e07cfe87110",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/c0bed5f7ff14c665283fc6995e7a2e07cfe87110",
+    "html_url": "https://github.com/isygold/panDXVK-lloyd262/commit/c0bed5f7ff14c665283fc6995e7a2e07cfe87110",
+    "comments_url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/c0bed5f7ff14c665283fc6995e7a2e07cfe87110/comments",
+    "author": {
+      "login": "isygold",
+      "id": 177369319,
+      "node_id": "U_kgDOCpJw5w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/177369319?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/isygold",
+      "html_url": "https://github.com/isygold",
+      "followers_url": "https://api.github.com/users/isygold/followers",
+      "following_url": "https://api.github.com/users/isygold/following{/other_user}",
+      "gists_url": "https://api.github.com/users/isygold/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/isygold/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/isygold/subscriptions",
+      "organizations_url": "https://api.github.com/users/isygold/orgs",
+      "repos_url": "https://api.github.com/users/isygold/repos",
+      "events_url": "https://api.github.com/users/isygold/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/isygold/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "isygold",
+      "id": 177369319,
+      "node_id": "U_kgDOCpJw5w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/177369319?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/isygold",
+      "html_url": "https://github.com/isygold",
+      "followers_url": "https://api.github.com/users/isygold/followers",
+      "following_url": "https://api.github.com/users/isygold/following{/other_user}",
+      "gists_url": "https://api.github.com/users/isygold/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/isygold/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/isygold/subscriptions",
+      "organizations_url": "https://api.github.com/users/isygold/orgs",
+      "repos_url": "https://api.github.com/users/isygold/repos",
+      "events_url": "https://api.github.com/users/isygold/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/isygold/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "b5f9be4cf41af043010468cb8a01371da9c18288",
+        "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/b5f9be4cf41af043010468cb8a01371da9c18288",
+        "html_url": "https://github.com/isygold/panDXVK-lloyd262/commit/b5f9be4cf41af043010468cb8a01371da9c18288"
+      }
+    ]
+  },
+  {
+    "sha": "b5f9be4cf41af043010468cb8a01371da9c18288",
+    "node_id": "C_kwDOU_eW2toAKGI1ZjliZTRjZjQxYWYwNDMwMTA0NjhjYjhhMDEzNzFkYTljMTgyODg",
+    "commit": {
+      "author": {
+        "name": "AGBOOLA ISRAEL OLUWAGBOGO",
+        "email": "israelagboola53@gmail.com",
+        "date": "2026-10-07T16:00:24Z"
+      },
+      "committer": {
+        "name": "AGBOOLA ISRAEL OLUWAGBOGO",
+        "email": "israelagboola53@gmail.com",
+        "date": "2026-10-07T16:00:24Z"
+      },
+      "message": "ci(wcp): grant contents: read so checkout works on a private repo\n\nWith only 'actions: read' in the permissions block, every other scope is\n'none', so actions/checkout falls back to an anonymous fetch. That works\non the public panDXVK repo and fails on panDXVK-lloyd262 with\n'fatal: repository ... not found'. Add the read-only contents scope; the\n'actions: read' scope the artifact download needs is unchanged.",
+      "tree": {
+        "sha": "74b645f42555f9272f5620da7a18fd54dc86f263",
+        "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/git/trees/74b645f42555f9272f5620da7a18fd54dc86f263"
+      },
+      "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/git/commits/b5f9be4cf41af043010468cb8a01371da9c18288",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/b5f9be4cf41af043010468cb8a01371da9c18288",
+    "html_url": "https://github.com/isygold/panDXVK-lloyd262/commit/b5f9be4cf41af043010468cb8a01371da9c18288",
+    "comments_url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/b5f9be4cf41af043010468cb8a01371da9c18288/comments",
+    "author": {
+      "login": "isygold",
+      "id": 177369319,
+      "node_id": "U_kgDOCpJw5w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/177369319?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/isygold",
+      "html_url": "https://github.com/isygold",
+      "followers_url": "https://api.github.com/users/isygold/followers",
+      "following_url": "https://api.github.com/users/isygold/following{/other_user}",
+      "gists_url": "https://api.github.com/users/isygold/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/isygold/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/isygold/subscriptions",
+      "organizations_url": "https://api.github.com/users/isygold/orgs",
+      "repos_url": "https://api.github.com/users/isygold/repos",
+      "events_url": "https://api.github.com/users/isygold/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/isygold/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "isygold",
+      "id": 177369319,
+      "node_id": "U_kgDOCpJw5w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/177369319?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/isygold",
+      "html_url": "https://github.com/isygold",
+      "followers_url": "https://api.github.com/users/isygold/followers",
+      "following_url": "https://api.github.com/users/isygold/following{/other_user}",
+      "gists_url": "https://api.github.com/users/isygold/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/isygold/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/isygold/subscriptions",
+      "organizations_url": "https://api.github.com/users/isygold/orgs",
+      "repos_url": "https://api.github.com/users/isygold/repos",
+      "events_url": "https://api.github.com/users/isygold/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/isygold/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "c82fb6d1d52c0777bfdd22d582e7e389e3697d53",
+        "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/c82fb6d1d52c0777bfdd22d582e7e389e3697d53",
+        "html_url": "https://github.com/isygold/panDXVK-lloyd262/commit/c82fb6d1d52c0777bfdd22d582e7e389e3697d53"
+      }
+    ]
+  },
+  {
+    "sha": "c82fb6d1d52c0777bfdd22d582e7e389e3697d53",
+    "node_id": "C_kwDOU_eW2toAKGM4MmZiNmQxZDUyYzA3NzdiZmRkMjJkNTgyZTdlMzg5ZTM2OTdkNTM",
+    "commit": {
+      "author": {
+        "name": "AGBOOLA ISRAEL OLUWAGBOGO",
+        "email": "israelagboola53@gmail.com",
+        "date": "2026-10-07T15:33:26Z"
+      },
+      "committer": {
+        "name": "AGBOOLA ISRAEL OLUWAGBOGO",
+        "email": "israelagboola53@gmail.com",
+        "date": "2026-10-07T15:33:26Z"
+      },
+      "message": "feat(d3d11): wire BC\u2192ASTC into copy and update paths (stage D)\n\nClose the last two ingress seams so resource copies and UpdateSubresource\nproduce ASTC bytes for transcoded images.\n\n- d3d11_context.cpp CopyImage: track whether each side's *image* holds\n  ASTC, reject image\u2192image copies whose storage disagrees, transcode the\n  source box on the staging\u2192image path, and guard the unsupported\n  image\u2192staging readback instead of running copyImageToBuffer past the\n  end of a BC-sized destination.\n- d3d11_context.cpp UpdateTexture: transcode the update box before the\n  block-alignment check, overriding pSrcData/SrcRowPitch/packedFormat so\n  the staging buffer path packs ASTC. Timing and the forced-transcode\n  notice are gated on runtime log level, never on NDEBUG.\n- d3d11_context_imm.cpp UpdateDirtyImageRegion: transcode the whole\n  subresource at the CPU\u2192image boundary. Dirty regions are not guaranteed\n  4x4-block aligned, so the full mip is transcoded and copied \u2014 matching\n  the proven staging path. Non-remapped textures keep 2.4.1's dirty-region\n  behaviour unchanged.\n\n2.4.1 refactored UpdateSubresource1 into a thin UpdateResource wrapper and\nintroduced UpdateDirtyImageRegion, neither of which exist in the 1.10.3\nbase; the seams were re-homed accordingly rather than ported literally.\n\nBoth files verified with -DNDEBUG and without under the local harness.\nTranscode payload now matches panDXVK file-for-file (14/15; the remaining\nfile, dxvk_pandxvk_report.cpp, is a report writer absent at 2.4.1).",
+      "tree": {
+        "sha": "f2d1e3cba09b08e4aff0c8d8e430d1fd6a6ed3b8",
+        "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/git/trees/f2d1e3cba09b08e4aff0c8d8e430d1fd6a6ed3b8"
+      },
+      "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/git/commits/c82fb6d1d52c0777bfdd22d582e7e389e3697d53",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/c82fb6d1d52c0777bfdd22d582e7e389e3697d53",
+    "html_url": "https://github.com/isygold/panDXVK-lloyd262/commit/c82fb6d1d52c0777bfdd22d582e7e389e3697d53",
+    "comments_url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/c82fb6d1d52c0777bfdd22d582e7e389e3697d53/comments",
+    "author": {
+      "login": "isygold",
+      "id": 177369319,
+      "node_id": "U_kgDOCpJw5w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/177369319?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/isygold",
+      "html_url": "https://github.com/isygold",
+      "followers_url": "https://api.github.com/users/isygold/followers",
+      "following_url": "https://api.github.com/users/isygold/following{/other_user}",
+      "gists_url": "https://api.github.com/users/isygold/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/isygold/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/isygold/subscriptions",
+      "organizations_url": "https://api.github.com/users/isygold/orgs",
+      "repos_url": "https://api.github.com/users/isygold/repos",
+      "events_url": "https://api.github.com/users/isygold/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/isygold/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "isygold",
+      "id": 177369319,
+      "node_id": "U_kgDOCpJw5w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/177369319?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/isygold",
+      "html_url": "https://github.com/isygold",
+      "followers_url": "https://api.github.com/users/isygold/followers",
+      "following_url": "https://api.github.com/users/isygold/following{/other_user}",
+      "gists_url": "https://api.github.com/users/isygold/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/isygold/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/isygold/subscriptions",
+      "organizations_url": "https://api.github.com/users/isygold/orgs",
+      "repos_url": "https://api.github.com/users/isygold/repos",
+      "events_url": "https://api.github.com/users/isygold/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/isygold/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "e1699f95a0d3614ead866ce4ae10782d2a2e00d3",
+        "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/e1699f95a0d3614ead866ce4ae10782d2a2e00d3",
+        "html_url": "https://github.com/isygold/panDXVK-lloyd262/commit/e1699f95a0d3614ead866ce4ae10782d2a2e00d3"
+      }
+    ]
+  },
+  {
+    "sha": "e1699f95a0d3614ead866ce4ae10782d2a2e00d3",
+    "node_id": "C_kwDOU_eW2toAKGUxNjk5Zjk1YTBkMzYxNGVhZDg2NmNlNGFlMTA3ODJkMmEyZTAwZDM",
+    "commit": {
+      "author": {
+        "name": "AGBOOLA ISRAEL OLUWAGBOGO",
+        "email": "israelagboola53@gmail.com",
+        "date": "2026-10-07T15:16:33Z"
+      },
+      "committer": {
+        "name": "AGBOOLA ISRAEL OLUWAGBOGO",
+        "email": "israelagboola53@gmail.com",
+        "date": "2026-10-07T15:16:33Z"
+      },
+      "message": "feat(d3d11): wire BC\u2192ASTC into texture upload and deferred contexts (stage C)\n\nComplete the remaining texture-side ingress paths so every route that\ncreates or fills a VkImage reports the transcoded format and uploads\nASTC bytes rather than BC.\n\n- d3d11_texture.cpp: ctor remap block derives the ASTC VkFormat for the\n  image, plus a second gate after DetermineMapMode that publishes\n  m_transcodedFormat and forces DIRECT->BUFFER so a remapped image\n  never claims a DIRECT mapping.\n- d3d11_initializer.cpp: device-local texture uploads transcode the\n  initial BC data per depth slice. The mapped-buffer pack path keeps the\n  original BC bytes, since that buffer is app-visible storage sized for\n  BC.\n- d3d11_context_def.h/.cpp: deferred-context Map leaves the BC source\n  slice in the map entry and defers the image update to Unmap, where it\n  can be transcoded. FinishCommandList commits anything still mapped.\n- d3d11_device.cpp: enable textureCompressionASTC_LDR alongside\n  textureCompressionBC, without which ASTC VkImages are illegal.\n\nAll 5 files verified with -DNDEBUG and without under the local harness.",
+      "tree": {
+        "sha": "828366276ff3f539c67746d115aadec359461a9d",
+        "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/git/trees/828366276ff3f539c67746d115aadec359461a9d"
+      },
+      "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/git/commits/e1699f95a0d3614ead866ce4ae10782d2a2e00d3",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/e1699f95a0d3614ead866ce4ae10782d2a2e00d3",
+    "html_url": "https://github.com/isygold/panDXVK-lloyd262/commit/e1699f95a0d3614ead866ce4ae10782d2a2e00d3",
+    "comments_url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/e1699f95a0d3614ead866ce4ae10782d2a2e00d3/comments",
+    "author": {
+      "login": "isygold",
+      "id": 177369319,
+      "node_id": "U_kgDOCpJw5w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/177369319?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/isygold",
+      "html_url": "https://github.com/isygold",
+      "followers_url": "https://api.github.com/users/isygold/followers",
+      "following_url": "https://api.github.com/users/isygold/following{/other_user}",
+      "gists_url": "https://api.github.com/users/isygold/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/isygold/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/isygold/subscriptions",
+      "organizations_url": "https://api.github.com/users/isygold/orgs",
+      "repos_url": "https://api.github.com/users/isygold/repos",
+      "events_url": "https://api.github.com/users/isygold/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/isygold/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "isygold",
+      "id": 177369319,
+      "node_id": "U_kgDOCpJw5w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/177369319?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/isygold",
+      "html_url": "https://github.com/isygold",
+      "followers_url": "https://api.github.com/users/isygold/followers",
+      "following_url": "https://api.github.com/users/isygold/following{/other_user}",
+      "gists_url": "https://api.github.com/users/isygold/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/isygold/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/isygold/subscriptions",
+      "organizations_url": "https://api.github.com/users/isygold/orgs",
+      "repos_url": "https://api.github.com/users/isygold/repos",
+      "events_url": "https://api.github.com/users/isygold/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/isygold/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "7011051f8100b74d1f2a75a49a64e428f61f10d2",
+        "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/7011051f8100b74d1f2a75a49a64e428f61f10d2",
+        "html_url": "https://github.com/isygold/panDXVK-lloyd262/commit/7011051f8100b74d1f2a75a49a64e428f61f10d2"
+      }
+    ]
+  },
+  {
+    "sha": "7011051f8100b74d1f2a75a49a64e428f61f10d2",
+    "node_id": "C_kwDOU_eW2toAKDcwMTEwNTFmODEwMGI3NGQxZjJhNzVhNDlhNjRlNDI4ZjYxZjEwZDI",
+    "commit": {
+      "author": {
+        "name": "AGBOOLA ISRAEL OLUWAGBOGO",
+        "email": "israelagboola53@gmail.com",
+        "date": "2026-10-07T14:49:22Z"
+      },
+      "committer": {
+        "name": "AGBOOLA ISRAEL OLUWAGBOGO",
+        "email": "israelagboola53@gmail.com",
+        "date": "2026-10-07T14:49:22Z"
+      },
+      "message": "feat(d3d11): wire BC\u2192ASTC into SRV and RTV construction (stage B)\n\nStage B of the port: the two closest files plus the adapter gate they\ndepend on. Divergence from panDXVK measured before touching anything:\n\n  d3d11_view_srv.cpp   5%    d3d11_view_rtv.cpp   7%\n  d3d11_texture.h     18%\n\nChanges, all hunk-local:\n\n  util/util_env.h     + forceTranscodeEnabled(), the PANDXVK_FORCE_TRANSCODE\n                      test override. Sits here rather than in\n                      util_bc_to_astc.h because the core layer must not pull\n                      in DXGI types.\n\n  dxvk_adapter.h/.cpp + isPanVk() (inline, vendorID 0x13B5) and\n                      isPanVkTranscode(), the single source of truth for the\n                      remap gate. Shared by texture, RTV and SRV so the three\n                      cannot drift - a texture built with one decision and a\n                      view built with another yields an invalid VkImageView,\n                      or a BC image with an ASTC view format.\n                      textureCompressionASTC_LDR already exists in 2.4.1 at\n                      dxvk_adapter.cpp:194, and m_deviceInfo.core.properties\n                      is the access path 2.4.1 itself uses at :436, so no\n                      translation was needed.\n\n  d3d11_texture.h      + m_transcodedFormat and GetDataFormat(). The\n                      (GetDataFormat() != GetPackedFormat()) predicate is the\n                      canonical \"this image is ASTC\" test for every\n                      CPU\u2192image transcode seam; map/staging layout math keeps\n                      using GetPackedFormat() because mapped buffers always\n                      hold app-visible BC data.\n\n  d3d11_view_srv.cpp   + include + the SRV remap block\n\n  d3d11_view_rtv.cpp   + include + the RTV remap block, with\n                      imageFormatInfo() translated to lookupFormatInfo(),\n                      which is what 2.4.1 already calls on the adjacent line.\n\nVerified locally by compiling every changed TU against the real 2.4.1 tree,\nboth with and without -DNDEBUG:\n\n  util/util_env.h      pass\n  dxvk/dxvk_adapter.cpp pass\n  d3d11_texture.h       pass\n  d3d11_view_srv.cpp    pass\n  d3d11_view_rtv.cpp    pass\n\nLog markers are runtime-gated on Logger::logLevel() <= Debug rather than\n#ifndef NDEBUG, so a release build pays nothing but a tester running\nDXVK_LOG_LEVEL=debug still gets the \"BC\u2192ASTC DXGI_FORMAT=\" proof line.",
+      "tree": {
+        "sha": "65795f62a1d83f53aa48d53adec35dd1cfa4abf1",
+        "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/git/trees/65795f62a1d83f53aa48d53adec35dd1cfa4abf1"
+      },
+      "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/git/commits/7011051f8100b74d1f2a75a49a64e428f61f10d2",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/7011051f8100b74d1f2a75a49a64e428f61f10d2",
+    "html_url": "https://github.com/isygold/panDXVK-lloyd262/commit/7011051f8100b74d1f2a75a49a64e428f61f10d2",
+    "comments_url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/7011051f8100b74d1f2a75a49a64e428f61f10d2/comments",
+    "author": {
+      "login": "isygold",
+      "id": 177369319,
+      "node_id": "U_kgDOCpJw5w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/177369319?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/isygold",
+      "html_url": "https://github.com/isygold",
+      "followers_url": "https://api.github.com/users/isygold/followers",
+      "following_url": "https://api.github.com/users/isygold/following{/other_user}",
+      "gists_url": "https://api.github.com/users/isygold/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/isygold/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/isygold/subscriptions",
+      "organizations_url": "https://api.github.com/users/isygold/orgs",
+      "repos_url": "https://api.github.com/users/isygold/repos",
+      "events_url": "https://api.github.com/users/isygold/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/isygold/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "isygold",
+      "id": 177369319,
+      "node_id": "U_kgDOCpJw5w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/177369319?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/isygold",
+      "html_url": "https://github.com/isygold",
+      "followers_url": "https://api.github.com/users/isygold/followers",
+      "following_url": "https://api.github.com/users/isygold/following{/other_user}",
+      "gists_url": "https://api.github.com/users/isygold/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/isygold/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/isygold/subscriptions",
+      "organizations_url": "https://api.github.com/users/isygold/orgs",
+      "repos_url": "https://api.github.com/users/isygold/repos",
+      "events_url": "https://api.github.com/users/isygold/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/isygold/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "86aa98c8c2b938ad10ca5dc1f793e7f52a9d8c8a",
+        "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/86aa98c8c2b938ad10ca5dc1f793e7f52a9d8c8a",
+        "html_url": "https://github.com/isygold/panDXVK-lloyd262/commit/86aa98c8c2b938ad10ca5dc1f793e7f52a9d8c8a"
+      }
+    ]
+  },
+  {
+    "sha": "86aa98c8c2b938ad10ca5dc1f793e7f52a9d8c8a",
+    "node_id": "C_kwDOU_eW2toAKDg2YWE5OGM4YzJiOTM4YWQxMGNhNWRjMWY3OTNlN2Y1MmE5ZDhjOGE",
+    "commit": {
+      "author": {
+        "name": "AGBOOLA ISRAEL OLUWAGBOGO",
+        "email": "israelagboola53@gmail.com",
+        "date": "2026-10-07T13:39:33Z"
+      },
+      "committer": {
+        "name": "AGBOOLA ISRAEL OLUWAGBOGO",
+        "email": "israelagboola53@gmail.com",
+        "date": "2026-10-07T13:39:33Z"
+      },
+      "message": "fix(d3d9): scope the D3DDEVINFO_RESOURCEMANAGER stub to namespace dxvk\n\nRun 37625733233, build failure #2 - the submodule fix worked and meson\nconfigured, compilation then stopped at:\n\n  src/dxso/dxso_options.cpp\n  d3d9_include.h:53: error: redefinition of 'struct _D3DDEVINFO_RESOURCEMANAGER'\n    previous definition: /usr/.../mingw/include/d3d9types.h:1369\n  d3d9_include.h:56: error: conflicting declaration\n    'typedef int D3DDEVINFO_RESOURCEMANAGER'\n\nCause: 2.4.1's workaround declares the stub in the global namespace under\n`#ifndef _MSC_VER`, assuming MinGW lacks the type. fedora:44's mingw-w64\nnow defines it in d3d9types.h, so the two collide. This is not a\nregression from the transcode port - the gplasync patch touches src/d3d9\nzero times.\n\nFix: wrap the stub in namespace dxvk, which is the pattern panDXVK already\nships. Same container, same dnf package list, same toolchain - panDXVK's\nBuild DXVK job is green at 698b908 with exactly this construct.\n\nBehaviour is preserved rather than altered: the sole consumer is\nD3D9Query::GetDataSize() at d3d9_query.cpp:79, and d3d9_query.cpp opens\n`namespace dxvk` at line 5, so unqualified lookup finds dxvk:: first and\nsizeof() still yields the 1-byte stub instead of mingw's real struct.\nDeleting the stub instead would have changed that sizeof result.\n\nVerified by reproducing both directions in a standalone TU:\n  with the namespace    -> compiles, sizeof resolves to the stub, exit 0\n  without the namespace  -> error: redefinition of\n                            '_D3DDEVINFO_RESOURCEMANAGER'\nwhich is byte-for-byte the CI error.",
+      "tree": {
+        "sha": "273da869d2efcfac47169232a3246f1564a1ddf8",
+        "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/git/trees/273da869d2efcfac47169232a3246f1564a1ddf8"
+      },
+      "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/git/commits/86aa98c8c2b938ad10ca5dc1f793e7f52a9d8c8a",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/86aa98c8c2b938ad10ca5dc1f793e7f52a9d8c8a",
+    "html_url": "https://github.com/isygold/panDXVK-lloyd262/commit/86aa98c8c2b938ad10ca5dc1f793e7f52a9d8c8a",
+    "comments_url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/86aa98c8c2b938ad10ca5dc1f793e7f52a9d8c8a/comments",
+    "author": {
+      "login": "isygold",
+      "id": 177369319,
+      "node_id": "U_kgDOCpJw5w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/177369319?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/isygold",
+      "html_url": "https://github.com/isygold",
+      "followers_url": "https://api.github.com/users/isygold/followers",
+      "following_url": "https://api.github.com/users/isygold/following{/other_user}",
+      "gists_url": "https://api.github.com/users/isygold/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/isygold/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/isygold/subscriptions",
+      "organizations_url": "https://api.github.com/users/isygold/orgs",
+      "repos_url": "https://api.github.com/users/isygold/repos",
+      "events_url": "https://api.github.com/users/isygold/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/isygold/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "isygold",
+      "id": 177369319,
+      "node_id": "U_kgDOCpJw5w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/177369319?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/isygold",
+      "html_url": "https://github.com/isygold",
+      "followers_url": "https://api.github.com/users/isygold/followers",
+      "following_url": "https://api.github.com/users/isygold/following{/other_user}",
+      "gists_url": "https://api.github.com/users/isygold/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/isygold/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/isygold/subscriptions",
+      "organizations_url": "https://api.github.com/users/isygold/orgs",
+      "repos_url": "https://api.github.com/users/isygold/repos",
+      "events_url": "https://api.github.com/users/isygold/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/isygold/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "1e307642d647022bca414d11c26ee0e2222b9fce",
+        "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/1e307642d647022bca414d11c26ee0e2222b9fce",
+        "html_url": "https://github.com/isygold/panDXVK-lloyd262/commit/1e307642d647022bca414d11c26ee0e2222b9fce"
+      }
+    ]
+  },
+  {
+    "sha": "1e307642d647022bca414d11c26ee0e2222b9fce",
+    "node_id": "C_kwDOU_eW2toAKDFlMzA3NjQyZDY0NzAyMmJjYTQxNGQxMWMyNmVlMGUyMjIyYjlmY2U",
+    "commit": {
+      "author": {
+        "name": "AGBOOLA ISRAEL OLUWAGBOGO",
+        "email": "israelagboola53@gmail.com",
+        "date": "2026-10-07T12:59:45Z"
+      },
+      "committer": {
+        "name": "AGBOOLA ISRAEL OLUWAGBOGO",
+        "email": "israelagboola53@gmail.com",
+        "date": "2026-10-07T12:59:45Z"
+      },
+      "message": "fix(base): restore the 4 git submodules and check them out in CI\n\nThe base commit was made with `git init` + `git add -A` over a\nnon-recursive clone, which silently dropped every submodule gitlink:\nthe directories were empty and git does not track empty directories.\nStock 2.4.1 has 4 gitlinks; ours had 0.\n\n  include/native/directx       9df86f2  mingw-directx-headers\n  include/spirv               8b246ff  SPIRV-Headers\n  include/vulkan              46dc0f6  Vulkan-Headers\n  subprojects/libdisplay-info 275e645  libdisplay-info\n\nConsequences before this fix, all observed in run 37624401096:\n  meson.build:50: ERROR: Attempted to resolve subproject without\n  subprojects directory present\n  Subproject libdisplay-info is buildable: NO\n\nPins re-inserted from stock 0cf0578 via git update-index --cacheinfo.\nRestoring the gitlinks alone is not enough - actions/checkout only\ninitialises submodules when asked - so both MinGW jobs also gain\n`submodules: recursive`. Upstream's own artifacts.yml and\ntest-build-windows.yml already did this, and they were failing here too\nfor the same reason.\n\nVerified: ASTC spec gate (rmchk) was already green in that run.",
+      "tree": {
+        "sha": "91d3e149ebe9bb75d2863469504331367c5a793f",
+        "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/git/trees/91d3e149ebe9bb75d2863469504331367c5a793f"
+      },
+      "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/git/commits/1e307642d647022bca414d11c26ee0e2222b9fce",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/1e307642d647022bca414d11c26ee0e2222b9fce",
+    "html_url": "https://github.com/isygold/panDXVK-lloyd262/commit/1e307642d647022bca414d11c26ee0e2222b9fce",
+    "comments_url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/1e307642d647022bca414d11c26ee0e2222b9fce/comments",
+    "author": {
+      "login": "isygold",
+      "id": 177369319,
+      "node_id": "U_kgDOCpJw5w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/177369319?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/isygold",
+      "html_url": "https://github.com/isygold",
+      "followers_url": "https://api.github.com/users/isygold/followers",
+      "following_url": "https://api.github.com/users/isygold/following{/other_user}",
+      "gists_url": "https://api.github.com/users/isygold/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/isygold/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/isygold/subscriptions",
+      "organizations_url": "https://api.github.com/users/isygold/orgs",
+      "repos_url": "https://api.github.com/users/isygold/repos",
+      "events_url": "https://api.github.com/users/isygold/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/isygold/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "isygold",
+      "id": 177369319,
+      "node_id": "U_kgDOCpJw5w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/177369319?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/isygold",
+      "html_url": "https://github.com/isygold",
+      "followers_url": "https://api.github.com/users/isygold/followers",
+      "following_url": "https://api.github.com/users/isygold/following{/other_user}",
+      "gists_url": "https://api.github.com/users/isygold/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/isygold/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/isygold/subscriptions",
+      "organizations_url": "https://api.github.com/users/isygold/orgs",
+      "repos_url": "https://api.github.com/users/isygold/repos",
+      "events_url": "https://api.github.com/users/isygold/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/isygold/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "ca83df95c2e2cc0ad89af55f6f089bd2aaf63a7f",
+        "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/ca83df95c2e2cc0ad89af55f6f089bd2aaf63a7f",
+        "html_url": "https://github.com/isygold/panDXVK-lloyd262/commit/ca83df95c2e2cc0ad89af55f6f089bd2aaf63a7f"
+      }
+    ]
+  },
+  {
+    "sha": "ca83df95c2e2cc0ad89af55f6f089bd2aaf63a7f",
+    "node_id": "C_kwDOU_eW2toAKGNhODNkZjk1YzJlMmNjMGFkODlhZjU1ZjZmMDg5YmQyYWFmNjNhN2Y",
+    "commit": {
+      "author": {
+        "name": "AGBOOLA ISRAEL OLUWAGBOGO",
+        "email": "israelagboola53@gmail.com",
+        "date": "2026-10-07T12:53:41Z"
+      },
+      "committer": {
+        "name": "AGBOOLA ISRAEL OLUWAGBOGO",
+        "email": "israelagboola53@gmail.com",
+        "date": "2026-10-07T12:53:41Z"
+      },
+      "message": "feat(util): add the BC->ASTC transcode implementation\n\nPorts the three standalone headers that carry 4 of the 5 payload fixes:\n2c575a33 (isBcFormat real BC ranges), a03c31c9 (drop two dead stat fields),\n0db4aa2b (stat dumps actually reach a log) and 5aa58c3c (PCA endpoint fit).\n\nThey drop in unchanged because both port hazards are absent here:\n  - no imageFormatInfo() calls, so upstream's rename to lookupFormatInfo()\n    does not touch them\n  - no dependency on panDXVK's modified util_env.h; the only delta there is\n    forceTranscodeEnabled(), which belongs to DxvkAdapter and comes later\n\nVerified by compiling and running against the real 2.4.1 sources, linked\nwith that tree's own log.cpp, util_string.cpp and util_env.cpp:\n\n  isBcFormat 70..84   accepted\n  isBcFormat 94..99   accepted\n  isBcFormat 85..93   rejected  (B8G8R8A8 backbuffer no longer a false positive)\n  bcToAstcFormat x7   -> VK_FORMAT_ASTC_4x4_UNORM_BLOCK (157)\n  transcodeBcToAstcAlloc(16x16 BC1) -> 256 bytes = 16 ASTC blocks\n  PROBE: ALL PASS\n\nNot yet ported: 19b9d407's d3d11_context.cpp half, and the entire D3D11 +\nDxvkAdapter integration - 2.4.1 has zero ASTC references under src/d3d11/.",
+      "tree": {
+        "sha": "c4b5151705cf825433f3b2ddcfc6707b23b2aefe",
+        "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/git/trees/c4b5151705cf825433f3b2ddcfc6707b23b2aefe"
+      },
+      "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/git/commits/ca83df95c2e2cc0ad89af55f6f089bd2aaf63a7f",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/ca83df95c2e2cc0ad89af55f6f089bd2aaf63a7f",
+    "html_url": "https://github.com/isygold/panDXVK-lloyd262/commit/ca83df95c2e2cc0ad89af55f6f089bd2aaf63a7f",
+    "comments_url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/ca83df95c2e2cc0ad89af55f6f089bd2aaf63a7f/comments",
+    "author": {
+      "login": "isygold",
+      "id": 177369319,
+      "node_id": "U_kgDOCpJw5w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/177369319?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/isygold",
+      "html_url": "https://github.com/isygold",
+      "followers_url": "https://api.github.com/users/isygold/followers",
+      "following_url": "https://api.github.com/users/isygold/following{/other_user}",
+      "gists_url": "https://api.github.com/users/isygold/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/isygold/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/isygold/subscriptions",
+      "organizations_url": "https://api.github.com/users/isygold/orgs",
+      "repos_url": "https://api.github.com/users/isygold/repos",
+      "events_url": "https://api.github.com/users/isygold/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/isygold/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "isygold",
+      "id": 177369319,
+      "node_id": "U_kgDOCpJw5w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/177369319?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/isygold",
+      "html_url": "https://github.com/isygold",
+      "followers_url": "https://api.github.com/users/isygold/followers",
+      "following_url": "https://api.github.com/users/isygold/following{/other_user}",
+      "gists_url": "https://api.github.com/users/isygold/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/isygold/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/isygold/subscriptions",
+      "organizations_url": "https://api.github.com/users/isygold/orgs",
+      "repos_url": "https://api.github.com/users/isygold/repos",
+      "events_url": "https://api.github.com/users/isygold/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/isygold/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "bd231f0c2c88c33c8ba1ac72612cb4e59320da35",
+        "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/bd231f0c2c88c33c8ba1ac72612cb4e59320da35",
+        "html_url": "https://github.com/isygold/panDXVK-lloyd262/commit/bd231f0c2c88c33c8ba1ac72612cb4e59320da35"
+      }
+    ]
+  },
+  {
+    "sha": "bd231f0c2c88c33c8ba1ac72612cb4e59320da35",
+    "node_id": "C_kwDOU_eW2toAKGJkMjMxZjBjMmM4OGMzM2M4YmExYWM3MjYxMmNiNGU1OTMyMGRhMzU",
+    "commit": {
+      "author": {
+        "name": "AGBOOLA ISRAEL OLUWAGBOGO",
+        "email": "israelagboola53@gmail.com",
+        "date": "2026-10-07T12:43:08Z"
+      },
+      "committer": {
+        "name": "AGBOOLA ISRAEL OLUWAGBOGO",
+        "email": "israelagboola53@gmail.com",
+        "date": "2026-10-07T12:43:08Z"
+      },
+      "message": "ci: bring up build.yml and wcpbuild.yml on the 2.4.1 base\n\nTwo blockers had to be fixed first or the workflow would never have started:\n\n1. gate-astc-spec compiles tests/host/rmchk.cpp, and both MinGW jobs\n   `needs:` it - so a missing file blocks the entire build. rmchk is\n   standalone (only <cstdint> <cstdio> <string> <utility>) and now ships.\n\n2. package-release.sh at v2.4.1 accepts only --no-package / --dev-build /\n   --build-id. CI passes --64-only and --32-only, which fell into the `*)`\n   arm and exited 1 with \"Unrecognized option\". Both flags are ported from\n   panDXVK; with neither set the script builds both architectures exactly\n   as upstream does.\n\nVerified locally:\n  g++ -O2 -Wall -Wextra tests/host/rmchk.cpp && ./rmchk  -> RMCHK: ALL PASS\n  bash -O extglob -n package-release.sh                   -> syntax OK\n  arg parse  --64-only -> build-win64.txt\n             --32-only -> build-win32.txt\n             (neither) -> build-win64.txt first, then 32 - stock behaviour\n  --bogus still rejected\n\nDeliberately not ported:\n  - panDXVK's -Db_ndebug=true: left stock so this build matches the gplasync\n    2.4.1 Lloyd already runs. Adding it would change build semantics.\n  - panDXVK's build_script/setup_dxvk.sh: that file does not exist at 2.4.1.\n  - artifacts.yml and test-build-windows.yml: upstream's own, already in the\n    base commit. Only build.yml and wcpbuild.yml were copied in.",
+      "tree": {
+        "sha": "b30eb1ab1df3efa08aec6eadd7c7343aa1cb8aa1",
+        "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/git/trees/b30eb1ab1df3efa08aec6eadd7c7343aa1cb8aa1"
+      },
+      "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/git/commits/bd231f0c2c88c33c8ba1ac72612cb4e59320da35",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/bd231f0c2c88c33c8ba1ac72612cb4e59320da35",
+    "html_url": "https://github.com/isygold/panDXVK-lloyd262/commit/bd231f0c2c88c33c8ba1ac72612cb4e59320da35",
+    "comments_url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/bd231f0c2c88c33c8ba1ac72612cb4e59320da35/comments",
+    "author": {
+      "login": "isygold",
+      "id": 177369319,
+      "node_id": "U_kgDOCpJw5w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/177369319?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/isygold",
+      "html_url": "https://github.com/isygold",
+      "followers_url": "https://api.github.com/users/isygold/followers",
+      "following_url": "https://api.github.com/users/isygold/following{/other_user}",
+      "gists_url": "https://api.github.com/users/isygold/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/isygold/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/isygold/subscriptions",
+      "organizations_url": "https://api.github.com/users/isygold/orgs",
+      "repos_url": "https://api.github.com/users/isygold/repos",
+      "events_url": "https://api.github.com/users/isygold/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/isygold/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "isygold",
+      "id": 177369319,
+      "node_id": "U_kgDOCpJw5w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/177369319?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/isygold",
+      "html_url": "https://github.com/isygold",
+      "followers_url": "https://api.github.com/users/isygold/followers",
+      "following_url": "https://api.github.com/users/isygold/following{/other_user}",
+      "gists_url": "https://api.github.com/users/isygold/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/isygold/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/isygold/subscriptions",
+      "organizations_url": "https://api.github.com/users/isygold/orgs",
+      "repos_url": "https://api.github.com/users/isygold/repos",
+      "events_url": "https://api.github.com/users/isygold/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/isygold/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "0e95095792cc225ae82276b9124cbfb691554e60",
+        "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/0e95095792cc225ae82276b9124cbfb691554e60",
+        "html_url": "https://github.com/isygold/panDXVK-lloyd262/commit/0e95095792cc225ae82276b9124cbfb691554e60"
+      }
+    ]
+  },
+  {
+    "sha": "0e95095792cc225ae82276b9124cbfb691554e60",
+    "node_id": "C_kwDOU_eW2toAKDBlOTUwOTU3OTJjYzIyNWFlODIyNzZiOTEyNGNiZmI2OTE1NTRlNjA",
+    "commit": {
+      "author": {
+        "name": "AGBOOLA ISRAEL OLUWAGBOGO",
+        "email": "israelagboola53@gmail.com",
+        "date": "2026-10-07T12:23:56Z"
+      },
+      "committer": {
+        "name": "AGBOOLA ISRAEL OLUWAGBOGO",
+        "email": "israelagboola53@gmail.com",
+        "date": "2026-10-07T12:23:56Z"
+      },
+      "message": "feat(dxvk): add ASTC backing formats to the format lookup table\n\nPort of the BC->ASTC transcode's format-table entries onto DXVK v2.4.1.\n\nThe table is one machine in three pieces and all three must move together:\nDxvkFormatCount (155 -> 157), g_formatInfos (155 -> 157 entries) and\ng_formatGroups (5 -> 6 pairs). lookupFormatInfoSlow() walks the groups in\norder accumulating each non-matching group's span, then indexes the array\nwith that offset, so a size mismatch silently returns the wrong entry or\nnullptr - which is how the recorded aspectMask dereference at d3d11+0x60731\nwas reached.\n\nASTC_4x4_UNORM/SRGB are appended as the last group so their two entries sit\nat the end of the array, where group 6's indexOffset lands (155).\n\nStock spans verified against Vulkan-Headers:\n  UNDEFINED..BC7_SRGB   147\n  422 pair                2\n  A4R4/A4B4 pair          2\n  3PLANE/2PLANE pair      2\n  A1B5/A8 pair            2\n  ASTC pair (new)         2\n  total                  157\n\nTop-level entry count measured: stock 155, patched 157.\n\nA static_assert now pins the sum to DxvkFormatCount. Upstream has no such\ncheck.",
+      "tree": {
+        "sha": "a288aad306736e05304d97e8afd33c2d2a4a13b8",
+        "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/git/trees/a288aad306736e05304d97e8afd33c2d2a4a13b8"
+      },
+      "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/git/commits/0e95095792cc225ae82276b9124cbfb691554e60",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/0e95095792cc225ae82276b9124cbfb691554e60",
+    "html_url": "https://github.com/isygold/panDXVK-lloyd262/commit/0e95095792cc225ae82276b9124cbfb691554e60",
+    "comments_url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/0e95095792cc225ae82276b9124cbfb691554e60/comments",
+    "author": {
+      "login": "isygold",
+      "id": 177369319,
+      "node_id": "U_kgDOCpJw5w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/177369319?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/isygold",
+      "html_url": "https://github.com/isygold",
+      "followers_url": "https://api.github.com/users/isygold/followers",
+      "following_url": "https://api.github.com/users/isygold/following{/other_user}",
+      "gists_url": "https://api.github.com/users/isygold/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/isygold/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/isygold/subscriptions",
+      "organizations_url": "https://api.github.com/users/isygold/orgs",
+      "repos_url": "https://api.github.com/users/isygold/repos",
+      "events_url": "https://api.github.com/users/isygold/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/isygold/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "isygold",
+      "id": 177369319,
+      "node_id": "U_kgDOCpJw5w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/177369319?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/isygold",
+      "html_url": "https://github.com/isygold",
+      "followers_url": "https://api.github.com/users/isygold/followers",
+      "following_url": "https://api.github.com/users/isygold/following{/other_user}",
+      "gists_url": "https://api.github.com/users/isygold/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/isygold/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/isygold/subscriptions",
+      "organizations_url": "https://api.github.com/users/isygold/orgs",
+      "repos_url": "https://api.github.com/users/isygold/repos",
+      "events_url": "https://api.github.com/users/isygold/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/isygold/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "5bb63d80f06aecfd60fa8b65d927b943960cb7fe",
+        "url": "https://api.github.com/repos/isygold/panDXVK-lloyd262/commits/5bb63d80f06aecfd60fa8b65d927b943960cb7fe",
+        "html_url": "https://github.com/isygold/panDXVK-lloyd262/commit/5bb63d80f06aecfd60fa8b65d927b943960cb7fe"
+      }
+    ]
+  }
+]

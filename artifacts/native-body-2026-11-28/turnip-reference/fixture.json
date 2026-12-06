@@ -1,0 +1,191 @@
+{
+  "fixture_sha256": "db5fae5b6b560e1d6a955ecfa7104d21ab039eb082fd0170d0a8809b6a244139",
+  "profile": "reference-any-denorm-signed-zero",
+  "compiler_profile": "portable-reference",
+  "pack_sha256": "f1f8149fbdd9611121a67acc176522f86e83d73531abd2b6a1d9c6cd2136a4c2",
+  "reference_sampler_anisotropy": 4,
+  "shader_sources": {
+    "vs": "149c60569507ca934d0374759c8f998fa1ce0794937375a7a21b55549f8c7089",
+    "ps": "e1101366be51627000267dbeb90353407668cea2a304693920acfde2ae6f89ce"
+  },
+  "report_sha256": "82d898f740e6a1f2c628f5decfb42e9101efaacb57f29933b9ebdb0e64cd3220",
+  "constant_bank_repairs": [
+    {
+      "stage": "vs",
+      "set": 0,
+      "binding": 0,
+      "original_registers": 61,
+      "registers": 256,
+      "reason": "dynamically indexed captured float bank"
+    }
+  ],
+  "spirv": {
+    "vs": {
+      "source_spirv_sha256": "07b07b6efc7a62729ddd11094cd48e00ca1c2c5f99b4d784c291b381c7988516",
+      "packed_spirv_sha256": "343fca1019bfdac64737e1ff99ea0f25b9a7e5e23f37be4e79d92b5d6c9f4d26"
+    },
+    "ps": {
+      "source_spirv_sha256": "434e29cdf6ff62ffec4be056ca52d7b816f3d85b341a2567aff181f151f0f48d",
+      "packed_spirv_sha256": "434e29cdf6ff62ffec4be056ca52d7b816f3d85b341a2567aff181f151f0f48d"
+    }
+  },
+  "attributes": [
+    {
+      "semantic": "POSITION",
+      "semantic_index": 0,
+      "register": 0,
+      "mask": 15,
+      "used_mask": 15,
+      "sysval": 0
+    },
+    {
+      "semantic": "BLENDWEIGHT",
+      "semantic_index": 0,
+      "register": 1,
+      "mask": 15,
+      "used_mask": 15,
+      "sysval": 0
+    },
+    {
+      "semantic": "BLENDINDICES",
+      "semantic_index": 0,
+      "register": 2,
+      "mask": 15,
+      "used_mask": 15,
+      "sysval": 0
+    },
+    {
+      "semantic": "NORMAL",
+      "semantic_index": 0,
+      "register": 3,
+      "mask": 15,
+      "used_mask": 15,
+      "sysval": 0
+    },
+    {
+      "semantic": "TEXCOORD",
+      "semantic_index": 0,
+      "register": 4,
+      "mask": 15,
+      "used_mask": 15,
+      "sysval": 0
+    },
+    {
+      "semantic": "POSITION",
+      "semantic_index": 1,
+      "register": 5,
+      "mask": 15,
+      "used_mask": 15,
+      "sysval": 0
+    },
+    {
+      "semantic": "NORMAL",
+      "semantic_index": 1,
+      "register": 6,
+      "mask": 15,
+      "used_mask": 15,
+      "sysval": 0
+    }
+  ],
+  "bindings": [
+    [
+      0,
+      2,
+      0,
+      0,
+      0,
+      4096,
+      16
+    ],
+    [
+      0,
+      2,
+      2,
+      0,
+      1,
+      64,
+      16
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      3,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      3,
+      1,
+      2,
+      0,
+      0
+    ],
+    [
+      1,
+      3,
+      3,
+      1,
+      3,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      7,
+      1,
+      4,
+      0,
+      0
+    ],
+    [
+      1,
+      3,
+      7,
+      1,
+      5,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      15,
+      1,
+      6,
+      0,
+      0
+    ],
+    [
+      1,
+      3,
+      15,
+      1,
+      7,
+      0,
+      0
+    ],
+    [
+      1,
+      2,
+      0,
+      1,
+      8,
+      528,
+      16
+    ]
+  ]
+}

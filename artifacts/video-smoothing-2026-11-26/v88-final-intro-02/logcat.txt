@@ -1,0 +1,545 @@
+--------- beginning of main
+11-26 23:07:05.138 28236 28236 I Zygote  : Process 28236 created for com.valvesoftware.l4d2
+11-26 23:07:05.139 28236 28236 I vesoftware.l4d2: Late-enabling -Xcheck:jni
+11-26 23:07:05.165 28236 28236 I vesoftware.l4d2: Using generational CollectorTypeCC GC.
+11-26 23:07:05.178 28236 28236 E libbinder.Binder: BBinder_init Processname  <pre-initialized>  
+11-26 23:07:05.178 28236 28236 E libbinder.Binder: BBinder_init hasGetProcessName  <pre-initialized>
+11-26 23:07:05.198 28236 28266 W VSPA    : Jni_setThreadSpeed write data pid = 28266, tid = 0, start = 1
+11-26 23:07:05.201 28236 28266 W VSPA    : Jni_setThreadSpeed write data pid = 28266, tid = 0, start = 0
+11-26 23:07:05.241 28236 28265 W VSPA    : Jni_setThreadSpeed write data pid = 28265, tid = 0, start = 1
+11-26 23:07:05.242 28236 28265 W VSPA    : Jni_setThreadSpeed write data pid = 28265, tid = 0, start = 0
+--------- beginning of system
+11-26 23:07:05.274 28236 28274 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+11-26 23:07:05.275 28236 28274 I GameManager: __progname=com.valvesoftware.l4d2
+11-26 23:07:05.276 28236 28274 I AdrenoGLES-0: QUALCOMM build                   : fbaa41a131, Ib9ac275061
+11-26 23:07:05.276 28236 28274 I AdrenoGLES-0: Build Date                       : 07/31/26
+11-26 23:07:05.276 28236 28274 I AdrenoGLES-0: OpenGL ES Shader Compiler Version: E031.45.02.43
+11-26 23:07:05.276 28236 28274 I AdrenoGLES-0: Local Branch                     : 
+11-26 23:07:05.276 28236 28274 I AdrenoGLES-0: Remote Branch                    : refs/tags/AU_LINUX_ANDROID_LA.VENDOR.14.3.0.R1.00.00.00.000.225
+11-26 23:07:05.276 28236 28274 I AdrenoGLES-0: Remote Branch                    : NONE
+11-26 23:07:05.276 28236 28274 I AdrenoGLES-0: Reconstruct Branch               : NOTHING
+11-26 23:07:05.276 28236 28274 I AdrenoGLES-0: Build Config                     : S P 16.1.2 AArch64
+11-26 23:07:05.276 28236 28274 I AdrenoGLES-0: Driver Path                      : /vendor/lib64/egl/libGLESv2_adreno.so
+11-26 23:07:05.276 28236 28274 I AdrenoGLES-0: Driver Version                   : 0762.49
+11-26 23:07:05.276 28236 28274 I AdrenoGLES-0: Process Name                     : com.valvesoftware.l4d2
+11-26 23:07:05.278 28236 28266 I vesoftware.l4d2: vart_impl, update=6800000, state=6800000
+11-26 23:07:05.280 28236 28274 I AdrenoGLES-0: PFP: 0x01520181, ME: 0x01520023
+11-26 23:07:05.286 28236 28274 I AdrenoUtils: <ReadGpuID:357>: Reading chip ID through GSL
+11-26 23:07:05.311 28236 28279 W VSPA    : Jni_setThreadSpeed write data pid = 28236, tid = 28279, start = 1
+11-26 23:07:05.311 28236 28236 W VSPA    : Jni_setThreadSpeed write data pid = 28236, tid = 28279, start = 1
+11-26 23:07:05.311 28236 28236 W VSPA    : Jni_setThreadSpeed write data pid = 28236, tid = 28279, start = 0
+11-26 23:07:05.329 28236 28236 W VSPA    : Jni_setThreadSpeed write data pid = 28236, tid = 0, start = 1
+11-26 23:07:05.329 28236 28236 W VSPA    : Jni_setThreadSpeed write data pid = 28236, tid = 0, start = 0
+11-26 23:07:05.329 28236 28236 W VSPA    : Jni_setThreadSpeed write data pid = 28236, tid = 0, start = 1
+11-26 23:07:05.329 28236 28236 W VSPA    : Jni_setThreadSpeed write data pid = 28236, tid = 0, start = 0
+11-26 23:07:05.344 28236 28236 W vesoftware.l4d2: no hideres.xml
+11-26 23:07:05.344 28236 28236 W vesoftware.l4d2: no hideres.xml
+11-26 23:07:05.344 28236 28236 W vesoftware.l4d2: no hideres.xml
+11-26 23:07:05.344 28236 28236 W vesoftware.l4d2: getRealid '26935303' failed, maps empty. return self
+11-26 23:07:05.350 28236 28236 I L4D2Activity: Device Total RAM: 10.93 GB
+11-26 23:07:05.351 28236 28236 I L4D2Activity: Detected 8 CPU cores.
+11-26 23:07:05.355 28236 28236 I L4D2Activity: cpu7: max freq 3302400 kHz
+11-26 23:07:05.356 28236 28236 I L4D2Activity: cpu5: max freq 2956800 kHz
+11-26 23:07:05.356 28236 28236 I L4D2Activity: cpu3: max freq 3148800 kHz
+11-26 23:07:05.357 28236 28236 I L4D2Activity: cpu1: max freq 2265600 kHz
+11-26 23:07:05.357 28236 28236 I L4D2Activity: cpu6: max freq 2956800 kHz
+11-26 23:07:05.357 28236 28236 I L4D2Activity: cpu4: max freq 3148800 kHz
+11-26 23:07:05.358 28236 28236 I L4D2Activity: cpu2: max freq 3148800 kHz
+11-26 23:07:05.358 28236 28236 I L4D2Activity: cpu0: max freq 2265600 kHz
+11-26 23:07:05.372 28236 28236 I L4D2Activity: Using saved game directory: /sdcard/Left4Dead2
+11-26 23:07:05.378 28236 28236 W libc    : Access denied finding property "persist.vivo.ltw.enabled"
+11-26 23:07:05.385 28236 28236 W vesoftware.l4d2: getRealid '26935303' failed, maps empty. return self
+11-26 23:07:05.391 28236 28236 W VSPA    : Jni_setThreadSpeed write data pid = 28236, tid = 0, start = 1
+11-26 23:07:05.392 28236 28236 W VSPA    : Jni_setThreadSpeed write data pid = 28236, tid = 0, start = 0
+11-26 23:07:05.408 28236 28236 I Surface : Creating surface for consumer unnamed-28236-0 with slotExpansion=1 for 64 slots
+11-26 23:07:05.409 28236 28236 I Surface : Creating surface for consumer VRI[L4D2Activity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+11-26 23:07:05.415 28236 28236 I Surface : Creating surface for consumer unnamed-28236-1 with slotExpansion=1 for 64 slots
+11-26 23:07:05.417 28236 28236 I Surface : Creating surface for consumer d0bbe69 SurfaceView[com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity]#1(BLAST Consumer)1 with slotExpansion=1 for 64 slots
+11-26 23:07:05.423 28236 28236 W VSPA    : Jni_setThreadSpeed write data pid = 28236, tid = 0, start = 1
+11-26 23:07:05.423 28236 28236 W VSPA    : Jni_setThreadSpeed write data pid = 28236, tid = 0, start = 0
+11-26 23:07:05.426 28236 28274 I vesoftware.l4d2: [LayerV4l2StateWatcher] init, enabled=0
+11-26 23:07:05.426 28236 28287 I L4D2-Native: [*] Working directory switched to: /sdcard/Left4Dead2
+11-26 23:07:05.432 28236 28274 E MEMCWrapper: MEMC_POST_PROCESSING_ENABLE_PROPERTY false.
+11-26 23:07:05.432 28236 28274 E LayerState: Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+11-26 23:07:05.434 28236 28287 I L4D2-Native: [*] Raised RLIMIT_NOFILE soft limit to 65536
+11-26 23:07:05.435 28236 28236 I L4D2Activity: Using saved game directory: /sdcard/Left4Dead2
+11-26 23:07:05.437 28236 28236 W VSPA    : Jni_setThreadSpeed write data pid = 28236, tid = 0, start = 1
+11-26 23:07:05.438 28236 28236 W VSPA    : Jni_setThreadSpeed write data pid = 28236, tid = 0, start = 0
+11-26 23:07:05.464 28236 28236 I ImeTracker: com.valvesoftware.l4d2:bd7bfe7: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-26 23:07:05.478 28236 28287 I L4D2-Native: font_gdi: scanning fonts directory /sdcard/Left4Dead2/platform/vgui/fonts
+11-26 23:07:05.485 28236 28287 I L4D2-Native: font_gdi: loaded TTF 'Trebuchet MS' (family 'Trebuchet MS') from /sdcard/Left4Dead2/platform/vgui/fonts/trebuc.ttf (134108 bytes)
+11-26 23:07:05.488 28236 28287 I L4D2-Native: font_gdi: loaded TTF 'Arial' (family 'Arial') from /sdcard/Left4Dead2/platform/vgui/fonts/arial.ttf (367112 bytes)
+11-26 23:07:05.498 28236 28287 I L4D2-Native: font_gdi: loaded TTF 'Arial Bold' (family 'Arial') from /sdcard/Left4Dead2/platform/vgui/fonts/arialbd.ttf (352224 bytes)
+11-26 23:07:05.504 28236 28287 I L4D2-Native: font_gdi: loaded TTF 'Arial Narrow' (family 'Arial Narrow') from /sdcard/Left4Dead2/platform/vgui/fonts/arialn.ttf (134188 bytes)
+11-26 23:07:05.507 28236 28287 I L4D2-Native: font_gdi: loaded TTF 'Tahoma' (family 'Tahoma') from /sdcard/Left4Dead2/platform/vgui/fonts/tahoma.ttf (383140 bytes)
+11-26 23:07:05.511 28236 28287 I L4D2-Native: font_gdi: loaded TTF 'Verdana' (family 'Verdana') from /sdcard/Left4Dead2/platform/vgui/fonts/verdana.ttf (171792 bytes)
+11-26 23:07:05.513 28236 28287 I L4D2-Native: font_gdi: loaded TTF 'Marlett' (family 'Marlett') from /sdcard/Left4Dead2/platform/vgui/fonts/marlett.ttf (24124 bytes)
+11-26 23:07:05.515 28236 28287 I L4D2-Native: font_gdi: loaded TTF 'Lucida Console' (family 'Lucida Console') from /sdcard/Left4Dead2/platform/vgui/fonts/lucon.ttf (115068 bytes)
+11-26 23:07:05.518 28236 28287 I L4D2-Native: font_gdi: loaded TTF 'Courier New' (family 'Courier New') from /sdcard/Left4Dead2/platform/vgui/fonts/cour.ttf (303296 bytes)
+11-26 23:07:05.520 28236 28287 I L4D2-Native: font_gdi: loaded TTF 'Times New Roman' (family 'Times New Roman') from /sdcard/Left4Dead2/platform/vgui/fonts/times.ttf (409280 bytes)
+11-26 23:07:05.529 28236 28287 I L4D2-Native: font_gdi: loaded TTF 'Arial Unicode MS' (family 'Arial Unicode MS') from /sdcard/Left4Dead2/platform/vgui/fonts/xarialuni.ttf (6608540 bytes)
+11-26 23:07:05.529 28236 28287 I L4D2-Native: font_gdi: initialized with 11 TTF fonts
+11-26 23:07:05.530 28236 28287 I L4D2-Native: [*] Initialized CommandLine: "C:\Left4Dead2\left4dead2.exe" -game left4dead2 -steam -condebug +exec l4d2_android -w 1600 -h 720 +con_enable 1 +sv_allow_lobby_connect_only 0 +sv_lan 1
+11-26 23:07:05.530 28236 28287 I L4D2-Native: vaudio: Native VAudio002 registered (instance=0x20000060)
+11-26 23:07:05.530 28236 28287 I L4D2-Native: dsound: initialized and registered DirectSound shims
+11-26 23:07:05.538 28236 28287 I L4D2-Native: Renderer baseline: SDL3 / source DXVK-GPLALL 2.6.9-1 / system Vulkan / async off
+11-26 23:07:05.562 28236 28274 E LayerState: Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+11-26 23:07:05.580 28236 28269 E LayerState: Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+11-26 23:07:05.585 28236 28295 E qdgralloc: BufferManager::ReleaseBuffer ref_count = 1
+11-26 23:07:05.851 28236 28299 I ANDR-VIVO-PERF: vivo inside perf_lock_rel of client
+11-26 23:07:05.852 28236 28299 W InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=false, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.valvesoftware.l4d2
+11-26 23:07:05.989 28236 28260 I vesoftware.l4d2: Compiler allocated 7545KB to compile void android.view.ViewRootImpl.performTraversals(long)
+11-26 23:07:06.069 28236 28287 I L4D2-Native: platform: SDL 3004020, window 2400x1080, system Vulkan
+11-26 23:07:06.072 28236 28236 I Choreographer: Skipped 59 frames!  The application may be doing too much work on its main thread.
+11-26 23:07:06.072 28236 28274 E LayerState: Unmerged SurfaceComposer Transaction properties. LayerState::merge needs updating? unmerged flags=000000001000000000000000000000000000000000000000000000000000000000000000000000000
+11-26 23:07:06.075 28236 28287 I L4D2-Native: touch: loaded custom button layout
+11-26 23:07:06.081 28236 28287 I L4D2-Native: guest threads on the fast cores: 2 3 4 7 (3148800 kHz; save/allcores.txt uses all)
+11-26 23:07:06.081 28236 28287 I L4D2-Native: thread slot 0 taken (tid 260)
+11-26 23:07:06.081 28236 28287 I L4D2-Native: [*] Main thread TEB at 0x18000000, ESP at 0x103FFFC0
+11-26 23:07:06.081 28236 28287 I L4D2-Native: [*] Loading and relocating all 17 PE modules...
+11-26 23:07:06.085 28236 28287 I L4D2-Native: [LOADER] Loaded bin/tier0.dll at 0x01000000 (entry 0x010207EB, image 0x0007C000)
+11-26 23:07:06.088 28236 28287 I L4D2-Native: [LOADER] Loaded bin/vstdlib.dll at 0x01100000 (entry 0x01112EF4, image 0x0009A000)
+11-26 23:07:06.094 28236 28312 I HWUI    : Using FreeType backend (prop=Auto)
+11-26 23:07:06.102 28236 28287 I L4D2-Native: [LOADER] Loaded bin/engine.dll at 0x01200000 (entry 0x01515C88, image 0x0073F000)
+11-26 23:07:06.106 28236 28287 I L4D2-Native: [LOADER] Loaded bin/filesystem_stdio.dll at 0x01A00000 (entry 0x01A343A7, image 0x0005E000)
+11-26 23:07:06.110 28236 28287 I L4D2-Native: [LOADER] Loaded bin/materialsystem.dll at 0x01B00000 (entry 0x01B85389, image 0x0013D000)
+11-26 23:07:06.115 28236 28287 I L4D2-Native: [LOADER] Loaded bin/shaderapidx9.dll at 0x01D00000 (entry 0x01D617E0, image 0x000FF000)
+11-26 23:07:06.120 28236 28287 I L4D2-Native: [LOADER] Loaded bin/vphysics.dll at 0x01F00000 (entry 0x02037CC1, image 0x001B5000)
+11-26 23:07:06.124 28236 28287 I L4D2-Native: [LOADER] Loaded bin/studiorender.dll at 0x02100000 (entry 0x0216F745, image 0x00453000)
+11-26 23:07:06.126 28236 28287 I L4D2-Native: [LOADER] Loaded bin/soundemittersystem.dll at 0x02600000 (entry 0x026102C6, image 0x0002A000)
+11-26 23:07:06.130 28236 28287 I L4D2-Native: [LOADER] Loaded bin/datacache.dll at 0x02700000 (entry 0x0271D5DB, image 0x00049000)
+11-26 23:07:06.138 28236 28287 I L4D2-Native: [LOADER] Loaded bin/vgui2.dll at 0x02800000 (entry 0x0282BD46, image 0x00064000)
+11-26 23:07:06.143 28236 28287 I L4D2-Native: [LOADER] Loaded bin/vguimatsurface.dll at 0x02900000 (entry 0x029A2B0B, image 0x00172000)
+11-26 23:07:06.148 28236 28287 I L4D2-Native: [LOADER] Loaded left4dead2/bin/matchmaking.dll at 0x02B00000 (entry 0x02B3A42B, image 0x0008A000)
+11-26 23:07:06.153 28236 28287 I L4D2-Native: [LOADER] Loaded bin/serverbrowser.dll at 0x02C00000 (entry 0x02C7E0D7, image 0x000F6000)
+11-26 23:07:06.174 28236 28287 I L4D2-Native: [LOADER] Loaded left4dead2/bin/client.dll at 0x02D00000 (entry 0x0318305B, image 0x00963000)
+11-26 23:07:06.193 28236 28287 I L4D2-Native: [LOADER] Loaded left4dead2/bin/server.dll at 0x03700000 (entry 0x03C606DE, image 0x00982000)
+11-26 23:07:06.197 28236 28287 I L4D2-Native: [LOADER] Loaded bin/launcher.dll at 0x00E00000 (entry 0x00E11D7A, image 0x00030000)
+11-26 23:07:06.199 28236 28287 I L4D2-Native: [LOADER] Loaded bin/inputsystem.dll at 0x00E40000 (entry 0x00E49070, image 0x00028000)
+11-26 23:07:06.201 28236 28287 I L4D2-Native: [SHIM] Import GDI32!SetDIBits has no shim registered yet
+11-26 23:07:06.201 28236 28287 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamSetFormat has no shim registered yet
+11-26 23:07:06.201 28236 28287 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileExit has no shim registered yet
+11-26 23:07:06.201 28236 28287 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileInit has no shim registered yet
+11-26 23:07:06.201 28236 28287 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamGetFrame has no shim registered yet
+11-26 23:07:06.201 28236 28287 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileInfoA has no shim registered yet
+11-26 23:07:06.201 28236 28287 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamLength has no shim registered yet
+11-26 23:07:06.201 28236 28287 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileOpenA has no shim registered yet
+11-26 23:07:06.201 28236 28287 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamGetFrameClose has no shim registered yet
+11-26 23:07:06.201 28236 28287 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileGetStream has no shim registered yet
+11-26 23:07:06.202 28236 28287 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamStart has no shim registered yet
+11-26 23:07:06.202 28236 28287 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamGetFrameOpen has no shim registered yet
+11-26 23:07:06.202 28236 28287 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamWrite has no shim registered yet
+11-26 23:07:06.202 28236 28287 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileCreateStreamA has no shim registered yet
+11-26 23:07:06.202 28236 28287 I L4D2-Native: [SHIM] Import AVIFIL32!AVIFileRelease has no shim registered yet
+11-26 23:07:06.202 28236 28287 I L4D2-Native: [SHIM] Import AVIFIL32!AVIStreamRelease has no shim registered yet
+11-26 23:07:06.202 28236 28287 I L4D2-Native: [SHIM] Import AVIFIL32!AVIMakeCompressedStream has no shim registered yet
+11-26 23:07:06.202 28236 28287 I L4D2-Native: [SHIM] Import AVIFIL32!AVISaveOptions has no shim registered yet
+11-26 23:07:06.203 28236 28287 I L4D2-Native: [LOADER] Loaded bin/valve_avi.dll at 0x00E80000 (entry 0x00E8A8B5, image 0x00023000)
+11-26 23:07:06.205 28236 28287 I L4D2-Native: [LOADER] Loaded bin/unicode.dll at 0x00EC0000 (entry 0x00EC1C56, image 0x00013000)
+11-26 23:07:06.207 28236 28287 I L4D2-Native: [LOADER] Loaded bin/scenefilecache.dll at 0x00F00000 (entry 0x00F03D7E, image 0x00018000)
+11-26 23:07:06.209 28236 28287 I L4D2-Native: [SHIM] Import KERNEL32!WinExec has no shim registered yet
+11-26 23:07:06.209 28236 28287 I L4D2-Native: [LOADER] Loaded bin/vscript.dll at 0x00F30000 (entry 0x00F74891, image 0x00088000)
+11-26 23:07:06.212 28236 28287 I L4D2-Native: [LOADER] Loaded bin/stdshader_dx9.dll at 0x01E00000 (entry 0x01E4DD90, image 0x000BA000)
+11-26 23:07:06.223 28236 28287 I L4D2-Native: [LOADER] Loaded bin/gameui.dll at 0x04100000 (entry 0x0423E401, image 0x00263000)
+11-26 23:07:06.227 28236 28287 I L4D2-Native: [LOADER] Loaded left4dead2.exe at 0x00400000 (entry 0x00401841, image 0x0005E000)
+11-26 23:07:06.227 28236 28287 I L4D2-Native: [LOADER] Initializing bin/tier0.dll (base 0x01000000, entry 0x010207EB)...
+11-26 23:07:06.231 28236 28287 I L4D2-Native: VirtualAlloc(00000000, 83886080, 1000) = 60000000
+11-26 23:07:06.232 28236 28287 I L4D2-Native: [CONSOLE] CDynamicFunction: Loading library 'Kernel32.dll' (00001004)
+11-26 23:07:06.233 28236 28287 I L4D2-Native: [CONSOLE] CDynamicFunction: Lookup of 'TryEnterCriticalSection' in 'Kernel32.dll': FF000860
+11-26 23:07:06.236 28236 28287 I L4D2-Native: [CONSOLE] CDynamicFunction: Loading library 'psapi.dll' (00001008)
+11-26 23:07:06.236 28236 28287 I L4D2-Native: [CONSOLE] CDynamicFunction: Lookup of 'GetProcessMemoryInfo' in 'psapi.dll': 00000000
+11-26 23:07:06.273 28236 28287 I L4D2-Native: VirtualAlloc(00000000, 37814272, 3000) = 65010000
+11-26 23:07:06.274 28236 28287 I L4D2-Native: [LOADER] Initialized bin/tier0.dll (ret 1, ebp 0x00000000)
+11-26 23:07:06.274 28236 28287 I L4D2-Native: [LOADER] Initializing bin/vstdlib.dll (base 0x01100000, entry 0x01112EF4)...
+11-26 23:07:06.278 28236 28287 I L4D2-Native: VirtualAlloc(00000000, 4194304, 2000) = 67420000
+11-26 23:07:06.278 28236 28287 I L4D2-Native: [LOADER] Initialized bin/vstdlib.dll (ret 1, ebp 0x00000000)
+11-26 23:07:06.278 28236 28287 I L4D2-Native: [LOADER] Initializing bin/engine.dll (base 0x01200000, entry 0x01515C88)...
+11-26 23:07:06.308 28236 28287 I L4D2-Native: [LOADER] Initialized bin/engine.dll (ret 1, ebp 0x00000000)
+11-26 23:07:06.308 28236 28287 I L4D2-Native: [LOADER] Initializing bin/filesystem_stdio.dll (base 0x01A00000, entry 0x01A343A7)...
+11-26 23:07:06.311 28236 28287 I L4D2-Native: [LOADER] Initialized bin/filesystem_stdio.dll (ret 1, ebp 0x00000000)
+11-26 23:07:06.311 28236 28287 I L4D2-Native: [LOADER] Initializing bin/materialsystem.dll (base 0x01B00000, entry 0x01B85389)...
+11-26 23:07:06.317 28236 28287 I L4D2-Native: VirtualAlloc(00000000, 8388608, 2000) = 67dd0000
+11-26 23:07:06.317 28236 28287 I L4D2-Native: VirtualAlloc(00000000, 8388608, 2000) = 685d0000
+11-26 23:07:06.317 28236 28287 I L4D2-Native: [LOADER] Initialized bin/materialsystem.dll (ret 1, ebp 0x00000000)
+11-26 23:07:06.317 28236 28287 I L4D2-Native: [LOADER] Initializing bin/shaderapidx9.dll (base 0x01D00000, entry 0x01D617E0)...
+11-26 23:07:06.322 28236 28287 I L4D2-Native: [LOADER] Initialized bin/shaderapidx9.dll (ret 1, ebp 0x00000000)
+11-26 23:07:06.322 28236 28287 I L4D2-Native: [LOADER] Initializing bin/vphysics.dll (base 0x01F00000, entry 0x02037CC1)...
+11-26 23:07:06.330 28236 28287 I L4D2-Native: [LOADER] Initialized bin/vphysics.dll (ret 1, ebp 0x00000000)
+11-26 23:07:06.330 28236 28287 I L4D2-Native: [LOADER] Initializing bin/studiorender.dll (base 0x02100000, entry 0x0216F745)...
+11-26 23:07:06.332 28236 28287 I L4D2-Native: [LOADER] Initialized bin/studiorender.dll (ret 1, ebp 0x00000000)
+11-26 23:07:06.332 28236 28287 I L4D2-Native: [LOADER] Initializing bin/soundemittersystem.dll (base 0x02600000, entry 0x026102C6)...
+11-26 23:07:06.333 28236 28287 I L4D2-Native: [LOADER] Initialized bin/soundemittersystem.dll (ret 1, ebp 0x00000000)
+11-26 23:07:06.333 28236 28287 I L4D2-Native: [LOADER] Initializing bin/datacache.dll (base 0x02700000, entry 0x0271D5DB)...
+11-26 23:07:06.335 28236 28287 I L4D2-Native: [LOADER] Initialized bin/datacache.dll (ret 1, ebp 0x00000000)
+11-26 23:07:06.335 28236 28287 I L4D2-Native: [LOADER] Initializing bin/vgui2.dll (base 0x02800000, entry 0x0282BD46)...
+11-26 23:07:06.338 28236 28287 I L4D2-Native: RegisterClassA wndproc=02812540
+11-26 23:07:06.338 28236 28287 I L4D2-Native: RegisterWindowMessageA 'ShutdownValvePlatform' -> 0xC001
+11-26 23:07:06.338 28236 28287 I L4D2-Native: [LOADER] Initialized bin/vgui2.dll (ret 1, ebp 0x00000000)
+11-26 23:07:06.338 28236 28287 I L4D2-Native: [LOADER] Initializing bin/vguimatsurface.dll (base 0x02900000, entry 0x029A2B0B)...
+11-26 23:07:06.342 28236 28287 I L4D2-Native: [LOADER] Initialized bin/vguimatsurface.dll (ret 1, ebp 0x00000000)
+11-26 23:07:06.342 28236 28287 I L4D2-Native: [LOADER] Initializing left4dead2/bin/matchmaking.dll (base 0x02B00000, entry 0x02B3A42B)...
+11-26 23:07:06.347 28236 28287 I L4D2-Native: [LOADER] Initialized left4dead2/bin/matchmaking.dll (ret 1, ebp 0x00000000)
+11-26 23:07:06.347 28236 28287 I L4D2-Native: [LOADER] Initializing bin/serverbrowser.dll (base 0x02C00000, entry 0x02C7E0D7)...
+11-26 23:07:06.351 28236 28287 I L4D2-Native: [LOADER] Initialized bin/serverbrowser.dll (ret 1, ebp 0x00000000)
+11-26 23:07:06.351 28236 28287 I L4D2-Native: [LOADER] Initializing left4dead2/bin/client.dll (base 0x02D00000, entry 0x0318305B)...
+11-26 23:07:06.390 28236 28287 I L4D2-Native: VirtualAlloc(00000000, 15794176, 103000) = 68f60000
+11-26 23:07:06.405 28236 28287 I L4D2-Native: [LOADER] Initialized left4dead2/bin/client.dll (ret 1, ebp 0x00000000)
+11-26 23:07:06.405 28236 28287 I L4D2-Native: [LOADER] Initializing left4dead2/bin/server.dll (base 0x03700000, entry 0x03C606DE)...
+11-26 23:07:06.455 28236 28287 I L4D2-Native: [LOADER] Initialized left4dead2/bin/server.dll (ret 1, ebp 0x00000000)
+11-26 23:07:06.456 28236 28287 I L4D2-Native: [LOADER] Initializing bin/launcher.dll (base 0x00E00000, entry 0x00E11D7A)...
+11-26 23:07:06.457 28236 28287 I L4D2-Native: [LOADER] Initialized bin/launcher.dll (ret 1, ebp 0x00000000)
+11-26 23:07:06.457 28236 28287 I L4D2-Native: [LOADER] Initializing bin/inputsystem.dll (base 0x00E40000, entry 0x00E49070)...
+11-26 23:07:06.458 28236 28287 I L4D2-Native: [LOADER] Initialized bin/inputsystem.dll (ret 1, ebp 0x00000000)
+11-26 23:07:06.458 28236 28287 I L4D2-Native: [LOADER] Initializing bin/valve_avi.dll (base 0x00E80000, entry 0x00E8A8B5)...
+11-26 23:07:06.460 28236 28287 I L4D2-Native: [LOADER] Initialized bin/valve_avi.dll (ret 1, ebp 0x00000000)
+11-26 23:07:06.460 28236 28287 I L4D2-Native: [LOADER] Initializing bin/unicode.dll (base 0x00EC0000, entry 0x00EC1C56)...
+11-26 23:07:06.460 28236 28287 I L4D2-Native: [LOADER] Initialized bin/unicode.dll (ret 1, ebp 0x00000000)
+11-26 23:07:06.460 28236 28287 I L4D2-Native: [LOADER] Initializing bin/scenefilecache.dll (base 0x00F00000, entry 0x00F03D7E)...
+11-26 23:07:06.461 28236 28287 I L4D2-Native: [LOADER] Initialized bin/scenefilecache.dll (ret 1, ebp 0x00000000)
+11-26 23:07:06.461 28236 28287 I L4D2-Native: [LOADER] Initializing bin/vscript.dll (base 0x00F30000, entry 0x00F74891)...
+11-26 23:07:06.462 28236 28287 I L4D2-Native: [LOADER] Initialized bin/vscript.dll (ret 1, ebp 0x00000000)
+11-26 23:07:06.462 28236 28287 I L4D2-Native: [LOADER] Initializing bin/stdshader_dx9.dll (base 0x01E00000, entry 0x01E4DD90)...
+11-26 23:07:06.467 28236 28287 I L4D2-Native: [LOADER] Initialized bin/stdshader_dx9.dll (ret 1, ebp 0x00000000)
+11-26 23:07:06.467 28236 28287 I L4D2-Native: [LOADER] Initializing bin/gameui.dll (base 0x04100000, entry 0x0423E401)...
+11-26 23:07:06.470 28236 28287 I L4D2-Native: [LOADER] Initialized bin/gameui.dll (ret 1, ebp 0x00000000)
+11-26 23:07:06.470 28236 28287 I L4D2-Native: [*] Booting Left 4 Dead 2 guest entry at 0x00401841...
+11-26 23:07:06.471 28236 28287 I L4D2-Native: LoadLibraryExA C:\Left4Dead2\bin\launcher.dll flags=0x8
+11-26 23:07:06.489 28236 28287 I L4D2-Native: [CONSOLE] Can't find steam.dll relative to executable path: C:\Left4Dead2\bin.
+11-26 23:07:06.490 28236 28287 I L4D2-Native: LoadLibraryExA C:\Left4Dead2\bin\filesystem_stdio.dll flags=0x8
+11-26 23:07:06.491 28236 28287 I L4D2-Native: CreateThread start=0101face param=20004db0
+11-26 23:07:06.491 28236 28321 I L4D2-Native: thread slot 1 taken (tid 264)
+11-26 23:07:06.491 28236 28287 I L4D2-Native: CreateThread start=0101face param=20005030
+11-26 23:07:06.491 28236 28322 I L4D2-Native: thread slot 2 taken (tid 268)
+11-26 23:07:06.491 28236 28287 I L4D2-Native: CreateThread start=0101face param=200052d0
+11-26 23:07:06.491 28236 28323 I L4D2-Native: thread slot 3 taken (tid 272)
+11-26 23:07:06.491 28236 28287 I L4D2-Native: CreateThread start=0101face param=20005570
+11-26 23:07:06.491 28236 28324 I L4D2-Native: thread slot 4 taken (tid 276)
+11-26 23:07:06.493 28236 28287 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\engine.dll flags=0x8
+11-26 23:07:06.493 28236 28287 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\inputsystem.dll flags=0x8
+11-26 23:07:06.493 28236 28287 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\materialsystem.dll flags=0x8
+11-26 23:07:06.493 28236 28287 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\datacache.dll flags=0x8
+11-26 23:07:06.493 28236 28287 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\studiorender.dll flags=0x8
+11-26 23:07:06.493 28236 28287 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\vphysics.dll flags=0x8
+11-26 23:07:06.493 28236 28287 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\vscript.dll flags=0x8
+11-26 23:07:06.493 28236 28287 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\valve_avi.dll flags=0x8
+11-26 23:07:06.494 28236 28287 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\vguimatsurface.dll flags=0x8
+11-26 23:07:06.494 28236 28287 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\vgui2.dll flags=0x8
+11-26 23:07:06.494 28236 28287 I L4D2-Native: [CONSOLE] AppFramework : Unable to create system Physics2 Interface v0.5!
+11-26 23:07:06.494 28236 28287 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\vstdlib.dll flags=0x8
+11-26 23:07:06.494 28236 28287 I L4D2-Native: [CONSOLE] Using shader api: shaderapidx9
+11-26 23:07:06.495 28236 28287 I L4D2-Native: LoadLibraryExA C:\Left4Dead2\.\bin\shaderapidx9.dll flags=0x8
+11-26 23:07:06.495 28236 28287 I L4D2-Native: Direct3DCreate9(32)
+11-26 23:07:06.505 28236 28287 I AdrenoVK-0: ===== BEGIN DUMP OF OVERRIDDEN SETTINGS =====
+11-26 23:07:06.505 28236 28287 I AdrenoVK-0: ===== END DUMP OF OVERRIDDEN SETTINGS =====
+11-26 23:07:06.508 28236 28287 I AdrenoVK-0: QUALCOMM build          : fbaa41a131, Ib9ac275061
+11-26 23:07:06.508 28236 28287 I AdrenoVK-0: Build Date              : 07/31/26
+11-26 23:07:06.508 28236 28287 I AdrenoVK-0: Shader Compiler Version : E031.45.02.43
+11-26 23:07:06.508 28236 28287 I AdrenoVK-0: Local Branch            : 
+11-26 23:07:06.508 28236 28287 I AdrenoVK-0: Remote Branch           : refs/tags/AU_LINUX_ANDROID_LA.VENDOR.14.3.0.R1.00.00.00.000.225
+11-26 23:07:06.508 28236 28287 I AdrenoVK-0: Remote Branch           : NONE
+11-26 23:07:06.508 28236 28287 I AdrenoVK-0: Reconstruct Branch      : NOTHING
+11-26 23:07:06.508 28236 28287 I AdrenoVK-0: Build Config            : S P 16.1.2 AArch64
+11-26 23:07:06.508 28236 28287 I AdrenoVK-0: Driver Path             : /vendor/lib64/hw/vulkan.adreno.so
+11-26 23:07:06.508 28236 28287 I AdrenoVK-0: Driver Version          : 0762.49
+11-26 23:07:06.508 28236 28287 I AdrenoVK-0: PFP                     : 0x01520181
+11-26 23:07:06.508 28236 28287 I AdrenoVK-0: ME                      : 0x01520023
+11-26 23:07:06.508 28236 28287 I AdrenoVK-0: Application Name    : app_process64
+11-26 23:07:06.508 28236 28287 I AdrenoVK-0: Application Version : 0x00000001
+11-26 23:07:06.508 28236 28287 I AdrenoVK-0: Engine Name         : DXVK
+11-26 23:07:06.508 28236 28287 I AdrenoVK-0: Engine Version      : 0x00806002
+11-26 23:07:06.508 28236 28287 I AdrenoVK-0: Api Version         : 0x00403000
+11-26 23:07:06.509 28236 28287 I AdrenoVK-0: Unknown struct with type 0x3b9efc38 provided to vkGetPhysicalDeviceFeatures2
+11-26 23:07:06.509 28236 28287 I AdrenoVK-0: Unknown struct with type 0x3ba21d01 provided to vkGetPhysicalDeviceFeatures2
+11-26 23:07:06.509 28236 28287 I AdrenoVK-0: Unknown struct with type 0x3ba2191a provided to vkGetPhysicalDeviceFeatures2
+11-26 23:07:06.509 28236 28287 I AdrenoVK-0: Unknown struct with type 0x3b9f4671 provided to vkGetPhysicalDeviceFeatures2
+11-26 23:07:06.509 28236 28287 I AdrenoVK-0: Unknown struct with type 0x3b9efc38 provided to vkGetPhysicalDeviceFeatures2
+11-26 23:07:06.509 28236 28287 I AdrenoVK-0: Unknown struct with type 0x3ba21d01 provided to vkGetPhysicalDeviceFeatures2
+11-26 23:07:06.509 28236 28287 I AdrenoVK-0: Unknown struct with type 0x3ba2191a provided to vkGetPhysicalDeviceFeatures2
+11-26 23:07:06.509 28236 28287 I AdrenoVK-0: Unknown struct with type 0x3b9f4671 provided to vkGetPhysicalDeviceFeatures2
+11-26 23:07:06.518 28236 28287 I L4D2-Native: SteamInternal_CreateInterface(SteamClient020)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: [STEAM] steam_obj(8: ISteamClient) -> obj=0x20005EF0 vt=0x20005D60 (slots=41)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamUser021)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: [STEAM] steam_obj(0: ISteamUser) -> obj=0x200060A0 vt=0x20005F10 (slots=32)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamFriends017)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: [STEAM] steam_obj(5: ISteamFriends) -> obj=0x20006250 vt=0x200060C0 (slots=70)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamUtils010)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: [STEAM] steam_obj(2: ISteamUtils) -> obj=0x20006400 vt=0x20006270 (slots=33)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchMaking009)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: [STEAM] steam_obj(10: ISteamMatchmaking) -> obj=0x200065B0 vt=0x20006420 (slots=38)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchGameSearch001)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: [STEAM] steam_obj(12: ISteamMatchGameSearch) -> obj=0x20006760 vt=0x200065D0 (slots=0)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchMakingServers002)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: [STEAM] steam_obj(11: ISteamMatchMakingServers) -> obj=0x20006910 vt=0x20006780 (slots=0)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMUSERSTATS_INTERFACE_VERSION012)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: [STEAM] steam_obj(3: ISteamUserStats) -> obj=0x20006AC0 vt=0x20006930 (slots=32)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMAPPS_INTERFACE_VERSION008)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: [STEAM] steam_obj(1: ISteamApps) -> obj=0x20006C70 vt=0x20006AE0 (slots=25)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamNetworking006)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: [STEAM] steam_obj(9: ISteamNetworking) -> obj=0x20006E20 vt=0x20006C90 (slots=22)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMREMOTESTORAGE_INTERFACE_VERSION016)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: [STEAM] steam_obj(4: ISteamRemoteStorage) -> obj=0x20006FD0 vt=0x20006E40 (slots=96)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMSCREENSHOTS_INTERFACE_VERSION003)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: [STEAM] steam_obj(14: ISteamScreenshots) -> obj=0x20007180 vt=0x20006FF0 (slots=8)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMHTTP_INTERFACE_VERSION003)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: [STEAM] steam_obj(15: ISteamHTTP) -> obj=0x20007330 vt=0x200071A0 (slots=15)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamController008)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: [STEAM] steam_obj(7: ISteamController) -> obj=0x200074E0 vt=0x20007350 (slots=41)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMUGC_INTERFACE_VERSION016)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: [STEAM] steam_obj(13: ISteamUGC) -> obj=0x20007690 vt=0x20007500 (slots=4)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMAPPLIST_INTERFACE_VERSION001)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: [STEAM] steam_obj(16: ISteamAppList) -> obj=0x20007840 vt=0x200076B0 (slots=0)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMMUSIC_INTERFACE_VERSION001)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: [STEAM] steam_obj(21: ISteamMusic) -> obj=0x200079F0 vt=0x20007860 (slots=0)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMMUSICREMOTE_INTERFACE_VERSION001)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: [STEAM] steam_obj(22: ISteamMusicRemote) -> obj=0x20007BA0 vt=0x20007A10 (slots=0)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMHTMLSURFACE_INTERFACE_VERSION_005)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: [STEAM] steam_obj(17: ISteamHTMLSurface) -> obj=0x20007D50 vt=0x20007BC0 (slots=0)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMINVENTORY_INTERFACE_V003)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: [STEAM] steam_obj(18: ISteamInventory) -> obj=0x20007F00 vt=0x20007D70 (slots=0)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMVIDEO_INTERFACE_V007)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: [STEAM] steam_obj(19: ISteamVideo) -> obj=0x200080B0 vt=0x20007F20 (slots=0)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMPARENTALSETTINGS_INTERFACE_VERSION001)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: [STEAM] steam_obj(20: ISteamParentalSettings) -> obj=0x20008260 vt=0x200080D0 (slots=0)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamInput006)
+11-26 23:07:06.518 28236 28287 I L4D2-Native: [STEAM] steam_obj(6: ISteamInput) -> obj=0x20008410 vt=0x20008280 (slots=41)
+11-26 23:07:06.556 28236 28287 I L4D2-Native: VirtualAlloc(00000000, 4259840, 103000) = 6a150000
+11-26 23:07:06.570 28236 28287 I L4D2-Native: RegisterWindowMessageA 'MSWHEEL_ROLLMSG' -> 0xC002
+11-26 23:07:06.570 28236 28287 I L4D2-Native: LoadLibraryExA C:\Left4Dead2\.\bin\XInput1_4.dll flags=0x8
+11-26 23:07:06.571 28236 28287 I L4D2-Native: SteamInternal_CreateInterface(SteamClient020)
+11-26 23:07:06.571 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamUser021)
+11-26 23:07:06.571 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamFriends017)
+11-26 23:07:06.571 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamUtils010)
+11-26 23:07:06.571 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchMaking009)
+11-26 23:07:06.571 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchGameSearch001)
+11-26 23:07:06.571 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamMatchMakingServers002)
+11-26 23:07:06.571 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMUSERSTATS_INTERFACE_VERSION012)
+11-26 23:07:06.571 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMAPPS_INTERFACE_VERSION008)
+11-26 23:07:06.571 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamNetworking006)
+11-26 23:07:06.571 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMREMOTESTORAGE_INTERFACE_VERSION016)
+11-26 23:07:06.571 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMSCREENSHOTS_INTERFACE_VERSION003)
+11-26 23:07:06.571 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMHTTP_INTERFACE_VERSION003)
+11-26 23:07:06.571 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamController008)
+11-26 23:07:06.571 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMUGC_INTERFACE_VERSION016)
+11-26 23:07:06.571 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMAPPLIST_INTERFACE_VERSION001)
+11-26 23:07:06.571 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMMUSIC_INTERFACE_VERSION001)
+11-26 23:07:06.571 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMMUSICREMOTE_INTERFACE_VERSION001)
+11-26 23:07:06.571 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMHTMLSURFACE_INTERFACE_VERSION_005)
+11-26 23:07:06.571 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMINVENTORY_INTERFACE_V003)
+11-26 23:07:06.571 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMVIDEO_INTERFACE_V007)
+11-26 23:07:06.571 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(STEAMPARENTALSETTINGS_INTERFACE_VERSION001)
+11-26 23:07:06.571 28236 28287 I L4D2-Native: SteamInternal_FindOrCreateUserInterface(SteamInput006)
+11-26 23:07:06.571 28236 28287 I L4D2-Native: LoadLibraryExA C:\Left4Dead2\.\bin\USER32.dll flags=0x8
+11-26 23:07:06.619 28236 28287 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\stdshader_dbg.dll flags=0x8
+11-26 23:07:06.620 28236 28287 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\stdshader_dx9.dll flags=0x8
+11-26 23:07:06.621 28236 28287 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\stdshader_dx10.dll flags=0x8
+11-26 23:07:06.621 28236 28287 I L4D2-Native: VirtualAlloc(00000000, 6553600, 2000) = 6a5a0000
+11-26 23:07:06.621 28236 28287 I L4D2-Native: VirtualAlloc(00000000, 6553600, 2000) = 6abe0000
+11-26 23:07:06.621 28236 28287 I L4D2-Native: VirtualAlloc(00000000, 16777216, 2000) = 6b220000
+11-26 23:07:06.621 28236 28287 I L4D2-Native: VirtualAlloc(00000000, 16777216, 2000) = 6c220000
+11-26 23:07:06.621 28236 28287 I L4D2-Native: VirtualAlloc(00000000, 16777216, 2000) = 6d220000
+11-26 23:07:06.621 28236 28287 I L4D2-Native: VirtualAlloc(00000000, 16777216, 2000) = 6e220000
+11-26 23:07:06.627 28236 28287 I L4D2-Native: [WARN] unimplemented import AVIFIL32!AVIFileInit called from 0x00E82ED0 (returning 0)
+11-26 23:07:06.629 28236 28287 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\chromehtml.dll flags=0x8
+11-26 23:07:06.629 28236 28287 I L4D2-Native: [CONSOLE] Could not find factory interface in library chromehtml
+11-26 23:07:06.636 28236 28287 I L4D2-Native: VirtualAlloc(00000000, 4259840, 103000) = 6f220000
+11-26 23:07:06.690 28236 28287 I L4D2-Native: display aspect 0:0
+11-26 23:07:06.785 28236 28287 I L4D2-Native: LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\game_shader_dx6.dll flags=0x8
+11-26 23:07:06.785 28236 28287 I L4D2-Native: LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\game_shader_dx7.dll flags=0x8
+11-26 23:07:06.785 28236 28287 I L4D2-Native: LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\game_shader_dx8.dll flags=0x8
+11-26 23:07:06.786 28236 28287 I L4D2-Native: LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\game_shader_dx9.dll flags=0x8
+11-26 23:07:06.786 28236 28287 I L4D2-Native: LoadLibraryExA c:\left4dead2\left4dead2_dlc3\bin\game_shader_dx10.dll flags=0x8
+11-26 23:07:06.913 28236 28287 I L4D2-Native: [CONSOLE] Querying for subscribed files
+11-26 23:07:06.914 28236 28287 I L4D2-Native: [STEAM] ISteamRemoteStorage stub called with arg 0x00000000 (RET64 1)
+11-26 23:07:06.921 28236 28287 I L4D2-Native: LoadLibraryExA C:\Left4Dead2\.\bin\unicode.dll flags=0x8
+11-26 23:07:06.964 28236 28287 I L4D2-Native: [NET] gethostbyname('L4D2-Android') -> local LAN IP 192.168.1.101
+11-26 23:07:06.964 28236 28287 I L4D2-Native: [NET] bind(sock=1, fd=189, port=27015) SUCCESS
+11-26 23:07:06.964 28236 28287 I L4D2-Native: RegisterClassW wndproc=01404a10
+11-26 23:07:06.964 28236 28287 I L4D2-Native: CreateWindowExW 2400x1080
+11-26 23:07:06.964 28236 28287 I L4D2-Native: user32: SetWindowLong(GWL_WNDPROC, 0x014058a0) -> prev 0x01404a10
+11-26 23:07:06.964 28236 28287 I L4D2-Native: user32: SetWindowLong(GWL_WNDPROC, 0x00e42840) -> prev 0x014058a0
+11-26 23:07:06.964 28236 28287 I L4D2-Native: user32: SetWindowLong(GWL_WNDPROC, 0x029071b0) -> prev 0x00e42840
+11-26 23:07:06.965 28236 28287 I L4D2-Native: BC texture emulation off
+11-26 23:07:06.965 28236 28287 I L4D2-Native: CreateDevice 1600x720 fmt=21 ds=1/75 windowed(guest)=1 flags=52 interval=1
+11-26 23:07:06.965 28236 28287 I AdrenoVK-0: Unknown struct with type 0x3b9efc38 provided to vkGetPhysicalDeviceFeatures2
+11-26 23:07:06.965 28236 28287 I AdrenoVK-0: Unknown struct with type 0x3ba21d01 provided to vkGetPhysicalDeviceFeatures2
+11-26 23:07:06.965 28236 28287 I AdrenoVK-0: Unknown struct with type 0x3ba2191a provided to vkGetPhysicalDeviceFeatures2
+11-26 23:07:06.965 28236 28287 I AdrenoVK-0: Unknown struct with type 0x3b9f4671 provided to vkGetPhysicalDeviceFeatures2
+11-26 23:07:06.966 28236 28287 I AdrenoVK-0: Unknown struct with type 0x3b9efc38 provided to vkCreateDevice
+11-26 23:07:06.966 28236 28287 I AdrenoVK-0: Unknown struct with type 0x3b9f4671 provided to vkCreateDevice
+11-26 23:07:07.043 28236 28287 I L4D2-Native: CreateDevice -> 00000000
+11-26 23:07:07.043 28236 28287 I L4D2-Native: RegisterClassA ignored wndproc=01d28390 (locked to 0x029071b0)
+11-26 23:07:07.043 28236 28287 I L4D2-Native: CreateWindowExA 'shaderdx8' 0x0
+11-26 23:07:07.046 28236 28287 I L4D2-Native: CreateTexture 1x1 levels 0 usage 200 fmt 15 pool 0 -> 00000000
+11-26 23:07:07.046 28236 28287 I L4D2-Native: CreateTexture 1600x720 levels 1 usage 1 fmt 15 pool 0 -> 00000000
+11-26 23:07:07.046 28236 28287 I L4D2-Native: CreateTexture 512x512 levels 1 usage 1 fmt 71 pool 0 -> 00000000
+11-26 23:07:07.049 28236 28287 I L4D2-Native: CreateTexture 1x1 levels 1 usage 0 fmt 16 pool 1 -> 00000000
+11-26 23:07:07.050 28236 28287 I L4D2-Native: CreateTexture 1x1 levels 1 usage 0 fmt 15 pool 1 -> 00000000
+11-26 23:07:07.053 28236 28287 I L4D2-Native: CreateCubeTexture 32x32 levels 1 usage 0 fmt 3f pool 1 -> 00000000
+11-26 23:07:07.070 28236 28287 I L4D2-Native: LoadLibraryExA c:\left4dead2\bin\vaudio_miles.dll flags=0x8
+11-26 23:07:07.070 28236 28287 I L4D2-Native: vaudio: CreateInterface('VAudio002')
+11-26 23:07:07.072 28236 28287 I L4D2-Native: user32: cursor visibility changed to 0 (in_game=0)
+11-26 23:07:07.072 28236 28287 I L4D2-Native: user32: SDL relative mouse = 0 (cursor_vis=0 in_game=0)
+11-26 23:07:07.077 28236 28287 I L4D2-Native: [CONSOLE] BinkOpen( c:\left4dead2\left4dead2\media\valve.bik )
+11-26 23:07:07.083 28236 28287 I SDL/APP : Low latency audio enabled
+11-26 23:07:07.083 28236 28287 I AAudio  : AAudioStreamBuilder_openStream() called ----------------------------------------
+11-26 23:07:07.083 28236 28287 I AudioStreamBuilder: rate   =  48000, channels  = 2, channelMask = 0x80000003, format   = 0x5, sharing = SH, dir = OUTPUT
+11-26 23:07:07.083 28236 28287 I AudioStreamBuilder: devices = AUDIO_PORT_HANDLE_NONE, sessionId = -1, perfMode = 12, callback: ON with frames = 960
+11-26 23:07:07.083 28236 28287 I AudioStreamBuilder: usage  =      0, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+11-26 23:07:07.083 28236 28287 I AudioStreamBuilder: privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+11-26 23:07:07.087 28236 28287 I AudioTrack: set(): streamType -1, sampleRate 48000, format 0x5, channelMask 0x3, frameCount 1920, flags 0x104, notificationFrames 0, sessionId 0, transferType 1, uid -1, pid -1
+11-26 23:07:07.088 28236 28287 W AudioSystem: setParameters: PlaybackCaptureProtectSupport=com.valvesoftware.l4d2
+11-26 23:07:07.094 28236 28287 I AAudio  : AAudioStreamBuilder_openStream() got Legacy, devIds = [3], perf = NO, burst = 960
+11-26 23:07:07.094 28236 28287 I AAudio  : AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#1 ----------------
+11-26 23:07:07.094 28236 28287 I AudioTrack: start(calling package is:com.valvesoftware.l4d2, portId:4234, sessionId:61185): prior state:STATE_STOPPED
+11-26 23:07:07.107 28236 28287 I L4D2-Native: Bink open: /sdcard/Left4Dead2/left4dead2/media/valve.bik 1280x720 303 frames 181800/7807 fps audio_tracks=1
+11-26 23:07:07.117 28236 28287 I L4D2-Native: CreateTexture 1280x720 levels 1 usage 0 fmt 32 pool 1 -> 00000000
+11-26 23:07:07.198 28236 28287 I L4D2-Native: input: XInputGetState(0) first call
+11-26 23:07:07.198 28236 28287 I L4D2-Native: input: SDL_GetJoysticks=0
+11-26 23:07:07.198 28236 28287 I L4D2-Native: input: XInputGetState(1) first call
+11-26 23:07:07.198 28236 28287 I L4D2-Native: input: XInputGetState(2) first call
+11-26 23:07:07.198 28236 28287 I L4D2-Native: input: XInputGetState(3) first call
+11-26 23:07:07.198 28236 28287 I L4D2-Native: input: posted WM_ACTIVATEAPP/WM_ACTIVATE/WM_SETFOCUS
+11-26 23:07:07.206 28236 28287 I L4D2-Native: Bink frame: 1/303 audio_nonzero=45821
+11-26 23:07:07.211 28236 28287 W qdgralloc: GetSize: Pixel format: 0x3b is not supported by gralloc
+11-26 23:07:07.211 28236 28287 W qdgralloc: gralloc failed to allocate buffer for size 0 format 59 AWxAH 1x1 usage 2816
+11-26 23:07:07.211 28236 28287 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 7
+11-26 23:07:07.211 28236 28287 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 2
+11-26 23:07:07.211 28236 28287 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -2), handle=0x0
+11-26 23:07:07.211 28236 28287 W qdgralloc: GetSize: Pixel format: 0x3b is not supported by gralloc
+11-26 23:07:07.211 28236 28287 W qdgralloc: gralloc failed to allocate buffer for size 0 format 59 AWxAH 1x1 usage 2816
+11-26 23:07:07.211 28236 28287 E Gralloc4: isSupported(1, 1, 59, 1, ...) failed with 7
+11-26 23:07:07.211 28236 28287 E GraphicBufferAllocator: Failed to allocate (4 x 4) layerCount 1 format 59 usage b00: 2
+11-26 23:07:07.211 28236 28287 E AHardwareBuffer: GraphicBuffer(w=4, h=4, lc=1) failed (Unknown error -2), handle=0x0
+11-26 23:07:07.213 28236 28287 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-26 23:07:07.213 28236 28287 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-26 23:07:07.214 28236 28287 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-26 23:07:07.215 28236 28287 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-26 23:07:07.215 28236 28287 W qdgralloc: getInterlacedFlag: getMetaData returned 3, defaulting to interlaced_flag = 0
+11-26 23:07:07.216 28236 28287 I L4D2-Native: [SCHED] foreground=1
+11-26 23:07:07.558 28236 28287 I L4D2-Native: input: XInputGetState(0) 10 calls in 2018 ms
+11-26 23:07:09.575 28236 28287 I L4D2-Native: input: XInputGetState(0) 47 calls in 2017 ms
+11-26 23:07:11.593 28236 28287 I L4D2-Native: input: XInputGetState(0) 47 calls in 2019 ms
+11-26 23:07:12.237 28236 28287 I L4D2-Native: [PERF] system 1600x720 23.3 fps p50=42.93 p95=44.04 p99=45.22 ms present=2.33 failures=0
+11-26 23:07:13.613 28236 28287 I L4D2-Native: input: XInputGetState(0) 47 calls in 2019 ms
+11-26 23:07:15.631 28236 28287 I L4D2-Native: input: XInputGetState(0) 47 calls in 2018 ms
+11-26 23:07:17.262 28236 28287 I L4D2-Native: [PERF] system 1600x720 23.3 fps p50=42.91 p95=44.02 p99=44.61 ms present=2.55 failures=0
+11-26 23:07:17.433 28236 28287 I L4D2-Native: Bink work: frames=240 decode_mean=4.775 decode_max=10.729 copy_mean=0.323 ms over_budget=0
+11-26 23:07:17.434 28236 28287 I L4D2-Native: Bink frame: 240/303 audio_nonzero=787690
+11-26 23:07:17.648 28236 28287 I L4D2-Native: input: XInputGetState(0) 47 calls in 2018 ms
+11-26 23:07:19.665 28236 28287 I L4D2-Native: input: XInputGetState(0) 47 calls in 2016 ms
+11-26 23:07:20.053 28236 28287 I L4D2-Native: frame 300
+11-26 23:07:20.275 28236 28287 I L4D2-Native: Bink work: frames=63 decode_mean=4.442 decode_max=10.889 copy_mean=0.296 ms over_budget=0
+11-26 23:07:20.275 28236 28287 I L4D2-Native: Bink close: frame=303/303 decoded=303 audio_nonzero=787690
+11-26 23:07:20.319 28236 28287 I AudioTrack: stop(calling package is:com.valvesoftware.l4d2, portId:4234, sessionId:61185): prior state:STATE_ACTIVE
+11-26 23:07:20.329 28236 28329 W AudioStreamLegacy: onMoreData() no data because callback disabled, set size=0
+11-26 23:07:20.330 28236 28287 I AudioTrack: stop(calling package is:com.valvesoftware.l4d2, portId:4234, sessionId:61185): prior state:STATE_STOPPED
+11-26 23:07:20.331 28236 28287 I AudioTrack: stop(calling package is:com.valvesoftware.l4d2, portId:4234, sessionId:61185): prior state:STATE_STOPPED
+11-26 23:07:20.357 28236 28287 I L4D2-Native: [CONSOLE] BinkOpen( c:\left4dead2\left4dead2\media\l4d2_intro.bik )
+11-26 23:07:20.369 28236 28287 I SDL/APP : Low latency audio enabled
+11-26 23:07:20.369 28236 28287 I AAudio  : AAudioStreamBuilder_openStream() called ----------------------------------------
+11-26 23:07:20.369 28236 28287 I AudioStreamBuilder: rate   =  48000, channels  = 2, channelMask = 0x80000003, format   = 0x5, sharing = SH, dir = OUTPUT
+11-26 23:07:20.369 28236 28287 I AudioStreamBuilder: devices = AUDIO_PORT_HANDLE_NONE, sessionId = -1, perfMode = 12, callback: ON with frames = 960
+11-26 23:07:20.369 28236 28287 I AudioStreamBuilder: usage  =      0, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+11-26 23:07:20.369 28236 28287 I AudioStreamBuilder: privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+11-26 23:07:20.370 28236 28287 I AudioTrack: set(): streamType -1, sampleRate 48000, format 0x5, channelMask 0x3, frameCount 1920, flags 0x104, notificationFrames 0, sessionId 0, transferType 1, uid -1, pid -1
+11-26 23:07:20.371 28236 28287 W AudioSystem: setParameters: PlaybackCaptureProtectSupport=com.valvesoftware.l4d2
+11-26 23:07:20.378 28236 28261 I vesoftware.l4d2: vart_key_suspend, key_thread_suspend_list = 2
+11-26 23:07:20.378 28236 28261 I vesoftware.l4d2: vart_key_suspend, key_thread_suspend_list = 2
+11-26 23:07:20.378 28236 28261 I vesoftware.l4d2: vart_key_suspend, wait other thread over
+11-26 23:07:20.378 28236 28261 I vesoftware.l4d2: key_suspend: WaitForThreadCritical
+11-26 23:07:20.378 28236 28261 I vesoftware.l4d2: vart_key_suspend, key_thread_suspend_list = 2, pending_key_threads = 2
+11-26 23:07:20.378 28236 28261 I vesoftware.l4d2: vart_key_suspend, wait key_thread over, key_thread_num= 2
+11-26 23:07:20.380 28236 28287 I AAudio  : AAudioStreamBuilder_openStream() got Legacy, devIds = [3], perf = NO, burst = 960
+11-26 23:07:20.380 28236 28287 I AAudio  : AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#2 ----------------
+11-26 23:07:20.380 28236 28287 I AudioTrack: start(calling package is:com.valvesoftware.l4d2, portId:4235, sessionId:61193): prior state:STATE_STOPPED
+11-26 23:07:20.388 28236 28287 I L4D2-Native: Bink open: /sdcard/Left4Dead2/left4dead2/media/l4d2_intro.bik 1280x720 4175 frames 1199/50 fps audio_tracks=4
+11-26 23:07:20.390 28236 28261 I vesoftware.l4d2: vart_key_suspend, key_thread_suspend_list = 2
+11-26 23:07:20.390 28236 28261 I vesoftware.l4d2: vart_key_suspend, key_thread_suspend_list = 2
+11-26 23:07:20.390 28236 28261 I vesoftware.l4d2: vart_key_suspend, wait other thread over
+11-26 23:07:20.391 28236 28261 I vesoftware.l4d2: key_suspend: WaitForThreadCritical
+11-26 23:07:20.391 28236 28261 I vesoftware.l4d2: vart_key_suspend, key_thread_suspend_list = 2, pending_key_threads = 2
+11-26 23:07:20.391 28236 28261 I vesoftware.l4d2: vart_key_suspend, wait key_thread over, key_thread_num= 2
+11-26 23:07:20.400 28236 28261 I vesoftware.l4d2: vart_dgc, 8192KB,32MB,0.5
+11-26 23:07:20.400 28236 28261 I vesoftware.l4d2: Background concurrent copying GC freed 11MB AllocSpace bytes, 11(216KB) LOS objects, 90% free, 2696KB(1660KB_104KB)/26MB, 2Fd, itvl 15.205s, cpu 27.386ms, paused 494us,85us total 28.848ms
+11-26 23:07:20.400 28236 28261 I vesoftware.l4d2: vart_bigdata, last_report_time=1795705640400
+11-26 23:07:20.412 28236 28287 I L4D2-Native: Bink frame: 1/4175 audio_nonzero=47992
+11-26 23:07:21.668 28236 28287 I L4D2-Native: input: XInputGetState(0) 43 calls in 2003 ms
+11-26 23:07:22.292 28236 28287 I L4D2-Native: [PERF] system 1600x720 22.5 fps p50=42.57 p95=43.65 p99=44.92 ms present=2.29 failures=0
+11-26 23:07:23.669 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2001 ms
+11-26 23:07:25.671 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2002 ms
+11-26 23:07:27.297 28236 28287 I L4D2-Native: [PERF] system 1600x720 24.0 fps p50=41.73 p95=43.03 p99=43.18 ms present=2.50 failures=0
+11-26 23:07:27.673 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2002 ms
+11-26 23:07:29.674 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2001 ms
+11-26 23:07:30.341 28236 28287 I L4D2-Native: Bink work: frames=240 decode_mean=10.996 decode_max=34.082 copy_mean=0.316 ms over_budget=0
+11-26 23:07:30.341 28236 28287 I L4D2-Native: Bink frame: 240/4175 audio_nonzero=1003217
+11-26 23:07:31.675 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2002 ms
+11-26 23:07:32.301 28236 28287 I L4D2-Native: [PERF] system 1600x720 24.0 fps p50=41.62 p95=42.99 p99=43.20 ms present=2.43 failures=0
+11-26 23:07:32.802 28236 28287 I L4D2-Native: frame 600
+11-26 23:07:33.677 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2001 ms
+11-26 23:07:35.679 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2002 ms
+11-26 23:07:37.259 28236 28269 I vesoftware.l4d2: vart_dgc, 8192KB,32MB,0.5
+11-26 23:07:37.259 28236 28269 I vesoftware.l4d2: Explicit concurrent copying GC freed 112KB AllocSpace bytes, 0(0B) LOS objects, 90% free, 2684KB(1680KB_104KB)/26MB, 2Fd, itvl 16.855s, cpu 29.483ms, paused 95us,22us total 31.542ms
+11-26 23:07:37.303 28236 28287 I L4D2-Native: [PERF] system 1600x720 24.0 fps p50=41.64 p95=42.73 p99=43.25 ms present=2.23 failures=0
+11-26 23:07:37.680 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2001 ms
+11-26 23:07:39.682 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2002 ms
+11-26 23:07:40.349 28236 28287 I L4D2-Native: Bink work: frames=240 decode_mean=11.107 decode_max=30.739 copy_mean=0.302 ms over_budget=0
+11-26 23:07:40.349 28236 28287 I L4D2-Native: Bink frame: 480/4175 audio_nonzero=1966494
+11-26 23:07:41.684 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2002 ms
+11-26 23:07:42.308 28236 28287 I L4D2-Native: [PERF] system 1600x720 24.0 fps p50=41.75 p95=42.85 p99=42.97 ms present=2.62 failures=0
+11-26 23:07:43.685 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2002 ms
+11-26 23:07:45.310 28236 28287 I L4D2-Native: frame 900
+11-26 23:07:45.687 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2001 ms
+11-26 23:07:47.313 28236 28287 I L4D2-Native: [PERF] system 1600x720 24.0 fps p50=41.71 p95=42.88 p99=43.20 ms present=2.42 failures=0
+11-26 23:07:47.690 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2003 ms
+11-26 23:07:49.691 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2001 ms
+11-26 23:07:50.358 28236 28287 I L4D2-Native: Bink work: frames=240 decode_mean=11.168 decode_max=31.799 copy_mean=0.333 ms over_budget=0
+11-26 23:07:50.358 28236 28287 I L4D2-Native: Bink frame: 720/4175 audio_nonzero=2926067
+11-26 23:07:51.692 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2001 ms
+11-26 23:07:52.318 28236 28287 I L4D2-Native: [PERF] system 1600x720 24.0 fps p50=41.72 p95=42.67 p99=42.75 ms present=2.38 failures=0
+11-26 23:07:53.693 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2002 ms
+11-26 23:07:55.696 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2002 ms
+11-26 23:07:57.320 28236 28287 I L4D2-Native: [PERF] system 1600x720 24.0 fps p50=41.66 p95=42.55 p99=42.93 ms present=2.23 failures=0
+11-26 23:07:57.738 28236 28287 I L4D2-Native: input: XInputGetState(0) 49 calls in 2043 ms
+11-26 23:07:57.822 28236 28287 I L4D2-Native: frame 1200
+11-26 23:07:59.741 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2002 ms
+11-26 23:08:00.365 28236 28287 I L4D2-Native: Bink work: frames=240 decode_mean=10.112 decode_max=32.103 copy_mean=0.281 ms over_budget=0
+11-26 23:08:00.365 28236 28287 I L4D2-Native: Bink frame: 960/4175 audio_nonzero=3885447
+11-26 23:08:01.741 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2001 ms
+11-26 23:08:02.326 28236 28287 I L4D2-Native: [PERF] system 1600x720 24.0 fps p50=41.63 p95=43.54 p99=43.85 ms present=2.17 failures=0
+11-26 23:08:03.743 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2002 ms
+11-26 23:08:05.746 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2003 ms
+11-26 23:08:07.331 28236 28287 I L4D2-Native: [PERF] system 1600x720 24.0 fps p50=41.63 p95=43.22 p99=43.79 ms present=2.52 failures=0
+11-26 23:08:07.787 28236 28287 I L4D2-Native: input: XInputGetState(0) 49 calls in 2040 ms
+11-26 23:08:09.790 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2003 ms
+11-26 23:08:10.332 28236 28287 I L4D2-Native: frame 1500
+11-26 23:08:10.374 28236 28287 I L4D2-Native: Bink work: frames=240 decode_mean=9.712 decode_max=29.200 copy_mean=0.318 ms over_budget=0
+11-26 23:08:10.374 28236 28287 I L4D2-Native: Bink frame: 1200/4175 audio_nonzero=4845368
+11-26 23:08:11.793 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2003 ms
+11-26 23:08:12.334 28236 28287 I L4D2-Native: [PERF] system 1600x720 24.0 fps p50=41.66 p95=43.21 p99=43.44 ms present=2.37 failures=0
+11-26 23:08:13.793 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2001 ms
+11-26 23:08:15.795 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2001 ms
+11-26 23:08:17.339 28236 28287 I L4D2-Native: [PERF] system 1600x720 24.0 fps p50=41.69 p95=42.74 p99=43.25 ms present=2.57 failures=0
+11-26 23:08:17.797 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2003 ms
+11-26 23:08:19.839 28236 28287 I L4D2-Native: input: XInputGetState(0) 49 calls in 2041 ms
+11-26 23:08:20.383 28236 28287 I L4D2-Native: Bink work: frames=240 decode_mean=11.283 decode_max=34.264 copy_mean=0.322 ms over_budget=0
+11-26 23:08:20.383 28236 28287 I L4D2-Native: Bink frame: 1440/4175 audio_nonzero=5805221
+11-26 23:08:21.841 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2003 ms
+11-26 23:08:22.343 28236 28287 I L4D2-Native: [PERF] system 1600x720 24.0 fps p50=41.71 p95=42.69 p99=43.74 ms present=2.33 failures=0
+11-26 23:08:22.843 28236 28287 I L4D2-Native: frame 1800
+11-26 23:08:23.844 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2002 ms
+11-26 23:08:25.846 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2002 ms
+11-26 23:08:27.347 28236 28287 I L4D2-Native: [PERF] system 1600x720 24.0 fps p50=41.68 p95=42.55 p99=42.77 ms present=2.70 failures=0
+11-26 23:08:27.847 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2001 ms
+11-26 23:08:29.849 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2003 ms
+11-26 23:08:30.391 28236 28287 I L4D2-Native: Bink work: frames=240 decode_mean=11.643 decode_max=28.474 copy_mean=0.347 ms over_budget=0
+11-26 23:08:30.392 28236 28287 I L4D2-Native: Bink frame: 1680/4175 audio_nonzero=6768929
+11-26 23:08:31.850 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2001 ms
+11-26 23:08:32.352 28236 28287 I L4D2-Native: [PERF] system 1600x720 24.0 fps p50=41.67 p95=42.55 p99=42.80 ms present=2.70 failures=0
+11-26 23:08:33.852 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2002 ms
+11-26 23:08:35.353 28236 28287 I L4D2-Native: frame 2100
+11-26 23:08:35.854 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2001 ms
+11-26 23:08:37.356 28236 28287 I L4D2-Native: [PERF] system 1600x720 24.0 fps p50=41.72 p95=42.89 p99=43.12 ms present=2.45 failures=0
+11-26 23:08:37.855 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2002 ms
+11-26 23:08:39.857 28236 28287 I L4D2-Native: input: XInputGetState(0) 48 calls in 2002 ms
+11-26 23:08:40.399 28236 28287 I L4D2-Native: Bink work: frames=240 decode_mean=9.066 decode_max=29.727 copy_mean=0.304 ms over_budget=0
+11-26 23:08:40.399 28236 28287 I L4D2-Native: Bink frame: 1920/4175 audio_nonzero=7728517

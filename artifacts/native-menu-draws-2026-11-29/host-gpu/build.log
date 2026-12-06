@@ -1,0 +1,3 @@
+/usr/bin/ld: /tmp/native_fixture_gpu_test-4bf48b.o: in function `native_fixture::Renderer::texture(draw_fixture::Packet const&, native_fixture::Binding const&)':
+/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/fixture.cpp:305:(.text._ZN14native_fixture8Renderer7textureERKN12draw_fixture6PacketERKNS_7BindingE[_ZN14native_fixture8Renderer7textureERKN12draw_fixture6PacketERKNS_7BindingE]+0x10fa): undefined reference to `rt_bc_decode_bgra(unsigned int, unsigned int, unsigned int, std::vector<unsigned char, std::allocator<unsigned char> > const&)'
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)

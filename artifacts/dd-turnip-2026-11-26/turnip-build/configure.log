@@ -1,0 +1,722 @@
+Cleaning... 0 files.
+The Meson build system
+Version: 1.7.2
+Source dir: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/build_turnip/DD-Turnip-v1.0.0-source/mesa
+Build dir: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/build_turnip/android
+Build type: cross build
+Project name: mesa
+Project version: 27.0.0-devel
+C compiler for the host machine: /home/xhyn/.gemini/antigravity/scratch/android-sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang (clang 18.0.3 "Android (12470979, +pgo, +bolt, +lto, +mlgo, based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)")
+C linker for the host machine: /home/xhyn/.gemini/antigravity/scratch/android-sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang ld.lld 18.0.3
+C++ compiler for the host machine: /home/xhyn/.gemini/antigravity/scratch/android-sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang++ -fno-exceptions -fno-unwind-tables -fno-asynchronous-unwind-tables -static-libstdc++ (clang 18.0.3 "Android (12470979, +pgo, +bolt, +lto, +mlgo, based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)")
+C++ linker for the host machine: /home/xhyn/.gemini/antigravity/scratch/android-sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang++ -fno-exceptions -fno-unwind-tables -fno-asynchronous-unwind-tables -static-libstdc++ ld.lld 18.0.3
+C compiler for the build machine: cc (gcc 16.2.1 "cc (GCC) 16.2.1 20260810")
+C linker for the build machine: cc ld.bfd 2.47
+C++ compiler for the build machine: c++ (gcc 16.2.1 "c++ (GCC) 16.2.1 20260810")
+C++ linker for the build machine: c++ ld.bfd 2.47
+Build machine cpu family: x86_64
+Build machine cpu: x86_64
+Host machine cpu family: aarch64
+Host machine cpu: armv8
+Target machine cpu family: aarch64
+Target machine cpu: armv8
+Checking for size of "void*" : 8 
+build_turnip/DD-Turnip-v1.0.0-source/mesa/meson.build:652: WARNING: cannot auto-detect -mtls-dialect when cross-compiling, using compiler default
+Dependency libglvnd skipped: feature glvnd disabled
+Program glslangValidator found: YES (/usr/bin/glslangValidator)
+Dependency libva skipped: feature gallium-va disabled
+Program python3.16 found: NO
+Program python3.15 found: NO
+Program python3.14 found: YES 3.14.10 3.14.10 (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.venv/bin/python3.14)
+Fetching value of define "ETIME" : 62 (cached)
+Compiler for C supports arguments -gsplit-dwarf: YES (cached)
+Compiler for C supports link arguments -Wl,--gdb-index: YES (cached)
+Checking for function "bswap32" : YES (cached)
+Checking for function "bswap64" : YES (cached)
+Checking for function "clz" : YES (cached)
+Checking for function "clzll" : YES (cached)
+Checking for function "ctz" : YES (cached)
+Checking for function "expect" : YES (cached)
+Checking for function "ffs" : YES (cached)
+Checking for function "ffsll" : YES (cached)
+Checking for function "popcount" : YES (cached)
+Checking for function "popcountll" : YES (cached)
+Checking for function "unreachable" : YES (cached)
+Checking for function "types_compatible_p" : YES (cached)
+Checking for function "__builtin_add_overflow" : YES (cached)
+Checking for function "__builtin_add_overflow_p" : NO (cached)
+Checking for function "__builtin_sub_overflow_p" : NO (cached)
+Checking for function "__builtin_arm_get_fpscr" : NO (cached)
+Checking for function "__builtin_arm_set_fpscr" : NO (cached)
+Checking for function "__builtin_aarch64_get_fpcr" : NO (cached)
+Checking for function "__builtin_aarch64_set_fpcr" : NO (cached)
+Compiler for C supports function attribute const: YES (cached)
+Compiler for C supports function attribute flatten: YES (cached)
+Compiler for C supports function attribute malloc: YES (cached)
+Compiler for C supports function attribute pure: YES (cached)
+Compiler for C supports function attribute unused: YES (cached)
+Compiler for C supports function attribute warn_unused_result: YES (cached)
+Compiler for C supports function attribute weak: YES (cached)
+Compiler for C supports function attribute format: YES (cached)
+Compiler for C supports function attribute packed: YES (cached)
+Compiler for C supports function attribute returns_nonnull: YES (cached)
+Compiler for C supports function attribute alias: YES (cached)
+Compiler for C supports function attribute noreturn: YES (cached)
+Compiler for C supports function attribute optimize: NO (cached)
+Compiler for C supports function attribute cold: YES (cached)
+Compiler for C supports function attribute visibility:hidden: YES (cached)
+Checking if "__uint128_t" compiles: YES (cached)
+Checking for function "fmemopen" : YES (cached)
+Checking for function "mallinfo2" : NO (cached)
+Checking if "gc-sections" links: YES (cached)
+Compiler for C supports arguments -Werror=implicit-function-declaration: YES (cached)
+Compiler for C supports arguments -Werror=missing-prototypes: YES (cached)
+Compiler for C supports arguments -Werror=return-type: YES (cached)
+Compiler for C supports arguments -Werror=empty-body: YES (cached)
+Compiler for C supports arguments -Werror=incompatible-pointer-types: YES (cached)
+Compiler for C supports arguments -Werror=int-conversion: YES (cached)
+Compiler for C supports arguments -Wimplicit-fallthrough: YES (cached)
+Compiler for C supports arguments -Wmisleading-indentation: YES (cached)
+Compiler for C supports arguments -Wno-error=maybe-uninitialized: NO (cached)
+Compiler for C supports arguments -Wno-missing-field-initializers: YES (cached)
+Compiler for C supports arguments -Wno-format-truncation: YES (cached)
+Compiler for C supports arguments -Wno-nonnull-compare: NO (cached)
+Compiler for C supports arguments -fno-math-errno: YES (cached)
+Compiler for C supports arguments -fno-trapping-math: YES (cached)
+Compiler for C supports arguments -Qunused-arguments: YES (cached)
+Compiler for C supports arguments -fno-common: YES (cached)
+Compiler for C supports arguments -Wno-unknown-pragmas: YES (cached)
+Compiler for C supports arguments -fzero-init-padding-bits=unions: NO (cached)
+Compiler for C supports arguments -Wno-microsoft-enum-value: YES (cached)
+Compiler for C supports arguments -Wno-unused-function: YES (cached)
+Compiler for C supports arguments -fansi-escape-codes: YES (cached)
+Compiler for C supports arguments -Werror=format: YES (cached)
+Compiler for C supports arguments -Wformat-security: YES (cached)
+Compiler for C supports arguments -Werror=thread-safety: YES (cached)
+Compiler for C supports arguments -ffunction-sections: YES (cached)
+Compiler for C supports arguments -fdata-sections: YES (cached)
+Compiler for C supports arguments -Wno-unused-variable: YES (cached)
+Compiler for C supports arguments -Wno-unused-but-set-variable: YES (cached)
+Compiler for C supports arguments /wd4189: NO (cached)
+Compiler for C++ supports arguments -Werror=return-type: NO 
+Compiler for C++ supports arguments -Werror=empty-body: NO 
+Compiler for C++ supports arguments -Wmisleading-indentation: NO 
+Compiler for C++ supports arguments -Wno-error=maybe-uninitialized: NO 
+Compiler for C++ supports arguments -Wno-non-virtual-dtor: NO 
+Compiler for C++ supports arguments -Wno-missing-field-initializers: NO 
+Compiler for C++ supports arguments -Wno-format-truncation: NO 
+Compiler for C++ supports arguments -fno-math-errno: NO 
+Compiler for C++ supports arguments -fno-trapping-math: NO 
+Compiler for C++ supports arguments -Qunused-arguments: YES 
+Compiler for C++ supports arguments -flifetime-dse=1: NO 
+Compiler for C++ supports arguments -Wno-unknown-pragmas: NO 
+Compiler for C++ supports arguments -fzero-init-padding-bits=unions: NO 
+Compiler for C++ supports arguments -Wno-microsoft-enum-value: NO 
+Compiler for C++ supports arguments -fansi-escape-codes: NO 
+Compiler for C++ supports arguments -Werror=format: NO 
+Compiler for C++ supports arguments -Wformat-security: NO 
+Compiler for C++ supports arguments -ffunction-sections: NO 
+Compiler for C++ supports arguments -fdata-sections: NO 
+Compiler for C++ supports arguments -Wno-unused-variable: NO 
+Compiler for C++ supports arguments -Wno-unused-but-set-variable: NO 
+Compiler for C++ supports arguments /wd4189: NO 
+Compiler for C supports arguments -Wno-override-init: YES (cached)
+Compiler for C supports arguments -Wno-initializer-overrides: YES (cached)
+Compiler for C supports arguments -Werror=pointer-arith: YES (cached)
+Compiler for C supports arguments -Werror=vla: YES (cached)
+Compiler for C supports arguments -Wgnu-pointer-arith: YES (cached)
+Compiler for C++ supports arguments -Werror=pointer-arith: NO 
+Compiler for C++ supports arguments -Werror=vla: NO 
+Compiler for C++ supports arguments -Wgnu-pointer-arith: NO 
+Compiler for C supports arguments -Werror=date-time: YES (cached)
+Compiler for C supports arguments -Werror=gnu-alignof-expression: YES (cached)
+Compiler for C supports arguments -Werror=ignored-qualifiers: YES (cached)
+Compiler for C supports arguments -Werror=implicit-fallthrough: YES (cached)
+Compiler for C supports arguments -Werror=int-conversion: YES (cached)
+Compiler for C supports arguments -Werror=missing-prototypes: YES (cached)
+Compiler for C supports arguments -Werror=pragma-pack: YES (cached)
+Compiler for C supports arguments -Werror=pragma-pack-suspicious-include: YES (cached)
+Compiler for C supports arguments -Werror=sizeof-array-div: YES (cached)
+Compiler for C supports arguments -Werror=string-plus-int: YES (cached)
+Compiler for C supports arguments -Werror=unreachable-code-loop-increment: YES (cached)
+Compiler for C++ supports arguments -D_LIBCPP_ENABLE_THREAD_SAFETY_ANNOTATIONS: NO 
+Compiler for C++ supports arguments -Werror=date-time: NO 
+Compiler for C++ supports arguments -Werror=gnu-alignof-expression: NO 
+Compiler for C++ supports arguments -Werror=ignored-qualifiers: NO 
+Compiler for C++ supports arguments -Werror=implicit-fallthrough: NO 
+Compiler for C++ supports arguments -Werror=pragma-pack: NO 
+Compiler for C++ supports arguments -Werror=pragma-pack-suspicious-include: NO 
+Compiler for C++ supports arguments -Werror=sizeof-array-div: NO 
+Compiler for C++ supports arguments -Werror=string-plus-int: NO 
+Compiler for C++ supports arguments -Werror=unreachable-code-loop-increment: NO 
+Compiler for C++ supports arguments -Werror=missing-prototypes: NO 
+Checking for function "__builtin_ia32_clflushopt" : NO (cached)
+Checking if "GCC atomic builtins" compiles: YES (cached)
+Checking if "GCC atomic builtins required -latomic" links: YES (cached)
+Checking if "GCC 64bit atomics" with dependency  links: YES (cached)
+Library ws2_32 found: NO
+Header "sys/sysmacros.h" has symbol "major" : YES (cached)
+Header "sys/sysmacros.h" has symbol "minor" : YES (cached)
+Header "sys/sysmacros.h" has symbol "makedev" : YES (cached)
+Header "sys/mkdev.h" has symbol "major" : NO (cached)
+Check usable header "sched.h" : YES (cached)
+Checking for function "sched_getaffinity" : YES (cached)
+Check usable header "sys/sysctl.h" : NO (cached)
+Check usable header "xlocale.h" : YES (cached)
+Check usable header "linux/futex.h" : YES (cached)
+Check usable header "endian.h" : YES (cached)
+Check usable header "dlfcn.h" : YES (cached)
+Check usable header "sys/shm.h" : YES (cached)
+Check usable header "cet.h" : YES (cached)
+Check usable header "pthread_np.h" : NO (cached)
+Check usable header "poll.h" : YES (cached)
+Check usable header "sys/inotify.h" : YES (cached)
+Check usable header "linux/udmabuf.h" : YES (cached)
+Check usable header "fenv.h" : YES (cached)
+Checking for function "strtof" : YES (cached)
+Checking for function "mkostemp" : YES (cached)
+Checking for function "memfd_create" : YES (cached)
+Checking for function "random_r" : NO (cached)
+Checking for function "flock" : YES (cached)
+Checking for function "strtok_r" : YES (cached)
+Checking for function "getrandom" : YES (cached)
+Checking for function "qsort_s" : NO (cached)
+Checking for function "posix_fallocate" : YES (cached)
+Checking for function "secure_getenv" : NO (cached)
+Checking for function "sysconf" : YES (cached)
+Header "unistd.h" has symbol "_SC_PHYS_PAGES" : YES (cached)
+Compiler for C++ supports arguments -fno-permissive: NO 
+Checking if "GNU qsort_r" links: NO 
+Checking if "BSD qsort_r" links: NO 
+Header "time.h" has symbol "struct timespec" : YES (cached)
+Checking for function "thrd_create" : YES (cached)
+Header "errno.h" has symbol "program_invocation_name" : NO (cached)
+Header "math.h" has symbol "issignaling" : NO (cached)
+Checking for function "posix_memalign" : YES (cached)
+Checking whether type "struct dirent" has member "d_type" : YES (cached)
+Checking if "strtod has locale support" links: YES (cached)
+Checking if "Bsymbolic" links: YES (cached)
+Checking if "z nodelete" links: YES (cached)
+Checking if "version-script" links: YES (cached)
+Checking if "dynamic-list" links: YES (cached)
+Compiler for C supports link arguments -Wl,--build-id=sha1: YES (cached)
+Checking for function "dlopen" : YES (cached)
+Checking for function "dladdr" with dependency : YES (cached)
+Checking for function "dl_iterate_phdr" : YES (cached)
+Checking for function "clock_gettime" : YES (cached)
+Dependency zlib found: YES 1.3.0.1-motley (cached)
+Found pkg-config: YES (/usr/bin/pkg-config) 3.0.10
+Found CMake: NO
+Run-time dependency libzstd found: NO (tried pkgconfig and cmake)
+Dependency threads found: YES unknown (cached)
+Checking for function "pthread_setaffinity_np" with dependency threads: NO (cached)
+Run-time dependency expat found: NO (tried pkgconfig and cmake)
+Looking for a fallback subproject for the dependency expat
+
+Executing subproject expat 
+
+expat| Project name: expat
+expat| Project version: 2.5.0
+expat| C compiler for the host machine: /home/xhyn/.gemini/antigravity/scratch/android-sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang (clang 18.0.3 "Android (12470979, +pgo, +bolt, +lto, +mlgo, based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)")
+expat| C linker for the host machine: /home/xhyn/.gemini/antigravity/scratch/android-sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang ld.lld 18.0.3
+expat| C compiler for the build machine: cc (gcc 16.2.1 "cc (GCC) 16.2.1 20260810")
+expat| C linker for the build machine: cc ld.bfd 2.47
+expat| Run-time dependency libbsd-overlay found: NO (tried pkgconfig and cmake)
+expat| Checking for function "arc4random_buf" with dependency libbsd-overlay: YES (cached)
+expat| Checking for function "arc4random" with dependency libbsd-overlay: YES (cached)
+expat| Has header "dlfcn.h" : YES (cached)
+expat| Has header "fcntl.h" : YES (cached)
+expat| Has header "inttypes.h" : YES (cached)
+expat| Has header "memory.h" : YES (cached)
+expat| Has header "stdint.h" : YES (cached)
+expat| Has header "stdlib.h" : YES (cached)
+expat| Has header "strings.h" : YES (cached)
+expat| Has header "string.h" : YES (cached)
+expat| Has header "sys/stat.h" : YES (cached)
+expat| Has header "sys/types.h" : YES (cached)
+expat| Has header "unistd.h" : YES (cached)
+expat| Has header "stdlib.h" : YES (cached)
+expat| Has header "stdarg.h" : YES (cached)
+expat| Has header "string.h" : YES (cached)
+expat| Has header "float.h" : YES (cached)
+expat| Checking for function "getpagesize" : YES (cached)
+expat| Checking for function "mmap" : YES (cached)
+expat| Checking for function "getrandom" : YES (cached)
+expat| Header "sys/types.h" has symbol "off_t" : YES (cached)
+expat| Header "sys/types.h" has symbol "size_t" : YES (cached)
+expat| Header "sys/syscall.h" has symbol "SYS_getrandom" : YES (cached)
+expat| Configuring expat_config.h using configuration
+expat| Compiler for C supports arguments -fno-strict-aliasing: YES (cached)
+expat| Configuring libexpat.def using configuration
+expat| Build targets in project: 1
+expat| Subproject expat finished.
+
+Dependency expat from subproject subprojects/expat-2.5.0 found: YES 2.5.0
+Library m found: YES
+Run-time dependency libudev found: NO (tried pkgconfig and cmake)
+Dependency llvm (modules: bitwriter, engine, mcdisassembler, core, executionengine, scalaropts, transformutils, instcombine, mcjit) skipped: feature llvm disabled
+Run-time dependency spirv-tools found: NO (tried pkgconfig and cmake)
+Run-time dependency lua54 found: NO (tried pkgconfig and cmake)
+Run-time dependency lua5.4 found: NO (tried pkgconfig and cmake)
+Run-time dependency lua-5.4 found: NO (tried pkgconfig and cmake)
+Run-time dependency lua53 found: NO (tried pkgconfig and cmake)
+Run-time dependency lua5.3 found: NO (tried pkgconfig and cmake)
+Run-time dependency lua-5.3 found: NO (tried pkgconfig and cmake)
+Run-time dependency lua found: NO (tried pkgconfig and cmake)
+Run-time dependency libelf found: NO (tried pkgconfig and cmake)
+Library elf found: NO
+Run-time dependency valgrind found: NO (tried pkgconfig)
+Program bison found: YES (/usr/bin/bison)
+Program bison found: YES 3.8.2 3.8.2 (/usr/bin/bison)
+Program flex found: YES (/usr/bin/flex)
+Program ln found: YES (/usr/bin/ln)
+Dependency libunwind skipped: feature libunwind disabled
+Library sensors found: NO
+Program nm found: YES (/usr/bin/nm)
+Program symbols-check.py found: YES (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.venv/bin/python3 /home/xhyn/.gemini/antigravity/scratch/l4d2-android/build_turnip/DD-Turnip-v1.0.0-source/mesa/bin/symbols-check.py)
+Program install_megadrivers.py found: YES (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.venv/bin/python3 /home/xhyn/.gemini/antigravity/scratch/l4d2-android/build_turnip/DD-Turnip-v1.0.0-source/mesa/bin/install_megadrivers.py)
+Compiler for C supports arguments -Wno-error: YES (cached)
+Program decode.py found: YES (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/build_turnip/DD-Turnip-v1.0.0-source/mesa/src/compiler/isaspec/decode.py)
+Program encode.py found: YES (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/build_turnip/DD-Turnip-v1.0.0-source/mesa/src/compiler/isaspec/encode.py)
+Run-time dependency libarchive found: NO (tried pkgconfig and cmake)
+Looking for a fallback subproject for the dependency libarchive
+
+Executing subproject libarchive 
+
+libarchive| Project name: libarchive
+libarchive| Project version: 3.7.2
+libarchive| C compiler for the host machine: /home/xhyn/.gemini/antigravity/scratch/android-sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang (clang 18.0.3 "Android (12470979, +pgo, +bolt, +lto, +mlgo, based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)")
+libarchive| C linker for the host machine: /home/xhyn/.gemini/antigravity/scratch/android-sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang ld.lld 18.0.3
+libarchive| C compiler for the build machine: cc (gcc 16.2.1 "cc (GCC) 16.2.1 20260810")
+libarchive| C linker for the build machine: cc ld.bfd 2.47
+libarchive| Compiler for C supports arguments -Wformat: YES (cached)
+libarchive| Compiler for C supports arguments -Wformat-security: YES (cached)
+libarchive| Checking for size of "long" : 8
+libarchive| Checking for type "__int64" : NO (cached)
+libarchive| Checking for type "int16_t" : YES (cached)
+libarchive| Checking for type "int32_t" : YES (cached)
+libarchive| Checking for type "int64_t" : YES (cached)
+libarchive| Checking for type "intmax_t" : YES (cached)
+libarchive| Checking for type "uint8_t" : YES (cached)
+libarchive| Checking for type "uint16_t" : YES (cached)
+libarchive| Checking for type "uint32_t" : YES (cached)
+libarchive| Checking for type "uint64_t" : YES (cached)
+libarchive| Checking for type "uintmax_t" : YES (cached)
+libarchive| Checking for type "unsigned __int64" : NO (cached)
+libarchive| Checking for size of "short" : 2
+libarchive| Checking for size of "int" : 4
+libarchive| Checking for size of "long" : 8
+libarchive| Checking for size of "long long" : 8
+libarchive| Checking for size of "unsigned" : 4
+libarchive| Checking for size of "unsigned long" : 8
+libarchive| Checking for size of "unsigned long long" : 8
+libarchive| Checking for size of "unsigned short" : 2
+libarchive| Checking for type "wchar_t" : YES (cached)
+libarchive| Checking for size of "wchar_t" : 4
+libarchive| Header "stdint.h" has symbol "INT32_MAX" : YES (cached)
+libarchive| Header "stdint.h" has symbol "INT32_MIN" : YES (cached)
+libarchive| Header "stdint.h" has symbol "INT64_MAX" : YES (cached)
+libarchive| Header "stdint.h" has symbol "INT64_MIN" : YES (cached)
+libarchive| Header "stdint.h" has symbol "INTMAX_MAX" : YES (cached)
+libarchive| Header "stdint.h" has symbol "INTMAX_MIN" : YES (cached)
+libarchive| Header "stdint.h" has symbol "SIZE_MAX" : YES (cached)
+libarchive| Header "limits.h" has symbol "SSIZE_MAX" : YES (cached)
+libarchive| Header "stdint.h" has symbol "UINT32_MAX" : YES (cached)
+libarchive| Header "stdint.h" has symbol "UINT64_MAX" : YES (cached)
+libarchive| Header "stdint.h" has symbol "UINTMAX_MAX" : YES (cached)
+libarchive| Header "langinfo.h" has symbol "D_MD_ORDER" : NO (cached)
+libarchive| Header "linux/fs.h" has symbol "FS_IOC_GETFLAGS" : YES (cached)
+libarchive| Header "errno.h" has symbol "EFTYPE" : NO (cached)
+libarchive| Header "errno.h" has symbol "EILSEQ" : YES (cached)
+libarchive| Header "time.h" has symbol "_mkgmtime" : NO (cached)
+libarchive| Header "time.h" has symbol "ctime_s" : NO (cached)
+libarchive| Header "time.h" has symbol "gmtime_s" : NO (cached)
+libarchive| Header "time.h" has symbol "localtime_s" : NO (cached)
+libarchive| Checking whether type "struct stat" has member "st_birthtime" : NO (cached)
+libarchive| Checking whether type "struct stat" has member "st_birthtimespec.tv_nsec" : NO (cached)
+libarchive| Checking whether type "struct stat" has member "st_mtimespec.tv_nsec" : NO (cached)
+libarchive| Checking whether type "struct stat" has member "st_mtim.tv_nsec" : YES (cached)
+libarchive| Checking whether type "struct stat" has member "st_mtime_n" : NO (cached)
+libarchive| Checking whether type "struct stat" has member "st_umtime" : NO (cached)
+libarchive| Checking whether type "struct stat" has member "st_mtime_usec" : NO (cached)
+libarchive| Checking whether type "struct stat" has member "st_blksize" : YES (cached)
+libarchive| Checking whether type "struct stat" has member "st_flags" : NO (cached)
+libarchive| Checking whether type "struct tm" has member "tm_gmtoff" : YES (cached)
+libarchive| Checking for type "acl_t" : NO (cached)
+libarchive| Checking for type "acl_entry_t" : NO (cached)
+libarchive| Checking for type "acl_permset_t" : NO (cached)
+libarchive| Checking for type "acl_tag_t" : NO (cached)
+libarchive| Header "dirent.h" has symbol "DIR" : YES (cached)
+libarchive| Checking whether type "struct tm" has member "tm_sec" : NO (cached)
+libarchive| Checking whether type "struct tm" has member "tm_sec" : NO (cached)
+libarchive| Checking whether type "struct tm" has member "tm_sec" : YES (cached)
+libarchive| Header "sys/sysmacros.h" has symbol "major" : YES (cached)
+libarchive| Header "crtdbg.h" has symbol "_CrtSetReportMode" : NO (cached)
+libarchive| Checking for type "dev_t" : YES (cached)
+libarchive| Checking for type "id_t" : YES (cached)
+libarchive| Checking for type "gid_t" : YES (cached)
+libarchive| Checking for type "mode_t" : YES (cached)
+libarchive| Checking for type "off_t" : YES (cached)
+libarchive| Checking for type "pid_t" : YES (cached)
+libarchive| Checking for type "size_t" : YES (cached)
+libarchive| Checking for type "ssize_t" : YES (cached)
+libarchive| Checking for type "uid_t" : YES (cached)
+libarchive| Dependency dl found: YES unknown (cached)
+libarchive| Run-time dependency libattr found: NO (tried pkgconfig and cmake)
+libarchive| Dependency zlib found: YES 1.3.0.1-motley (cached)
+libarchive| Run-time dependency bzip2 found: NO (tried pkgconfig and cmake)
+libarchive| Run-time dependency libb2 found: NO (tried pkgconfig and cmake)
+libarchive| Run-time dependency liblz4 found: NO (tried pkgconfig and cmake)
+libarchive| Run-time dependency libzstd found: NO (tried pkgconfig and cmake)
+libarchive| Run-time dependency liblzma found: NO (tried pkgconfig and cmake)
+libarchive| Run-time dependency lzo2 found: NO (tried pkgconfig and cmake)
+libarchive| Run-time dependency openssl found: NO (tried pkgconfig, system and cmake)
+libarchive| Run-time dependency libxml-2.0 found: NO (tried pkgconfig and cmake)
+libarchive| Dependency expat found: YES 2.5.0 (cached)
+libarchive| Dependency iconv found: YES unknown (cached)
+libarchive| Checking for function "regcomp" : YES (cached)
+libarchive| Run-time dependency libacl found: NO (tried pkgconfig and cmake)
+libarchive| Has header "copyfile.h" : NO (cached)
+libarchive| Has header "ctype.h" : YES (cached)
+libarchive| Has header "direct.h" : NO (cached)
+libarchive| Has header "errno.h" : YES (cached)
+libarchive| Has header "ext2fs/ext2_fs.h" : NO (cached)
+libarchive| Has header "fcntl.h" : YES (cached)
+libarchive| Has header "grp.h" : YES (cached)
+libarchive| Has header "iconv.h" with dependency iconv: YES (cached)
+libarchive| Has header "inttypes.h" : YES (cached)
+libarchive| Has header "io.h" : NO (cached)
+libarchive| Has header "langinfo.h" : YES (cached)
+libarchive| Has header "libxml/xmlreader.h" with dependency libxml-2.0: NO (cached)
+libarchive| Has header "libxml/xmlwriter.h" with dependency libxml-2.0: NO (cached)
+libarchive| Has header "limits.h" : YES (cached)
+libarchive| Has header "linux/ext2_fs.h" : NO (cached)
+libarchive| Has header "linux/fiemap.h" : YES (cached)
+libarchive| Has header "linux/fs.h" : YES (cached)
+libarchive| Has header "linux/magic.h" : YES (cached)
+libarchive| Has header "linux/types.h" : YES (cached)
+libarchive| Has header "localcharset.h" : NO (cached)
+libarchive| Has header "locale.h" : YES (cached)
+libarchive| Has header "membership.h" : NO (cached)
+libarchive| Has header "memory.h" : YES (cached)
+libarchive| Has header "paths.h" : YES (cached)
+libarchive| Has header "poll.h" : YES (cached)
+libarchive| Has header "process.h" : NO (cached)
+libarchive| Has header "pthread.h" : YES (cached)
+libarchive| Has header "pwd.h" : YES (cached)
+libarchive| Has header "readpassphrase.h" : NO (cached)
+libarchive| Has header "signal.h" : YES (cached)
+libarchive| Has header "spawn.h" : YES (cached)
+libarchive| Has header "stdarg.h" : YES (cached)
+libarchive| Has header "stdint.h" : YES (cached)
+libarchive| Has header "stdlib.h" : YES (cached)
+libarchive| Has header "string.h" : YES (cached)
+libarchive| Has header "strings.h" : YES (cached)
+libarchive| Has header "sys/acl.h" : NO (cached)
+libarchive| Has header "sys/cdefs.h" : YES (cached)
+libarchive| Has header "sys/ea.h" : NO (cached)
+libarchive| Has header "sys/extattr.h" : NO (cached)
+libarchive| Has header "sys/ioctl.h" : YES (cached)
+libarchive| Has header "sys/mkdev.h" : NO (cached)
+libarchive| Has header "sys/mount.h" : YES (cached)
+libarchive| Has header "sys/param.h" : YES (cached)
+libarchive| Has header "sys/poll.h" : YES (cached)
+libarchive| Has header "sys/richacl.h" : NO (cached)
+libarchive| Has header "sys/select.h" : YES (cached)
+libarchive| Has header "sys/stat.h" : YES (cached)
+libarchive| Has header "sys/statfs.h" : YES (cached)
+libarchive| Has header "sys/statvfs.h" : YES (cached)
+libarchive| Has header "sys/sysmacros.h" : YES (cached)
+libarchive| Has header "sys/time.h" : YES (cached)
+libarchive| Has header "sys/types.h" : YES (cached)
+libarchive| Has header "sys/utime.h" : NO (cached)
+libarchive| Has header "sys/utsname.h" : YES (cached)
+libarchive| Has header "sys/vfs.h" : YES (cached)
+libarchive| Has header "sys/wait.h" : YES (cached)
+libarchive| Has header "sys/xattr.h" : YES (cached)
+libarchive| Has header "time.h" : YES (cached)
+libarchive| Has header "unistd.h" : YES (cached)
+libarchive| Has header "utime.h" : YES (cached)
+libarchive| Has header "wchar.h" : YES (cached)
+libarchive| Has header "wctype.h" : YES (cached)
+libarchive| Has header "wincrypt.h" : NO (cached)
+libarchive| Has header "windows.h" : NO (cached)
+libarchive| Has header "winioctl.h" : NO (cached)
+libarchive| Checking for function "arc4random_buf" : YES (cached)
+libarchive| Checking for function "chflags" : NO (cached)
+libarchive| Checking for function "chown" : YES (cached)
+libarchive| Checking for function "chroot" : YES (cached)
+libarchive| Checking for function "ctime_r" : YES (cached)
+libarchive| Checking for function "cygwin_conv_path" : NO (cached)
+libarchive| Checking for function "dirfd" : YES (cached)
+libarchive| Checking for function "fchdir" : YES (cached)
+libarchive| Checking for function "fchflags" : NO (cached)
+libarchive| Checking for function "fchmod" : YES (cached)
+libarchive| Checking for function "fchown" : YES (cached)
+libarchive| Checking for function "fcntl" : YES (cached)
+libarchive| Checking for function "fdopendir" : YES (cached)
+libarchive| Checking for function "fgetxattr" : YES (cached)
+libarchive| Checking for function "flistxattr" : YES (cached)
+libarchive| Checking for function "fork" : YES (cached)
+libarchive| Checking for function "fseeko" : YES (cached)
+libarchive| Checking for function "fsetxattr" : YES (cached)
+libarchive| Checking for function "fstat" : YES (cached)
+libarchive| Checking for function "fstatat" : YES (cached)
+libarchive| Checking for function "fstatfs" : YES (cached)
+libarchive| Checking for function "fstatvfs" : YES (cached)
+libarchive| Checking for function "ftruncate" : YES (cached)
+libarchive| Checking for function "futimens" : YES (cached)
+libarchive| Checking for function "futimes" : YES (cached)
+libarchive| Checking for function "futimesat" : YES (cached)
+libarchive| Checking for function "geteuid" : YES (cached)
+libarchive| Checking for function "getgrgid_r" : YES (cached)
+libarchive| Checking for function "getgrnam_r" : YES (cached)
+libarchive| Checking for function "getpwnam_r" : YES (cached)
+libarchive| Checking for function "getpwuid_r" : YES (cached)
+libarchive| Checking for function "getpid" : YES (cached)
+libarchive| Checking for function "getvfsbyname" : NO (cached)
+libarchive| Checking for function "getxattr" : YES (cached)
+libarchive| Checking for function "gmtime_r" : YES (cached)
+libarchive| Checking for function "lchflags" : NO (cached)
+libarchive| Checking for function "lchmod" : NO (cached)
+libarchive| Checking for function "lchown" : YES (cached)
+libarchive| Checking for function "lgetxattr" : YES (cached)
+libarchive| Checking for function "link" : YES (cached)
+libarchive| Checking for function "linkat" : YES (cached)
+libarchive| Checking for function "listxattr" : YES (cached)
+libarchive| Checking for function "llistxattr" : YES (cached)
+libarchive| Checking for function "locale_charset" with dependency iconv: NO (cached)
+libarchive| Checking for function "localtime_r" : YES (cached)
+libarchive| Checking for function "lsetxattr" : YES (cached)
+libarchive| Checking for function "lstat" : YES (cached)
+libarchive| Checking for function "lutimes" : YES (cached)
+libarchive| Checking for function "mbrtowc" : YES (cached)
+libarchive| Checking for function "memmove" : YES (cached)
+libarchive| Checking for function "mkdir" : YES (cached)
+libarchive| Checking for function "mkfifo" : YES (cached)
+libarchive| Checking for function "mknod" : YES (cached)
+libarchive| Checking for function "mkstemp" : YES (cached)
+libarchive| Checking for function "nl_langinfo" : YES (cached)
+libarchive| Checking for function "openat" : YES (cached)
+libarchive| Checking for function "pipe" : YES (cached)
+libarchive| Checking for function "poll" : YES (cached)
+libarchive| Checking for function "posix_spawnp" : YES (cached)
+libarchive| Checking for function "readdir_r" : YES (cached)
+libarchive| Checking for function "readlink" : YES (cached)
+libarchive| Checking for function "readlinkat" : YES (cached)
+libarchive| Checking for function "readpassphrase" : NO (cached)
+libarchive| Checking for function "select" : YES (cached)
+libarchive| Checking for function "setenv" : YES (cached)
+libarchive| Checking for function "setlocale" : YES (cached)
+libarchive| Checking for function "setxattr" : YES (cached)
+libarchive| Checking for function "sigaction" : YES (cached)
+libarchive| Checking for function "statfs" : YES (cached)
+libarchive| Checking for function "statvfs" : YES (cached)
+libarchive| Checking for function "strchr" : YES (cached)
+libarchive| Checking for function "strdup" : YES (cached)
+libarchive| Checking for function "strerror" : YES (cached)
+libarchive| Checking for function "strerror_r" : YES (cached)
+libarchive| Checking for function "strftime" : YES (cached)
+libarchive| Checking for function "strncpy_s" : NO (cached)
+libarchive| Checking for function "strnlen" : YES (cached)
+libarchive| Checking for function "strrchr" : YES (cached)
+libarchive| Checking for function "symlink" : YES (cached)
+libarchive| Checking for function "timegm" : YES (cached)
+libarchive| Checking for function "tzset" : YES (cached)
+libarchive| Checking for function "unlinkat" : YES (cached)
+libarchive| Checking for function "unsetenv" : YES (cached)
+libarchive| Checking for function "utime" : YES (cached)
+libarchive| Checking for function "utimes" : YES (cached)
+libarchive| Checking for function "utimensat" : YES (cached)
+libarchive| Checking for function "vprintf" : YES (cached)
+libarchive| Checking for function "vfork" : YES (cached)
+libarchive| Checking for function "wcrtomb" : YES (cached)
+libarchive| Checking for function "wcscmp" : YES (cached)
+libarchive| Checking for function "wcscpy" : YES (cached)
+libarchive| Checking for function "wcslen" : YES (cached)
+libarchive| Checking for function "wctomb" : YES (cached)
+libarchive| Checking for function "wmemcmp" : YES (cached)
+libarchive| Checking for function "wmemcpy" : YES (cached)
+libarchive| Checking for function "wmemmove" : YES (cached)
+libarchive| Checking for function "_fseeki64" : NO (cached)
+libarchive| Checking for function "_get_timezone" : NO (cached)
+libarchive| Configuring config.h using configuration
+libarchive| Build targets in project: 75
+libarchive| Subproject libarchive finished.
+
+Dependency libarchive from subproject subprojects/libarchive-3.7.2 found: YES 3.7.2
+Run-time dependency libxml-2.0 found: NO (tried pkgconfig and cmake)
+Looking for a fallback subproject for the dependency libxml-2.0
+
+Executing subproject libxml2 
+
+libxml2| Project name: libxml2
+libxml2| Project version: 2.11.6
+libxml2| C compiler for the host machine: /home/xhyn/.gemini/antigravity/scratch/android-sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang (clang 18.0.3 "Android (12470979, +pgo, +bolt, +lto, +mlgo, based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)")
+libxml2| C linker for the host machine: /home/xhyn/.gemini/antigravity/scratch/android-sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang ld.lld 18.0.3
+libxml2| C compiler for the build machine: cc (gcc 16.2.1 "cc (GCC) 16.2.1 20260810")
+libxml2| C linker for the build machine: cc ld.bfd 2.47
+libxml2| Compiler for C supports function attribute destructor: YES (cached)
+libxml2| Header "sys/socket.h" has symbol "AF_INET6" : YES (cached)
+libxml2| Header "stdlib.h" has symbol "rand_r" : YES (cached)
+libxml2| Header "stdarg.h" has symbol "va_copy" : YES (cached)
+libxml2| Header "stdarg.h" has symbol "__va_copy" : YES (cached)
+libxml2| Dependency dl found: YES unknown (cached)
+libxml2| Library m found: YES
+libxml2| Dependency iconv found: YES unknown (cached)
+libxml2| Dependency threads found: YES unknown (cached)
+libxml2| Run-time dependency liblzma found: NO (tried pkgconfig and cmake)
+libxml2| Dependency zlib found: YES 1.3.0.1-motley (cached)
+libxml2| Library readline found: NO
+libxml2| Library history found: NO
+libxml2| Library ws2_32 found: NO
+libxml2| Has header "arpa/inet.h" : YES (cached)
+libxml2| Has header "arpa/nameser.h" : YES (cached)
+libxml2| Has header "dl.h" : NO (cached)
+libxml2| Has header "fcntl.h" : YES (cached)
+libxml2| Has header "float.h" : YES (cached)
+libxml2| Has header "inttypes.h" : YES (cached)
+libxml2| Has header "netdb.h" : YES (cached)
+libxml2| Has header "netinet/in.h" : YES (cached)
+libxml2| Has header "poll.h" : YES (cached)
+libxml2| Has header "pthread.h" with dependency threads: YES (cached)
+libxml2| Has header "resolv.h" : YES (cached)
+libxml2| Has header "stdint.h" : YES (cached)
+libxml2| Has header "sys/mman.h" : YES (cached)
+libxml2| Has header "sys/select.h" : YES (cached)
+libxml2| Has header "sys/socket.h" : YES (cached)
+libxml2| Has header "sys/stat.h" : YES (cached)
+libxml2| Has header "sys/time.h" : YES (cached)
+libxml2| Has header "sys/timeb.h" : NO (cached)
+libxml2| Has header "sys/types.h" : YES (cached)
+libxml2| Has header "unistd.h" : YES (cached)
+libxml2| Checking for function "ftime" : NO (cached)
+libxml2| Checking for function "getaddrinfo" with dependency -lws2_32: YES (cached)
+libxml2| Checking for function "gettimeofday" : YES (cached)
+libxml2| Checking for function "isascii" : YES (cached)
+libxml2| Checking for function "mmap" : YES (cached)
+libxml2| Checking for function "munmap" : YES (cached)
+libxml2| Checking for function "putenv" : YES (cached)
+libxml2| Checking for function "stat" : YES (cached)
+libxml2| Configuring config.h using configuration
+libxml2| Checking for function "printf" : YES (cached)
+libxml2| Checking for function "sprintf" : YES (cached)
+libxml2| Checking for function "fprintf" : YES (cached)
+libxml2| Checking for function "snprintf" : YES (cached)
+libxml2| Checking for function "vfprintf" : YES (cached)
+libxml2| Checking for function "vsprintf" : YES (cached)
+libxml2| Checking for function "vsnprintf" : YES (cached)
+libxml2| Checking for function "sscanf" : YES (cached)
+libxml2| Configuring xmlversion.h using configuration
+libxml2| Build targets in project: 78
+libxml2| Subproject libxml2 finished.
+
+Dependency libxml-2.0 from subproject subprojects/libxml2-2.11.6 found: YES 2.11.6
+Program gzip found: YES (/usr/bin/gzip)
+Run-time dependency libconfig found: NO (tried pkgconfig and cmake)
+ncursesw6-config found: NO
+Run-time dependency curses found: NO (tried pkgconfig, pkgconfig, pkgconfig, pkgconfig, config-tool and system)
+Compiler for C++ supports arguments -fno-exceptions: NO 
+Compiler for C++ supports arguments -fno-rtti: NO 
+Compiler for C++ supports arguments -Wno-address-of-temporary: NO 
+Compiler for C++ supports arguments -Wno-array-bounds: NO 
+Compiler for C++ supports arguments -Wno-c++11-narrowing: NO 
+Compiler for C++ supports arguments -Wno-c99-designator: NO 
+Compiler for C++ supports arguments -Wno-class-memaccess: NO 
+Compiler for C++ supports arguments -Wno-missing-braces: NO 
+Compiler for C++ supports arguments -Wno-narrowing: NO 
+Compiler for C++ supports arguments -Wno-pointer-arith: NO 
+Compiler for C++ supports arguments -Wno-reorder-init-list: NO 
+Compiler for C++ supports arguments -Wno-sign-compare: NO 
+Compiler for C++ supports arguments -Wno-switch: NO 
+Compiler for C++ supports arguments -Wno-unused-function: NO 
+Compiler for C++ supports arguments -Wno-vla-cxx-extension: NO 
+Compiler for C++ supports arguments -Wno-writable-strings: NO 
+Compiler for C++ supports arguments -Wno-write-strings: NO 
+Program sphinx-build skipped: feature html-docs disabled
+Build targets in project: 150
+
+libarchive 3.7.2
+
+    regex support: glibc
+
+mesa 27.0.0-devel
+
+  Directories
+    prefix              : /home/xhyn/.gemini/antigravity/scratch/l4d2-android/build_turnip/install
+    libdir              : lib
+    includedir          : include
+
+  Common C and C++ arguments
+    c_cpp_args          : -fno-emulated-tls
+
+  OpenGL
+    OpenGL              : NO
+    ES1                 : NO
+    ES2                 : NO
+    GLVND               : NO
+
+  DRI
+    Platform            : none
+    Driver dir          : /home/xhyn/.gemini/antigravity/scratch/l4d2-android/build_turnip/install/lib/dri
+
+  GLX
+    Enabled             : NO
+    Provider            : None
+
+  EGL
+    Enabled             : NO
+
+  GBM
+    Enabled             : NO
+
+  Vulkan
+    Drivers             : freedreno
+    Platforms           : android
+    ICD dir             : share/vulkan/icd.d
+    Intel Ray tracing   : NO
+
+  Video
+    Codecs              : NO
+    APIs                : vulkan
+    Encoding            : NO
+
+  LLVM
+    Required            : disabled
+
+  Gallium
+    Enabled             : NO
+
+  Perfetto
+    Enabled             : NO
+
+  Teflon (TensorFlow Lite delegate)
+    Enabled             : NO
+
+  Torx (PyTorch backend)
+    Enabled             : NO
+
+  Subprojects
+    expat               : YES
+    libarchive          : YES
+    libxml2             : YES
+
+  User defined options
+    Cross files         : /home/xhyn/.gemini/antigravity/scratch/l4d2-android/build_turnip/android-arm64.ini
+    android-libbacktrace: disabled
+    android-stub        : true
+    buildtype           : release
+    cpp_args            : ["-D__ANDROID__", "-Wno-error", "-Wno-deprecated-declarations", "-Wno-incompatible-pointer-types-discards-qualifiers", "-Wno-incompatible-pointer-types", "-Wno-c++11-narrowing"]
+    egl                 : disabled
+    freedreno-kmds      : kgsl
+    gallium-drivers     : 
+    llvm                : disabled
+    platform-sdk-version: 36
+    platforms           : android
+    prefix              : /home/xhyn/.gemini/antigravity/scratch/l4d2-android/build_turnip/install
+    strip               : true
+    video-codecs        : 
+    vulkan-beta         : true
+    vulkan-drivers      : freedreno
+
+Found ninja-1.13.2 at /usr/bin/ninja

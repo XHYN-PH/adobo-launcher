@@ -1,0 +1,350 @@
+#define _GNU_SOURCE
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
+#include <pthread.h>
+#include <assert.h>
+#include <dirent.h>
+#include <sys/stat.h>
+#include <unistd.h>
+#include <fcntl.h>
+#include "stall_trace.h"
+int rt_stall_enabled=1;static unsigned stat_calls,parent_hits;
+static int counted_stat(const char *p,struct stat *s){++stat_calls;return stat(p,s);}
+#define stat(...) counted_stat(__VA_ARGS__)
+void rt_stall_finish(enum StallKind k,uint64_t b,uint64_t v){(void)k;(void)b;(void)v;}
+void rt_stall_count(enum StallKind k,uint64_t v){if(k==STALL_PARENT_HIT)parent_hits+=v;}
+static char g_game_dir[1024],g_save_dir[1024];
+static const char *k_win_game_prefix="\\left4dead2\\",*k_win_user_prefix="\\users\\player\\";
+#include <errno.h>
+static void *audit_fail_realloc(void *p,size_t n){(void)p;(void)n;fprintf(stderr,"AUDIT: injected directory-cache ENOMEM\n");errno=ENOMEM;return NULL;}
+#define realloc(p,n) audit_fail_realloc(p,n)
+typedef struct { char dir[1024]; time_t mtime; long mtime_ns; char *names; size_t len; } DirCache;
+#define DIRCACHE_SLOTS 512
+static DirCache g_dircache[DIRCACHE_SLOTS];
+static int g_dircache_next;
+static pthread_mutex_t g_dircache_mu = PTHREAD_MUTEX_INITIALIZER;
+
+typedef struct {
+    uint64_t hash;
+    uint32_t gen;
+    int exists;
+    char win[256];
+    char host[384];
+} PathCacheSlot;
+#define PATHCACHE_SLOTS 2048
+static PathCacheSlot g_pathcache[PATHCACHE_SLOTS];
+static uint32_t g_pathcache_gen = 1;
+static pthread_mutex_t g_pathcache_mu = PTHREAD_MUTEX_INITIALIZER;
+/* Missing immutable asset parents often receive many sibling probes. Reuse
+ * their negative resolution only within the existing path-cache generation. */
+typedef struct { uint64_t hash; uint32_t gen; char parent[384]; } MissingParent;
+static MissingParent g_missing_parents[256];
+
+
+static uint64_t fnv1a_ci(const char *s) {
+    uint64_t h = 14695981039346656037ULL;
+    for (const unsigned char *p = (const unsigned char *)s; *p; p++) {
+        unsigned char c = *p;
+        if (c >= 'A' && c <= 'Z') c += 32;
+        else if (c == '\\') c = '/';
+        h ^= c;
+        h *= 1099511628211ULL;
+    }
+    return h ? h : 1;
+}
+
+/* Cache keys must use the same separator/case folding as fnv1a_ci and
+ * rt_host_path. Otherwise equivalent Windows paths evict each other's hits. */
+static int path_key_equal_ci(const char *a, const char *b) {
+    for (;;) {
+        unsigned char x=(unsigned char)*a++, y=(unsigned char)*b++;
+        if (x>='A' && x<='Z') x+='a'-'A';
+        if (y>='A' && y<='Z') y+='a'-'A';
+        if (x=='\\') x='/';
+        if (y=='\\') y='/';
+        if (x!=y) return 0;
+        if (!x) return 1;
+    }
+}
+
+static int is_mutable_cache_skip(const char *win) {
+    if (!win || !win[0]) return 1;
+    if (strlen(win) >= 250) return 1;
+    /* Skip paths in mutable folders/logs/configs/saves */
+    if (strcasestr(win, "cfg\\") || strcasestr(win, "cfg/") ||
+        strcasestr(win, "save\\") || strcasestr(win, "save/") ||
+        strcasestr(win, "addons\\") || strcasestr(win, "addons/") ||
+        strcasestr(win, "screenshots\\") || strcasestr(win, "screenshots/") ||
+        strcasestr(win, "console.log") || strcasestr(win, "adobo_debug") ||
+        strcasestr(win, ".cfg") || strcasestr(win, ".log") ||
+        strcasestr(win, ".sav") || strcasestr(win, ".dem") ||
+        strcasestr(win, ".txt") || strcasestr(win, ".tmp")) {
+        return 1;
+    }
+    return 0;
+}
+
+static void dircache_forget(const char *dir) {
+    /* Clear directory listings before publishing the new path generation, so
+     * a concurrent lookup cannot publish a stale negative under the new epoch. */
+    pthread_mutex_lock(&g_dircache_mu);
+    for (int i=0;i<DIRCACHE_SLOTS;++i)
+        if (g_dircache[i].names && (!dir || !dir[0] || !strcmp(g_dircache[i].dir,dir)))
+            g_dircache[i].dir[0]=0;
+    pthread_mutex_unlock(&g_dircache_mu);
+    pthread_mutex_lock(&g_pathcache_mu);
+    ++g_pathcache_gen;
+    pthread_mutex_unlock(&g_pathcache_mu);
+}
+
+/* Finds `comp` in directory `dir` ignoring case; copies the real name into comp.
+   When `known_st` is non-NULL, skips redundant stat(dir) syscall across FUSE. */
+static int dir_lookup_ci_st(const char *dir, const struct stat *known_st, char *comp, size_t compsz) {
+    uint64_t lookup_begin=rt_stall_begin(), comparisons=0;
+    struct stat st;
+    if (known_st) {
+        st = *known_st;
+    } else if (stat(dir, &st) != 0) {
+        if (lookup_begin) rt_stall_finish(STALL_DIR_LOOKUP,lookup_begin,0);
+        return 0;
+    }
+    pthread_mutex_lock(&g_dircache_mu);
+    DirCache *dc = NULL;
+    for (int i = 0; i < DIRCACHE_SLOTS; i++)
+        if (g_dircache[i].names && !strcmp(g_dircache[i].dir, dir) &&
+            g_dircache[i].mtime == st.st_mtim.tv_sec && g_dircache[i].mtime_ns == st.st_mtim.tv_nsec) {
+            dc = &g_dircache[i];
+            break;
+        }
+    if (!dc) {
+        DIR *d = opendir(dir);
+        if (!d) {
+            pthread_mutex_unlock(&g_dircache_mu);
+            if (lookup_begin) rt_stall_finish(STALL_DIR_LOOKUP,lookup_begin,0);
+            return 0;
+        }
+        dc = &g_dircache[g_dircache_next++ & (DIRCACHE_SLOTS - 1)];
+        free(dc->names);
+        dc->names = NULL; dc->len = 0;
+        size_t cap = 0;
+        struct dirent *de;
+        while ((de = readdir(d))) {
+            size_t l = strlen(de->d_name) + 1;
+            if (dc->len + l > cap) { cap = (cap + l) * 2; dc->names = realloc(dc->names, cap); }
+            memcpy(dc->names + dc->len, de->d_name, l);
+            dc->len += l;
+        }
+        closedir(d);
+        if (!dc->names) dc->names = calloc(1, 1);
+        snprintf(dc->dir, sizeof dc->dir, "%s", dir);
+        dc->mtime = st.st_mtim.tv_sec; dc->mtime_ns = st.st_mtim.tv_nsec;
+    }
+    int hit = 0;
+    for (size_t o = 0; o < dc->len; o += strlen(dc->names + o) + 1) {
+        if (lookup_begin) ++comparisons;
+        if (!strcasecmp(dc->names + o, comp)) {
+            snprintf(comp, compsz, "%s", dc->names + o);
+            hit = 1;
+            break;
+        }
+    }
+    pthread_mutex_unlock(&g_dircache_mu);
+    if (lookup_begin) rt_stall_finish(STALL_DIR_LOOKUP,lookup_begin,comparisons);
+    return hit;
+}
+
+static int dir_lookup_ci(const char *dir, char *comp, size_t compsz) {
+    return dir_lookup_ci_st(dir, NULL, comp, compsz);
+}
+
+/* Resolve each path component case-insensitively under host directory `base`. */
+static int resolve_ci_with_parent(char *path, int *parent_exists) {
+    *parent_exists=-1;
+    struct stat st;
+    if (stat(path, &st) == 0) { *parent_exists=1; return 1; }
+    /* Common miss: the directory exists with the right case, the file doesn't. */
+    char *slash = strrchr(path, '/');
+    if (slash && slash != path) {
+        *slash = 0;
+        int parent_ok = stat(path, &st) == 0 && S_ISDIR(st.st_mode);
+        char comp[260];
+        int hit = 0;
+        if (parent_ok && strlen(slash + 1) < sizeof comp) {
+            snprintf(comp, sizeof comp, "%s", slash + 1);
+            hit = dir_lookup_ci_st(path, &st, comp, sizeof comp);
+        }
+        *slash = '/';
+        if (parent_ok) {
+            *parent_exists=1;
+            if (hit) strcpy(slash + 1, comp);
+            return hit;
+        }
+    }
+    char out[1024];
+    size_t on = 0;
+    const char *p = path;
+    if (*p == '/') { out[on++] = '/'; p++; }
+    out[on] = 0;
+    int found = 1;
+    while (*p) {
+        const char *e = strchr(p, '/');
+        size_t len = e ? (size_t)(e - p) : strlen(p);
+        char comp[260];
+        if (len >= sizeof comp) return 0;
+        memcpy(comp, p, len);
+        comp[len] = 0;
+        char probe[1024];
+        snprintf(probe, sizeof probe, "%s%s", on ? out : "./", comp);
+        if (stat(probe, &st) != 0) {
+            if (!dir_lookup_ci(on ? out : ".", comp, sizeof comp)) {
+                *parent_exists=e ? 0 : 1; return 0;
+            }
+        }
+        on += (size_t)snprintf(out + on, sizeof out - on, "%s%s", comp, e ? "/" : "");
+        p = e ? e + 1 : p + len;
+    }
+    *parent_exists=1;
+    strcpy(path, out);
+    return 1;
+}
+
+static int resolve_ci(char *path) {
+    int parent_exists; return resolve_ci_with_parent(path,&parent_exists);
+}
+static int resolve_asset_ci(char *path, int immutable) {
+    char parent[sizeof g_missing_parents[0].parent];
+    const char *slash=strrchr(path,'/');
+    size_t length=slash ? (size_t)(slash-path) : 0;
+    if (!immutable || !length || length>=sizeof parent) return resolve_ci(path);
+    memcpy(parent,path,length); parent[length]=0;
+    uint64_t hash=fnv1a_ci(parent); uint32_t generation;
+    unsigned index=(unsigned)hash & 255u;
+    pthread_mutex_lock(&g_pathcache_mu);
+    generation=g_pathcache_gen;
+    MissingParent *slot=&g_missing_parents[index];
+    int missing=slot->gen==generation && slot->hash==hash && path_key_equal_ci(slot->parent,parent);
+    pthread_mutex_unlock(&g_pathcache_mu);
+    if (missing) {
+        if (rt_stall_enabled) rt_stall_count(STALL_PARENT_HIT,1);
+        return 0;
+    }
+    int parent_exists;
+    int result=resolve_ci_with_parent(path,&parent_exists);
+    if (!result && parent_exists==0) {
+        pthread_mutex_lock(&g_pathcache_mu);
+        if (generation==g_pathcache_gen) {
+            slot=&g_missing_parents[index];
+            slot->hash=hash; slot->gen=generation; memcpy(slot->parent,parent,length+1);
+        }
+        pthread_mutex_unlock(&g_pathcache_mu);
+    }
+    return result;
+}
+
+int rt_host_path(const char *win, char *out, size_t outsz) {
+    uint64_t path_begin = rt_stall_begin();
+    int can_cache = !is_mutable_cache_skip(win);
+    uint64_t pc_hash = can_cache ? fnv1a_ci(win) : 0;
+    uint32_t lookup_generation=0;
+    if (can_cache) {
+        uint32_t idx = (uint32_t)(pc_hash & (PATHCACHE_SLOTS - 1));
+        pthread_mutex_lock(&g_pathcache_mu);
+        lookup_generation=g_pathcache_gen;
+        PathCacheSlot *s = &g_pathcache[idx];
+        if (s->gen == g_pathcache_gen && s->hash == pc_hash && path_key_equal_ci(s->win, win)) {
+            int ex = s->exists;
+            snprintf(out, outsz, "%s", s->host);
+            pthread_mutex_unlock(&g_pathcache_mu);
+            if (path_begin) rt_stall_count(STALL_PATH_HIT,1);
+            if (path_begin) rt_stall_finish(STALL_FILE_PATH, path_begin, ex);
+            return ex;
+        }
+        pthread_mutex_unlock(&g_pathcache_mu);
+        if (path_begin) rt_stall_count(STALL_PATH_MISS,1);
+    }
+
+    char tmp[1024];
+    size_t n = 0;
+    const char *p = win;
+    if (p[0] && p[1] == ':') p += 2;
+    for (; *p && n < sizeof tmp - 1; p++) tmp[n++] = *p == '/' ? '\\' : *p;
+    tmp[n] = 0;
+    const char *rel = tmp;
+    const char *root = NULL;
+    if (!strncasecmp(tmp, k_win_game_prefix, strlen(k_win_game_prefix))) {
+        root = g_game_dir;
+        rel = tmp + strlen(k_win_game_prefix);
+    } else if (!strncasecmp(tmp, k_win_user_prefix, strlen(k_win_user_prefix))) {
+        root = g_save_dir;
+        rel = tmp + strlen(k_win_user_prefix);
+    } else if (tmp[0] == '\\') {
+        root = g_save_dir; /* unknown absolute path: sandbox it */
+        rel = tmp + 1;
+    }
+    if (root) {
+        snprintf(out, outsz, "%s/%s", root, rel);
+    } else {
+        while (rel[0] == '.' && (rel[1] == '\\' || rel[1] == '/')) rel += 2;
+        if (rel[0] == '/' || rel[0] == '\\') rel++;
+        snprintf(out, outsz, "%s/%s", g_game_dir, rel);
+    }
+    for (char *q = out; *q; q++) if (*q == '\\') *q = '/';
+    /* collapse "//" and "./" */
+    int exists = resolve_asset_ci(out,can_cache);
+    if (!exists && root == g_game_dir) {
+        char probe[1024];
+        snprintf(probe, sizeof probe, "%s/left4dead2/%s", g_game_dir, rel);
+        for (char *q = probe; *q; q++) if (*q == '\\') *q = '/';
+        if (resolve_asset_ci(probe,can_cache)) {
+            snprintf(out, outsz, "%s", probe);
+            exists = 1;
+        }
+    }
+    if (can_cache && strlen(out) < sizeof(g_pathcache[0].host)) {
+        uint32_t idx = (uint32_t)(pc_hash & (PATHCACHE_SLOTS - 1));
+        pthread_mutex_lock(&g_pathcache_mu);
+        if (lookup_generation==g_pathcache_gen) {
+        PathCacheSlot *s = &g_pathcache[idx];
+        if (path_begin && s->gen==g_pathcache_gen && s->hash &&
+            (s->hash!=pc_hash || !path_key_equal_ci(s->win,win))) rt_stall_count(STALL_PATH_REPLACE,1);
+        s->hash = pc_hash;
+        s->gen = g_pathcache_gen;
+        s->exists = exists;
+        snprintf(s->win, sizeof s->win, "%s", win);
+        snprintf(s->host, sizeof s->host, "%s", out);
+        }
+        pthread_mutex_unlock(&g_pathcache_mu);
+    }
+    if (path_begin) rt_stall_finish(STALL_FILE_PATH, path_begin, exists);
+    return exists;
+}
+
+int main(void){
+ char root[]=
+#ifdef __ANDROID__
+ "/data/local/tmp/adobo-path-XXXXXX";
+#else
+ "/tmp/adobo-path-XXXXXX";
+#endif
+assert(mkdtemp(root));printf("test_root=%s\n",root);fflush(stdout);snprintf(g_game_dir,sizeof g_game_dir,"%s",root);snprintf(g_save_dir,sizeof g_save_dir,"%s/save",root);
+ char dir[1024],file[1024],out[1024];snprintf(dir,sizeof dir,"%s/CaseAssets",root);assert(!mkdir(dir,0700));snprintf(file,sizeof file,"%s/Existing.vmt",dir);FILE *f=fopen(file,"w");assert(f);fclose(f);
+ assert(rt_host_path("C:\\Left4Dead2\\caseassets\\EXISTING.vmt",out,sizeof out));assert(!strcmp(out,file));
+ assert(!rt_host_path("C:\\Left4Dead2\\CaseAssets\\Absent\\a.vmt",out,sizeof out));unsigned before=stat_calls,old_parent_hits=parent_hits;
+ assert(!rt_host_path("C:\\Left4Dead2\\caseassets\\ABSENT\\b.vmt",out,sizeof out));assert(stat_calls==before && parent_hits>=old_parent_hits+1);
+ before=stat_calls;assert(!rt_host_path("C:\\Left4Dead2\\CaseAssets\\missing_file_a.vmt",out,sizeof out));assert(!rt_host_path("C:\\Left4Dead2\\CaseAssets\\missing_file_b.vmt",out,sizeof out));assert(stat_calls>before);
+ struct stat saved;snprintf(dir,sizeof dir,"%s/CaseAssets",root);assert(!stat(dir,&saved));
+ snprintf(dir,sizeof dir,"%s/CaseAssets/Absent",root);assert(!mkdir(dir,0700));snprintf(file,sizeof file,"%s/b.vmt",dir);f=fopen(file,"w");assert(f);fclose(f);
+ char parent_dir[1024];snprintf(parent_dir,sizeof parent_dir,"%s/CaseAssets",root);struct timespec times[2]={saved.st_atim,saved.st_mtim};assert(!utimensat(AT_FDCWD,parent_dir,times,0));dircache_forget("");
+ assert(rt_host_path("C:\\Left4Dead2\\caseassets\\absent\\B.vmt",out,sizeof out));assert(!strcmp(out,file));
+ before=stat_calls;old_parent_hits=parent_hits;
+ assert(!rt_host_path("C:\\Left4Dead2\\cfg\\Never\\a.cfg",out,sizeof out));assert(!rt_host_path("C:\\Left4Dead2\\cfg\\Never\\b.cfg",out,sizeof out));assert(stat_calls>before && parent_hits==old_parent_hits);
+ char cfg[1024];snprintf(cfg,sizeof cfg,"%s/cfg",root);assert(!mkdir(cfg,0700));strcat(cfg,"/Never");assert(!mkdir(cfg,0700));snprintf(file,sizeof file,"%s/b.cfg",cfg);f=fopen(file,"w");assert(f);fclose(f);
+ assert(rt_host_path("C:\\Left4Dead2\\cfg\\Never\\b.cfg",out,sizeof out));
+ assert(!unlink(file));assert(!rmdir(cfg));snprintf(cfg,sizeof cfg,"%s/cfg",root);assert(!rmdir(cfg));
+ snprintf(file,sizeof file,"%s/CaseAssets/Absent/b.vmt",root);assert(!unlink(file));snprintf(dir,sizeof dir,"%s/CaseAssets/Absent",root);assert(!rmdir(dir));snprintf(file,sizeof file,"%s/CaseAssets/Existing.vmt",root);assert(!unlink(file));snprintf(dir,sizeof dir,"%s/CaseAssets",root);assert(!rmdir(dir));assert(!rmdir(root));
+ for(unsigned i=0;i<DIRCACHE_SLOTS;++i)free(g_dircache[i].names);
+ puts("Actual filesystem: missing-parent sibling syscalls eliminated; case aliases, existing parents, invalidation/recreation and mutable configs pass");return 0;
+}

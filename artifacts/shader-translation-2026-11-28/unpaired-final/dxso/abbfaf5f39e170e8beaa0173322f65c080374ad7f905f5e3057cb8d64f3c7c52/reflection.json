@@ -1,0 +1,1049 @@
+{
+  "version": "1.3",
+  "bytes": 13680,
+  "bound": 510,
+  "capabilities": [
+    "Shader",
+    "ImageQuery",
+    "ClipDistance"
+  ],
+  "extensions": [],
+  "execution_modes": [],
+  "instruction_count": 698,
+  "opcodes": {
+    "OpCapability": 3,
+    "OpExtInstImport": 1,
+    "OpMemoryModel": 1,
+    "OpEntryPoint": 1,
+    "OpString": 1,
+    "OpSource": 1,
+    "OpName": 32,
+    "OpMemberName": 30,
+    "OpDecorate": 35,
+    "OpMemberDecorate": 30,
+    "OpTypeInt": 2,
+    "OpTypeVector": 4,
+    "OpConstant": 29,
+    "OpTypeArray": 5,
+    "OpTypeFloat": 1,
+    "OpTypeStruct": 4,
+    "OpTypePointer": 12,
+    "OpTypeVoid": 1,
+    "OpTypeFunction": 1,
+    "OpConstantComposite": 2,
+    "OpTypeBool": 1,
+    "OpSpecConstant": 2,
+    "OpVariable": 27,
+    "OpFunction": 2,
+    "OpLabel": 2,
+    "OpAccessChain": 66,
+    "OpLoad": 74,
+    "OpVectorShuffle": 38,
+    "OpFMul": 57,
+    "OpFAdd": 41,
+    "OpStore": 52,
+    "OpCompositeExtract": 107,
+    "OpCompositeInsert": 9,
+    "OpExtInst": 4,
+    "OpReturn": 2,
+    "OpFunctionEnd": 2,
+    "OpFunctionCall": 1,
+    "OpINotEqual": 1,
+    "OpSelect": 7,
+    "OpBitFieldUExtract": 1,
+    "OpULessThan": 6
+  },
+  "inputs": [
+    {
+      "name": "in_Position0",
+      "storage_class": "Input",
+      "decorations": {
+        "Location": [
+          0
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Input",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 4,
+          "size": 16
+        }
+      }
+    },
+    {
+      "name": "in_Texcoord0",
+      "storage_class": "Input",
+      "decorations": {
+        "Location": [
+          1
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Input",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 4,
+          "size": 16
+        }
+      }
+    },
+    {
+      "name": "in_Texcoord1",
+      "storage_class": "Input",
+      "decorations": {
+        "Location": [
+          2
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Input",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 4,
+          "size": 16
+        }
+      }
+    },
+    {
+      "name": "in_Color0",
+      "storage_class": "Input",
+      "decorations": {
+        "Location": [
+          3
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Input",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 4,
+          "size": 16
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "oPos",
+      "storage_class": "Output",
+      "decorations": {
+        "BuiltIn": [
+          0
+        ],
+        "Invariant": []
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Output",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 4,
+          "size": 16
+        }
+      }
+    },
+    {
+      "name": "oFog",
+      "storage_class": "Output",
+      "decorations": {
+        "Location": [
+          11
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Output",
+        "pointee": {
+          "kind": "Float",
+          "bits": 32,
+          "size": 4
+        }
+      }
+    },
+    {
+      "name": "out_Texcoord4",
+      "storage_class": "Output",
+      "decorations": {
+        "Location": [
+          5
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Output",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 4,
+          "size": 16
+        }
+      }
+    },
+    {
+      "name": "out_Texcoord0",
+      "storage_class": "Output",
+      "decorations": {
+        "Location": [
+          1
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Output",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 4,
+          "size": 16
+        }
+      }
+    },
+    {
+      "name": "out_Texcoord1",
+      "storage_class": "Output",
+      "decorations": {
+        "Location": [
+          2
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Output",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 4,
+          "size": 16
+        }
+      }
+    },
+    {
+      "name": "out_Texcoord2",
+      "storage_class": "Output",
+      "decorations": {
+        "Location": [
+          3
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Output",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 4,
+          "size": 16
+        }
+      }
+    },
+    {
+      "name": "out_Texcoord3",
+      "storage_class": "Output",
+      "decorations": {
+        "Location": [
+          4
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Output",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 4,
+          "size": 16
+        }
+      }
+    },
+    {
+      "name": "out_Texcoord5",
+      "storage_class": "Output",
+      "decorations": {
+        "Location": [
+          6
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Output",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 4,
+          "size": 16
+        }
+      }
+    },
+    {
+      "name": "out_Texcoord6",
+      "storage_class": "Output",
+      "decorations": {
+        "Location": [
+          7
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Output",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 4,
+          "size": 16
+        }
+      }
+    },
+    {
+      "name": "out_Texcoord7",
+      "storage_class": "Output",
+      "decorations": {
+        "Location": [
+          8
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Output",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 4,
+          "size": 16
+        }
+      }
+    },
+    {
+      "name": "out_Color0",
+      "storage_class": "Output",
+      "decorations": {
+        "Location": [
+          9
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Output",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 4,
+          "size": 16
+        }
+      }
+    },
+    {
+      "name": "out_Color1",
+      "storage_class": "Output",
+      "decorations": {
+        "Location": [
+          10
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Output",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 4,
+          "size": 16
+        }
+      }
+    },
+    {
+      "name": "out_Normal0_default",
+      "storage_class": "Output",
+      "decorations": {
+        "Location": [
+          0
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Output",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 4,
+          "size": 16
+        }
+      }
+    },
+    {
+      "name": "oPSize",
+      "storage_class": "Output",
+      "decorations": {
+        "BuiltIn": [
+          1
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Output",
+        "pointee": {
+          "kind": "Float",
+          "bits": 32,
+          "size": 4
+        }
+      }
+    },
+    {
+      "name": "382",
+      "storage_class": "Output",
+      "decorations": {
+        "BuiltIn": [
+          3
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Output",
+        "pointee": {
+          "kind": "Array",
+          "element": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "stride": null,
+          "length": 6
+        }
+      }
+    }
+  ],
+  "descriptors": [
+    {
+      "name": "c",
+      "storage_class": "Uniform",
+      "decorations": {
+        "DescriptorSet": [
+          0
+        ],
+        "Binding": [
+          0
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Uniform",
+        "pointee": {
+          "kind": "Struct",
+          "name": "cbuffer_t",
+          "members": [
+            {
+              "name": "i",
+              "type": {
+                "kind": "Array",
+                "element": {
+                  "kind": "Vector",
+                  "component": {
+                    "kind": "Int",
+                    "bits": 32,
+                    "size": 4,
+                    "signed": true
+                  },
+                  "count": 4,
+                  "size": 16
+                },
+                "stride": 16,
+                "length": 16,
+                "size": 256
+              },
+              "decorations": {
+                "Offset": [
+                  0
+                ]
+              }
+            },
+            {
+              "name": "f",
+              "type": {
+                "kind": "Array",
+                "element": {
+                  "kind": "Vector",
+                  "component": {
+                    "kind": "Float",
+                    "bits": 32,
+                    "size": 4
+                  },
+                  "count": 4,
+                  "size": 16
+                },
+                "stride": 16,
+                "length": 256,
+                "size": 4096
+              },
+              "decorations": {
+                "Offset": [
+                  256
+                ]
+              }
+            }
+          ],
+          "known_member_extent": 4352
+        }
+      },
+      "binding": 0,
+      "set": 0
+    },
+    {
+      "name": "spec_state",
+      "storage_class": "Uniform",
+      "decorations": {
+        "DescriptorSet": [
+          0
+        ],
+        "Binding": [
+          31
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Uniform",
+        "pointee": {
+          "kind": "Struct",
+          "name": "spec_state_t",
+          "members": [
+            {
+              "name": "dword0",
+              "type": {
+                "kind": "Int",
+                "bits": 32,
+                "size": 4,
+                "signed": false
+              },
+              "decorations": {
+                "Offset": [
+                  0
+                ]
+              }
+            },
+            {
+              "name": "dword1",
+              "type": {
+                "kind": "Int",
+                "bits": 32,
+                "size": 4,
+                "signed": false
+              },
+              "decorations": {
+                "Offset": [
+                  4
+                ]
+              }
+            },
+            {
+              "name": "dword2",
+              "type": {
+                "kind": "Int",
+                "bits": 32,
+                "size": 4,
+                "signed": false
+              },
+              "decorations": {
+                "Offset": [
+                  8
+                ]
+              }
+            },
+            {
+              "name": "dword3",
+              "type": {
+                "kind": "Int",
+                "bits": 32,
+                "size": 4,
+                "signed": false
+              },
+              "decorations": {
+                "Offset": [
+                  12
+                ]
+              }
+            },
+            {
+              "name": "dword4",
+              "type": {
+                "kind": "Int",
+                "bits": 32,
+                "size": 4,
+                "signed": false
+              },
+              "decorations": {
+                "Offset": [
+                  16
+                ]
+              }
+            },
+            {
+              "name": "dword5",
+              "type": {
+                "kind": "Int",
+                "bits": 32,
+                "size": 4,
+                "signed": false
+              },
+              "decorations": {
+                "Offset": [
+                  20
+                ]
+              }
+            },
+            {
+              "name": "dword6",
+              "type": {
+                "kind": "Int",
+                "bits": 32,
+                "size": 4,
+                "signed": false
+              },
+              "decorations": {
+                "Offset": [
+                  24
+                ]
+              }
+            },
+            {
+              "name": "dword7",
+              "type": {
+                "kind": "Int",
+                "bits": 32,
+                "size": 4,
+                "signed": false
+              },
+              "decorations": {
+                "Offset": [
+                  28
+                ]
+              }
+            },
+            {
+              "name": "dword8",
+              "type": {
+                "kind": "Int",
+                "bits": 32,
+                "size": 4,
+                "signed": false
+              },
+              "decorations": {
+                "Offset": [
+                  32
+                ]
+              }
+            },
+            {
+              "name": "dword9",
+              "type": {
+                "kind": "Int",
+                "bits": 32,
+                "size": 4,
+                "signed": false
+              },
+              "decorations": {
+                "Offset": [
+                  36
+                ]
+              }
+            },
+            {
+              "name": "dword10",
+              "type": {
+                "kind": "Int",
+                "bits": 32,
+                "size": 4,
+                "signed": false
+              },
+              "decorations": {
+                "Offset": [
+                  40
+                ]
+              }
+            },
+            {
+              "name": "dword11",
+              "type": {
+                "kind": "Int",
+                "bits": 32,
+                "size": 4,
+                "signed": false
+              },
+              "decorations": {
+                "Offset": [
+                  44
+                ]
+              }
+            },
+            {
+              "name": "dword12",
+              "type": {
+                "kind": "Int",
+                "bits": 32,
+                "size": 4,
+                "signed": false
+              },
+              "decorations": {
+                "Offset": [
+                  48
+                ]
+              }
+            },
+            {
+              "name": "dword13",
+              "type": {
+                "kind": "Int",
+                "bits": 32,
+                "size": 4,
+                "signed": false
+              },
+              "decorations": {
+                "Offset": [
+                  52
+                ]
+              }
+            },
+            {
+              "name": "dword14",
+              "type": {
+                "kind": "Int",
+                "bits": 32,
+                "size": 4,
+                "signed": false
+              },
+              "decorations": {
+                "Offset": [
+                  56
+                ]
+              }
+            },
+            {
+              "name": "dword15",
+              "type": {
+                "kind": "Int",
+                "bits": 32,
+                "size": 4,
+                "signed": false
+              },
+              "decorations": {
+                "Offset": [
+                  60
+                ]
+              }
+            }
+          ],
+          "known_member_extent": 64
+        }
+      },
+      "binding": 31,
+      "set": 0
+    },
+    {
+      "name": "clip_info",
+      "storage_class": "Uniform",
+      "decorations": {
+        "DescriptorSet": [
+          0
+        ],
+        "Binding": [
+          3
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Uniform",
+        "pointee": {
+          "kind": "Struct",
+          "name": "clip_info_t",
+          "members": [
+            {
+              "name": "clip_planes",
+              "type": {
+                "kind": "Array",
+                "element": {
+                  "kind": "Vector",
+                  "component": {
+                    "kind": "Float",
+                    "bits": 32,
+                    "size": 4
+                  },
+                  "count": 4,
+                  "size": 16
+                },
+                "stride": 16,
+                "length": 6,
+                "size": 96
+              },
+              "decorations": {
+                "Offset": [
+                  0
+                ]
+              }
+            }
+          ],
+          "known_member_extent": 96
+        }
+      },
+      "binding": 3,
+      "set": 0
+    }
+  ],
+  "push_constants": [
+    {
+      "name": "render_state",
+      "storage_class": "PushConstant",
+      "decorations": {},
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "PushConstant",
+        "pointee": {
+          "kind": "Struct",
+          "name": "render_state_t",
+          "members": [
+            {
+              "name": "fog_color",
+              "type": {
+                "kind": "Vector",
+                "component": {
+                  "kind": "Float",
+                  "bits": 32,
+                  "size": 4
+                },
+                "count": 3,
+                "size": 12
+              },
+              "decorations": {
+                "Offset": [
+                  0
+                ]
+              }
+            },
+            {
+              "name": "fog_scale",
+              "type": {
+                "kind": "Float",
+                "bits": 32,
+                "size": 4
+              },
+              "decorations": {
+                "Offset": [
+                  12
+                ]
+              }
+            },
+            {
+              "name": "fog_end",
+              "type": {
+                "kind": "Float",
+                "bits": 32,
+                "size": 4
+              },
+              "decorations": {
+                "Offset": [
+                  16
+                ]
+              }
+            },
+            {
+              "name": "fog_density",
+              "type": {
+                "kind": "Float",
+                "bits": 32,
+                "size": 4
+              },
+              "decorations": {
+                "Offset": [
+                  20
+                ]
+              }
+            },
+            {
+              "name": "alpha_ref",
+              "type": {
+                "kind": "Int",
+                "bits": 32,
+                "size": 4,
+                "signed": false
+              },
+              "decorations": {
+                "Offset": [
+                  24
+                ]
+              }
+            },
+            {
+              "name": "point_size",
+              "type": {
+                "kind": "Float",
+                "bits": 32,
+                "size": 4
+              },
+              "decorations": {
+                "Offset": [
+                  28
+                ]
+              }
+            },
+            {
+              "name": "point_size_min",
+              "type": {
+                "kind": "Float",
+                "bits": 32,
+                "size": 4
+              },
+              "decorations": {
+                "Offset": [
+                  32
+                ]
+              }
+            },
+            {
+              "name": "point_size_max",
+              "type": {
+                "kind": "Float",
+                "bits": 32,
+                "size": 4
+              },
+              "decorations": {
+                "Offset": [
+                  36
+                ]
+              }
+            },
+            {
+              "name": "point_scale_a",
+              "type": {
+                "kind": "Float",
+                "bits": 32,
+                "size": 4
+              },
+              "decorations": {
+                "Offset": [
+                  40
+                ]
+              }
+            },
+            {
+              "name": "point_scale_b",
+              "type": {
+                "kind": "Float",
+                "bits": 32,
+                "size": 4
+              },
+              "decorations": {
+                "Offset": [
+                  44
+                ]
+              }
+            },
+            {
+              "name": "point_scale_c",
+              "type": {
+                "kind": "Float",
+                "bits": 32,
+                "size": 4
+              },
+              "decorations": {
+                "Offset": [
+                  48
+                ]
+              }
+            }
+          ],
+          "known_member_extent": 52
+        }
+      }
+    }
+  ],
+  "specialization_constants": [
+    {
+      "name": "384",
+      "spec_id": 20,
+      "type": 6,
+      "kind": "OpSpecConstant",
+      "words": [
+        0
+      ]
+    },
+    {
+      "name": "386",
+      "spec_id": 5,
+      "type": 6,
+      "kind": "OpSpecConstant",
+      "words": [
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+Activity Resolver Table:
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        e323849 com.valvesoftware.l4d2/.LauncherActivity filter 9fe654e
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+
+Receiver Resolver Table:
+  Non-Data Actions:
+      androidx.profileinstaller.action.SAVE_PROFILE:
+        c83166f com.valvesoftware.l4d2/androidx.profileinstaller.ProfileInstallReceiver filter 85f885a
+          Action: "androidx.profileinstaller.action.SAVE_PROFILE"
+      androidx.profileinstaller.action.INSTALL_PROFILE:
+        c83166f com.valvesoftware.l4d2/androidx.profileinstaller.ProfileInstallReceiver filter d808f7c
+          Action: "androidx.profileinstaller.action.INSTALL_PROFILE"
+      androidx.profileinstaller.action.SKIP_FILE:
+        c83166f com.valvesoftware.l4d2/androidx.profileinstaller.ProfileInstallReceiver filter 15d1005
+          Action: "androidx.profileinstaller.action.SKIP_FILE"
+      androidx.profileinstaller.action.BENCHMARK_OPERATION:
+        c83166f com.valvesoftware.l4d2/androidx.profileinstaller.ProfileInstallReceiver filter bd4aa8b
+          Action: "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+
+Domain verification status:
+
+Permissions:
+  Permission [com.valvesoftware.l4d2.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION] (6f01b53):
+    sourcePackage=com.valvesoftware.l4d2
+    uid=10500 gids=[] type=0 prot=signature
+    perm=PermissionInfo{44228a7 com.valvesoftware.l4d2.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION}
+    flags=0x0
+
+Registered ContentProviders:
+  com.valvesoftware.l4d2/androidx.startup.InitializationProvider:
+    Provider{b86154 com.valvesoftware.l4d2/androidx.startup.InitializationProvider}
+
+ContentProvider Authorities:
+  [com.valvesoftware.l4d2.androidx-startup]:
+    Provider{b86154 com.valvesoftware.l4d2/androidx.startup.InitializationProvider}
+      applicationInfo=ApplicationInfo{1c11c90 com.valvesoftware.l4d2}
+
+Key Set Manager:
+  [com.valvesoftware.l4d2]
+      Signing KeySets: 331
+
+Packages:
+  Package [com.valvesoftware.l4d2] (fe0f47b):
+    appId=10500
+    pccId=-1
+    pkg=Package{64949ad com.valvesoftware.l4d2}
+    codePath=/data/app/~~gXNs-aYlR5wz3oBxJe0fPw==/com.valvesoftware.l4d2-PAObkC7_UTDntAPRKJZ8hQ==
+    resourcePath=/data/app/~~gXNs-aYlR5wz3oBxJe0fPw==/com.valvesoftware.l4d2-PAObkC7_UTDntAPRKJZ8hQ==
+    legacyNativeLibraryDir=/data/app/~~gXNs-aYlR5wz3oBxJe0fPw==/com.valvesoftware.l4d2-PAObkC7_UTDntAPRKJZ8hQ==/lib
+    extractNativeLibs=true
+    primaryCpuAbi=arm64-v8a
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=127 minSdk=31 targetSdk=34
+    minExtensionVersions=[]
+    versionName=0.127.0-native-fixture-present
+    hiddenApiEnforcementPolicy=2
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=4
+    flags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP KILL_AFTER_RESTORE ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    pageSizeCompat=0
+    scannedAsStoppedSystemApp=false
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    timeStamp=2026-11-28 19:29:26
+    lastUpdateTime=2026-11-28 19:29:32
+    installerPackageName=null
+    installerPackageUid=-1
+    initiatingPackageName=com.android.shell
+    originatingPackageName=null
+    packageSource=1
+    loadingProgress=100%
+    loadingCompletedTime=1970-01-01 08:00:00
+    appMetadataFilePath=null
+    appMetadataSource=0
+    signatures=PackageSignatures{31afed9 version:4, signatures:[1bd39bf1], past signatures:[]}
+    installPermissionsFixed=false
+    pkgFlags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP KILL_AFTER_RESTORE ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    declared permissions:
+      com.valvesoftware.l4d2.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature
+    requested permissions:
+      android.permission.MANAGE_EXTERNAL_STORAGE
+      android.permission.ACCESS_LOCAL_NETWORK
+      android.permission.CHANGE_WIFI_MULTICAST_STATE
+      android.permission.INTERNET
+      android.permission.READ_EXTERNAL_STORAGE
+      android.permission.ACCESS_NETWORK_STATE
+      com.valvesoftware.l4d2.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+      android.permission.WRITE_EXTERNAL_STORAGE
+      android.permission.VIBRATE
+      android.permission.ACCESS_WIFI_STATE
+      android.permission.WAKE_LOCK
+    install permissions:
+      android.permission.CHANGE_WIFI_MULTICAST_STATE: granted=true
+      android.permission.INTERNET: granted=true
+      android.permission.ACCESS_NETWORK_STATE: granted=true
+      com.valvesoftware.l4d2.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.VIBRATE: granted=true
+      android.permission.ACCESS_WIFI_STATE: granted=true
+      android.permission.WAKE_LOCK: granted=true
+    User 0: ceDataInode=910853 deDataInode=754028 pccCeDataInode=0 pccDeDataInode=0 installed=true hidden=false vHidden=1 suspended=false appLockEnabled=false distractionFlags=0 stopped=true vStopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+      installReason=0
+      dataDir=/data/user/0/com.valvesoftware.l4d2
+      firstInstallTime=2026-11-24 00:25:57
+      uninstallReason=0
+      overlay paths:
+        /data/resource-cache/com.android.systemui-neutral-tEIq.frro
+        /data/resource-cache/com.android.systemui-accent-qrk6.frro
+        /data/resource-cache/com.android.systemui-dynamic-TD1D.frro
+      gids=[3003]
+      runtime permissions:
+        android.permission.ACCESS_LOCAL_NETWORK: granted=true, flags=[ REVOKE_WHEN_REQUESTED|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+        android.permission.WRITE_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+
+Queries:
+  system apps queryable: false
+  queries via forceQueryable:
+  queries via package name:
+  queries via component:
+    [com.novatek.novavis,com.vivo.smartmultiwindow,com.mobile.cos.iroaming,com.android.inputdevices,com.vivo.hover,com.vivo.globalanimation,com.vivo.fingerprintui,com.android.keychain,com.vivo.vibrator4d,com.vivo.fingerprint,com.vivo.voicerecognition,com.vivo.vdfs,com.iqoo.powersaving,com.vivo.basemanager,com.vivo.aiengine,com.vivo.vms,com.vivo.healthservice,android,com.vivo.minscreen,com.vivo.abe,com.vivo.upslide,com.qti.snapdragon.qdcm_ff,com.vivo.fuelsummary,com.vivo.dr,com.android.settings,com.vivo.audiofx,com.android.BBKCrontab,com.vivo.assistant,com.vivo.accessibilityenhance,com.vivo.multinlp,com.vivo.appfilter,com.vivo.vtouch,com.vivo.gamewatch,com.vivo.daemonService,com.vivo.setupwizard,com.android.dynsystem,com.vivo.faceunlock,com.android.DeviceAsWebcam,com.vivo.credentialmanager,com.vivo.doubleinstance,com.vivo.pie,com.vivo.nightpearl,com.vivo.pem,com.vivo.voicewakeup,com.vivo.faceui,com.vivo.gamecube,com.vivo.permissionmanager,com.bbk.facewake,com.bbk.SuperPowerSave,com.android.localtransport,com.vivo.car.networking,com.android.providers.settings,com.vivo.sps,com.vivo.ai.gptagent,com.vivo.floatingball,com.android.server.telecom,com.vivo.smartunlock,com.android.location.fused]:
+      com.valvesoftware.l4d2
+    [com.android.systemui,com.vivo.systemuiplugin]:
+      com.valvesoftware.l4d2
+    com.vivo.browser:
+      com.valvesoftware.l4d2
+    com.vivo.hiboard:
+      com.valvesoftware.l4d2
+    com.vivo.hybrid:
+      com.valvesoftware.l4d2
+    com.vivo.upnpserver:
+      com.valvesoftware.l4d2
+    com.vivo.effectengine:
+      com.valvesoftware.l4d2
+    com.delphicoder.flud:
+      com.valvesoftware.l4d2
+    jp.ne.ibis.ibispaintx.app:
+      com.valvesoftware.l4d2
+    com.coolapk.market:
+      com.valvesoftware.l4d2
+    com.paymaya:
+      com.valvesoftware.l4d2
+    com.lazada.android:
+      com.valvesoftware.l4d2
+    com.letterboxd.letterboxd:
+      com.valvesoftware.l4d2
+    com.moonshot.kimichat:
+      com.valvesoftware.l4d2
+    app.morphe.android.youtube:
+      com.valvesoftware.l4d2
+    com.adilhanney.no_more_background:
+      com.valvesoftware.l4d2
+    com.bpi.ng.app:
+      com.valvesoftware.l4d2
+    ph.com.gotyme:
+      com.valvesoftware.l4d2
+    ph.com.globe.globeonesuperapp:
+      com.valvesoftware.l4d2
+    com.globe.gcash.android:
+      com.valvesoftware.l4d2
+    moe.shizuku.privileged.api:
+      com.valvesoftware.l4d2
+    com.facebook.katana:
+      com.valvesoftware.l4d2
+    com.mobile.legends:
+      com.valvesoftware.l4d2
+    com.zhiliaoapp.musically:
+      com.valvesoftware.l4d2
+    com.facebook.orca:
+      com.valvesoftware.l4d2
+    ai.perplexity.app.android:
+      com.valvesoftware.l4d2
+    com.google.android.play.games:
+      com.valvesoftware.l4d2
+    us.zoom.videomeetings:
+      com.valvesoftware.l4d2
+    com.dengziwl.bk:
+      com.valvesoftware.l4d2
+    com.openai.chatgpt:
+      com.valvesoftware.l4d2
+    ru.zdevs.zarchiver.pro:
+      com.valvesoftware.l4d2
+    com.liteapks.androidapps:
+      com.valvesoftware.l4d2
+    com.instagram.android:
+      com.valvesoftware.l4d2
+    com.facebook.lite:
+      com.valvesoftware.l4d2
+    com.redlee90.realmouse:
+      com.valvesoftware.l4d2
+    io.github.kalasyan.recompa:
+      com.valvesoftware.l4d2
+    com.tencent.mm:
+      com.valvesoftware.l4d2
+  queryable via interaction:
+    User 0:
+      [com.novatek.novavis,com.vivo.smartmultiwindow,com.mobile.cos.iroaming,com.android.inputdevices,com.vivo.hover,com.vivo.globalanimation,com.vivo.fingerprintui,com.android.keychain,com.vivo.vibrator4d,com.vivo.fingerprint,com.vivo.voicerecognition,com.vivo.vdfs,com.iqoo.powersaving,com.vivo.basemanager,com.vivo.aiengine,com.vivo.vms,com.vivo.healthservice,android,com.vivo.minscreen,com.vivo.abe,com.vivo.upslide,com.qti.snapdragon.qdcm_ff,com.vivo.fuelsummary,com.vivo.dr,com.android.settings,com.vivo.audiofx,com.android.BBKCrontab,com.vivo.assistant,com.vivo.accessibilityenhance,com.vivo.multinlp,com.vivo.appfilter,com.vivo.vtouch,com.vivo.gamewatch,com.vivo.daemonService,com.vivo.setupwizard,com.android.dynsystem,com.vivo.faceunlock,com.android.DeviceAsWebcam,com.vivo.credentialmanager,com.vivo.doubleinstance,com.vivo.pie,com.vivo.nightpearl,com.vivo.pem,com.vivo.voicewakeup,com.vivo.faceui,com.vivo.gamecube,com.vivo.permissionmanager,com.bbk.facewake,com.bbk.SuperPowerSave,com.android.localtransport,com.vivo.car.networking,com.android.providers.settings,com.vivo.sps,com.vivo.ai.gptagent,com.vivo.floatingball,com.android.server.telecom,com.vivo.smartunlock,com.android.location.fused]:
+        com.valvesoftware.l4d2
+      com.google.android.gms:
+        com.valvesoftware.l4d2
+      com.akshaykadam.pixelboard:
+        com.valvesoftware.l4d2
+  queryable via uses-library:
+
+Dexopt state:
+  [com.valvesoftware.l4d2]
+    path: /data/app/~~gXNs-aYlR5wz3oBxJe0fPw==/com.valvesoftware.l4d2-PAObkC7_UTDntAPRKJZ8hQ==/base.apk
+      arm64: [status=run-from-apk] [reason=unknown] [primary-abi]
+        [location is error]

@@ -1,0 +1,59 @@
+mode=replay renderer=native-vulkan driver=turnip warmup=120 attempts_per_class=24
+NATIVE_INPUT file=fixture category=body vertices=4822 triangles=8088 shader_inputs=7 preview=1
+WSI_CAPABILITY extension=VK_KHR_swapchain_maintenance1 present_fences=1
+NATIVE_FLOAT_CONTROLS SignedZeroInfNanPreserveFloat32=1 core=1
+NATIVE_DEVICE driver=turnip GPU=Turnip Adreno (TM) 750 api=1.4 profile=reference-any-denorm-signed-zero validation=off
+NATIVE_REFERENCE samplerAnisotropy=4 BC_feature=1 anisotropy_feature=1
+NATIVE_TEXTURE id=5 format=827611204 VkFormat=134 BC=native
+NATIVE_TEXTURE id=6 format=894720068 VkFormat=137 BC=native
+NATIVE_TEXTURE id=7 format=22 VkFormat=44 BC=none
+NATIVE_TEXTURE id=7 format=22 VkFormat=50 BC=none
+NATIVE_READBACK pixel_pass=1 max_error=1 tolerance=2 coverage=5594
+WSI_READY input=1600x720 native_crop=516,361,85,155 zoom=0
+WSI_ALPHA supported=8 selected=8
+WSI_REBUILD count=1 extent=2400x1080 format=37 images=5 transfer_only=1
+WSI_PRESENT frames=1 present_completions=0 zoom_crop=0,0,1600,720
+WSI_TAP zoom=1
+WSI_BACKGROUND count=1
+WSI_ALPHA supported=8 selected=8
+WSI_REBUILD count=2 extent=2400x1080 format=37 images=5 transfer_only=1
+WSI_PRESENT frames=300 present_completions=298 zoom_crop=516,361,85,155
+WSI_BACKGROUND count=2
+WSI_ALPHA supported=8 selected=8
+WSI_REBUILD count=3 extent=2400x1080 format=37 images=5 transfer_only=1
+WSI_PRESENT frames=600 present_completions=598 zoom_crop=516,361,85,155
+WSI_BACKGROUND count=3
+WSI_ALPHA supported=8 selected=8
+WSI_REBUILD count=4 extent=2400x1080 format=37 images=5 transfer_only=1
+WSI_PRESENT frames=900 present_completions=898 zoom_crop=516,361,85,155
+WSI_BACKGROUND count=4
+WSI_ALPHA supported=8 selected=8
+WSI_REBUILD count=5 extent=2400x1080 format=37 images=5 transfer_only=1
+WSI_PRESENT frames=1200 present_completions=1198 zoom_crop=516,361,85,155
+WSI_BACKGROUND count=5
+WSI_ALPHA supported=8 selected=8
+WSI_REBUILD count=6 extent=2400x1080 format=37 images=5 transfer_only=1
+WSI_PRESENT frames=1500 present_completions=1498 zoom_crop=516,361,85,155
+WSI_BACKGROUND count=6
+WSI_ALPHA supported=8 selected=8
+WSI_REBUILD count=7 extent=2400x1080 format=37 images=5 transfer_only=1
+WSI_PRESENT frames=1800 present_completions=1798 zoom_crop=516,361,85,155
+WSI_BACKGROUND count=7
+WSI_ALPHA supported=8 selected=8
+WSI_REBUILD count=8 extent=2400x1080 format=37 images=5 transfer_only=1
+WSI_PRESENT frames=2100 present_completions=2098 zoom_crop=516,361,85,155
+WSI_BACKGROUND count=8
+WSI_ALPHA supported=8 selected=8
+WSI_REBUILD count=9 extent=2400x1080 format=37 images=5 transfer_only=1
+WSI_PRESENT frames=2400 present_completions=2398 zoom_crop=516,361,85,155
+WSI_BACKGROUND count=9
+WSI_ALPHA supported=8 selected=8
+WSI_REBUILD count=10 extent=2400x1080 format=37 images=5 transfer_only=1
+WSI_PRESENT frames=2700 present_completions=2698 zoom_crop=516,361,85,155
+WSI_BACKGROUND count=10
+WSI_ALPHA supported=8 selected=8
+WSI_REBUILD count=11 extent=2400x1080 format=37 images=5 transfer_only=1
+WSI_PRESENT frames=3000 present_completions=2998 zoom_crop=516,361,85,155
+WSI_COMPLETE presents=3044 requests=3044 completions=3044 rebuilds=11 background=10 foreground=10 taps=1
+NATIVE_TEARDOWN created=103 destroyed=103 live=0 allocations=23 draws=1 completed=1
+NATIVE_COMPARE rendered=1 passed=1 max_error=1 tolerance=2 different_bytes=182 coverage=5594 DXVK_calls=0

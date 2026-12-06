@@ -1,0 +1,48 @@
+{
+  "checked_utc": "2026-11-27T13:29:45.206857+00:00",
+  "mode": "static APK and pinned public-source review",
+  "apk_execution": false,
+  "phone_modified": false,
+  "application_source_modified": false,
+  "renderer_driver_imports": false,
+  "l4d2_baseline": "v106 / 0.106.0-vertex-sync",
+  "performance_improvement_measured": false,
+  "apk_summary": "binary-summary.json",
+  "source_provenance": "source-provenance.json",
+  "report": "../../docs/PC_PORT_AUDIT.md",
+  "ranked_work": [
+    {
+      "rank": 1,
+      "work": "Per-frame hitch attribution and CPU/I/O/GPU correlation",
+      "basis": "Mafia public-source hitch counters; current L4D2 aggregate/trace gap"
+    },
+    {
+      "rank": 2,
+      "work": "Correct file/mapping lifetimes and read semantics; measured bounded VPK cache/prefetch/async work",
+      "basis": "L4D2 descriptor reuse currently restricted to .bsa; blocking ReadFileEx/MapViewOfFile; BioShock bounded prefetch/cache reference"
+    },
+    {
+      "rank": 3,
+      "work": "Profile and test a two/four-target indirect-call cache",
+      "basis": "L4D2 one-target inline cache versus BioShock bounded polymorphic cache; concurrency models differ"
+    },
+    {
+      "rank": 4,
+      "work": "More profiled native hot-function replacements / register-local caching",
+      "basis": "Mafia differential culling tests; current L4D2 SIMD-local work"
+    },
+    {
+      "rank": 5,
+      "work": "Broader portable shader/state catalogue coverage through existing GPL caches/workers",
+      "basis": "Actual BioShock 7569-shader library and 3052 pipeline recipes; Mafia D3D9 shader catalogue"
+    }
+  ],
+  "naruto_framegen_settings_available": false,
+  "limitations": [
+    "No live performance or compatibility tests",
+    "BioShock APK declared dec353db unavailable publicly; current public source is a separate newer reference",
+    "Mafia exact APK/source build revision not established",
+    "Naruto matching source tree not established",
+    "Existing L4D2 stalls and cross-device acceptance remain open"
+  ]
+}

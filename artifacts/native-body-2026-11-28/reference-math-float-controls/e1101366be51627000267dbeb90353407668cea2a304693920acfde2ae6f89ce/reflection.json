@@ -1,0 +1,507 @@
+{
+  "version": "1.3",
+  "bytes": 22296,
+  "bound": 793,
+  "capabilities": [
+    "Shader",
+    "SignedZeroInfNanPreserve"
+  ],
+  "extensions": [
+    "SPV_KHR_float_controls"
+  ],
+  "execution_modes": [
+    {
+      "mode": "OriginUpperLeft",
+      "operands": []
+    },
+    {
+      "mode": "SignedZeroInfNanPreserve",
+      "operands": [
+        32
+      ]
+    }
+  ],
+  "instruction_count": 1160,
+  "opcodes": {
+    "OpCapability": 2,
+    "OpExtension": 1,
+    "OpExtInstImport": 1,
+    "OpMemoryModel": 1,
+    "OpEntryPoint": 1,
+    "OpExecutionMode": 2,
+    "OpString": 1,
+    "OpSource": 1,
+    "OpName": 55,
+    "OpDecorate": 86,
+    "OpMemberDecorate": 1,
+    "OpTypeVoid": 1,
+    "OpTypeFunction": 1,
+    "OpTypeFloat": 1,
+    "OpTypeVector": 5,
+    "OpTypePointer": 13,
+    "OpVariable": 54,
+    "OpTypeImage": 1,
+    "OpTypeSampler": 1,
+    "OpTypeInt": 1,
+    "OpConstant": 32,
+    "OpTypeArray": 1,
+    "OpTypeStruct": 1,
+    "OpTypeSampledImage": 1,
+    "OpConstantComposite": 7,
+    "OpTypeBool": 1,
+    "OpFunction": 1,
+    "OpLine": 132,
+    "OpLabel": 1,
+    "OpLoad": 219,
+    "OpCompositeExtract": 10,
+    "OpFDiv": 2,
+    "OpCompositeInsert": 1,
+    "OpStore": 84,
+    "OpExtInst": 45,
+    "OpInBoundsAccessChain": 101,
+    "OpAccessChain": 37,
+    "OpVectorShuffle": 151,
+    "OpFNegate": 14,
+    "OpFAdd": 12,
+    "OpSampledImage": 4,
+    "OpImageSampleImplicitLod": 4,
+    "OpFMul": 23,
+    "OpDot": 9,
+    "OpFOrdGreaterThanEqual": 4,
+    "OpSelect": 11,
+    "OpCompositeConstruct": 10,
+    "OpBitcast": 3,
+    "OpINotEqual": 5,
+    "OpFUnordNotEqual": 2,
+    "OpReturn": 1,
+    "OpFunctionEnd": 1
+  },
+  "inputs": [
+    {
+      "name": "v0",
+      "storage_class": "Input",
+      "decorations": {
+        "Location": [
+          0
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Input",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 2,
+          "size": 8
+        }
+      }
+    },
+    {
+      "name": "v1",
+      "storage_class": "Input",
+      "decorations": {
+        "Location": [
+          1
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Input",
+        "pointee": {
+          "kind": "Float",
+          "bits": 32,
+          "size": 4
+        }
+      }
+    },
+    {
+      "name": "v2",
+      "storage_class": "Input",
+      "decorations": {
+        "Location": [
+          2
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Input",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 3,
+          "size": 12
+        }
+      }
+    },
+    {
+      "name": "v3",
+      "storage_class": "Input",
+      "decorations": {
+        "Location": [
+          3
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Input",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 3,
+          "size": 12
+        }
+      }
+    },
+    {
+      "name": "v4",
+      "storage_class": "Input",
+      "decorations": {
+        "Location": [
+          4
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Input",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 3,
+          "size": 12
+        }
+      }
+    },
+    {
+      "name": "v5",
+      "storage_class": "Input",
+      "decorations": {
+        "Location": [
+          5
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Input",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 3,
+          "size": 12
+        }
+      }
+    },
+    {
+      "name": "75",
+      "storage_class": "Input",
+      "decorations": {
+        "BuiltIn": [
+          15
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Input",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 4,
+          "size": 16
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "o0",
+      "storage_class": "Output",
+      "decorations": {
+        "Location": [
+          0
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Output",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 4,
+          "size": 16
+        }
+      }
+    }
+  ],
+  "descriptors": [
+    {
+      "name": "t0",
+      "storage_class": "UniformConstant",
+      "decorations": {
+        "DescriptorSet": [
+          1
+        ],
+        "Binding": [
+          0
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "UniformConstant",
+        "pointee": {
+          "kind": "Image",
+          "dim": "2D",
+          "depth": 2,
+          "arrayed": 0,
+          "multisampled": 0,
+          "sampled": 1,
+          "format": "Unknown"
+        }
+      },
+      "binding": 0,
+      "set": 1
+    },
+    {
+      "name": "s0",
+      "storage_class": "UniformConstant",
+      "decorations": {
+        "DescriptorSet": [
+          1
+        ],
+        "Binding": [
+          1
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "UniformConstant",
+        "pointee": {
+          "kind": "Sampler"
+        }
+      },
+      "binding": 1,
+      "set": 1
+    },
+    {
+      "name": "t3",
+      "storage_class": "UniformConstant",
+      "decorations": {
+        "DescriptorSet": [
+          1
+        ],
+        "Binding": [
+          2
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "UniformConstant",
+        "pointee": {
+          "kind": "Image",
+          "dim": "2D",
+          "depth": 2,
+          "arrayed": 0,
+          "multisampled": 0,
+          "sampled": 1,
+          "format": "Unknown"
+        }
+      },
+      "binding": 2,
+      "set": 1
+    },
+    {
+      "name": "s3",
+      "storage_class": "UniformConstant",
+      "decorations": {
+        "DescriptorSet": [
+          1
+        ],
+        "Binding": [
+          3
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "UniformConstant",
+        "pointee": {
+          "kind": "Sampler"
+        }
+      },
+      "binding": 3,
+      "set": 1
+    },
+    {
+      "name": "t7",
+      "storage_class": "UniformConstant",
+      "decorations": {
+        "DescriptorSet": [
+          1
+        ],
+        "Binding": [
+          4
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "UniformConstant",
+        "pointee": {
+          "kind": "Image",
+          "dim": "2D",
+          "depth": 2,
+          "arrayed": 0,
+          "multisampled": 0,
+          "sampled": 1,
+          "format": "Unknown"
+        }
+      },
+      "binding": 4,
+      "set": 1
+    },
+    {
+      "name": "s7",
+      "storage_class": "UniformConstant",
+      "decorations": {
+        "DescriptorSet": [
+          1
+        ],
+        "Binding": [
+          5
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "UniformConstant",
+        "pointee": {
+          "kind": "Sampler"
+        }
+      },
+      "binding": 5,
+      "set": 1
+    },
+    {
+      "name": "t15",
+      "storage_class": "UniformConstant",
+      "decorations": {
+        "DescriptorSet": [
+          1
+        ],
+        "Binding": [
+          6
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "UniformConstant",
+        "pointee": {
+          "kind": "Image",
+          "dim": "2D",
+          "depth": 2,
+          "arrayed": 0,
+          "multisampled": 0,
+          "sampled": 1,
+          "format": "Unknown"
+        }
+      },
+      "binding": 6,
+      "set": 1
+    },
+    {
+      "name": "s15",
+      "storage_class": "UniformConstant",
+      "decorations": {
+        "DescriptorSet": [
+          1
+        ],
+        "Binding": [
+          7
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "UniformConstant",
+        "pointee": {
+          "kind": "Sampler"
+        }
+      },
+      "binding": 7,
+      "set": 1
+    },
+    {
+      "name": "cb0_0",
+      "storage_class": "Uniform",
+      "decorations": {
+        "DescriptorSet": [
+          1
+        ],
+        "Binding": [
+          8
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Uniform",
+        "pointee": {
+          "kind": "Struct",
+          "name": "cb33_struct",
+          "members": [
+            {
+              "name": "0",
+              "type": {
+                "kind": "Array",
+                "element": {
+                  "kind": "Vector",
+                  "component": {
+                    "kind": "Float",
+                    "bits": 32,
+                    "size": 4
+                  },
+                  "count": 4,
+                  "size": 16
+                },
+                "stride": 16,
+                "length": 33,
+                "size": 528
+              },
+              "decorations": {
+                "Offset": [
+                  0
+                ]
+              }
+            }
+          ],
+          "known_member_extent": 528
+        }
+      },
+      "binding": 8,
+      "set": 1
+    }
+  ],
+  "push_constants": [],
+  "specialization_constants": []
+}

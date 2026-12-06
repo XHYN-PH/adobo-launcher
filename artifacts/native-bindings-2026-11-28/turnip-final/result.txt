@@ -1,0 +1,11 @@
+GPU=Turnip Adreno (TM) 750 api=1.4 driver_id=18 requested=turnip validation=off
+PACKED565 level=0 direct_error=0 expanded8_error=0.00280112
+PACKED565 level=1 direct_error=0 expanded8_error=0.00280112
+PACKED565 level=2 direct_error=0 expanded8_error=0.00227708
+PACKED565 level=3 direct_error=0 expanded8_error=0.00149393
+PACKED565 level=0 direct_error=0 expanded8_error=0.00280112
+FORMATS cases=13 raw_exact=1 normalized_max=0 srgb_max=0.00367844 submits=39 retired=39 live=0 bytes=0
+FAULTS initialization/image rollback, capability rejection, recording/submit retry, forced flush retry, busy slots, timeout recovery, retained lifetime and staging bounds passed
+BINDINGS paired linear/sRGB views, 128 allocation-stable switches, private ownership, second-view/sampler OOM rollback, missing mutable-view capability, cache pressure, draw-packet retention, nearest/linear/wrap/mirror/clamp/borders and mip/managed LOD passed
+MOVIE frames=48 raw_exact=1 sample_max=0 hash=48ab00cfbb66feb8 allocations=5 submits=144 retired=144 copied_bytes=66355200 live=0
+Native Vulkan texture upload suite passed; no guest game or DXVK renderer executed

@@ -1,0 +1,45 @@
+{
+  "limits": "Two instrumented real-map runs per build, uncontrolled CPU frequency/thermal state; shader leaf samples are statistical, not exact time. No reliable end-to-end/FPS gain established. Late interval remains around3s.",
+  "captures": [
+    {
+      "capture": "v147-real-map",
+      "frame": 932,
+      "interval_ms": 3160.865363,
+      "samples": 771,
+      "shader_leaf_samples": 93,
+      "shader_inclusive_samples_in_top15": 109,
+      "sample_overruns": 380,
+      "sample_ring_dropped": 0
+    },
+    {
+      "capture": "v147-real-map-repeat",
+      "frame": 924,
+      "interval_ms": 3107.860208,
+      "samples": 761,
+      "shader_leaf_samples": 70,
+      "shader_inclusive_samples_in_top15": 85,
+      "sample_overruns": 353,
+      "sample_ring_dropped": 0
+    },
+    {
+      "capture": "v148-real-map",
+      "frame": 928,
+      "interval_ms": 2612.989426,
+      "samples": 638,
+      "shader_leaf_samples": 41,
+      "shader_inclusive_samples_in_top15": null,
+      "sample_overruns": 393,
+      "sample_ring_dropped": 0
+    },
+    {
+      "capture": "v148-real-map-repeat",
+      "frame": 926,
+      "interval_ms": 3151.036405,
+      "samples": 767,
+      "shader_leaf_samples": 42,
+      "shader_inclusive_samples_in_top15": null,
+      "sample_overruns": 330,
+      "sample_ring_dropped": 0
+    }
+  ]
+}

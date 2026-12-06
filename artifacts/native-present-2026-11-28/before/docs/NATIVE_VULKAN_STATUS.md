@@ -1,0 +1,175 @@
+# Native Vulkan foundation — November 28, 2026
+
+Current source/package: **v123 / 0.123.0-native-body-fixture**. The M1 factory/presentation foundation
+is implemented and passed bounded checks on both available driver paths. Native L4D2
+gameplay is not implemented yet. DXVK remains the normal game renderer.
+
+**M2C body replay now passes** on the available stock and Turnip paths. Stock
+matches its saved body reference exactly; Turnip's maximum channel error is 1.
+Coverage masks match, repeats are identical, and all 67 tracked handles are
+released per run. The stock private weight/normal variant is retained. Read
+[the body fixture report](NATIVE_BODY_FIXTURE.md) for the relative bone-bank
+repair, explicit arithmetic/float-control profile and acceptance limits.
+World readbacks remain byte-identical to their v121 results on both drivers.
+These remain offscreen draws; native presentation integration and game-facing
+resources/state, menu/media and scene coverage are next.
+
+**M2C world replay now passes**: the actual captured world draw renders through
+owned native Vulkan resources, with fence-completed readback. Stock matches
+its DXVK reference byte-exactly; Turnip differs by at most 2 channel levels.
+Both coverage masks match, fresh-process repeats are identical, and all 53
+tracked handles are released per run. See [the implementation and limits](NATIVE_WORLD_FIXTURE.md).
+This is offscreen rendering of one material patch; native scene/
+game-facing interfaces and presentation integration remain open. No FPS gain
+or cross-device stability is established.
+
+M2A now captures real bounded world/character-body draw inputs and independently
+replays them through DXVK before any guest game modules load. Both stock and
+Turnip fixtures match their references byte-exactly on v119. This supplies the
+shader/resource corpus for native translation; it is not a native game renderer
+or a performance result. Read [DRAW_CAPTURE.md](DRAW_CAPTURE.md) and
+[the evidence](../artifacts/draw-replay-2026-11-27/README.md).
+
+M2B's [offline compiler comparison](SHADER_TRANSLATION.md) passes all five
+actual shaders for DXSO and vkd3d, including paired signature/binding checks.
+vkd3d 2.2 is provisionally selected for native fixture work. M2B itself was
+host-only and changed no Android package or driver; its world-shader execution
+is now checked in M2C above. Full-character and numeric edge-case coverage remains open.
+
+The M1 presentation/lifecycle counts below remain historical v112 checks; they
+were not rerun as a full M1 acceptance suite on v119.
+
+## What exists
+
+The bridge now calls a renderer factory. Its DXVK adapter preserves the original
+Direct3DCreate9 behavior, including the bounded exception retry and affinity scope.
+Guest object wrapping, generated D3D9 marshalling, character fixes, upload caching,
+movies and controls retain their existing implementations.
+
+The second module is an actual in-app Vulkan presentation probe. It runs after SDL
+window creation and before loading the guest game. It creates its own Vulkan
+instance/device/queues/surface/swapchain through the SDL-selected system or AdrenoTools
+proxy loader, and presents a moving asymmetric colour pattern with distinct corner
+markers. It never publishes a fake game-facing native D3D9 object.
+
+Renderer request and actual renderer are separate from driver identity. A native
+**game** request explicitly falls back to DXVK before publishing objects. A native
+**probe** failure reports failure and exits its path; a DXVK frame is never substituted
+and labelled native. No per-draw or mid-game fallback is implemented.
+
+The existing CSV `backend` column still means driver. Appended fields are `renderer`,
+`requested_renderer`, and `requested_mode`; existing field order is preserved. The v107
+intermediate used `renderer_mode` for the last field, corrected to `requested_mode` in
+the probe builds.
+
+## Ownership and lifecycle
+
+- Two preallocated frame slots own command pools/buffers, acquire semaphores and
+  submission fences. Command pools reset only after their frame fence signals; failed
+  acquisition/recording does not reset a fence prematurely.
+- Present wait semaphores belong to acquired swapchain images, rather than frame
+  indices. The swapchain is bounded to 16 images; GPU and surface format/queue
+  enumerations are bounded too. See [Khronos semaphore reuse
+  guidance](https://docs.vulkan.org/guide/latest/swapchain_semaphore_reuse.html).
+- Native code makes no vkAllocateMemory calls for this shaderless attachment-clear
+  probe. Its counters track explicit owned handles, not driver allocations, total GPU
+  memory or all loader/SDL objects. Swapchain images and command buffers have
+  parent-owned lifetimes.
+- No GPU-idle wait occurs in the ordinary draw loop. Rebuild/background/teardown use an
+  idle boundary. **Limit:** core Vulkan's idle functions do not formally prove
+  presentation completion during teardown; the [maintenance-extension
+  discussion](https://docs.vulkan.org/guide/latest/swapchain_semaphore_reuse.html#_vk_ext_swapchain_maintenance1_extension)
+  explains this. Present-completion fences remain a hardening task before promotion.
+- SDL3 application lifecycle events are watcher-only. The watcher publishes atomic
+  flags; Vulkan destruction/recreation stays on the probe loop. Nonblocking Android
+  pause is enabled before SDL initialization only for the selected probe. Normal DXVK
+  retains its original pause behavior.
+- Android may remove its native window before the pause notification. Surface loss
+  releases owned state and defers recreation to the loop after pumping SDL events. A
+  focused foreground restore has a five-second timeout; background waiting does not
+  busy-spin or count as successful presentation.
+- The initial probe deliberately uses supported identity/compositor rotation, with 16:9
+  letterboxing. It reports current/selected transforms and extent. Unsupported identity
+  surfaces fail explicitly. Application pre-rotation and its projection/input transforms
+  remain future work; this probe is not an optimized game presentation path.
+- SUBOPTIMAL results retain valid presentation and are counted; they do not cause a
+  rebuild loop. Rebuilds follow SDL resize/resume, OUT_OF_DATE or surface loss.
+
+Probe diagnostics also write `save/native_probe.log`, bounded to approximately 128 KiB
+with a reserved failure/teardown record. Normal gameplay does not open this file. This
+avoids relying on app logcat messages, which were absent in some phone sessions.
+
+## Development configuration
+
+The ordinary game does not create a test configuration. For a deliberate probe
+experiment, the app-private `files/renderer-test.conf` contains:
+
+```ini
+renderer=native-vulkan
+mode=renderer-probe
+```
+
+Default/missing values select `renderer=dxvk` and `mode=game`. Invalid requests select
+safe defaults with a diagnostic. Requests freeze at process startup; force-stop/restart
+for a new experiment. There is no experimental settings UI.
+
+Build the development module explicitly, retaining the PGO profile:
+
+```bash
+python3 tools/build_android.py \
+  --cpu-profile artifacts/cpu-optimization-2026-11-26/training/manifest.json \
+  --native-vulkan-probe \
+  --output artifacts/native-vulkan-probe-2026-11-27/Left4Dead2-v112-native-probe-arm64.apk \
+  --log-dir artifacts/native-vulkan-probe-2026-11-27/build-v112
+```
+
+Omit `--native-vulkan-probe` for an ordinary build without the module. The CMake option
+defaults OFF; the builder writes a recognized generated `native-renderer.cmake` include
+containing ON/OFF. This avoids an AGP argument change that would unnecessarily create a
+separate game-shard build cache. The current development APK includes the module; its
+default game path is still DXVK.
+
+The probe requires a capability-checked Vulkan 1.1 loader and physical device,
+graphics/present queues, a colour-attachment surface and a supported identity transform.
+No Adreno-model allowlist was added. This changes the development probe's floor, not the
+existing game/driver selection policy.
+
+A 1.0-instance prototype crashed in the phone's custom Android loader surface-format
+query. Symbolization and the preserved v111 symbols are in the evidence directory. v112
+requests 1.1 and checks support first. The exact internal null callback was not
+established; the checked AOSP main-branch source is additional reference, not a matching
+Vivo binary source.
+
+With a configured probe and the expected APK already installed:
+
+```bash
+python3 tools/tests/native_probe_device_test.py \
+  --serial 10CF9U16AP005KP --driver turnip --version-code 112 --cycles 10 \
+  --output artifacts/native-vulkan-probe-2026-11-27/v112-turnip-probe-approved
+```
+
+The collector checks the moving pattern, normalized touch, ten same-process Home/resume
+cycles, and clean Escape teardown. It saves the previous probe log before resetting it.
+Screenshot colour checks use the embedded ICC profile: this phone encodes Display-P3
+values that differ from sRGB bytes.
+
+## Verification and remaining work
+
+The same v112 APK completed 6,341 stock-driver and 6,338 Turnip presents, ten
+same-process background/foreground cycles per driver, and clean tracked-handle
+teardown (223 created / 223 destroyed each). Normal DXVK movies, Hotel models,
+HUD/touch, a short horde smoke and resume were also checked. The phone is back
+at the moving menu with all 73 add-ons disabled and private overrides removed.
+An explicit D3D9 video-mode Reset was not separately forced.
+
+See [raw evidence and package
+identity](../artifacts/native-vulkan-probe-2026-11-27/README.md) and [factory-only
+checkpoint](../artifacts/renderer-factory-2026-11-27/README.md). This foundation does
+not establish a game FPS gain, full-game stability, GPU validation-layer acceptance, 16
+KB-page-device execution, or support on other physical GPUs.
+
+Next is M2 in [the roadmap](NATIVE_VULKAN_ROADMAP.md): bounded actual L4D2 draw/resource
+captures, shader-translation comparison, and an opaque/skinned draw replay checked
+against DXVK. The game-facing D3D9 resource/state/shader adapter, media/HUD coverage and
+gameplay milestones are still pending. Keep all 73 add-ons disabled; LAN acceptance and
+experimental settings UI remain deferred.

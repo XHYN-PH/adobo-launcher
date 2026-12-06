@@ -1,0 +1,6 @@
+NATIVE_DEVICE driver=host-system GPU=Intel(R) Iris(R) Xe Graphics (TGL GT2) api=1.4 profile=portable-any-denorm validation=off
+NATIVE_REFERENCE samplerAnisotropy=4 BC_feature=1 anisotropy_feature=1
+NATIVE_TEXTURE id=4 format=827611204 VkFormat=134 BC=native
+NATIVE_TEARDOWN created=43 destroyed=43 live=0 allocations=13 draws=1 completed=1
+FIXTURE file=artifacts/native-menu-draws-2026-11-29/turnip-capture/native_menu_20261129_a/menu-004.l4draw max_error=2 bound=2 different=6340 coverage=16522 live=0 hash=b3a43f9422e2622f
+Production native fixture GPU comparisons passed

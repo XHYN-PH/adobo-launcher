@@ -1,0 +1,62 @@
+{
+  "package": {
+    "apk": "artifacts/native-buffer-uploads-2026-11-30/Left4Dead2-v133-native-buffer-uploads-arm64.apk",
+    "version_code": 133,
+    "version_name": "0.133.0-native-buffer-uploads",
+    "sha256": "916981b869f9135d012439d79bf57f85226e8f38ee3eeaa37bf3536b93d037be",
+    "main_build_id": "59be14b9b8a71ac1a99623a8284a6c6d56ab6214",
+    "packaged_main_build_id_matches_symbols": true,
+    "native_libraries": 11,
+    "only_main_changed": true,
+    "elf_16k": true,
+    "compiler_unchanged": true,
+    "manifest_verification": "aapt2 dump xmltree passed; legacy badging framework icon lookup failed; log retained",
+    "installed": false,
+    "phone_validation": "deferred by owner after ADB showed no device; no app changes"
+  },
+  "host_suites": {
+    "contracts-final": {
+      "sources_match_final": true,
+      "passed": true,
+      "sanitizer_clean": null,
+      "returncode": null
+    },
+    "host-gpu-final": {
+      "sources_match_final": true,
+      "passed": true,
+      "sanitizer_clean": null,
+      "returncode": null
+    },
+    "host-draw": {
+      "sources_match_final": true,
+      "passed": null,
+      "sanitizer_clean": true,
+      "returncode": 1
+    },
+    "host-default": {
+      "sources_match_final": true,
+      "passed": null,
+      "sanitizer_clean": true,
+      "returncode": 0
+    }
+  },
+  "factory_cases_passed": 88,
+  "full_native_readbacks_byte_exact_vs_v132": 16,
+  "host_pixel_passes": 13,
+  "host_pixel_total": 16,
+  "pixel_bound": 2,
+  "known_numeric_failures_retained": true,
+  "final_arm64_test_compiled_not_executed": true,
+  "source_fingerprints_current": true,
+  "selected_baseline_files": 119,
+  "unexpected_baseline_changes": [],
+  "python_AST_changed_and_new_pass": true,
+  "whitespace_pass": true,
+  "no_runtime_source_changes_during_build": true,
+  "phone_gpu_or_app_testing": false,
+  "device_install": false,
+  "owner_deferred_phone_work": true,
+  "phone_settings_or_addon_changes": false,
+  "last_verified_installed_version": 132,
+  "gameplay_FPS_or_stability_gain_established": false
+}

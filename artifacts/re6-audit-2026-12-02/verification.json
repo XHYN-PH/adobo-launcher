@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-02",
+  "revision": "544b5744eddb69b77e1045d22c69593c4beae88f",
+  "source_files": 28,
+  "all_git_blob_and_sha256_verified": true,
+  "audit_type": "selected static source inspection",
+  "new_report": "docs/RE6_PORT_AUDIT.md",
+  "existing_files_changed_by_audit": [
+    "PROJECT_HANDOFF.md",
+    "docs/NATIVE_VULKAN_REFERENCES.md"
+  ],
+  "preexisting_drift_from_v136": [
+    "android/app/build.gradle",
+    "android/app/jni/CMakeLists.txt",
+    "android/app/src/main/AndroidManifest.xml",
+    "android/app/src/main/java/com/valvesoftware/l4d2/AddonManager.kt",
+    "android/app/src/main/java/com/valvesoftware/l4d2/AddonsScreen.kt",
+    "android/app/src/main/java/com/valvesoftware/l4d2/ControlsScreen.kt",
+    "android/app/src/main/java/com/valvesoftware/l4d2/DataScreen.kt",
+    "android/app/src/main/java/com/valvesoftware/l4d2/HomeScreen.kt",
+    "android/app/src/main/java/com/valvesoftware/l4d2/L4D2Activity.kt",
+    "android/app/src/main/java/com/valvesoftware/l4d2/LanBrowser.kt",
+    "android/app/src/main/java/com/valvesoftware/l4d2/LauncherActivity.kt",
+    "android/app/src/main/java/com/valvesoftware/l4d2/LauncherRepository.kt",
+    "android/app/src/main/java/com/valvesoftware/l4d2/LauncherState.kt",
+    "android/app/src/main/java/com/valvesoftware/l4d2/LauncherTheme.kt",
+    "android/app/src/main/java/com/valvesoftware/l4d2/SettingsComponents.kt",
+    "android/app/src/main/java/com/valvesoftware/l4d2/SettingsScreen.kt",
+    "android/app/src/main/java/org/libsdl/app/SDLActivity.java",
+    "runtime/d3d9_bridge.cpp",
+    "tools/tests/native_buffer_gpu_test.py",
+    "tools/tests/native_texture_upload_test.py"
+  ],
+  "runtime_changes": false,
+  "build_or_install": false,
+  "external_code_executed": false,
+  "device_queried_or_tested": false,
+  "performance_or_cross_gpu_acceptance_claim": false,
+  "report_local_links_exist": true
+}

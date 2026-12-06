@@ -1,0 +1,28 @@
+{
+  "source": "artifacts/video-smoothing-2026-11-26/l4d2_background02.bik",
+  "source_sha256": "8c6b609eb35bb4be73888312ea8c99a5370d985202b44aaae031798c3da2b086",
+  "decoded_frames": 48,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "format": "yuv420p",
+  "ffmpeg_version": "ffmpeg version n9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+  "command": [
+    "ffmpeg",
+    "-v",
+    "error",
+    "-i",
+    "artifacts/video-smoothing-2026-11-26/l4d2_background02.bik",
+    "-map",
+    "0:v:0",
+    "-frames:v",
+    "48",
+    "-pix_fmt",
+    "yuv420p",
+    "-f",
+    "rawvideo",
+    "artifacts/native-resources-2026-11-28/menu-48.yuv"
+  ],
+  "decoded_sha256": "8b98228cac1edd42166c23d07a13543a23586112caebf25289b59eff095a30be"
+}

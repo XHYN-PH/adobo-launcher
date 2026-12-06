@@ -1,0 +1,46 @@
+== scripts/gralloc_ubwc_detect.py
+src/util/u_gralloc/u_gralloc_fallback.c: UBWC detection without the legacy gmsm header
+== scripts/fix_a8xx_dev_info.py
+src/freedreno/common/freedreno_dev_info.h: per-GPU disable_gmem property
+src/freedreno/vulkan/tu_cmd_buffer.cc: sysmem fallback for GPUs with disable_gmem
+== scripts/apply_a8xx_gpus.py
+src/freedreno/common/freedreno_devices.py: A810 speedbin chip_id 0x44010000
+src/freedreno/common/freedreno_devices.py: A810 disable_gmem
+src/freedreno/common/freedreno_devices.py: A829 KGSL chip_ids 0x44030A00 / 0xffff44030A00
+src/freedreno/common/freedreno_devices.py: A829 disable_gmem
+src/freedreno/common/freedreno_devices.py: A845 KGSL chip_id 0x44041430 on the 3-slice A840 entry
+src/freedreno/common/freedreno_devices.py: A850 KGSL chip_id 0x44051431 on the 3-slice A840 entry
+src/freedreno/common/freedreno_devices.py: A825 entry
+== scripts/apply_a8xx_cat4_rpt.py
+src/freedreno/ir3/ir3.c: no category-4 repeat on A845 / A850
+== scripts/apply_a7xx_gen1_quirks.py
+src/freedreno/common/freedreno_devices.py: a7xx_gen1 has_early_preamble=False, has_scalar_predicates=False
+== scripts/add_aimapper_gralloc.py
+src/util/u_gralloc/u_gralloc_aimapper.c: backend source installed
+src/util/u_gralloc/meson.build: meson source list
+src/util/u_gralloc/u_gralloc.h: u_gralloc_type enum
+src/util/u_gralloc/u_gralloc_internal.h: create() declaration
+src/util/u_gralloc/u_gralloc.c: backend selection table
+== scripts/add_ubwc_swapchain_usage.py
+src/vulkan/runtime/vk_android.c: vendor UBWC bit on the AHB usage answer
+src/vulkan/runtime/vk_physical_device.h: vk_physical_device vendor-usage field
+src/freedreno/vulkan/tu_device.cc: turnip sets the vendor usage bit
+== scripts/a8xx_resolve_cr_cntl.py
+src/freedreno/common/freedreno_devices.py: A8XX RB_RESOLVE_CR_CNTL in the preamble
+== scripts/a8xx_sp_hysteresis.py
+src/freedreno/vulkan/tu_cmd_buffer.cc: A8XX VS / PS hysteresis in the preamble
+== scripts/a8xx_lrz_color_mask.py
+src/freedreno/vulkan/tu_pipeline.cc: blend state size with GRAS_LRZ_COLOR_COMP_MASK
+src/freedreno/vulkan/tu_pipeline.cc: LRZ color component mask accumulator
+src/freedreno/vulkan/tu_pipeline.cc: per-MRT write masks into the LRZ color component mask
+src/freedreno/vulkan/tu_pipeline.cc: A8XX GRAS_LRZ_COLOR_COMP_MASK in the blend state
+== scripts/autotune_bandwidth.py
+src/freedreno/vulkan/tu_autotune.cc: GMEM bandwidth multiplier 11 -> 10
+== scripts/android_ndk_compat.py
+include/android_stub/cutils/native_handle.h: 1 NDK compatibility edit(s)
+src/util/u_gralloc/u_gralloc_fallback.c: 2 NDK compatibility edit(s)
+src/vulkan/runtime/vk_android.c: 2 NDK compatibility edit(s)
+meson.build: 1 NDK compatibility edit(s)
+== lrz/0001-tu-a8xx-lrz-reset-cntl-after-flush.patch
+== nir/0001-nir-lower-explicit-io-keep-32bit-offset-wrap.patch
+== tu/0001-tu-flush-before-suspended-render-pass-chain.patch

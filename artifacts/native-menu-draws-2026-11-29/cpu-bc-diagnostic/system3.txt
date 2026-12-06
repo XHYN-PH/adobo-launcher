@@ -1,0 +1,6 @@
+NATIVE_DEVICE driver=host-system GPU=Intel(R) Iris(R) Xe Graphics (TGL GT2) api=1.4 profile=portable-any-denorm validation=off
+NATIVE_REFERENCE samplerAnisotropy=4 BC_feature=1 anisotropy_feature=1
+NATIVE_TEXTURE id=4 format=894720068 VkFormat=50 BC=CPU
+NATIVE_TEARDOWN created=43 destroyed=43 live=0 allocations=13 draws=1 completed=1
+FIXTURE file=artifacts/native-menu-draws-2026-11-29/system-capture/native_menu_20261129_b/menu-003.l4draw max_error=13 bound=2 different=27819 coverage=25710 live=0 hash=d55567a6252e4ed0
+test: artifacts/native-menu-draws-2026-11-29/cpu-bc-diagnostic/test.cpp:91: int main(int, char **): Assertion `maximum <= 2 && coverage >= 64' failed.

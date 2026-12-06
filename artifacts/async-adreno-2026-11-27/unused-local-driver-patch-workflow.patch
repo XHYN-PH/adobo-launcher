@@ -1,0 +1,50 @@
+--- a/tools/build_turnip.py
++++ b/tools/build_turnip.py
+@@ -66,8 +66,36 @@
+         state = {'archive_sha256': digest(archive), 'patched_mesa_sha256': tree_digest(mesa)}
+         state_file.write_text(json.dumps(state, indent=2)+'\n')
+     state = json.loads(state_file.read_text())
+-    if state['archive_sha256'] != digest(archive) or state['patched_mesa_sha256'] != tree_digest(mesa):
++    local_state_file = work/'local-patches.json'
++    local_state = json.loads(local_state_file.read_text()) if local_state_file.exists() else None
++    expected = local_state['patched_mesa_sha256'] if local_state else state['patched_mesa_sha256']
++    if state['archive_sha256'] != digest(archive) or expected != tree_digest(mesa):
+         raise RuntimeError('Patched DD source changed; preserve it before preparing a fresh build')
++    # Replay our small game-specific layer on the verified DD tree. Keep the
++    # previous patch bytes so editing/removing a patch never invalidates the
++    # ability to undo it, and never bless arbitrary source-tree changes.
++    if local_state:
++        for old in reversed(local_state['patches']):
++            saved = work/'local-patches'/old['sha256']
++            if not saved.exists() or digest(saved) != old['sha256']:
++                raise RuntimeError('Previous local Turnip patch backup missing/corrupt')
++            run(['git','apply','--reverse',saved], 'local-unapply-'+old['sha256'][:12]+'.log', cwd=mesa)
++        if tree_digest(mesa) != state['patched_mesa_sha256']:
++            raise RuntimeError('Local Turnip patch reversal did not restore the DD source')
++        local_state_file.unlink()
++    local_patches = []
++    (work/'local-patches').mkdir(exist_ok=True)
++    try:
++        for patch in sorted((ROOT/'patches/turnip').glob('*.patch')):
++            sha = digest(patch)
++            saved = work/'local-patches'/sha
++            shutil.copy2(patch, saved)
++            run(['git','apply','--check',saved], 'local-check-'+patch.stem+'.log', cwd=mesa)
++            run(['git','apply',saved], 'local-apply-'+patch.stem+'.log', cwd=mesa)
++            local_patches.append({'path':str(patch.relative_to(ROOT)), 'sha256':sha})
++    finally:
++        local_state = {'patches':local_patches, 'patched_mesa_sha256':tree_digest(mesa)}
++        local_state_file.write_text(json.dumps(local_state,indent=2)+'\n')
+     llvm = args.ndk.resolve()/'toolchains/llvm/prebuilt/linux-x86_64/bin'
+     cross = work/'android-arm64.ini'
+     flags = "'-D__ANDROID__', '-Wno-error', '-Wno-deprecated-declarations', '-Wno-incompatible-pointer-types-discards-qualifiers', '-Wno-incompatible-pointer-types'"
+@@ -114,7 +142,8 @@
+         raise RuntimeError('Turnip output is not 16 KB aligned')
+     manifest = {'driver':'DD-Turnip','version':VERSION,'mesa_commit':'edce88a39ed49284ad18b2745eb1b592fd5d0440',
+         **state, 'android_api':31,'ndk':(args.ndk/'source.properties').read_text(),
+-        'driver_sha256':digest(driver),'elf_minimum_alignment':16384,'extra_driver_patches':[],
++        'driver_sha256':digest(driver),'elf_minimum_alignment':16384,'extra_driver_patches':local_patches,
++        'local_patched_mesa_sha256':local_state['patched_mesa_sha256'],
+         'recipe':'DD Android patch series; L4D2 API31/16KB build configuration',
+         'builder_sha256':digest(Path(__file__))}
+     for target in [ROOT/'reference/prebuilts/libvulkan_freedreno.so',

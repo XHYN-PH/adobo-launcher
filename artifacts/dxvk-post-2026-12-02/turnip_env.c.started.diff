@@ -1,0 +1,14 @@
+--- before/runtime/turnip_env.c
+
++++ runtime/turnip_env.c
+
+@@ -135,7 +135,7 @@
+
+     native_formats = info->native_formats;
+     backend = (custom.id == VK_DRIVER_ID_MESA_TURNIP) ? "turnip"
+             : (custom.id == VK_DRIVER_ID_MESA_RADV || custom.vendor == 0x1002u) ? "radv"
+-            : (custom.id == (VkDriverId)25 /* VK_DRIVER_ID_MESA_PANVK */) ? "panvk"
++            : (custom.id == VK_DRIVER_ID_MESA_PANVK) ? "panvk"
+             : "custom";
+     return 1;
+ }

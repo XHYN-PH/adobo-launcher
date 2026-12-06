@@ -1,0 +1,219 @@
+[pixel-shader fail(sm<6)]
+uniform half h;
+
+float4 main() : sv_target
+{
+    return 0;
+}
+
+[pixel-shader fail(sm<6)]
+static half4 h = {0.4, 0.2, 0.1, 0.3};
+
+float4 main() : sv_target
+{
+    return 0;
+}
+
+% While half scalar and half vector globals are not allowed without the
+% backwards compatibility flag, halfs in arrays or structs are allowed.
+[pixel-shader]
+struct apple
+{
+    float a;
+    half h;
+} ap;
+
+half b[4];
+
+float4 main() : sv_target
+{
+    return float4(b[0], b[1], ap.h, b[3]);
+}
+
+[test]
+if(sm>=4) write cbv-0  (0) f32(1.0, 2.0, 0.0, 0.0)
+if(sm>=4) write cbv-0  (4) f32(3.0)
+if(sm>=4) write cbv-0  (8) f32(4.0)
+if(sm>=4) write cbv-0 (12) f32(5.0)
+if(sm>=4) write cbv-0 (16) f32(6.0)
+if(sm<4) write cbv-f32  (0) f32(3.0)
+if(sm<4) write cbv-f32  (4) f32(4.0)
+if(sm<4) write cbv-f32  (8) f32(5.0)
+if(sm<4) write cbv-f32 (12) f32(6.0)
+if(sm<4) write cbv-f32 (16) f32(1.0)
+if(sm<4) write cbv-f32 (20) f32(2.0)
+draw quad
+probe (0, 0) f32(3.0, 4.0, 2.0, 6.0)
+
+[pixel shader]
+float4 var;
+
+float4 main() : sv_target
+{
+    half4 ret = var + 0.5;
+    return ret;
+}
+
+[test]
+uniform 0 float4 1.0 2.0 3.0 4.0
+draw quad
+probe (0, 0) f32(1.5, 2.5, 3.5, 4.5)
+
+[pixel-shader fail(sm>=6)]
+float4 main(uniform half4 h) : sv_target
+{
+    return h + 0.5;
+}
+
+[test]
+write cbv-f32 (0) f32(4.0, 3.0, 2.0, 1.0)
+draw quad
+probe (0, 0) f32(4.5, 3.5, 2.5, 1.5)
+
+[vertex-shader]
+void main(half4 pos : POSITION, out half4 out_pos : SV_POSITION, out float4 tc : TEXCOORD)
+{
+    out_pos = pos;
+    tc = float4(0.1, 0.2, 0.3, 0.4);
+}
+
+[pixel-shader]
+float4 main(float4 pos : sv_position, half4 tc : TEXCOORD) : sv_target
+{
+    return tc;
+}
+
+[test]
+draw quad
+probe (0, 0) f32(0.1, 0.2, 0.3, 0.4)
+
+[vertex-shader]
+void main(float4 pos : POSITION, out float4 out_pos : SV_POSITION)
+{
+    out_pos = pos;
+}
+
+[require]
+shader model >= 2.0
+shader model < 3.0
+
+[pixel shader d3dbc-hex]
+% The same as above, but in bytecode format so we test the partial precision
+% destination modifier.
+ffff0200                                                % ps_2_0
+05000051 a00f0001 3f000000 00000000 00000000 00000000   % def c1, 0.5, 0, 0, 0
+02000001 800f0000 a0e40000                              % mov r0, c0
+03000002 802f0000 80e40000 a0000001                     % add_pp r0, r0, c1.x
+02000001 802f0800 80e40000                              % mov_pp oC0, r0
+0000ffff                                                % end
+
+[test]
+uniform 0 float4 1.0 2.0 3.0 4.0
+draw quad
+probe (0, 0) f32(1.5, 2.5, 3.5, 4.5)
+
+[require]
+options: backcompat
+
+[pixel shader]
+uniform half h;
+
+float4 main() : sv_target
+{
+    return h;
+}
+
+[test]
+write cbv-0 (0) f32(10.0)
+draw quad
+probe (0, 0) f32(10.0, 10.0, 10.0, 10.0)
+
+[pixel-shader]
+static half4 h = {0.4, 0.2, 0.1, 0.3};
+
+float4 main() : sv_target
+{
+    return h;
+}
+
+[test]
+draw quad
+probe (0, 0) f32(0.4, 0.2, 0.1, 0.3)
+
+[pixel-shader]
+half4 aa;
+
+float4 main() : sv_target
+{
+    half4 bb = half4(11, 22, 33, 44);
+
+    return aa * bb;
+}
+
+[test]
+write cbv-f32 (0) f32(10.0, 20.0, 30.0, 40.0)
+draw quad
+probe (0, 0) f32(110.0, 440.0, 990.0, 1760.0)
+
+[pixel-shader]
+float4 aa;
+
+float4 main() : sv_target
+{
+    half4 bb = aa * 20;
+    half4 cc = half4(1000, 2000, 3000, 4000);
+
+    return bb + cc;
+}
+
+[test]
+write cbv-f32 (0) f32(1.0, 2.0, 3.0, 4.0)
+draw quad
+probe (0, 0) f32(1020, 2040, 3060, 4080)
+
+[require]
+shader model >= 4.0
+
+[pixel shader]
+uniform float4 f;
+
+float4 main() : sv_target
+{
+    min16float4 h = f;
+    return h * min16float4(h[1], 2.0, 0.5, -0.5);
+}
+
+[test]
+uniform 0 float4 0.0 0.0 0.0 0.0
+todo(msl & sm>=6) draw quad
+probe (0, 0) rgba(0.0, 0.0, 0.0, 0.0)
+uniform 0 float4 3.0 5.0 -0.2 -10.0
+todo(msl & sm>=6) draw quad
+probe (0, 0) rgba(15.0, 10.0, -0.1, 5.0) 4096
+
+[require]
+shader model >= 6.2
+native-16-bit
+
+[pixel shader]
+uniform float4 f;
+
+float4 main() : sv_target
+{
+    half4 h = f;
+    return h * half4(h[1], 2.0, 0.5, -0.5);
+}
+
+[test]
+uniform 0 float4 0.0 0.0 0.0 0.0
+draw quad
+probe (0, 0) f32(0.0, 0.0, 0.0, 0.0)
+uniform 0 float4 3.0 5.0 -0.2 -10.0
+draw quad
+probe (0, 0) f32(15.0, 10.0, -9.99755859e-002, 5.0)
+uniform 0 float4 32768.0 32768.0 -32768.0 -32768.0
+draw quad
+probe (0, 0) f32(inf, inf, -16384.0, 16384.0)
+uniform 0 float4 0.000062 0.000062 5.97e-8 5.97e-8
+draw quad
+probe (0, 0) f32(0.0, 1.23977661e-004, 0.0, 0.0)

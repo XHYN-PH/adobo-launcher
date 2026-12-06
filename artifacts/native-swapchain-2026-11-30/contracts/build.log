@@ -1,0 +1,11 @@
+/home/xhyn/.gemini/antigravity/scratch/l4d2-android/runtime/renderers/native_vulkan/device.cpp:228:61: error: use of undeclared identifier 'p'
+  228 |     explicit Factory(DeviceOptions o):options(o),parameters(p) { if(o.audit)++o.audit->factories_created; }
+      |                                                             ^
+1 error generated.
+/home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_device_test.cpp:51:50: error: use of undeclared identifier 'NAN'
+   51 |     assert(d->Clear(0,nullptr,D3DCLEAR_ZBUFFER,0,NAN,0)==D3DERR_INVALIDCALL);
+      |                                                  ^~~
+/home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_device_test.cpp:51:50: error: use of undeclared identifier 'NAN'
+   51 |     assert(d->Clear(0,nullptr,D3DCLEAR_ZBUFFER,0,NAN,0)==D3DERR_INVALIDCALL);
+      |                                                  ^~~
+2 errors generated.

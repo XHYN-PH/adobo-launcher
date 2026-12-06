@@ -1,0 +1,39 @@
+GPU=Intel(R) Iris(R) Xe Graphics (TGL GT2) api=1.4 driver_id=6 requested=system validation=off
+PACKED565 level=0 direct_error=0.00280112 expanded8_error=0
+PACKED565 level=1 direct_error=0.00280112 expanded8_error=0
+PACKED565 level=2 direct_error=0.00227708 expanded8_error=0
+PACKED565 level=3 direct_error=0.00149393 expanded8_error=0
+PACKED565 level=0 direct_error=0.00280112 expanded8_error=0
+FORMATS cases=13 raw_exact=1 normalized_max=0 srgb_max=0.00114751 submits=39 retired=39 live=0 bytes=0
+FAULTS initialization/image rollback, capability rejection, recording/submit retry, forced flush retry, busy slots, timeout recovery, retained lifetime and staging bounds passed
+MOVIE frames=48 raw_exact=1 sample_max=0 hash=48ab00cfbb66feb8 allocations=5 submits=144 retired=144 copied_bytes=66355200 live=0
+Native Vulkan texture upload suite passed; no guest game or DXVK renderer executed
+
+=================================================================
+==130626==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 224 byte(s) in 4 object(s) allocated from:
+    #0 0x564c95877d6e in calloc (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x127d6e) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+    #1 0x7b3d05bf7d6d  (<unknown module>)
+
+Direct leak of 112 byte(s) in 2 object(s) allocated from:
+    #0 0x564c95877d6e in calloc (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x127d6e) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+    #1 0x7f3d0a1ce57c  (<unknown module>)
+
+Indirect leak of 384 byte(s) in 4 object(s) allocated from:
+    #0 0x564c95877d6e in calloc (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x127d6e) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+    #1 0x7b3d05bf7d6d  (<unknown module>)
+
+Indirect leak of 192 byte(s) in 2 object(s) allocated from:
+    #0 0x564c95877d6e in calloc (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x127d6e) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+    #1 0x7f3d0a1d0509  (<unknown module>)
+
+Indirect leak of 124 byte(s) in 8 object(s) allocated from:
+    #0 0x564c95877b74 in malloc (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x127b74) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+    #1 0x7b3d05bf7ab1  (<unknown module>)
+
+Indirect leak of 62 byte(s) in 4 object(s) allocated from:
+    #0 0x564c95877b74 in malloc (/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-uploads-2026-11-28/host-profiled/upload-test+0x127b74) (BuildId: 297e4b819f4d5f35c4fc06bcc2557d50edca84bb)
+    #1 0x7f3d0a1ce188  (<unknown module>)
+
+SUMMARY: AddressSanitizer: 1098 byte(s) leaked in 24 allocation(s).

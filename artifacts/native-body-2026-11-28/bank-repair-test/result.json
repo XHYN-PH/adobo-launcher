@@ -1,0 +1,50 @@
+[
+  {
+    "shader": "abbfaf5f39e170e8beaa0173322f65c080374ad7f905f5e3057cb8d64f3c7c52",
+    "stage": "vs",
+    "repairs": [],
+    "passed": true
+  },
+  {
+    "shader": "183f3e773ac2e9b70ec84971b101f139f6736dc2822933c6dd5b5ce63998ed49",
+    "stage": "ps",
+    "repairs": [],
+    "passed": true
+  },
+  {
+    "shader": "149c60569507ca934d0374759c8f998fa1ce0794937375a7a21b55549f8c7089",
+    "stage": "vs",
+    "repairs": [
+      {
+        "stage": "vs",
+        "set": 0,
+        "binding": 0,
+        "original_registers": 61,
+        "registers": 256,
+        "reason": "dynamically indexed captured float bank"
+      }
+    ],
+    "passed": true
+  },
+  {
+    "shader": "e1101366be51627000267dbeb90353407668cea2a304693920acfde2ae6f89ce",
+    "stage": "ps",
+    "repairs": [],
+    "passed": true
+  },
+  {
+    "shader": "0206659ca5e9f887375bfaad8aad22506e2d68a71192f7fb1496d6fc0fc4b209",
+    "stage": "vs",
+    "repairs": [
+      {
+        "stage": "vs",
+        "set": 0,
+        "binding": 0,
+        "original_registers": 61,
+        "registers": 256,
+        "reason": "dynamically indexed captured float bank"
+      }
+    ],
+    "passed": true
+  }
+]

@@ -1,0 +1,30 @@
+Cmdline: /system/bin/simpleperf record --app com.valvesoftware.l4d2 --add-meta-info app_type=debuggable --in-app --tracepoint-events /data/local/tmp/tracepoint_events --out-fd 3 --stop-signal-fd 4 -e cpu-cycles:u -f 500 -g --duration 20
+Arch: arm64
+Event: cpu-cycles:u (type 0, config 0)
+Samples: 5317
+Event count: 6467527859
+
+Overhead  Shared Object                                                                                              Symbol
+21.65%    /data/app/~~h74UYBXV00J9erANDow5tQ==/com.valvesoftware.l4d2-XUT6H4laXhTLimkgMM7lcg==/lib/arm64/libmain.so  read_dct_coeffs
+12.63%    /data/app/~~h74UYBXV00J9erANDow5tQ==/com.valvesoftware.l4d2-XUT6H4laXhTLimkgMM7lcg==/lib/arm64/libmain.so  get_bits1
+6.36%     /data/app/~~h74UYBXV00J9erANDow5tQ==/com.valvesoftware.l4d2-XUT6H4laXhTLimkgMM7lcg==/lib/arm64/libmain.so  bink_idct_put_c
+6.14%     /data/app/~~h74UYBXV00J9erANDow5tQ==/com.valvesoftware.l4d2-XUT6H4laXhTLimkgMM7lcg==/lib/arm64/libmain.so  bink_idct_col
+5.71%     /data/app/~~h74UYBXV00J9erANDow5tQ==/com.valvesoftware.l4d2-XUT6H4laXhTLimkgMM7lcg==/lib/arm64/libmain.so  bink_decode_plane
+4.51%     /apex/com.android.runtime/lib64/bionic/libc.so                                                             __memmove_aarch64_simd
+3.40%     /data/app/~~h74UYBXV00J9erANDow5tQ==/com.valvesoftware.l4d2-XUT6H4laXhTLimkgMM7lcg==/lib/arm64/libmain.so  bink_idct_add_c
+2.58%     /data/app/~~h74UYBXV00J9erANDow5tQ==/com.valvesoftware.l4d2-XUT6H4laXhTLimkgMM7lcg==/lib/arm64/libmain.so  ff_put_pixels8_neon
+2.41%     /data/app/~~h74UYBXV00J9erANDow5tQ==/com.valvesoftware.l4d2-XUT6H4laXhTLimkgMM7lcg==/lib/arm64/libmain.so  f_1B83450
+2.33%     /data/app/~~h74UYBXV00J9erANDow5tQ==/com.valvesoftware.l4d2-XUT6H4laXhTLimkgMM7lcg==/lib/arm64/libmain.so  get_bits
+1.88%     /data/app/~~h74UYBXV00J9erANDow5tQ==/com.valvesoftware.l4d2-XUT6H4laXhTLimkgMM7lcg==/lib/arm64/libmain.so  read_motion_values
+1.79%     /data/app/~~h74UYBXV00J9erANDow5tQ==/com.valvesoftware.l4d2-XUT6H4laXhTLimkgMM7lcg==/lib/arm64/libmain.so  f_E8A070
+1.59%     /data/app/~~h74UYBXV00J9erANDow5tQ==/com.valvesoftware.l4d2-XUT6H4laXhTLimkgMM7lcg==/lib/arm64/libmain.so  OUTLINED_FUNCTION_9
+1.44%     /data/app/~~h74UYBXV00J9erANDow5tQ==/com.valvesoftware.l4d2-XUT6H4laXhTLimkgMM7lcg==/lib/arm64/libmain.so  read_block_types
+1.00%     /data/app/~~h74UYBXV00J9erANDow5tQ==/com.valvesoftware.l4d2-XUT6H4laXhTLimkgMM7lcg==/lib/arm64/libmain.so  unquantize_dct_coeffs
+0.98%     /data/app/~~h74UYBXV00J9erANDow5tQ==/com.valvesoftware.l4d2-XUT6H4laXhTLimkgMM7lcg==/lib/arm64/libmain.so  scale_block_c
+0.88%     [vdso]                                                                                                     __kernel_clock_gettime
+0.75%     /data/app/~~h74UYBXV00J9erANDow5tQ==/com.valvesoftware.l4d2-XUT6H4laXhTLimkgMM7lcg==/lib/arm64/libmain.so  OUTLINED_FUNCTION_19
+0.71%     /data/app/~~h74UYBXV00J9erANDow5tQ==/com.valvesoftware.l4d2-XUT6H4laXhTLimkgMM7lcg==/lib/arm64/libmain.so  binkaudio_receive_frame
+0.69%     /data/app/~~h74UYBXV00J9erANDow5tQ==/com.valvesoftware.l4d2-XUT6H4laXhTLimkgMM7lcg==/lib/arm64/libmain.so  read_dcs
+0.58%     /apex/com.android.runtime/lib64/bionic/libc.so                                                             __memset_aarch64
+0.57%     /data/app/~~h74UYBXV00J9erANDow5tQ==/com.valvesoftware.l4d2-XUT6H4laXhTLimkgMM7lcg==/lib/arm64/libmain.so  (anonymous namespace)::shim_BinkDoFrame(CPU*)
+0.51%     /data/app/~~h74UYBXV00J9erANDow5tQ==/com.valvesoftware.l4d2-XUT6H4laXhTLimkgMM7lcg==/lib/arm64/libmain.so  bink_put_pixels

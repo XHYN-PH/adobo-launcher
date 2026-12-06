@@ -1,0 +1,715 @@
+--------- beginning of crash
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: FATAL EXCEPTION: main
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: Process: nu.gpu.nagramxturbo:widgets:org.telegram.utils.twidget.WidgetEngineService, PID: 8328
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: java.lang.ExceptionInInitializerError
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at org.telegram.messenger.LocaleController.<clinit>(LocaleController.java:438)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at org.telegram.messenger.ApplicationLoader.onConfigurationChanged(ApplicationLoader.java:473)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:336)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChangedInner(ConfigurationController.java:310)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:183)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:158)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at android.app.ActivityThread.handleConfigurationChanged(ActivityThread.java:8326)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at android.app.servertransaction.ConfigurationChangeItem.execute(ConfigurationChangeItem.java:56)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:181)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:144)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:121)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3587)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:147)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:316)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:422)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10945)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:620)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1010)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: Caused by: java.lang.IllegalStateException: SharedPreferences cannot be accessed if UserManager is not available. (e.g. from inside an isolated process)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at android.app.ContextImpl.credentialProtectedStorageCheck(ContextImpl.java:698)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:676)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:664)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.getPreferences(NekoConfig.java:68)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.loadConfig(NekoConfig.java:234)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.init(NekoConfig.java:212)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.<clinit>(NekoConfig.java:208)
+11-27 16:37:40.998  8328  8328 E AndroidRuntime: 	... 20 more
+11-27 17:19:04.765   304   304 E AndroidRuntime: FATAL EXCEPTION: main
+11-27 17:19:04.765   304   304 E AndroidRuntime: Process: nu.gpu.nagramxturbo:widgets:org.telegram.utils.twidget.WidgetEngineService, PID: 304
+11-27 17:19:04.765   304   304 E AndroidRuntime: java.lang.ExceptionInInitializerError
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at org.telegram.messenger.LocaleController.<clinit>(LocaleController.java:438)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at org.telegram.messenger.ApplicationLoader.onConfigurationChanged(ApplicationLoader.java:473)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:336)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChangedInner(ConfigurationController.java:310)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:183)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:158)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at android.app.ActivityThread.handleConfigurationChanged(ActivityThread.java:8326)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at android.app.servertransaction.ConfigurationChangeItem.execute(ConfigurationChangeItem.java:56)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:181)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:144)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:121)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3587)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:147)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:316)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:422)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10945)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:620)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1010)
+11-27 17:19:04.765   304   304 E AndroidRuntime: Caused by: java.lang.IllegalStateException: SharedPreferences cannot be accessed if UserManager is not available. (e.g. from inside an isolated process)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at android.app.ContextImpl.credentialProtectedStorageCheck(ContextImpl.java:698)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:676)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:664)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.getPreferences(NekoConfig.java:68)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.loadConfig(NekoConfig.java:234)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.init(NekoConfig.java:212)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.<clinit>(NekoConfig.java:208)
+11-27 17:19:04.765   304   304 E AndroidRuntime: 	... 20 more
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: FATAL EXCEPTION: main
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: Process: nu.gpu.nagramxturbo:widgets:org.telegram.utils.twidget.WidgetEngineService, PID: 16794
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: java.lang.ExceptionInInitializerError
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at org.telegram.messenger.LocaleController.<clinit>(LocaleController.java:438)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at org.telegram.messenger.ApplicationLoader.onConfigurationChanged(ApplicationLoader.java:473)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:336)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChangedInner(ConfigurationController.java:310)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:183)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:158)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at android.app.ActivityThread.handleConfigurationChanged(ActivityThread.java:8326)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at android.app.servertransaction.ConfigurationChangeItem.execute(ConfigurationChangeItem.java:56)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:181)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:144)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:121)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3587)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:147)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:316)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:422)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10945)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:620)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1010)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: Caused by: java.lang.IllegalStateException: SharedPreferences cannot be accessed if UserManager is not available. (e.g. from inside an isolated process)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at android.app.ContextImpl.credentialProtectedStorageCheck(ContextImpl.java:698)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:676)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:664)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.getPreferences(NekoConfig.java:68)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.loadConfig(NekoConfig.java:234)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.init(NekoConfig.java:212)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.<clinit>(NekoConfig.java:208)
+11-27 19:28:50.203 16794 16794 E AndroidRuntime: 	... 20 more
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: FATAL EXCEPTION: main
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: Process: nu.gpu.nagramxturbo:widgets:org.telegram.utils.twidget.WidgetEngineService, PID: 24251
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: java.lang.ExceptionInInitializerError
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at org.telegram.messenger.LocaleController.<clinit>(LocaleController.java:438)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at org.telegram.messenger.ApplicationLoader.onConfigurationChanged(ApplicationLoader.java:473)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:336)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChangedInner(ConfigurationController.java:310)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:183)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:158)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at android.app.ActivityThread.handleConfigurationChanged(ActivityThread.java:8326)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at android.app.servertransaction.ConfigurationChangeItem.execute(ConfigurationChangeItem.java:56)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:181)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:144)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:121)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3587)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:147)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:316)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:422)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10945)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:620)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1010)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: Caused by: java.lang.IllegalStateException: SharedPreferences cannot be accessed if UserManager is not available. (e.g. from inside an isolated process)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at android.app.ContextImpl.credentialProtectedStorageCheck(ContextImpl.java:698)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:676)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:664)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.getPreferences(NekoConfig.java:68)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.loadConfig(NekoConfig.java:234)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.init(NekoConfig.java:212)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.<clinit>(NekoConfig.java:208)
+11-27 19:29:39.649 24251 24251 E AndroidRuntime: 	... 20 more
+11-27 20:14:02.968   730   730 E AndroidRuntime: FATAL EXCEPTION: main
+11-27 20:14:02.968   730   730 E AndroidRuntime: Process: nu.gpu.nagramxturbo:widgets:org.telegram.utils.twidget.WidgetEngineService, PID: 730
+11-27 20:14:02.968   730   730 E AndroidRuntime: java.lang.ExceptionInInitializerError
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at org.telegram.messenger.LocaleController.<clinit>(LocaleController.java:438)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at org.telegram.messenger.ApplicationLoader.onConfigurationChanged(ApplicationLoader.java:473)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:336)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChangedInner(ConfigurationController.java:310)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:183)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:158)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at android.app.ActivityThread.handleConfigurationChanged(ActivityThread.java:8326)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at android.app.servertransaction.ConfigurationChangeItem.execute(ConfigurationChangeItem.java:56)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:181)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:144)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:121)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3587)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:147)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:316)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:422)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10945)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:620)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1010)
+11-27 20:14:02.968   730   730 E AndroidRuntime: Caused by: java.lang.IllegalStateException: SharedPreferences cannot be accessed if UserManager is not available. (e.g. from inside an isolated process)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at android.app.ContextImpl.credentialProtectedStorageCheck(ContextImpl.java:698)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:676)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:664)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.getPreferences(NekoConfig.java:68)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.loadConfig(NekoConfig.java:234)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.init(NekoConfig.java:212)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.<clinit>(NekoConfig.java:208)
+11-27 20:14:02.968   730   730 E AndroidRuntime: 	... 20 more
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: FATAL EXCEPTION: main
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: Process: nu.gpu.nagramxturbo:widgets:org.telegram.utils.twidget.WidgetEngineService, PID: 30371
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: java.lang.ExceptionInInitializerError
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at org.telegram.messenger.LocaleController.<clinit>(LocaleController.java:438)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at org.telegram.messenger.ApplicationLoader.onConfigurationChanged(ApplicationLoader.java:473)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:336)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChangedInner(ConfigurationController.java:310)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:183)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:158)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at android.app.ActivityThread.handleConfigurationChanged(ActivityThread.java:8326)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at android.app.servertransaction.ConfigurationChangeItem.execute(ConfigurationChangeItem.java:56)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:181)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:144)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:121)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3587)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:147)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:316)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:422)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10945)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:620)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1010)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: Caused by: java.lang.IllegalStateException: SharedPreferences cannot be accessed if UserManager is not available. (e.g. from inside an isolated process)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at android.app.ContextImpl.credentialProtectedStorageCheck(ContextImpl.java:698)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:676)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:664)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.getPreferences(NekoConfig.java:68)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.loadConfig(NekoConfig.java:234)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.init(NekoConfig.java:212)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.<clinit>(NekoConfig.java:208)
+11-27 22:09:55.315 30371 30371 E AndroidRuntime: 	... 20 more
+11-27 22:39:44.817 19401 19468 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0 in tid 19468 (SDLThread), pid 19401 (SDLActivity)
+11-27 22:39:45.046 19534 19534 F DEBUG   : Softversion: PD2425_A_17.2.13.2.W10.V000L1
+11-27 22:39:45.046 19534 19534 F DEBUG   : Time: 2026-11-27 22:39:45
+11-27 22:39:45.046 19534 19534 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-27 22:39:45.046 19534 19534 F DEBUG   : Build fingerprint: 'vivo/PD2425/PD2425:17/CP2A.260605.016_V000L1/261119111802:user/release-keys'
+11-27 22:39:45.046 19534 19534 F DEBUG   : Kernel Release: '6.1.172-android14-11-maybe-dirty'
+11-27 22:39:45.046 19534 19534 F DEBUG   : Revision: '0'
+11-27 22:39:45.046 19534 19534 F DEBUG   : ABI: 'arm64'
+11-27 22:39:45.046 19534 19534 F DEBUG   : Timestamp: 2026-11-27 22:39:44.911136310+0800
+11-27 22:39:45.046 19534 19534 F DEBUG   : Process uptime: 2s
+11-27 22:39:45.046 19534 19534 F DEBUG   : Executable: /system/bin/app_process64
+11-27 22:39:45.046 19534 19534 F DEBUG   : Cmdline: com.valvesoftware.l4d2
+11-27 22:39:45.046 19534 19534 F DEBUG   : pid: 19401, ppid: 15947, tid: 19468, name: SDLThread  >>> com.valvesoftware.l4d2 <<<
+11-27 22:39:45.046 19534 19534 F DEBUG   : uid: 10500
+11-27 22:39:45.046 19534 19534 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+11-27 22:39:45.046 19534 19534 F DEBUG   : pac_enabled_keys: 000000000000000f (PR_PAC_APIAKEY, PR_PAC_APIBKEY, PR_PAC_APDAKEY, PR_PAC_APDBKEY)
+11-27 22:39:45.046 19534 19534 F DEBUG   : esr: 0000000082000006 (Instruction Abort Exception 0x20)
+11-27 22:39:45.046 19534 19534 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000 (read)
+11-27 22:39:45.046 19534 19534 F DEBUG   : Cause: null pointer dereference
+11-27 22:39:45.046 19534 19534 F DEBUG   :     x0  b400007ac8828df0  x1  00000079cf59e470  x2  00000079cf59e340  x3  00000079cf59e258
+11-27 22:39:45.046 19534 19534 F DEBUG   :     x4  0000000000000018  x5  0000000000000018  x6  00000000000003bf  x7  0000000000000000
+11-27 22:39:45.046 19534 19534 F DEBUG   :     x8  0000000000000000  x9  000000003b9bb07b  x10 0000007c78b4e91c  x11 0000000000018002
+11-27 22:39:45.046 19534 19534 F DEBUG   :     x12 00000079cf599e74  x13 0000000000000003  x14 ffffffffffffffff  x15 0000000000000000
+11-27 22:39:45.046 19534 19534 F DEBUG   :     x16 0000000000000001  x17 0000007c78a6c564  x18 000000794e810000  x19 b400007ae8882100
+11-27 22:39:45.046 19534 19534 F DEBUG   :     x20 b400007ae8882128  x21 b400007ae8882140  x22 0000000000000000  x23 000000003b9bb07c
+11-27 22:39:45.046 19534 19534 F DEBUG   :     x24 b400007ad8979430  x25 725f5458455f4b56  x26 5f36783031616267  x27 007374616d726f66
+11-27 22:39:45.046 19534 19534 F DEBUG   :     x28 0000000f80002840  x29 00000079cf59e4b0
+11-27 22:39:45.046 19534 19534 F DEBUG   :     lr  00000079cedb3028  sp  00000079cf59e300  pc  0000000000000000  pst 0000000080001800
+11-27 22:39:45.046 19534 19534 F DEBUG   :     esr 0000000082000006  vg  0000000000000000
+11-27 22:39:45.046 19534 19534 F DEBUG   : 27 total frames
+11-27 22:39:45.046 19534 19534 F DEBUG   : backtrace:
+11-27 22:39:45.046 19534 19534 F DEBUG   :       #00 pc 0000000000000000  <unknown>
+11-27 22:39:45.046 19534 19534 F DEBUG   :       #01 pc 0000000000033024  /memfd:/system/lib64/libvulkan.so (deleted)
+11-27 22:39:45.046 19534 19534 F DEBUG   :       #02 pc 000000000831eae8  /data/app/~~iYEw70nftu4040v7bC8syQ==/com.valvesoftware.l4d2-4jJvD7aaL90Uie43e_nceA==/lib/arm64/libmain.so (BuildId: 8e20d6ec0086e0847ee547cb6d5f50da4a57b3a7)
+11-27 22:39:45.046 19534 19534 F DEBUG   :       #03 pc 000000000831dfb8  /data/app/~~iYEw70nftu4040v7bC8syQ==/com.valvesoftware.l4d2-4jJvD7aaL90Uie43e_nceA==/lib/arm64/libmain.so (BuildId: 8e20d6ec0086e0847ee547cb6d5f50da4a57b3a7)
+11-27 22:39:45.046 19534 19534 F DEBUG   :       #04 pc 000000000831f998  /data/app/~~iYEw70nftu4040v7bC8syQ==/com.valvesoftware.l4d2-4jJvD7aaL90Uie43e_nceA==/lib/arm64/libmain.so (BuildId: 8e20d6ec0086e0847ee547cb6d5f50da4a57b3a7)
+11-27 22:39:45.046 19534 19534 F DEBUG   :       #05 pc 00000000083057d4  /data/app/~~iYEw70nftu4040v7bC8syQ==/com.valvesoftware.l4d2-4jJvD7aaL90Uie43e_nceA==/lib/arm64/libmain.so (BuildId: 8e20d6ec0086e0847ee547cb6d5f50da4a57b3a7)
+11-27 22:39:45.047 19534 19534 F DEBUG   :       #06 pc 00000000082b497c  /data/app/~~iYEw70nftu4040v7bC8syQ==/com.valvesoftware.l4d2-4jJvD7aaL90Uie43e_nceA==/lib/arm64/libmain.so (SDL_main+1864) (BuildId: 8e20d6ec0086e0847ee547cb6d5f50da4a57b3a7)
+11-27 22:39:45.047 19534 19534 F DEBUG   :       #07 pc 00000000001a9578  /data/app/~~iYEw70nftu4040v7bC8syQ==/com.valvesoftware.l4d2-4jJvD7aaL90Uie43e_nceA==/lib/arm64/libSDL3.so (BuildId: 8a2c5797fd40af935ba44f2ab96806a30b2d09a1)
+11-27 22:39:45.047 19534 19534 F DEBUG   :       #08 pc 00000000002fe7a0  /apex/com.android.art/lib64/libart.so (art_quick_generic_jni_trampoline+144) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:39:45.047 19534 19534 F DEBUG   :       #09 pc 00000000002e7660  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+640) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:39:45.047 19534 19534 F DEBUG   :       #10 pc 0000000000893204  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>(art::ArtMethod*, art::Thread*, art::ShadowFrame&, art::Instruction const*, unsigned short, bool, art::JValue*)+1888) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:39:45.047 19534 19534 F DEBUG   :       #11 pc 0000000000704abc  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>(art::interpreter::SwitchImplContext*)+300) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:39:45.047 19534 19534 F DEBUG   :       #12 pc 00000000002952b8  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+8) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:39:45.047 19534 19534 F DEBUG   :       #13 pc 000000000000b678  /data/app/~~iYEw70nftu4040v7bC8syQ==/com.valvesoftware.l4d2-4jJvD7aaL90Uie43e_nceA==/base.apk (offset 0x99d000) (org.libsdl.app.SDLActivity.main+0)
+11-27 22:39:45.047 19534 19534 F DEBUG   :       #14 pc 00000000008933ac  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>(art::ArtMethod*, art::Thread*, art::ShadowFrame&, art::Instruction const*, unsigned short, bool, art::JValue*)+2312) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:39:45.047 19534 19534 F DEBUG   :       #15 pc 0000000000704bf8  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>(art::interpreter::SwitchImplContext*)+616) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:39:45.047 19534 19534 F DEBUG   :       #16 pc 00000000002952b8  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+8) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:39:45.047 19534 19534 F DEBUG   :       #17 pc 000000000000e544  /data/app/~~iYEw70nftu4040v7bC8syQ==/com.valvesoftware.l4d2-4jJvD7aaL90Uie43e_nceA==/base.apk (offset 0x99d000) (org.libsdl.app.SDLMain.run+0)
+11-27 22:39:45.047 19534 19534 F DEBUG   :       #18 pc 0000000000294ee8  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute(art::Thread*, art::CodeItemDataAccessor const&, art::ShadowFrame&, art::JValue, bool, bool) (.__uniq.112435418011751916792819755956732575238.llvm.10287617511623236656)+356) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:39:45.047 19534 19534 F DEBUG   :       #19 pc 0000000000294870  /apex/com.android.art/lib64/libart.so (artQuickToInterpreterBridge+916) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:39:45.047 19534 19534 F DEBUG   :       #20 pc 00000000002fe8d8  /apex/com.android.art/lib64/libart.so (art_quick_to_interpreter_bridge+88) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:39:45.047 19534 19534 F DEBUG   :       #21 pc 0000000002009ec4  /memfd:jit-cache (deleted) (offset 0x2000000) (java.lang.Thread.run+148)
+11-27 22:39:45.047 19534 19534 F DEBUG   :       #22 pc 00000000002e7394  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+612) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:39:45.047 19534 19534 F DEBUG   :       #23 pc 00000000002e56b8  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+148) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:39:45.047 19534 19534 F DEBUG   :       #24 pc 0000000000421c14  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback(void*)+1484) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:39:45.047 19534 19534 F DEBUG   :       #25 pc 00000000000d5c38  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)+184) (BuildId: bcf7afb8b0a293a74a779944e3ea283b)
+11-27 22:39:45.047 19534 19534 F DEBUG   :       #26 pc 00000000000c6d08  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+68) (BuildId: bcf7afb8b0a293a74a779944e3ea283b)
+11-27 22:39:45.047 19534 19534 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+11-27 22:39:45.047 19534 19534 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb
+11-27 22:43:15.753 21296 21358 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0 in tid 21358 (SDLThread), pid 21296 (SDLActivity)
+11-27 22:43:15.960 21408 21408 F DEBUG   : Softversion: PD2425_A_17.2.13.2.W10.V000L1
+11-27 22:43:15.960 21408 21408 F DEBUG   : Time: 2026-11-27 22:43:15
+11-27 22:43:15.960 21408 21408 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-27 22:43:15.960 21408 21408 F DEBUG   : Build fingerprint: 'vivo/PD2425/PD2425:17/CP2A.260605.016_V000L1/261119111802:user/release-keys'
+11-27 22:43:15.960 21408 21408 F DEBUG   : Kernel Release: '6.1.172-android14-11-maybe-dirty'
+11-27 22:43:15.960 21408 21408 F DEBUG   : Revision: '0'
+11-27 22:43:15.960 21408 21408 F DEBUG   : ABI: 'arm64'
+11-27 22:43:15.960 21408 21408 F DEBUG   : Timestamp: 2026-11-27 22:43:15.848338469+0800
+11-27 22:43:15.960 21408 21408 F DEBUG   : Process uptime: 2s
+11-27 22:43:15.960 21408 21408 F DEBUG   : Executable: /system/bin/app_process64
+11-27 22:43:15.960 21408 21408 F DEBUG   : Cmdline: com.valvesoftware.l4d2
+11-27 22:43:15.960 21408 21408 F DEBUG   : pid: 21296, ppid: 15947, tid: 21358, name: SDLThread  >>> com.valvesoftware.l4d2 <<<
+11-27 22:43:15.960 21408 21408 F DEBUG   : uid: 10500
+11-27 22:43:15.960 21408 21408 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+11-27 22:43:15.960 21408 21408 F DEBUG   : pac_enabled_keys: 000000000000000f (PR_PAC_APIAKEY, PR_PAC_APIBKEY, PR_PAC_APDAKEY, PR_PAC_APDBKEY)
+11-27 22:43:15.960 21408 21408 F DEBUG   : esr: 0000000082000006 (Instruction Abort Exception 0x20)
+11-27 22:43:15.960 21408 21408 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000 (read)
+11-27 22:43:15.960 21408 21408 F DEBUG   : Cause: null pointer dereference
+11-27 22:43:15.960 21408 21408 F DEBUG   :     x0  b400007ac8828df0  x1  00000079cf59e470  x2  00000079cf59e340  x3  00000079cf59e258
+11-27 22:43:15.960 21408 21408 F DEBUG   :     x4  0000000000000018  x5  0000000000000018  x6  00000000000003bf  x7  0000000000000000
+11-27 22:43:15.960 21408 21408 F DEBUG   :     x8  0000000000000000  x9  000000003b9bb07b  x10 0000007c78b4fa50  x11 0000000000018002
+11-27 22:43:15.960 21408 21408 F DEBUG   :     x12 00000079cf599e74  x13 0000000000000003  x14 ffffffffffffffff  x15 0000000000000000
+11-27 22:43:15.960 21408 21408 F DEBUG   :     x16 0000000000000001  x17 0000007c78a6c564  x18 00000079563fc000  x19 b400007ae88838c0
+11-27 22:43:15.960 21408 21408 F DEBUG   :     x20 b400007ae88838e8  x21 b400007ae8883900  x22 0000000000000000  x23 000000003b9bb07c
+11-27 22:43:15.960 21408 21408 F DEBUG   :     x24 b400007ad8979430  x25 725f5458455f4b56  x26 5f36783031616267  x27 007374616d726f66
+11-27 22:43:15.960 21408 21408 F DEBUG   :     x28 0000000f80002840  x29 00000079cf59e4b0
+11-27 22:43:15.960 21408 21408 F DEBUG   :     lr  00000079cec73028  sp  00000079cf59e300  pc  0000000000000000  pst 0000000080001800
+11-27 22:43:15.960 21408 21408 F DEBUG   :     esr 0000000082000006  vg  0000000000000000
+11-27 22:43:15.960 21408 21408 F DEBUG   : 27 total frames
+11-27 22:43:15.960 21408 21408 F DEBUG   : backtrace:
+11-27 22:43:15.960 21408 21408 F DEBUG   :       #00 pc 0000000000000000  <unknown>
+11-27 22:43:15.960 21408 21408 F DEBUG   :       #01 pc 0000000000033024  /memfd:/system/lib64/libvulkan.so (deleted)
+11-27 22:43:15.960 21408 21408 F DEBUG   :       #02 pc 000000000831eae8  /data/app/~~iYEw70nftu4040v7bC8syQ==/com.valvesoftware.l4d2-4jJvD7aaL90Uie43e_nceA==/lib/arm64/libmain.so (BuildId: 8e20d6ec0086e0847ee547cb6d5f50da4a57b3a7)
+11-27 22:43:15.960 21408 21408 F DEBUG   :       #03 pc 000000000831dfb8  /data/app/~~iYEw70nftu4040v7bC8syQ==/com.valvesoftware.l4d2-4jJvD7aaL90Uie43e_nceA==/lib/arm64/libmain.so (BuildId: 8e20d6ec0086e0847ee547cb6d5f50da4a57b3a7)
+11-27 22:43:15.960 21408 21408 F DEBUG   :       #04 pc 000000000831f998  /data/app/~~iYEw70nftu4040v7bC8syQ==/com.valvesoftware.l4d2-4jJvD7aaL90Uie43e_nceA==/lib/arm64/libmain.so (BuildId: 8e20d6ec0086e0847ee547cb6d5f50da4a57b3a7)
+11-27 22:43:15.960 21408 21408 F DEBUG   :       #05 pc 00000000083057d4  /data/app/~~iYEw70nftu4040v7bC8syQ==/com.valvesoftware.l4d2-4jJvD7aaL90Uie43e_nceA==/lib/arm64/libmain.so (BuildId: 8e20d6ec0086e0847ee547cb6d5f50da4a57b3a7)
+11-27 22:43:15.960 21408 21408 F DEBUG   :       #06 pc 00000000082b497c  /data/app/~~iYEw70nftu4040v7bC8syQ==/com.valvesoftware.l4d2-4jJvD7aaL90Uie43e_nceA==/lib/arm64/libmain.so (SDL_main+1864) (BuildId: 8e20d6ec0086e0847ee547cb6d5f50da4a57b3a7)
+11-27 22:43:15.960 21408 21408 F DEBUG   :       #07 pc 00000000001a9578  /data/app/~~iYEw70nftu4040v7bC8syQ==/com.valvesoftware.l4d2-4jJvD7aaL90Uie43e_nceA==/lib/arm64/libSDL3.so (BuildId: 8a2c5797fd40af935ba44f2ab96806a30b2d09a1)
+11-27 22:43:15.960 21408 21408 F DEBUG   :       #08 pc 00000000002fe7a0  /apex/com.android.art/lib64/libart.so (art_quick_generic_jni_trampoline+144) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:43:15.960 21408 21408 F DEBUG   :       #09 pc 00000000002e7660  /apex/com.android.art/lib64/libart.so (art_quick_invoke_static_stub+640) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:43:15.960 21408 21408 F DEBUG   :       #10 pc 0000000000893204  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>(art::ArtMethod*, art::Thread*, art::ShadowFrame&, art::Instruction const*, unsigned short, bool, art::JValue*)+1888) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:43:15.960 21408 21408 F DEBUG   :       #11 pc 0000000000704abc  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>(art::interpreter::SwitchImplContext*)+300) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:43:15.960 21408 21408 F DEBUG   :       #12 pc 00000000002952b8  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+8) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:43:15.960 21408 21408 F DEBUG   :       #13 pc 000000000000b678  /data/app/~~iYEw70nftu4040v7bC8syQ==/com.valvesoftware.l4d2-4jJvD7aaL90Uie43e_nceA==/base.apk (offset 0x99d000) (org.libsdl.app.SDLActivity.main+0)
+11-27 22:43:15.960 21408 21408 F DEBUG   :       #14 pc 00000000008933ac  /apex/com.android.art/lib64/libart.so (bool art::interpreter::DoCall<false>(art::ArtMethod*, art::Thread*, art::ShadowFrame&, art::Instruction const*, unsigned short, bool, art::JValue*)+2312) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:43:15.960 21408 21408 F DEBUG   :       #15 pc 0000000000704bf8  /apex/com.android.art/lib64/libart.so (void art::interpreter::ExecuteSwitchImplCpp<false>(art::interpreter::SwitchImplContext*)+616) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:43:15.960 21408 21408 F DEBUG   :       #16 pc 00000000002952b8  /apex/com.android.art/lib64/libart.so (ExecuteSwitchImplAsm+8) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:43:15.960 21408 21408 F DEBUG   :       #17 pc 000000000000e544  /data/app/~~iYEw70nftu4040v7bC8syQ==/com.valvesoftware.l4d2-4jJvD7aaL90Uie43e_nceA==/base.apk (offset 0x99d000) (org.libsdl.app.SDLMain.run+0)
+11-27 22:43:15.960 21408 21408 F DEBUG   :       #18 pc 0000000000294ee8  /apex/com.android.art/lib64/libart.so (art::interpreter::Execute(art::Thread*, art::CodeItemDataAccessor const&, art::ShadowFrame&, art::JValue, bool, bool) (.__uniq.112435418011751916792819755956732575238.llvm.10287617511623236656)+356) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:43:15.960 21408 21408 F DEBUG   :       #19 pc 0000000000294870  /apex/com.android.art/lib64/libart.so (artQuickToInterpreterBridge+916) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:43:15.960 21408 21408 F DEBUG   :       #20 pc 00000000002fe8d8  /apex/com.android.art/lib64/libart.so (art_quick_to_interpreter_bridge+88) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:43:15.960 21408 21408 F DEBUG   :       #21 pc 0000000002005424  /memfd:jit-cache (deleted) (offset 0x2000000) (java.lang.Thread.run+148)
+11-27 22:43:15.960 21408 21408 F DEBUG   :       #22 pc 00000000002e7394  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+612) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:43:15.960 21408 21408 F DEBUG   :       #23 pc 00000000002e56b8  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+148) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:43:15.960 21408 21408 F DEBUG   :       #24 pc 0000000000421c14  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback(void*)+1484) (BuildId: 791ee608f4424220be5b9c61fba7ca8c)
+11-27 22:43:15.960 21408 21408 F DEBUG   :       #25 pc 00000000000d5c38  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)+184) (BuildId: bcf7afb8b0a293a74a779944e3ea283b)
+11-27 22:43:15.960 21408 21408 F DEBUG   :       #26 pc 00000000000c6d08  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+68) (BuildId: bcf7afb8b0a293a74a779944e3ea283b)
+11-27 22:43:15.960 21408 21408 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+11-27 22:43:15.960 21408 21408 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: FATAL EXCEPTION: main
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: Process: nu.gpu.nagramxturbo:widgets:org.telegram.utils.twidget.WidgetEngineService, PID: 1989
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: java.lang.ExceptionInInitializerError
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at org.telegram.messenger.LocaleController.<clinit>(LocaleController.java:438)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at org.telegram.messenger.ApplicationLoader.onConfigurationChanged(ApplicationLoader.java:473)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:336)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChangedInner(ConfigurationController.java:310)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:183)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:158)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at android.app.ActivityThread.handleConfigurationChanged(ActivityThread.java:8326)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at android.app.servertransaction.ConfigurationChangeItem.execute(ConfigurationChangeItem.java:56)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:181)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:144)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:121)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3587)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:147)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:316)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:422)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10945)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:620)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1010)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: Caused by: java.lang.IllegalStateException: SharedPreferences cannot be accessed if UserManager is not available. (e.g. from inside an isolated process)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at android.app.ContextImpl.credentialProtectedStorageCheck(ContextImpl.java:698)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:676)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:664)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.getPreferences(NekoConfig.java:68)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.loadConfig(NekoConfig.java:234)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.init(NekoConfig.java:212)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.<clinit>(NekoConfig.java:208)
+11-28 01:27:13.618  1989  1989 E AndroidRuntime: 	... 20 more
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: FATAL EXCEPTION: main
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: Process: nu.gpu.nagramxturbo:widgets:org.telegram.utils.twidget.WidgetEngineService, PID: 24582
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: java.lang.ExceptionInInitializerError
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at org.telegram.messenger.LocaleController.<clinit>(LocaleController.java:438)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at org.telegram.messenger.ApplicationLoader.onConfigurationChanged(ApplicationLoader.java:473)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:336)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChangedInner(ConfigurationController.java:310)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:183)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:158)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at android.app.ActivityThread.handleConfigurationChanged(ActivityThread.java:8326)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at android.app.servertransaction.ConfigurationChangeItem.execute(ConfigurationChangeItem.java:56)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:181)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:144)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:121)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3587)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:147)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:316)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:422)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10945)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:620)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1010)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: Caused by: java.lang.IllegalStateException: SharedPreferences cannot be accessed if UserManager is not available. (e.g. from inside an isolated process)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at android.app.ContextImpl.credentialProtectedStorageCheck(ContextImpl.java:698)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:676)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:664)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.getPreferences(NekoConfig.java:68)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.loadConfig(NekoConfig.java:234)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.init(NekoConfig.java:212)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.<clinit>(NekoConfig.java:208)
+11-28 01:29:22.924 24582 24582 E AndroidRuntime: 	... 20 more
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: FATAL EXCEPTION: main
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: Process: nu.gpu.nagramxturbo:widgets:org.telegram.utils.twidget.WidgetEngineService, PID: 25279
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: java.lang.ExceptionInInitializerError
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at org.telegram.messenger.LocaleController.<clinit>(LocaleController.java:438)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at org.telegram.messenger.ApplicationLoader.onConfigurationChanged(ApplicationLoader.java:473)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:336)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChangedInner(ConfigurationController.java:310)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:183)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:158)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at android.app.ActivityThread.handleConfigurationChanged(ActivityThread.java:8326)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at android.app.servertransaction.ConfigurationChangeItem.execute(ConfigurationChangeItem.java:56)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:181)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:144)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:121)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3587)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:147)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:316)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:422)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10945)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:620)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1010)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: Caused by: java.lang.IllegalStateException: SharedPreferences cannot be accessed if UserManager is not available. (e.g. from inside an isolated process)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at android.app.ContextImpl.credentialProtectedStorageCheck(ContextImpl.java:698)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:676)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:664)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.getPreferences(NekoConfig.java:68)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.loadConfig(NekoConfig.java:234)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.init(NekoConfig.java:212)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.<clinit>(NekoConfig.java:208)
+11-28 01:32:17.825 25279 25279 E AndroidRuntime: 	... 20 more
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: FATAL EXCEPTION: main
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: Process: nu.gpu.nagramxturbo:widgets:org.telegram.utils.twidget.WidgetEngineService, PID: 9221
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: java.lang.ExceptionInInitializerError
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at org.telegram.messenger.LocaleController.<clinit>(LocaleController.java:438)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at org.telegram.messenger.ApplicationLoader.onConfigurationChanged(ApplicationLoader.java:473)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:336)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChangedInner(ConfigurationController.java:310)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:183)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:158)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at android.app.ActivityThread.handleConfigurationChanged(ActivityThread.java:8326)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at android.app.servertransaction.ConfigurationChangeItem.execute(ConfigurationChangeItem.java:56)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:181)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:144)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:121)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3587)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:147)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:316)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:422)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10945)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:620)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1010)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: Caused by: java.lang.IllegalStateException: SharedPreferences cannot be accessed if UserManager is not available. (e.g. from inside an isolated process)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at android.app.ContextImpl.credentialProtectedStorageCheck(ContextImpl.java:698)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:676)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:664)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.getPreferences(NekoConfig.java:68)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.loadConfig(NekoConfig.java:234)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.init(NekoConfig.java:212)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.<clinit>(NekoConfig.java:208)
+11-28 18:44:32.750  9221  9221 E AndroidRuntime: 	... 20 more
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: FATAL EXCEPTION: main
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: Process: nu.gpu.nagramxturbo:widgets:org.telegram.utils.twidget.WidgetEngineService, PID: 10599
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: java.lang.ExceptionInInitializerError
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at org.telegram.messenger.LocaleController.<clinit>(LocaleController.java:438)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at org.telegram.messenger.ApplicationLoader.onConfigurationChanged(ApplicationLoader.java:473)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:336)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChangedInner(ConfigurationController.java:310)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:183)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:158)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at android.app.ActivityThread.handleConfigurationChanged(ActivityThread.java:8326)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at android.app.servertransaction.ConfigurationChangeItem.execute(ConfigurationChangeItem.java:56)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:181)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:144)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:121)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3587)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:147)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:316)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:422)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10945)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:620)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1010)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: Caused by: java.lang.IllegalStateException: SharedPreferences cannot be accessed if UserManager is not available. (e.g. from inside an isolated process)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at android.app.ContextImpl.credentialProtectedStorageCheck(ContextImpl.java:698)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:676)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:664)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.getPreferences(NekoConfig.java:68)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.loadConfig(NekoConfig.java:234)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.init(NekoConfig.java:212)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.<clinit>(NekoConfig.java:208)
+11-28 18:44:34.067 10599 10599 E AndroidRuntime: 	... 20 more
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: FATAL EXCEPTION: main
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: Process: nu.gpu.nagramxturbo:widgets:org.telegram.utils.twidget.WidgetEngineService, PID: 10917
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: java.lang.ExceptionInInitializerError
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at org.telegram.messenger.LocaleController.<clinit>(LocaleController.java:438)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at org.telegram.messenger.ApplicationLoader.onConfigurationChanged(ApplicationLoader.java:473)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:336)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChangedInner(ConfigurationController.java:310)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:183)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:158)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at android.app.ActivityThread.handleConfigurationChanged(ActivityThread.java:8326)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at android.app.servertransaction.ConfigurationChangeItem.execute(ConfigurationChangeItem.java:56)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:181)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:144)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:121)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3587)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:147)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:316)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:422)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10945)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:620)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1010)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: Caused by: java.lang.IllegalStateException: SharedPreferences cannot be accessed if UserManager is not available. (e.g. from inside an isolated process)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at android.app.ContextImpl.credentialProtectedStorageCheck(ContextImpl.java:698)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:676)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:664)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.getPreferences(NekoConfig.java:68)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.loadConfig(NekoConfig.java:234)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.init(NekoConfig.java:212)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.<clinit>(NekoConfig.java:208)
+11-28 18:44:37.262 10917 10917 E AndroidRuntime: 	... 20 more
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: FATAL EXCEPTION: main
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: Process: nu.gpu.nagramxturbo:widgets:org.telegram.utils.twidget.WidgetEngineService, PID: 11272
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: java.lang.ExceptionInInitializerError
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at org.telegram.messenger.LocaleController.<clinit>(LocaleController.java:438)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at org.telegram.messenger.ApplicationLoader.onConfigurationChanged(ApplicationLoader.java:473)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:336)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChangedInner(ConfigurationController.java:310)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:183)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:158)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at android.app.ActivityThread.handleConfigurationChanged(ActivityThread.java:8326)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at android.app.servertransaction.ConfigurationChangeItem.execute(ConfigurationChangeItem.java:56)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:181)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:144)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:121)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3587)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:147)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:316)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:422)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10945)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:620)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1010)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: Caused by: java.lang.IllegalStateException: SharedPreferences cannot be accessed if UserManager is not available. (e.g. from inside an isolated process)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at android.app.ContextImpl.credentialProtectedStorageCheck(ContextImpl.java:698)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:676)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:664)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.getPreferences(NekoConfig.java:68)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.loadConfig(NekoConfig.java:234)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.init(NekoConfig.java:212)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.<clinit>(NekoConfig.java:208)
+11-28 18:45:18.899 11272 11272 E AndroidRuntime: 	... 20 more
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: FATAL EXCEPTION: main
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: Process: nu.gpu.nagramxturbo:widgets:org.telegram.utils.twidget.WidgetEngineService, PID: 11472
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: java.lang.ExceptionInInitializerError
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at org.telegram.messenger.LocaleController.<clinit>(LocaleController.java:438)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at org.telegram.messenger.ApplicationLoader.onConfigurationChanged(ApplicationLoader.java:473)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:336)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChangedInner(ConfigurationController.java:310)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:183)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:158)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at android.app.ActivityThread.handleConfigurationChanged(ActivityThread.java:8326)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at android.app.servertransaction.ConfigurationChangeItem.execute(ConfigurationChangeItem.java:56)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:181)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:144)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:121)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3587)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:147)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:316)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:422)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10945)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:620)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1010)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: Caused by: java.lang.IllegalStateException: SharedPreferences cannot be accessed if UserManager is not available. (e.g. from inside an isolated process)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at android.app.ContextImpl.credentialProtectedStorageCheck(ContextImpl.java:698)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:676)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:664)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.getPreferences(NekoConfig.java:68)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.loadConfig(NekoConfig.java:234)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.init(NekoConfig.java:212)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.<clinit>(NekoConfig.java:208)
+11-28 18:45:22.107 11472 11472 E AndroidRuntime: 	... 20 more
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: FATAL EXCEPTION: main
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: Process: nu.gpu.nagramxturbo:widgets:org.telegram.utils.twidget.WidgetEngineService, PID: 11679
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: java.lang.ExceptionInInitializerError
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at org.telegram.messenger.LocaleController.<clinit>(LocaleController.java:438)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at org.telegram.messenger.ApplicationLoader.onConfigurationChanged(ApplicationLoader.java:473)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:336)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChangedInner(ConfigurationController.java:310)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:183)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:158)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at android.app.ActivityThread.handleConfigurationChanged(ActivityThread.java:8326)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at android.app.servertransaction.ConfigurationChangeItem.execute(ConfigurationChangeItem.java:56)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:181)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:144)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:121)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3587)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:147)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:316)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:422)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10945)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:620)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1010)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: Caused by: java.lang.IllegalStateException: SharedPreferences cannot be accessed if UserManager is not available. (e.g. from inside an isolated process)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at android.app.ContextImpl.credentialProtectedStorageCheck(ContextImpl.java:698)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:676)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:664)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.getPreferences(NekoConfig.java:68)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.loadConfig(NekoConfig.java:234)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.init(NekoConfig.java:212)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.<clinit>(NekoConfig.java:208)
+11-28 18:45:24.174 11679 11679 E AndroidRuntime: 	... 20 more
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: FATAL EXCEPTION: main
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: Process: nu.gpu.nagramxturbo:widgets:org.telegram.utils.twidget.WidgetEngineService, PID: 11874
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: java.lang.ExceptionInInitializerError
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at org.telegram.messenger.LocaleController.<clinit>(LocaleController.java:438)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at org.telegram.messenger.ApplicationLoader.onConfigurationChanged(ApplicationLoader.java:473)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:336)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChangedInner(ConfigurationController.java:310)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:183)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:158)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at android.app.ActivityThread.handleConfigurationChanged(ActivityThread.java:8326)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at android.app.servertransaction.ConfigurationChangeItem.execute(ConfigurationChangeItem.java:56)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:181)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:144)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:121)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3587)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:147)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:316)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:422)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10945)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:620)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1010)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: Caused by: java.lang.IllegalStateException: SharedPreferences cannot be accessed if UserManager is not available. (e.g. from inside an isolated process)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at android.app.ContextImpl.credentialProtectedStorageCheck(ContextImpl.java:698)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:676)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:664)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.getPreferences(NekoConfig.java:68)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.loadConfig(NekoConfig.java:234)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.init(NekoConfig.java:212)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.<clinit>(NekoConfig.java:208)
+11-28 18:45:25.954 11874 11874 E AndroidRuntime: 	... 20 more
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: FATAL EXCEPTION: main
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: Process: nu.gpu.nagramxturbo:widgets:org.telegram.utils.twidget.WidgetEngineService, PID: 12799
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: java.lang.ExceptionInInitializerError
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at org.telegram.messenger.LocaleController.<clinit>(LocaleController.java:438)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at org.telegram.messenger.ApplicationLoader.onConfigurationChanged(ApplicationLoader.java:473)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:336)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChangedInner(ConfigurationController.java:310)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:183)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:158)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at android.app.ActivityThread.handleConfigurationChanged(ActivityThread.java:8326)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at android.app.servertransaction.ConfigurationChangeItem.execute(ConfigurationChangeItem.java:56)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:181)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:144)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:121)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3587)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:147)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:129)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:316)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:422)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10945)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:620)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1010)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: Caused by: java.lang.IllegalStateException: SharedPreferences cannot be accessed if UserManager is not available. (e.g. from inside an isolated process)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at android.app.ContextImpl.credentialProtectedStorageCheck(ContextImpl.java:698)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:676)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:664)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.getPreferences(NekoConfig.java:68)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.loadConfig(NekoConfig.java:234)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.init(NekoConfig.java:212)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	at tw.nekomimi.nekogram.NekoConfig.<clinit>(NekoConfig.java:208)
+11-28 18:46:23.871 12799 12799 E AndroidRuntime: 	... 20 more
+11-28 20:21:49.895 23469 23469 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 23469 (l4d2-upload-2ab), pid 23469 (l4d2-upload-2ab)
+11-28 20:21:50.070 23474 23474 F DEBUG   : Softversion: PD2425_A_17.2.13.2.W10.V000L1
+11-28 20:21:50.070 23474 23474 F DEBUG   : Time: 2026-11-28 20:21:50
+11-28 20:21:50.070 23474 23474 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-28 20:21:50.070 23474 23474 F DEBUG   : Build fingerprint: 'vivo/PD2425/PD2425:17/CP2A.260605.016_V000L1/261119111802:user/release-keys'
+11-28 20:21:50.070 23474 23474 F DEBUG   : Kernel Release: '6.1.172-android14-11-maybe-dirty'
+11-28 20:21:50.070 23474 23474 F DEBUG   : Revision: '0'
+11-28 20:21:50.070 23474 23474 F DEBUG   : ABI: 'arm64'
+11-28 20:21:50.070 23474 23474 F DEBUG   : Timestamp: 2026-11-28 20:21:49.989466173+0800
+11-28 20:21:50.070 23474 23474 F DEBUG   : Process uptime: 1s
+11-28 20:21:50.070 23474 23474 F DEBUG   : Executable: /data/local/tmp/l4d2-upload-2abd2f1a7c92413694bc174096675142
+11-28 20:21:50.070 23474 23474 F DEBUG   : Cmdline: /data/local/tmp/l4d2-upload-2abd2f1a7c92413694bc174096675142 --planes /data/local/tmp/l4d2-upload-2abd2f1a7c92413694bc174096675142.planes 1280 720
+11-28 20:21:50.070 23474 23474 F DEBUG   : pid: 23469, ppid: 23872, tid: 23469, name: l4d2-upload-2ab  >>> /data/local/tmp/l4d2-upload-2abd2f1a7c92413694bc174096675142 <<<
+11-28 20:21:50.070 23474 23474 F DEBUG   : uid: 2000
+11-28 20:21:50.070 23474 23474 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+11-28 20:21:50.070 23474 23474 F DEBUG   : pac_enabled_keys: 000000000000000f (PR_PAC_APIAKEY, PR_PAC_APIBKEY, PR_PAC_APDAKEY, PR_PAC_APDBKEY)
+11-28 20:21:50.070 23474 23474 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+11-28 20:21:50.070 23474 23474 F DEBUG   :     x0  0000000000000000  x1  0000000000005bad  x2  0000000000000006  x3  0000007fdb9cffd0
+11-28 20:21:50.070 23474 23474 F DEBUG   :     x4  000000000000000a  x5  000000000000000a  x6  000000000000000a  x7  3d726f7272655f78
+11-28 20:21:50.070 23474 23474 F DEBUG   :     x8  00000000000000f0  x9  587674e926dcacc5  x10 000000ff00000020  x11 0000007e16263955
+11-28 20:21:50.070 23474 23474 F DEBUG   :     x12 0000007e162632b0  x13 0000000000000001  x14 0000000000000000  x15 0000000000007889
+11-28 20:21:50.070 23474 23474 F DEBUG   :     x16 0000007e16377150  x17 0000007e1635a2c0  x18 0000007e1ec08000  x19 0000000000005bad
+11-28 20:21:50.070 23474 23474 F DEBUG   :     x20 0000000000005bad  x21 00000000ffffffff  x22 0000000000000000  x23 0000007b44400750
+11-28 20:21:50.070 23474 23474 F DEBUG   :     x24 0000007fdb9d00b0  x25 000000007f800000  x26 0000000000000000  x27 b400007cd900c5b4
+11-28 20:21:50.070 23474 23474 F DEBUG   :     x28 0000000000000004  x29 0000007fdb9d0050
+11-28 20:21:50.070 23474 23474 F DEBUG   :     lr  0000007e162f6da8  sp  0000007fdb9cffd0  pc  0000007e162f6dcc  pst 0000000000001000
+11-28 20:21:50.070 23474 23474 F DEBUG   :     esr 0000000000000000  vg  0000000000000000
+11-28 20:21:50.070 23474 23474 F DEBUG   : 2 total frames
+11-28 20:21:50.070 23474 23474 F DEBUG   : backtrace:
+11-28 20:21:50.070 23474 23474 F DEBUG   :       #00 pc 00000000000c2dcc  /apex/com.android.runtime/lib64/bionic/libc.so (abort+160) (BuildId: bcf7afb8b0a293a74a779944e3ea283b)
+11-28 20:21:50.070 23474 23474 F DEBUG   :       #01 pc 000000000000cf20  /data/local/tmp/l4d2-upload-2abd2f1a7c92413694bc174096675142 (offset 0x46000)
+11-28 20:21:50.070 23474 23474 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+11-28 20:21:50.070 23474 23474 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb

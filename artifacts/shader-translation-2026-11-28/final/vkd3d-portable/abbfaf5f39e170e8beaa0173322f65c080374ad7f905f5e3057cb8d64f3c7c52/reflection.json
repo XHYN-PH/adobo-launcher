@@ -1,0 +1,346 @@
+{
+  "version": "1.3",
+  "bytes": 4616,
+  "bound": 163,
+  "capabilities": [
+    "Shader"
+  ],
+  "extensions": [],
+  "execution_modes": [],
+  "instruction_count": 254,
+  "opcodes": {
+    "OpCapability": 1,
+    "OpExtInstImport": 1,
+    "OpMemoryModel": 1,
+    "OpEntryPoint": 1,
+    "OpString": 1,
+    "OpSource": 1,
+    "OpName": 22,
+    "OpDecorate": 15,
+    "OpMemberDecorate": 1,
+    "OpTypeVoid": 1,
+    "OpTypeFunction": 1,
+    "OpTypeFloat": 1,
+    "OpTypeVector": 3,
+    "OpTypePointer": 10,
+    "OpVariable": 20,
+    "OpTypeInt": 1,
+    "OpConstant": 15,
+    "OpTypeArray": 1,
+    "OpTypeStruct": 1,
+    "OpConstantComposite": 3,
+    "OpFunction": 1,
+    "OpLine": 25,
+    "OpLabel": 1,
+    "OpStore": 23,
+    "OpLoad": 39,
+    "OpVectorShuffle": 19,
+    "OpAccessChain": 18,
+    "OpExtInst": 4,
+    "OpDot": 7,
+    "OpInBoundsAccessChain": 11,
+    "OpFMul": 3,
+    "OpReturn": 1,
+    "OpFunctionEnd": 1
+  },
+  "inputs": [
+    {
+      "name": "v0",
+      "storage_class": "Input",
+      "decorations": {
+        "Location": [
+          0
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Input",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 4,
+          "size": 16
+        }
+      }
+    },
+    {
+      "name": "v1",
+      "storage_class": "Input",
+      "decorations": {
+        "Location": [
+          1
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Input",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 4,
+          "size": 16
+        }
+      }
+    },
+    {
+      "name": "v2",
+      "storage_class": "Input",
+      "decorations": {
+        "Location": [
+          2
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Input",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 4,
+          "size": 16
+        }
+      }
+    },
+    {
+      "name": "v3",
+      "storage_class": "Input",
+      "decorations": {
+        "Location": [
+          3
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Input",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 4,
+          "size": 16
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "oPts",
+      "storage_class": "Output",
+      "decorations": {
+        "BuiltIn": [
+          1
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Output",
+        "pointee": {
+          "kind": "Float",
+          "bits": 32,
+          "size": 4
+        }
+      }
+    },
+    {
+      "name": "o0",
+      "storage_class": "Output",
+      "decorations": {
+        "BuiltIn": [
+          0
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Output",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 4,
+          "size": 16
+        }
+      }
+    },
+    {
+      "name": "o1",
+      "storage_class": "Output",
+      "decorations": {
+        "Location": [
+          4
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Output",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 4,
+          "size": 16
+        }
+      }
+    },
+    {
+      "name": "o3",
+      "storage_class": "Output",
+      "decorations": {
+        "Location": [
+          0
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Output",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 4,
+          "size": 16
+        }
+      }
+    },
+    {
+      "name": "o5",
+      "storage_class": "Output",
+      "decorations": {
+        "Location": [
+          2
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Output",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 4,
+          "size": 16
+        }
+      }
+    },
+    {
+      "name": "o10",
+      "storage_class": "Output",
+      "decorations": {
+        "Location": [
+          8
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Output",
+        "pointee": {
+          "kind": "Vector",
+          "component": {
+            "kind": "Float",
+            "bits": 32,
+            "size": 4
+          },
+          "count": 4,
+          "size": 16
+        }
+      }
+    },
+    {
+      "name": "o11",
+      "storage_class": "Output",
+      "decorations": {
+        "Location": [
+          9
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Output",
+        "pointee": {
+          "kind": "Float",
+          "bits": 32,
+          "size": 4
+        }
+      }
+    }
+  ],
+  "descriptors": [
+    {
+      "name": "cb0_0",
+      "storage_class": "Uniform",
+      "decorations": {
+        "DescriptorSet": [
+          0
+        ],
+        "Binding": [
+          0
+        ]
+      },
+      "type": {
+        "kind": "Pointer",
+        "storage_class": "Uniform",
+        "pointee": {
+          "kind": "Struct",
+          "name": "cb61_struct",
+          "members": [
+            {
+              "name": "0",
+              "type": {
+                "kind": "Array",
+                "element": {
+                  "kind": "Vector",
+                  "component": {
+                    "kind": "Float",
+                    "bits": 32,
+                    "size": 4
+                  },
+                  "count": 4,
+                  "size": 16
+                },
+                "stride": 16,
+                "length": 61,
+                "size": 976
+              },
+              "decorations": {
+                "Offset": [
+                  0
+                ]
+              }
+            }
+          ],
+          "known_member_extent": 976
+        }
+      },
+      "binding": 0,
+      "set": 0
+    }
+  ],
+  "push_constants": [],
+  "specialization_constants": []
+}

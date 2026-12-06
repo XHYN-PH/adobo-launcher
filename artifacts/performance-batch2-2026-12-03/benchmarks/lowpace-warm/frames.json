@@ -1,0 +1,71 @@
+{
+  "observed_frames": 1740,
+  "p50_ms": 16.976406,
+  "p95_ms": 21.522343,
+  "p99_ms": 22.694636,
+  "max_ms": 2812.690832,
+  "over_ms": {
+    "50": 3,
+    "100": 3,
+    "250": 2
+  },
+  "dropped_events": 25,
+  "missing_frame_ids": 0,
+  "slow_frames": [
+    {
+      "frame": 435,
+      "end_ns": 213302284305506,
+      "interval_ms": 2812.690832,
+      "present_ms": 3.819427,
+      "main_thread_kind_max_ms": {
+        "shadow_alloc": 1.545834,
+        "present": 3.706979
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 12.578698,
+        "wait_objects": 2812.690832,
+        "vk_queue_submit": 0.715052
+      },
+      "covered_main_ms": 7.170678,
+      "unattributed_ms": 2805.520154
+    },
+    {
+      "frame": 462,
+      "end_ns": 213303503216755,
+      "interval_ms": 669.799218,
+      "present_ms": 1.440312,
+      "main_thread_kind_max_ms": {
+        "wait_objects": 0.641094,
+        "shadow_alloc": 0.584218,
+        "draw_call": 6.377031,
+        "present": 1.436198
+      },
+      "background_kind_max_ms": {
+        "wait_objects": 669.799218,
+        "vk_fence_wait": 11.044792
+      },
+      "covered_main_ms": 17.676354,
+      "unattributed_ms": 652.122864
+    },
+    {
+      "frame": 461,
+      "end_ns": 213302833417537,
+      "interval_ms": 106.040885,
+      "present_ms": 1.315208,
+      "main_thread_kind_max_ms": {
+        "present": 1.222032
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 1.369687,
+        "wait_objects": 106.040885
+      },
+      "covered_main_ms": 1.222032,
+      "unattributed_ms": 104.818853
+    }
+  ],
+  "limits": "Host-call intervals only. Nested timings are not added; covered time is their union. Background overlap is correlation, not proof of blocking. Unattributed time can include guest work, pacing, scheduling, uninstrumented I/O or waits. Dropped rows limit coverage.",
+  "begin_ns": 213299471614674,
+  "end_ns": 213332058074245,
+  "observed_s": 32.586459571,
+  "pid": "13511"
+}

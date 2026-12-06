@@ -1,0 +1,80 @@
+{
+  "screenshots": [
+    {
+      "image": 1,
+      "file": "screenshots/01.png",
+      "sha256": "2602120cd3463953788559b07f8421774ada0efa79e11eac6c41c9d3797decad",
+      "technical_summary": "PortKit UI: scan/analyze/lift/stubs/build-check/handoff, cached stages, tags and jobs. Screen is idle, not a successful run or benchmark.",
+      "provenance": "User-supplied screenshot; not newly retrieved Discord history."
+    },
+    {
+      "image": 2,
+      "file": "screenshots/02.png",
+      "sha256": "95f0ded523aa889fdc6415499a5fae3e5edf1d524cd481c9bf26f2bdfa5992e1",
+      "technical_summary": "Author describes moving translation to PortKit, reusing renderer/host, and using AI for crash/bug analysis.",
+      "provenance": "User-supplied screenshot; not newly retrieved Discord history."
+    },
+    {
+      "image": 3,
+      "file": "screenshots/03.png",
+      "sha256": "c09462e076a47a6096c95a2c08658cfe13543baa50e32c89c1829c0c3f5bc3b5",
+      "technical_summary": "Author describes Ghidra analysis to pseudocode, followed by ARM64 translation.",
+      "provenance": "User-supplied screenshot; not newly retrieved Discord history."
+    },
+    {
+      "image": 4,
+      "file": "screenshots/04.png",
+      "sha256": "a6e1beaa0018f57f9ce5a10a8c84627962988444b67de6420a51dcc47452b16a",
+      "technical_summary": "Author describes EXE/DLL analysis, renderer hookup, initially low FPS, repeated native hot-function rewrites, shader changes, and heavy-area testing. Performance numbers are author claims.",
+      "provenance": "User-supplied screenshot; not newly retrieved Discord history."
+    },
+    {
+      "image": 5,
+      "file": "screenshots/05.png",
+      "sha256": "8f7e57919c3ea5b58baf8fd64f9c5ed3dc4e6a26e1b43469d93e27614fec2264",
+      "technical_summary": "Search results include author saying he has a renderer for each DirectX version and reuses the host.",
+      "provenance": "User-supplied screenshot; not newly retrieved Discord history."
+    },
+    {
+      "image": 6,
+      "file": "screenshots/06.png",
+      "sha256": "534b2527351cb8d22e951de87a60c3d6acbbf01530041927dedc0636dc83fe43",
+      "technical_summary": "Advice to another developer: replace costly paths/tables natively; discussion of map/unmap and thermals. Actual bottleneck is not independently established here.",
+      "provenance": "User-supplied screenshot; not newly retrieved Discord history."
+    },
+    {
+      "image": 7,
+      "file": "screenshots/07.png",
+      "sha256": "d32e749435d927fb051d73185053202f5229452ab15de15594a6c1278c5eb068",
+      "technical_summary": "Search fragments about ARM64 code, pseudocode, host controls and optimizations. Isolated provenance remarks lack surrounding context.",
+      "provenance": "User-supplied screenshot; not newly retrieved Discord history."
+    },
+    {
+      "image": 8,
+      "file": "screenshots/08.png",
+      "sha256": "fbafb4d1a4e23dd0434cf1baf793215587466e895f6d9c1f889f0e5ee04f96f7",
+      "technical_summary": "Search fragments distinguish machine code ARM64 from original x86 logic; mention Ghidra, shell/host and compilation.",
+      "provenance": "User-supplied screenshot; not newly retrieved Discord history."
+    },
+    {
+      "image": 9,
+      "file": "screenshots/09.png",
+      "sha256": "48c93fa8b2b5a6473a301a2d9e191ff3173b86b5a06a7c4bc06142396077c0eb",
+      "technical_summary": "Texture strategy: BC1/BC7 to ASTC4x4 or RGBA8, BC2/BC3 to ETC2RGBA8, BC4/BC5 to EAC R11/RG11, BC6H to RGB11F, persistent edx_cache; clip-distance emulation.",
+      "provenance": "User-supplied screenshot; not newly retrieved Discord history."
+    },
+    {
+      "image": 10,
+      "file": "screenshots/10.png",
+      "sha256": "92f69c5bf47fac29d138d13d3a1abd36a3db400facdda8c8c79c97de0b87058f",
+      "technical_summary": "Search fragments describe native rewriting of Ghidra pseudocode and bugs from reconstruction. Not proof of a wholly register-model-free runtime.",
+      "provenance": "User-supplied screenshot; not newly retrieved Discord history."
+    }
+  ],
+  "live_access": {
+    "equibop": "Not exposed by enabled CUA surfaces; no live messages read.",
+    "supplied_tunnel": "Web tool inaccessible; browser returned net::ERR_BLOCKED_BY_CLIENT. No bypass attempted."
+  },
+  "scope": "Analysis only; no code/build/device/driver changes or messages sent.",
+  "prior_apk": "Original Crysis2 APK hash reverified against the Dec2 retained binary analysis; same PortKit provenance not established."
+}

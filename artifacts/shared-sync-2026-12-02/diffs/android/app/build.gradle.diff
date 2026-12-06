@@ -1,0 +1,29 @@
+--- v136/android/app/build.gradle
+
++++ current/android/app/build.gradle
+
+@@ -4,13 +4,13 @@
+
+ }
+ 
+ android {
+-    namespace 'com.valvesoftware.l4d2'
++    namespace 'com.xhyn.adobo.launcher'
+     compileSdk 34
+     buildToolsVersion '35.0.0'
+     ndkVersion '27.2.12479018'
+ 
+     defaultConfig {
+-        applicationId "com.valvesoftware.l4d2"
++        applicationId "com.xhyn.adobo.launcher"
+         minSdk 31 // Android 12+ required
+         targetSdk 34
+         versionCode 136
+@@ -94,5 +94,6 @@
+
+     implementation 'androidx.compose.ui:ui-tooling-preview'
+     implementation 'androidx.compose.material3:material3'
+     implementation 'androidx.compose.material:material-icons-extended'
++    implementation 'com.github.junrar:junrar:7.5.5'
+     debugImplementation 'androidx.compose.ui:ui-tooling'
+ }

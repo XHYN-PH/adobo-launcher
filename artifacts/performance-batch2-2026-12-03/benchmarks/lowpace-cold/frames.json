@@ -1,0 +1,71 @@
+{
+  "observed_frames": 1721,
+  "p50_ms": 16.91448,
+  "p95_ms": 21.38526,
+  "p99_ms": 22.484687,
+  "max_ms": 3093.080519,
+  "over_ms": {
+    "50": 3,
+    "100": 3,
+    "250": 2
+  },
+  "dropped_events": 24,
+  "missing_frame_ids": 1,
+  "slow_frames": [
+    {
+      "frame": 440,
+      "end_ns": 213229174042825,
+      "interval_ms": 3093.080519,
+      "present_ms": 3.594218,
+      "main_thread_kind_max_ms": {
+        "shadow_alloc": 1.903489,
+        "present": 3.447292
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 11.272084,
+        "vk_graphics_pipeline": 43.660261,
+        "wait_objects": 3093.080519
+      },
+      "covered_main_ms": 8.361093,
+      "unattributed_ms": 3084.719426
+    },
+    {
+      "frame": 468,
+      "end_ns": 213230487579492,
+      "interval_ms": 757.840729,
+      "present_ms": 1.962605,
+      "main_thread_kind_max_ms": {
+        "draw_call": 5.973333,
+        "present": 1.956458
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 11.145833,
+        "wait_objects": 757.840729,
+        "vk_graphics_pipeline": 9.039792
+      },
+      "covered_main_ms": 12.463958,
+      "unattributed_ms": 745.376771
+    },
+    {
+      "frame": 467,
+      "end_ns": 213229729738763,
+      "interval_ms": 101.310834,
+      "present_ms": 8.07599,
+      "main_thread_kind_max_ms": {
+        "present": 7.952813
+      },
+      "background_kind_max_ms": {
+        "wait_objects": 101.310834,
+        "vk_fence_wait": 7.529063,
+        "vk_queue_submit": 6.968282
+      },
+      "covered_main_ms": 7.952813,
+      "unattributed_ms": 93.358021
+    }
+  ],
+  "limits": "Host-call intervals only. Nested timings are not added; covered time is their union. Background overlap is correlation, not proof of blocking. Unattributed time can include guest work, pacing, scheduling, uninstrumented I/O or waits. Dropped rows limit coverage.",
+  "begin_ns": 213226080962306,
+  "end_ns": 213258731609637,
+  "observed_s": 32.650647331,
+  "pid": "12737"
+}

@@ -1,0 +1,170 @@
+--- a/README.md
++++ b/README.md
+@@ -13,6 +13,12 @@
+ - [GPL / Adreno changes and measurements](docs/GPL_ADRENO.md)
+ - [Agent startup instructions](AGENTS.md)
+ 
+-Latest verified package at the 2026-11-27 handoff: **v94 / 0.94.0-gpl-adreno**.
+-Short device checks passed; long loading/gameplay stalls and broader campaign
+-and device acceptance remain unfinished.
++Latest shared package at the 2026-11-27 sync: **v104 / 0.104.0-monochrome-hud**,
++with the v94 Turnip/GPL/PGO base retained. It adds the monochrome controls HUD,
++adaptive weapon icons/wheel, native Orders/Q&A menus, and pointer-input fixes;
++v95/v96 LAN host/client and chapter-transition results are recorded in the handoff.
++
++The local v104 APK manifest/hash and retained renderer libraries were checked
++in this sync. No device was connected for a fresh installed-state/gameplay check.
++Long loading/gameplay stalls and broader campaign/device/LAN acceptance remain.
++See the [sync verification](artifacts/shared-sync-2026-11-27/README.md).
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -16,6 +16,9 @@
+   settings UI is deferred. Do not resume either automatically on startup.
+ - Keep all 73 add-ons disabled. LAN acceptance remains deferred. Target all
+   supported Adreno devices by capabilities, with stock-driver fallback.
++- Preserve the newer LAN/controls/HUD work recorded in the handoff. Before
++  rerunning `tools/build_renderer.py`, preserve the local SDL Java pointer-input
++  changes: the current builder replaces those files with upstream copies.
+ - Verify current source/device state before treating a historical snapshot as
+   current. Do not claim full-game or cross-device stability from smoke tests.
+ - After further authorized work, update the handoff with the actual changes,
+--- a/GEMINI.md
++++ b/GEMINI.md
+@@ -3,7 +3,7 @@
+ ## Shared project continuity
+ 
+ Before working in this checkout, read [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md)
+-and [AGENTS.md](AGENTS.md). They record the latest verified v94 build, retained
++and [AGENTS.md](AGENTS.md). They record the latest shared build and retained
+ changes, test evidence, limitations, and deferred work. The isygold repository
+ audit is paused by request; the experimental settings UI is recorded for later.
+ Preserve other contributors' tracked and untracked work, and update the handoff
+--- a/PROJECT_HANDOFF.md
++++ b/PROJECT_HANDOFF.md
+@@ -4,11 +4,38 @@
+ this checkout. Read it with the current files; it is a dated snapshot, not proof
+ that a later contributor or device has not changed state.
+ 
++## Shared-checkout sync checkpoint — 2026-11-27
++
++The current source and local APK are **v104 / 0.104.0-monochrome-hud**. The
++artifact at `/home/xhyn/Left4Dead2-v104-hud-arm64.apk` matches the contributor's
++recorded SHA-256 below, and its APK manifest confirms version 104. Nine of ten
++native libraries, including SDL3, DXVK, Turnip, and the selected-loader proxy,
++are byte-identical to v94; only `libmain.so` differs. All ten retain at least
++16 KB ELF LOAD alignment. The source retains GPL Auto, legacy async off, and
++the existing PGO configuration/profile manifest.
++
++This sync inspected the newer HUD, VPK icons, weapon-wheel gestures, native
++Orders/Q&A, relative pointer input, and v95/v96 LAN work already present in this
++shared checkout. No Git remote/upstream is configured; no fetch, pull, push,
++source reset, APK build, or installation was performed. ADB listed no device,
++so the earlier contributor's v104 live checks were not rerun and current phone
++installation/state was not reverified.
++
++**Rebuild risk:** `tools/build_renderer.py` currently clears and copies upstream
++SDL Java files, which would discard the newer local `SDLControllerManager.java`
++and `SDLSurface.java` pointer-input fixes. Preserve/reapply those changes before
++running it. Exact copies and a preservation diff are saved in
++`artifacts/shared-sync-2026-11-27/`; automatic build integration remains pending.
++
++See [sync verification](artifacts/shared-sync-2026-11-27/README.md) and
++[machine-readable checkpoint](artifacts/shared-sync-2026-11-27/sync.json).
++
+ ## Work state and standing decisions
+ 
+-- The owner explicitly paused the **isygold repository audit**. Only this
+-  handoff was completed after that pause. Do not resume research, patching,
+-  builds, or phone experiments without a subsequent instruction.
++- The **isygold repository audit remains paused**. The later LAN/UX contributor
++  work below is retained; this sync only inspected shared files and refreshed
++  coordination notes. Do not resume the audit or new experiments without a
++  subsequent instruction.
+ - The Advanced / Experimental settings page is **recorded for later**, not
+   implemented. Its checklist is in the Remaining acceptance work section of
+   [STABILITY_STATUS.md](docs/STABILITY_STATUS.md).
+@@ -390,8 +417,8 @@
+ 
+ - **Native Mod Manager (`v74`):** `android/.../AddonManager.kt`, `L4D2Activity.kt`
+   (`showAddonManager`, `REQUEST_CODE_IMPORT_VPK`), `runtime/shims/touch.cpp`
+-  (`MODS` top-left button), and `runtime/shims/input.c` (`injectConsoleCommand`
+-  JNI to `VEngineClient013` slot 103). Verified in v74 across 73 mods with
++  (`MODS` top-left button), and `runtime/shims/input.c` (`injectConsoleCommand`,
++  originally slot 103 in v74; current slot 107 after the v96 fix). Verified in v74 across 73 mods with
+   UTF-8 / `GB18030` title fallback and `.vpk`/`.zip` SAF import. Keep note:
+   `/sdcard/Left4Dead2/left4dead2/addonlist.txt` currently keeps mods disabled (`0`)
+   for renderer testing — do not delete or overwrite the user's addon list/VPKs.
+@@ -407,7 +434,7 @@
+     (`ChromeHTMLController` warning removed), `gen/engine_09.c` (stock
+     `Unknown command` suppression), `runtime/shims/kernel32.c` (`DIRCACHE_SLOTS=64`,
+     log dedup), and `autoexec.cfg` / `runtime/entry.c` cleanup.
+-- **LAN Co-Op Foundation (`v75`, paused mid-verification):**
++- **LAN Co-Op Foundation (historical `v75`; v95/v96 verification supersedes it):**
+   - `runtime/shims/ws2_32.c`: WinSock↔POSIX option mapping (keeps `SO_REUSEADDR`
+     off on UDP), real Wi-Fi/Hotspot IPv4 selection (`net_get_local_ipv4()` via
+     `getifaddrs()`), and dynamic `gethostname`/`gethostbyname`.
+@@ -417,16 +444,19 @@
+     `MulticastLock`, `nativeGetLanIp`, `injectConsoleCommand`), `touch.cpp`
+     (`LAN` top-left button): `A2S_INFO` query (with `0x41` challenge) + `/24`
+     unicast subnet sweep fallback, Direct IP connect, and `Host c1m1`.
+-  - **Verification status (`v75` vs `v94`):** Before adding the `/24` sweep to
++  - **Historical verification status (`v75` vs `v94`):** Before adding the `/24` sweep to
+     `LanBrowser.kt`, `v75` verified real Wi-Fi IP `192.168.1.101`, `0.0.0.0:27015`
+     UDP bind, `Host c1m1` (`47.618–63.175 FPS`), and PC-to-phone unicast
+-    `A2S_INFO` `0x49` response (`90` bytes, `324.7 ms` `/24` sweep). **Unverified:**
++    `A2S_INFO` `0x49` response (`90` bytes, `324.7 ms` `/24` sweep). **Unverified then:**
+     the rebuilt `/24` sweep inside `LanBrowser.kt` itself, multi-device client
+     join/direct-connect/custom-`.vpk` streaming/30-min soak (`M6.b–M6.e` in
+     [LAN_TEST_PLAN.md](docs/LAN_TEST_PLAN.md)), and LAN regression testing on the
+     newer `v94` GPL/Turnip/PGO build. None of the LAN source files are
+     hash-locked by `android/app/jni/cpu-profile.cmake` (only 24 lifted `gen/*.c`
+     units are), so LAN builds preserve the PGO profile.
++    The later v95/v96 record above covers host/client, discovery, and chapter
++    transition. Custom VPK streaming, sustained 2–4-device soak, and Android-to-
++    Android lobby beacon discovery remain outstanding.
+   - **Recorded for later:** Tailscale/ZeroTier virtual LAN presets, non-VAC
+     (`-insecure`) community server browser, and optional Steam CM sync
+     (achievements/stats, playtime/In-Game presence, Steam Cloud/profile) see
+@@ -447,6 +477,9 @@
+   `/home/xhyn/.local/share/jdk-17`, SDK `/home/xhyn/Android/Sdk`.
+ - Keep native jobs at 3–4 and check free disk space before large fetches/builds.
+ - Finish renderer/driver/media library staging **before** APK packaging.
++- Preserve the v101+ local SDL Java relative-pointer fixes before rebuilding the
++  renderer: its current upstream-Java copy step would overwrite them. The sync
++  checkpoint above links exact copies and a diff; it is not auto-applied yet.
+ - `setup_gpu.py` stages the official **4 KB-aligned** driver; if rerun, rebuild
+   Turnip with `build_turnip.py` before packaging. Do not accidentally replace
+   the current 16 KB source-built driver with that upstream binary.
+--- a/docs/STABILITY_STATUS.md
++++ b/docs/STABILITY_STATUS.md
+@@ -11,6 +11,11 @@
+ 
+ ## Latest Android monochrome controls HUD update: v104 (2026-11-27)
+ 
++- Shared-checkout sync: v104's local APK manifest/hash match the recorded
++  package; nine of ten native libraries are unchanged from v94, and all ten
++  retain at least 16 KB ELF LOAD alignment. No device was connected for a new
++  live check. The sync preserved the contributor's source and earlier test
++  records; see [checkpoint](../artifacts/shared-sync-2026-11-27/README.md).
+ - Installed `0.104.0-monochrome-hud`, APK `/home/xhyn/Left4Dead2-v104-hud-arm64.apk`,
+   SHA-256 `7c7581d85a72de3d25e436724899b235c77d297a280f10fa0235ea542b8573e9`,
+   atop `v103` + `v102` + `v101` + `v98` + `v97` + `v96` + `v94` Turnip/GPL-Auto/PGO.
+--- a/docs/BUILD_GUIDE.md
++++ b/docs/BUILD_GUIDE.md
+@@ -1,4 +1,16 @@
+ # Build Guide: Clean-Environment Toolchain Setup
++
++## Shared-checkout rebuild note (v101–v104)
++
++Read [PROJECT_HANDOFF.md](../PROJECT_HANDOFF.md) before running the clean-build
++pipeline against this shared, modified checkout. The current
++`tools/build_renderer.py` deletes the app's SDL Java files and copies upstream
++versions. The local `SDLControllerManager.java` and `SDLSurface.java` now contain
++relative-pointer input fixes that are absent upstream; an unprotected renderer
++rebuild would remove them. Preserve and reapply those edits before packaging.
++Exact copies, hashes, and a preservation diff are recorded in
++[the sync checkpoint](../artifacts/shared-sync-2026-11-27/README.md).
++Automatic application by the build script is not implemented yet.
+ 
+ ## 1. Toolchain Prerequisites
+ 

@@ -1,0 +1,342 @@
+--- v136/runtime/d3d9_bridge.cpp
+
++++ current/runtime/d3d9_bridge.cpp
+
+@@ -3,6 +3,7 @@
+
+ // presentation). Everything else is generated into d3d9_bridge_gen.cpp.
+ #include <SDL3/SDL.h>
+ #include <ctype.h>
++#include <dlfcn.h>
+ #include <functional>
+ #include <vector>
+ void shadow_flush(void *obj);
+@@ -18,10 +19,47 @@
+
+ extern "C" void touch_draw(IDirect3DDevice9 *d);
+ extern "C" void touch_reset(void);
+ extern "C" void user32_set_screen(int w, int h);
++extern "C" void input_request_gfx_resync(void);
+ extern "C" {
+ void hud_screen_device(IDirect3DDevice9 *) {}
+ void hud_screen_reset(void) {}
+ void hud_screen_present(IDirect3DDevice9 *) {}
++}
++
++namespace {
++void vpost_sync_source_size(uint32_t w, uint32_t h) {
++    static void (*fn)(int, int) = nullptr;
++    static int tried = 0;
++    if (!tried) {
++        tried = 1;
++        void *lib = dlopen("libl4d2_vulkan.so", RTLD_NOLOAD);
++        if (!lib) lib = dlopen("libl4d2_vulkan.so", RTLD_LAZY);
++        if (lib) fn = (void (*)(int, int))dlsym(lib, "l4d2_post_set_source_size");
++    }
++    if (fn && w > 0 && h > 0) fn((int)w, (int)h);
++}
++void vpost_sync_viewport(float x0, float y0, float x1, float y1) {
++    static void (*fn)(float, float, float, float) = nullptr;
++    static int tried = 0;
++    if (!tried) {
++        tried = 1;
++        void *lib = dlopen("libl4d2_vulkan.so", RTLD_NOLOAD);
++        if (!lib) lib = dlopen("libl4d2_vulkan.so", RTLD_LAZY);
++        if (lib) fn = (void (*)(float, float, float, float))dlsym(lib, "l4d2_post_set_viewport");
++    }
++    if (fn) fn(x0, y0, x1, y1);
++}
++int vpost_is_upscaling(void) {
++    static int (*fn)(void) = nullptr;
++    static int tried = 0;
++    if (!tried) {
++        tried = 1;
++        void *lib = dlopen("libl4d2_vulkan.so", RTLD_NOLOAD);
++        if (!lib) lib = dlopen("libl4d2_vulkan.so", RTLD_LAZY);
++        if (lib) fn = (int (*)(void))dlsym(lib, "l4d2_post_is_upscaling");
++    }
++    return fn ? fn() : 0;
++}
+ }
+ 
+ void B_IDirect3DDevice9_CreateVertexDeclaration(CPU *c) {
+@@ -304,6 +342,21 @@
+
+         id->VendorId = ven;
+         id->DeviceId = dev;
+     }
++    if (SUCCEEDED(hr) && id && g_save_dir[0]) {
++        static bool s_saved_id = false;
++        if (!s_saved_id) {
++            s_saved_id = true;
++            char id_path[1100];
++            snprintf(id_path, sizeof id_path, "%s/adapter_id.txt", g_save_dir);
++            if (FILE *af = fopen(id_path, "w")) {
++                fprintf(af, "%u %u\n", (unsigned)id->VendorId, (unsigned)id->DeviceId);
++                fclose(af);
++            }
++            LOG("D3D9 adapter id: VendorId=0x%04x (%u) DeviceId=0x%04x (%u) Desc='%s'",
++                (unsigned)id->VendorId, (unsigned)id->VendorId,
++                (unsigned)id->DeviceId, (unsigned)id->DeviceId, id->Description);
++        }
++    }
+     RET((uint32_t)hr, 4);
+ }
+ 
+@@ -315,15 +368,34 @@
+
+ // letterboxed when its aspect differs from the screen's (see view_rect).
+ static const uint32_t k_mode_heights[] = {1080, 900, 720, 648, 576, 540, 480, 432, 360, 288, 270, 216, 180, 144, 108};
+ static int g_aspect_n = -1, g_aspect_d;
++static void forced_res(uint32_t *fw, uint32_t *fh) {
++    const char *ew = getenv("L4D2_FORCE_W");
++    const char *eh = getenv("L4D2_FORCE_H");
++    int w = ew ? atoi(ew) : 0;
++    int h = eh ? atoi(eh) : 0;
++    if (w >= 320 && w <= 3840 && h >= 240 && h <= 2160) {
++        *fw = (uint32_t)w;
++        *fh = (uint32_t)h;
++    } else {
++        *fw = *fh = 0;
++    }
++}
+ static void mode_aspect(int ww, int wh, int64_t *an, int64_t *ad) {
+     if (g_aspect_n < 0) {
+         g_aspect_n = g_aspect_d = 0;
+-        char path[1024];
+-        snprintf(path, sizeof path, "%s/display.cfg", g_save_dir);
+-        if (FILE *f = fopen(path, "r")) {
+-            if (fscanf(f, "%d %d", &g_aspect_n, &g_aspect_d) != 2 || g_aspect_n <= 0 || g_aspect_d <= 0)
+-                g_aspect_n = g_aspect_d = 0;
+-            fclose(f);
++        const char *ean = getenv("L4D2_ASPECT_N");
++        const char *ead = getenv("L4D2_ASPECT_D");
++        if (ean && ead && ean[0] && ead[0]) {
++            int n = atoi(ean), d = atoi(ead);
++            if (n > 0 && d > 0) { g_aspect_n = n; g_aspect_d = d; }
++        } else {
++            char path[1024];
++            snprintf(path, sizeof path, "%s/display.cfg", g_save_dir);
++            if (FILE *f = fopen(path, "r")) {
++                if (fscanf(f, "%d %d", &g_aspect_n, &g_aspect_d) != 2 || g_aspect_n <= 0 || g_aspect_d <= 0)
++                    g_aspect_n = g_aspect_d = 0;
++                fclose(f);
++            }
+         }
+         LOG("display aspect %d:%d", g_aspect_n, g_aspect_d);
+     }
+@@ -338,6 +410,9 @@
+
+     *top = (uint32_t)(t < *wh ? t : *wh);
+     uint32_t n = 1;  // the largest size that fits the window
+     for (uint32_t h : k_mode_heights) if (h < *top) n++;
++    uint32_t fw = 0, fh = 0;
++    forced_res(&fw, &fh);
++    if (fw > 0 && fh > 0) n++;
+     return n;
+ }
+ static uint32_t mode_count() { int ww, wh; int64_t an, ad; uint32_t top; return mode_count(&ww, &wh, &an, &ad, &top); }
+@@ -346,6 +421,12 @@
+
+     int64_t an, ad;
+     uint32_t top, k = 0;
+     mode_count(&ww, &wh, &an, &ad, &top);
++    uint32_t fw = 0, fh = 0;
++    forced_res(&fw, &fh);
++    if (fw > 0 && fh > 0) {
++        if (i == 0) { *w = fw; *h = fh; return; }
++        i--;
++    }
+     *h = top;
+     *w = (uint32_t)(top * an / ad) & ~1u;
+     if (i == 0) return;
+@@ -356,16 +437,47 @@
+
+ }
+ 
+ // The back buffer size (from CreateDevice/Reset) and the part of the window
+-// it is shown in: as large as fits at its own aspect, centred.
++// it is shown in: respects launcher Aspect Ratio (0:0 = fullscreen stretch, or letterbox to an:ad).
+ static uint32_t g_bb_w, g_bb_h;
+-static RECT view_rect() {
++static int g_win_pw, g_win_ph;
++
++static void window_pixel_size(int *ww, int *wh) {
++    int w = 0, h = 0;
++    SDL_Window *win = (SDL_Window *)platform_window();
++    if (win) {
++        SDL_GetWindowSizeInPixels(win, &w, &h);
++        if (w <= 0 || h <= 0) SDL_GetWindowSize(win, &w, &h);
++    }
++    *ww = w > 0 ? w : 1280;
++    *wh = h > 0 ? h : 720;
++}
++
++extern "C" void bridge_on_window_resized(void) {
++    int pw = 0, ph = 0;
++    window_pixel_size(&pw, &ph);
++    if (pw != g_win_pw || ph != g_win_ph) {
++        LOG("Display surface size updated: %dx%d -> %dx%d", g_win_pw, g_win_ph, pw, ph);
++        g_win_pw = pw;
++        g_win_ph = ph;
++        touch_reset();
++    }
++}
++
++static RECT view_rect(int *out_pw = nullptr, int *out_ph = nullptr) {
+     int ww = 1280, wh = 720;
+-    SDL_GetWindowSize((SDL_Window *)platform_window(), &ww, &wh);
++    window_pixel_size(&ww, &wh);
++    if (out_pw) *out_pw = ww;
++    if (out_ph) *out_ph = wh;
+     RECT r = {0, 0, ww, wh};
+     if (!g_bb_w || !g_bb_h) return r;
+-    int64_t w = (int64_t)wh * g_bb_w / g_bb_h, h = wh;
+-    if (w > ww) { w = ww; h = (int64_t)ww * g_bb_h / g_bb_w; }
+-    // within a pixel or two of the window: just stretch
++    int64_t an = 0, ad = 0;
++    mode_aspect(ww, wh, &an, &ad);
++    if (g_aspect_n == 0 && g_aspect_d == 0) {
++        // Explicit Fullscreen Fill: stretch backbuffer edge-to-edge across the display
++        return r;
++    }
++    int64_t w = (int64_t)wh * an / ad, h = wh;
++    if (w > ww) { w = ww; h = (int64_t)ww * ad / an; }
+     if (ww - w <= 2 && wh - h <= 2) return r;
+     r.left = (LONG)((ww - w) / 2);
+     r.top = (LONG)((wh - h) / 2);
+@@ -376,8 +488,7 @@
+
+ // The same rectangle in 0..1 window coordinates, for the touch overlay.
+ extern "C" void bridge_view_rect(float *x0, float *y0, float *x1, float *y1) {
+     int ww = 1280, wh = 720;
+-    SDL_GetWindowSize((SDL_Window *)platform_window(), &ww, &wh);
+-    RECT r = view_rect();
++    RECT r = view_rect(&ww, &wh);
+     *x0 = (float)r.left / ww; *x1 = (float)r.right / ww;
+     *y0 = (float)r.top / wh; *y1 = (float)r.bottom / wh;
+ }
+@@ -411,6 +522,12 @@
+
+         m.Format = D3DFMT_X8R8G8B8;
+         LOG("GetAdapterDisplayMode failed (%08x); using %ux%u", (unsigned)hr, m.Width, m.Height);
+     }
++    uint32_t fw = 0, fh = 0;
++    forced_res(&fw, &fh);
++    if (fw > 0 && fh > 0) {
++        m.Width = fw;
++        m.Height = fh;
++    }
+     if (!m.Format) m.Format = D3DFMT_X8R8G8B8;
+     uint32_t p = ARG(2);
+     M32(p) = m.Width;
+@@ -425,11 +542,20 @@
+
+     auto *d3d = (IDirect3D9 *)com_host(ARG(0));
+     D3DPRESENT_PARAMETERS pp;
+     pp_from_guest(ARG(5), &pp);
++    uint32_t fw = 0, fh = 0;
++    forced_res(&fw, &fh);
++    if (fw > 0 && fh > 0 && (pp.BackBufferWidth != fw || pp.BackBufferHeight != fh)) {
++        LOG("CreateDevice clamping guest %ux%u -> forced %ux%u",
++            pp.BackBufferWidth, pp.BackBufferHeight, fw, fh);
++        pp.BackBufferWidth = fw;
++        pp.BackBufferHeight = fh;
++    }
+     LOG("CreateDevice %ux%u fmt=%d ds=%d/%d windowed(guest)=%u flags=%x interval=%x",
+         pp.BackBufferWidth, pp.BackBufferHeight, pp.BackBufferFormat, pp.EnableAutoDepthStencil,
+         pp.AutoDepthStencilFormat, M32(ARG(5) + 32), ARG(4), pp.PresentationInterval);
+     IDirect3DDevice9 *dev = nullptr;
+     DWORD flags = ARG(4) | D3DCREATE_MULTITHREADED;
++    vpost_sync_source_size(pp.BackBufferWidth, pp.BackBufferHeight);
+     rt_host_affinity_begin();
+     HRESULT hr = d3d->CreateDevice(ARG(1), (D3DDEVTYPE)ARG(2), (HWND)platform_window(), flags, &pp, &dev);
+     rt_host_affinity_end();
+@@ -437,6 +563,7 @@
+
+     if (SUCCEEDED(hr)) {
+         g_bb_w = pp.BackBufferWidth; g_bb_h = pp.BackBufferHeight;
+         user32_set_screen(g_bb_w, g_bb_h);
++        vpost_sync_source_size(g_bb_w, g_bb_h);
+     }
+     if (SUCCEEDED(hr)) rt_perf_display(pp.BackBufferWidth, pp.BackBufferHeight);
+     if (SUCCEEDED(hr)) { extern void hud_screen_device(IDirect3DDevice9 *); hud_screen_device(dev); }
+@@ -474,16 +601,37 @@
+
+     auto *d = (IDirect3DDevice9 *)com_host(ARG(0));
+     D3DPRESENT_PARAMETERS pp;
+     pp_from_guest(ARG(1), &pp);
++    uint32_t fw = 0, fh = 0;
++    forced_res(&fw, &fh);
++    if (fw > 0 && fh > 0 && (pp.BackBufferWidth != fw || pp.BackBufferHeight != fh)) {
++        pp.BackBufferWidth = fw;
++        pp.BackBufferHeight = fh;
++    }
++    pp.SwapEffect = D3DSWAPEFFECT_DISCARD;
++    pp.BackBufferCount = 1;
++    pp.Windowed = TRUE;
++    pp.FullScreen_RefreshRateInHz = 0;
++    pp.MultiSampleType = D3DMULTISAMPLE_NONE;
++    pp.MultiSampleQuality = 0;
++    vpost_sync_source_size(pp.BackBufferWidth, pp.BackBufferHeight);
+     { extern void hud_screen_reset(void); hud_screen_reset(); }
+     touch_reset();
+     vertex_reset();
+     rt_host_affinity_begin();
+     HRESULT hr = d->Reset(&pp);
++    if (FAILED(hr)) {
++        LOG("Reset initial attempt failed (%08x); retrying safe A8R8G8B8/D24S8 params", (uint32_t)hr);
++        pp.BackBufferFormat = D3DFMT_A8R8G8B8;
++        pp.AutoDepthStencilFormat = D3DFMT_D24S8;
++        hr = d->Reset(&pp);
++    }
+     rt_host_affinity_end();
+     pp_to_guest(&pp, ARG(1));
+     if (SUCCEEDED(hr)) {
+         g_bb_w = pp.BackBufferWidth; g_bb_h = pp.BackBufferHeight;
+         user32_set_screen(g_bb_w, g_bb_h);
++        vpost_sync_source_size(g_bb_w, g_bb_h);
++        input_request_gfx_resync();
+     }
+     LOG("Reset %ux%u -> %08x", pp.BackBufferWidth, pp.BackBufferHeight, (uint32_t)hr);
+     if(SUCCEEDED(hr))draw_capture_reset(d);
+@@ -548,8 +696,16 @@
+
+     if (g_d3d_trace) fprintf(stderr, "D3D %d Present\n", g_frame);
+     touch_draw(d);
+     { extern void hud_screen_present(IDirect3DDevice9 *); hud_screen_present(d); }
+-    RECT vr = view_rect();
+-    const RECT *dst = ARG(2) ? (const RECT *)GPTR(ARG(2)) : (vr.left || vr.top) ? &vr : nullptr;
++    int pw = 0, ph = 0;
++    RECT vr = view_rect(&pw, &ph);
++    if (pw > 0 && ph > 0) {
++        vpost_sync_viewport((float)vr.left / (float)pw, (float)vr.top / (float)ph,
++                            (float)vr.right / (float)pw, (float)vr.bottom / (float)ph);
++    }
++    const bool up_active = (vpost_is_upscaling() != 0);
++    const bool has_subrect = !up_active && (vr.left != 0 || vr.top != 0 || vr.right != pw || vr.bottom != ph);
++    RECT full_bb = {0, 0, (LONG)g_bb_w, (LONG)g_bb_h};
++    const RECT *dst = ARG(2) ? (const RECT *)GPTR(ARG(2)) : (up_active && g_bb_w > 0 && g_bb_h > 0 ? &full_bb : (has_subrect ? &vr : nullptr));
+     uint64_t present_begin = rt_perf_now();
+     rt_performance_before_present(present_begin);
+     HRESULT hr = d->Present((const RECT *)GPTR(ARG(1)), dst, nullptr, (const RGNDATA *)GPTR(ARG(4)));
+@@ -576,8 +732,16 @@
+
+         touch_draw(device);
+         device->Release();
+     }
+-    RECT vr = view_rect();
+-    const RECT *dst = ARG(2) ? (const RECT *)GPTR(ARG(2)) : (vr.left || vr.top) ? &vr : nullptr;
++    int pw = 0, ph = 0;
++    RECT vr = view_rect(&pw, &ph);
++    if (pw > 0 && ph > 0) {
++        vpost_sync_viewport((float)vr.left / (float)pw, (float)vr.top / (float)ph,
++                            (float)vr.right / (float)pw, (float)vr.bottom / (float)ph);
++    }
++    const bool up_active = (vpost_is_upscaling() != 0);
++    const bool has_subrect = !up_active && (vr.left != 0 || vr.top != 0 || vr.right != pw || vr.bottom != ph);
++    RECT full_bb = {0, 0, (LONG)g_bb_w, (LONG)g_bb_h};
++    const RECT *dst = ARG(2) ? (const RECT *)GPTR(ARG(2)) : (up_active && g_bb_w > 0 && g_bb_h > 0 ? &full_bb : (has_subrect ? &vr : nullptr));
+     uint64_t present_begin = rt_perf_now();
+     rt_performance_before_present(present_begin);
+     HRESULT hr = s->Present((const RECT *)GPTR(ARG(1)), dst, nullptr, (const RGNDATA *)GPTR(ARG(4)), ARG(5));

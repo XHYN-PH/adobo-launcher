@@ -1,0 +1,93 @@
+diff --git a/meson.build b/meson.build
+index 25fa2b2..617a36f 100644
+--- a/meson.build
++++ b/meson.build
+@@ -206,6 +206,10 @@ else
+     dxvk_version += [ padded ]
+   endforeach
+   dxvk_so_version = {'version': dxvk_abi_version + '.' + dxvk_version[0] + dxvk_version[1] + dxvk_version[2]}
++  if platform == 'android'
++    # Android packages use the unversioned .so filename as the SONAME.
++    dxvk_so_version = {}
++  endif
+ 
+   wrc           = find_program('touch')
+   wrc_generator = generator(wrc, output : [ '@BASENAME@_ignored.h' ], arguments : [ '@OUTPUT@' ] )
+@@ -235,10 +239,9 @@ else
+   dxvk_name_prefix = 'dxvk_'
+   dxvk_pkg_prefix = 'dxvk-'
+ 
+-  link_args += [
+-    '-static-libgcc',
+-    '-static-libstdc++',
+-  ]
++  if platform != 'android'
++    link_args += ['-static-libgcc', '-static-libstdc++']
++  endif
+ endif
+ 
+ dxvk_include_path = include_directories(dxvk_include_dirs)
+diff --git a/src/dxvk/dxvk_memory.cpp b/src/dxvk/dxvk_memory.cpp
+index c140c41..4d4731c 100644
+--- a/src/dxvk/dxvk_memory.cpp
++++ b/src/dxvk/dxvk_memory.cpp
+@@ -1,16 +1,27 @@
+ #include <algorithm>
+ #include <iomanip>
+ #include <sstream>
+-#include <xmmintrin.h>
+ 
+ #include "../util/util_bit.h"
+ 
++#ifdef DXVK_ARCH_X86
++#include <xmmintrin.h>
++#endif
++
+ #include "dxvk_device.h"
+ #include "dxvk_memory.h"
+ #include "dxvk_sparse.h"
+ 
+ namespace dxvk {
+ 
++  static inline void prefetchAllocation(const void* allocation) {
++#if defined(__GNUC__) || defined(__clang__)
++    __builtin_prefetch(allocation, 0, 3);
++#elif defined(DXVK_ARCH_X86)
++    _mm_prefetch(reinterpret_cast<const char*>(allocation), _MM_HINT_T0);
++#endif
++  }
++
+   void DxvkMemoryChunk::addAllocation(DxvkResourceAllocation* allocation) {
+     allocation->m_nextInChunk = allocationList;
+ 
+@@ -335,7 +346,7 @@ namespace dxvk {
+     // slot.mapPtr here: the mapped targets are scattered across thousands of
+     // distinct pages, so the prefetch triggers a page walk on the pop instead.
+     if (pool.count >= 4u)
+-      _mm_prefetch(reinterpret_cast<const char*>(pool.slots[pool.count - 4u].allocation), _MM_HINT_T0);
++      prefetchAllocation(pool.slots[pool.count - 4u].allocation);
+ 
+     return slot;
+   }
+@@ -365,7 +376,7 @@ namespace dxvk {
+     uint32_t warm = std::min(uint32_t(pool.count), 4u);
+ 
+     for (uint32_t i = 0; i < warm; i++)
+-      _mm_prefetch(reinterpret_cast<const char*>(pool.slots[pool.count - 1u - i].allocation), _MM_HINT_T0);
++      prefetchAllocation(pool.slots[pool.count - 1u - i].allocation);
+ 
+     return consumed;
+   }
+diff --git a/src/wsi/sdl3/wsi_platform_sdl3.cpp b/src/wsi/sdl3/wsi_platform_sdl3.cpp
+index 9975cda..55dbfbb 100644
+--- a/src/wsi/sdl3/wsi_platform_sdl3.cpp
++++ b/src/wsi/sdl3/wsi_platform_sdl3.cpp
+@@ -15,6 +15,8 @@ namespace dxvk::wsi {
+         "SDL3.dll"
+ #elif defined(__APPLE__)
+         "libSDL3.0.dylib"
++#elif defined(__ANDROID__)
++        "libSDL3.so"
+ #else
+         "libSDL3.so.0"
+ #endif

@@ -1,0 +1,77 @@
+[
+  {
+    "name": "gpl-off-cold",
+    "gpl": 0,
+    "mesa_cache": 0,
+    "tag": "gpl-off-cold",
+    "autotune": "driver-default",
+    "world_audio_ready_wall_s": 108.69680947400047,
+    "steady_start_wall_s": 129.1100788499998,
+    "steady_end_wall_s": 162.02448344100048,
+    "steady_fps_mean": 75.1966,
+    "p95_ms_mean": 18.981,
+    "p99_ms_mean": 20.1058,
+    "max_frame_ms": 22.017,
+    "mesa_cache_files": 0,
+    "mesa_cache_bytes": 0,
+    "pipeline_cache_header": "# enabled=1 loaded_bytes=0",
+    "pipeline_metrics_last": {
+      "elapsed_s": "130.039",
+      "calls": "175",
+      "compile_ms": "4139.330",
+      "calls_over_16ms": "81",
+      "saved_bytes": "3201574",
+      "snapshot_ms": "1.939"
+    }
+  },
+  {
+    "name": "gpl-on-cold",
+    "gpl": -1,
+    "mesa_cache": 1,
+    "tag": "gpl-on-cold",
+    "autotune": "driver-default",
+    "world_audio_ready_wall_s": 105.72221288799938,
+    "steady_start_wall_s": 126.07268502100032,
+    "steady_end_wall_s": 158.91095843600033,
+    "steady_fps_mean": 76.139,
+    "p95_ms_mean": 19.160800000000002,
+    "p99_ms_mean": 20.428,
+    "max_frame_ms": 23.906,
+    "mesa_cache_files": 1130,
+    "mesa_cache_bytes": 7551161,
+    "pipeline_cache_header": "# enabled=1 loaded_bytes=0",
+    "pipeline_metrics_last": {
+      "elapsed_s": "140.284",
+      "calls": "1236",
+      "compile_ms": "24739.591",
+      "calls_over_16ms": "596",
+      "saved_bytes": "14046198",
+      "snapshot_ms": "10.956"
+    }
+  },
+  {
+    "name": "gpl-on-warm",
+    "gpl": -1,
+    "mesa_cache": 1,
+    "tag": "gpl-on-cold",
+    "autotune": "driver-default",
+    "world_audio_ready_wall_s": 108.88638504400114,
+    "steady_start_wall_s": 129.28049205200114,
+    "steady_end_wall_s": 162.16814160300055,
+    "steady_fps_mean": 75.86319999999999,
+    "p95_ms_mean": 19.3408,
+    "p99_ms_mean": 20.5412,
+    "max_frame_ms": 22.926,
+    "mesa_cache_files": 1160,
+    "mesa_cache_bytes": 7755307,
+    "pipeline_cache_header": "# enabled=1 loaded_bytes=14046198",
+    "pipeline_metrics_last": {
+      "elapsed_s": "128.413",
+      "calls": "1263",
+      "compile_ms": "1152.156",
+      "calls_over_16ms": "15",
+      "saved_bytes": "14553398",
+      "snapshot_ms": "9.709"
+    }
+  }
+]

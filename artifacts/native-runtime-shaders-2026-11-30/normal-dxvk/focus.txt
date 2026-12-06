@@ -1,0 +1,651 @@
+WINDOW MANAGER WINDOWS (dumpsys window windows)
+  Window #0 Window{com.vivo.upslide:a633392 u0 SideSlideGestureBar-Bottom type=2024}:
+    mDisplayId=0 mSession=Session{b110e48 4427:1000} mClient=android.os.BinderProxy@e449f4
+    mOwnerUid=1000 showForAllUsers=true package=com.vivo.upslide appop=NONE
+    mAttrs={(0,0)(fillx54) gr=BOTTOM CENTER_VERTICAL sim={adjust=pan} layoutInDisplayCutoutMode=always ty=NAVIGATION_BAR_PANEL fmt=TRANSLUCENT if=INPUT_FEATURE_IGNORE_DRAG_EVENT receive insets ignoring z-order
+      fl=NOT_FOCUSABLE LAYOUT_IN_SCREEN HARDWARE_ACCELERATED
+      pfl=NO_MOVE_ANIMATION FIT_INSETS_CONTROLLED
+      bhv=DEFAULT
+      fitTypes=statusBars navigationBars captionBar systemOverlays
+      fitSides=
+      providedInsets:
+        InsetsFrameProvider: {id=#b1f0001, index=0, type=navigationBars, source=FRAME, flags=[SUPPRESS_SCRIM], insetsSize=Insets{left=0, top=0, right=0, bottom=54}}
+        InsetsFrameProvider: {id=#b1f0005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=0, right=0, bottom=54}}
+        InsetsFrameProvider: {id=#b1f0004, index=0, type=systemGestures, source=DISPLAY, flags=[], insetsSize=Insets{left=72, top=0, right=0, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=72, top=0, right=0, bottom=0}}
+        InsetsFrameProvider: {id=#b1f0024, index=1, type=systemGestures, source=DISPLAY, flags=[], insetsSize=Insets{left=0, top=0, right=72, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=0, right=72, bottom=0}}
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true homeIndicatorState=-1 keepFullScreen=0 internalFlag=0x0 decorFitsSystemWindows=true forcedNavigationBarColor=false navigationBarColor=0 showChinBar=false relativeLayeringToIme=true aiImeLayeringToIme=false showSpaceRatio=-1.0 vivoFlags:0x0}
+    Requested w=2400 h=54 mLayoutSeq=5255
+    mBaseLayer=251000 mSubLayer=0    mToken=WindowToken{674051d type=2024 android.os.BinderProxy@e449f4}
+    mViewVisibility=0x0 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w853dp h384dp 450dpi nrml long compactNeeded hdr widecg land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(0, 0 - 2400, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90 isEmbedding:false} s.12945 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mLastReportedConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w853dp h384dp 450dpi nrml long compactNeeded hdr widecg land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(0, 0 - 2400, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90 isEmbedding:false} s.12821 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mHasSurface=true isReadyForDisplay()=false mWindowRemovalAllowed=false isSurfaceRetained=false
+    Frames: parent=[0,0][2400,1080] display=[0,0][2400,1080] frame=[0,1026][2400,1080] last=[0,1026][2400,1080] insetsChanged=false
+     surface=[0,0][0,0]
+    ContainerAnimator:
+      mLeash=Surface(name=Surface(name=a633392 SideSlideGestureBar-Bottom 11-29 23:15:31.652#110)/@0xefcf6de - animation-leash of insets_animation 11-30 01:13:35.452#3967)/@0xfaf0fac mAnimationType=insets_animation
+      Animation: com.android.server.wm.InsetsSourceProvider$ControlAdapter@f584475
+        ControlAdapter mCapturedLeash=Surface(name=Surface(name=a633392 SideSlideGestureBar-Bottom 11-29 23:15:31.652#110)/@0xefcf6de - animation-leash of insets_animation 11-30 01:13:35.452#3967)/@0xfaf0fac
+    WindowStateAnimator{813e494 SideSlideGestureBar-Bottom}:
+      mSurface=Surface(name=VRI-SideSlideGestureBar-Bottom 11-29 23:15:32.485#122)/@0x9f0ddc6
+      Surface: shown=true      mDrawState=HAS_DRAWN       mLastHidden=false
+      mEnterAnimationPending=false
+    isOnScreen=true
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    SurfPosition=Point(0, 1026)
+    mInterruptShowChinReason=-1
+  Window #1 Window{com.vivo.upslide:1b0f5cf u0 SideSlideGestureBar-Right type=2024}:
+    mDisplayId=0 mSession=Session{b110e48 4427:1000} mClient=android.os.BinderProxy@d6e7573
+    mOwnerUid=1000 showForAllUsers=true package=com.vivo.upslide appop=NONE
+    mAttrs={(0,54)(48x908) gr=BOTTOM RIGHT CENTER sim={adjust=pan} layoutInDisplayCutoutMode=always ty=NAVIGATION_BAR_PANEL fmt=TRANSLUCENT if=DISABLE_HOVER_EVENT | INPUT_FEATURE_IGNORE_DRAG_EVENT receive insets ignoring z-order
+      fl=NOT_FOCUSABLE LAYOUT_IN_SCREEN HARDWARE_ACCELERATED
+      pfl=NO_MOVE_ANIMATION FIT_INSETS_CONTROLLED
+      bhv=DEFAULT
+      fitTypes=statusBars navigationBars captionBar systemOverlays
+      fitSides=
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true homeIndicatorState=-1 keepFullScreen=0 internalFlag=0x0 decorFitsSystemWindows=true forcedNavigationBarColor=false navigationBarColor=0 showChinBar=false relativeLayeringToIme=true aiImeLayeringToIme=false showSpaceRatio=-1.0 vivoFlags:0x0}
+    Requested w=48 h=908 mLayoutSeq=5255
+    mBaseLayer=251000 mSubLayer=0    mToken=WindowToken{9c33c30 type=2024 android.os.BinderProxy@d6e7573}
+    mViewVisibility=0x0 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w853dp h384dp 450dpi nrml long compactNeeded hdr widecg land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(0, 0 - 2400, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90 isEmbedding:false} s.12945 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mLastReportedConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w853dp h384dp 450dpi nrml long compactNeeded hdr widecg land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(0, 0 - 2400, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90 isEmbedding:false} s.12945 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false isSurfaceRetained=false
+    Frames: parent=[0,0][2400,1080] display=[0,0][2400,1080] frame=[2352,118][2400,1026] last=[2352,118][2400,1026] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{618b0e7 SideSlideGestureBar-Right}:
+      mSurface=Surface(name=VRI-SideSlideGestureBar-Right 11-30 01:13:37.675#3982)/@0x8b94d0b
+      Surface: shown=true      mDrawState=HAS_DRAWN       mLastHidden=false
+      mEnterAnimationPending=false
+    isOnScreen=true
+    isVisible=true
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    SurfPosition=Point(2352, 118)
+    mInterruptShowChinReason=-1
+  Window #2 Window{com.vivo.upslide:ca92583 u0 SideSlideGestureBar-Left type=2024}:
+    mDisplayId=0 mSession=Session{b110e48 4427:1000} mClient=android.os.BinderProxy@5794ee8
+    mOwnerUid=1000 showForAllUsers=true package=com.vivo.upslide appop=NONE
+    mAttrs={(0,54)(48x908) gr=BOTTOM LEFT CENTER sim={adjust=pan} layoutInDisplayCutoutMode=always ty=NAVIGATION_BAR_PANEL fmt=TRANSLUCENT if=DISABLE_HOVER_EVENT | INPUT_FEATURE_IGNORE_DRAG_EVENT receive insets ignoring z-order
+      fl=NOT_FOCUSABLE LAYOUT_IN_SCREEN HARDWARE_ACCELERATED
+      pfl=NO_MOVE_ANIMATION FIT_INSETS_CONTROLLED
+      bhv=DEFAULT
+      fitTypes=statusBars navigationBars captionBar systemOverlays
+      fitSides=
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true homeIndicatorState=-1 keepFullScreen=0 internalFlag=0x0 decorFitsSystemWindows=true forcedNavigationBarColor=false navigationBarColor=0 showChinBar=false relativeLayeringToIme=true aiImeLayeringToIme=false showSpaceRatio=-1.0 vivoFlags:0x0}
+    Requested w=48 h=908 mLayoutSeq=5255
+    mBaseLayer=251000 mSubLayer=0    mToken=WindowToken{b087194 type=2024 android.os.BinderProxy@5794ee8}
+    mViewVisibility=0x0 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w853dp h384dp 450dpi nrml long compactNeeded hdr widecg land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(0, 0 - 2400, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90 isEmbedding:false} s.12945 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mLastReportedConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w853dp h384dp 450dpi nrml long compactNeeded hdr widecg land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(0, 0 - 2400, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90 isEmbedding:false} s.12945 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false isSurfaceRetained=false
+    Frames: parent=[0,0][2400,1080] display=[0,0][2400,1080] frame=[0,118][48,1026] last=[0,118][48,1026] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{7887ea6 SideSlideGestureBar-Left}:
+      mSurface=Surface(name=VRI-SideSlideGestureBar-Left 11-30 01:13:35.667#3975)/@0x5acac69
+      Surface: shown=true      mDrawState=HAS_DRAWN       mLastHidden=false
+      mEnterAnimationPending=false
+    isOnScreen=true
+    isVisible=true
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    SurfPosition=Point(0, 118)
+    mInterruptShowChinReason=-1
+  Window #3 Window{com.vivo.upslide:bfa37e0 u0 SideSlideDisplayPanel type=2024}:
+    mDisplayId=0 mSession=Session{b110e48 4427:1000} mClient=android.os.BinderProxy@9d637c8
+    mOwnerUid=1000 showForAllUsers=true package=com.vivo.upslide appop=NONE
+    mAttrs={(0,0)(fillxfill) sim={adjust=pan} layoutInDisplayCutoutMode=shortEdges ty=NAVIGATION_BAR_PANEL fmt=TRANSLUCENT if=INPUT_FEATURE_IGNORE_DRAG_EVENT colorMode=COLOR_MODE_WIDE_COLOR_GAMUT
+      fl=NOT_FOCUSABLE NOT_TOUCHABLE LAYOUT_IN_SCREEN HARDWARE_ACCELERATED
+      pfl=NO_MOVE_ANIMATION
+      vsysui=LAYOUT_HIDE_NAVIGATION
+      bhv=DEFAULT
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true homeIndicatorState=-1 keepFullScreen=0 internalFlag=0x0 decorFitsSystemWindows=true forcedNavigationBarColor=false navigationBarColor=0 showChinBar=false relativeLayeringToIme=true aiImeLayeringToIme=false showSpaceRatio=-1.0 vivoFlags:0x0
+      vpflg=10}
+    Requested w=1080 h=2400 mLayoutSeq=750
+    mBaseLayer=251000 mSubLayer=0    mToken=WindowToken{6d74786 type=2024 android.os.BinderProxy@9d637c8}
+    mViewVisibility=0x8 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w853dp h384dp 450dpi nrml long compactNeeded hdr widecg land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(0, 0 - 2400, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90 isEmbedding:false} s.12945 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mLastReportedConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.171 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false isSurfaceRetained=false
+    Frames: parent=[0,0][1080,2400] display=[0,0][1080,2400] frame=[0,0][1080,2400] last=[0,0][1080,2400] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{b8a0001 SideSlideDisplayPanel}:
+      mDrawState=NO_SURFACE       mLastHidden=true
+      mEnterAnimationPending=false
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    SurfPosition=Point(0, 0)
+    mInterruptShowChinReason=-1
+  Window #4 Window{com.vivo.musicwidgetmix:1d2e985 u0 MusicCard type=2009}:
+    mDisplayId=0 mSession=Session{9d704d2 16411:u0a10169} mClient=android.os.BinderProxy@9fff3ef
+    mOwnerUid=10169 showForAllUsers=true package=com.vivo.musicwidgetmix appop=NONE
+    mAttrs={(0,0)(fillxfill) gr=BOTTOM CENTER_VERTICAL sim={adjust=pan} layoutInDisplayCutoutMode=shortEdges ty=KEYGUARD_DIALOG fmt=TRANSLUCENT
+      fl=NOT_FOCUSABLE NOT_TOUCH_MODAL LAYOUT_IN_SCREEN ALT_FOCUSABLE_IM SPLIT_TOUCH HARDWARE_ACCELERATED
+      vsysui=HIDE_NAVIGATION LAYOUT_HIDE_NAVIGATION IMMERSIVE IMMERSIVE_STICKY
+      bhv=SHOW_TRANSIENT_BARS_BY_SWIPE
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true homeIndicatorState=-1 keepFullScreen=0 internalFlag=0x0 decorFitsSystemWindows=true forcedNavigationBarColor=false navigationBarColor=0 showChinBar=false relativeLayeringToIme=true aiImeLayeringToIme=false showSpaceRatio=-1.0 vivoFlags:0x0}
+    Requested w=-1 h=-1 mLayoutSeq=296
+    mBaseLayer=191000 mSubLayer=0    mToken=WindowToken{827defc type=2009 android.os.BinderProxy@9fff3ef}
+    mViewVisibility=0x8 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w853dp h384dp 450dpi nrml long compactNeeded hdr widecg land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(0, 0 - 2400, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90 isEmbedding:false} s.12945 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mLastReportedConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?round ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 ?spacesystem typefaceChanged=0.0 eaMode=0}
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false isSurfaceRetained=false
+    Frames: parent=[0,0][2400,1080] display=[0,0][2400,1080] frame=[0,0][2400,1080] last=[0,0][2400,1080] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{2982f0b MusicCard}:
+      mDrawState=NO_SURFACE       mLastHidden=true
+      mEnterAnimationPending=false
+      mShownAlpha=0.0 mAlpha=1.0 mLastAlpha=0.0
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    Requested non-default-visibility types: navigationBars
+    mPrepareSyncSeqId=0
+    SurfPosition=Point(0, 0)
+    mInterruptShowChinReason=-1
+  Window #5 Window{com.android.systemui:416063e u0 ScreenDecorOverlayBottom type=2017}:
+    mDisplayId=0 mSession=Session{517cd89 4280:u0a10076} mClient=android.os.BinderProxy@ea6f9c0
+    mOwnerUid=10076 showForAllUsers=true package=com.android.systemui appop=NONE
+    mAttrs={(0,0)(wrapxfill) gr=RIGHT CENTER_HORIZONTAL sim={adjust=pan} layoutInDisplayCutoutMode=always ty=STATUS_BAR_SUB_PANEL fmt=TRANSLUCENT
+      fl=NOT_FOCUSABLE NOT_TOUCHABLE NOT_TOUCH_MODAL LAYOUT_IN_SCREEN FLAG_SLIPPERY
+      pfl=SHOW_FOR_ALL_USERS NO_MOVE_ANIMATION COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED TRUSTED_OVERLAY
+      vsysui=LAYOUT_STABLE
+      bhv=DEFAULT
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true homeIndicatorState=-1 keepFullScreen=0 internalFlag=0x0 decorFitsSystemWindows=true forcedNavigationBarColor=false navigationBarColor=0 showChinBar=false relativeLayeringToIme=true aiImeLayeringToIme=false showSpaceRatio=-1.0 vivoFlags:0x0}
+    Requested w=56 h=1080 mLayoutSeq=5249
+    mBaseLayer=181000 mSubLayer=0    mToken=WindowToken{7b106f9 type=2017 android.os.BinderProxy@ea6f9c0}
+    mViewVisibility=0x4 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mTouchableInsets=3 mGivenInsetsPending=false
+    touchable region=SkRegion()
+    mFullConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w853dp h384dp 450dpi nrml long compactNeeded hdr widecg land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(0, 0 - 2400, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90 isEmbedding:false} s.12945 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mLastReportedConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.171 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false isSurfaceRetained=false
+    Frames: parent=[0,0][2400,1080] display=[0,0][2400,1080] frame=[2344,0][2400,1080] last=[2344,0][2400,1080] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{ea44eda ScreenDecorOverlayBottom}:
+      mDrawState=NO_SURFACE       mLastHidden=true
+      mEnterAnimationPending=false
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    SurfPosition=Point(0, 2282)
+    mInterruptShowChinReason=-1
+  Window #6 Window{com.android.systemui:b9f4c90 u0 ScreenDecorOverlay type=2017}:
+    mDisplayId=0 mSession=Session{517cd89 4280:u0a10076} mClient=android.os.BinderProxy@a894f42
+    mOwnerUid=10076 showForAllUsers=true package=com.android.systemui appop=NONE
+    mAttrs={(0,0)(wrapxfill) gr=LEFT CENTER_HORIZONTAL sim={adjust=pan} layoutInDisplayCutoutMode=always ty=STATUS_BAR_SUB_PANEL fmt=TRANSLUCENT
+      fl=NOT_FOCUSABLE NOT_TOUCHABLE NOT_TOUCH_MODAL LAYOUT_IN_SCREEN FLAG_SLIPPERY
+      pfl=SHOW_FOR_ALL_USERS NO_MOVE_ANIMATION COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED TRUSTED_OVERLAY
+      vsysui=LAYOUT_STABLE
+      bhv=DEFAULT
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true homeIndicatorState=-1 keepFullScreen=0 internalFlag=0x0 decorFitsSystemWindows=true forcedNavigationBarColor=false navigationBarColor=0 showChinBar=false relativeLayeringToIme=true aiImeLayeringToIme=false showSpaceRatio=-1.0 vivoFlags:0x0}
+    Requested w=56 h=1080 mLayoutSeq=5247
+    mBaseLayer=181000 mSubLayer=0    mToken=WindowToken{1a90b53 type=2017 android.os.BinderProxy@a894f42}
+    mViewVisibility=0x4 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mTouchableInsets=3 mGivenInsetsPending=false
+    touchable region=SkRegion()
+    mFullConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w853dp h384dp 450dpi nrml long compactNeeded hdr widecg land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(0, 0 - 2400, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90 isEmbedding:false} s.12945 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mLastReportedConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?round ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 ?spacesystem typefaceChanged=0.0 eaMode=0}
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false isSurfaceRetained=false
+    Frames: parent=[0,0][2400,1080] display=[0,0][2400,1080] frame=[0,0][56,1080] last=[0,0][56,1080] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{f36e085 ScreenDecorOverlay}:
+      mDrawState=NO_SURFACE       mLastHidden=true
+      mEnterAnimationPending=false
+      mShownAlpha=0.0 mAlpha=1.0 mLastAlpha=0.0
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    SurfPosition=Point(0, 0)
+    mInterruptShowChinReason=-1
+  Window #7 Window{com.android.systemui:71ab9d5 u0 NotificationShade type=2040}:
+    mDisplayId=0 mSession=Session{517cd89 4280:u0a10076} mClient=android.os.BinderProxy@1de17bf
+    mOwnerUid=10076 showForAllUsers=true package=com.android.systemui appop=NONE
+    mAttrs={(0,0)(fillxfill) gr=TOP CENTER_VERTICAL sim={adjust=pan} layoutInDisplayCutoutMode=always ty=NOTIFICATION_SHADE fmt=TRANSLUCENT colorMode=COLOR_MODE_WIDE_COLOR_GAMUT
+      fl=NOT_FOCUSABLE TOUCHABLE_WHEN_WAKING WATCH_OUTSIDE_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=OPTIMIZE_MEASURE COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
+      bhv=SHOW_TRANSIENT_BARS_BY_SWIPE
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true homeIndicatorState=-1 keepFullScreen=0 internalFlag=0x0 decorFitsSystemWindows=true forcedNavigationBarColor=false navigationBarColor=0 showChinBar=false relativeLayeringToIme=true aiImeLayeringToIme=false showSpaceRatio=-1.0 materialBlurUseNpu true materialBlurMaxBlurRadii=[0.2, 0.32, 0.8] vivoFlags:0x0
+      vpflg=11}
+    Requested w=1080 h=2400 mLayoutSeq=3344
+    mBaseLayer=171000 mSubLayer=0    mToken=WindowToken{25a1e51 type=2040 android.os.BinderProxy@3ea59de}
+    mViewVisibility=0x4 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mTouchableInsets=3 mGivenInsetsPending=false
+    touchable region=SkRegion()
+    mFullConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w853dp h384dp 450dpi nrml long compactNeeded hdr widecg land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(0, 0 - 2400, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90 isEmbedding:false} s.12945 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mLastReportedConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.6598 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false isSurfaceRetained=false
+    Frames: parent=[0,0][1080,2400] display=[0,0][1080,2400] frame=[0,0][1080,2400] last=[0,0][1080,2400] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{35551fc NotificationShade}:
+      mDrawState=NO_SURFACE       mLastHidden=true
+      mEnterAnimationPending=false
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    SurfPosition=Point(0, 0)
+    mInterruptShowChinReason=-1
+  Window #8 Window{com.android.systemui:1da1fbd u0 StatusBar type=2000}:
+    mDisplayId=0 mSession=Session{517cd89 4280:u0a10076} mClient=android.os.BinderProxy@24b8167
+    mOwnerUid=10076 showForAllUsers=true package=com.android.systemui appop=NONE
+    mAttrs={(0,0)(fillx118) gr=TOP CENTER_VERTICAL sim={adjust=pan} layoutInDisplayCutoutMode=always ty=STATUS_BAR fmt=TRANSLUCENT if=INPUT_FEATURE_IGNORE_DRAG_EVENT
+      fl=NOT_FOCUSABLE HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
+      bhv=DEFAULT
+      providedInsets:
+        InsetsFrameProvider: {id=#47c80000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=118, right=0, bottom=0}}
+        InsetsFrameProvider: {id=#47c80006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=118, right=0, bottom=0}}
+        InsetsFrameProvider: {id=#47c80005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=34, right=0, bottom=0}}
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true
+      paramsForRotation:
+        ROTATION_0={(0,0)(fillx118) gr=TOP CENTER_VERTICAL layoutInDisplayCutoutMode=always ty=STATUS_BAR fmt=TRANSLUCENT if=INPUT_FEATURE_IGNORE_DRAG_EVENT
+          fl=NOT_FOCUSABLE DRAWS_SYSTEM_BAR_BACKGROUNDS
+          pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
+          bhv=DEFAULT
+          providedInsets:
+            InsetsFrameProvider: {id=#47c80000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=118, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#47c80006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=118, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#47c80005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=118, right=0, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=34, right=0, bottom=0}}
+          frameRateBoostOnTouch=true
+          dvrrWindowFrameRateHint=true homeIndicatorState=-1 keepFullScreen=0 internalFlag=0x0 decorFitsSystemWindows=true forcedNavigationBarColor=false navigationBarColor=0 showChinBar=false relativeLayeringToIme=true aiImeLayeringToIme=false showSpaceRatio=-1.0 vivoFlags:0x0}
+        ROTATION_90={(0,0)(fillx118) gr=TOP CENTER_VERTICAL layoutInDisplayCutoutMode=always ty=STATUS_BAR fmt=TRANSLUCENT if=INPUT_FEATURE_IGNORE_DRAG_EVENT
+          fl=NOT_FOCUSABLE DRAWS_SYSTEM_BAR_BACKGROUNDS
+          pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
+          bhv=DEFAULT
+          providedInsets:
+            InsetsFrameProvider: {id=#47c80000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=118, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#47c80006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=118, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#47c80005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=118, right=0, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=34, right=0, bottom=0}}
+          frameRateBoostOnTouch=true
+          dvrrWindowFrameRateHint=true homeIndicatorState=-1 keepFullScreen=0 internalFlag=0x0 decorFitsSystemWindows=true forcedNavigationBarColor=false navigationBarColor=0 showChinBar=false relativeLayeringToIme=true aiImeLayeringToIme=false showSpaceRatio=-1.0 vivoFlags:0x0}
+        ROTATION_180={(0,0)(fillx118) gr=TOP CENTER_VERTICAL layoutInDisplayCutoutMode=always ty=STATUS_BAR fmt=TRANSLUCENT if=INPUT_FEATURE_IGNORE_DRAG_EVENT
+          fl=NOT_FOCUSABLE DRAWS_SYSTEM_BAR_BACKGROUNDS
+          pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
+          bhv=DEFAULT
+          providedInsets:
+            InsetsFrameProvider: {id=#47c80000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=118, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#47c80006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=118, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#47c80005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=118, right=0, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=34, right=0, bottom=0}}
+          frameRateBoostOnTouch=true
+          dvrrWindowFrameRateHint=true homeIndicatorState=-1 keepFullScreen=0 internalFlag=0x0 decorFitsSystemWindows=true forcedNavigationBarColor=false navigationBarColor=0 showChinBar=false relativeLayeringToIme=true aiImeLayeringToIme=false showSpaceRatio=-1.0 vivoFlags:0x0}
+        ROTATION_270={(0,0)(fillx118) gr=TOP CENTER_VERTICAL layoutInDisplayCutoutMode=always ty=STATUS_BAR fmt=TRANSLUCENT if=INPUT_FEATURE_IGNORE_DRAG_EVENT
+          fl=NOT_FOCUSABLE DRAWS_SYSTEM_BAR_BACKGROUNDS
+          pfl=COLOR_SPACE_AGNOSTIC FIT_INSETS_CONTROLLED
+          bhv=DEFAULT
+          providedInsets:
+            InsetsFrameProvider: {id=#47c80000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=118, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#47c80006, index=0, type=tappableElement, source=FRAME, flags=[], insetsSize=Insets{left=0, top=118, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#47c80005, index=0, type=mandatorySystemGestures, source=FRAME, flags=[], insetsSize=Insets{left=0, top=118, right=0, bottom=0}, mMinimalInsetsSizeInDisplayCutoutSafe=Insets{left=0, top=34, right=0, bottom=0}}
+          frameRateBoostOnTouch=true
+          dvrrWindowFrameRateHint=true homeIndicatorState=-1 keepFullScreen=0 internalFlag=0x0 decorFitsSystemWindows=true forcedNavigationBarColor=false navigationBarColor=0 showChinBar=false relativeLayeringToIme=true aiImeLayeringToIme=false showSpaceRatio=-1.0 vivoFlags:0x0} homeIndicatorState=-1 keepFullScreen=0 internalFlag=0x0 decorFitsSystemWindows=true forcedNavigationBarColor=false navigationBarColor=0 showChinBar=false relativeLayeringToIme=true aiImeLayeringToIme=false showSpaceRatio=-1.0 vivoFlags:0x0
+      vpflg=10}
+    Requested w=2400 h=118 mLayoutSeq=5255
+    mBaseLayer=151000 mSubLayer=0    mToken=WindowToken{83dab14 type=2000 android.os.BinderProxy@97a4126}
+    mViewVisibility=0x0 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mTouchableInsets=3 mGivenInsetsPending=false
+    touchable region=SkRegion((0,0,2400,118))
+    mFullConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w853dp h384dp 450dpi nrml long compactNeeded hdr widecg land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(0, 0 - 2400, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90 isEmbedding:false} s.12945 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mLastReportedConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w853dp h384dp 450dpi nrml long compactNeeded hdr widecg land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(0, 0 - 2400, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90 isEmbedding:false} s.12821 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mHasSurface=true isReadyForDisplay()=false mWindowRemovalAllowed=false isSurfaceRetained=false
+    Frames: parent=[0,0][2400,1080] display=[0,0][2400,1080] frame=[0,0][2400,118] last=[0,0][2400,118] insetsChanged=false
+     surface=[0,0][0,0]
+    ContainerAnimator:
+      mLeash=Surface(name=Surface(name=1da1fbd StatusBar 11-29 23:15:29.880#62)/@0xff51b57 - animation-leash of insets_animation 11-30 01:13:35.452#3966)/@0x4eefc0a mAnimationType=insets_animation
+      Animation: com.android.server.wm.InsetsSourceProvider$ControlAdapter@4488c7b
+        ControlAdapter mCapturedLeash=Surface(name=Surface(name=1da1fbd StatusBar 11-29 23:15:29.880#62)/@0xff51b57 - animation-leash of insets_animation 11-30 01:13:35.452#3966)/@0x4eefc0a
+    WindowStateAnimator{67f52ef StatusBar}:
+      mSurface=Surface(name=VRI-StatusBar 11-29 23:15:30.154#96)/@0x52a5c56
+      Surface: shown=true      mDrawState=HAS_DRAWN       mLastHidden=false
+      mEnterAnimationPending=false
+    isOnScreen=true
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    SurfPosition=Point(0, 0)
+    mInterruptShowChinReason=1
+  Window #9 Window{com.android.systemui:2935ff3 u0 ShellDropTarget type=2038}:
+    mDisplayId=0 mSession=Session{517cd89 4280:u0a10076} mClient=android.os.BinderProxy@fa71475
+    mOwnerUid=10076 showForAllUsers=true package=com.android.systemui appop=SYSTEM_ALERT_WINDOW
+    mAttrs={(0,0)(fillxfill) sim={adjust=pan} layoutInDisplayCutoutMode=always ty=APPLICATION_OVERLAY fmt=TRANSLUCENT
+      fl=NOT_FOCUSABLE HARDWARE_ACCELERATED
+      pfl=SHOW_FOR_ALL_USERS NO_MOVE_ANIMATION FIT_INSETS_CONTROLLED INTERCEPT_GLOBAL_DRAG_AND_DROP
+      bhv=DEFAULT
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true homeIndicatorState=-1 keepFullScreen=0 internalFlag=0x0 decorFitsSystemWindows=true forcedNavigationBarColor=false navigationBarColor=0 showChinBar=false relativeLayeringToIme=true aiImeLayeringToIme=false showSpaceRatio=-1.0 vivoFlags:0x0}
+    Requested w=1080 h=2400 mLayoutSeq=20
+    mBaseLayer=111000 mSubLayer=0    mToken=WindowToken{6e704e5 type=2038 android.os.BinderProxy@6ced76}
+    mViewVisibility=0x4 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w853dp h384dp 450dpi nrml long compactNeeded hdr widecg land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(0, 0 - 2400, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90 isEmbedding:false} s.12945 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mLastReportedConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?round ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 ?spacesystem typefaceChanged=0.0 eaMode=0}
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false isSurfaceRetained=false
+    Frames: parent=[0,0][1080,2400] display=[0,0][1080,2400] frame=[0,0][1080,2400] last=[0,0][1080,2400] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{e8bc3ce ShellDropTarget}:
+      mDrawState=NO_SURFACE       mLastHidden=true
+      mEnterAnimationPending=false
+      mShownAlpha=0.0 mAlpha=1.0 mLastAlpha=0.0
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    SurfPosition=Point(0, 0)
+    mInterruptShowChinReason=-1
+  Window #10 Window{android:b773f20 u0 RatioSwitchButtonView type=2999}:
+    mDisplayId=0 mSession=Session{7ad71ce 2409:1000} mClient=android.view.ViewRootImpl$W@96aeea1
+    mOwnerUid=1000 showForAllUsers=true package=android appop=NONE
+    mAttrs={(0,0)(fillxfill) sim={adjust=pan} ty=2999 fmt=TRANSPARENT or=SCREEN_ORIENTATION_BEHIND
+      fl=NOT_FOCUSABLE LAYOUT_IN_SCREEN ALT_FOCUSABLE_IM HARDWARE_ACCELERATED
+      pfl=SHOW_FOR_ALL_USERS TRUSTED_OVERLAY
+      bhv=DEFAULT
+      fitTypes=navigationBars captionBar systemOverlays
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true homeIndicatorState=-1 keepFullScreen=0 internalFlag=0x0 decorFitsSystemWindows=true forcedNavigationBarColor=false navigationBarColor=0 showChinBar=false relativeLayeringToIme=true aiImeLayeringToIme=false showSpaceRatio=-1.0 vivoFlags:0x0}
+    Requested w=-1 h=-1 mLayoutSeq=5255
+    mBaseLayer=31000 mSubLayer=0    mToken=WindowToken{8c2d8c6 type=2999 android.view.ViewRootImpl$W@96aeea1}
+    mViewVisibility=0x8 mHaveFrame=false mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w853dp h384dp 450dpi nrml long compactNeeded hdr widecg land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(0, 0 - 2400, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90 isEmbedding:false} s.12945 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mLastReportedConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?round ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 ?spacesystem typefaceChanged=0.0 eaMode=0}
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false isSurfaceRetained=false
+    Frames: parent=[0,0][0,0] display=[0,0][0,0] frame=[0,0][0,0] last=[0,0][0,0] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{a3800c9 RatioSwitchButtonView}:
+      mDrawState=NO_SURFACE       mLastHidden=true
+      mEnterAnimationPending=false
+      mShownAlpha=0.0 mAlpha=1.0 mLastAlpha=0.0
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    SurfPosition=Point(0, 0)
+    mInterruptShowChinReason=-1
+  Window #11 Window{dev.jason.com.google.android.inputmethod.latin:aa825de u0 InputMethod type=2011}:
+    mDisplayId=0 mSession=Session{38ad8f5 7159:u0a10325} mClient=android.os.BinderProxy@cff6119
+    mOwnerUid=10325 showForAllUsers=false package=dev.jason.com.google.android.inputmethod.latin appop=NONE
+    mAttrs={(0,0)(wrapxwrap) gr=BOTTOM CENTER_VERTICAL sim={adjust=pan forwardNavigation} ty=INPUT_METHOD fmt=TRANSPARENT wanim=0x1030056 receive insets ignoring z-order
+      fl=NOT_FOCUSABLE LAYOUT_IN_SCREEN SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=EDGE_TO_EDGE_ENFORCED FIT_INSETS_CONTROLLED
+      bhv=DEFAULT
+      fitTypes=statusBars navigationBars
+      fitSides=LEFT TOP RIGHT
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true homeIndicatorState=-1 keepFullScreen=0 internalFlag=0x0 decorFitsSystemWindows=true forcedNavigationBarColor=true navigationBarColor=-1 showChinBar=false relativeLayeringToIme=true aiImeLayeringToIme=false showSpaceRatio=-1.0 vivoFlags:0x0}
+    Requested w=0 h=0 mLayoutSeq=127
+    mIsImWindow=true mIsWallpaper=false mIsFloatingLayer=true
+    mBaseLayer=131000 mSubLayer=0    mToken=WindowToken{41d6846 type=2011 android.os.Binder@37fde7a}
+    mViewVisibility=0x8 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mTouchableInsets=3 mGivenInsetsPending=false
+    touchable region=SkRegion()
+    mFullConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w853dp h384dp 450dpi nrml long compactNeeded hdr widecg land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(0, 0 - 2400, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90 isEmbedding:false} s.12945 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mLastReportedConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?round ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined isEmbedding:false} ?fontWeightAdjustment themeId=0 themeParameter=0 nightModeLevel = -1 ?spacesystem typefaceChanged=0.0 eaMode=0}
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false isSurfaceRetained=false
+    Frames: parent=[0,118][1080,2400] display=[0,118][1080,2400] frame=[540,2400][540,2400] last=[540,2400][540,2400] insetsChanged=false
+     surface=[0,0][0,0]
+    ContainerAnimator:
+      mLeash=Surface(name=Surface(name=aa825de InputMethod 11-29 23:15:42.134#156)/@0xd000cdb - animation-leash of insets_animation 11-30 01:13:35.533#3974)/@0xfd37a98 mAnimationType=insets_animation
+      Animation: com.android.server.wm.InsetsSourceProvider$ControlAdapter@5f5b2f1
+        ControlAdapter mCapturedLeash=Surface(name=Surface(name=aa825de InputMethod 11-29 23:15:42.134#156)/@0xd000cdb - animation-leash of insets_animation 11-30 01:13:35.533#3974)/@0xfd37a98
+    WindowStateAnimator{c8978d0 InputMethod}:
+      mDrawState=NO_SURFACE       mLastHidden=true
+      mEnterAnimationPending=false
+      mShownAlpha=0.0 mAlpha=1.0 mLastAlpha=0.0
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    SurfPosition=Point(540, 2400)
+    mInterruptShowChinReason=-1
+  Window #12 Window{40f8791 u0 com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity type=1}:
+    mDisplayId=0 taskId=13300 mSession=Session{ab00f15 28143:u0a10500} mClient=android.os.BinderProxy@dd33db8
+    mOwnerUid=10500 showForAllUsers=false package=com.valvesoftware.l4d2 appop=NONE
+    mAttrs={(0,0)(fillxfill) sim={adjust=pan} layoutInDisplayCutoutMode=always ty=BASE_APPLICATION fmt=TRANSLUCENT wanim=0x1030001 sysuil=true
+      fl=KEEP_SCREEN_ON LAYOUT_IN_SCREEN FULLSCREEN LAYOUT_INSET_DECOR SPLIT_TOUCH HARDWARE_ACCELERATED
+      pfl=NO_MOVE_ANIMATION FIT_INSETS_CONTROLLED
+      rh=4
+      vsysui=HIDE_NAVIGATION FULLSCREEN LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN IMMERSIVE_STICKY
+      bhv=SHOW_TRANSIENT_BARS_BY_SWIPE
+      fitSides=
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true homeIndicatorState=-1 keepFullScreen=0 internalFlag=0x0 decorFitsSystemWindows=true forcedNavigationBarColor=true navigationBarColor=0 showChinBar=false relativeLayeringToIme=true aiImeLayeringToIme=false showSpaceRatio=-1.0 vivoFlags:0x0}
+    Requested w=2400 h=1080 mLayoutSeq=5255
+    mBaseLayer=21000 mSubLayer=0    mToken=ActivityRecord{131325622 u0 com.valvesoftware.l4d2/.L4D2Activity t13300 d0}
+    mActivityRecord=ActivityRecord{131325622 u0 com.valvesoftware.l4d2/.L4D2Activity t13300 d0}
+    drawnStateEvaluated=true    mightAffectAllDrawn=true
+    mViewVisibility=0x0 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w815dp h342dp 450dpi nrml long compactNeeded hdr widecg land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(107, 0 - 2400, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_90 isEmbedding:false} s.4 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mLastReportedConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w815dp h342dp 450dpi nrml long compactNeeded hdr widecg land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(107, 0 - 2400, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_90 isEmbedding:false} s.4 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 2400, 1080), taskFragmentBounds=Rect(0, 0 - 2400, 1080), scaleInVivoMultiTask=1.0, ponitInVivoMultiTask=Point(0, 0)}
+    mHasSurface=true isReadyForDisplay()=true mWindowRemovalAllowed=false isSurfaceRetained=false
+    Frames: parent=[0,0][2400,1080] display=[0,0][2400,1080] frame=[0,0][2400,1080] last=[0,0][2400,1080] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{d88ced6 com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity}:
+      mSurface=Surface(name=VRI-com.valvesoftware.l4d2/com.valvesoftware.l4d2.L4D2Activity 11-30 01:13:35.450#3965)/@0x16297c9
+      Surface: shown=true      mDrawState=HAS_DRAWN       mLastHidden=false
+      mEnterAnimationPending=false
+    isOnScreen=true
+    isVisible=true
+    keepClearAreas: restricted=[], unrestricted=[]
+    Requested non-default-visibility types: statusBars navigationBars captionBar
+    mPrepareSyncSeqId=0
+    SurfPosition=Point(0, 0)
+    mInterruptShowChinReason=-1
+  Window #13 Window{com.vivo.hiboard:76f723b u0 HiBoard type=2}:
+    mDisplayId=0 taskId=13 mSession=Session{f549a63 7585:u0a10124} mClient=android.os.BinderProxy@feee0ca
+    mOwnerUid=10124 showForAllUsers=false package=com.vivo.hiboard appop=NONE
+    mAttrs={(-1080,0)(fillxfill) gr=CENTER sim={adjust=resize} layoutInDisplayCutoutMode=shortEdges ty=APPLICATION fmt=RGBA_8888 colorMode=COLOR_MODE_WIDE_COLOR_GAMUT
+      fl=NOT_FOCUSABLE NOT_TOUCHABLE LAYOUT_IN_SCREEN LAYOUT_NO_LIMITS HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=INTERCEPT_GLOBAL_DRAG_AND_DROP
+      vsysui=LAYOUT_HIDE_NAVIGATION
+      bhv=DEFAULT
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true homeIndicatorState=-1 keepFullScreen=0 internalFlag=0x0 decorFitsSystemWindows=true forcedNavigationBarColor=false navigationBarColor=0 showChinBar=false relativeLayeringToIme=true aiImeLayeringToIme=false showSpaceRatio=-1.0 materialBlurUseNpu true materialBlurMaxBlurRadii=[0.24, 0.56, 0.64] vivoFlags:0x0}
+    Requested w=1080 h=2400 mLayoutSeq=5239
+    mBaseLayer=21000 mSubLayer=0    mToken=ActivityRecord{263893248 u0 com.bbk.launcher2/.Launcher t13 d0}
+    mActivityRecord=ActivityRecord{263893248 u0 com.bbk.launcher2/.Launcher t13 d0}
+    drawnStateEvaluated=true    mightAffectAllDrawn=false
+    mViewVisibility=0x8 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.145 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mLastReportedConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.144 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 1080, 2400), taskFragmentBounds=Rect(0, 0 - 1080, 2400), scaleInVivoMultiTask=1.0, ponitInVivoMultiTask=Point(0, 0)}
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false isSurfaceRetained=false
+    Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[-1080,0][0,2400] last=[-1080,0][0,2400] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{7ca1182 HiBoard}:
+      mDrawState=NO_SURFACE       mLastHidden=true
+      mEnterAnimationPending=false
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    SurfPosition=Point(-1080, 0)
+    mInterruptShowChinReason=-1
+  Window #14 Window{com.vivo.globalsearch:273b2e7 u0 com.vivo.globalsearch.searchwindow type=2}:
+    mDisplayId=0 taskId=13 mSession=Session{6d5b318 7527:u0a10120} mClient=android.os.BinderProxy@44648a6
+    mOwnerUid=10120 showForAllUsers=false package=com.vivo.globalsearch appop=NONE
+    mAttrs={(-3080,0)(fillxfill) gr=CENTER sim={adjust=pan} layoutInDisplayCutoutMode=shortEdges ty=APPLICATION fmt=RGBA_8888 colorMode=COLOR_MODE_WIDE_COLOR_GAMUT
+      fl=NOT_FOCUSABLE NOT_TOUCHABLE LAYOUT_IN_SCREEN LAYOUT_NO_LIMITS HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=NO_MOVE_ANIMATION FIT_INSETS_CONTROLLED
+      bhv=DEFAULT
+      fitSides=
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true homeIndicatorState=-1 keepFullScreen=0 internalFlag=0x0 decorFitsSystemWindows=true forcedNavigationBarColor=false navigationBarColor=0 showChinBar=false relativeLayeringToIme=true aiImeLayeringToIme=false showSpaceRatio=-1.0 vivoFlags:0x0
+      vpflg=1}
+    Requested w=-1 h=-1 mLayoutSeq=133
+    mBaseLayer=21000 mSubLayer=0    mToken=ActivityRecord{263893248 u0 com.bbk.launcher2/.Launcher t13 d0}
+    mActivityRecord=ActivityRecord{263893248 u0 com.bbk.launcher2/.Launcher t13 d0}
+    drawnStateEvaluated=true    mightAffectAllDrawn=false
+    mViewVisibility=0x8 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.145 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mLastReportedConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.144 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 1080, 2400), taskFragmentBounds=Rect(0, 0 - 1080, 2400), scaleInVivoMultiTask=1.0, ponitInVivoMultiTask=Point(0, 0)}
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false isSurfaceRetained=false
+    Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[-3080,0][-2000,2400] last=[-3080,0][-2000,2400] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{34e4cd com.vivo.globalsearch.searchwindow}:
+      mDrawState=NO_SURFACE       mLastHidden=true
+      mEnterAnimationPending=false
+      mShownAlpha=0.0 mAlpha=1.0 mLastAlpha=0.0
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    SurfPosition=Point(-3080, 0)
+    mInterruptShowChinReason=-1
+  Window #15 Window{5811bd7 u0 com.bbk.launcher2/com.bbk.launcher2.Launcher type=1}:
+    mDisplayId=0 taskId=13 mSession=Session{60fa35b 4584:u0a10097} mClient=android.os.BinderProxy@d54ff56
+    mOwnerUid=10097 showForAllUsers=false package=com.bbk.launcher2 appop=NONE
+    mAttrs={(0,0)(fillxfill) sim={adjust=nothing} layoutInDisplayCutoutMode=always ty=BASE_APPLICATION fmt=TRANSPARENT wanim=0x7f13068d colorMode=COLOR_MODE_WIDE_COLOR_GAMUT
+      fl=LAYOUT_IN_SCREEN LAYOUT_NO_LIMITS LAYOUT_INSET_DECOR SHOW_WALLPAPER SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=NO_MOVE_ANIMATION EDGE_TO_EDGE_ENFORCED FIT_INSETS_CONTROLLED INTERCEPT_GLOBAL_DRAG_AND_DROP
+      rh=4
+      vsysui=LAYOUT_STABLE LAYOUT_HIDE_NAVIGATION LAYOUT_FULLSCREEN
+      bhv=DEFAULT
+      fitSides=
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true homeIndicatorState=-1 keepFullScreen=2 internalFlag=0x0 decorFitsSystemWindows=true forcedNavigationBarColor=true navigationBarColor=-16777216 showChinBar=false relativeLayeringToIme=true aiImeLayeringToIme=false showSpaceRatio=-1.0 vivoFlags:0x0}
+    Requested w=1080 h=2400 mLayoutSeq=5239
+    mBaseLayer=21000 mSubLayer=0    mToken=ActivityRecord{263893248 u0 com.bbk.launcher2/.Launcher t13 d0}
+    mActivityRecord=ActivityRecord{263893248 u0 com.bbk.launcher2/.Launcher t13 d0}
+    drawnStateEvaluated=true    mightAffectAllDrawn=true
+    mViewVisibility=0x8 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.145 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mLastReportedConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.144 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 1080, 2400), taskFragmentBounds=Rect(0, 0 - 1080, 2400), scaleInVivoMultiTask=1.0, ponitInVivoMultiTask=Point(0, 0)}
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false isSurfaceRetained=false
+    Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[0,0][1080,2400] last=[0,0][1080,2400] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{d831a64 com.bbk.launcher2/com.bbk.launcher2.Launcher}:
+      mDrawState=NO_SURFACE       mLastHidden=true
+      mEnterAnimationPending=false
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    SurfPosition=Point(0, 0)
+    mInterruptShowChinReason=-1
+  Window #16 Window{98671f7 u0 com.android.settings/com.android.settings.Settings type=1}:
+    mDisplayId=0 taskId=13274 mSession=Session{8ed152a 18632:1000} mClient=android.os.BinderProxy@69f59f6
+    mOwnerUid=1000 showForAllUsers=false package=com.android.settings appop=NONE
+    mAttrs={(0,0)(fillxfill) sim={state=always_hidden adjust=pan forwardNavigation} layoutInDisplayCutoutMode=always ty=BASE_APPLICATION wanim=0x1030001
+      fl=LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=NO_MOVE_ANIMATION EDGE_TO_EDGE_ENFORCED FIT_INSETS_CONTROLLED
+      rh=4
+      vsysui=LIGHT_STATUS_BAR
+      bhv=DEFAULT
+      fitSides=
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true homeIndicatorState=-1 keepFullScreen=2 internalFlag=0x0 decorFitsSystemWindows=true forcedNavigationBarColor=true navigationBarColor=0 showChinBar=false relativeLayeringToIme=true aiImeLayeringToIme=false showSpaceRatio=-1.0 vivoFlags:0x0}
+    Requested w=1080 h=2400 mLayoutSeq=4709
+    mBaseLayer=21000 mSubLayer=0    mToken=ActivityRecord{26611438 u0 com.android.settings/.Settings t13274 d0}
+    mActivityRecord=ActivityRecord{26611438 u0 com.android.settings/.Settings t13274 d0}
+    drawnStateEvaluated=true    mightAffectAllDrawn=true
+    mViewVisibility=0x8 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.73 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mLastReportedConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.62 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mLastReportedActivityWindowInfo=ActivityWindowInfo{isEmbedded=false, taskBounds=Rect(0, 0 - 1080, 2400), taskFragmentBounds=Rect(0, 0 - 1080, 2400), scaleInVivoMultiTask=1.0, ponitInVivoMultiTask=Point(0, 0)}
+    mHasSurface=false isReadyForDisplay()=false mWindowRemovalAllowed=false isSurfaceRetained=false
+    Frames: parent=[0,0][1080,2400] display=[0,0][1080,2400] frame=[0,0][1080,2400] last=[0,0][1080,2400] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{1c97557 com.android.settings/com.android.settings.Settings}:
+      mDrawState=NO_SURFACE       mLastHidden=true
+      mEnterAnimationPending=false
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    SurfPosition=Point(0, 0)
+    mInterruptShowChinReason=-1
+  Window #17 Window{com.vivo.livewallpaper.box:5ad9cf0 u0 com.vivo.livewallpaper.box.wallpaper.LightShadow type=2013}:
+    mDisplayId=0 mSession=Session{38e99fc 4721:u0a10126} mClient=android.os.BinderProxy@276e133
+    mOwnerUid=10126 showForAllUsers=false package=com.vivo.livewallpaper.box appop=NONE
+    mAttrs={(0,0)(1080x2400) gr=TOP START CENTER layoutInDisplayCutoutMode=always ty=WALLPAPER fmt=RGBX_8888 wanim=0x103031d
+      fl=NOT_FOCUSABLE NOT_TOUCHABLE LAYOUT_IN_SCREEN LAYOUT_NO_LIMITS SCALED LAYOUT_INSET_DECOR
+      pfl=WANTS_OFFSET_NOTIFICATIONS
+      bhv=DEFAULT
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true homeIndicatorState=-1 keepFullScreen=0 internalFlag=0x0 decorFitsSystemWindows=true forcedNavigationBarColor=false navigationBarColor=0 showChinBar=false relativeLayeringToIme=true aiImeLayeringToIme=false showSpaceRatio=-1.0 vivoFlags:0x0}
+    Requested w=1080 h=2400 mLayoutSeq=5239
+    mIsImWindow=false mIsWallpaper=true mIsFloatingLayer=true
+    mBaseLayer=11000 mSubLayer=0    mToken=WallpaperWindowToken{637722d showWhenLocked=true}
+    mViewVisibility=0x0 mHaveFrame=true mObscured=false
+    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]
+    mFullConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w853dp h384dp 450dpi nrml long compactNeeded hdr widecg land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(0, 0 - 2400, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90 isEmbedding:false} s.12945 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mLastReportedConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w384dp h853dp 450dpi nrml long compactNeeded hdr widecg port night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0 isEmbedding:false} s.12821 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+    mHasSurface=true isReadyForDisplay()=false mWindowRemovalAllowed=false isSurfaceRetained=false
+    Frames: parent=[0,0][1080,2400] display=[-100000,-100000][100000,100000] frame=[0,0][1080,2400] last=[0,0][1080,2400] insetsChanged=false
+     surface=[0,0][0,0]
+    WindowStateAnimator{aa4d091 com.vivo.livewallpaper.box.wallpaper.LightShadow}:
+      mSurface=Surface(name=WallpaperService-com.vivo.livewallpaper.box 11-29 23:15:30.098#81)/@0x8706e64
+      Surface: shown=false      mDrawState=HAS_DRAWN       mLastHidden=true
+      mEnterAnimationPending=false
+    mWallpaperX=0.0 mWallpaperY=0.5
+    mWallpaperZoomOut=0.0
+    isOnScreen=false
+    isVisible=false
+    keepClearAreas: restricted=[], unrestricted=[]
+    mPrepareSyncSeqId=0
+    SurfPosition=Point(0, 0)
+    mInterruptShowChinReason=-1
+
+  mGlobalConfiguration={0.9 515mcc3mnc [en_US] ldltr sw384dp w853dp h384dp 450dpi nrml long compactNeeded hdr widecg land night finger -keyb/v/h -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(0, 0 - 2400, 1080) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90 isEmbedding:false} s.12945 fontWeightAdjustment=0 themeId=-1 themeParameter=0 nightModeLevel = -1 spacesystem typefaceChanged=0.0 eaMode=1}
+  mHasPermanentDpad=false
+  mTopFocusedDisplayId=0
+  Minimum task size of display#0 220
+  mBlurEnabled=true
+  mDisableSecureWindows=false
+ mHighResSnapshotScale=1.0
+ mSnapshotEnabled=true
+ SnapshotCache Task
+   Entry token=13274
+     topApp=ActivityRecord{26611438 u0 com.android.settings/.Settings t13274 d0}
+     snapshot=TaskSnapshot{ mId=1795972120253 mCaptureTime=6805746681309 mTopActivityComponent=com.android.settings/.homepage.SettingsHomepageActivity mSnapshot=android.hardware.HardwareBuffer@cd1a844 (1080x2400) mColorSpace=Display P3 (id=7, model=RGB) mOrientation=1 mRotation=0 mTaskSize=Point(1080, 2400) mContentInsets=[0,118][0,54] mLetterboxInsets=[0,0][0,0] mIsLowResolution=false mIsRealSnapshot=true mWindowingMode=1 mAppearance=0 mVivoBarAppearance=0 mIsTranslucent=false mHasImeSurface=false mInternalReferences=2 mWriteToParcelCount=0 mUiMode=21 mDensityDpi=450
+   Entry token=13
+     topApp=ActivityRecord{263893248 u0 com.bbk.launcher2/.Launcher t13 d0}
+     snapshot=TaskSnapshot{ mId=1795970563324 mCaptureTime=5248818862059 mTopActivityComponent=com.bbk.launcher2/.Launcher mSnapshot=android.hardware.HardwareBuffer@f218d2d (1080x2400) mColorSpace=Display P3 (id=7, model=RGB) mOrientation=1 mRotation=0 mTaskSize=Point(1080, 2400) mContentInsets=[0,118][0,54] mLetterboxInsets=[0,0][0,0] mIsLowResolution=false mIsRealSnapshot=true mWindowingMode=1 mAppearance=0 mVivoBarAppearance=0 mIsTranslucent=true mHasImeSurface=false mInternalReferences=2 mWriteToParcelCount=0 mUiMode=21 mDensityDpi=450
+ mHighResSnapshotScale=0.6
+ mSnapshotEnabled=true
+ SnapshotCache Activity
+   UserSavedFile userId=0
+  mInputMethodWindow=Window{dev.jason.com.google.android.inputmethod.latin:aa825de u0 InputMethod type=2011}
+  mTraversalScheduled=false
+  mSystemBooted=true mDisplayEnabled=true
+  mTransactionSequence=6701
+  mRotation=1
+  mLastOrientation=6
+  mWaitingForConfig=false
+  mWindowsInsetsChanged=0
+  mDisplayRotationWatchers: [ 1000->0 1000->0 10061->0 1000->0 1000->0 10172->0 1000->0 1000->0 10097->0 10097->0 10076->0 10076->0 1000->0 1000->0]
+  Animation settings: disabled=false window=1.0 transition=1.0 animator=1.0
+-------------------------------------------------------------------------------
+WINDOW MANAGER SHELL TRANSITIONS

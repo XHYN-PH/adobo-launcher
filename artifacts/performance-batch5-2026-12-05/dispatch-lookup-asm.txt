@@ -1,0 +1,109 @@
+
+artifacts/client-stall-2026-12-04/symbols-v154/libmain.so:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+00000000082d5950 <lookup_entry>:
+ 82d5950:      	stp	x29, x30, [sp, #-0x50]!
+ 82d5954:      	stp	x26, x25, [sp, #0x10]
+ 82d5958:      	stp	x24, x23, [sp, #0x20]
+ 82d595c:      	stp	x22, x21, [sp, #0x30]
+ 82d5960:      	stp	x20, x19, [sp, #0x40]
+ 82d5964:      	mov	x29, sp
+ 82d5968:      	eor	w8, w0, w0, lsr #13
+ 82d596c:      	adrp	x22, 0x888a000 <g_thunks+0x1fb60>
+ 82d5970:      	add	x22, x22, #0x5b0
+ 82d5974:      	mov	w19, w0
+ 82d5978:      	and	w21, w8, #0xffff
+ 82d597c:      	ldr	x0, [x22, w21, uxtw #3]
+ 82d5980:      	cbz	x0, 0x82d5990 <lookup_entry+0x40>
+ 82d5984:      	ldr	w8, [x0]
+ 82d5988:      	cmp	w8, w19
+ 82d598c:      	b.eq	0x82d5ab8 <lookup_entry+0x168>
+ 82d5990:      	adrp	x8, 0x492000 <g_fn_count_vscript+0x1f40>
+ 82d5994:      	add	x8, x8, #0x3ec
+ 82d5998:      	ldr	w23, [x8]
+ 82d599c:      	cbz	w23, 0x82d5a54 <lookup_entry+0x104>
+ 82d59a0:      	adrp	x24, 0x8690000 <ff_tx_dctIII_def_int32_c+0x10>
+ 82d59a4:      	mov	x20, xzr
+ 82d59a8:      	mov	w25, #0x18              // =24
+ 82d59ac:      	ldr	x24, [x24, #0x5c8]
+ 82d59b0:      	b	0x82d59c0 <lookup_entry+0x70>
+ 82d59b4:      	add	x20, x20, #0x1
+ 82d59b8:      	cmp	x20, x23
+ 82d59bc:      	b.eq	0x82d5a54 <lookup_entry+0x104>
+ 82d59c0:      	madd	x8, x20, x25, x24
+ 82d59c4:      	mov	w0, w20
+ 82d59c8:      	ldr	x26, [x8, #0x8]
+ 82d59cc:      	bl	0x82e5984 <rt_module_count>
+ 82d59d0:      	cbz	w0, 0x82d59b4 <lookup_entry+0x64>
+ 82d59d4:      	ldr	w8, [x26]
+ 82d59d8:      	cmp	w8, w19
+ 82d59dc:      	b.hi	0x82d59b4 <lookup_entry+0x64>
+ 82d59e0:      	sub	w8, w0, #0x1
+ 82d59e4:      	ubfiz	x8, x8, #4, #32
+ 82d59e8:      	ldr	w8, [x26, x8]
+ 82d59ec:      	cmp	w8, w19
+ 82d59f0:      	b.lo	0x82d59b4 <lookup_entry+0x64>
+ 82d59f4:      	mov	w8, wzr
+ 82d59f8:      	mov	w9, w0
+ 82d59fc:      	b	0x82d5a0c <lookup_entry+0xbc>
+ 82d5a00:      	cmp	w8, w10
+ 82d5a04:      	mov	w9, w10
+ 82d5a08:      	b.hs	0x82d5a30 <lookup_entry+0xe0>
+ 82d5a0c:      	add	w10, w8, w9
+ 82d5a10:      	lsr	w10, w10, #1
+ 82d5a14:      	ubfiz	x11, x10, #4, #32
+ 82d5a18:      	ldr	w11, [x26, x11]
+ 82d5a1c:      	cmp	w11, w19
+ 82d5a20:      	b.hs	0x82d5a00 <lookup_entry+0xb0>
+ 82d5a24:      	add	w8, w10, #0x1
+ 82d5a28:      	mov	w10, w9
+ 82d5a2c:      	b	0x82d5a00 <lookup_entry+0xb0>
+ 82d5a30:      	cmp	w8, w0
+ 82d5a34:      	b.hs	0x82d59b4 <lookup_entry+0x64>
+ 82d5a38:      	ubfiz	x9, x8, #4, #32
+ 82d5a3c:      	ldr	w9, [x26, x9]
+ 82d5a40:      	cmp	w9, w19
+ 82d5a44:      	b.ne	0x82d59b4 <lookup_entry+0x64>
+ 82d5a48:      	mov	w8, w8
+ 82d5a4c:      	add	x0, x26, x8, lsl #4
+ 82d5a50:      	b	0x82d5ab0 <lookup_entry+0x160>
+ 82d5a54:      	mov	w8, wzr
+ 82d5a58:      	mov	w10, #0x31              // =49
+ 82d5a5c:      	adrp	x9, 0x8666000 <g_fn_table_vstdlib+0x38c8>
+ 82d5a60:      	add	x9, x9, #0x188
+ 82d5a64:      	b	0x82d5a74 <lookup_entry+0x124>
+ 82d5a68:      	cmp	w8, w11
+ 82d5a6c:      	mov	w10, w11
+ 82d5a70:      	b.hs	0x82d5a98 <lookup_entry+0x148>
+ 82d5a74:      	add	w11, w8, w10
+ 82d5a78:      	lsr	w11, w11, #1
+ 82d5a7c:      	ubfiz	x12, x11, #4, #32
+ 82d5a80:      	ldr	w12, [x9, x12]
+ 82d5a84:      	cmp	w12, w19
+ 82d5a88:      	b.hs	0x82d5a68 <lookup_entry+0x118>
+ 82d5a8c:      	add	w8, w11, #0x1
+ 82d5a90:      	mov	w11, w10
+ 82d5a94:      	b	0x82d5a68 <lookup_entry+0x118>
+ 82d5a98:      	cmp	w8, #0x30
+ 82d5a9c:      	b.hi	0x82d5ad0 <lookup_entry+0x180>
+ 82d5aa0:      	add	x0, x9, w8, uxtw #4
+ 82d5aa4:      	ldr	w8, [x0]
+ 82d5aa8:      	cmp	w8, w19
+ 82d5aac:      	b.ne	0x82d5ad0 <lookup_entry+0x180>
+ 82d5ab0:      	add	x8, x22, x21, lsl #3
+ 82d5ab4:      	stlr	x0, [x8]
+ 82d5ab8:      	ldp	x20, x19, [sp, #0x40]
+ 82d5abc:      	ldp	x22, x21, [sp, #0x30]
+ 82d5ac0:      	ldp	x24, x23, [sp, #0x20]
+ 82d5ac4:      	ldp	x26, x25, [sp, #0x10]
+ 82d5ac8:      	ldp	x29, x30, [sp], #0x50
+ 82d5acc:      	ret
+ 82d5ad0:      	mov	x0, xzr
+ 82d5ad4:      	ldp	x20, x19, [sp, #0x40]
+ 82d5ad8:      	ldp	x22, x21, [sp, #0x30]
+ 82d5adc:      	ldp	x24, x23, [sp, #0x20]
+ 82d5ae0:      	ldp	x26, x25, [sp, #0x10]
+ 82d5ae4:      	ldp	x29, x30, [sp], #0x50
+ 82d5ae8:      	ret

@@ -1,0 +1,111 @@
+BEGIN system-a
+pipeline_cache=1
+performance_hints=0
+hint_target_fps=60
+render_affinity=0
+system-a: 30s collected
+system-a: 60s collected
+system-a: 90s collected
+DONE
+END system-a
+BEGIN hints60-a
+pipeline_cache=1
+performance_hints=1
+hint_target_fps=60
+render_affinity=0
+hints60-a: 30s collected
+hints60-a: 60s collected
+hints60-a: 90s collected
+DONE
+END hints60-a
+BEGIN system-b
+pipeline_cache=1
+performance_hints=0
+hint_target_fps=60
+render_affinity=0
+system-b: 30s collected
+system-b: 60s collected
+system-b: 90s collected
+DONE
+END system-b
+BEGIN hints120-a
+pipeline_cache=1
+performance_hints=1
+hint_target_fps=120
+render_affinity=0
+hints120-a: 30s collected
+hints120-a: 60s collected
+hints120-a: 90s collected
+DONE
+END hints120-a
+BEGIN system-c
+pipeline_cache=1
+performance_hints=0
+hint_target_fps=60
+render_affinity=0
+system-c: 30s collected
+system-c: 60s collected
+system-c: 90s collected
+DONE
+END system-c
+BEGIN performance-cores
+pipeline_cache=1
+performance_hints=0
+hint_target_fps=60
+render_affinity=1
+performance-cores: 30s collected
+performance-cores: 60s collected
+performance-cores: 90s collected
+DONE
+END performance-cores
+BEGIN prime-core
+pipeline_cache=1
+performance_hints=0
+hint_target_fps=60
+render_affinity=2
+prime-core: 30s collected
+prime-core: 60s collected
+prime-core: 90s collected
+DONE
+END prime-core
+BEGIN system-d
+pipeline_cache=1
+performance_hints=0
+hint_target_fps=60
+render_affinity=0
+system-d: 30s collected
+system-d: 60s collected
+system-d: 90s collected
+DONE
+END system-d
+BEGIN hints60-b
+pipeline_cache=1
+performance_hints=1
+hint_target_fps=60
+render_affinity=0
+hints60-b: 30s collected
+hints60-b: 60s collected
+hints60-b: 90s collected
+DONE
+END hints60-b
+BEGIN hints120-b
+pipeline_cache=1
+performance_hints=1
+hint_target_fps=120
+render_affinity=0
+hints120-b: 30s collected
+hints120-b: 60s collected
+hints120-b: 90s collected
+DONE
+END hints120-b
+BEGIN system-e
+pipeline_cache=1
+performance_hints=0
+hint_target_fps=60
+render_affinity=0
+system-e: 30s collected
+system-e: 60s collected
+system-e: 90s collected
+DONE
+END system-e
+ALL PHASES DONE

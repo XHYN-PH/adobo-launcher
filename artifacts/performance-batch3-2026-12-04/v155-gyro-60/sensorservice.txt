@@ -1,0 +1,1573 @@
+Captured at: 17:51:26.999
+Sensor Device:
+Total 51 h/w sensors, 51 running 1 disabled clients:
+0x0000000b) active-count = 1; sampling_period(ms) = {200.0}, selected = 200.00 ms; batching_period(ms) = {2000.0}, selected = 2000.00 ms
+0x00000029) active-count = 1; sampling_period(ms) = {16.7}, selected = 16.67 ms; batching_period(ms) = {0.0}, selected = 0.00 ms
+0x00000033) active-count = 1; sampling_period(ms) = {200.0}, selected = 200.00 ms; batching_period(ms) = {0.0}, selected = 0.00 ms
+0x00000052) active-count = 1; sampling_period(ms) = {200.0}, selected = 200.00 ms; batching_period(ms) = {0.0}, selected = 0.00 ms
+0x00000065) active-count = 1; sampling_period(ms) = {200.0}, selected = 200.00 ms; batching_period(ms) = {0.0}, selected = 0.00 ms
+0x000000b5) active-count = 1; sampling_period(ms) = {200.0}, selected = 200.00 ms; batching_period(ms) = {0.0}, selected = 0.00 ms
+0x000000bf) active-count = 3; sampling_period(ms) = {200.0, 200.0, 1.0}, selected = 1.00 ms; batching_period(ms) = {0.0, 0.0, 0.0}, selected = 0.00 ms
+0x000a271f) active-count = 1; sampling_period(ms) = {66.7}, selected = 66.67 ms; batching_period(ms) = {0.0}, selected = 0.00 ms
+0x000a2766) active-count = 1; sampling_period(ms) = {66.7}, selected = 66.67 ms; batching_period(ms) = {0.0}, selected = 0.00 ms
+0x000a2810) active-count = 2; sampling_period(ms) = {200.0, 20.0}, selected = 20.00 ms; batching_period(ms) = {0.0, 0.0}, selected = 0.00 ms
+0x000a2841) active-count = 1; sampling_period(ms) = {20.0}, selected = 20.00 ms; batching_period(ms) = {0.0}, selected = 0.00 ms
+0x000a284b) active-count = 1; sampling_period(ms) = {1000.0}, selected = 1000.00 ms; batching_period(ms) = {0.0}, selected = 0.00 ms
+0x000a28f5) active-count = 3; sampling_period(ms) = {20.0, 20.0, 20.0}, selected = 20.00 ms; batching_period(ms) = {0.0, 0.0, 0.0}, selected = 0.00 ms
+0x000a299f) active-count = 1; sampling_period(ms) = {1.0}, selected = 1.00 ms; batching_period(ms) = {0.0}, selected = 0.00 ms
+0x000a29a0) active-count = 1; sampling_period(ms) = {1.0}, selected = 1.00 ms; batching_period(ms) = {0.0}, selected = 0.00 ms
+0x000a2a85) active-count = 1; sampling_period(ms) = {20.0}, selected = 20.00 ms; batching_period(ms) = {0.0}, selected = 0.00 ms
+0x01000001) active-count = 1; sampling_period(ms) = {1.0}, selected = 1.00 ms; batching_period(ms) = {0.0}, selected = 0.00 ms
+Sensor List:
+0x0000000b) lsm6dsvx Accelerometer Non-wakeup | ST              | ver: 1 | type: android.sensor.accelerometer(1) | perm: n/a | flags: 0x00000000
+	continuous | minRate=1.00Hz | maxRate=479.85Hz | FIFO (max,reserved) = (10000, 1000) events | non-wakeUp | 
+0x00000015) qmc6309h  Non-wakeup      | vivo            | ver: 2 | type: android.sensor.magnetic_field(2) | perm: n/a | flags: 0x00000000
+	continuous | minRate=1.00Hz | maxRate=100.00Hz | FIFO (max,reserved) = (10000, 600) events | non-wakeUp | 
+0x0000001f) orientation  Non-wakeup   | vivo            | ver: 2 | type: android.sensor.orientation(3) | perm: n/a | flags: 0x00000000
+	continuous | minRate=1.00Hz | maxRate=100.00Hz | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x00000029) vsen_gyro Gyroscope Non-wakeup | vivo            | ver: 1 | type: android.sensor.gyroscope(4) | perm: n/a | flags: 0x00000000
+	continuous | minRate=1.00Hz | maxRate=479.85Hz | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x00000033) tcs3743 Ambient Light Sensor Non-wakeup | ams             | ver: 65793 | type: android.sensor.light(5) | perm: n/a | flags: 0x00000002
+	on-change | minRate=0.00Hz | maxRate=1000000.00Hz | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x00000052) tcs3743 Proximity Sensor Wakeup | ams             | ver: 65794 | type: android.sensor.proximity(8) | perm: n/a | flags: 0x00000003
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 300) events | wakeUp | 
+0x0000005b) vsen_gravity  Non-wakeup  | vivo            | ver: 1 | type: android.sensor.gravity(9) | perm: n/a | flags: 0x00000000
+	continuous | minRate=1.00Hz | maxRate=400.00Hz | FIFO (max,reserved) = (10000, 300) events | non-wakeUp | 
+0x00000065) linear_acceleration       | vivo            | ver: 1 | type: android.sensor.linear_acceleration(10) | perm: n/a | flags: 0x00000000
+	continuous | minRate=5.00Hz | maxRate=400.00Hz | FIFO (max,reserved) = (10000, 300) events | non-wakeUp | 
+0x0000006f) rotation_vector  Non-wakeup | vivo            | ver: 2 | type: android.sensor.rotation_vector(11) | perm: n/a | flags: 0x00000000
+	continuous | minRate=1.00Hz | maxRate=100.00Hz | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x0000008d) qmc6309h  Non-wakeup      | vivo            | ver: 2 | type: android.sensor.magnetic_field_uncalibrated(14) | perm: n/a | flags: 0x00000000
+	continuous | minRate=1.00Hz | maxRate=100.00Hz | FIFO (max,reserved) = (10000, 600) events | non-wakeUp | 
+0x00000097) Game Rotation Vector  Non-wakeup | QTI             | ver: 1 | type: android.sensor.game_rotation_vector(15) | perm: n/a | flags: 0x00000000
+	continuous | minRate=5.00Hz | maxRate=200.00Hz | FIFO (max,reserved) = (10000, 300) events | non-wakeUp | 
+0x000000a1) vsen_gyro Gyroscope-Uncalibrated Non-wakeup | vivo            | ver: 1 | type: android.sensor.gyroscope_uncalibrated(16) | perm: n/a | flags: 0x00000000
+	continuous | minRate=1.00Hz | maxRate=479.85Hz | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x000000ac) sns_smd  Wakeup           | QTI             | ver: 1 | type: android.sensor.significant_motion(17) | perm: n/a | flags: 0x00000005
+	one-shot | maxDelay=0us | minDelay=-1us | no batching | wakeUp | 
+0x000000b5) step_detect  Non-wakeup   | QTI             | ver: 1 | type: android.sensor.step_detector(18) | perm: android.permission.ACTIVITY_RECOGNITION | flags: 0x00000006
+	special-trigger | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 300) events | non-wakeUp | 
+0x000000bf) pedometer  Non-wakeup     | vivo            | ver: 1 | type: android.sensor.step_counter(19) | perm: android.permission.ACTIVITY_RECOGNITION | flags: 0x00000002
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x000000c9) sns_geomag_rv  Non-wakeup | QTI             | ver: 1 | type: android.sensor.geomagnetic_rotation_vector(20) | perm: n/a | flags: 0x00000000
+	continuous | minRate=5.00Hz | maxRate=100.00Hz | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x000000de) sns_tilt  Wakeup          | QTI             | ver: 1 | type: android.sensor.tilt_detector(22) | perm: n/a | flags: 0x00000007
+	special-trigger | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | wakeUp | 
+0x0000010f) Device Orientation  Non-wakeup | QTI             | ver: 1 | type: android.sensor.device_orientation(27) | perm: n/a | flags: 0x00000002
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x0000012d) motion_detect             | QTI             | ver: 1 | type: android.sensor.motion_detect(30) | perm: n/a | flags: 0x00000004
+	one-shot | maxDelay=0us | minDelay=-1us | no batching | non-wakeUp | 
+0x0000015f) lsm6dsvx Accelerometer-Uncalibrated Non-wakeup | ST              | ver: 1 | type: android.sensor.accelerometer_uncalibrated(35) | perm: n/a | flags: 0x00000000
+	continuous | minRate=1.00Hz | maxRate=479.85Hz | FIFO (max,reserved) = (10000, 1000) events | non-wakeUp | 
+0x00000426) amd  Wakeup               | QTI             | ver: 1 | type:   android.sensor.amd(33171006) | perm: n/a | flags: 0x00000003
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | wakeUp | 
+0x000a271f) win_orient  Non-wakeup    | vivo            | ver: 1 | type: android.sensor.window_orientation(66537) | perm: n/a | flags: 0x00000002
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x000a272a) raiseup  Wakeup           | vivo            | ver: 1 | type: android.sensor.raiseup_detect(66538) | perm: n/a | flags: 0x00000007
+	special-trigger | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | wakeUp | 
+0x000a2733) putdown  Non-wakeup       | vivo            | ver: 1 | type: android.sensor.putdown_detect(66539) | perm: n/a | flags: 0x00000006
+	special-trigger | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x000a273e) vivomotion  Wakeup        | vivo            | ver: 1 | type: android.sensor.vivomotion_detect(66540) | perm: n/a | flags: 0x00000003
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | wakeUp | 
+0x000a2751) angle_judge  Non-wakeup   | vivo            | ver: 1 | type: android.sensor.angle_judge(66542) | perm: n/a | flags: 0x00000006
+	special-trigger | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x000a2766) lit_up  Wakeup            | vivo            | ver: 1 | type: android.sensor.ambient_light_scene(66544) | perm: n/a | flags: 0x00000003
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | wakeUp | 
+0x000a27ca) smartprox  Wakeup         | vivo            | ver: 1 | type: android.sensor.smartprox(66554) | perm: n/a | flags: 0x00000007
+	special-trigger | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | wakeUp | 
+0x000a27e7) stk_stk6a2x light_cct Non-wakeup | sensortek       | ver: 65536 | type: android.sensor.light_cct(66557) | perm: n/a | flags: 0x00000002
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x000a2810) drop_depth  Wakeup        | vivo            | ver: 1 | type: android.sensor.drop_depth(66561) | perm: n/a | flags: 0x00000007
+	special-trigger | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | wakeUp | 
+0x000a2837) lsm6dsvx Sensor Temperature Sensor Non-wakeup | ST              | ver: 1 | type: android.sensor.sensor_temperature(66565) | perm: n/a | flags: 0x00000002
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x000a2841) sns_logger  Non-wakeup    | vivo            | ver: 1 | type: android.sensor.vlogger(66566) | perm: n/a | flags: 0x00000006
+	special-trigger | minRate=0.00Hz | maxRate=1000000.00Hz | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x000a284b) LEC  Non-wakeup           | vivo            | ver: 1 | type: android.sensor.lcm_esdcheck(66567) | perm: n/a | flags: 0x00000006
+	special-trigger | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x000a28b9) EDGE  Non-wakeup          | vivo            | ver: 1 | type: android.sensor.edge_rejection(66578) | perm: n/a | flags: 0x00000006
+	special-trigger | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x000a28c3) car_navi_detect  Non-wakeup | vivo            | ver: 1 | type: android.sensor.car_navi_detect(66579) | perm: n/a | flags: 0x00000002
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x000a28f5) elevator_detect  Non-wakeup | vivo            | ver: 1 | type: android.sensor.elevator_detect(66584) | perm: n/a | flags: 0x00000002
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x000a2900) airplane_identify  Wakeup | vivo            | ver: 1 | type: android.sensor.airplane_identify(66585) | perm: n/a | flags: 0x00000003
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | wakeUp | 
+0x000a2931) game_gesture  Non-wakeup  | vivo            | ver: 1 | type: android.sensor.game_gesture(66590) | perm: n/a | flags: 0x00000002
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x000a295a) Camera_Noise  Wakeup      | vivo            | ver: 1 | type: android.sensor.Camera_Noise(66594) | perm: n/a | flags: 0x00000003
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | wakeUp | 
+0x000a2982) vibration_classification  Wakeup | vivo            | ver: 1 | type: android.sensor.vibration_classification(66598) | perm: n/a | flags: 0x00000003
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | wakeUp | 
+0x000a299f) activity_nwk  Non-wakeup  | vivo            | ver: 1 | type: android.sensor.vivo_activity(66601) | perm: n/a | flags: 0x00000002
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x000a29a0) activity_wk  Wakeup       | vivo            | ver: 1 | type: android.sensor.vivo_activity(66601) | perm: n/a | flags: 0x00000003
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | wakeUp | 
+0x000a2a03) vsen_d  Non-wakeup        | vivo            | ver: 1 | type: android.sensor.vsen_d(66611) | perm: n/a | flags: 0x00000006
+	special-trigger | minRate=0.00Hz | maxRate=1000000.00Hz | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x000a2a17) ois_controller len_fixed Non-wakeup | vivo            | ver: 1 | type: android.sensor.len_fixed(66613) | perm: n/a | flags: 0x00000002
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x000a2a21) lsm6dsvx gyro_hs Non-wakeup | ST              | ver: 1 | type: android.sensor.gyro_hs(66614) | perm: n/a | flags: 0x00000002
+	on-change | minRate=0.00Hz | maxRate=1000000.00Hz | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x000a2a3f) ois_controller gyro Non-wakeup | vivo            | ver: 1 | type: android.sensor.vsen_ois_gyro(66617) | perm: n/a | flags: 0x00000002
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x000a2a85) touch_check  Non-wakeup   | vivo            | ver: 1 | type: android.sensor.vsen_touch_check(66624) | perm: n/a | flags: 0x00000006
+	special-trigger | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x000a2aad) motionsickness  Non-wakeup | vivo            | ver: 1 | type: android.sensor.motion_sickness(66628) | perm: n/a | flags: 0x00000002
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x000a2ab7) thresh_rv  Non-wakeup     | vivo            | ver: 2 | type: android.sensor.vsen_thresh_rv(66629) | perm: n/a | flags: 0x00000002
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x000a2ac1) vsen_wwan  Non-wakeup     | vivo            | ver: 1 | type: android.sensor.vivo_wwan(66630) | perm: n/a | flags: 0x00000002
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x01000001) Dynamic Sensor Manager    | Google          | ver: 1 | type: android.sensor.dynamic_sensor_meta(32) | perm: n/a | flags: 0x00000007
+	special-trigger | minRate=1000.00Hz | maxRate=1000.00Hz | no batching | wakeUp | 
+0x5f4c5053) Light Policy Sensor       | vivo            | ver: 1 | type:                     (66622) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=100000.00Hz | no batching | non-wakeUp | 
+0x5f636779) Corrected Gyroscope Sensor | AOSP            | ver: 1 | type: android.sensor.gyroscope(4) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=479.85Hz | no batching | non-wakeUp | 
+0x5f676172) Game Rotation Vector Sensor | AOSP            | ver: 3 | type: android.sensor.game_rotation_vector(15) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=479.85Hz | no batching | non-wakeUp | 
+0x5f676273) Gyroscope Bias (debug)    | AOSP            | ver: 1 | type: android.sensor.accelerometer(1) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=479.85Hz | no batching | non-wakeUp | 
+0x5f67656f) GeoMag Rotation Vector Sensor | AOSP            | ver: 3 | type: android.sensor.geomagnetic_rotation_vector(20) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=479.85Hz | no batching | non-wakeUp | 
+0x5f677276) Gravity Sensor            | AOSP            | ver: 3 | type: android.sensor.gravity(9) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=479.85Hz | no batching | non-wakeUp | 
+0x5f6c696e) Linear Acceleration Sensor | AOSP            | ver: 3 | type: android.sensor.linear_acceleration(10) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=479.85Hz | no batching | non-wakeUp | 
+0x5f726f76) Rotation Vector Sensor    | AOSP            | ver: 3 | type: android.sensor.rotation_vector(11) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=479.85Hz | no batching | non-wakeUp | 
+0x5f797072) Orientation Sensor        | AOSP            | ver: 1 | type: android.sensor.orientation(3) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=479.85Hz | no batching | non-wakeUp | 
+Fusion States:
+9-axis fusion disabled (0 clients), gyro-rate= 200.00Hz, q=< 0, 0, 0, 0 > (0), b=< 0, 0, 0 >
+game fusion(no mag) disabled (0 clients), gyro-rate= 200.00Hz, q=< 0, 0, 0, 0 > (0), b=< 0, 0, 0 >
+geomag fusion (no gyro) disabled (0 clients), gyro-rate= 200.00Hz, q=< 0, 0, 0, 0 > (0), b=< 0, 0, 0 >
+Recent Sensor events:
+activity_nwk  Non-wakeup: last 10 events
+	 1 (ts=409179.274354747, wall=16:54:53.788) 1800.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 2 (ts=409325.733413163, wall=16:57:20.249) 1800.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 3 (ts=409756.022503129, wall=17:04:30.536) 1800.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 4 (ts=409798.010980681, wall=17:05:12.525) 1800.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 5 (ts=409810.019613677, wall=17:05:24.533) 1800.00, 2.00, 0.00, 98.00, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 6 (ts=410449.436846137, wall=17:16:03.951) 1800.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 7 (ts=410536.174910717, wall=17:17:30.689) 1800.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 8 (ts=410548.179396290, wall=17:17:42.693) 1800.00, 1.00, 100.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 9 (ts=412153.178624846, wall=17:44:27.693) 1800.00, 5.00, 37.00, 2.00, 0.00, 12.00, 47.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	10 (ts=412339.169911080, wall=17:47:33.683) 1800.00, 1.00, 100.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+LEC  Non-wakeup: last 10 events
+	 1 (ts=386809.528262956, wall=10:42:04.044) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 2 (ts=388741.248262568, wall=11:14:15.771) 1.00, 1.00, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 3 (ts=397510.288003094, wall=13:40:24.813) 1.00, 1.00, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 4 (ts=397510.468010178, wall=13:40:24.993) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 5 (ts=397528.055230676, wall=13:40:42.580) 1.00, 1.00, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 6 (ts=397528.175233801, wall=13:40:42.699) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 7 (ts=398092.818258650, wall=13:50:07.349) 1.00, 1.00, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 8 (ts=398103.558258650, wall=13:50:18.089) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 9 (ts=409333.008254309, wall=16:57:27.526) 1.00, 1.00, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	10 (ts=409333.148254309, wall=16:57:27.668) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+thresh_rv  Non-wakeup: last 10 events
+	 1 (ts=409744.788254067, wall=17:04:19.310) 1.00, 0.02, 0.01, 0.00, 359.62, -1.95, -0.86, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 2 (ts=409745.028254067, wall=17:04:19.547) 1.00, 0.05, -0.00, -0.01, 1.64, -5.29, -0.06, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 3 (ts=409745.088254067, wall=17:04:19.605) 1.00, 0.04, -0.02, -0.02, 2.18, -4.12, 2.66, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 4 (ts=410534.248253686, wall=17:17:28.771) 0.94, 0.33, -0.04, 0.02, 359.79, -38.05, 4.88, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 5 (ts=410534.568253686, wall=17:17:29.091) 0.94, 0.33, -0.07, 0.02, 0.52, -38.07, 8.13, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 6 (ts=410866.668253628, wall=17:23:01.191) 1.00, 0.01, -0.01, 0.00, 0.00, -1.44, 1.43, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 7 (ts=411216.788253544, wall=17:28:51.311) 0.89, 0.46, 0.08, -0.04, 359.94, -54.59, -9.76, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 8 (ts=411216.988253544, wall=17:28:51.507) 0.88, 0.47, 0.10, -0.04, 358.33, -56.64, -11.67, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 9 (ts=411217.128253544, wall=17:28:51.646) 0.88, 0.46, 0.07, -0.05, 1.38, -55.37, -9.40, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	10 (ts=411217.208253544, wall=17:28:51.728) 0.89, 0.46, 0.04, -0.05, 3.26, -54.80, -6.72, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+drop_depth  Wakeup: last 1 events
+	 1 (ts=60306.638672093, wall=16:00:21.157) 0.25, 0.25, -1.34, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+stk_stk6a2x light_cct Non-wakeup: last 10 events
+	 1 (ts=409321.463432850, wall=16:57:15.986) 87.88, 0.00, 100.37, 388.00, 323.00, 0.00, 0.00, 0.00, 0.00, 0.02, 0.00, 65.00, 0.00, 0.00, 0.00, 0.00, 
+	 2 (ts=409321.518430871, wall=16:57:16.039) 88.46, 0.00, 101.03, 372.00, 323.00, 0.00, 0.00, 0.00, 0.00, 0.05, 0.00, 145.00, 0.00, 0.00, 0.00, 0.00, 
+	 3 (ts=409321.573431027, wall=16:57:16.096) 87.94, 0.00, 100.42, 343.00, 318.00, 0.00, 0.00, 0.00, 0.00, 0.05, 0.00, 145.00, 0.00, 0.00, 0.00, 0.00, 
+	 4 (ts=409321.628432277, wall=16:57:16.149) 79.81, 0.00, 91.13, 306.00, 288.00, 0.00, 0.00, 0.00, 0.00, 0.09, 0.00, 191.00, 0.00, 0.00, 0.00, 0.00, 
+	 5 (ts=409321.683432902, wall=16:57:16.206) 70.45, 0.00, 80.44, 277.00, 255.00, 0.00, 0.00, 0.00, 0.00, 0.03, 0.00, 65.00, 0.00, 0.00, 0.00, 0.00, 
+	 6 (ts=409321.738434621, wall=16:57:16.263) 65.22, 0.00, 74.49, 273.00, 238.00, 0.00, 0.00, 0.00, 0.00, 0.03, 0.00, 65.00, 0.00, 0.00, 0.00, 0.00, 
+	 7 (ts=409321.793429986, wall=16:57:16.316) 62.23, 0.00, 71.08, 277.00, 229.00, 0.00, 0.00, 0.00, 0.00, 0.01, 0.00, 18.00, 0.00, 0.00, 0.00, 0.00, 
+	 8 (ts=409321.848430298, wall=16:57:16.371) 61.30, 0.00, 70.03, 294.00, 228.00, 0.00, 0.00, 0.00, 0.00, 0.05, 0.00, 92.00, 0.00, 0.00, 0.00, 0.00, 
+	 9 (ts=409321.903430767, wall=16:57:16.426) 60.71, 0.00, 69.37, 310.00, 228.00, 0.00, 0.00, 0.00, 0.00, 0.05, 0.00, 92.00, 0.00, 0.00, 0.00, 0.00, 
+	10 (ts=409321.958437381, wall=16:57:16.479) 61.13, 0.00, 69.84, 316.00, 230.00, 0.00, 0.00, 0.00, 0.00, 0.02, 0.00, 50.00, 0.00, 0.00, 0.00, 0.00, 
+rotation_vector  Non-wakeup: last 10 events
+	 1 (ts=412100.718253099, wall=17:43:35.250) 0.48, 0.01, -0.26, 0.84, 0.48, 
+	 2 (ts=412100.738253099, wall=17:43:35.266) 0.48, 0.01, -0.27, 0.84, 0.48, 
+	 3 (ts=412100.758253099, wall=17:43:35.291) 0.48, 0.01, -0.27, 0.84, 0.48, 
+	 4 (ts=412100.778253099, wall=17:43:35.308) 0.47, 0.01, -0.27, 0.84, 0.48, 
+	 5 (ts=412100.798253099, wall=17:43:35.323) 0.47, 0.01, -0.27, 0.84, 0.48, 
+	 6 (ts=412100.818253099, wall=17:43:35.348) 0.47, 0.01, -0.27, 0.84, 0.48, 
+	 7 (ts=412325.538253060, wall=17:47:20.068) 0.01, 0.01, -0.05, 1.00, 0.01, 
+	 8 (ts=412325.558253060, wall=17:47:20.086) 0.01, 0.01, -0.05, 1.00, 0.01, 
+	 9 (ts=412325.928253060, wall=17:47:20.455) 0.01, 0.01, -0.04, 1.00, 0.01, 
+	10 (ts=412326.058253060, wall=17:47:20.585) 0.01, 0.02, -0.06, 1.00, 0.01, 
+activity_wk  Wakeup: last 10 events
+	 1 (ts=409862.131245057, wall=17:06:16.649) 300.00, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 2 (ts=409865.476709797, wall=17:06:19.991) 700.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 3 (ts=409904.562320891, wall=17:06:59.084) 300.00, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 4 (ts=409907.356547609, wall=17:07:01.875) 700.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 5 (ts=410437.694551658, wall=17:15:52.209) 700.00, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 6 (ts=410437.963854679, wall=17:15:52.482) 300.00, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 7 (ts=410446.092134835, wall=17:16:00.606) 300.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 8 (ts=410451.133148533, wall=17:16:05.648) 700.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 9 (ts=410465.041406371, wall=17:16:19.557) 700.00, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	10 (ts=410526.705560144, wall=17:17:21.221) 300.00, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+smartprox  Wakeup: last 10 events
+	 1 (ts=333100.008285977, wall=19:46:54.537) 21.00, 2.00, 18.00, 73.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 2 (ts=333100.268285977, wall=19:46:54.799) 11.00, 2.00, 21.00, 71.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 3 (ts=333105.128285977, wall=19:46:59.660) 11.00, 1.00, 13.00, 67.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 4 (ts=333105.388285977, wall=19:46:59.922) 11.00, 3.00, 13.00, 46.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 5 (ts=333105.488285977, wall=19:47:00.019) 22.00, 3.00, 13.00, 37.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 6 (ts=397493.168258824, wall=13:40:07.695) 0.00, -1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 7 (ts=397493.188258824, wall=13:40:07.719) 0.00, 3.00, -1.00, 5.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 8 (ts=397493.278258824, wall=13:40:07.807) 0.00, 3.00, -2.00, 4.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 9 (ts=397493.898258824, wall=13:40:08.424) 0.00, 3.00, -8.00, 11.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	10 (ts=397501.258258824, wall=13:40:15.784) 0.00, 3.00, 20.00, 40.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+vivomotion  Wakeup: last 10 events
+	 1 (ts=373251.308269054, wall=06:56:05.840) 1.00, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 2 (ts=373308.748269077, wall=06:57:03.282) 2.00, 2.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 3 (ts=373311.308269077, wall=06:57:05.837) 1.00, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 4 (ts=373368.748269046, wall=06:58:03.278) 2.00, 2.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 5 (ts=373371.308269046, wall=06:58:05.835) 1.00, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 6 (ts=373428.768269007, wall=06:59:03.292) 2.00, 2.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 7 (ts=373431.328269007, wall=06:59:05.850) 1.00, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 8 (ts=388631.408262303, wall=11:12:25.938) 2.00, 2.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 9 (ts=388633.968262303, wall=11:12:28.497) 1.00, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	10 (ts=388705.028262799, wall=11:13:39.557) 2.00, 2.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+putdown  Non-wakeup: last 10 events
+	 1 (ts=328333.348287858, wall=18:27:27.874) 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 2 (ts=328713.708287736, wall=18:33:48.237) 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 3 (ts=328760.988287660, wall=18:34:35.509) 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 4 (ts=342077.028282856, wall=22:16:31.559) 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 5 (ts=348405.768280109, wall=00:02:00.289) 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 6 (ts=388707.368262799, wall=11:13:41.891) 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 7 (ts=390789.560650700, wall=11:48:24.095) 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 8 (ts=390855.849867450, wall=11:49:30.365) 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 9 (ts=409154.248254331, wall=16:54:28.769) 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	10 (ts=409819.088254042, wall=17:05:33.620) 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+amd  Wakeup: last 10 events
+	 1 (ts=134453.024021814, wall=12:36:07.538) 2.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 2 (ts=134764.494215654, wall=12:41:19.008) 2.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 3 (ts=134831.294900628, wall=12:42:25.810) 2.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 4 (ts=135403.588538639, wall=12:51:58.106) 2.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 5 (ts=135815.295023430, wall=12:58:49.809) 2.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 6 (ts=136079.712101662, wall=13:03:14.226) 2.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 7 (ts=136572.570169651, wall=13:11:27.086) 2.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 8 (ts=142083.318219945, wall=14:43:17.833) 2.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 9 (ts=142098.333912960, wall=14:43:32.848) 2.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	10 (ts=143506.380209639, wall=15:07:00.895) 2.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+vsen_gyro Gyroscope Non-wakeup: last 10 events
+	 1 (ts=412572.323906875, wall=17:51:26.844) 0.00, 0.00, -0.00, 
+	 2 (ts=412572.340298541, wall=17:51:26.861) -0.00, -0.00, -0.00, 
+	 3 (ts=412572.356690416, wall=17:51:26.877) 0.00, 0.00, -0.00, 
+	 4 (ts=412572.373082083, wall=17:51:26.894) 0.00, 0.00, -0.00, 
+	 5 (ts=412572.389473802, wall=17:51:26.910) 0.00, -0.00, -0.00, 
+	 6 (ts=412572.405865625, wall=17:51:26.926) 0.00, 0.00, -0.00, 
+	 7 (ts=412572.422257291, wall=17:51:26.942) 0.00, 0.00, -0.00, 
+	 8 (ts=412572.438649166, wall=17:51:26.959) 0.00, 0.00, -0.00, 
+	 9 (ts=412572.455040833, wall=17:51:26.975) 0.00, -0.00, -0.00, 
+	10 (ts=412572.471432500, wall=17:51:26.992) -0.00, 0.00, -0.00, 
+pedometer  Non-wakeup: last 50 events
+	 1 (ts=409556.988254151, wall=17:01:15.243) 7486, 
+	 2 (ts=409558.188254151, wall=17:01:15.243) 7488, 
+	 3 (ts=409559.388254151, wall=17:01:15.243) 7490, 
+	 4 (ts=409780.508254067, wall=17:04:55.716) 7492, 
+	 5 (ts=409782.308254067, wall=17:04:57.715) 7508, 
+	 6 (ts=409803.648254042, wall=17:05:18.729) 7510, 
+	 7 (ts=409807.008254042, wall=17:05:21.727) 7521, 
+	 8 (ts=409807.288254042, wall=17:05:22.728) 7523, 
+	 9 (ts=409814.608254042, wall=17:05:29.734) 7524, 
+	10 (ts=409815.888254042, wall=17:05:30.926) 7534, 
+	11 (ts=409817.208254042, wall=17:05:31.735) 7536, 
+	12 (ts=409853.528254042, wall=17:06:08.729) 7538, 
+	13 (ts=409856.928254042, wall=17:06:12.663) 7546, 
+	14 (ts=409871.828254016, wall=17:06:26.713) 7549, 
+	15 (ts=409873.428254016, wall=17:06:28.712) 7553, 
+	16 (ts=409873.708254016, wall=17:06:28.712) 7555, 
+	17 (ts=409874.748254016, wall=17:06:29.712) 7556, 
+	18 (ts=409876.388254016, wall=17:06:31.712) 7559, 
+	19 (ts=409878.388254016, wall=17:06:33.711) 7562, 
+	20 (ts=409880.228254016, wall=17:06:35.711) 7565, 
+	21 (ts=409882.428254016, wall=17:06:37.711) 7568, 
+	22 (ts=409884.788254016, wall=17:06:39.711) 7571, 
+	23 (ts=409886.228254016, wall=17:06:41.709) 7573, 
+	24 (ts=409886.508254016, wall=17:06:41.710) 7575, 
+	25 (ts=409887.468254016, wall=17:06:42.710) 7576, 
+	26 (ts=409887.748254016, wall=17:06:42.710) 7577, 
+	27 (ts=409888.748254016, wall=17:06:43.710) 7578, 
+	28 (ts=409890.068254016, wall=17:06:44.710) 7579, 
+	29 (ts=409891.348254016, wall=17:06:46.709) 7581, 
+	30 (ts=409892.868254016, wall=17:06:47.710) 7585, 
+	31 (ts=409893.788254016, wall=17:06:48.709) 7586, 
+	32 (ts=409894.068254016, wall=17:06:48.709) 7587, 
+	33 (ts=409894.988254016, wall=17:06:49.710) 7588, 
+	34 (ts=409895.268254016, wall=17:06:50.708) 7589, 
+	35 (ts=409897.348254016, wall=17:06:52.708) 7592, 
+	36 (ts=409897.628254016, wall=17:06:52.715) 7593, 
+	37 (ts=409898.548254016, wall=17:06:57.917) 7594, 
+	38 (ts=409898.828254016, wall=17:06:57.917) 7595, 
+	39 (ts=409899.708254016, wall=17:06:57.917) 7596, 
+	40 (ts=409899.988254016, wall=17:06:57.917) 7597, 
+	41 (ts=409900.908254016, wall=17:06:57.917) 7598, 
+	42 (ts=409901.188254016, wall=17:06:57.917) 7599, 
+	43 (ts=409902.148254016, wall=17:06:57.917) 7600, 
+	44 (ts=409903.748254016, wall=17:06:58.707) 7603, 
+	45 (ts=409904.757722193, wall=17:06:59.705) 7604, 
+	46 (ts=409904.993534536, wall=17:06:59.706) 7605, 
+	47 (ts=410005.188253965, wall=17:08:42.349) 7606, 
+	48 (ts=410085.348254045, wall=17:10:03.475) 7608, 
+	49 (ts=410155.488253915, wall=17:11:10.717) 7610, 
+	50 (ts=410455.128253794, wall=17:16:09.738) 7612, 
+step_detect  Non-wakeup: last 10 events
+	 1 (ts=412109.966866432, wall=17:43:45.569) 1.00, 
+	 2 (ts=412110.321853099, wall=17:43:45.570) 1.00, 
+	 3 (ts=412110.840679765, wall=17:43:45.570) 1.00, 
+	 4 (ts=412111.605266432, wall=17:43:46.545) 1.00, 
+	 5 (ts=412112.042173099, wall=17:43:47.558) 1.00, 
+	 6 (ts=412112.315239765, wall=17:43:47.558) 1.00, 
+	 7 (ts=412112.806759765, wall=17:43:47.558) 1.00, 
+	 8 (ts=412160.484199846, wall=17:44:36.540) 1.00, 
+	 9 (ts=412161.003026513, wall=17:44:36.540) 1.00, 
+	10 (ts=412296.771773031, wall=17:46:52.911) 1.00, 
+touch_check  Non-wakeup: last 10 events
+	 1 (ts=399483.233092606, wall=14:13:17.747) 1.00, 1.00, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 2 (ts=399483.437648283, wall=14:13:17.951) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 3 (ts=399484.339446668, wall=14:13:18.853) 1.00, 1.00, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 4 (ts=399484.535480106, wall=14:13:19.049) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 5 (ts=400146.833549074, wall=14:24:21.347) 1.00, 1.00, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 6 (ts=400147.037631730, wall=14:24:21.551) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 7 (ts=400147.136732407, wall=14:24:21.651) 1.00, 1.00, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 8 (ts=400147.333026730, wall=14:24:21.847) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 9 (ts=403903.933685810, wall=15:26:58.448) 1.00, 1.00, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	10 (ts=403904.139247320, wall=15:26:58.653) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+lit_up  Wakeup: last 10 events
+	 1 (ts=411231.834178989, wall=17:29:06.349) 5.00, 16.00, 16.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 2 (ts=411239.033582687, wall=17:29:13.549) 20.00, 21.00, 21.00, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 3 (ts=411750.629792193, wall=17:37:45.145) 5.00, 9.00, 9.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 4 (ts=411756.229206203, wall=17:37:50.750) 20.00, 48.00, 47.00, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 5 (ts=412117.634044609, wall=17:43:52.150) 5.00, 17.00, 16.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 6 (ts=412139.232980680, wall=17:44:13.748) 20.00, 25.00, 25.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 7 (ts=412140.643420836, wall=17:44:15.159) 5.00, 18.00, 16.00, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 8 (ts=412151.233144794, wall=17:44:25.748) 20.00, 26.00, 26.00, 2.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 9 (ts=412155.930038648, wall=17:44:30.445) 5.00, 16.00, 16.00, 3.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	10 (ts=412160.644652815, wall=17:44:35.159) 20.00, 45.00, 59.00, 4.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+vsen_gyro Gyroscope-Uncalibrated Non-wakeup: last 10 events
+	 1 (ts=126770.198366115, wall=10:28:04.713) -0.02, 0.51, 0.07, -0.00, 0.00, -0.00, 
+	 2 (ts=126770.208366115, wall=10:28:04.730) -0.01, -0.12, 0.12, -0.00, 0.00, -0.00, 
+	 3 (ts=126770.218366115, wall=10:28:04.738) -0.01, -0.26, 0.12, -0.00, 0.00, -0.00, 
+	 4 (ts=126770.228366115, wall=10:28:04.746) -0.02, -0.14, 0.11, -0.00, 0.00, -0.00, 
+	 5 (ts=126770.238366115, wall=10:28:04.754) -0.02, 0.06, 0.07, -0.00, 0.00, -0.00, 
+	 6 (ts=126770.248366115, wall=10:28:04.771) -0.02, 0.23, 0.06, -0.00, 0.00, -0.00, 
+	 7 (ts=126770.258366115, wall=10:28:04.779) -0.03, 0.32, 0.11, -0.00, 0.00, -0.00, 
+	 8 (ts=126770.268366115, wall=10:28:04.788) -0.04, 0.32, 0.15, -0.00, 0.00, -0.00, 
+	 9 (ts=126770.278366115, wall=10:28:04.796) -0.04, 0.30, 0.16, -0.00, 0.00, -0.00, 
+	10 (ts=126770.288366115, wall=10:28:04.804) -0.03, 0.26, 0.11, -0.00, 0.00, -0.00, 
+linear_acceleration: last 10 events
+	 1 (ts=412570.668252969, wall=17:51:25.189) 0.15, -0.08, -0.49, 
+	 2 (ts=412570.868252969, wall=17:51:25.402) -0.01, 0.03, 0.03, 
+	 3 (ts=412571.068252969, wall=17:51:25.598) 0.01, 0.01, -0.00, 
+	 4 (ts=412571.268252969, wall=17:51:25.795) -0.09, -0.01, 0.07, 
+	 5 (ts=412571.468252969, wall=17:51:25.992) -0.06, 0.04, 0.01, 
+	 6 (ts=412571.668252969, wall=17:51:26.205) -0.01, 0.01, -0.02, 
+	 7 (ts=412571.868252969, wall=17:51:26.401) 0.05, -0.05, 0.03, 
+	 8 (ts=412572.068252969, wall=17:51:26.598) 0.02, -0.01, -0.02, 
+	 9 (ts=412572.268252969, wall=17:51:26.796) -0.05, 0.01, 0.10, 
+	10 (ts=412572.468252969, wall=17:51:26.992) -0.03, -0.02, 0.03, 
+raiseup  Wakeup: last 10 events
+	 1 (ts=409167.968254331, wall=16:54:42.560) 1.00, 1.89, 0.16, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 2 (ts=409173.088254331, wall=16:54:47.616) 1.00, 2.13, -0.33, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 3 (ts=409177.148254331, wall=16:54:51.682) 1.00, -1.39, -0.85, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 4 (ts=409315.148254309, wall=16:57:09.673) 1.00, 0.16, -0.31, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 5 (ts=409743.228254067, wall=17:04:17.778) 1.00, -0.06, -0.94, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 6 (ts=409785.688254067, wall=17:05:00.209) 1.00, 0.35, 2.29, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 7 (ts=409861.348254016, wall=17:06:15.877) 1.00, 0.22, 0.81, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 8 (ts=409904.248254016, wall=17:06:58.790) 1.00, 0.30, -3.12, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 9 (ts=410437.748253794, wall=17:15:52.268) 1.00, -0.75, -1.50, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	10 (ts=410525.608253738, wall=17:17:20.293) 1.00, 0.62, 0.02, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+vsen_gravity  Non-wakeup: last 10 events
+	 1 (ts=411574.497523355, wall=17:34:49.025) 0.60, 0.40, 9.77, 
+	 2 (ts=411574.564190334, wall=17:34:49.107) 0.60, 0.40, 9.77, 
+	 3 (ts=411574.630857313, wall=17:34:49.190) 0.60, 0.40, 9.77, 
+	 4 (ts=411574.697524292, wall=17:34:49.229) 0.60, 0.40, 9.77, 
+	 5 (ts=411574.764191271, wall=17:34:49.303) 0.60, 0.40, 9.77, 
+	 6 (ts=411574.830858250, wall=17:34:49.386) 0.60, 0.40, 9.77, 
+	 7 (ts=411574.897525230, wall=17:34:49.426) 0.60, 0.40, 9.77, 
+	 8 (ts=411574.964192209, wall=17:34:49.508) 0.60, 0.40, 9.77, 
+	 9 (ts=411575.030859188, wall=17:34:49.590) 0.60, 0.40, 9.77, 
+	10 (ts=411575.097526167, wall=17:34:49.623) 0.60, 0.40, 9.77, 
+Game Rotation Vector  Non-wakeup: last 10 events
+	 1 (ts=353841.948278087, wall=01:32:36.484) -0.50, 0.38, 0.46, 0.62, 
+	 2 (ts=353841.958278087, wall=01:32:36.484) -0.50, 0.37, 0.46, 0.63, 
+	 3 (ts=353841.968278087, wall=01:32:36.500) -0.50, 0.37, 0.46, 0.62, 
+	 4 (ts=353841.978278087, wall=01:32:36.517) -0.50, 0.37, 0.46, 0.63, 
+	 5 (ts=353841.988278087, wall=01:32:36.518) -0.50, 0.37, 0.46, 0.62, 
+	 6 (ts=353841.998278087, wall=01:32:36.532) -0.51, 0.38, 0.46, 0.62, 
+	 7 (ts=353842.008278087, wall=01:32:36.532) -0.51, 0.37, 0.46, 0.62, 
+	 8 (ts=353842.018278087, wall=01:32:36.550) -0.50, 0.38, 0.46, 0.62, 
+	 9 (ts=353842.028278087, wall=01:32:36.565) -0.51, 0.38, 0.46, 0.62, 
+	10 (ts=353842.038278087, wall=01:32:36.565) -0.51, 0.38, 0.46, 0.62, 
+tcs3743 Proximity Sensor Wakeup: last 30 events
+	 1 (ts=409896.841580578, wall=17:06:51.356) 0.00, 1508.00, 1316.00, 
+	 2 (ts=409896.941038130, wall=17:06:51.456) 5.00, 1359.00, 1316.00, 
+	 3 (ts=409897.040941568, wall=17:06:51.556) 5.00, 1358.00, 1316.00, 
+	 4 (ts=409898.041145995, wall=17:06:52.715) 0.00, 2072.00, 1316.00, 
+	 5 (ts=409898.140827713, wall=17:06:52.715) 5.00, 1371.00, 1316.00, 
+	 6 (ts=409898.241482349, wall=17:06:52.756) 5.00, 1368.00, 1316.00, 
+	 7 (ts=409905.039626724, wall=17:06:59.559) 0.00, 1533.00, 1316.00, 
+	 8 (ts=409905.139582349, wall=17:06:59.654) 0.00, 1443.00, 1316.00, 
+	 9 (ts=409905.239570474, wall=17:06:59.755) 5.00, 1341.00, 1316.00, 
+	10 (ts=409905.312591359, wall=17:06:59.827) 5.00, 1341.00, 1316.00, 
+	11 (ts=409905.741587036, wall=17:07:00.258) 5.00, 1339.00, 1316.00, 
+	12 (ts=409905.829196880, wall=17:07:00.344) 5.00, 1339.00, 1316.00, 
+	13 (ts=409907.741606932, wall=17:07:02.257) 0.00, 2544.00, 1296.00, 
+	14 (ts=409907.841205474, wall=17:07:02.356) 0.00, 1849.00, 1296.00, 
+	15 (ts=410437.124210096, wall=17:15:51.790) 5.00, 1290.00, 1296.00, 
+	16 (ts=410437.224256294, wall=17:15:51.790) 5.00, 1290.00, 1296.00, 
+	17 (ts=410439.428437960, wall=17:15:53.945) 5.00, 1306.00, 1296.00, 
+	18 (ts=410439.534384835, wall=17:15:54.049) 5.00, 1306.00, 1296.00, 
+	19 (ts=410463.141000381, wall=17:16:17.700) 0.00, 3098.00, 1278.00, 
+	20 (ts=410463.241030433, wall=17:16:17.756) 5.00, 1269.00, 1278.00, 
+	21 (ts=410463.341697100, wall=17:16:17.856) 5.00, 1233.00, 1278.00, 
+	22 (ts=410463.541050329, wall=17:16:18.184) 0.00, 2554.00, 1278.00, 
+	23 (ts=410463.641468871, wall=17:16:18.185) 5.00, 1305.00, 1278.00, 
+	24 (ts=410463.740850694, wall=17:16:18.255) 5.00, 1273.00, 1278.00, 
+	25 (ts=410464.041441162, wall=17:16:18.602) 0.00, 2719.00, 1278.00, 
+	26 (ts=410464.140910798, wall=17:16:18.656) 0.00, 1564.00, 1278.00, 
+	27 (ts=410464.441687256, wall=17:16:18.957) 5.00, 1250.00, 1278.00, 
+	28 (ts=410464.541173558, wall=17:16:19.056) 5.00, 1252.00, 1278.00, 
+	29 (ts=410527.244685352, wall=17:17:21.763) 5.00, 1297.00, 1294.00, 
+	30 (ts=410527.329370040, wall=17:17:21.843) 5.00, 1297.00, 1294.00, 
+sns_logger  Non-wakeup: last 10 events
+	 1 (ts=410527.161825456, wall=17:17:21.678) 106003.00, 1.00, 10.00, 2.00, 0.00, 3.00, 14.00, 4.00, 2.00, 10.00, 22.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 2 (ts=410527.161884050, wall=17:17:21.678) 106001.00, 0.00, 1294.00, 1000.00, 1830.00, 36.00, -5.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 3 (ts=410527.161947071, wall=17:17:21.678) 106001.00, 1.00, 1139.00, 1000.00, 1830.00, 49.00, -23341.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 4 (ts=410527.162015040, wall=17:17:21.678) 106001.00, 2.00, 1502.00, 1000.00, 1830.00, 39.00, -15931.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 5 (ts=410527.162094206, wall=17:17:21.678) 106001.00, 1000.00, 1830.00, 2.00, 1830.00, 0.00, -410519.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 6 (ts=410527.162173373, wall=17:17:21.678) 106001.00, 1000.00, 1302.00, 1001.00, 1830.00, 37.00, -85.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 7 (ts=410527.162251758, wall=17:17:21.678) 106001.00, 1000.00, 1830.00, 3.00, 1830.00, 35.00, -371984.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 8 (ts=410527.162325717, wall=17:17:21.679) 106001.00, 1000.00, 1304.00, 1002.00, 1830.00, 37.00, -86.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 9 (ts=410527.162396550, wall=17:17:21.679) 106001.00, 1000.00, 1294.00, 1000.00, 1830.00, 36.00, -5.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	10 (ts=410527.162470248, wall=17:17:21.679) 108001.00, 3.00, 100.00, 0.00, 7.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+tcs3743 Ambient Light Sensor Non-wakeup: last 50 events
+	 1 (ts=412567.531508125, wall=17:51:22.045) 52.47, 54.48, 49.13, 
+	 2 (ts=412567.642528958, wall=17:51:22.158) 52.50, 54.59, 49.31, 
+	 3 (ts=412567.729337500, wall=17:51:22.243) 52.95, 54.39, 48.42, 
+	 4 (ts=412567.832741771, wall=17:51:22.347) 52.79, 54.14, 48.28, 
+	 5 (ts=412567.931531562, wall=17:51:22.445) 52.66, 54.03, 48.89, 
+	 6 (ts=412568.041889791, wall=17:51:22.555) 52.01, 54.01, 48.96, 
+	 7 (ts=412568.129779375, wall=17:51:22.644) 52.04, 53.78, 48.38, 
+	 8 (ts=412568.232859739, wall=17:51:22.747) 52.93, 53.86, 48.70, 
+	 9 (ts=412568.331174635, wall=17:51:22.845) 52.28, 53.97, 48.58, 
+	10 (ts=412568.441922396, wall=17:51:22.955) 52.87, 53.97, 48.91, 
+	11 (ts=412568.529301458, wall=17:51:23.043) 53.13, 54.11, 49.65, 
+	12 (ts=412568.632839479, wall=17:51:23.147) 53.07, 54.25, 49.05, 
+	13 (ts=412568.732154062, wall=17:51:23.246) 53.17, 54.33, 49.04, 
+	14 (ts=412568.842374427, wall=17:51:23.356) 52.39, 54.49, 49.21, 
+	15 (ts=412568.929452916, wall=17:51:23.443) 53.09, 54.57, 49.26, 
+	16 (ts=412569.031882812, wall=17:51:23.545) 52.65, 54.38, 48.84, 
+	17 (ts=412569.131976823, wall=17:51:23.645) 52.50, 54.44, 49.17, 
+	18 (ts=412569.242252552, wall=17:51:23.756) 53.35, 54.50, 49.31, 
+	19 (ts=412569.329340781, wall=17:51:23.843) 52.82, 54.52, 49.33, 
+	20 (ts=412569.432067239, wall=17:51:23.945) 53.13, 54.50, 49.21, 
+	21 (ts=412569.531532031, wall=17:51:24.046) 53.19, 54.53, 49.06, 
+	22 (ts=412569.642560052, wall=17:51:24.156) 52.91, 54.50, 49.08, 
+	23 (ts=412569.729560416, wall=17:51:24.243) 52.38, 54.52, 49.21, 
+	24 (ts=412569.832737969, wall=17:51:24.346) 52.54, 54.40, 48.86, 
+	25 (ts=412569.931486302, wall=17:51:24.445) 52.28, 54.44, 49.20, 
+	26 (ts=412570.042465312, wall=17:51:24.556) 52.43, 54.37, 48.67, 
+	27 (ts=412570.129282083, wall=17:51:24.643) 52.20, 54.33, 48.86, 
+	28 (ts=412570.232867396, wall=17:51:24.747) 52.90, 54.26, 48.99, 
+	29 (ts=412570.332129948, wall=17:51:24.845) 52.36, 54.22, 48.71, 
+	30 (ts=412570.442284271, wall=17:51:24.956) 53.39, 54.06, 48.77, 
+	31 (ts=412570.529285625, wall=17:51:25.043) 52.47, 54.13, 48.98, 
+	32 (ts=412570.632110937, wall=17:51:25.146) 52.65, 54.25, 49.34, 
+	33 (ts=412570.732146823, wall=17:51:25.247) 52.69, 54.30, 49.21, 
+	34 (ts=412570.842503698, wall=17:51:25.356) 52.73, 54.46, 49.34, 
+	35 (ts=412570.929408177, wall=17:51:25.443) 52.78, 54.55, 49.02, 
+	36 (ts=412571.032107708, wall=17:51:25.546) 52.25, 54.68, 49.41, 
+	37 (ts=412571.131423021, wall=17:51:25.645) 53.00, 54.61, 49.13, 
+	38 (ts=412571.241985208, wall=17:51:25.755) 52.02, 54.37, 48.17, 
+	39 (ts=412571.329258385, wall=17:51:25.843) 50.96, 54.06, 47.98, 
+	40 (ts=412571.432683958, wall=17:51:25.948) 51.11, 53.60, 46.99, 
+	41 (ts=412571.532062656, wall=17:51:26.046) 49.64, 53.06, 47.03, 
+	42 (ts=412571.643151041, wall=17:51:26.157) 50.44, 52.50, 46.69, 
+	43 (ts=412571.729321771, wall=17:51:26.243) 49.23, 52.13, 46.38, 
+	44 (ts=412571.832694219, wall=17:51:26.346) 50.07, 51.74, 46.34, 
+	45 (ts=412571.931570781, wall=17:51:26.445) 50.17, 51.74, 46.89, 
+	46 (ts=412572.042280937, wall=17:51:26.556) 49.55, 51.60, 46.48, 
+	47 (ts=412572.129275312, wall=17:51:26.643) 49.85, 51.49, 46.21, 
+	48 (ts=412572.232743646, wall=17:51:26.746) 49.68, 51.42, 46.15, 
+	49 (ts=412572.332084062, wall=17:51:26.846) 49.73, 51.47, 46.48, 
+	50 (ts=412572.441735989, wall=17:51:26.955) 48.14, 50.84, 44.21, 
+qmc6309h  Non-wakeup: last 10 events
+	 1 (ts=126770.088366115, wall=10:28:04.616) 10.88, 129.00, -205.73, 28.84, 98.63, -241.04, 
+	 2 (ts=126770.108366115, wall=10:28:04.640) 10.88, 129.53, -205.20, 28.84, 98.63, -241.04, 
+	 3 (ts=126770.128366115, wall=10:28:04.656) 11.70, 129.98, -205.13, 28.84, 98.63, -241.04, 
+	 4 (ts=126770.148366115, wall=10:28:04.681) 11.25, 129.30, -205.28, 28.84, 98.63, -241.04, 
+	 5 (ts=126770.168366115, wall=10:28:04.697) 9.30, 129.53, -205.58, 28.82, 98.62, -241.05, 
+	 6 (ts=126770.188366115, wall=10:28:04.713) 8.55, 129.60, -207.60, 28.85, 98.63, -241.02, 
+	 7 (ts=126770.208366115, wall=10:28:04.738) 7.13, 129.23, -208.20, 28.86, 98.63, -241.03, 
+	 8 (ts=126770.228366115, wall=10:28:04.754) 7.73, 129.53, -207.60, 28.86, 98.63, -241.03, 
+	 9 (ts=126770.248366115, wall=10:28:04.779) 7.43, 129.38, -208.50, 28.86, 98.63, -241.03, 
+	10 (ts=126770.268366115, wall=10:28:04.796) 7.95, 129.23, -208.73, 28.86, 98.63, -241.03, 
+win_orient  Non-wakeup: last 10 events
+	 1 (ts=412154.859860367, wall=17:44:29.414) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 2 (ts=412159.919899898, wall=17:44:34.450) -1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 3 (ts=412159.939900055, wall=17:44:34.517) -1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 4 (ts=412160.039900836, wall=17:44:34.565) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 5 (ts=412160.059900992, wall=17:44:34.632) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 6 (ts=412160.099901305, wall=17:44:34.632) -1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 7 (ts=412160.119901461, wall=17:44:34.697) -1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 8 (ts=412160.339903180, wall=17:44:34.869) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 9 (ts=412160.359903336, wall=17:44:34.936) -1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	10 (ts=412160.379903492, wall=17:44:34.936) -1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+sns_smd  Wakeup: last 50 events
+	 1 (ts=260190.856674815, wall=23:31:45.424) 1.00, 
+	 2 (ts=263761.403960748, wall=00:31:15.974) 1.00, 
+	 3 (ts=263811.186854371, wall=00:32:05.757) 1.00, 
+	 4 (ts=264154.734930587, wall=00:37:49.309) 1.00, 
+	 5 (ts=267770.875212013, wall=01:38:05.445) 1.00, 
+	 6 (ts=296594.744219764, wall=09:38:29.315) 1.00, 
+	 7 (ts=297679.254233889, wall=09:56:33.827) 1.00, 
+	 8 (ts=297731.109961835, wall=09:57:25.676) 1.00, 
+	 9 (ts=300691.598929193, wall=10:46:46.168) 1.00, 
+	10 (ts=300776.116268545, wall=10:48:10.685) 1.00, 
+	11 (ts=305352.621150234, wall=12:04:27.192) 1.00, 
+	12 (ts=311353.291728984, wall=13:44:27.856) 1.00, 
+	13 (ts=311545.550115790, wall=13:47:40.122) 1.00, 
+	14 (ts=312311.512791216, wall=14:00:26.223) 1.00, 
+	15 (ts=312421.168449499, wall=14:02:15.882) 1.00, 
+	16 (ts=312531.609519291, wall=14:04:06.327) 1.00, 
+	17 (ts=313152.510826574, wall=14:14:27.069) 1.00, 
+	18 (ts=313262.068285899, wall=14:16:16.780) 1.00, 
+	19 (ts=313372.607632633, wall=14:18:07.331) 1.00, 
+	20 (ts=313528.778129089, wall=14:20:43.494) 1.00, 
+	21 (ts=327089.230687383, wall=18:06:43.943) 1.00, 
+	22 (ts=327374.685565692, wall=18:11:29.245) 1.00, 
+	23 (ts=327485.420246122, wall=18:13:19.978) 1.00, 
+	24 (ts=327703.528795872, wall=18:16:58.219) 1.00, 
+	25 (ts=388833.702028534, wall=11:15:48.262) 1.00, 
+	26 (ts=389275.925280202, wall=11:23:10.609) 1.00, 
+	27 (ts=389442.121726448, wall=11:25:56.832) 1.00, 
+	28 (ts=389551.780740192, wall=11:27:46.340) 1.00, 
+	29 (ts=389662.914409589, wall=11:29:37.625) 1.00, 
+	30 (ts=389782.406486863, wall=11:31:36.965) 1.00, 
+	31 (ts=389897.375023889, wall=11:33:32.074) 1.00, 
+	32 (ts=390008.802434744, wall=11:35:23.505) 1.00, 
+	33 (ts=390118.853235418, wall=11:37:13.560) 1.00, 
+	34 (ts=390229.885685374, wall=11:39:04.589) 1.00, 
+	35 (ts=390339.540835392, wall=11:40:54.251) 1.00, 
+	36 (ts=390449.195474863, wall=11:42:43.901) 1.00, 
+	37 (ts=390559.833343058, wall=11:44:34.533) 1.00, 
+	38 (ts=390673.028390241, wall=11:46:27.731) 1.00, 
+	39 (ts=390782.584771430, wall=11:48:17.142) 1.00, 
+	40 (ts=408795.923006319, wall=16:48:30.634) 1.00, 
+	41 (ts=408906.656508182, wall=16:50:21.219) 1.00, 
+	42 (ts=409178.794757403, wall=16:54:53.353) 1.00, 
+	43 (ts=409283.416212147, wall=16:56:38.125) 1.00, 
+	44 (ts=409428.978207748, wall=16:59:03.536) 1.00, 
+	45 (ts=409539.616067668, wall=17:00:54.317) 1.00, 
+	46 (ts=409896.774057661, wall=17:06:51.332) 1.00, 
+	47 (ts=410007.691347975, wall=17:08:42.398) 1.00, 
+	48 (ts=410123.442927717, wall=17:10:38.137) 1.00, 
+	49 (ts=410251.683972191, wall=17:12:46.400) 1.00, 
+	50 (ts=410361.336924606, wall=17:14:36.028) 1.00, 
+orientation  Non-wakeup: last 10 events
+	 1 (ts=410526.898253686, wall=17:17:21.423) 10.63, -35.87, 2.46, 
+	 2 (ts=410527.098253686, wall=17:17:21.628) 12.06, -36.82, 2.04, 
+	 3 (ts=410527.298253686, wall=17:17:21.825) 10.13, -38.21, 0.22, 
+	 4 (ts=410527.498253686, wall=17:17:22.030) 9.81, -38.71, -2.71, 
+	 5 (ts=410527.698253686, wall=17:17:22.227) 9.68, -39.68, -1.11, 
+	 6 (ts=410527.898253686, wall=17:17:22.424) 9.72, -39.78, -4.35, 
+	 7 (ts=410528.098253686, wall=17:17:22.628) 11.62, -39.93, -4.49, 
+	 8 (ts=410528.298253686, wall=17:17:22.825) 12.68, -38.02, -3.37, 
+	 9 (ts=410528.498253686, wall=17:17:23.029) 5.78, -38.64, -6.99, 
+	10 (ts=410528.698253686, wall=17:17:23.227) 0.25, -37.94, -2.12, 
+qmc6309h  Non-wakeup: last 10 events
+	 1 (ts=411560.338253355, wall=17:34:34.869) 30.38, 8.62, 14.03, 
+	 2 (ts=411560.358253355, wall=17:34:34.886) 30.00, 7.95, 14.03, 
+	 3 (ts=411560.378253355, wall=17:34:34.911) 30.15, 7.73, 14.33, 
+	 4 (ts=411560.398253355, wall=17:34:34.928) 30.08, 8.03, 12.00, 
+	 5 (ts=411560.418253355, wall=17:34:34.943) 29.93, 8.10, 13.65, 
+	 6 (ts=411560.438253355, wall=17:34:34.968) 29.93, 8.25, 16.05, 
+	 7 (ts=411560.458253355, wall=17:34:34.985) 30.68, 8.03, 10.65, 
+	 8 (ts=411560.478253355, wall=17:34:35.009) 30.30, 7.88, 16.20, 
+	 9 (ts=411560.498253355, wall=17:34:35.026) 29.85, 8.18, 12.90, 
+	10 (ts=411560.518253355, wall=17:34:35.050) 30.38, 8.33, 11.70, 
+lsm6dsvx Accelerometer Non-wakeup: last 50 events
+	 1 (ts=412562.676736458, wall=17:51:17.986) -0.28, 0.14, 9.78, 
+	 2 (ts=412562.873438125, wall=17:51:17.986) -0.32, 0.14, 9.79, 
+	 3 (ts=412563.070139791, wall=17:51:17.986) -0.23, 0.10, 9.78, 
+	 4 (ts=412563.266841458, wall=17:51:17.986) -0.31, 0.17, 9.79, 
+	 5 (ts=412563.463543125, wall=17:51:18.627) -0.31, 0.14, 9.78, 
+	 6 (ts=412563.660244844, wall=17:51:18.627) -0.28, 0.12, 9.78, 
+	 7 (ts=412563.856946510, wall=17:51:18.627) -0.28, 0.14, 9.79, 
+	 8 (ts=412564.053648333, wall=17:51:19.033) -0.28, 0.14, 9.78, 
+	 9 (ts=412564.250350000, wall=17:51:19.033) -0.29, 0.13, 9.78, 
+	10 (ts=412564.447051666, wall=17:51:20.627) -0.29, 0.15, 9.78, 
+	11 (ts=412564.643753333, wall=17:51:20.627) -0.29, 0.13, 9.78, 
+	12 (ts=412564.840455052, wall=17:51:20.627) -0.29, 0.14, 9.78, 
+	13 (ts=412565.037156666, wall=17:51:20.627) -0.29, 0.13, 9.78, 
+	14 (ts=412565.233858333, wall=17:51:20.627) -0.29, 0.14, 9.78, 
+	15 (ts=412565.430560000, wall=17:51:20.627) -0.28, 0.14, 9.78, 
+	16 (ts=412565.627261510, wall=17:51:20.627) -0.29, 0.12, 9.78, 
+	17 (ts=412565.823963125, wall=17:51:20.627) -0.28, 0.14, 9.78, 
+	18 (ts=412566.020664583, wall=17:51:21.271) -0.30, 0.13, 9.78, 
+	19 (ts=412566.217366094, wall=17:51:21.271) -0.29, 0.14, 9.78, 
+	20 (ts=412566.414067552, wall=17:51:21.271) -0.28, 0.15, 9.79, 
+	21 (ts=412566.610769166, wall=17:51:21.271) -0.28, 0.13, 9.78, 
+	22 (ts=412566.807470469, wall=17:51:21.482) -0.29, 0.14, 9.78, 
+	23 (ts=412567.004171927, wall=17:51:23.271) -0.29, 0.12, 9.78, 
+	24 (ts=412567.200873333, wall=17:51:23.271) -0.28, 0.14, 9.78, 
+	25 (ts=412567.397574791, wall=17:51:23.271) -0.29, 0.14, 9.78, 
+	26 (ts=412567.594276041, wall=17:51:23.271) -0.29, 0.14, 9.78, 
+	27 (ts=412567.790977344, wall=17:51:23.271) -0.29, 0.14, 9.78, 
+	28 (ts=412567.987678750, wall=17:51:23.271) -0.30, 0.13, 9.78, 
+	29 (ts=412568.184380000, wall=17:51:23.271) -0.29, 0.15, 9.78, 
+	30 (ts=412568.381081250, wall=17:51:23.271) -0.28, 0.13, 9.78, 
+	31 (ts=412568.577782500, wall=17:51:23.271) -0.29, 0.13, 9.78, 
+	32 (ts=412568.774483750, wall=17:51:24.934) -0.29, 0.14, 9.79, 
+	33 (ts=412568.971185000, wall=17:51:24.934) -0.29, 0.13, 9.78, 
+	34 (ts=412569.167886250, wall=17:51:24.934) -0.29, 0.14, 9.78, 
+	35 (ts=412569.364587291, wall=17:51:24.934) -0.29, 0.13, 9.78, 
+	36 (ts=412569.561288541, wall=17:51:24.934) -0.29, 0.15, 9.78, 
+	37 (ts=412569.757989583, wall=17:51:24.934) -0.28, 0.14, 9.79, 
+	38 (ts=412569.954690625, wall=17:51:24.934) -0.28, 0.13, 9.78, 
+	39 (ts=412570.151391666, wall=17:51:24.934) -0.29, 0.14, 9.78, 
+	40 (ts=412570.348092708, wall=17:51:25.137) -0.29, 0.13, 9.78, 
+	41 (ts=412570.544793802, wall=17:51:26.934) -0.28, 0.15, 9.78, 
+	42 (ts=412570.741495000, wall=17:51:26.934) -0.28, 0.13, 9.79, 
+	43 (ts=412570.938196041, wall=17:51:26.934) -0.32, 0.12, 9.78, 
+	44 (ts=412571.134897083, wall=17:51:26.934) -0.27, 0.16, 9.78, 
+	45 (ts=412571.331598125, wall=17:51:26.934) -0.29, 0.13, 9.78, 
+	46 (ts=412571.528299166, wall=17:51:26.934) -0.29, 0.13, 9.79, 
+	47 (ts=412571.725000208, wall=17:51:26.934) -0.31, 0.14, 9.78, 
+	48 (ts=412571.921701250, wall=17:51:26.934) -0.29, 0.14, 9.78, 
+	49 (ts=412572.118402083, wall=17:51:26.934) -0.29, 0.13, 9.78, 
+	50 (ts=412572.315103125, wall=17:51:26.934) -0.29, 0.14, 9.78, 
+Active sensors:
+lsm6dsvx Accelerometer Non-wakeup (handle=0x0000000b, connections=1)
+vsen_gyro Gyroscope Non-wakeup (handle=0x00000029, connections=1)
+tcs3743 Ambient Light Sensor Non-wakeup (handle=0x00000033, connections=1)
+tcs3743 Proximity Sensor Wakeup (handle=0x00000052, connections=1)
+linear_acceleration (handle=0x00000065, connections=1)
+step_detect  Non-wakeup (handle=0x000000b5, connections=1)
+pedometer  Non-wakeup (handle=0x000000bf, connections=3)
+win_orient  Non-wakeup (handle=0x000a271f, connections=1)
+lit_up  Wakeup (handle=0x000a2766, connections=1)
+drop_depth  Wakeup (handle=0x000a2810, connections=2)
+sns_logger  Non-wakeup (handle=0x000a2841, connections=1)
+LEC  Non-wakeup (handle=0x000a284b, connections=1)
+elevator_detect  Non-wakeup (handle=0x000a28f5, connections=3)
+activity_nwk  Non-wakeup (handle=0x000a299f, connections=1)
+activity_wk  Wakeup (handle=0x000a29a0, connections=1)
+touch_check  Non-wakeup (handle=0x000a2a85, connections=1)
+Dynamic Sensor Manager (handle=0x01000001, connections=1)
+Socket Buffer size = 984 events
+WakeLock Status: not held 
+Mode : NORMAL
+Sensor Privacy: disabled
+
+--- Client Listeners (38 registered) ---
+ Client 0 [PID: 20668, UID: 10337, IsFrozen: false]
+ Client 1 [PID: 11483, UID: 10232, IsFrozen: false]
+ Client 2 [PID: 7073, UID: 1001, IsFrozen: false]
+ Client 3 [PID: 3192, UID: 10365, IsFrozen: false]
+ Client 4 [PID: 18823, UID: 1000, IsFrozen: false]
+ Client 5 [PID: 2480, UID: 10138, IsFrozen: true]
+ Client 6 [PID: 28292, UID: 10373, IsFrozen: false]
+ Client 7 [PID: 9322, UID: 10232, IsFrozen: false]
+ Client 8 [PID: 9322, UID: 10232, IsFrozen: false]
+ Client 9 [PID: 9322, UID: 10232, IsFrozen: false]
+ Client 10 [PID: 9322, UID: 10232, IsFrozen: false]
+ Client 11 [PID: 9322, UID: 10232, IsFrozen: false]
+ Client 12 [PID: 18228, UID: 10368, IsFrozen: false]
+ Client 13 [PID: 9322, UID: 10232, IsFrozen: false]
+ Client 14 [PID: 18934, UID: 10076, IsFrozen: false]
+ Client 15 [PID: 18934, UID: 10076, IsFrozen: false]
+ Client 16 [PID: 18934, UID: 10076, IsFrozen: false]
+ Client 17 [PID: 18934, UID: 10076, IsFrozen: false]
+ Client 18 [PID: 18934, UID: 10076, IsFrozen: false]
+ Client 19 [PID: 18934, UID: 10076, IsFrozen: false]
+ Client 20 [PID: 15149, UID: 1000, IsFrozen: false]
+ Client 21 [PID: 14914, UID: 10097, IsFrozen: false]
+ Client 22 [PID: 18934, UID: 10076, IsFrozen: false]
+ Client 23 [PID: 14471, UID: 1000, IsFrozen: false]
+ Client 24 [PID: 17270, UID: 1027, IsFrozen: false]
+ Client 25 [PID: 14914, UID: 10097, IsFrozen: false]
+ Client 26 [PID: 15235, UID: 1001, IsFrozen: false]
+ Client 27 [PID: 5922, UID: 10396, IsFrozen: true]
+ Client 28 [PID: 17352, UID: 10046, IsFrozen: false]
+ Client 29 [PID: 15149, UID: 1000, IsFrozen: false]
+ Client 30 [PID: 17728, UID: 1000, IsFrozen: false]
+ Client 31 [PID: 14899, UID: 1000, IsFrozen: false]
+ Client 32 [PID: 14812, UID: 1000, IsFrozen: false]
+ Client 33 [PID: 17527, UID: 10124, IsFrozen: false]
+ Client 34 [PID: 15022, UID: 1000, IsFrozen: false]
+ Client 35 [PID: 19455, UID: 10498, IsFrozen: true]
+ Client 36 [PID: 28292, UID: 10373, IsFrozen: false]
+ Client 37 [PID: 14899, UID: 1000, IsFrozen: false]
+23 open event connections
+Connection Number: 0 
+	Operating Mode: NORMAL
+	 com.android.server.display.common.utils.LcmSensorManager | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0 | has sensor access: true
+	 lit_up  Wakeup 0x000a2766 | first flush pending: false | pending flush events 0 
+		Session Start: 17:17:20 | Active Duration: 00:34:06 | Suspended Duration: 00:00:00
+Connection Number: 1 
+	Operating Mode: NORMAL
+	 com.vivo.vms.devicecredit.active.h | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0 | has sensor access: true
+	 pedometer  Non-wakeup 0x000000bf | first flush pending: false | pending flush events 0 
+		Session Start: 09:57:40 | Active Duration: 103:53:46 | Suspended Duration: 00:00:00
+Connection Number: 2 
+	Operating Mode: NORMAL
+	 com.android.server.SensorNotificationService | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0 | has sensor access: true
+	 Dynamic Sensor Manager 0x01000001 | first flush pending: false | pending flush events 0 
+		Session Start: 09:57:38 | Active Duration: 103:53:48 | Suspended Duration: 00:00:00
+Connection Number: 3 
+	Operating Mode: NORMAL
+	 com.android.server.wifi.sensor.BaseSensorRegistry | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0 | has sensor access: true
+	 elevator_detect  Non-wakeup 0x000a28f5 | first flush pending: false | pending flush events 0 
+		Session Start: 16:46:45 | Active Duration: 01:04:41 | Suspended Duration: 00:00:00
+Connection Number: 4 
+	Operating Mode: NORMAL
+	 com.vivo.internal.telephony.m0 | WakeLockRefCount 0 | uid 1001 | cache size 0 | max cache size 0 | has sensor access: true
+	 elevator_detect  Non-wakeup 0x000a28f5 | first flush pending: false | pending flush events 0 
+		Session Start: 09:57:45 | Active Duration: 103:53:41 | Suspended Duration: 00:00:00
+Connection Number: 5 
+	Operating Mode: NORMAL
+	 com.vivo.internal.telephony.VivoPhonePublicSensorEventListener | WakeLockRefCount 0 | uid 1001 | cache size 0 | max cache size 0 | has sensor access: true
+	 elevator_detect  Non-wakeup 0x000a28f5 | first flush pending: false | pending flush events 0 
+		Session Start: 09:57:42 | Active Duration: 103:53:44 | Suspended Duration: 00:00:00
+Connection Number: 6 
+	Operating Mode: NORMAL
+	 n0.f | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0 | has sensor access: true
+	 pedometer  Non-wakeup 0x000000bf | first flush pending: false | pending flush events 0 
+		Session Start: 09:57:51 | Active Duration: 103:53:35 | Suspended Duration: 00:00:00
+Connection Number: 7 
+	Operating Mode: NORMAL
+	 com.vivo.services.scenerecognize.SceneSensorService | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0 | has sensor access: true
+	 activity_nwk  Non-wakeup 0x000a299f | first flush pending: false | pending flush events 0 
+		Session Start: 09:57:35 | Active Duration: 103:53:51 | Suspended Duration: 00:00:00
+Connection Number: 8 
+	Operating Mode: NORMAL
+	 com.vivo.services.scenerecognize.SceneSensorService | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0 | has sensor access: true
+	 activity_wk  Wakeup 0x000a29a0 | first flush pending: false | pending flush events 0 
+		Session Start: 09:57:35 | Active Duration: 103:53:51 | Suspended Duration: 00:00:00
+Connection Number: 9 
+	Operating Mode: NORMAL
+	 X.05ee | WakeLockRefCount 0 | uid 10368 | cache size 0 | max cache size 0 | has sensor access: false
+	 linear_acceleration 0x00000065 | first flush pending: false | pending flush events 0 
+		Session Start: 17:48:35 | Active Duration: 00:00:00 | Suspended Duration: 00:02:51
+Connection Number: 10 
+android.view.OrientationEventListener Connection 0xb400007477f2def0 has been frozen *** 
+	Operating Mode: NORMAL
+	 android.view.OrientationEventListener | WakeLockRefCount 0 | uid 10396 | cache size 0 | max cache size 0 | has sensor access: false
+	 vsen_gravity  Non-wakeup 0x0000005b | first flush pending: false | pending flush events 0 
+		Session Start: 17:30:16 | Active Duration: 00:00:17 | Suspended Duration: 00:20:52
+Connection Number: 11 
+	Operating Mode: NORMAL
+	 com.android.server.wifi.sensor.BaseSensorRegistry | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0 | has sensor access: true
+	 step_detect  Non-wakeup 0x000000b5 | first flush pending: false | pending flush events 0 
+		Session Start: 17:17:21 | Active Duration: 00:34:05 | Suspended Duration: 00:00:00
+Connection Number: 12 
+	Operating Mode: NORMAL
+	 g3.a | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0 | has sensor access: true
+	 drop_depth  Wakeup 0x000a2810 | first flush pending: false | pending flush events 0 
+		Session Start: 07:15:35 | Active Duration: 10:35:51 | Suspended Duration: 00:00:00
+Connection Number: 13 
+	Operating Mode: NORMAL
+	 com.vivo.sensor.SDC.common.RegisterSensor | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0 | has sensor access: true
+	 drop_depth  Wakeup 0x000a2810 | first flush pending: false | pending flush events 0 
+		Session Start: 07:15:35 | Active Duration: 10:35:51 | Suspended Duration: 00:00:00
+Connection Number: 14 
+	Operating Mode: NORMAL
+	 com.android.server.wm.WindowOrientationListener$OrientationSensorJudge | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0 | has sensor access: true
+	 win_orient  Non-wakeup 0x000a271f | first flush pending: false | pending flush events 0 
+		Session Start: 17:17:20 | Active Duration: 00:34:06 | Suspended Duration: 00:00:00
+Connection Number: 15 
+	Operating Mode: NORMAL
+	 com.android.server.wifi.sensor.BaseSensorRegistry | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0 | has sensor access: true
+	 tcs3743 Ambient Light Sensor Non-wakeup 0x00000033 | first flush pending: false | pending flush events 0 
+		Session Start: 17:17:21 | Active Duration: 00:34:05 | Suspended Duration: 00:00:00
+Connection Number: 16 
+	Operating Mode: NORMAL
+	 com.android.server.wifi.sensor.BaseSensorRegistry | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0 | has sensor access: true
+	 pedometer  Non-wakeup 0x000000bf | first flush pending: false | pending flush events 0 
+		Session Start: 16:46:45 | Active Duration: 01:04:41 | Suspended Duration: 00:00:00
+Connection Number: 17 
+	Operating Mode: NORMAL
+	 com.xhyn.adobo.launcher.L4D2Activity | WakeLockRefCount 0 | uid 10337 | cache size 0 | max cache size 0 | has sensor access: true
+	 vsen_gyro Gyroscope Non-wakeup 0x00000029 | first flush pending: false | pending flush events 0 
+		Session Start: 17:50:21 | Active Duration: 00:01:05 | Suspended Duration: 00:00:00
+Connection Number: 18 
+	Operating Mode: NORMAL
+	 com.android.server.wifi.sensor.BaseSensorRegistry | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0 | has sensor access: true
+	 tcs3743 Proximity Sensor Wakeup 0x00000052 | first flush pending: false | pending flush events 0 
+		Session Start: 17:17:21 | Active Duration: 00:34:05 | Suspended Duration: 00:00:00
+Connection Number: 19 
+	Operating Mode: NORMAL
+	 com.vivo.sensor.SDC.snslogger.LoggerManager | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0 | has sensor access: true
+	 sns_logger  Non-wakeup 0x000a2841 | first flush pending: false | pending flush events 0 
+		Session Start: 09:55:42 | Active Duration: 07:55:44 | Suspended Duration: 00:00:00
+Connection Number: 20 
+	Operating Mode: NORMAL
+	 com.android.server.display.common.utils.LcmSensorManager | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0 | has sensor access: true
+	 LEC  Non-wakeup 0x000a284b | first flush pending: false | pending flush events 0 
+		Session Start: 17:17:21 | Active Duration: 00:34:05 | Suspended Duration: 00:00:00
+Connection Number: 21 
+	Operating Mode: NORMAL
+	 com.vivo.finddevice.r | WakeLockRefCount 0 | uid 10046 | cache size 0 | max cache size 0 | has sensor access: true
+	 touch_check  Non-wakeup 0x000a2a85 | first flush pending: false | pending flush events 0 
+		Session Start: 17:17:21 | Active Duration: 00:34:05 | Suspended Duration: 00:00:00
+Connection Number: 22 
+	Operating Mode: NORMAL
+	 com.android.server.power.FaceDownDetector | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0 | has sensor access: true
+	 lsm6dsvx Accelerometer Non-wakeup 0x0000000b | first flush pending: false | pending flush events 0 
+		Session Start: 17:17:21 | Active Duration: 00:34:05 | Suspended Duration: 00:00:00
+0 open direct connections
+Previous Registrations:
+17:50:22 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:50:21 + 0x00000029 pid=20668 uid=10337 samplingPeriod=   16667us batchingPeriod=       0us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, com.xhyn.adobo.launcher.L4D2Activity)
+17:50:21 - 0x00000029 pid=20668 uid=10337 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, com.xhyn.adobo.launcher.L4D2Activity)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:50:21 + 0x00000029 pid=20668 uid=10337 samplingPeriod=   16667us batchingPeriod=       0us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, com.xhyn.adobo.launcher.L4D2Activity)
+17:50:21 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:49:25 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:49:24 + 0x00000029 pid=19650 uid=10337 samplingPeriod=    2084us batchingPeriod=       0us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, com.xhyn.adobo.launcher.L4D2Activity)
+17:49:24 - 0x00000029 pid=19650 uid=10337 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, com.xhyn.adobo.launcher.L4D2Activity)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:49:24 + 0x00000029 pid=19650 uid=10337 samplingPeriod=    2084us batchingPeriod=       0us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, com.xhyn.adobo.launcher.L4D2Activity)
+17:49:24 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:48:35 + 0x00000065 pid=18228 uid=10368 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (linear_acceleration        , X.05ee)
+17:47:20 - 0x00000065 pid=11483 uid=10232 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (linear_acceleration        , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:00 | Active Time: 0% (Suspended for 00:00:00 due to sensor access restriction)
+17:47:20 - 0x0000006f pid=11483 uid=10232 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (rotation_vector  Non-wakeup, com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:00 | Active Time: 0% (Suspended for 00:00:00 due to sensor access restriction)
+17:47:20 + 0x0000006f pid=11483 uid=10232 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (rotation_vector  Non-wakeup, com.google.ccc.abuse.droidguard.events.b)
+17:47:20 + 0x00000065 pid=11483 uid=10232 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (linear_acceleration        , com.google.ccc.abuse.droidguard.events.b)
+17:47:20 - 0x00000065 pid=11483 uid=10232 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (linear_acceleration        , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:00 | Active Time: 0% (Suspended for 00:00:00 due to sensor access restriction)
+17:47:20 - 0x0000006f pid=11483 uid=10232 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (rotation_vector  Non-wakeup, com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:00 | Active Time: 0% (Suspended for 00:00:00 due to sensor access restriction)
+17:47:20 + 0x0000006f pid=11483 uid=10232 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (rotation_vector  Non-wakeup, com.google.ccc.abuse.droidguard.events.b)
+17:47:20 + 0x00000065 pid=11483 uid=10232 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (linear_acceleration        , com.google.ccc.abuse.droidguard.events.b)
+17:47:20 - 0x00000065 pid=11483 uid=10232 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (linear_acceleration        , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:00 | Active Time: 0% (Suspended for 00:00:00 due to sensor access restriction)
+17:47:20 - 0x0000006f pid=11483 uid=10232 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (rotation_vector  Non-wakeup, com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:00 | Active Time: 0% (Suspended for 00:00:00 due to sensor access restriction)
+17:47:20 + 0x0000006f pid=11483 uid=10232 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (rotation_vector  Non-wakeup, com.google.ccc.abuse.droidguard.events.b)
+17:47:20 + 0x00000065 pid=11483 uid=10232 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (linear_acceleration        , com.google.ccc.abuse.droidguard.events.b)
+17:47:20 - 0x00000065 pid=11483 uid=10232 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (linear_acceleration        , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:00 | Active Time: 0% (Suspended for 00:00:00 due to sensor access restriction)
+17:47:20 - 0x0000006f pid=11483 uid=10232 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (rotation_vector  Non-wakeup, com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:00 | Active Time: 0% (Suspended for 00:00:00 due to sensor access restriction)
+17:47:20 + 0x0000006f pid=11483 uid=10232 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (rotation_vector  Non-wakeup, com.google.ccc.abuse.droidguard.events.b)
+17:47:20 + 0x00000065 pid=11483 uid=10232 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (linear_acceleration        , com.google.ccc.abuse.droidguard.events.b)
+17:47:20 - 0x00000065 pid=11483 uid=10232 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (linear_acceleration        , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:00 | Active Time: 0% (Suspended for 00:00:00 due to sensor access restriction)
+17:47:20 - 0x0000006f pid=11483 uid=10232 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (rotation_vector  Non-wakeup, com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:00 | Active Time: 0% (Suspended for 00:00:00 due to sensor access restriction)
+17:47:20 + 0x0000006f pid=11483 uid=10232 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (rotation_vector  Non-wakeup, com.google.ccc.abuse.droidguard.events.b)
+17:47:20 + 0x00000065 pid=11483 uid=10232 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (linear_acceleration        , com.google.ccc.abuse.droidguard.events.b)
+17:47:09 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:47:09 + 0x00000029 pid=17117 uid=10337 samplingPeriod=    8333us batchingPeriod=       0us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, com.xhyn.adobo.launcher.L4D2Activity)
+17:47:09 - 0x00000029 pid=17117 uid=10337 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, com.xhyn.adobo.launcher.L4D2Activity)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:47:09 + 0x00000029 pid=17117 uid=10337 samplingPeriod=    8333us batchingPeriod=       0us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, com.xhyn.adobo.launcher.L4D2Activity)
+17:47:08 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:45:38 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:45:37 + 0x00000029 pid=15363 uid=10337 samplingPeriod=    2084us batchingPeriod=       0us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, com.xhyn.adobo.launcher.L4D2Activity)
+17:45:37 - 0x00000029 pid=15363 uid=10337 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, com.xhyn.adobo.launcher.L4D2Activity)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:45:37 + 0x00000029 pid=15363 uid=10337 samplingPeriod=    2084us batchingPeriod=       0us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, com.xhyn.adobo.launcher.L4D2Activity)
+17:45:37 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:43:46 - 0x0000000b pid= 7490 uid=10368 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, X.02Xe)
+    Final Duration: 00:00:23 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:43:45 - 0x00000065 pid= 7490 uid=10368 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (linear_acceleration        , X.05ee)
+    Final Duration: 00:09:38 | Active Time: 17% (Suspended for 00:07:57 due to sensor access restriction)
+17:43:44 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:43:43 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:43:35 - 0x0000006f pid=11483 uid=10232 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (rotation_vector  Non-wakeup, com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:10 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:43:35 - 0x00000065 pid=11483 uid=10232 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (linear_acceleration        , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:10 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:43:25 + 0x0000006f pid=11483 uid=10232 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (rotation_vector  Non-wakeup, com.google.ccc.abuse.droidguard.events.b)
+17:43:25 + 0x00000065 pid=11483 uid=10232 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (linear_acceleration        , com.google.ccc.abuse.droidguard.events.b)
+17:43:23 + 0x0000000b pid= 7490 uid=10368 samplingPeriod=   30000us batchingPeriod=  500000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, X.02Xe)
+17:43:23 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:43:22 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:42:45 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:42:44 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:41:30 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:41:29 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:41:24 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:41:23 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:39:09 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:39:08 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:37:52 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:37:51 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:37:45 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:37:44 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:34:59 - 0x0000000b pid=14812 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.vms.devicecredit.detect.f)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:34:59 + 0x0000000b pid=14812 uid= 1000 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.vms.devicecredit.detect.f)
+17:34:43 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:34:42 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:34:35 - 0x000a271f pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (win_orient  Non-wakeup     , com.vivo.sensor.SDC.mems.MemsDataDetection)
+    Final Duration: 00:00:15 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:34:35 - 0x00000015 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (qmc6309h  Non-wakeup       , com.vivo.sensor.SDC.mems.MemsDataDetection)
+    Final Duration: 00:00:15 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:34:35 - 0x00000029 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, com.vivo.sensor.SDC.mems.MemsDataDetection)
+    Final Duration: 00:00:15 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:34:35 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.mems.MemsDataDetection)
+    Final Duration: 00:00:15 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:34:20 + 0x000a271f pid=13746 uid= 1000 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (win_orient  Non-wakeup     , com.vivo.sensor.SDC.mems.MemsDataDetection)
+17:34:20 + 0x00000015 pid=13746 uid= 1000 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (qmc6309h  Non-wakeup       , com.vivo.sensor.SDC.mems.MemsDataDetection)
+17:34:20 + 0x00000029 pid=13746 uid= 1000 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, com.vivo.sensor.SDC.mems.MemsDataDetection)
+17:34:20 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.mems.MemsDataDetection)
+17:34:06 + 0x00000065 pid= 7490 uid=10368 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (linear_acceleration        , X.05ee)
+17:32:13 - 0x00000052 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:08 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:32:05 + 0x00000052 pid=13746 uid= 1000 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:30:17 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:30:16 + 0x0000005b pid= 5922 uid=10396 samplingPeriod=   66667us batchingPeriod=       0us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , android.view.OrientationEventListener)
+17:30:16 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:30:15 - 0x0000000b pid=27950 uid=10368 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, X.02Xe)
+    Final Duration: 00:01:24 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:30:14 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:30:13 - 0x00000065 pid=27950 uid=10368 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (linear_acceleration        , X.05ee)
+    Final Duration: 00:08:54 | Active Time: 27% (Suspended for 00:06:25 due to sensor access restriction)
+17:30:13 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:29:19 - 0x000a271f pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (win_orient  Non-wakeup     , com.vivo.sensor.SDC.mems.MemsDataDetection)
+    Final Duration: 00:00:15 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:29:19 - 0x00000015 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (qmc6309h  Non-wakeup       , com.vivo.sensor.SDC.mems.MemsDataDetection)
+    Final Duration: 00:00:15 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:29:19 - 0x00000029 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, com.vivo.sensor.SDC.mems.MemsDataDetection)
+    Final Duration: 00:00:15 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:29:19 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.mems.MemsDataDetection)
+    Final Duration: 00:00:15 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:29:04 + 0x000a271f pid=13746 uid= 1000 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (win_orient  Non-wakeup     , com.vivo.sensor.SDC.mems.MemsDataDetection)
+17:29:04 + 0x00000015 pid=13746 uid= 1000 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (qmc6309h  Non-wakeup       , com.vivo.sensor.SDC.mems.MemsDataDetection)
+17:29:04 + 0x00000029 pid=13746 uid= 1000 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, com.vivo.sensor.SDC.mems.MemsDataDetection)
+17:29:04 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.mems.MemsDataDetection)
+17:28:51 - 0x000a2ab7 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (thresh_rv  Non-wakeup      , com.vivo.systemlighteffect.gyroscope.SensorAngleCalculator)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:28:51 - 0x000a2ab7 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (thresh_rv  Non-wakeup      , com.vivo.systemlighteffect.gyroscope.SensorAngleCalculator)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:28:51 - 0x000a2ab7 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (thresh_rv  Non-wakeup      , com.vivo.systemlighteffect.gyroscope.SensorAngleCalculator)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:28:51 + 0x000a2ab7 pid=18934 uid=10076 samplingPeriod= 1013000us batchingPeriod=       0us result=OK (sensor, package): (thresh_rv  Non-wakeup      , com.vivo.systemlighteffect.gyroscope.SensorAngleCalculator)
+17:28:51 + 0x000a2ab7 pid=18934 uid=10076 samplingPeriod= 1013000us batchingPeriod=       0us result=OK (sensor, package): (thresh_rv  Non-wakeup      , com.vivo.systemlighteffect.gyroscope.SensorAngleCalculator)
+17:28:51 + 0x000a2ab7 pid=18934 uid=10076 samplingPeriod= 1013000us batchingPeriod=       0us result=OK (sensor, package): (thresh_rv  Non-wakeup      , com.vivo.systemlighteffect.gyroscope.SensorAngleCalculator)
+17:28:50 - 0x0000000b pid=28292 uid=10373 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, X.2Lc)
+    Final Duration: 00:00:28 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:28:50 + 0x0000000b pid=27950 uid=10368 samplingPeriod=   30000us batchingPeriod=  500000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, X.02Xe)
+17:28:49 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:28:48 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:28:22 + 0x0000000b pid=28292 uid=10373 samplingPeriod=   30000us batchingPeriod=  500000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, X.2Lc)
+17:28:22 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:28:21 - 0x00000033 pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, X.05PR)
+    Final Duration: 00:02:07 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:28:21 - 0x00000065 pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (linear_acceleration        , X.1R8e)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:28:21 + 0x00000065 pid=25538 uid=10372 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (linear_acceleration        , X.1R8e)
+17:28:21 - 0x0000005b pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , android.view.OrientationEventListener)
+    Final Duration: 00:00:24 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:28:21 - 0x00000065 pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (linear_acceleration        , X.1R8e)
+    Final Duration: 00:00:29 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:28:21 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:27:56 + 0x0000005b pid=25538 uid=10372 samplingPeriod=   66667us batchingPeriod=       0us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , android.view.OrientationEventListener)
+17:27:52 - 0x0000006f pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (rotation_vector  Non-wakeup, cs.bd.o.x1)
+    Final Duration: 00:01:37 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:27:52 - 0x00000065 pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (linear_acceleration        , cs.bd.o.x1)
+    Final Duration: 00:01:37 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:27:52 - 0x0000005b pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , cs.bd.o.x1)
+    Final Duration: 00:01:37 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:27:52 - 0x00000029 pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, cs.bd.o.x1)
+    Final Duration: 00:01:37 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:27:52 - 0x00000015 pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (qmc6309h  Non-wakeup       , cs.bd.o.x1)
+    Final Duration: 00:01:37 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:27:52 - 0x0000000b pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, cs.bd.o.x1)
+    Final Duration: 00:01:37 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:27:52 + 0x00000065 pid=25538 uid=10372 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (linear_acceleration        , X.1R8e)
+17:27:50 - 0x00000065 pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (linear_acceleration        , X.1R8e)
+    Final Duration: 00:00:58 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:27:33 - 0x00000065 pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (linear_acceleration        , X.0ATW)
+    Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:27:33 - 0x00000029 pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, X.0ATW)
+    Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:27:33 - 0x0000000b pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, X.0ATW)
+    Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:27:31 + 0x00000065 pid=25538 uid=10372 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (linear_acceleration        , X.0ATW)
+17:27:31 + 0x00000029 pid=25538 uid=10372 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, X.0ATW)
+17:27:31 + 0x0000000b pid=25538 uid=10372 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, X.0ATW)
+17:26:54 - 0x0000006f pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (rotation_vector  Non-wakeup, ms.bd.o.i2)
+    Final Duration: 00:07:53 | Active Time: 21% (Suspended for 00:06:13 due to sensor access restriction)
+17:26:54 - 0x0000005b pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , ms.bd.o.i2)
+    Final Duration: 00:07:53 | Active Time: 21% (Suspended for 00:06:13 due to sensor access restriction)
+17:26:54 - 0x00000029 pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, ms.bd.o.i2)
+    Final Duration: 00:07:53 | Active Time: 21% (Suspended for 00:06:13 due to sensor access restriction)
+17:26:54 - 0x0000000b pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, ms.bd.o.i2)
+    Final Duration: 00:07:53 | Active Time: 21% (Suspended for 00:06:13 due to sensor access restriction)
+17:26:51 - 0x0000000b pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, ms.bd.o.k2)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:26:51 + 0x00000065 pid=25538 uid=10372 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (linear_acceleration        , X.1R8e)
+17:26:50 + 0x0000000b pid=25538 uid=10372 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, ms.bd.o.k2)
+17:26:17 - 0x00000033 pid=24113 uid=10415 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, X.03rF)
+    Final Duration: 00:00:22 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:26:16 - 0x00000065 pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (linear_acceleration        , X.0ATW)
+    Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:26:16 - 0x00000029 pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, X.0ATW)
+    Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:26:16 - 0x0000000b pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, X.0ATW)
+    Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:26:14 + 0x00000015 pid=25538 uid=10372 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (qmc6309h  Non-wakeup       , cs.bd.o.x1)
+17:26:14 + 0x0000000b pid=25538 uid=10372 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, cs.bd.o.x1)
+17:26:14 + 0x0000006f pid=25538 uid=10372 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (rotation_vector  Non-wakeup, cs.bd.o.x1)
+17:26:14 + 0x00000029 pid=25538 uid=10372 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, cs.bd.o.x1)
+17:26:14 + 0x0000005b pid=25538 uid=10372 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , cs.bd.o.x1)
+17:26:14 + 0x00000065 pid=25538 uid=10372 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (linear_acceleration        , cs.bd.o.x1)
+17:26:14 + 0x00000065 pid=25538 uid=10372 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (linear_acceleration        , X.0ATW)
+17:26:14 + 0x00000029 pid=25538 uid=10372 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, X.0ATW)
+17:26:14 + 0x0000000b pid=25538 uid=10372 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, X.0ATW)
+17:26:14 + 0x00000033 pid=25538 uid=10372 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, X.05PR)
+17:26:13 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:26:12 - 0x0000000b pid=24113 uid=10415 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, X.07ij)
+    Final Duration: 00:00:11 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:26:12 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:26:01 + 0x0000000b pid=24113 uid=10415 samplingPeriod=   66667us batchingPeriod=       0us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, X.07ij)
+17:26:01 - 0x0000000b pid=24113 uid=10415 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, X.07ij)
+    Final Duration: 00:00:04 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:25:57 + 0x0000000b pid=24113 uid=10415 samplingPeriod=   66667us batchingPeriod=       0us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, X.07ij)
+17:25:57 - 0x0000000b pid=24113 uid=10415 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, X.07ij)
+    Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:25:55 + 0x00000033 pid=24113 uid=10415 samplingPeriod=10000000us batchingPeriod=10000000us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, X.03rF)
+17:25:55 + 0x0000000b pid=24113 uid=10415 samplingPeriod=   66667us batchingPeriod=       0us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, X.07ij)
+17:25:54 - 0x0000000b pid=28292 uid=10373 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, X.2Lc)
+    Final Duration: 00:00:06 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:25:48 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:25:47 + 0x0000000b pid=28292 uid=10373 samplingPeriod=   30000us batchingPeriod=  500000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, X.2Lc)
+17:25:47 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:24:04 - 0x000a271f pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (win_orient  Non-wakeup     , com.vivo.sensor.SDC.mems.MemsDataDetection)
+    Final Duration: 00:00:15 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:24:04 - 0x00000015 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (qmc6309h  Non-wakeup       , com.vivo.sensor.SDC.mems.MemsDataDetection)
+    Final Duration: 00:00:15 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:24:04 - 0x00000029 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, com.vivo.sensor.SDC.mems.MemsDataDetection)
+    Final Duration: 00:00:15 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:24:04 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.mems.MemsDataDetection)
+    Final Duration: 00:00:15 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:23:49 + 0x000a271f pid=13746 uid= 1000 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (win_orient  Non-wakeup     , com.vivo.sensor.SDC.mems.MemsDataDetection)
+17:23:49 + 0x00000015 pid=13746 uid= 1000 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (qmc6309h  Non-wakeup       , com.vivo.sensor.SDC.mems.MemsDataDetection)
+17:23:49 + 0x00000029 pid=13746 uid= 1000 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, com.vivo.sensor.SDC.mems.MemsDataDetection)
+17:23:49 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.mems.MemsDataDetection)
+17:23:02 - 0x000a2ab7 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (thresh_rv  Non-wakeup      , com.vivo.systemlighteffect.gyroscope.SensorAngleCalculator)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:23:02 - 0x000a2ab7 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (thresh_rv  Non-wakeup      , com.vivo.systemlighteffect.gyroscope.SensorAngleCalculator)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:23:02 - 0x000a2ab7 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (thresh_rv  Non-wakeup      , com.vivo.systemlighteffect.gyroscope.SensorAngleCalculator)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:23:01 + 0x000a2ab7 pid=18934 uid=10076 samplingPeriod= 1013000us batchingPeriod=       0us result=OK (sensor, package): (thresh_rv  Non-wakeup      , com.vivo.systemlighteffect.gyroscope.SensorAngleCalculator)
+17:23:01 + 0x000a2ab7 pid=18934 uid=10076 samplingPeriod= 1013000us batchingPeriod=       0us result=OK (sensor, package): (thresh_rv  Non-wakeup      , com.vivo.systemlighteffect.gyroscope.SensorAngleCalculator)
+17:23:01 + 0x000a2ab7 pid=18934 uid=10076 samplingPeriod= 1013000us batchingPeriod=       0us result=OK (sensor, package): (thresh_rv  Non-wakeup      , com.vivo.systemlighteffect.gyroscope.SensorAngleCalculator)
+17:21:19 + 0x00000065 pid=27950 uid=10368 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (linear_acceleration        , X.05ee)
+17:19:58 - 0x0000006f pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (rotation_vector  Non-wakeup, cs.bd.o.x1)
+    Final Duration: 00:01:09 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:19:58 - 0x00000065 pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (linear_acceleration        , cs.bd.o.x1)
+    Final Duration: 00:01:09 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:19:58 - 0x0000005b pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , cs.bd.o.x1)
+    Final Duration: 00:01:09 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:19:58 - 0x00000029 pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, cs.bd.o.x1)
+    Final Duration: 00:01:09 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:19:58 - 0x00000015 pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (qmc6309h  Non-wakeup       , cs.bd.o.x1)
+    Final Duration: 00:01:09 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:19:58 - 0x0000000b pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, cs.bd.o.x1)
+    Final Duration: 00:01:09 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:19:57 - 0x0000006f pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (rotation_vector  Non-wakeup, ms.bd.o.j2)
+    Final Duration: 00:01:04 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:19:57 - 0x00000065 pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (linear_acceleration        , ms.bd.o.j2)
+    Final Duration: 00:01:05 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:19:57 - 0x0000005b pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , ms.bd.o.j2)
+    Final Duration: 00:01:04 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:19:57 - 0x00000029 pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, ms.bd.o.j2)
+    Final Duration: 00:01:04 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:19:57 - 0x00000015 pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (qmc6309h  Non-wakeup       , ms.bd.o.j2)
+    Final Duration: 00:01:04 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:19:57 - 0x0000000b pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, ms.bd.o.j2)
+    Final Duration: 00:01:04 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:19:54 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:19:53 - 0x00000033 pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, X.05PR)
+    Final Duration: 00:01:04 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:19:53 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:19:41 - 0x0000005b pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , android.view.OrientationEventListener)
+    Final Duration: 00:00:03 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:19:38 + 0x0000005b pid=25538 uid=10372 samplingPeriod=   66667us batchingPeriod=       0us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , android.view.OrientationEventListener)
+17:19:38 - 0x0000005b pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , android.view.OrientationEventListener)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:19:37 + 0x0000005b pid=25538 uid=10372 samplingPeriod=   66667us batchingPeriod=       0us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , android.view.OrientationEventListener)
+17:19:37 - 0x0000005b pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , android.view.OrientationEventListener)
+    Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:19:34 + 0x0000005b pid=25538 uid=10372 samplingPeriod=   66667us batchingPeriod=       0us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , android.view.OrientationEventListener)
+17:19:25 - 0x00000065 pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (linear_acceleration        , X.0ATW)
+    Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:19:25 - 0x00000029 pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, X.0ATW)
+    Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:19:25 - 0x0000000b pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, X.0ATW)
+    Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:19:23 + 0x00000065 pid=25538 uid=10372 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (linear_acceleration        , X.0ATW)
+17:19:23 + 0x00000029 pid=25538 uid=10372 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, X.0ATW)
+17:19:23 + 0x0000000b pid=25538 uid=10372 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, X.0ATW)
+17:19:03 - 0x0000006f pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (rotation_vector  Non-wakeup, X.1OSh)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:19:02 + 0x0000006f pid=25538 uid=10372 samplingPeriod=   10000us batchingPeriod=       0us result=OK (sensor, package): (rotation_vector  Non-wakeup, X.1OSh)
+17:19:00 + 0x0000006f pid=25538 uid=10372 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (rotation_vector  Non-wakeup, ms.bd.o.i2)
+17:19:00 + 0x00000029 pid=25538 uid=10372 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, ms.bd.o.i2)
+17:19:00 + 0x0000005b pid=25538 uid=10372 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , ms.bd.o.i2)
+17:19:00 + 0x0000000b pid=25538 uid=10372 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, ms.bd.o.i2)
+17:18:59 - 0x0000005b pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , android.view.OrientationEventListener)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:18:58 + 0x0000005b pid=25538 uid=10372 samplingPeriod=   66667us batchingPeriod=       0us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , android.view.OrientationEventListener)
+17:18:57 - 0x0000005b pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , android.view.OrientationEventListener)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:18:56 + 0x0000005b pid=25538 uid=10372 samplingPeriod=   66667us batchingPeriod=       0us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , android.view.OrientationEventListener)
+17:18:56 - 0x0000005b pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , android.view.OrientationEventListener)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:18:54 + 0x0000005b pid=25538 uid=10372 samplingPeriod=   66667us batchingPeriod=       0us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , android.view.OrientationEventListener)
+17:18:54 - 0x0000005b pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , android.view.OrientationEventListener)
+    Final Duration: 00:00:05 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:18:52 + 0x00000015 pid=25538 uid=10372 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (qmc6309h  Non-wakeup       , ms.bd.o.j2)
+17:18:52 + 0x0000000b pid=25538 uid=10372 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, ms.bd.o.j2)
+17:18:52 + 0x0000006f pid=25538 uid=10372 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (rotation_vector  Non-wakeup, ms.bd.o.j2)
+17:18:52 + 0x00000029 pid=25538 uid=10372 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, ms.bd.o.j2)
+17:18:52 + 0x0000005b pid=25538 uid=10372 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , ms.bd.o.j2)
+17:18:52 + 0x00000065 pid=25538 uid=10372 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (linear_acceleration        , ms.bd.o.j2)
+17:18:51 - 0x0000000b pid=25538 uid=10372 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, ms.bd.o.k2)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:18:50 + 0x0000000b pid=25538 uid=10372 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, ms.bd.o.k2)
+17:18:49 + 0x0000005b pid=25538 uid=10372 samplingPeriod=   66667us batchingPeriod=       0us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , android.view.OrientationEventListener)
+17:18:49 + 0x00000033 pid=25538 uid=10372 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, X.05PR)
+17:18:48 + 0x00000015 pid=25538 uid=10372 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (qmc6309h  Non-wakeup       , cs.bd.o.x1)
+17:18:48 + 0x0000000b pid=25538 uid=10372 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, cs.bd.o.x1)
+17:18:48 + 0x0000006f pid=25538 uid=10372 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (rotation_vector  Non-wakeup, cs.bd.o.x1)
+17:18:48 + 0x00000029 pid=25538 uid=10372 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (vsen_gyro Gyroscope Non-wakeup, cs.bd.o.x1)
+17:18:48 + 0x0000005b pid=25538 uid=10372 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , cs.bd.o.x1)
+17:18:48 + 0x00000065 pid=25538 uid=10372 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (linear_acceleration        , cs.bd.o.x1)
+17:18:42 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:18:41 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:18:02 + 0x0000005b pid=23614 uid=10396 samplingPeriod=   66667us batchingPeriod=       0us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , android.view.OrientationEventListener)
+17:18:01 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:18:00 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:17:57 - 0x00000052 pid= 5578 uid=10343 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, org.telegram.messenger.MediaController)
+    Final Duration: 00:00:16 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:57 - 0x0000005b pid= 5578 uid=10343 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , org.telegram.messenger.MediaController)
+    Final Duration: 00:00:16 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:57 - 0x00000065 pid= 5578 uid=10343 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (linear_acceleration        , org.telegram.messenger.MediaController)
+    Final Duration: 00:00:16 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:41 + 0x00000052 pid= 5578 uid=10343 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, org.telegram.messenger.MediaController)
+17:17:41 + 0x00000065 pid= 5578 uid=10343 samplingPeriod=   30000us batchingPeriod=       0us result=OK (sensor, package): (linear_acceleration        , org.telegram.messenger.MediaController)
+17:17:41 + 0x0000005b pid= 5578 uid=10343 samplingPeriod=   30000us batchingPeriod=       0us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , org.telegram.messenger.MediaController)
+17:17:30 - 0x00000033 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:30 - 0x00000052 pid= 5578 uid=10343 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, org.telegram.messenger.MediaController)
+    Final Duration: 00:00:04 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:30 - 0x0000005b pid= 5578 uid=10343 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , org.telegram.messenger.MediaController)
+    Final Duration: 00:00:04 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:30 - 0x00000065 pid= 5578 uid=10343 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (linear_acceleration        , org.telegram.messenger.MediaController)
+    Final Duration: 00:00:04 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:29 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:29 - 0x000a2ab7 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (thresh_rv  Non-wakeup      , com.vivo.systemlighteffect.gyroscope.SensorAngleCalculator)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:29 - 0x000a2ab7 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (thresh_rv  Non-wakeup      , com.vivo.systemlighteffect.gyroscope.SensorAngleCalculator)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:29 - 0x000a2ab7 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (thresh_rv  Non-wakeup      , com.vivo.systemlighteffect.gyroscope.SensorAngleCalculator)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:28 + 0x000a2ab7 pid=18934 uid=10076 samplingPeriod= 1013000us batchingPeriod=       0us result=OK (sensor, package): (thresh_rv  Non-wakeup      , com.vivo.systemlighteffect.gyroscope.SensorAngleCalculator)
+17:17:28 + 0x000a2ab7 pid=18934 uid=10076 samplingPeriod= 1013000us batchingPeriod=       0us result=OK (sensor, package): (thresh_rv  Non-wakeup      , com.vivo.systemlighteffect.gyroscope.SensorAngleCalculator)
+17:17:28 + 0x00000033 pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:17:28 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:17:28 + 0x000a2ab7 pid=18934 uid=10076 samplingPeriod= 1013000us batchingPeriod=       0us result=OK (sensor, package): (thresh_rv  Non-wakeup      , com.vivo.systemlighteffect.gyroscope.SensorAngleCalculator)
+17:17:25 + 0x00000052 pid= 5578 uid=10343 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, org.telegram.messenger.MediaController)
+17:17:25 + 0x00000065 pid= 5578 uid=10343 samplingPeriod=   30000us batchingPeriod=       0us result=OK (sensor, package): (linear_acceleration        , org.telegram.messenger.MediaController)
+17:17:25 + 0x0000005b pid= 5578 uid=10343 samplingPeriod=   30000us batchingPeriod=       0us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , org.telegram.messenger.MediaController)
+17:17:23 - 0x0000001f pid=17728 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (orientation  Non-wakeup    , com.vivo.multinlp.fused.core.VivoSensorDetectorNative)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:21 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:21 - 0x0000005b pid=15149 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , m0.d)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:21 - 0x00000052 pid=15149 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, m0.d)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:21 + 0x000a2a85 pid=17352 uid=10046 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (touch_check  Non-wakeup    , com.vivo.finddevice.r)
+17:17:21 - 0x000000bf pid=17728 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (pedometer  Non-wakeup      , com.vivo.multinlp.fused.core.VivoSensorDetectorNative)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:21 + 0x000000bf pid=17728 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (pedometer  Non-wakeup      , com.vivo.multinlp.fused.core.VivoSensorDetectorNative)
+17:17:21 - 0x00000033 pid=17728 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, n0.f)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:21 + 0x0000001f pid=17728 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (orientation  Non-wakeup    , com.vivo.multinlp.fused.core.VivoSensorDetectorNative)
+17:17:21 + 0x00000033 pid=17728 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, n0.f)
+17:17:21 - 0x00000052 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.android.keyguard.vivo.VivoFaceUnlockHelper$2)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:21 - 0x000a2733 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (putdown  Non-wakeup        , com.vivo.keyguard.presenter.smart.KeyguardRaiseAndPutDownManager$3)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:21 - 0x00000052 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.android.keyguard.vivo.VivoFaceUnlockHelper$2)
+    Final Duration: 00:01:16 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:21 - 0x000000ac pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (sns_smd  Wakeup            , com.android.server.DeviceIdleController$MotionListener)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:21 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod= 2000000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.android.server.power.FaceDownDetector)
+17:17:21 + 0x000a284b pid=13746 uid= 1000 samplingPeriod= 1000000us batchingPeriod=       0us result=OK (sensor, package): (LEC  Non-wakeup            , com.android.server.display.common.utils.LcmSensorManager)
+17:17:21 + 0x000000b5 pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (step_detect  Non-wakeup    , com.android.server.wifi.sensor.BaseSensorRegistry)
+17:17:21 + 0x00000052 pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.android.server.wifi.sensor.BaseSensorRegistry)
+17:17:21 + 0x00000033 pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.android.server.wifi.sensor.BaseSensorRegistry)
+17:17:21 + 0x00000052 pid=18934 uid=10076 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.android.keyguard.vivo.VivoFaceUnlockHelper$2)
+17:17:21 + 0x000000ac pid=13746 uid= 1000 samplingPeriod=       0us batchingPeriod=       0us result=OK (sensor, package): (sns_smd  Wakeup            , com.android.server.DeviceIdleController$MotionListener)
+17:17:21 - 0x00000052 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.android.keyguard.vivo.VivoFaceUnlockHelper$2)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:21 + 0x0000005b pid=15149 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , m0.d)
+17:17:20 + 0x00000052 pid=15149 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, m0.d)
+17:17:20 - 0x00000033 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.android.server.biometrics.log.ALSProbe$1)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:20 - 0x00000052 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.vivo.sensor.SDC.proximity.authentication.FaceCheck)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:20 + 0x00000052 pid=13746 uid= 1000 samplingPeriod=   66667us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.vivo.sensor.SDC.proximity.authentication.FaceCheck)
+17:17:20 - 0x00000033 pid=14899 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.vivo.faceui.monitor.SensorMonitor)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:20 - 0x00000052 pid=15149 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.vivo.services.nightpearl.j)
+    Final Duration: 00:01:14 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:20 - 0x000a2766 pid=15149 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lit_up  Wakeup             , com.vivo.services.nightpearl.j)
+    Final Duration: 00:01:14 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:20 + 0x00000033 pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.android.server.biometrics.log.ALSProbe$1)
+17:17:20 - 0x000a2766 pid=14471 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lit_up  Wakeup             , M3.t)
+    Final Duration: 00:01:14 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:20 - 0x00000052 pid=14471 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, M3.t)
+    Final Duration: 00:01:14 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:20 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:17:20 - 0x00000033 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.android.keyguard.vivo.VivoFaceUnlockHelper$2)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:20 + 0x000a2766 pid=13746 uid= 1000 samplingPeriod=   66667us batchingPeriod=       0us result=OK (sensor, package): (lit_up  Wakeup             , com.android.server.display.common.utils.LcmSensorManager)
+17:17:20 + 0x00000052 pid=18934 uid=10076 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.android.keyguard.vivo.VivoFaceUnlockHelper$2)
+17:17:20 + 0x000a2733 pid=18934 uid=10076 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (putdown  Non-wakeup        , com.vivo.keyguard.presenter.smart.KeyguardRaiseAndPutDownManager$3)
+17:17:20 + 0x00000033 pid=18934 uid=10076 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.android.keyguard.vivo.VivoFaceUnlockHelper$2)
+17:17:20 - 0x000a2766 pid=14899 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lit_up  Wakeup             , ip0)
+    Final Duration: 00:01:14 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:20 - 0x00000052 pid=14899 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, ip0)
+    Final Duration: 00:01:14 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:20 + 0x00000033 pid=14899 uid= 1000 samplingPeriod=       1us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.vivo.faceui.monitor.SensorMonitor)
+17:17:20 - 0x000a272a pid=15149 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (raiseup  Wakeup            , com.vivo.services.motion.RaiseUpWakeService)
+    Final Duration: 00:01:15 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:20 - 0x00000052 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.vivo.services.touchscreen.TouchScreenService)
+    Final Duration: 00:01:15 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:17:20 + 0x000a271f pid=13746 uid= 1000 samplingPeriod=   66667us batchingPeriod=       0us result=OK (sensor, package): (win_orient  Non-wakeup     , com.android.server.wm.WindowOrientationListener$OrientationSensorJudge)
+17:16:19 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.android.server.policy.key.VivoScreenClockKeyHandler)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:16:19 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=    5000us batchingPeriod=       0us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.android.server.policy.key.VivoScreenClockKeyHandler)
+17:16:11 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.android.server.policy.key.VivoScreenClockKeyHandler)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:16:11 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=    5000us batchingPeriod=       0us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.android.server.policy.key.VivoScreenClockKeyHandler)
+17:16:06 - 0x000000b5 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (step_detect  Non-wakeup    , com.android.server.wifi.sensor.BaseSensorRegistry)
+    Final Duration: 00:00:13 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:16:06 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.android.server.power.FaceDownDetector)
+    Final Duration: 00:00:12 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:16:06 - 0x000a284b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (LEC  Non-wakeup            , com.android.server.display.common.utils.LcmSensorManager)
+    Final Duration: 00:00:13 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:16:06 - 0x000a2766 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lit_up  Wakeup             , com.android.server.display.common.utils.LcmSensorManager)
+    Final Duration: 00:00:13 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:16:06 + 0x00000052 pid=15149 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.vivo.services.nightpearl.j)
+17:16:06 - 0x00000052 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.android.server.wifi.sensor.BaseSensorRegistry)
+    Final Duration: 00:00:13 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:16:06 - 0x0000000b pid= 9322 uid=10232 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.google.android.gms.personalsafety.ars.datacollection.SensorStreamer$SensorEventListener)
+    Final Duration: 00:00:12 | Active Time: 90% (Suspended for 00:00:01 due to sensor access restriction)
+17:16:05 - 0x000a2766 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lit_up  Wakeup             , com.vivo.systemuiplugin.keyguard.aod.data.fullaod.LuminousIntensityRepoImpl$sensorListener$1)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:16:05 + 0x000a2766 pid=15149 uid= 1000 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (lit_up  Wakeup             , com.vivo.services.nightpearl.j)
+17:16:05 - 0x00000033 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.android.server.wifi.sensor.BaseSensorRegistry)
+    Final Duration: 00:00:13 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:16:05 - 0x000a2a85 pid=17352 uid=10046 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (touch_check  Non-wakeup    , com.vivo.finddevice.r)
+    Final Duration: 00:00:12 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:16:05 + 0x000a2766 pid=14471 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (lit_up  Wakeup             , M3.t)
+17:16:05 + 0x00000052 pid=14471 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, M3.t)
+17:16:05 + 0x000a2766 pid=14899 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (lit_up  Wakeup             , ip0)
+17:16:05 - 0x000a271f pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (win_orient  Non-wakeup     , com.android.server.wm.WindowOrientationListener$OrientationSensorJudge)
+    Final Duration: 00:00:13 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:16:05 + 0x00000052 pid=14899 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, ip0)
+17:16:05 - 0x00000052 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.android.keyguard.vivo.VivoFaceUnlockHelper$2)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:16:04 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:16:04 - 0x00000033 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.android.server.biometrics.log.ALSProbe$1)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:16:04 + 0x000a2766 pid=18934 uid=10076 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (lit_up  Wakeup             , com.vivo.systemuiplugin.keyguard.aod.data.fullaod.LuminousIntensityRepoImpl$sensorListener$1)
+17:16:04 + 0x00000052 pid=18934 uid=10076 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.android.keyguard.vivo.VivoFaceUnlockHelper$2)
+17:16:04 + 0x00000052 pid=18934 uid=10076 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.android.keyguard.vivo.VivoFaceUnlockHelper$2)
+17:16:04 + 0x000a272a pid=15149 uid= 1000 samplingPeriod=  500000us batchingPeriod=       0us result=OK (sensor, package): (raiseup  Wakeup            , com.vivo.services.motion.RaiseUpWakeService)
+17:16:04 + 0x00000033 pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.android.server.biometrics.log.ALSProbe$1)
+17:16:04 + 0x00000052 pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.vivo.services.touchscreen.TouchScreenService)
+17:16:03 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:15:55 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:15:55 - 0x0000000b pid=13751 uid=10418 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, X.0kv)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:15:55 - 0x0000001f pid=17728 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (orientation  Non-wakeup    , com.vivo.multinlp.fused.core.VivoSensorDetectorNative)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:15:54 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:15:54 + 0x0000000b pid=13751 uid=10418 samplingPeriod=   30000us batchingPeriod=  500000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, X.0kv)
+17:15:53 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:15:53 - 0x0000005b pid=15149 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , m0.d)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:15:53 - 0x00000052 pid=15149 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, m0.d)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:15:53 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod= 2000000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.android.server.power.FaceDownDetector)
+17:15:53 - 0x00000033 pid=17728 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, n0.f)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:15:53 + 0x0000000b pid= 9322 uid=10232 samplingPeriod=   10000us batchingPeriod= 5000000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.google.android.gms.personalsafety.ars.datacollection.SensorStreamer$SensorEventListener)
+17:15:53 + 0x000a2a85 pid=17352 uid=10046 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (touch_check  Non-wakeup    , com.vivo.finddevice.r)
+17:15:53 - 0x000000bf pid=17728 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (pedometer  Non-wakeup      , com.vivo.multinlp.fused.core.VivoSensorDetectorNative)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:15:53 + 0x00000033 pid=17728 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, n0.f)
+17:15:53 + 0x000000bf pid=17728 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (pedometer  Non-wakeup      , com.vivo.multinlp.fused.core.VivoSensorDetectorNative)
+17:15:53 + 0x0000001f pid=17728 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (orientation  Non-wakeup    , com.vivo.multinlp.fused.core.VivoSensorDetectorNative)
+17:15:53 - 0x00000052 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.android.keyguard.vivo.VivoFaceUnlockHelper$2)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:15:53 - 0x000a2733 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (putdown  Non-wakeup        , com.vivo.keyguard.presenter.smart.KeyguardRaiseAndPutDownManager$3)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:15:53 - 0x00000052 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.android.keyguard.vivo.VivoFaceUnlockHelper$2)
+    Final Duration: 00:10:27 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:15:52 - 0x00000033 pid=14899 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.vivo.faceui.monitor.SensorMonitor)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:15:52 - 0x00000033 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.android.server.biometrics.log.ALSProbe$1)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:15:52 + 0x0000005b pid=15149 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , m0.d)
+17:15:52 + 0x00000052 pid=15149 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, m0.d)
+17:15:52 - 0x00000052 pid=15149 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.vivo.services.nightpearl.j)
+    Final Duration: 00:08:50 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:15:52 - 0x000a2766 pid=15149 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lit_up  Wakeup             , com.vivo.services.nightpearl.j)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:15:52 + 0x000000b5 pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (step_detect  Non-wakeup    , com.android.server.wifi.sensor.BaseSensorRegistry)
+17:15:52 + 0x000a284b pid=13746 uid= 1000 samplingPeriod= 1000000us batchingPeriod=       0us result=OK (sensor, package): (LEC  Non-wakeup            , com.android.server.display.common.utils.LcmSensorManager)
+17:15:52 + 0x00000052 pid=18934 uid=10076 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.android.keyguard.vivo.VivoFaceUnlockHelper$2)
+17:15:52 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:15:52 + 0x000a2733 pid=18934 uid=10076 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (putdown  Non-wakeup        , com.vivo.keyguard.presenter.smart.KeyguardRaiseAndPutDownManager$3)
+17:15:52 - 0x000a2766 pid=14471 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lit_up  Wakeup             , M3.t)
+    Final Duration: 00:08:50 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:15:52 + 0x00000033 pid=14899 uid= 1000 samplingPeriod=       1us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.vivo.faceui.monitor.SensorMonitor)
+17:15:52 + 0x00000033 pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.android.server.biometrics.log.ALSProbe$1)
+17:15:52 - 0x00000052 pid=14471 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, M3.t)
+    Final Duration: 00:08:50 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:15:52 - 0x000a2766 pid=14899 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lit_up  Wakeup             , ip0)
+    Final Duration: 00:08:50 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:15:52 - 0x00000033 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.android.keyguard.vivo.VivoFaceUnlockHelper$2)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:15:52 + 0x00000052 pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.android.server.wifi.sensor.BaseSensorRegistry)
+17:15:52 + 0x00000033 pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.android.server.wifi.sensor.BaseSensorRegistry)
+17:15:52 + 0x000a2766 pid=13746 uid= 1000 samplingPeriod=   66667us batchingPeriod=       0us result=OK (sensor, package): (lit_up  Wakeup             , com.android.server.display.common.utils.LcmSensorManager)
+17:15:52 - 0x00000052 pid=14899 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, ip0)
+    Final Duration: 00:08:50 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:15:52 + 0x00000033 pid=18934 uid=10076 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.android.keyguard.vivo.VivoFaceUnlockHelper$2)
+17:15:52 - 0x00000052 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.vivo.services.touchscreen.TouchScreenService)
+    Final Duration: 00:08:51 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:15:52 - 0x000a272a pid=15149 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (raiseup  Wakeup            , com.vivo.services.motion.RaiseUpWakeService)
+    Final Duration: 00:08:51 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:15:52 + 0x000a271f pid=13746 uid= 1000 samplingPeriod=   66667us batchingPeriod=       0us result=OK (sensor, package): (win_orient  Non-wakeup     , com.android.server.wm.WindowOrientationListener$OrientationSensorJudge)
+17:15:52 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.android.server.policy.key.VivoScreenClockKeyHandler)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:15:52 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=    5000us batchingPeriod=       0us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.android.server.policy.key.VivoScreenClockKeyHandler)
+17:15:52 - 0x000a272a pid=14899 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (raiseup  Wakeup            , com.vivo.faceui.monitor.SensorMonitor)
+    Final Duration: 00:08:46 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:15:51 + 0x000a2766 pid=15149 uid= 1000 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (lit_up  Wakeup             , com.vivo.services.nightpearl.j)
+17:14:16 + 0x000000ac pid=13746 uid= 1000 samplingPeriod=       0us batchingPeriod=       0us result=OK (sensor, package): (sns_smd  Wakeup            , com.android.server.DeviceIdleController$MotionListener)
+17:12:09 + 0x000000ac pid=13746 uid= 1000 samplingPeriod=       0us batchingPeriod=       0us result=OK (sensor, package): (sns_smd  Wakeup            , com.android.server.DeviceIdleController$MotionListener)
+17:10:12 + 0x000000ac pid=13746 uid= 1000 samplingPeriod=       0us batchingPeriod=       0us result=OK (sensor, package): (sns_smd  Wakeup            , com.android.server.DeviceIdleController$MotionListener)
+17:08:22 + 0x000000ac pid=13746 uid= 1000 samplingPeriod=       0us batchingPeriod=       0us result=OK (sensor, package): (sns_smd  Wakeup            , com.android.server.DeviceIdleController$MotionListener)
+17:07:05 + 0x000a272a pid=14899 uid= 1000 samplingPeriod=       0us batchingPeriod=       0us result=OK (sensor, package): (raiseup  Wakeup            , com.vivo.faceui.monitor.SensorMonitor)
+17:07:05 - 0x000a2766 pid=15149 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lit_up  Wakeup             , com.vivo.services.nightpearl.j)
+    Final Duration: 00:00:03 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:07:02 - 0x0000005b pid=15149 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , m0.d)
+    Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:07:02 - 0x00000052 pid=15149 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, m0.d)
+    Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:07:02 + 0x00000052 pid=15149 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.vivo.services.nightpearl.j)
+17:07:02 - 0x000a2766 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lit_up  Wakeup             , com.vivo.systemuiplugin.keyguard.aod.data.fullaod.LuminousIntensityRepoImpl$sensorListener$1)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:07:02 + 0x000a2766 pid=15149 uid= 1000 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (lit_up  Wakeup             , com.vivo.services.nightpearl.j)
+17:07:02 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.android.server.power.FaceDownDetector)
+    Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:07:02 - 0x000a284b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (LEC  Non-wakeup            , com.android.server.display.common.utils.LcmSensorManager)
+    Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:07:02 - 0x000a2766 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lit_up  Wakeup             , com.android.server.display.common.utils.LcmSensorManager)
+    Final Duration: 00:00:03 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:07:02 - 0x000000b5 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (step_detect  Non-wakeup    , com.android.server.wifi.sensor.BaseSensorRegistry)
+    Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:07:02 - 0x00000052 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.android.server.wifi.sensor.BaseSensorRegistry)
+    Final Duration: 00:00:03 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:07:02 - 0x00000033 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.android.server.wifi.sensor.BaseSensorRegistry)
+    Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:07:01 + 0x000a2766 pid=14471 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (lit_up  Wakeup             , M3.t)
+17:07:01 + 0x00000052 pid=14471 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, M3.t)
+17:07:01 + 0x000a2766 pid=14899 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (lit_up  Wakeup             , ip0)
+17:07:01 + 0x00000052 pid=14899 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, ip0)
+17:07:01 - 0x00000052 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.android.keyguard.vivo.VivoFaceUnlockHelper$2)
+    Final Duration: 00:00:03 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:07:01 - 0x000a271f pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (win_orient  Non-wakeup     , com.android.server.wm.WindowOrientationListener$OrientationSensorJudge)
+    Final Duration: 00:00:03 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:07:00 - 0x00000033 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.android.server.biometrics.log.ALSProbe$1)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:07:00 - 0x000a2733 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (putdown  Non-wakeup        , com.vivo.keyguard.presenter.smart.KeyguardRaiseAndPutDownManager$3)
+    Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:07:00 - 0x00000033 pid=14899 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.vivo.faceui.monitor.SensorMonitor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:07:00 + 0x000a272a pid=15149 uid= 1000 samplingPeriod=  500000us batchingPeriod=       0us result=OK (sensor, package): (raiseup  Wakeup            , com.vivo.services.motion.RaiseUpWakeService)
+17:07:00 + 0x000a2766 pid=18934 uid=10076 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (lit_up  Wakeup             , com.vivo.systemuiplugin.keyguard.aod.data.fullaod.LuminousIntensityRepoImpl$sensorListener$1)
+17:07:00 + 0x00000052 pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.vivo.services.touchscreen.TouchScreenService)
+17:06:59 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:59 + 0x0000005b pid=15149 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , m0.d)
+17:06:59 + 0x00000052 pid=15149 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, m0.d)
+17:06:59 - 0x00000052 pid=15149 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.vivo.services.nightpearl.j)
+    Final Duration: 00:00:39 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:59 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod= 2000000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.android.server.power.FaceDownDetector)
+17:06:59 + 0x000a284b pid=13746 uid= 1000 samplingPeriod= 1000000us batchingPeriod=       0us result=OK (sensor, package): (LEC  Non-wakeup            , com.android.server.display.common.utils.LcmSensorManager)
+17:06:59 + 0x000000b5 pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (step_detect  Non-wakeup    , com.android.server.wifi.sensor.BaseSensorRegistry)
+17:06:58 + 0x00000052 pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.android.server.wifi.sensor.BaseSensorRegistry)
+17:06:58 + 0x00000033 pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.android.server.wifi.sensor.BaseSensorRegistry)
+17:06:58 + 0x00000033 pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.android.server.biometrics.log.ALSProbe$1)
+17:06:58 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:06:58 - 0x000a2766 pid=14471 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lit_up  Wakeup             , M3.t)
+    Final Duration: 00:00:38 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:58 - 0x00000052 pid=14471 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, M3.t)
+    Final Duration: 00:00:38 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:58 - 0x00000033 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.android.keyguard.vivo.VivoFaceUnlockHelper$2)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:58 + 0x000a2766 pid=13746 uid= 1000 samplingPeriod=   66667us batchingPeriod=       0us result=OK (sensor, package): (lit_up  Wakeup             , com.android.server.display.common.utils.LcmSensorManager)
+17:06:58 - 0x000a2766 pid=15149 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lit_up  Wakeup             , com.vivo.services.nightpearl.j)
+    Final Duration: 00:00:38 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:58 + 0x00000052 pid=18934 uid=10076 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.android.keyguard.vivo.VivoFaceUnlockHelper$2)
+17:06:58 + 0x00000033 pid=14899 uid= 1000 samplingPeriod=       1us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.vivo.faceui.monitor.SensorMonitor)
+17:06:58 + 0x000a2733 pid=18934 uid=10076 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (putdown  Non-wakeup        , com.vivo.keyguard.presenter.smart.KeyguardRaiseAndPutDownManager$3)
+17:06:58 + 0x00000033 pid=18934 uid=10076 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.android.keyguard.vivo.VivoFaceUnlockHelper$2)
+17:06:58 - 0x000a2766 pid=14899 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lit_up  Wakeup             , ip0)
+    Final Duration: 00:00:38 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:58 - 0x00000052 pid=14899 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, ip0)
+    Final Duration: 00:00:38 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:58 - 0x00000052 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.vivo.services.touchscreen.TouchScreenService)
+    Final Duration: 00:00:39 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:58 - 0x000a272a pid=15149 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (raiseup  Wakeup            , com.vivo.services.motion.RaiseUpWakeService)
+    Final Duration: 00:00:39 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:58 + 0x000a271f pid=13746 uid= 1000 samplingPeriod=   66667us batchingPeriod=       0us result=OK (sensor, package): (win_orient  Non-wakeup     , com.android.server.wm.WindowOrientationListener$OrientationSensorJudge)
+17:06:57 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.android.server.policy.key.VivoScreenClockKeyHandler)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:57 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=    5000us batchingPeriod=       0us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.android.server.policy.key.VivoScreenClockKeyHandler)
+17:06:46 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.android.server.policy.key.VivoScreenClockKeyHandler)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:46 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=    5000us batchingPeriod=       0us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.android.server.policy.key.VivoScreenClockKeyHandler)
+17:06:41 + 0x000000ac pid=13746 uid= 1000 samplingPeriod=       0us batchingPeriod=       0us result=OK (sensor, package): (sns_smd  Wakeup            , com.android.server.DeviceIdleController$MotionListener)
+17:06:20 + 0x00000052 pid=15149 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.vivo.services.nightpearl.j)
+17:06:20 - 0x000a2766 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lit_up  Wakeup             , com.vivo.systemuiplugin.keyguard.aod.data.fullaod.LuminousIntensityRepoImpl$sensorListener$1)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:20 + 0x000a2766 pid=15149 uid= 1000 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (lit_up  Wakeup             , com.vivo.services.nightpearl.j)
+17:06:20 - 0x0000005b pid=15149 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , m0.d)
+    Final Duration: 00:00:03 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:20 - 0x00000052 pid=15149 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, m0.d)
+    Final Duration: 00:00:03 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:20 - 0x000000b5 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (step_detect  Non-wakeup    , com.android.server.wifi.sensor.BaseSensorRegistry)
+    Final Duration: 00:00:03 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:20 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.android.server.power.FaceDownDetector)
+    Final Duration: 00:00:03 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:20 - 0x000a2766 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lit_up  Wakeup             , com.android.server.display.common.utils.LcmSensorManager)
+    Final Duration: 00:00:04 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:20 - 0x000a284b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (LEC  Non-wakeup            , com.android.server.display.common.utils.LcmSensorManager)
+    Final Duration: 00:00:03 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:20 - 0x00000052 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.android.server.wifi.sensor.BaseSensorRegistry)
+    Final Duration: 00:00:03 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:20 - 0x00000033 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.android.server.wifi.sensor.BaseSensorRegistry)
+    Final Duration: 00:00:03 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:19 + 0x000a2766 pid=14899 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (lit_up  Wakeup             , ip0)
+17:06:19 - 0x00000052 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.android.keyguard.vivo.VivoFaceUnlockHelper$2)
+    Final Duration: 00:00:03 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:19 + 0x000a2766 pid=14471 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (lit_up  Wakeup             , M3.t)
+17:06:19 + 0x00000052 pid=14471 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, M3.t)
+17:06:19 + 0x00000052 pid=14899 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, ip0)
+17:06:19 - 0x000a271f pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (win_orient  Non-wakeup     , com.android.server.wm.WindowOrientationListener$OrientationSensorJudge)
+    Final Duration: 00:00:04 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:18 + 0x000a272a pid=15149 uid= 1000 samplingPeriod=  500000us batchingPeriod=       0us result=OK (sensor, package): (raiseup  Wakeup            , com.vivo.services.motion.RaiseUpWakeService)
+17:06:18 + 0x00000052 pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.vivo.services.touchscreen.TouchScreenService)
+17:06:18 - 0x00000033 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.android.server.biometrics.log.ALSProbe$1)
+    Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:18 - 0x00000033 pid=14899 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.vivo.faceui.monitor.SensorMonitor)
+    Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:18 - 0x000a2733 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (putdown  Non-wakeup        , com.vivo.keyguard.presenter.smart.KeyguardRaiseAndPutDownManager$3)
+    Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:18 + 0x000a2766 pid=18934 uid=10076 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (lit_up  Wakeup             , com.vivo.systemuiplugin.keyguard.aod.data.fullaod.LuminousIntensityRepoImpl$sensorListener$1)
+17:06:16 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:16 + 0x000000b5 pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (step_detect  Non-wakeup    , com.android.server.wifi.sensor.BaseSensorRegistry)
+17:06:16 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod= 2000000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.android.server.power.FaceDownDetector)
+17:06:16 + 0x000a284b pid=13746 uid= 1000 samplingPeriod= 1000000us batchingPeriod=       0us result=OK (sensor, package): (LEC  Non-wakeup            , com.android.server.display.common.utils.LcmSensorManager)
+17:06:16 + 0x00000052 pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.android.server.wifi.sensor.BaseSensorRegistry)
+17:06:16 + 0x00000033 pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.android.server.wifi.sensor.BaseSensorRegistry)
+17:06:16 + 0x0000005b pid=15149 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (vsen_gravity  Non-wakeup   , m0.d)
+17:06:16 + 0x00000052 pid=15149 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, m0.d)
+17:06:16 + 0x00000052 pid=18934 uid=10076 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.android.keyguard.vivo.VivoFaceUnlockHelper$2)
+17:06:16 + 0x00000033 pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.android.server.biometrics.log.ALSProbe$1)
+17:06:16 - 0x000a2766 pid=14471 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lit_up  Wakeup             , M3.t)
+    Final Duration: 00:00:40 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:15 - 0x00000033 pid=18934 uid=10076 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.android.keyguard.vivo.VivoFaceUnlockHelper$2)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:15 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=  200000us batchingPeriod=  200000us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.vivo.sensor.SDC.common.RegisterSensor)
+17:06:15 - 0x00000052 pid=14471 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, M3.t)
+    Final Duration: 00:00:40 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:15 + 0x000a2766 pid=13746 uid= 1000 samplingPeriod=   66667us batchingPeriod=       0us result=OK (sensor, package): (lit_up  Wakeup             , com.android.server.display.common.utils.LcmSensorManager)
+17:06:15 - 0x00000052 pid=15149 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.vivo.services.nightpearl.j)
+    Final Duration: 00:00:39 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:15 + 0x000a2733 pid=18934 uid=10076 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (putdown  Non-wakeup        , com.vivo.keyguard.presenter.smart.KeyguardRaiseAndPutDownManager$3)
+17:06:15 - 0x000a2766 pid=15149 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lit_up  Wakeup             , com.vivo.services.nightpearl.j)
+    Final Duration: 00:00:19 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:15 + 0x00000033 pid=18934 uid=10076 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.android.keyguard.vivo.VivoFaceUnlockHelper$2)
+17:06:15 + 0x00000033 pid=14899 uid= 1000 samplingPeriod=       1us batchingPeriod=       0us result=OK (sensor, package): (tcs3743 Ambient Light Sensor Non-wakeup, com.vivo.faceui.monitor.SensorMonitor)
+17:06:15 - 0x000a2766 pid=14899 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lit_up  Wakeup             , ip0)
+    Final Duration: 00:00:40 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:15 - 0x00000052 pid=14899 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, ip0)
+    Final Duration: 00:00:40 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:15 - 0x00000052 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (tcs3743 Proximity Sensor Wakeup, com.vivo.services.touchscreen.TouchScreenService)
+    Final Duration: 00:00:41 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:15 + 0x000a271f pid=13746 uid= 1000 samplingPeriod=   66667us batchingPeriod=       0us result=OK (sensor, package): (win_orient  Non-wakeup     , com.android.server.wm.WindowOrientationListener$OrientationSensorJudge)
+17:06:15 - 0x000a272a pid=15149 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (raiseup  Wakeup            , com.vivo.services.motion.RaiseUpWakeService)
+    Final Duration: 00:00:41 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:15 - 0x0000000b pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.android.server.policy.key.VivoScreenClockKeyHandler)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:06:15 + 0x0000000b pid=13746 uid= 1000 samplingPeriod=    5000us batchingPeriod=       0us result=OK (sensor, package): (lsm6dsvx Accelerometer Non-wakeup, com.android.server.policy.key.VivoScreenClockKeyHandler)
+17:05:56 - 0x000a272a pid=14899 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (raiseup  Wakeup            , com.vivo.faceui.monitor.SensorMonitor)
+    Final Duration: 00:00:06 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:05:55 + 0x000a2766 pid=15149 uid= 1000 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (lit_up  Wakeup             , com.vivo.services.nightpearl.j)
+17:05:49 + 0x000a272a pid=14899 uid= 1000 samplingPeriod=       0us batchingPeriod=       0us result=OK (sensor, package): (raiseup  Wakeup            , com.vivo.faceui.monitor.SensorMonitor)
+17:05:49 - 0x000a2766 pid=15149 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lit_up  Wakeup             , com.vivo.services.nightpearl.j)
+    Final Duration: 00:00:07 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:05:42 - 0x000a272a pid=14899 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (raiseup  Wakeup            , com.vivo.faceui.monitor.SensorMonitor)
+    Final Duration: 00:00:03 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:05:42 + 0x000a2766 pid=15149 uid= 1000 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (lit_up  Wakeup             , com.vivo.services.nightpearl.j)
+17:05:39 - 0x000a2766 pid=15149 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lit_up  Wakeup             , com.vivo.services.nightpearl.j)
+    Final Duration: 00:00:03 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+17:05:38 + 0x000a272a pid=14899 uid= 1000 samplingPeriod=       0us batchingPeriod=       0us result=OK (sensor, package): (raiseup  Wakeup            , com.vivo.faceui.monitor.SensorMonitor)
+17:05:35 - 0x000a2766 pid=13746 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (lit_up  Wakeup             , com.android.server.display.common.utils.LcmSensorManager)
+    Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)

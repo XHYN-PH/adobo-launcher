@@ -1,0 +1,14 @@
+CONTRACTS updates=10005 copied_bytes=40532 allocations=3 submits=10003 retired=10003; 10000 allocation-free write/prepare/submit/retire cycles, busy leases, aligned flush/retry, queue OOM retry and DEFAULT lifetime passed
+FAILURES Vulkan_creation_points=12 Cpp_allocation_rollbacks=7 budget_rollback=1; all handles balanced
+DEVICE_LOST mocked submission quarantine retains all seven native handles while releasing CPU ownership
+Native buffer upload contracts passed; mocked Vulkan, actual CPU COM producers
+TARGET_CONTRACTS real COM identity/container/private-data, viewport reset, incompatible depth, 10000 allocation-free bindings and GPU-fence-only lifetime passed
+TARGET_FAILURES five Vulkan creation rollbacks, C++ allocation/budget/capability rejection and GPU-only owner boundary passed
+TARGET_LOST mocked unknown submission quarantines image/memory/both views and the submission fence
+Native render-target contracts passed
+NATIVE_DEVICE 10000 allocation-free validated indexed dispatches, scene/range/locked-stream/reentry guards, COM child/parent lifetime, sampler/constants and failure propagation passed
+NATIVE_DEVICE_OOM constructor_allocation_rollbacks=18 all handles balanced
+Native COM factory/device contracts passed; mocked GPU backend
+NATIVE_DEVICE_UNAVAILABLE CreateQuery
+NATIVE_DEVICE_UNAVAILABLE GetBackBuffer
+

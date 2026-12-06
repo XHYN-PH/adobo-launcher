@@ -1,0 +1,61 @@
+[
+  {
+    "logs": "build",
+    "result": "cancelled",
+    "reason": "New AGP argument selected another CMake cache and unnecessarily rebuilt generated game shards; switched to a generated CMake include, preserving flags and source."
+  },
+  {
+    "artifact": "stock-probe",
+    "version": 108,
+    "result": "collection timeout",
+    "reason": "Native pattern visible and CSV active=native-vulkan; new-process info logs absent from logcat. Added bounded native diagnostics in v109."
+  },
+  {
+    "artifact": "stock-probe-logged",
+    "version": 108,
+    "result": "collection timeout",
+    "reason": "A temporary per-tag logcat priority override did not restore app logs; original empty property restored."
+  },
+  {
+    "artifact": "v109-stock-probe",
+    "version": 109,
+    "result": "collector colour assertion",
+    "reason": "Display-P3 screenshot values must be converted through the embedded ICC profile before comparing sRGB primaries."
+  },
+  {
+    "artifact": "v109-stock-probe-srgb",
+    "version": 109,
+    "result": "lifecycle checkpoint failure",
+    "reason": "SDL3 application lifecycle events are watcher-only, not queued. Added watcher and probe-only nonblocking pause."
+  },
+  {
+    "artifact": "v110-stock-probe",
+    "version": 110,
+    "result": "expected-error path exited with cleanup",
+    "reason": "Native window disappeared before pause delivery; immediate surface recreation failed. Changed to deferred surface restoration. All 43 tracked handles destroyed."
+  },
+  {
+    "artifact": "v111-stock-probe",
+    "version": 111,
+    "result": "passed",
+    "reason": "10 lifecycle cycles and zero tracked handles after teardown."
+  },
+  {
+    "artifact": "v111-turnip-probe",
+    "version": 111,
+    "result": "native crash",
+    "reason": "Null call in the Android loader surface-format query with Vulkan 1.0 instance; symbolized presentation.cpp:34. v112 requests/query-checks Vulkan 1.1."
+  },
+  {
+    "artifact": "v112-turnip-probe",
+    "version": 111,
+    "result": "excluded",
+    "reason": "v112 install was rejected by Android. Collection ran the still-installed v111; this is not a v112 renderer result."
+  },
+  {
+    "artifact": "v112-install-retry",
+    "version": 112,
+    "result": "installed",
+    "reason": "Owner explicitly approved a retry after the Android permissions rejection; package version reverified before the new test."
+  }
+]

@@ -1,0 +1,173 @@
+{
+  "comparison_to_emulation": "No controlled emulator measurement was provided; no speedup or deficit is established.",
+  "device": "Vivo V2425A / SM8650 / Adreno 750",
+  "apk": "v75",
+  "mods_temporarily_disabled": 62,
+  "scene": "c1m1_hotel rooftop; fixed camera; director and bots stopped; GPU skinning enabled",
+  "samples": {
+    "vanilla-fixed-baseline": [
+      {
+        "elapsed_s": "137.795",
+        "width": "1600",
+        "height": "720",
+        "fps": "66.964",
+        "p50_ms": "15.220",
+        "p95_ms": "21.111",
+        "p99_ms": "21.799",
+        "present_mean_ms": "1.300",
+        "present_failures": "0"
+      },
+      {
+        "elapsed_s": "142.797",
+        "width": "1600",
+        "height": "720",
+        "fps": "66.976",
+        "p50_ms": "15.276",
+        "p95_ms": "20.999",
+        "p99_ms": "21.796",
+        "present_mean_ms": "1.287",
+        "present_failures": "0"
+      },
+      {
+        "elapsed_s": "147.800",
+        "width": "1600",
+        "height": "720",
+        "fps": "66.362",
+        "p50_ms": "15.387",
+        "p95_ms": "21.046",
+        "p99_ms": "22.194",
+        "present_mean_ms": "1.295",
+        "present_failures": "0"
+      }
+    ],
+    "vanilla-fixed-queue2": [
+      {
+        "elapsed_s": "222.918",
+        "width": "1600",
+        "height": "720",
+        "fps": "67.978",
+        "p50_ms": "15.018",
+        "p95_ms": "20.736",
+        "p99_ms": "21.898",
+        "present_mean_ms": "1.275",
+        "present_failures": "0"
+      },
+      {
+        "elapsed_s": "227.931",
+        "width": "1600",
+        "height": "720",
+        "fps": "67.820",
+        "p50_ms": "14.896",
+        "p95_ms": "21.393",
+        "p99_ms": "21.890",
+        "present_mean_ms": "1.316",
+        "present_failures": "0"
+      },
+      {
+        "elapsed_s": "232.946",
+        "width": "1600",
+        "height": "720",
+        "fps": "67.996",
+        "p50_ms": "15.179",
+        "p95_ms": "20.881",
+        "p99_ms": "22.132",
+        "present_mean_ms": "1.302",
+        "present_failures": "0"
+      }
+    ],
+    "vanilla-fixed-1280": [
+      {
+        "elapsed_s": "271.381",
+        "width": "1280",
+        "height": "576",
+        "fps": "56.673",
+        "p50_ms": "17.832",
+        "p95_ms": "23.563",
+        "p99_ms": "24.543",
+        "present_mean_ms": "1.439",
+        "present_failures": "0"
+      },
+      {
+        "elapsed_s": "276.394",
+        "width": "1280",
+        "height": "576",
+        "fps": "57.051",
+        "p50_ms": "17.715",
+        "p95_ms": "23.389",
+        "p99_ms": "24.324",
+        "present_mean_ms": "1.450",
+        "present_failures": "0"
+      },
+      {
+        "elapsed_s": "281.397",
+        "width": "1280",
+        "height": "576",
+        "fps": "56.966",
+        "p50_ms": "17.705",
+        "p95_ms": "23.568",
+        "p99_ms": "24.647",
+        "present_mean_ms": "1.462",
+        "present_failures": "0"
+      }
+    ],
+    "vanilla-fixed-restored": [
+      {
+        "elapsed_s": "384.346",
+        "width": "1600",
+        "height": "720",
+        "fps": "65.685",
+        "p50_ms": "15.442",
+        "p95_ms": "21.505",
+        "p99_ms": "22.315",
+        "present_mean_ms": "1.286",
+        "present_failures": "0"
+      },
+      {
+        "elapsed_s": "389.361",
+        "width": "1600",
+        "height": "720",
+        "fps": "66.009",
+        "p50_ms": "15.286",
+        "p95_ms": "21.079",
+        "p99_ms": "21.933",
+        "present_mean_ms": "1.319",
+        "present_failures": "0"
+      },
+      {
+        "elapsed_s": "394.365",
+        "width": "1600",
+        "height": "720",
+        "fps": "65.942",
+        "p50_ms": "15.516",
+        "p95_ms": "21.445",
+        "p99_ms": "22.360",
+        "present_mean_ms": "1.309",
+        "present_failures": "0"
+      }
+    ]
+  },
+  "baseline_cpu_cycle_share_pct": {
+    "game_and_runtime_libmain": 74.06,
+    "dxvk": 6.99,
+    "qualcomm_vulkan_driver": 8.91,
+    "main_sdl_thread": 79.56
+  },
+  "limitations": [
+    "CPU sample percentages are not GPU time or frame-time percentages.",
+    "Resolution and threading trials need reversed-order replication before causal performance claims.",
+    "Fixed-scene rendering is not combat or campaign-wide acceptance."
+  ],
+  "conclusions": [
+    "Warmed fixed-scene CPU samples identify game/runtime code as the largest measured CPU cost.",
+    "Forced mat_queue_mode=2 gave no meaningful improvement in this scene.",
+    "1280x576 did not improve this scene; restoring 1600x720 recovered baseline performance.",
+    "First-load shader compilation and mod initialization must be measured separately from steady gameplay."
+  ],
+  "next_optimization_targets": [
+    "Generated CPU/XMM state spills and hot studiorender loops; inspect correctness before changing code generation.",
+    "Profile-guided optimization and function layout for the large native library.",
+    "D3D9 dispatch, COM lookup, state changes and vertex upload overhead.",
+    "Shader/state cache persistence and prewarming without missing async draws.",
+    "Thread placement and Android performance hints, accepted only after sustained scene comparisons."
+  ]
+}

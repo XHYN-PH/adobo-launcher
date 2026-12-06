@@ -1,0 +1,23 @@
+Cmdline: /system/bin/simpleperf record --app com.valvesoftware.l4d2 --add-meta-info app_type=debuggable --in-app --tracepoint-events /data/local/tmp/tracepoint_events --out-fd 3 --stop-signal-fd 4 -e cpu-cycles:u -f 500 -g --duration 20
+Arch: arm64
+Event: cpu-cycles:u (type 0, config 0)
+Samples: 13309
+Event count: 48176475558
+
+Overhead  Shared Object                                                                                                   Symbol
+1.94%     /vendor/lib64/hw/vulkan.adreno.so                                                                               !!!0000!930a54021fc79e2ca8e33a3096f253!fbaa41a131!
+1.83%     /data/app/~~yjZYFNJpizjd_hy0Ud0Gng==/com.valvesoftware.l4d2-myda5HIXBleIEinVOVf9uw==/lib/arm64/libmain.so       f_2110F30
+1.67%     /data/app/~~yjZYFNJpizjd_hy0Ud0Gng==/com.valvesoftware.l4d2-myda5HIXBleIEinVOVf9uw==/lib/arm64/libmain.so       lookup_entry
+1.13%     /data/app/~~yjZYFNJpizjd_hy0Ud0Gng==/com.valvesoftware.l4d2-myda5HIXBleIEinVOVf9uw==/lib/arm64/libmain.so       f_210DD70
+1.01%     /data/app/~~yjZYFNJpizjd_hy0Ud0Gng==/com.valvesoftware.l4d2-myda5HIXBleIEinVOVf9uw==/lib/arm64/libdxvk_d3d9.so  libdxvk_d3d9.so[+eda54]
+0.88%     /apex/com.android.runtime/lib64/bionic/libc.so                                                                  __memmove_aarch64_simd
+0.84%     /data/app/~~yjZYFNJpizjd_hy0Ud0Gng==/com.valvesoftware.l4d2-myda5HIXBleIEinVOVf9uw==/lib/arm64/libmain.so       f_2111170
+0.83%     /apex/com.android.runtime/lib64/bionic/libc.so                                                                  __aarch64_cas4_acq
+0.82%     /data/app/~~yjZYFNJpizjd_hy0Ud0Gng==/com.valvesoftware.l4d2-myda5HIXBleIEinVOVf9uw==/lib/arm64/libmain.so       com_host(unsigned int)
+0.82%     /vendor/lib64/hw/vulkan.adreno.so                                                                               !!!0000!e44b417ad7dd37c41dc35350d53258!fbaa41a131!
+0.78%     /data/app/~~yjZYFNJpizjd_hy0Ud0Gng==/com.valvesoftware.l4d2-myda5HIXBleIEinVOVf9uw==/lib/arm64/libmain.so       rt_call
+0.61%     /data/app/~~yjZYFNJpizjd_hy0Ud0Gng==/com.valvesoftware.l4d2-myda5HIXBleIEinVOVf9uw==/lib/arm64/libmain.so       f_1D170F0
+0.57%     /apex/com.android.runtime/bin/linker64                                                                          [linker]tlsdesc_resolver_dynamic
+0.56%     /data/app/~~yjZYFNJpizjd_hy0Ud0Gng==/com.valvesoftware.l4d2-myda5HIXBleIEinVOVf9uw==/lib/arm64/libmain.so       __aarch64_ldadd4_acq_rel
+0.54%     /data/app/~~yjZYFNJpizjd_hy0Ud0Gng==/com.valvesoftware.l4d2-myda5HIXBleIEinVOVf9uw==/lib/arm64/libmain.so       f_3049A30
+0.52%     /data/app/~~yjZYFNJpizjd_hy0Ud0Gng==/com.valvesoftware.l4d2-myda5HIXBleIEinVOVf9uw==/lib/arm64/libmain.so       f_30437E0

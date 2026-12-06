@@ -1,0 +1,103 @@
+{
+  "fixture_sha256": "1af4d15b140a9dc0531bed729cac3a1f881c22468705a99b7c3b40ac5cf51ef7",
+  "profile": "portable-any-denorm",
+  "compiler_profile": "portable",
+  "pack_sha256": "a43ee1d0bbb1ae1aa67f17414231b9bed892f46409f8f3d4ec02de53cc69e250",
+  "reference_sampler_anisotropy": 4,
+  "shader_sources": {
+    "vs": "02106cc356dcc16c33166eff76d6455bb4802d33281ac286de2892f16cd9cfe7",
+    "ps": "9def7dc5dff5f34c75a70079ee6b0c91e7c3a5ef24ffb2f653c6a488ccf9d15e"
+  },
+  "report_sha256": "0f0bbd5bd4c134bfbffc82bbf2954d9201fdb89afe82cdfb5d3f4be9745b3abc",
+  "constant_bank_repairs": [],
+  "spirv": {
+    "vs": {
+      "source_spirv_sha256": "fd7c5bcc24dda5c4a2a4d6ad9403a8223c7293648dbb03359db64f82bc04d9f9",
+      "packed_spirv_sha256": "fd7c5bcc24dda5c4a2a4d6ad9403a8223c7293648dbb03359db64f82bc04d9f9"
+    },
+    "ps": {
+      "source_spirv_sha256": "35a11f964329f8c2a6543a7448843bed3d05fd3664b40298a5d143ea194d5d49",
+      "packed_spirv_sha256": "35a11f964329f8c2a6543a7448843bed3d05fd3664b40298a5d143ea194d5d49"
+    }
+  },
+  "attributes": [
+    {
+      "semantic": "POSITION",
+      "semantic_index": 0,
+      "register": 0,
+      "mask": 15,
+      "used_mask": 15,
+      "sysval": 0
+    },
+    {
+      "semantic": "COLOR",
+      "semantic_index": 0,
+      "register": 1,
+      "mask": 15,
+      "used_mask": 15,
+      "sysval": 0
+    },
+    {
+      "semantic": "TEXCOORD",
+      "semantic_index": 0,
+      "register": 2,
+      "mask": 15,
+      "used_mask": 15,
+      "sysval": 0
+    },
+    {
+      "semantic": "POSITION",
+      "semantic_index": 1,
+      "register": 3,
+      "mask": 15,
+      "used_mask": 15,
+      "sysval": 0
+    },
+    {
+      "semantic": "NORMAL",
+      "semantic_index": 1,
+      "register": 4,
+      "mask": 15,
+      "used_mask": 15,
+      "sysval": 0
+    }
+  ],
+  "bindings": [
+    [
+      0,
+      2,
+      0,
+      0,
+      0,
+      976,
+      16
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      3,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      2,
+      0,
+      1,
+      2,
+      496,
+      16
+    ]
+  ]
+}

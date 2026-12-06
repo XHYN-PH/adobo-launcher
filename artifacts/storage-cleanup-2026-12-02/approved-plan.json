@@ -1,0 +1,765 @@
+{
+  "audit_only": true,
+  "deleted": false,
+  "initial_free_GiB": 4.5,
+  "first_cleanup": {
+    "old_updater_workspaces": [
+      {
+        "path": "/home/xhyn/.cache/codex-update-manager/workspaces/26.1021.22027",
+        "allocated_bytes": 2364481536,
+        "reason": "older updater workspace; not found in readable process FDs/maps during audit"
+      },
+      {
+        "path": "/home/xhyn/.cache/codex-update-manager/workspaces/26.1023.51421",
+        "allocated_bytes": 2381443072,
+        "reason": "older updater workspace; not found in readable process FDs/maps during audit"
+      },
+      {
+        "path": "/home/xhyn/.cache/codex-update-manager/workspaces/26.1027.30824",
+        "allocated_bytes": 1800810496,
+        "reason": "older updater workspace; not found in readable process FDs/maps during audit"
+      },
+      {
+        "path": "/home/xhyn/.cache/codex-update-manager/workspaces/26.1027.51404",
+        "allocated_bytes": 1802846208,
+        "reason": "older updater workspace; not found in readable process FDs/maps during audit"
+      },
+      {
+        "path": "/home/xhyn/.cache/codex-update-manager/workspaces/26.1029.61003",
+        "allocated_bytes": 1851232256,
+        "reason": "older updater workspace; not found in readable process FDs/maps during audit"
+      },
+      {
+        "path": "/home/xhyn/.cache/codex-update-manager/workspaces/26.1103.31037",
+        "allocated_bytes": 1905303552,
+        "reason": "older updater workspace; not found in readable process FDs/maps during audit"
+      },
+      {
+        "path": "/home/xhyn/.cache/codex-update-manager/workspaces/26.1103.32239",
+        "allocated_bytes": 1905283072,
+        "reason": "older updater workspace; not found in readable process FDs/maps during audit"
+      },
+      {
+        "path": "/home/xhyn/.cache/codex-update-manager/workspaces/26.1103.60933",
+        "allocated_bytes": 1905299456,
+        "reason": "older updater workspace; not found in readable process FDs/maps during audit"
+      },
+      {
+        "path": "/home/xhyn/.cache/codex-update-manager/workspaces/26.1106.51428",
+        "allocated_bytes": 1923489792,
+        "reason": "older updater workspace; not found in readable process FDs/maps during audit"
+      },
+      {
+        "path": "/home/xhyn/.cache/codex-update-manager/workspaces/26.1111.21308",
+        "allocated_bytes": 1894871040,
+        "reason": "older updater workspace; not found in readable process FDs/maps during audit"
+      },
+      {
+        "path": "/home/xhyn/.cache/codex-update-manager/workspaces/26.1111.71025",
+        "allocated_bytes": 1894846464,
+        "reason": "older updater workspace; not found in readable process FDs/maps during audit"
+      },
+      {
+        "path": "/home/xhyn/.cache/codex-update-manager/workspaces/26.1111.71704",
+        "allocated_bytes": 1894944768,
+        "reason": "older updater workspace; not found in readable process FDs/maps during audit"
+      },
+      {
+        "path": "/home/xhyn/.cache/codex-update-manager/workspaces/26.1117.31558",
+        "allocated_bytes": 1673887744,
+        "reason": "older updater workspace; not found in readable process FDs/maps during audit"
+      },
+      {
+        "path": "/home/xhyn/.cache/codex-update-manager/workspaces/26.1117.41037",
+        "allocated_bytes": 1673916416,
+        "reason": "older updater workspace; not found in readable process FDs/maps during audit"
+      },
+      {
+        "path": "/home/xhyn/.cache/codex-update-manager/workspaces/26.1120.41243",
+        "allocated_bytes": 1607106560,
+        "reason": "older updater workspace; not found in readable process FDs/maps during audit"
+      },
+      {
+        "path": "/home/xhyn/.cache/codex-update-manager/workspaces/26.1120.50957",
+        "allocated_bytes": 1607110656,
+        "reason": "older updater workspace; not found in readable process FDs/maps during audit"
+      }
+    ],
+    "updater_workspaces_to_keep": [
+      "/home/xhyn/.cache/codex-update-manager/workspaces/26.1123.91003",
+      "/home/xhyn/.cache/codex-update-manager/workspaces/26.1123.92249"
+    ],
+    "APK_intermediates_with_final_copies": [
+      {
+        "path": "artifacts/native-swapchain-2026-11-30/build/aligned.apk",
+        "bytes": 126000636,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-swapchain-2026-11-30/Left4Dead2-v136-native-swapchain-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/native-com-device-2026-11-30/build/aligned.apk",
+        "bytes": 125990668,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-com-device-2026-11-30/Left4Dead2-v135-native-com-device-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/native-render-targets-2026-11-30/build/aligned.apk",
+        "bytes": 125941600,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-render-targets-2026-11-30/Left4Dead2-v134-native-render-targets-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/native-buffer-uploads-2026-11-30/build/aligned.apk",
+        "bytes": 125937596,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-buffer-uploads-2026-11-30/Left4Dead2-v133-native-buffer-uploads-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/native-runtime-shaders-2026-11-30/build/aligned.apk",
+        "bytes": 125929948,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-runtime-shaders-2026-11-30/Left4Dead2-v132-runtime-native-shaders-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/native-menu-draws-2026-11-29/build-capture/aligned.apk",
+        "bytes": 125174471,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-menu-draws-2026-11-29/Left4Dead2-v129-menu-capture-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/native-menu-draws-2026-11-29/build-native/aligned.apk",
+        "bytes": 125177739,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-menu-draws-2026-11-29/Left4Dead2-v130-native-menu-draws-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/native-menu-draws-2026-11-29/build-final/aligned.apk",
+        "bytes": 125177735,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-menu-draws-2026-11-29/Left4Dead2-v131-native-menu-draws-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/native-menu-media-2026-11-29/build/aligned.apk",
+        "bytes": 125171499,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-menu-media-2026-11-29/Left4Dead2-v128-native-menu-media-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/native-present-2026-11-28/build-v124/aligned.apk",
+        "bytes": 124850491,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-present-2026-11-28/Left4Dead2-v124-native-present-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/native-present-2026-11-28/build-v125/aligned.apk",
+        "bytes": 124851243,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-present-2026-11-28/Left4Dead2-v125-native-present-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/native-present-2026-11-28/build-v126-fixed/aligned.apk",
+        "bytes": 124850387,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-present-2026-11-28/Left4Dead2-v126-native-present-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/native-present-2026-11-28/build-v127/aligned.apk",
+        "bytes": 124850999,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-present-2026-11-28/Left4Dead2-v127-native-present-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/native-body-2026-11-28/build-v122/aligned.apk",
+        "bytes": 124837687,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-body-2026-11-28/Left4Dead2-v122-native-body-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/native-body-2026-11-28/build-v123/aligned.apk",
+        "bytes": 124844503,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-body-2026-11-28/Left4Dead2-v123-native-body-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/native-draw-2026-11-28/build-v120/aligned.apk",
+        "bytes": 124838359,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-draw-2026-11-28/Left4Dead2-v120-native-world-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/native-draw-2026-11-28/build-v121/aligned.apk",
+        "bytes": 124839395,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-draw-2026-11-28/Left4Dead2-v121-native-world-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/draw-replay-2026-11-27/build-v113/aligned.apk",
+        "bytes": 78410747,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/draw-replay-2026-11-27/Left4Dead2-v113-draw-replay-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/draw-replay-2026-11-27/build-v114-live/aligned.apk",
+        "bytes": 78411519,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/draw-replay-2026-11-27/Left4Dead2-v114-draw-replay-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/draw-replay-2026-11-27/build-v115-final/aligned.apk",
+        "bytes": 78411674,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/draw-replay-2026-11-27/Left4Dead2-v115-draw-replay-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/draw-replay-2026-11-27/build-v116/aligned.apk",
+        "bytes": 78412667,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/draw-replay-2026-11-27/Left4Dead2-v116-draw-replay-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/draw-replay-2026-11-27/build-v117/aligned.apk",
+        "bytes": 78413867,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/draw-replay-2026-11-27/Left4Dead2-v117-draw-replay-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/draw-replay-2026-11-27/build-v118/aligned.apk",
+        "bytes": 78411123,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/draw-replay-2026-11-27/Left4Dead2-v118-draw-replay-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/native-vulkan-probe-2026-11-27/build-reuse/aligned.apk",
+        "bytes": 78357579,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-vulkan-probe-2026-11-27/Left4Dead2-v108-native-probe-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/native-vulkan-probe-2026-11-27/build-v109/aligned.apk",
+        "bytes": 78365431,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-vulkan-probe-2026-11-27/Left4Dead2-v109-native-probe-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/native-vulkan-probe-2026-11-27/build-v110/aligned.apk",
+        "bytes": 78359879,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-vulkan-probe-2026-11-27/Left4Dead2-v110-native-probe-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/native-vulkan-probe-2026-11-27/build-v111/aligned.apk",
+        "bytes": 78360559,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-vulkan-probe-2026-11-27/Left4Dead2-v111-native-probe-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/native-vulkan-probe-2026-11-27/build-v112/aligned.apk",
+        "bytes": 78361647,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-vulkan-probe-2026-11-27/Left4Dead2-v112-native-probe-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/renderer-factory-2026-11-27/build/aligned.apk",
+        "bytes": 78349515,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/renderer-factory-2026-11-27/Left4Dead2-v107-renderer-factory-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/vertex-sync-2026-11-27/v105-build/aligned.apk",
+        "bytes": 78346703,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/vertex-sync-2026-11-27/Left4Dead2-v105-vertex-stall-diagnostic-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/vertex-sync-2026-11-27/v106-final-build/aligned.apk",
+        "bytes": 78346360,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/vertex-sync-2026-11-27/Left4Dead2-v106-vertex-sync-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/async-adreno-2026-11-27/v92-build/aligned.apk",
+        "bytes": 78283771,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/async-adreno-2026-11-27/Left4Dead2-v92-async-diagnostic-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/async-adreno-2026-11-27/v93-build/aligned.apk",
+        "bytes": 78283259,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/async-adreno-2026-11-27/Left4Dead2-v93-gpl-diagnostic-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/async-adreno-2026-11-27/v94-build/aligned.apk",
+        "bytes": 78281951,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/async-adreno-2026-11-27/Left4Dead2-v94-gpl-adreno-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/dd-turnip-2026-11-26/build/aligned.apk",
+        "bytes": 78262627,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/dd-turnip-2026-11-26/Left4Dead2-v90-dd-turnip-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/dd-turnip-2026-11-26/build-v91/aligned.apk",
+        "bytes": 78285591,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/dd-turnip-2026-11-26/Left4Dead2-v91-dd-turnip-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/video-smoothing-2026-11-26/build/aligned.apk",
+        "bytes": 75337559,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/video-smoothing-2026-11-26/Left4Dead2-v87-video-playback-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/video-smoothing-2026-11-26/build-v88/aligned.apk",
+        "bytes": 75342011,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/video-smoothing-2026-11-26/Left4Dead2-v88-video-frame-delivery-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/video-smoothing-2026-11-26/build-v89/aligned.apk",
+        "bytes": 75337879,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/video-smoothing-2026-11-26/Left4Dead2-v89-video-frame-delivery-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/cache-scheduling-2026-11-26/build-v82/aligned.apk",
+        "bytes": 75240744,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cache-scheduling-2026-11-26/Left4Dead2-v82-cache-scheduling-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/cache-scheduling-2026-11-26/build-v83/aligned.apk",
+        "bytes": 75241059,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cache-scheduling-2026-11-26/Left4Dead2-v83-cache-scheduling-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/cache-scheduling-2026-11-26/build-v84/aligned.apk",
+        "bytes": 75240891,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cache-scheduling-2026-11-26/Left4Dead2-v84-cache-scheduling-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/cache-scheduling-2026-11-26/build-final/aligned.apk",
+        "bytes": 75241771,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cache-scheduling-2026-11-26/Left4Dead2-v86-cache-scheduling-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/bridge-optimization-2026-11-26/build-v79/aligned.apk",
+        "bytes": 75232943,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/bridge-optimization-2026-11-26/Left4Dead2-v79-bridge-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/bridge-optimization-2026-11-26/build-v80/aligned.apk",
+        "bytes": 75235331,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/bridge-optimization-2026-11-26/Left4Dead2-v80-bridge-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/bridge-optimization-2026-11-26/build-final/aligned.apk",
+        "bytes": 75232943,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/bridge-optimization-2026-11-26/Left4Dead2-v81-bridge-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/cpu-optimization-2026-11-26/build-pgo/aligned.apk",
+        "bytes": 75233135,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cpu-optimization-2026-11-26/Left4Dead2-v77-cpu-pgo-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      },
+      {
+        "path": "artifacts/cpu-optimization-2026-11-26/build-final/aligned.apk",
+        "bytes": 75233083,
+        "final_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cpu-optimization-2026-11-26/Left4Dead2-v78-cpu-pgo-arm64.apk",
+        "final_exists": true,
+        "ZIP_entries_CRC_and_sizes_match": false,
+        "payload_metadata_matches_ignoring_signing_entries": true
+      }
+    ],
+    "potential_GiB": 32.231215259060264
+  },
+  "conditional_later": {
+    "old_git_temporary_packs": [
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_D3DgV9",
+        "bytes": 3538956,
+        "mtime": 1795451074.268188
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_vt0a9z",
+        "bytes": 354721329,
+        "mtime": 1795482820.9382415
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_FIQXWE",
+        "bytes": 97124364,
+        "mtime": 1795485558.797105
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_boOgFw",
+        "bytes": 38797324,
+        "mtime": 1795486609.5446312
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_xlQ1do",
+        "bytes": 144441356,
+        "mtime": 1795486993.9987519
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_MEO0D9",
+        "bytes": 115343372,
+        "mtime": 1795489037.8496358
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_wz4Naa",
+        "bytes": 113115148,
+        "mtime": 1795594143.7580671
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_uiYNik",
+        "bytes": 120979468,
+        "mtime": 1795622061.3206782
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_mKwsgI",
+        "bytes": 12,
+        "mtime": 1795623045.7945285
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_XAvXTW",
+        "bytes": 83361804,
+        "mtime": 1795705626.2611306
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_gYpU0i",
+        "bytes": 166985740,
+        "mtime": 1795707024.2763953
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_DieXMu",
+        "bytes": 240905206,
+        "mtime": 1795708951.8503594
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_knYqqY",
+        "bytes": 240905206,
+        "mtime": 1795709304.1655986
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_9D77DJ",
+        "bytes": 240917399,
+        "mtime": 1795711355.8665998
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_tUp2Ua",
+        "bytes": 240917399,
+        "mtime": 1795711444.3682022
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_RHOJWi",
+        "bytes": 240917399,
+        "mtime": 1795711881.1262908
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_6HRIpB",
+        "bytes": 241084351,
+        "mtime": 1795773843.5370448
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_bwZOTW",
+        "bytes": 303081407,
+        "mtime": 1795774178.2789044
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_msLIHx",
+        "bytes": 241084351,
+        "mtime": 1795782761.9012783
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_6zO3hp",
+        "bytes": 280438680,
+        "mtime": 1795785424.6492455
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_DOffSZ",
+        "bytes": 241117080,
+        "mtime": 1795786642.5748928
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_CRmFCc",
+        "bytes": 241117080,
+        "mtime": 1795786773.0446918
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_jvspCu",
+        "bytes": 241117080,
+        "mtime": 1795786992.9832695
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_fIAlg2",
+        "bytes": 241117080,
+        "mtime": 1795787411.8821933
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_VmDHEK",
+        "bytes": 241117080,
+        "mtime": 1795788170.4038544
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_hm1qRw",
+        "bytes": 241117080,
+        "mtime": 1795788246.8266277
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_s4XDHS",
+        "bytes": 241244256,
+        "mtime": 1795791873.1164212
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_NEcJr9",
+        "bytes": 241244256,
+        "mtime": 1795792037.1677837
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_GL8wQV",
+        "bytes": 241643027,
+        "mtime": 1795830251.1309009
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_J0dzsp",
+        "bytes": 241643027,
+        "mtime": 1795830942.8614693
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_GpSmAi",
+        "bytes": 241643027,
+        "mtime": 1795832976.8988612
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_IGv77w",
+        "bytes": 241991411,
+        "mtime": 1795834991.39425
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_1voZE9",
+        "bytes": 242000198,
+        "mtime": 1795864210.6831622
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_imCFYE",
+        "bytes": 242000198,
+        "mtime": 1795864279.6100774
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_f8OzLC",
+        "bytes": 139329548,
+        "mtime": 1795866506.5677574
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_xq0CPY",
+        "bytes": 242103658,
+        "mtime": 1795867493.7259672
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_FaUG83",
+        "bytes": 242103658,
+        "mtime": 1795867576.464264
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_rnnnyI",
+        "bytes": 242103658,
+        "mtime": 1795869204.3020225
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_sk00Bb",
+        "bytes": 242354919,
+        "mtime": 1795880801.5934365
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_fvL0Ke",
+        "bytes": 242354919,
+        "mtime": 1795926054.089896
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_BxeZ8j",
+        "bytes": 404622055,
+        "mtime": 1795946051.4784026
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_sgt3b7",
+        "bytes": 242354919,
+        "mtime": 1795947630.4637449
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_Cnocl7",
+        "bytes": 242354919,
+        "mtime": 1795947705.6313589
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_yTeKIL",
+        "bytes": 242609180,
+        "mtime": 1795949650.0970075
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_qn6Py7",
+        "bytes": 104333324,
+        "mtime": 1795957170.2086244
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_Bad8RB",
+        "bytes": 33816588,
+        "mtime": 1795967834.8053107
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_vLY4Dt",
+        "bytes": 242639036,
+        "mtime": 1795968800.3183932
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_3JVGCE",
+        "bytes": 242639036,
+        "mtime": 1795970750.6677432
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_ugbxTD",
+        "bytes": 242950004,
+        "mtime": 1795973333.6040184
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_u15T5S",
+        "bytes": 242950004,
+        "mtime": 1796005913.5962563
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_hYNOrB",
+        "bytes": 243038138,
+        "mtime": 1796012122.3381183
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_ovJfd7",
+        "bytes": 243112309,
+        "mtime": 1796013486.7296147
+      },
+      {
+        "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/.git/objects/pack/tmp_pack_8x1uFH",
+        "bytes": 243343211,
+        "mtime": 1796016466.5515714
+      }
+    ],
+    "Git_process_was_active": true,
+    "must_recheck_open_files_and_activity_before_any_cleanup": true
+  },
+  "preserve": [
+    "all source/launcher/SDL/guest generated code",
+    "PGO training profiles/manifests and exact compiler inputs",
+    "current CMake/Gradle build caches used by contributors",
+    "signed final APKs and rollback evidence",
+    "symbol archives/captures/benchmarks/handoffs",
+    "real Git objects/packs/refs",
+    "current installed/running app files and newest updater workspaces"
+  ],
+  "additional_notes": [
+    "No checkout files changed.",
+    "Only /tmp audit manifests were written.",
+    "APK payload matching is central-directory CRC/size comparison, excluding signing metadata."
+  ]
+}

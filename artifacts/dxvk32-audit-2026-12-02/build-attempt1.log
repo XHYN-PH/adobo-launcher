@@ -1,0 +1,411 @@
+ninja: Entering directory `/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/dxvk32-audit-2026-12-02/build'
+[1/224] Generating 'src/dxvk/libdxvk.a.p/dxvk_cursor_frag.h'
+[2/224] Generating 'src/dxvk/libdxvk.a.p/dxvk_cursor_vert.h'
+[3/224] Generating 'src/dxvk/libdxvk.a.p/dxvk_dummy_frag.h'
+[4/224] Generating 'src/dxvk/libdxvk.a.p/dxvk_mipgen.h'
+[5/224] Generating version.h with a custom command
+[6/224] Generating 'src/dxvk/libdxvk.a.p/dxvk_present_frag.h'
+[7/224] Generating 'src/dxvk/libdxvk.a.p/dxvk_present_frag_blit.h'
+[8/224] Generating 'src/dxvk/libdxvk.a.p/dxvk_present_frag_ms.h'
+[9/224] Generating 'src/dxvk/libdxvk.a.p/dxvk_present_frag_ms_blit.h'
+[10/224] Generating 'src/dxvk/libdxvk.a.p/hud_chunk_frag_background.h'
+[11/224] Generating 'src/dxvk/libdxvk.a.p/dxvk_present_vert.h'
+[12/224] Generating 'src/dxvk/libdxvk.a.p/hud_chunk_frag_visualize.h'
+[13/224] Generating 'src/dxvk/libdxvk.a.p/hud_chunk_vert_background.h'
+[14/224] Generating 'src/dxvk/libdxvk.a.p/hud_chunk_vert_visualize.h'
+[15/224] Generating 'src/dxvk/libdxvk.a.p/hud_frame_time_eval.h'
+[16/224] Generating 'src/dxvk/libdxvk.a.p/hud_graph_frag.h'
+[17/224] Generating 'src/dxvk/libdxvk.a.p/hud_graph_vert.h'
+[18/224] Generating 'src/dxvk/libdxvk.a.p/hud_text_frag.h'
+[19/224] Generating 'src/dxvk/libdxvk.a.p/hud_text_vert.h'
+[20/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_ir.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/ir.cpp:1:
+../android-source/subprojects/dxbc-spirv/ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[21/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_ir_builder.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/ir_builder.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/ir_builder.h:11:
+../android-source/subprojects/dxbc-spirv/ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[22/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_ir_disasm.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/ir_disasm.cpp:3:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/ir_disasm.h:8:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/ir_builder.h:11:
+../android-source/subprojects/dxbc-spirv/ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[23/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_ir_divergence.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/ir_divergence.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/ir_divergence.h:3:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/ir_builder.h:11:
+../android-source/subprojects/dxbc-spirv/ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[24/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_ir_legalize.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/ir_legalize.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/ir_legalize.h:3:
+../android-source/subprojects/dxbc-spirv/ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[25/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_ir_dominance.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/ir_dominance.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/ir_dominance.h:3:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/ir_builder.h:11:
+../android-source/subprojects/dxbc-spirv/ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[26/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_ir_serialize.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/ir_serialize.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/ir_serialize.h:5:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/ir_builder.h:11:
+../android-source/subprojects/dxbc-spirv/ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[27/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_ir_utils.cpp.o
+../android-source/subprojects/dxbc-spirv/ir/ir_utils.cpp:168:30: warning: captured structured bindings are a C++20 extension [-Wc++20-extensions]
+  168 |     auto operand = [dstType, normalizedInt, normalizedFloat] {
+      |                              ^
+../android-source/subprojects/dxbc-spirv/ir/ir_utils.cpp:130:11: note: 'normalizedInt' declared here
+  130 |     auto [normalizedInt, normalizedFloat] = [src, srcType] {
+      |           ^
+../android-source/subprojects/dxbc-spirv/ir/ir_utils.cpp:168:45: warning: captured structured bindings are a C++20 extension [-Wc++20-extensions]
+  168 |     auto operand = [dstType, normalizedInt, normalizedFloat] {
+      |                                             ^
+../android-source/subprojects/dxbc-spirv/ir/ir_utils.cpp:130:26: note: 'normalizedFloat' declared here
+  130 |     auto [normalizedInt, normalizedFloat] = [src, srcType] {
+      |                          ^
+In file included from ../android-source/subprojects/dxbc-spirv/ir/ir_utils.cpp:3:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/ir_utils.h:5:
+../android-source/subprojects/dxbc-spirv/ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+3 warnings generated.
+[28/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_buffer_indexing.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_buffer_indexing.cpp:3:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_buffer_indexing.h:5:
+../android-source/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[29/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_buffer_kind.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_buffer_kind.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_buffer_kind.h:3:
+../android-source/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[30/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_cfg_cleanup.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_cfg_cleanup.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_cfg_cleanup.h:5:
+../android-source/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[31/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_cfg_convert.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_cfg_convert.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_cfg_convert.h:5:
+../android-source/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[32/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_conditions.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_conditions.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_conditions.h:5:
+../android-source/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[33/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_cse.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_cse.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_cse.h:5:
+../android-source/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[34/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_arithmetic.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_arithmetic.cpp:5:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_arithmetic.h:6:
+../android-source/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[35/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_derivative.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_derivative.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_derivative.h:7:
+../android-source/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[36/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_eval.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_eval.cpp:3:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_eval.h:5:
+../android-source/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[37/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_descriptor_indexing.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_descriptor_indexing.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_descriptor_indexing.h:5:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/../ir_builder.h:11:
+../android-source/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[38/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_lower_consume.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_lower_consume.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_lower_consume.h:5:
+../android-source/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[39/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_lower_min16.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_lower_min16.cpp:4:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_lower_min16.h:3:
+../android-source/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[40/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_function.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_function.cpp:3:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_function.h:8:
+../android-source/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[41/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_propagate_types.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_propagate_types.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_propagate_types.h:5:
+../android-source/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[42/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_lower_io.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_lower_io.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_lower_io.h:6:
+../android-source/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[43/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_propagate_resource_types.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_propagate_resource_types.cpp:4:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_propagate_resource_types.h:6:
+../android-source/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[44/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_remove_unused.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_remove_unused.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_remove_unused.h:5:
+../android-source/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[45/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_scalarize.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_scalarize.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_scalarize.h:5:
+../android-source/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[46/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_ssa.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_ssa.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_ssa.h:7:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_ssa_utils.h:3:
+../android-source/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[47/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/util_util_float16.cpp.o
+[48/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_sync.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_sync.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_sync.h:6:
+../android-source/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[49/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/util_util_log.cpp.o
+[50/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/ir_passes_ir_pass_scratch.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_scratch.cpp:3:
+In file included from ../android-source/subprojects/dxbc-spirv/ir/passes/ir_pass_function.h:8:
+../android-source/subprojects/dxbc-spirv/ir/passes/../ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[51/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/util_util_md5.cpp.o
+[52/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/util_util_swizzle.cpp.o
+[53/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/sm3_sm3_types.cpp.o
+[54/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/sm3_sm3_disasm.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/sm3/sm3_disasm.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/sm3/sm3_disasm.h:3:
+In file included from ../android-source/subprojects/dxbc-spirv/sm3/sm3_parser.h:8:
+../android-source/subprojects/dxbc-spirv/sm3/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[55/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/sm3_sm3_parser.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/sm3/sm3_parser.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/sm3/sm3_parser.h:8:
+../android-source/subprojects/dxbc-spirv/sm3/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[56/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/sm3_sm3_registers.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/sm3/sm3_registers.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/sm3/sm3_registers.h:3:
+In file included from ../android-source/subprojects/dxbc-spirv/sm3/sm3_parser.h:8:
+../android-source/subprojects/dxbc-spirv/sm3/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[57/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/sm3_sm3_io_map.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/sm3/sm3_io_map.cpp:3:
+In file included from ../android-source/subprojects/dxbc-spirv/sm3/sm3_converter.h:3:
+In file included from ../android-source/subprojects/dxbc-spirv/sm3/sm3_parser.h:8:
+../android-source/subprojects/dxbc-spirv/sm3/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[58/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/dxbc_dxbc_api.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_api.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_api.h:5:
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_converter.h:4:
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_control_flow.h:3:
+../android-source/subprojects/dxbc-spirv/dxbc/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[59/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/sm3_sm3_converter.cpp.o
+../android-source/subprojects/dxbc-spirv/sm3/sm3_converter.cpp:9:20: warning: unused variable 'TextureStageCount' [-Wunused-const-variable]
+    9 | constexpr uint32_t TextureStageCount = 8u;
+      |                    ^~~~~~~~~~~~~~~~~
+In file included from ../android-source/subprojects/dxbc-spirv/sm3/sm3_converter.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/sm3/sm3_converter.h:3:
+In file included from ../android-source/subprojects/dxbc-spirv/sm3/sm3_parser.h:8:
+../android-source/subprojects/dxbc-spirv/sm3/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+2 warnings generated.
+[60/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/sm3_sm3_resources.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/sm3/sm3_resources.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/sm3/sm3_resources.h:5:
+In file included from ../android-source/subprojects/dxbc-spirv/sm3/sm3_parser.h:8:
+../android-source/subprojects/dxbc-spirv/sm3/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[61/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/dxbc_dxbc_container.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_container.cpp:2:
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_parser.h:7:
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_types.h:9:
+../android-source/subprojects/dxbc-spirv/dxbc/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[62/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/dxbc_dxbc_disasm.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_disasm.cpp:5:
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_disasm.h:5:
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_parser.h:7:
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_types.h:9:
+../android-source/subprojects/dxbc-spirv/dxbc/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[63/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/dxbc_dxbc_interface.cpp.o
+[64/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/dxbc_dxbc_parser.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_parser.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_parser.h:7:
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_types.h:9:
+../android-source/subprojects/dxbc-spirv/dxbc/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[65/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/dxbc_dxbc_io_map.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_io_map.cpp:3:
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_converter.h:4:
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_control_flow.h:3:
+../android-source/subprojects/dxbc-spirv/dxbc/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[66/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/dxbc_dxbc_converter.cpp.o
+../android-source/subprojects/dxbc-spirv/dxbc/dxbc_converter.cpp:1208:45: warning: lambda capture 'builder' is not used [-Wunused-lambda-capture]
+ 1208 |   ir::Op result = [opCode, boolType, a, b, &builder] {
+      |                                          ~~~^~~~~~~
+../android-source/subprojects/dxbc-spirv/dxbc/dxbc_converter.cpp:1280:45: warning: lambda capture 'builder' is not used [-Wunused-lambda-capture]
+ 1280 |   ir::Op result = [opCode, dstType, value, &builder] {
+      |                                          ~~~^~~~~~~
+../android-source/subprojects/dxbc-spirv/dxbc/dxbc_converter.cpp:1621:45: warning: lambda capture 'builder' is not used [-Wunused-lambda-capture]
+ 1621 |   ir::Op result = [opCode, boolType, a, b, &builder] {
+      |                                          ~~~^~~~~~~
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_converter.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_converter.h:4:
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_control_flow.h:3:
+../android-source/subprojects/dxbc-spirv/dxbc/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+4 warnings generated.
+[67/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/dxbc_dxbc_registers.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_registers.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_registers.h:3:
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_parser.h:7:
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_types.h:9:
+../android-source/subprojects/dxbc-spirv/dxbc/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[68/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/dxbc_dxbc_resources.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_resources.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_converter.h:4:
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_control_flow.h:3:
+../android-source/subprojects/dxbc-spirv/dxbc/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[69/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/dxbc_dxbc_signature.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_signature.cpp:4:
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_signature.h:8:
+../android-source/subprojects/dxbc-spirv/dxbc/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[70/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/dxbc_dxbc_types.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_types.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/dxbc/dxbc_types.h:9:
+../android-source/subprojects/dxbc-spirv/dxbc/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[71/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/spirv_spirv_mapping.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/spirv/spirv_mapping.cpp:1:
+In file included from ../android-source/subprojects/dxbc-spirv/spirv/spirv_mapping.h:3:
+../android-source/subprojects/dxbc-spirv/spirv/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+[72/224] Compiling C++ object src/wsi/libwsi.a.p/wsi_edid.cpp.o
+FAILED: [code=1] src/wsi/libwsi.a.p/wsi_edid.cpp.o 
+/home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang++ -Isrc/wsi/libwsi.a.p -Isrc/wsi -I../android-source/src/wsi -Iinclude -I../android-source/include -I../android-source/include/vulkan/include -I../android-source/include/spirv/include -Iinclude/native -I../android-source/include/native -I../android-source/include/native/windows -I../android-source/include/native/directx -I/home/xhyn/.gemini/antigravity/scratch/l4d2-android/reference/renderer/android-arm64/include -fdiagnostics-color=always -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_FAST -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=c++17 -O3 -Wimplicit-fallthrough -Wno-missing-field-initializers -Wno-unused-parameter -Wno-misleading-indentation -Wno-cast-function-type -Wno-unused-private-field -Wno-microsoft-exception-spec -Wno-extern-c-compat -Wno-unused-const-variable -Wno-missing-braces -DDXVK_WSI_SDL3 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -fPIC -MD -MQ src/wsi/libwsi.a.p/wsi_edid.cpp.o -MF src/wsi/libwsi.a.p/wsi_edid.cpp.o.d -o src/wsi/libwsi.a.p/wsi_edid.cpp.o -c ../android-source/src/wsi/wsi_edid.cpp
+../android-source/src/wsi/wsi_edid.cpp:2:10: fatal error: 'libdisplay-info/info.h' file not found
+    2 | #include "libdisplay-info/info.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+[73/224] Compiling C++ object src/wsi/libwsi.a.p/wsi_platform.cpp.o
+[74/224] Compiling C++ object subprojects/dxbc-spirv/libdxbc_spv.a.p/spirv_spirv_builder.cpp.o
+In file included from ../android-source/subprojects/dxbc-spirv/spirv/spirv_builder.cpp:7:
+In file included from ../android-source/subprojects/dxbc-spirv/spirv/spirv_builder.h:5:
+../android-source/subprojects/dxbc-spirv/spirv/../ir/ir.h:275:11: warning: private field 'm_reserved' is not used [-Wunused-private-field]
+  275 |   uint8_t m_reserved   : 1;
+      |           ^
+1 warning generated.
+ninja: build stopped: subcommand failed.
+INFO: autodetecting backend as ninja
+INFO: calculating backend command to run: /usr/bin/ninja -C /home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/dxvk32-audit-2026-12-02/build -j 3

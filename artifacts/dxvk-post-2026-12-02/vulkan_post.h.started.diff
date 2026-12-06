@@ -1,0 +1,271 @@
+--- before/android/app/jni/vulkan_post.h
+
++++ android/app/jni/vulkan_post.h
+
+@@ -74,7 +74,7 @@
+
+     int bm = atomic_load_explicit(&g_vpost_cfg.brightness_milli, memory_order_relaxed);
+     int vm = atomic_load_explicit(&g_vpost_cfg.vibrance_milli, memory_order_relaxed);
+     if (m != VPOST_OFF) return 1;
+-    if (abs(gm - 2200) > 15 || abs(bm - 1000) > 15 || abs(vm) > 15) return 1;
++    if (gm != 2200 || bm != 1000 || vm != 0) return 1;
+     return 0;
+ }
+ 
+@@ -94,6 +94,7 @@
+
+     PFN_vkDestroySwapchainKHR destroy_sw;
+     PFN_vkGetSwapchainImagesKHR get_sw_imgs;
+     PFN_vkAcquireNextImageKHR acquire_next;
++    PFN_vkAcquireNextImage2KHR acquire_next2;
+     PFN_vkQueuePresentKHR queue_present;
+     PFN_vkDestroyDevice destroy_dev;
+ 
+@@ -153,6 +154,8 @@
+
+     VPostDev *vdev;
+     int has_post;
+     int scaled_on_create;
++    int post_on_create;
++    VkResult submit_failure;
+     uint32_t dx_w, dx_h;
+     uint32_t real_w, real_h;
+     VkFormat fmt;
+@@ -212,14 +215,15 @@
+
+     return 0;
+ }
+ 
+-static VkShaderModule vpost_make_shader(VPostDev *vd, const uint32_t *code, size_t bytes) {
++static VkShaderModule vpost_make_shader(VPostDev *vd, const uint32_t *code, size_t bytes, VkResult *result) {
+     VkShaderModuleCreateInfo ci = {
+         .sType = VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO,
+         .codeSize = bytes,
+         .pCode = code
+     };
+     VkShaderModule sm = VK_NULL_HANDLE;
+-    if (vd->create_sm(vd->dev, &ci, NULL, &sm) != VK_SUCCESS) return VK_NULL_HANDLE;
++    *result = vd->create_sm(vd->dev, &ci, NULL, &sm);
++    if (*result != VK_SUCCESS) return VK_NULL_HANDLE;
+     return sm;
+ }
+ 
+@@ -246,84 +250,15 @@
+
+     memset(e, 0, sizeof(*e));
+ }
+ 
+-static int vpost_init_sw_res(VPostSw *e) {
++/* Compile only the selected filter; retain it for subsequent frames/mode switches.
++ * Caller holds g_vpost_mtx. Shader/pipeline failure must not consume Present's
++ * semaphores or reset its submission fence. */
++static VkResult vpost_ensure_pipeline(VPostSw *e, int mode) {
++    if (mode < VPOST_OFF || mode > VPOST_CAS) return VK_ERROR_INITIALIZATION_FAILED;
++    if (e->pipes[mode]) return VK_SUCCESS;
+     VPostDev *vd = e->vdev;
+-    if (!vd || !vd->get_sw_imgs || !vd->create_image || !vd->create_pipes || !vd->create_rp) return 0;
+-
+-    uint32_t cnt = 0;
+-    if (vd->get_sw_imgs(vd->dev, e->sw, &cnt, NULL) != VK_SUCCESS || cnt == 0 || cnt > MAX_SW_IMGS) return 0;
+-    e->count = cnt;
+-    if (vd->get_sw_imgs(vd->dev, e->sw, &cnt, e->real_imgs) != VK_SUCCESS) return 0;
+-
+-    VkAttachmentDescription att = {
+-        .format = e->fmt,
+-        .samples = VK_SAMPLE_COUNT_1_BIT,
+-        .loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR,
+-        .storeOp = VK_ATTACHMENT_STORE_OP_STORE,
+-        .stencilLoadOp = VK_ATTACHMENT_LOAD_OP_DONT_CARE,
+-        .stencilStoreOp = VK_ATTACHMENT_STORE_OP_DONT_CARE,
+-        .initialLayout = VK_IMAGE_LAYOUT_UNDEFINED,
+-        .finalLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR
+-    };
+-    VkAttachmentReference ref = { .attachment = 0, .layout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL };
+-    VkSubpassDescription sub = {
+-        .pipelineBindPoint = VK_PIPELINE_BIND_POINT_GRAPHICS,
+-        .colorAttachmentCount = 1,
+-        .pColorAttachments = &ref
+-    };
+-    VkSubpassDependency dep = {
+-        .srcSubpass = VK_SUBPASS_EXTERNAL,
+-        .dstSubpass = 0,
+-        .srcStageMask = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
+-        .dstStageMask = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
+-        .srcAccessMask = 0,
+-        .dstAccessMask = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT
+-    };
+-    VkRenderPassCreateInfo rpci = {
+-        .sType = VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO,
+-        .attachmentCount = 1, .pAttachments = &att,
+-        .subpassCount = 1, .pSubpasses = &sub,
+-        .dependencyCount = 1, .pDependencies = &dep
+-    };
+-    if (vd->create_rp(vd->dev, &rpci, NULL, &e->rp) != VK_SUCCESS) return 0;
+-
+-    VkSamplerCreateInfo sci = {
+-        .sType = VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO,
+-        .magFilter = VK_FILTER_LINEAR,
+-        .minFilter = VK_FILTER_LINEAR,
+-        .mipmapMode = VK_SAMPLER_MIPMAP_MODE_NEAREST,
+-        .addressModeU = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE,
+-        .addressModeV = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE,
+-        .addressModeW = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE,
+-        .maxLod = 1.0f
+-    };
+-    if (vd->create_sampler(vd->dev, &sci, NULL, &e->sampler) != VK_SUCCESS) return 0;
+-
+-    VkDescriptorSetLayoutBinding bind = {
+-        .binding = 0,
+-        .descriptorType = VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER,
+-        .descriptorCount = 1,
+-        .stageFlags = VK_SHADER_STAGE_FRAGMENT_BIT
+-    };
+-    VkDescriptorSetLayoutCreateInfo dslci = {
+-        .sType = VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO,
+-        .bindingCount = 1, .pBindings = &bind
+-    };
+-    if (vd->create_dsl(vd->dev, &dslci, NULL, &e->dsl) != VK_SUCCESS) return 0;
+-
+-    VkPushConstantRange pcr = {
+-        .stageFlags = VK_SHADER_STAGE_FRAGMENT_BIT,
+-        .offset = 0,
+-        .size = sizeof(VPostPushConstants)
+-    };
+-    VkPipelineLayoutCreateInfo plci = {
+-        .sType = VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO,
+-        .setLayoutCount = 1, .pSetLayouts = &e->dsl,
+-        .pushConstantRangeCount = 1, .pPushConstantRanges = &pcr
+-    };
+-    if (vd->create_pl(vd->dev, &plci, NULL, &e->pl) != VK_SUCCESS) return 0;
+-
+-    VkShaderModule vs = vpost_make_shader(vd, k_spv_quad_vert, sizeof(k_spv_quad_vert));
++    VkResult shader_result;
++    VkShaderModule vs = vpost_make_shader(vd, k_spv_quad_vert, sizeof(k_spv_quad_vert), &shader_result);
+     const uint32_t *frag_codes[4] = {
+         k_spv_post_basic_frag, k_spv_post_sgsr1_frag, k_spv_post_fsr1_frag, k_spv_post_cas_frag
+     };
+@@ -331,7 +266,7 @@
+
+         sizeof(k_spv_post_basic_frag), sizeof(k_spv_post_sgsr1_frag),
+         sizeof(k_spv_post_fsr1_frag), sizeof(k_spv_post_cas_frag)
+     };
+-    if (!vs) return 0;
++    if (!vs) return shader_result;
+ 
+     VkPipelineVertexInputStateCreateInfo vis = { .sType = VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO };
+     VkPipelineInputAssemblyStateCreateInfo ias = {
+@@ -363,9 +298,10 @@
+
+         .dynamicStateCount = 2, .pDynamicStates = dyns
+     };
+ 
+-    for (int p = 0; p < 4; p++) {
+-        VkShaderModule fs = vpost_make_shader(vd, frag_codes[p], frag_sizes[p]);
+-        if (!fs) { vd->destroy_sm(vd->dev, vs, NULL); return 0; }
++    {
++        int p = mode;
++        VkShaderModule fs = vpost_make_shader(vd, frag_codes[p], frag_sizes[p], &shader_result);
++        if (!fs) { vd->destroy_sm(vd->dev, vs, NULL); return shader_result; }
+         VkPipelineShaderStageCreateInfo stages[2] = {
+             { .sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, .stage = VK_SHADER_STAGE_VERTEX_BIT, .module = vs, .pName = "main" },
+             { .sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, .stage = VK_SHADER_STAGE_FRAGMENT_BIT, .module = fs, .pName = "main" }
+@@ -386,9 +322,97 @@
+
+         };
+         VkResult r = vd->create_pipes(vd->dev, VK_NULL_HANDLE, 1, &gpci, NULL, &e->pipes[p]);
+         vd->destroy_sm(vd->dev, fs, NULL);
+-        if (r != VK_SUCCESS) { vd->destroy_sm(vd->dev, vs, NULL); return 0; }
++        if (r != VK_SUCCESS) {
++            if (e->pipes[p]) { vd->destroy_pipe(vd->dev, e->pipes[p], NULL); e->pipes[p] = VK_NULL_HANDLE; }
++            vd->destroy_sm(vd->dev, vs, NULL);
++            return r;
++        }
+     }
+     vd->destroy_sm(vd->dev, vs, NULL);
++
++    return VK_SUCCESS;
++}
++
++static int vpost_init_sw_res(VPostSw *e) {
++    VPostDev *vd = e->vdev;
++    if (!vd || !vd->get_sw_imgs || !vd->create_image || !vd->create_pipes || !vd->create_rp) return 0;
++
++    uint32_t cnt = 0;
++    if (vd->get_sw_imgs(vd->dev, e->sw, &cnt, NULL) != VK_SUCCESS || cnt == 0 || cnt > MAX_SW_IMGS) return 0;
++    e->count = cnt;
++    if (vd->get_sw_imgs(vd->dev, e->sw, &cnt, e->real_imgs) != VK_SUCCESS) return 0;
++
++    VkAttachmentDescription att = {
++        .format = e->fmt,
++        .samples = VK_SAMPLE_COUNT_1_BIT,
++        .loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR,
++        .storeOp = VK_ATTACHMENT_STORE_OP_STORE,
++        .stencilLoadOp = VK_ATTACHMENT_LOAD_OP_DONT_CARE,
++        .stencilStoreOp = VK_ATTACHMENT_STORE_OP_DONT_CARE,
++        .initialLayout = VK_IMAGE_LAYOUT_UNDEFINED,
++        .finalLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR
++    };
++    VkAttachmentReference ref = { .attachment = 0, .layout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL };
++    VkSubpassDescription sub = {
++        .pipelineBindPoint = VK_PIPELINE_BIND_POINT_GRAPHICS,
++        .colorAttachmentCount = 1,
++        .pColorAttachments = &ref
++    };
++    VkSubpassDependency dep = {
++        .srcSubpass = VK_SUBPASS_EXTERNAL,
++        .dstSubpass = 0,
++        .srcStageMask = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
++        .dstStageMask = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
++        .srcAccessMask = 0,
++        .dstAccessMask = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT
++    };
++    VkRenderPassCreateInfo rpci = {
++        .sType = VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO,
++        .attachmentCount = 1, .pAttachments = &att,
++        .subpassCount = 1, .pSubpasses = &sub,
++        .dependencyCount = 1, .pDependencies = &dep
++    };
++    if (vd->create_rp(vd->dev, &rpci, NULL, &e->rp) != VK_SUCCESS) return 0;
++
++    VkSamplerCreateInfo sci = {
++        .sType = VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO,
++        .magFilter = VK_FILTER_LINEAR,
++        .minFilter = VK_FILTER_LINEAR,
++        .mipmapMode = VK_SAMPLER_MIPMAP_MODE_NEAREST,
++        .addressModeU = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE,
++        .addressModeV = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE,
++        .addressModeW = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE,
++        .maxLod = 1.0f
++    };
++    if (vd->create_sampler(vd->dev, &sci, NULL, &e->sampler) != VK_SUCCESS) return 0;
++
++    VkDescriptorSetLayoutBinding bind = {
++        .binding = 0,
++        .descriptorType = VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER,
++        .descriptorCount = 1,
++        .stageFlags = VK_SHADER_STAGE_FRAGMENT_BIT
++    };
++    VkDescriptorSetLayoutCreateInfo dslci = {
++        .sType = VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO,
++        .bindingCount = 1, .pBindings = &bind
++    };
++    if (vd->create_dsl(vd->dev, &dslci, NULL, &e->dsl) != VK_SUCCESS) return 0;
++
++    VkPushConstantRange pcr = {
++        .stageFlags = VK_SHADER_STAGE_FRAGMENT_BIT,
++        .offset = 0,
++        .size = sizeof(VPostPushConstants)
++    };
++    VkPipelineLayoutCreateInfo plci = {
++        .sType = VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO,
++        .setLayoutCount = 1, .pSetLayouts = &e->dsl,
++        .pushConstantRangeCount = 1, .pPushConstantRanges = &pcr
++    };
++    if (vd->create_pl(vd->dev, &plci, NULL, &e->pl) != VK_SUCCESS) return 0;
++
++    int mode = atomic_load_explicit(&g_vpost_cfg.mode, memory_order_relaxed);
++    if (mode < VPOST_OFF || mode > VPOST_CAS) mode = VPOST_OFF;
++    if (vpost_ensure_pipeline(e, mode) != VK_SUCCESS) return 0;
+ 
+     VkDescriptorPoolSize psz = { .type = VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, .descriptorCount = cnt };
+     VkDescriptorPoolCreateInfo dpci = {

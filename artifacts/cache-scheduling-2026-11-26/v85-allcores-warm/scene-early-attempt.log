@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cpu-optimization-2026-11-26/apply_comparison_scene.py", line 12, in <module>
+    result=commands(base)
+  File "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cpu-optimization-2026-11-26/apply_comparison_scene.py", line 8, in commands
+    result=subprocess.run(args,check=True,capture_output=True,text=True).stdout
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/python3', 'tools/device_command.py', '--serial', '10CF9U16AP005KP', '--paced-keys', '--command', 'sv_cheats 1', '--command', 'god 1', '--command', 'director_stop', '--command', 'nb_stop 1', '--command', 'sb_stop 1', '--command', 'setpos 518 5631.930176 2911.722900', '--command', 'setang 0 154.994797 0', '--command', 'give smg', '--command', 'slot1', '--command', 'script_execute codex_cpu_players']' returned non-zero exit status 1.

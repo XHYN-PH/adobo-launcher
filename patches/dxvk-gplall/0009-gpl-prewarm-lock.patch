@@ -1,0 +1,14 @@
+--- a/src/dxvk/dxvk_graphics.cpp
++++ b/src/dxvk/dxvk_graphics.cpp
+@@ -1159,7 +1159,10 @@
+       instance = this->findInstance(state);
+ 
+       if (!instance)
+-        instance = this->createInstance(state, false);
++        // Publish a fast-linked GPL base before compiling the optimized
++        // variant outside m_mutex. State-cache warmup must not hold the
++        // instance lock across a monolithic compile when GPL is available.
++        instance = this->createInstance(state, this->canCreateBasePipeline(state));
+     }
+ 
+     // Exit if another thread is already compiling

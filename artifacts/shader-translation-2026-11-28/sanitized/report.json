@@ -1,0 +1,2989 @@
+{
+  "corpus_sha256": "0f8d334f4c8a2cf73275d6473b7560329338cc98b6c542dcb95aa47167542ac9",
+  "cases": [
+    {
+      "driver": "turnip",
+      "capture_version_code": 118,
+      "fixture": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/draw-replay-2026-11-27/turnip-character-capture/opaque.l4draw",
+      "fixture_sha256": "01a97621b208d3ad1ca7ca95dd7f3bb227ffe7afcf0c76024414215575a1c2b8",
+      "shaders": {
+        "vs": "abbfaf5f39e170e8beaa0173322f65c080374ad7f905f5e3057cb8d64f3c7c52",
+        "ps": "183f3e773ac2e9b70ec84971b101f139f6736dc2822933c6dd5b5ce63998ed49"
+      }
+    },
+    {
+      "driver": "turnip",
+      "capture_version_code": 118,
+      "fixture": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/draw-replay-2026-11-27/turnip-character-capture/skinned.l4draw",
+      "fixture_sha256": "db5fae5b6b560e1d6a955ecfa7104d21ab039eb082fd0170d0a8809b6a244139",
+      "shaders": {
+        "vs": "149c60569507ca934d0374759c8f998fa1ce0794937375a7a21b55549f8c7089",
+        "ps": "e1101366be51627000267dbeb90353407668cea2a304693920acfde2ae6f89ce"
+      }
+    },
+    {
+      "driver": "system",
+      "capture_version_code": 119,
+      "fixture": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/draw-replay-2026-11-27/stock-character-capture/opaque.l4draw",
+      "fixture_sha256": "72da278ecc36b0ada7cfe97e229885404ae9de110c7fb5a8d7f65f0f6087f55b",
+      "shaders": {
+        "vs": "abbfaf5f39e170e8beaa0173322f65c080374ad7f905f5e3057cb8d64f3c7c52",
+        "ps": "183f3e773ac2e9b70ec84971b101f139f6736dc2822933c6dd5b5ce63998ed49"
+      }
+    },
+    {
+      "driver": "system",
+      "capture_version_code": 119,
+      "fixture": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/draw-replay-2026-11-27/stock-character-capture/skinned.l4draw",
+      "fixture_sha256": "489d2c8f8d90406176b2ccafe2f7bf88776836e0c86fb134d71aae67b64ac3a5",
+      "shaders": {
+        "vs": "0206659ca5e9f887375bfaad8aad22506e2d68a71192f7fb1496d6fc0fc4b209",
+        "ps": "e1101366be51627000267dbeb90353407668cea2a304693920acfde2ae6f89ce"
+      }
+    }
+  ],
+  "unique_shaders": {
+    "abbfaf5f39e170e8beaa0173322f65c080374ad7f905f5e3057cb8d64f3c7c52": {
+      "stage": "vs",
+      "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/sanitized/inputs/abbfaf5f39e170e8beaa0173322f65c080374ad7f905f5e3057cb8d64f3c7c52.vs.dxso",
+      "source_bytes": 608,
+      "version": "fffe0200"
+    },
+    "183f3e773ac2e9b70ec84971b101f139f6736dc2822933c6dd5b5ce63998ed49": {
+      "stage": "ps",
+      "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/sanitized/inputs/183f3e773ac2e9b70ec84971b101f139f6736dc2822933c6dd5b5ce63998ed49.ps.dxso",
+      "source_bytes": 892,
+      "version": "ffff0201"
+    },
+    "149c60569507ca934d0374759c8f998fa1ce0794937375a7a21b55549f8c7089": {
+      "stage": "vs",
+      "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/sanitized/inputs/149c60569507ca934d0374759c8f998fa1ce0794937375a7a21b55549f8c7089.vs.dxso",
+      "source_bytes": 3268,
+      "version": "fffe0300"
+    },
+    "e1101366be51627000267dbeb90353407668cea2a304693920acfde2ae6f89ce": {
+      "stage": "ps",
+      "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/sanitized/inputs/e1101366be51627000267dbeb90353407668cea2a304693920acfde2ae6f89ce.ps.dxso",
+      "source_bytes": 2336,
+      "version": "ffff0300"
+    },
+    "0206659ca5e9f887375bfaad8aad22506e2d68a71192f7fb1496d6fc0fc4b209": {
+      "stage": "vs",
+      "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/sanitized/inputs/0206659ca5e9f887375bfaad8aad22506e2d68a71192f7fb1496d6fc0fc4b209.vs.dxso",
+      "source_bytes": 3424,
+      "version": "fffe0300"
+    }
+  },
+  "host": "Linux-7.3.4-1-cachyos-x86_64-with-glibc2.44",
+  "cpu_affinity": [
+    0
+  ],
+  "timings_scope": "host in-process translation API only; first call separate; no GPU/FPS inference",
+  "grammar_sha256": "2768cbed9533c61dc9fe06e3a85b0c3533352a8c5f3d627302fb2678db880f71",
+  "results": {
+    "abbfaf5f39e170e8beaa0173322f65c080374ad7f905f5e3057cb8d64f3c7c52": {
+      "dxso": {
+        "directory": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/sanitized/dxso/abbfaf5f39e170e8beaa0173322f65c080374ad7f905f5e3057cb8d64f3c7c52",
+        "status": "valid",
+        "warm_wall": {
+          "samples": 2,
+          "median_ns": 505654.0,
+          "p95_ns": 555659,
+          "min_ns": 455649
+        },
+        "warm_cpu": {
+          "samples": 2,
+          "median_ns": 500995.0,
+          "p95_ns": 547608,
+          "min_ns": 454382
+        },
+        "cold": [
+          {
+            "wall_ns": 1483486,
+            "cpu_ns": 1424859
+          }
+        ],
+        "spirv_sha256": "77a3b4eafc58cbed12a7a7c317863cf7d496fbf0ebd62e3f9a3580c0e9692060",
+        "spirv_bytes": 13680,
+        "metadata": {
+          "status": "ok",
+          "compiler": "dxso",
+          "wall_ns": [
+            1483486,
+            555659,
+            455649
+          ],
+          "cpu_ns": [
+            1424859,
+            547608,
+            454382
+          ],
+          "input_mask": 15,
+          "output_mask": 4095,
+          "spec_constant_mask": 1048608,
+          "used_samplers": 0,
+          "used_render_targets": 0,
+          "push_constant_bytes": 52,
+          "constant_limits": [
+            61,
+            0,
+            0
+          ],
+          "needs_constant_copies": false,
+          "defined_float_constants": 0,
+          "bindings": [
+            {
+              "set": 0,
+              "binding": 0,
+              "resource_index": 0,
+              "type": 6,
+              "count": 1
+            },
+            {
+              "set": 0,
+              "binding": 3,
+              "resource_index": 3,
+              "type": 6,
+              "count": 1
+            },
+            {
+              "set": 0,
+              "binding": 31,
+              "resource_index": 31,
+              "type": 6,
+              "count": 1
+            }
+          ],
+          "input_semantics": [
+            {
+              "register": 0,
+              "slot": 0,
+              "usage": 0,
+              "usage_index": 0
+            },
+            {
+              "register": 1,
+              "slot": 1,
+              "usage": 5,
+              "usage_index": 0
+            },
+            {
+              "register": 2,
+              "slot": 2,
+              "usage": 5,
+              "usage_index": 1
+            },
+            {
+              "register": 3,
+              "slot": 3,
+              "usage": 10,
+              "usage_index": 0
+            }
+          ]
+        },
+        "validation_returncode": 0,
+        "inventory": {
+          "version": "1.3",
+          "capabilities": [
+            "Shader",
+            "ImageQuery",
+            "ClipDistance"
+          ],
+          "extensions": [],
+          "instruction_count": 698,
+          "execution_modes": []
+        }
+      },
+      "vkd3d-portable": {
+        "directory": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/sanitized/vkd3d-portable/abbfaf5f39e170e8beaa0173322f65c080374ad7f905f5e3057cb8d64f3c7c52",
+        "status": "valid",
+        "warm_wall": {
+          "samples": 2,
+          "median_ns": 125743.5,
+          "p95_ns": 142629,
+          "min_ns": 108858
+        },
+        "warm_cpu": {
+          "samples": 2,
+          "median_ns": 124832.0,
+          "p95_ns": 141435,
+          "min_ns": 108229
+        },
+        "cold": [
+          {
+            "wall_ns": 505199,
+            "cpu_ns": 500474
+          }
+        ],
+        "spirv_sha256": "360efb2597ab258f5100f7c5fb6b0cc39b239703c35fbd348bd2e0bff7fd5aaf",
+        "spirv_bytes": 4616,
+        "metadata": {
+          "status": "ok",
+          "compiler": "vkd3d",
+          "profile": "portable",
+          "wall_ns": [
+            505199,
+            142629,
+            108858
+          ],
+          "cpu_ns": [
+            500474,
+            141435,
+            108229
+          ],
+          "inputs": [
+            {
+              "semantic": "POSITION",
+              "semantic_index": 0,
+              "register": 0,
+              "mask": 15,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 0,
+              "register": 1,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 1,
+              "register": 2,
+              "mask": 15,
+              "used_mask": 3,
+              "sysval": 0
+            },
+            {
+              "semantic": "COLOR",
+              "semantic_index": 0,
+              "register": 3,
+              "mask": 15,
+              "used_mask": 8,
+              "sysval": 0
+            }
+          ],
+          "outputs": [
+            {
+              "semantic": "POSITION",
+              "semantic_index": 0,
+              "register": 10,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 1
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 4,
+              "register": 4,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "FOG",
+              "semantic_index": 0,
+              "register": 11,
+              "mask": 1,
+              "used_mask": 1,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 0,
+              "register": 0,
+              "mask": 3,
+              "used_mask": 3,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 1,
+              "register": 1,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 2,
+              "register": 2,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 3,
+              "register": 3,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 5,
+              "register": 5,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 6,
+              "register": 6,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 7,
+              "register": 7,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "COLOR",
+              "semantic_index": 0,
+              "register": 8,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "COLOR",
+              "semantic_index": 1,
+              "register": 9,
+              "mask": 1,
+              "used_mask": 1,
+              "sysval": 0
+            }
+          ],
+          "link_setup_cpu_ns": 508862,
+          "varying_map": [
+            {
+              "output_signature_index": 3,
+              "input_register": 0,
+              "mask": 15
+            },
+            {
+              "output_signature_index": 5,
+              "input_register": 2,
+              "mask": 15
+            },
+            {
+              "output_signature_index": 1,
+              "input_register": 4,
+              "mask": 15
+            },
+            {
+              "output_signature_index": 10,
+              "input_register": 8,
+              "mask": 15
+            },
+            {
+              "output_signature_index": 11,
+              "input_register": 9,
+              "mask": 1
+            }
+          ],
+          "descriptors": [
+            {
+              "type": 2,
+              "space": 0,
+              "register": 0,
+              "count": 1,
+              "resource_type": 1
+            }
+          ]
+        },
+        "validation_returncode": 0,
+        "inventory": {
+          "version": "1.3",
+          "capabilities": [
+            "Shader"
+          ],
+          "extensions": [],
+          "instruction_count": 254,
+          "execution_modes": []
+        }
+      },
+      "vkd3d-strict": {
+        "directory": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/sanitized/vkd3d-strict/abbfaf5f39e170e8beaa0173322f65c080374ad7f905f5e3057cb8d64f3c7c52",
+        "status": "valid",
+        "warm_wall": {
+          "samples": 2,
+          "median_ns": 109259.0,
+          "p95_ns": 114279,
+          "min_ns": 104239
+        },
+        "warm_cpu": {
+          "samples": 2,
+          "median_ns": 108448.5,
+          "p95_ns": 113344,
+          "min_ns": 103553
+        },
+        "cold": [
+          {
+            "wall_ns": 452043,
+            "cpu_ns": 449378
+          }
+        ],
+        "spirv_sha256": "848bc13d02adcd5034cbc12c3aa83c297067d5fff0a4e5f67303c9e256c1b828",
+        "spirv_bytes": 4668,
+        "metadata": {
+          "status": "ok",
+          "compiler": "vkd3d",
+          "profile": "strict",
+          "wall_ns": [
+            452043,
+            114279,
+            104239
+          ],
+          "cpu_ns": [
+            449378,
+            113344,
+            103553
+          ],
+          "inputs": [
+            {
+              "semantic": "POSITION",
+              "semantic_index": 0,
+              "register": 0,
+              "mask": 15,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 0,
+              "register": 1,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 1,
+              "register": 2,
+              "mask": 15,
+              "used_mask": 3,
+              "sysval": 0
+            },
+            {
+              "semantic": "COLOR",
+              "semantic_index": 0,
+              "register": 3,
+              "mask": 15,
+              "used_mask": 8,
+              "sysval": 0
+            }
+          ],
+          "outputs": [
+            {
+              "semantic": "POSITION",
+              "semantic_index": 0,
+              "register": 10,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 1
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 4,
+              "register": 4,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "FOG",
+              "semantic_index": 0,
+              "register": 11,
+              "mask": 1,
+              "used_mask": 1,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 0,
+              "register": 0,
+              "mask": 3,
+              "used_mask": 3,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 1,
+              "register": 1,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 2,
+              "register": 2,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 3,
+              "register": 3,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 5,
+              "register": 5,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 6,
+              "register": 6,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 7,
+              "register": 7,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "COLOR",
+              "semantic_index": 0,
+              "register": 8,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "COLOR",
+              "semantic_index": 1,
+              "register": 9,
+              "mask": 1,
+              "used_mask": 1,
+              "sysval": 0
+            }
+          ],
+          "link_setup_cpu_ns": 522986,
+          "varying_map": [
+            {
+              "output_signature_index": 3,
+              "input_register": 0,
+              "mask": 15
+            },
+            {
+              "output_signature_index": 5,
+              "input_register": 2,
+              "mask": 15
+            },
+            {
+              "output_signature_index": 1,
+              "input_register": 4,
+              "mask": 15
+            },
+            {
+              "output_signature_index": 10,
+              "input_register": 8,
+              "mask": 15
+            },
+            {
+              "output_signature_index": 11,
+              "input_register": 9,
+              "mask": 1
+            }
+          ],
+          "descriptors": [
+            {
+              "type": 2,
+              "space": 0,
+              "register": 0,
+              "count": 1,
+              "resource_type": 1
+            }
+          ]
+        },
+        "validation_returncode": 0,
+        "inventory": {
+          "version": "1.3",
+          "capabilities": [
+            "Shader",
+            "DenormFlushToZero"
+          ],
+          "extensions": [
+            "SPV_KHR_float_controls"
+          ],
+          "instruction_count": 257,
+          "execution_modes": [
+            {
+              "mode": "DenormFlushToZero",
+              "operands": [
+                32
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "183f3e773ac2e9b70ec84971b101f139f6736dc2822933c6dd5b5ce63998ed49": {
+      "dxso": {
+        "directory": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/sanitized/dxso/183f3e773ac2e9b70ec84971b101f139f6736dc2822933c6dd5b5ce63998ed49",
+        "status": "valid",
+        "warm_wall": {
+          "samples": 2,
+          "median_ns": 448330.0,
+          "p95_ns": 501757,
+          "min_ns": 394903
+        },
+        "warm_cpu": {
+          "samples": 2,
+          "median_ns": 445862.5,
+          "p95_ns": 498026,
+          "min_ns": 393699
+        },
+        "cold": [
+          {
+            "wall_ns": 1320213,
+            "cpu_ns": 1282142
+          }
+        ],
+        "spirv_sha256": "ff84f2e3c79b75bfb8b7e93e595909be06def4c14c6bdba61ca6fd3a7c1b5608",
+        "spirv_bytes": 13752,
+        "metadata": {
+          "status": "ok",
+          "compiler": "dxso",
+          "wall_ns": [
+            1320213,
+            394903,
+            501757
+          ],
+          "cpu_ns": [
+            1282142,
+            393699,
+            498026
+          ],
+          "input_mask": 3626,
+          "output_mask": 1,
+          "spec_constant_mask": 1048630,
+          "used_samplers": 131,
+          "used_render_targets": 1,
+          "push_constant_bytes": 52,
+          "constant_limits": [
+            31,
+            0,
+            0
+          ],
+          "needs_constant_copies": false,
+          "defined_float_constants": 1,
+          "bindings": [
+            {
+              "set": 0,
+              "binding": 13,
+              "resource_index": 13,
+              "type": 1,
+              "count": 1
+            },
+            {
+              "set": 0,
+              "binding": 14,
+              "resource_index": 14,
+              "type": 1,
+              "count": 1
+            },
+            {
+              "set": 0,
+              "binding": 20,
+              "resource_index": 20,
+              "type": 1,
+              "count": 1
+            },
+            {
+              "set": 0,
+              "binding": 10,
+              "resource_index": 10,
+              "type": 6,
+              "count": 1
+            },
+            {
+              "set": 0,
+              "binding": 12,
+              "resource_index": 12,
+              "type": 6,
+              "count": 1
+            },
+            {
+              "set": 0,
+              "binding": 31,
+              "resource_index": 31,
+              "type": 6,
+              "count": 1
+            }
+          ],
+          "input_semantics": [
+            {
+              "register": 2,
+              "slot": 1,
+              "usage": 5,
+              "usage_index": 0
+            },
+            {
+              "register": 4,
+              "slot": 3,
+              "usage": 5,
+              "usage_index": 2
+            },
+            {
+              "register": 6,
+              "slot": 5,
+              "usage": 5,
+              "usage_index": 4
+            },
+            {
+              "register": 0,
+              "slot": 9,
+              "usage": 10,
+              "usage_index": 0
+            },
+            {
+              "register": 1,
+              "slot": 10,
+              "usage": 10,
+              "usage_index": 1
+            }
+          ]
+        },
+        "validation_returncode": 0,
+        "inventory": {
+          "version": "1.3",
+          "capabilities": [
+            "Shader",
+            "ImageQuery",
+            "DemoteToHelperInvocation",
+            "DerivativeControl"
+          ],
+          "extensions": [
+            "SPV_EXT_demote_to_helper_invocation"
+          ],
+          "instruction_count": 712,
+          "execution_modes": [
+            {
+              "mode": "OriginUpperLeft",
+              "operands": []
+            }
+          ]
+        }
+      },
+      "vkd3d-portable": {
+        "directory": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/sanitized/vkd3d-portable/183f3e773ac2e9b70ec84971b101f139f6736dc2822933c6dd5b5ce63998ed49",
+        "status": "valid",
+        "warm_wall": {
+          "samples": 2,
+          "median_ns": 105458.5,
+          "p95_ns": 113259,
+          "min_ns": 97658
+        },
+        "warm_cpu": {
+          "samples": 2,
+          "median_ns": 104767.0,
+          "p95_ns": 112424,
+          "min_ns": 97110
+        },
+        "cold": [
+          {
+            "wall_ns": 743046,
+            "cpu_ns": 683963
+          }
+        ],
+        "spirv_sha256": "042d26c21b3b2b2ef7479a7803413229d9af78132245ff46a943559c1eba80bf",
+        "spirv_bytes": 6216,
+        "metadata": {
+          "status": "ok",
+          "compiler": "vkd3d",
+          "profile": "portable",
+          "wall_ns": [
+            743046,
+            113259,
+            97658
+          ],
+          "cpu_ns": [
+            683963,
+            112424,
+            97110
+          ],
+          "inputs": [
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 0,
+              "register": 0,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 2,
+              "register": 2,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 4,
+              "register": 4,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "COLOR",
+              "semantic_index": 0,
+              "register": 8,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "COLOR",
+              "semantic_index": 1,
+              "register": 9,
+              "mask": 1,
+              "used_mask": 1,
+              "sysval": 0
+            }
+          ],
+          "outputs": [
+            {
+              "semantic": "COLOR",
+              "semantic_index": 0,
+              "register": 0,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 64
+            }
+          ],
+          "link_setup_cpu_ns": 0,
+          "varying_map": [],
+          "descriptors": [
+            {
+              "type": 0,
+              "space": 0,
+              "register": 0,
+              "count": 1,
+              "resource_type": 3
+            },
+            {
+              "type": 3,
+              "space": 0,
+              "register": 0,
+              "count": 1,
+              "resource_type": 0
+            },
+            {
+              "type": 0,
+              "space": 0,
+              "register": 1,
+              "count": 1,
+              "resource_type": 3
+            },
+            {
+              "type": 3,
+              "space": 0,
+              "register": 1,
+              "count": 1,
+              "resource_type": 0
+            },
+            {
+              "type": 0,
+              "space": 0,
+              "register": 7,
+              "count": 1,
+              "resource_type": 3
+            },
+            {
+              "type": 3,
+              "space": 0,
+              "register": 7,
+              "count": 1,
+              "resource_type": 0
+            },
+            {
+              "type": 2,
+              "space": 0,
+              "register": 0,
+              "count": 1,
+              "resource_type": 1
+            }
+          ]
+        },
+        "validation_returncode": 0,
+        "inventory": {
+          "version": "1.3",
+          "capabilities": [
+            "Shader"
+          ],
+          "extensions": [],
+          "instruction_count": 352,
+          "execution_modes": [
+            {
+              "mode": "OriginUpperLeft",
+              "operands": []
+            }
+          ]
+        }
+      },
+      "vkd3d-strict": {
+        "directory": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/sanitized/vkd3d-strict/183f3e773ac2e9b70ec84971b101f139f6736dc2822933c6dd5b5ce63998ed49",
+        "status": "valid",
+        "warm_wall": {
+          "samples": 2,
+          "median_ns": 113259.0,
+          "p95_ns": 126223,
+          "min_ns": 100295
+        },
+        "warm_cpu": {
+          "samples": 2,
+          "median_ns": 112517.0,
+          "p95_ns": 125272,
+          "min_ns": 99762
+        },
+        "cold": [
+          {
+            "wall_ns": 825399,
+            "cpu_ns": 823102
+          }
+        ],
+        "spirv_sha256": "c9c4787722fc137210ddeb682fce6ed9bf66ff3730ac2e8c77c4dddd55e3d916",
+        "spirv_bytes": 6268,
+        "metadata": {
+          "status": "ok",
+          "compiler": "vkd3d",
+          "profile": "strict",
+          "wall_ns": [
+            825399,
+            126223,
+            100295
+          ],
+          "cpu_ns": [
+            823102,
+            125272,
+            99762
+          ],
+          "inputs": [
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 0,
+              "register": 0,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 2,
+              "register": 2,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 4,
+              "register": 4,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "COLOR",
+              "semantic_index": 0,
+              "register": 8,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "COLOR",
+              "semantic_index": 1,
+              "register": 9,
+              "mask": 1,
+              "used_mask": 1,
+              "sysval": 0
+            }
+          ],
+          "outputs": [
+            {
+              "semantic": "COLOR",
+              "semantic_index": 0,
+              "register": 0,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 64
+            }
+          ],
+          "link_setup_cpu_ns": 0,
+          "varying_map": [],
+          "descriptors": [
+            {
+              "type": 0,
+              "space": 0,
+              "register": 0,
+              "count": 1,
+              "resource_type": 3
+            },
+            {
+              "type": 3,
+              "space": 0,
+              "register": 0,
+              "count": 1,
+              "resource_type": 0
+            },
+            {
+              "type": 0,
+              "space": 0,
+              "register": 1,
+              "count": 1,
+              "resource_type": 3
+            },
+            {
+              "type": 3,
+              "space": 0,
+              "register": 1,
+              "count": 1,
+              "resource_type": 0
+            },
+            {
+              "type": 0,
+              "space": 0,
+              "register": 7,
+              "count": 1,
+              "resource_type": 3
+            },
+            {
+              "type": 3,
+              "space": 0,
+              "register": 7,
+              "count": 1,
+              "resource_type": 0
+            },
+            {
+              "type": 2,
+              "space": 0,
+              "register": 0,
+              "count": 1,
+              "resource_type": 1
+            }
+          ]
+        },
+        "validation_returncode": 0,
+        "inventory": {
+          "version": "1.3",
+          "capabilities": [
+            "Shader",
+            "DenormFlushToZero"
+          ],
+          "extensions": [
+            "SPV_KHR_float_controls"
+          ],
+          "instruction_count": 355,
+          "execution_modes": [
+            {
+              "mode": "OriginUpperLeft",
+              "operands": []
+            },
+            {
+              "mode": "DenormFlushToZero",
+              "operands": [
+                32
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "149c60569507ca934d0374759c8f998fa1ce0794937375a7a21b55549f8c7089": {
+      "dxso": {
+        "directory": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/sanitized/dxso/149c60569507ca934d0374759c8f998fa1ce0794937375a7a21b55549f8c7089",
+        "status": "valid",
+        "warm_wall": {
+          "samples": 2,
+          "median_ns": 1171966.0,
+          "p95_ns": 1179495,
+          "min_ns": 1164437
+        },
+        "warm_cpu": {
+          "samples": 2,
+          "median_ns": 1166889.0,
+          "p95_ns": 1174299,
+          "min_ns": 1159479
+        },
+        "cold": [
+          {
+            "wall_ns": 2213973,
+            "cpu_ns": 2154124
+          }
+        ],
+        "spirv_sha256": "d14bb4c60781a6ba1106093a2e6bfcd2b2fcdd688b75090d11d751349b970d35",
+        "spirv_bytes": 45548,
+        "metadata": {
+          "status": "ok",
+          "compiler": "dxso",
+          "wall_ns": [
+            2213973,
+            1164437,
+            1179495
+          ],
+          "cpu_ns": [
+            2154124,
+            1159479,
+            1174299
+          ],
+          "input_mask": 127,
+          "output_mask": 766,
+          "spec_constant_mask": 1048616,
+          "used_samplers": 0,
+          "used_render_targets": 0,
+          "push_constant_bytes": 52,
+          "constant_limits": [
+            256,
+            0,
+            4
+          ],
+          "needs_constant_copies": false,
+          "defined_float_constants": 2,
+          "bindings": [
+            {
+              "set": 0,
+              "binding": 0,
+              "resource_index": 0,
+              "type": 6,
+              "count": 1
+            },
+            {
+              "set": 0,
+              "binding": 3,
+              "resource_index": 3,
+              "type": 6,
+              "count": 1
+            },
+            {
+              "set": 0,
+              "binding": 31,
+              "resource_index": 31,
+              "type": 6,
+              "count": 1
+            }
+          ],
+          "input_semantics": [
+            {
+              "register": 0,
+              "slot": 0,
+              "usage": 0,
+              "usage_index": 0
+            },
+            {
+              "register": 1,
+              "slot": 1,
+              "usage": 1,
+              "usage_index": 0
+            },
+            {
+              "register": 2,
+              "slot": 2,
+              "usage": 2,
+              "usage_index": 0
+            },
+            {
+              "register": 3,
+              "slot": 3,
+              "usage": 3,
+              "usage_index": 0
+            },
+            {
+              "register": 4,
+              "slot": 4,
+              "usage": 5,
+              "usage_index": 0
+            },
+            {
+              "register": 5,
+              "slot": 5,
+              "usage": 0,
+              "usage_index": 1
+            },
+            {
+              "register": 6,
+              "slot": 6,
+              "usage": 3,
+              "usage_index": 1
+            }
+          ]
+        },
+        "validation_returncode": 0,
+        "inventory": {
+          "version": "1.3",
+          "capabilities": [
+            "Shader",
+            "ImageQuery",
+            "ClipDistance"
+          ],
+          "extensions": [],
+          "instruction_count": 2301,
+          "execution_modes": []
+        }
+      },
+      "vkd3d-portable": {
+        "directory": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/sanitized/vkd3d-portable/149c60569507ca934d0374759c8f998fa1ce0794937375a7a21b55549f8c7089",
+        "status": "valid",
+        "warm_wall": {
+          "samples": 2,
+          "median_ns": 523506.5,
+          "p95_ns": 524353,
+          "min_ns": 522660
+        },
+        "warm_cpu": {
+          "samples": 2,
+          "median_ns": 519577.5,
+          "p95_ns": 522951,
+          "min_ns": 516204
+        },
+        "cold": [
+          {
+            "wall_ns": 917681,
+            "cpu_ns": 913600
+          }
+        ],
+        "spirv_sha256": "1415397fdbbb052d06ac73f6bc9c65bf28aa2d5cdadf895662229ef006b46101",
+        "spirv_bytes": 31368,
+        "metadata": {
+          "status": "ok",
+          "compiler": "vkd3d",
+          "profile": "portable",
+          "wall_ns": [
+            917681,
+            524353,
+            522660
+          ],
+          "cpu_ns": [
+            913600,
+            522951,
+            516204
+          ],
+          "inputs": [
+            {
+              "semantic": "POSITION",
+              "semantic_index": 0,
+              "register": 0,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "BLENDWEIGHT",
+              "semantic_index": 0,
+              "register": 1,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "BLENDINDICES",
+              "semantic_index": 0,
+              "register": 2,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "NORMAL",
+              "semantic_index": 0,
+              "register": 3,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 0,
+              "register": 4,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "POSITION",
+              "semantic_index": 1,
+              "register": 5,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "NORMAL",
+              "semantic_index": 1,
+              "register": 6,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            }
+          ],
+          "outputs": [
+            {
+              "semantic": "POSITION",
+              "semantic_index": 0,
+              "register": 0,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 1
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 0,
+              "register": 1,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 1,
+              "register": 2,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 2,
+              "register": 3,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 3,
+              "register": 4,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 4,
+              "register": 5,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 5,
+              "register": 6,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 6,
+              "register": 7,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            }
+          ],
+          "link_setup_cpu_ns": 673268,
+          "varying_map": [
+            {
+              "output_signature_index": 1,
+              "input_register": 0,
+              "mask": 3
+            },
+            {
+              "output_signature_index": 2,
+              "input_register": 1,
+              "mask": 1
+            },
+            {
+              "output_signature_index": 3,
+              "input_register": 2,
+              "mask": 7
+            },
+            {
+              "output_signature_index": 4,
+              "input_register": 3,
+              "mask": 7
+            },
+            {
+              "output_signature_index": 5,
+              "input_register": 4,
+              "mask": 7
+            },
+            {
+              "output_signature_index": 7,
+              "input_register": 5,
+              "mask": 7
+            }
+          ],
+          "descriptors": [
+            {
+              "type": 2,
+              "space": 0,
+              "register": 0,
+              "count": 1,
+              "resource_type": 1
+            },
+            {
+              "type": 2,
+              "space": 0,
+              "register": 2,
+              "count": 1,
+              "resource_type": 1
+            }
+          ]
+        },
+        "validation_returncode": 0,
+        "inventory": {
+          "version": "1.3",
+          "capabilities": [
+            "Shader"
+          ],
+          "extensions": [],
+          "instruction_count": 1639,
+          "execution_modes": []
+        }
+      },
+      "vkd3d-strict": {
+        "directory": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/sanitized/vkd3d-strict/149c60569507ca934d0374759c8f998fa1ce0794937375a7a21b55549f8c7089",
+        "status": "valid",
+        "warm_wall": {
+          "samples": 2,
+          "median_ns": 561714.5,
+          "p95_ns": 569966,
+          "min_ns": 553463
+        },
+        "warm_cpu": {
+          "samples": 2,
+          "median_ns": 558806.5,
+          "p95_ns": 565029,
+          "min_ns": 552584
+        },
+        "cold": [
+          {
+            "wall_ns": 1005441,
+            "cpu_ns": 1001270
+          }
+        ],
+        "spirv_sha256": "e184903fe0500d1d720ce82ff5a606f236744d104643bb3d33d3e0baabfe0a2d",
+        "spirv_bytes": 31420,
+        "metadata": {
+          "status": "ok",
+          "compiler": "vkd3d",
+          "profile": "strict",
+          "wall_ns": [
+            1005441,
+            569966,
+            553463
+          ],
+          "cpu_ns": [
+            1001270,
+            565029,
+            552584
+          ],
+          "inputs": [
+            {
+              "semantic": "POSITION",
+              "semantic_index": 0,
+              "register": 0,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "BLENDWEIGHT",
+              "semantic_index": 0,
+              "register": 1,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "BLENDINDICES",
+              "semantic_index": 0,
+              "register": 2,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "NORMAL",
+              "semantic_index": 0,
+              "register": 3,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 0,
+              "register": 4,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "POSITION",
+              "semantic_index": 1,
+              "register": 5,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "NORMAL",
+              "semantic_index": 1,
+              "register": 6,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            }
+          ],
+          "outputs": [
+            {
+              "semantic": "POSITION",
+              "semantic_index": 0,
+              "register": 0,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 1
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 0,
+              "register": 1,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 1,
+              "register": 2,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 2,
+              "register": 3,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 3,
+              "register": 4,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 4,
+              "register": 5,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 5,
+              "register": 6,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 6,
+              "register": 7,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            }
+          ],
+          "link_setup_cpu_ns": 785601,
+          "varying_map": [
+            {
+              "output_signature_index": 1,
+              "input_register": 0,
+              "mask": 3
+            },
+            {
+              "output_signature_index": 2,
+              "input_register": 1,
+              "mask": 1
+            },
+            {
+              "output_signature_index": 3,
+              "input_register": 2,
+              "mask": 7
+            },
+            {
+              "output_signature_index": 4,
+              "input_register": 3,
+              "mask": 7
+            },
+            {
+              "output_signature_index": 5,
+              "input_register": 4,
+              "mask": 7
+            },
+            {
+              "output_signature_index": 7,
+              "input_register": 5,
+              "mask": 7
+            }
+          ],
+          "descriptors": [
+            {
+              "type": 2,
+              "space": 0,
+              "register": 0,
+              "count": 1,
+              "resource_type": 1
+            },
+            {
+              "type": 2,
+              "space": 0,
+              "register": 2,
+              "count": 1,
+              "resource_type": 1
+            }
+          ]
+        },
+        "validation_returncode": 0,
+        "inventory": {
+          "version": "1.3",
+          "capabilities": [
+            "Shader",
+            "DenormFlushToZero"
+          ],
+          "extensions": [
+            "SPV_KHR_float_controls"
+          ],
+          "instruction_count": 1642,
+          "execution_modes": [
+            {
+              "mode": "DenormFlushToZero",
+              "operands": [
+                32
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "e1101366be51627000267dbeb90353407668cea2a304693920acfde2ae6f89ce": {
+      "dxso": {
+        "directory": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/sanitized/dxso/e1101366be51627000267dbeb90353407668cea2a304693920acfde2ae6f89ce",
+        "status": "valid",
+        "warm_wall": {
+          "samples": 2,
+          "median_ns": 863514.0,
+          "p95_ns": 947573,
+          "min_ns": 779455
+        },
+        "warm_cpu": {
+          "samples": 2,
+          "median_ns": 856989.0,
+          "p95_ns": 939925,
+          "min_ns": 774053
+        },
+        "cold": [
+          {
+            "wall_ns": 1828918,
+            "cpu_ns": 1775206
+          }
+        ],
+        "spirv_sha256": "2b79dd72386a7ee8275939a5f43c99a77bd5b42c725006b50e0e4cb51e50b161",
+        "spirv_bytes": 27604,
+        "metadata": {
+          "status": "ok",
+          "compiler": "dxso",
+          "wall_ns": [
+            1828918,
+            947573,
+            779455
+          ],
+          "cpu_ns": [
+            1775206,
+            939925,
+            774053
+          ],
+          "input_mask": 190,
+          "output_mask": 1,
+          "spec_constant_mask": 1048630,
+          "used_samplers": 32905,
+          "used_render_targets": 1,
+          "push_constant_bytes": 52,
+          "constant_limits": [
+            33,
+            0,
+            0
+          ],
+          "needs_constant_copies": false,
+          "defined_float_constants": 3,
+          "bindings": [
+            {
+              "set": 0,
+              "binding": 13,
+              "resource_index": 13,
+              "type": 1,
+              "count": 1
+            },
+            {
+              "set": 0,
+              "binding": 16,
+              "resource_index": 16,
+              "type": 1,
+              "count": 1
+            },
+            {
+              "set": 0,
+              "binding": 20,
+              "resource_index": 20,
+              "type": 1,
+              "count": 1
+            },
+            {
+              "set": 0,
+              "binding": 28,
+              "resource_index": 28,
+              "type": 1,
+              "count": 1
+            },
+            {
+              "set": 0,
+              "binding": 10,
+              "resource_index": 10,
+              "type": 6,
+              "count": 1
+            },
+            {
+              "set": 0,
+              "binding": 12,
+              "resource_index": 12,
+              "type": 6,
+              "count": 1
+            },
+            {
+              "set": 0,
+              "binding": 31,
+              "resource_index": 31,
+              "type": 6,
+              "count": 1
+            }
+          ],
+          "input_semantics": [
+            {
+              "register": 0,
+              "slot": 1,
+              "usage": 5,
+              "usage_index": 0
+            },
+            {
+              "register": 1,
+              "slot": 2,
+              "usage": 5,
+              "usage_index": 1
+            },
+            {
+              "register": 2,
+              "slot": 3,
+              "usage": 5,
+              "usage_index": 2
+            },
+            {
+              "register": 3,
+              "slot": 4,
+              "usage": 5,
+              "usage_index": 3
+            },
+            {
+              "register": 4,
+              "slot": 5,
+              "usage": 5,
+              "usage_index": 4
+            },
+            {
+              "register": 5,
+              "slot": 7,
+              "usage": 5,
+              "usage_index": 6
+            }
+          ]
+        },
+        "validation_returncode": 0,
+        "inventory": {
+          "version": "1.3",
+          "capabilities": [
+            "Shader",
+            "ImageQuery",
+            "DemoteToHelperInvocation",
+            "DerivativeControl"
+          ],
+          "extensions": [
+            "SPV_EXT_demote_to_helper_invocation"
+          ],
+          "instruction_count": 1370,
+          "execution_modes": [
+            {
+              "mode": "OriginUpperLeft",
+              "operands": []
+            }
+          ]
+        }
+      },
+      "vkd3d-portable": {
+        "directory": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/sanitized/vkd3d-portable/e1101366be51627000267dbeb90353407668cea2a304693920acfde2ae6f89ce",
+        "status": "valid",
+        "warm_wall": {
+          "samples": 2,
+          "median_ns": 400925.0,
+          "p95_ns": 408495,
+          "min_ns": 393355
+        },
+        "warm_cpu": {
+          "samples": 2,
+          "median_ns": 397190.0,
+          "p95_ns": 402379,
+          "min_ns": 392001
+        },
+        "cold": [
+          {
+            "wall_ns": 1185330,
+            "cpu_ns": 1133763
+          }
+        ],
+        "spirv_sha256": "599b1bd3c735ad334b1aff3a8a9c5e30681984e1ae614ddc7ff1e72e90644b33",
+        "spirv_bytes": 21548,
+        "metadata": {
+          "status": "ok",
+          "compiler": "vkd3d",
+          "profile": "portable",
+          "wall_ns": [
+            1185330,
+            408495,
+            393355
+          ],
+          "cpu_ns": [
+            1133763,
+            402379,
+            392001
+          ],
+          "inputs": [
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 0,
+              "register": 0,
+              "mask": 3,
+              "used_mask": 3,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 1,
+              "register": 1,
+              "mask": 1,
+              "used_mask": 1,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 2,
+              "register": 2,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 3,
+              "register": 3,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 4,
+              "register": 4,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 6,
+              "register": 5,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "VPOS",
+              "semantic_index": 0,
+              "register": 0,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 1
+            }
+          ],
+          "outputs": [
+            {
+              "semantic": "COLOR",
+              "semantic_index": 0,
+              "register": 0,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 64
+            }
+          ],
+          "link_setup_cpu_ns": 0,
+          "varying_map": [],
+          "descriptors": [
+            {
+              "type": 0,
+              "space": 0,
+              "register": 0,
+              "count": 1,
+              "resource_type": 3
+            },
+            {
+              "type": 3,
+              "space": 0,
+              "register": 0,
+              "count": 1,
+              "resource_type": 0
+            },
+            {
+              "type": 0,
+              "space": 0,
+              "register": 3,
+              "count": 1,
+              "resource_type": 3
+            },
+            {
+              "type": 3,
+              "space": 0,
+              "register": 3,
+              "count": 1,
+              "resource_type": 0
+            },
+            {
+              "type": 0,
+              "space": 0,
+              "register": 7,
+              "count": 1,
+              "resource_type": 3
+            },
+            {
+              "type": 3,
+              "space": 0,
+              "register": 7,
+              "count": 1,
+              "resource_type": 0
+            },
+            {
+              "type": 0,
+              "space": 0,
+              "register": 15,
+              "count": 1,
+              "resource_type": 3
+            },
+            {
+              "type": 3,
+              "space": 0,
+              "register": 15,
+              "count": 1,
+              "resource_type": 0
+            },
+            {
+              "type": 2,
+              "space": 0,
+              "register": 0,
+              "count": 1,
+              "resource_type": 1
+            }
+          ]
+        },
+        "validation_returncode": 0,
+        "inventory": {
+          "version": "1.3",
+          "capabilities": [
+            "Shader"
+          ],
+          "extensions": [],
+          "instruction_count": 1099,
+          "execution_modes": [
+            {
+              "mode": "OriginUpperLeft",
+              "operands": []
+            }
+          ]
+        }
+      },
+      "vkd3d-strict": {
+        "directory": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/sanitized/vkd3d-strict/e1101366be51627000267dbeb90353407668cea2a304693920acfde2ae6f89ce",
+        "status": "valid",
+        "warm_wall": {
+          "samples": 2,
+          "median_ns": 386880.0,
+          "p95_ns": 397474,
+          "min_ns": 376286
+        },
+        "warm_cpu": {
+          "samples": 2,
+          "median_ns": 384194.0,
+          "p95_ns": 393355,
+          "min_ns": 375033
+        },
+        "cold": [
+          {
+            "wall_ns": 1125235,
+            "cpu_ns": 1118259
+          }
+        ],
+        "spirv_sha256": "63ffbb5808cd51f0de8ec322f956aec19419bd5ce4fe81f73b64366219dd109a",
+        "spirv_bytes": 21600,
+        "metadata": {
+          "status": "ok",
+          "compiler": "vkd3d",
+          "profile": "strict",
+          "wall_ns": [
+            1125235,
+            376286,
+            397474
+          ],
+          "cpu_ns": [
+            1118259,
+            375033,
+            393355
+          ],
+          "inputs": [
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 0,
+              "register": 0,
+              "mask": 3,
+              "used_mask": 3,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 1,
+              "register": 1,
+              "mask": 1,
+              "used_mask": 1,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 2,
+              "register": 2,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 3,
+              "register": 3,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 4,
+              "register": 4,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 6,
+              "register": 5,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "VPOS",
+              "semantic_index": 0,
+              "register": 0,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 1
+            }
+          ],
+          "outputs": [
+            {
+              "semantic": "COLOR",
+              "semantic_index": 0,
+              "register": 0,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 64
+            }
+          ],
+          "link_setup_cpu_ns": 0,
+          "varying_map": [],
+          "descriptors": [
+            {
+              "type": 0,
+              "space": 0,
+              "register": 0,
+              "count": 1,
+              "resource_type": 3
+            },
+            {
+              "type": 3,
+              "space": 0,
+              "register": 0,
+              "count": 1,
+              "resource_type": 0
+            },
+            {
+              "type": 0,
+              "space": 0,
+              "register": 3,
+              "count": 1,
+              "resource_type": 3
+            },
+            {
+              "type": 3,
+              "space": 0,
+              "register": 3,
+              "count": 1,
+              "resource_type": 0
+            },
+            {
+              "type": 0,
+              "space": 0,
+              "register": 7,
+              "count": 1,
+              "resource_type": 3
+            },
+            {
+              "type": 3,
+              "space": 0,
+              "register": 7,
+              "count": 1,
+              "resource_type": 0
+            },
+            {
+              "type": 0,
+              "space": 0,
+              "register": 15,
+              "count": 1,
+              "resource_type": 3
+            },
+            {
+              "type": 3,
+              "space": 0,
+              "register": 15,
+              "count": 1,
+              "resource_type": 0
+            },
+            {
+              "type": 2,
+              "space": 0,
+              "register": 0,
+              "count": 1,
+              "resource_type": 1
+            }
+          ]
+        },
+        "validation_returncode": 0,
+        "inventory": {
+          "version": "1.3",
+          "capabilities": [
+            "Shader",
+            "DenormFlushToZero"
+          ],
+          "extensions": [
+            "SPV_KHR_float_controls"
+          ],
+          "instruction_count": 1102,
+          "execution_modes": [
+            {
+              "mode": "OriginUpperLeft",
+              "operands": []
+            },
+            {
+              "mode": "DenormFlushToZero",
+              "operands": [
+                32
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "0206659ca5e9f887375bfaad8aad22506e2d68a71192f7fb1496d6fc0fc4b209": {
+      "dxso": {
+        "directory": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/sanitized/dxso/0206659ca5e9f887375bfaad8aad22506e2d68a71192f7fb1496d6fc0fc4b209",
+        "status": "valid",
+        "warm_wall": {
+          "samples": 2,
+          "median_ns": 1392279.5,
+          "p95_ns": 1532846,
+          "min_ns": 1251713
+        },
+        "warm_cpu": {
+          "samples": 2,
+          "median_ns": 1302192.0,
+          "p95_ns": 1358528,
+          "min_ns": 1245856
+        },
+        "cold": [
+          {
+            "wall_ns": 2387400,
+            "cpu_ns": 2326787
+          }
+        ],
+        "spirv_sha256": "2ca7d9dcc5729b5b6c0563e0109fa4021f41c4e2ea796e6df54e968dfed081e9",
+        "spirv_bytes": 46204,
+        "metadata": {
+          "status": "ok",
+          "compiler": "dxso",
+          "wall_ns": [
+            2387400,
+            1251713,
+            1532846
+          ],
+          "cpu_ns": [
+            2326787,
+            1245856,
+            1358528
+          ],
+          "input_mask": 127,
+          "output_mask": 766,
+          "spec_constant_mask": 1048616,
+          "used_samplers": 0,
+          "used_render_targets": 0,
+          "push_constant_bytes": 52,
+          "constant_limits": [
+            256,
+            0,
+            4
+          ],
+          "needs_constant_copies": false,
+          "defined_float_constants": 2,
+          "bindings": [
+            {
+              "set": 0,
+              "binding": 0,
+              "resource_index": 0,
+              "type": 6,
+              "count": 1
+            },
+            {
+              "set": 0,
+              "binding": 3,
+              "resource_index": 3,
+              "type": 6,
+              "count": 1
+            },
+            {
+              "set": 0,
+              "binding": 31,
+              "resource_index": 31,
+              "type": 6,
+              "count": 1
+            }
+          ],
+          "input_semantics": [
+            {
+              "register": 0,
+              "slot": 0,
+              "usage": 0,
+              "usage_index": 0
+            },
+            {
+              "register": 1,
+              "slot": 1,
+              "usage": 1,
+              "usage_index": 0
+            },
+            {
+              "register": 2,
+              "slot": 2,
+              "usage": 2,
+              "usage_index": 0
+            },
+            {
+              "register": 3,
+              "slot": 3,
+              "usage": 3,
+              "usage_index": 0
+            },
+            {
+              "register": 4,
+              "slot": 4,
+              "usage": 5,
+              "usage_index": 0
+            },
+            {
+              "register": 5,
+              "slot": 5,
+              "usage": 0,
+              "usage_index": 1
+            },
+            {
+              "register": 6,
+              "slot": 6,
+              "usage": 3,
+              "usage_index": 1
+            }
+          ]
+        },
+        "validation_returncode": 0,
+        "inventory": {
+          "version": "1.3",
+          "capabilities": [
+            "Shader",
+            "ImageQuery",
+            "ClipDistance"
+          ],
+          "extensions": [],
+          "instruction_count": 2342,
+          "execution_modes": []
+        }
+      },
+      "vkd3d-portable": {
+        "directory": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/sanitized/vkd3d-portable/0206659ca5e9f887375bfaad8aad22506e2d68a71192f7fb1496d6fc0fc4b209",
+        "status": "valid",
+        "warm_wall": {
+          "samples": 2,
+          "median_ns": 552680.5,
+          "p95_ns": 561175,
+          "min_ns": 544186
+        },
+        "warm_cpu": {
+          "samples": 2,
+          "median_ns": 549577.0,
+          "p95_ns": 555905,
+          "min_ns": 543249
+        },
+        "cold": [
+          {
+            "wall_ns": 925596,
+            "cpu_ns": 920854
+          }
+        ],
+        "spirv_sha256": "974352611c5879ffdbcf5b58bc5260a11568bfff1a3ed717beecee850e756721",
+        "spirv_bytes": 32176,
+        "metadata": {
+          "status": "ok",
+          "compiler": "vkd3d",
+          "profile": "portable",
+          "wall_ns": [
+            925596,
+            561175,
+            544186
+          ],
+          "cpu_ns": [
+            920854,
+            555905,
+            543249
+          ],
+          "inputs": [
+            {
+              "semantic": "POSITION",
+              "semantic_index": 0,
+              "register": 0,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "BLENDWEIGHT",
+              "semantic_index": 0,
+              "register": 1,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "BLENDINDICES",
+              "semantic_index": 0,
+              "register": 2,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "NORMAL",
+              "semantic_index": 0,
+              "register": 3,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 0,
+              "register": 4,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "POSITION",
+              "semantic_index": 1,
+              "register": 5,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "NORMAL",
+              "semantic_index": 1,
+              "register": 6,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            }
+          ],
+          "outputs": [
+            {
+              "semantic": "POSITION",
+              "semantic_index": 0,
+              "register": 0,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 1
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 0,
+              "register": 1,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 1,
+              "register": 2,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 2,
+              "register": 3,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 3,
+              "register": 4,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 4,
+              "register": 5,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 5,
+              "register": 6,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 6,
+              "register": 7,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            }
+          ],
+          "link_setup_cpu_ns": 646075,
+          "varying_map": [
+            {
+              "output_signature_index": 1,
+              "input_register": 0,
+              "mask": 3
+            },
+            {
+              "output_signature_index": 2,
+              "input_register": 1,
+              "mask": 1
+            },
+            {
+              "output_signature_index": 3,
+              "input_register": 2,
+              "mask": 7
+            },
+            {
+              "output_signature_index": 4,
+              "input_register": 3,
+              "mask": 7
+            },
+            {
+              "output_signature_index": 5,
+              "input_register": 4,
+              "mask": 7
+            },
+            {
+              "output_signature_index": 7,
+              "input_register": 5,
+              "mask": 7
+            }
+          ],
+          "descriptors": [
+            {
+              "type": 2,
+              "space": 0,
+              "register": 0,
+              "count": 1,
+              "resource_type": 1
+            },
+            {
+              "type": 2,
+              "space": 0,
+              "register": 2,
+              "count": 1,
+              "resource_type": 1
+            }
+          ]
+        },
+        "validation_returncode": 0,
+        "inventory": {
+          "version": "1.3",
+          "capabilities": [
+            "Shader"
+          ],
+          "extensions": [],
+          "instruction_count": 1690,
+          "execution_modes": []
+        }
+      },
+      "vkd3d-strict": {
+        "directory": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/sanitized/vkd3d-strict/0206659ca5e9f887375bfaad8aad22506e2d68a71192f7fb1496d6fc0fc4b209",
+        "status": "valid",
+        "warm_wall": {
+          "samples": 2,
+          "median_ns": 636531.5,
+          "p95_ns": 725721,
+          "min_ns": 547342
+        },
+        "warm_cpu": {
+          "samples": 2,
+          "median_ns": 579540.0,
+          "p95_ns": 613017,
+          "min_ns": 546063
+        },
+        "cold": [
+          {
+            "wall_ns": 1139014,
+            "cpu_ns": 1133047
+          }
+        ],
+        "spirv_sha256": "a7893984637cd6a03c67f056e94302332d353424e43774b07df26d8371a4de44",
+        "spirv_bytes": 32228,
+        "metadata": {
+          "status": "ok",
+          "compiler": "vkd3d",
+          "profile": "strict",
+          "wall_ns": [
+            1139014,
+            725721,
+            547342
+          ],
+          "cpu_ns": [
+            1133047,
+            613017,
+            546063
+          ],
+          "inputs": [
+            {
+              "semantic": "POSITION",
+              "semantic_index": 0,
+              "register": 0,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "BLENDWEIGHT",
+              "semantic_index": 0,
+              "register": 1,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "BLENDINDICES",
+              "semantic_index": 0,
+              "register": 2,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "NORMAL",
+              "semantic_index": 0,
+              "register": 3,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 0,
+              "register": 4,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "POSITION",
+              "semantic_index": 1,
+              "register": 5,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "NORMAL",
+              "semantic_index": 1,
+              "register": 6,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            }
+          ],
+          "outputs": [
+            {
+              "semantic": "POSITION",
+              "semantic_index": 0,
+              "register": 0,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 1
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 0,
+              "register": 1,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 1,
+              "register": 2,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 2,
+              "register": 3,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 3,
+              "register": 4,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 4,
+              "register": 5,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 5,
+              "register": 6,
+              "mask": 15,
+              "used_mask": 15,
+              "sysval": 0
+            },
+            {
+              "semantic": "TEXCOORD",
+              "semantic_index": 6,
+              "register": 7,
+              "mask": 7,
+              "used_mask": 7,
+              "sysval": 0
+            }
+          ],
+          "link_setup_cpu_ns": 687475,
+          "varying_map": [
+            {
+              "output_signature_index": 1,
+              "input_register": 0,
+              "mask": 3
+            },
+            {
+              "output_signature_index": 2,
+              "input_register": 1,
+              "mask": 1
+            },
+            {
+              "output_signature_index": 3,
+              "input_register": 2,
+              "mask": 7
+            },
+            {
+              "output_signature_index": 4,
+              "input_register": 3,
+              "mask": 7
+            },
+            {
+              "output_signature_index": 5,
+              "input_register": 4,
+              "mask": 7
+            },
+            {
+              "output_signature_index": 7,
+              "input_register": 5,
+              "mask": 7
+            }
+          ],
+          "descriptors": [
+            {
+              "type": 2,
+              "space": 0,
+              "register": 0,
+              "count": 1,
+              "resource_type": 1
+            },
+            {
+              "type": 2,
+              "space": 0,
+              "register": 2,
+              "count": 1,
+              "resource_type": 1
+            }
+          ]
+        },
+        "validation_returncode": 0,
+        "inventory": {
+          "version": "1.3",
+          "capabilities": [
+            "Shader",
+            "DenormFlushToZero"
+          ],
+          "extensions": [
+            "SPV_KHR_float_controls"
+          ],
+          "instruction_count": 1693,
+          "execution_modes": [
+            {
+              "mode": "DenormFlushToZero",
+              "operands": [
+                32
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "spirv_validator": "SPIRV-Tools v2026.4 v2026.4.rc2-0-gef96ed763",
+  "compiler_binaries": {
+    "dxso": {
+      "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/dxso-sanitized/dxso-compile",
+      "sha256": "07556d19f70e03efc0840ed9ce84b95b86d13043eb96f67edd6c8fb5221ab99a",
+      "profile": null
+    },
+    "vkd3d-portable": {
+      "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/vkd3d-compile-sanitized",
+      "sha256": "6814dc923f85c2642af8508b49028cc24ee18cda14266b9aa98821d7bd229507",
+      "profile": "portable"
+    },
+    "vkd3d-strict": {
+      "path": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/shader-translation-2026-11-28/vkd3d-compile-sanitized",
+      "sha256": "6814dc923f85c2642af8508b49028cc24ee18cda14266b9aa98821d7bd229507",
+      "profile": "strict"
+    }
+  },
+  "interface_checks": [
+    {
+      "driver": "turnip",
+      "fixture": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/draw-replay-2026-11-27/turnip-character-capture/opaque.l4draw",
+      "compiler": "dxso",
+      "passed": true,
+      "missing_components": [],
+      "type_mismatches": [],
+      "scope": "scalar/vector locations/types only; no GPU pipeline/render test"
+    },
+    {
+      "driver": "turnip",
+      "fixture": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/draw-replay-2026-11-27/turnip-character-capture/opaque.l4draw",
+      "compiler": "vkd3d-portable",
+      "passed": true,
+      "missing_components": [],
+      "type_mismatches": [],
+      "scope": "scalar/vector locations/types only; no GPU pipeline/render test"
+    },
+    {
+      "driver": "turnip",
+      "fixture": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/draw-replay-2026-11-27/turnip-character-capture/opaque.l4draw",
+      "compiler": "vkd3d-strict",
+      "passed": true,
+      "missing_components": [],
+      "type_mismatches": [],
+      "scope": "scalar/vector locations/types only; no GPU pipeline/render test"
+    },
+    {
+      "driver": "turnip",
+      "fixture": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/draw-replay-2026-11-27/turnip-character-capture/skinned.l4draw",
+      "compiler": "dxso",
+      "passed": true,
+      "missing_components": [],
+      "type_mismatches": [],
+      "scope": "scalar/vector locations/types only; no GPU pipeline/render test"
+    },
+    {
+      "driver": "turnip",
+      "fixture": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/draw-replay-2026-11-27/turnip-character-capture/skinned.l4draw",
+      "compiler": "vkd3d-portable",
+      "passed": true,
+      "missing_components": [],
+      "type_mismatches": [],
+      "scope": "scalar/vector locations/types only; no GPU pipeline/render test"
+    },
+    {
+      "driver": "turnip",
+      "fixture": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/draw-replay-2026-11-27/turnip-character-capture/skinned.l4draw",
+      "compiler": "vkd3d-strict",
+      "passed": true,
+      "missing_components": [],
+      "type_mismatches": [],
+      "scope": "scalar/vector locations/types only; no GPU pipeline/render test"
+    },
+    {
+      "driver": "system",
+      "fixture": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/draw-replay-2026-11-27/stock-character-capture/opaque.l4draw",
+      "compiler": "dxso",
+      "passed": true,
+      "missing_components": [],
+      "type_mismatches": [],
+      "scope": "scalar/vector locations/types only; no GPU pipeline/render test"
+    },
+    {
+      "driver": "system",
+      "fixture": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/draw-replay-2026-11-27/stock-character-capture/opaque.l4draw",
+      "compiler": "vkd3d-portable",
+      "passed": true,
+      "missing_components": [],
+      "type_mismatches": [],
+      "scope": "scalar/vector locations/types only; no GPU pipeline/render test"
+    },
+    {
+      "driver": "system",
+      "fixture": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/draw-replay-2026-11-27/stock-character-capture/opaque.l4draw",
+      "compiler": "vkd3d-strict",
+      "passed": true,
+      "missing_components": [],
+      "type_mismatches": [],
+      "scope": "scalar/vector locations/types only; no GPU pipeline/render test"
+    },
+    {
+      "driver": "system",
+      "fixture": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/draw-replay-2026-11-27/stock-character-capture/skinned.l4draw",
+      "compiler": "dxso",
+      "passed": true,
+      "missing_components": [],
+      "type_mismatches": [],
+      "scope": "scalar/vector locations/types only; no GPU pipeline/render test"
+    },
+    {
+      "driver": "system",
+      "fixture": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/draw-replay-2026-11-27/stock-character-capture/skinned.l4draw",
+      "compiler": "vkd3d-portable",
+      "passed": true,
+      "missing_components": [],
+      "type_mismatches": [],
+      "scope": "scalar/vector locations/types only; no GPU pipeline/render test"
+    },
+    {
+      "driver": "system",
+      "fixture": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/draw-replay-2026-11-27/stock-character-capture/skinned.l4draw",
+      "compiler": "vkd3d-strict",
+      "passed": true,
+      "missing_components": [],
+      "type_mismatches": [],
+      "scope": "scalar/vector locations/types only; no GPU pipeline/render test"
+    }
+  ],
+  "vertex_companions": {
+    "abbfaf5f39e170e8beaa0173322f65c080374ad7f905f5e3057cb8d64f3c7c52": "183f3e773ac2e9b70ec84971b101f139f6736dc2822933c6dd5b5ce63998ed49",
+    "149c60569507ca934d0374759c8f998fa1ce0794937375a7a21b55549f8c7089": "e1101366be51627000267dbeb90353407668cea2a304693920acfde2ae6f89ce",
+    "0206659ca5e9f887375bfaad8aad22506e2d68a71192f7fb1496d6fc0fc4b209": "e1101366be51627000267dbeb90353407668cea2a304693920acfde2ae6f89ce"
+  },
+  "summary": {
+    "dxso": {
+      "valid": 5,
+      "total": 5
+    },
+    "vkd3d-portable": {
+      "valid": 5,
+      "total": 5
+    },
+    "vkd3d-strict": {
+      "valid": 5,
+      "total": 5
+    }
+  }
+}

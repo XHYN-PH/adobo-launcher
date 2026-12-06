@@ -1,0 +1,90 @@
+[
+  {
+    "patch": "0001-android-arm64-native-build.patch",
+    "forward_check": false,
+    "reverse_check": false,
+    "diagnostics": "error: patch failed: meson.build:235\nerror: meson.build: patch does not apply\nerror: patch failed: src/dxvk/dxvk_memory.cpp:1\nerror: src/dxvk/dxvk_memory.cpp: patch does not apply"
+  },
+  {
+    "patch": "0002-preserve-sdr-swapchain-bit-depth.patch",
+    "forward_check": true,
+    "reverse_check": false,
+    "diagnostics": ""
+  },
+  {
+    "patch": "0003-portable-builtin-shader-modules.patch",
+    "forward_check": false,
+    "reverse_check": false,
+    "diagnostics": "error: patch failed: src/dxvk/dxvk_device.cpp:300\nerror: src/dxvk/dxvk_device.cpp: patch does not apply\nerror: patch failed: src/dxvk/dxvk_shader.cpp:1164\nerror: src/dxvk/dxvk_shader.cpp: patch does not apply"
+  },
+  {
+    "patch": "0004-disable-shadow-samplers-option.patch",
+    "forward_check": false,
+    "reverse_check": false,
+    "diagnostics": "error: patch failed: src/d3d9/d3d9_options.cpp:80\nerror: src/d3d9/d3d9_options.cpp: patch does not apply\nerror: src/dxso/dxso_compiler.cpp: No such file or directory\nerror: src/dxso/dxso_options.cpp: No such file or directory\nerror: src/dxso/dxso_options.h: No such file or directory"
+  },
+  {
+    "patch": "0005-qualcomm-single-queue-transfer.patch",
+    "forward_check": true,
+    "reverse_check": false,
+    "diagnostics": ""
+  },
+  {
+    "patch": "0006-persistent-vulkan-pipeline-cache.patch",
+    "forward_check": false,
+    "reverse_check": false,
+    "diagnostics": "error: patch failed: src/dxvk/dxvk_compute.cpp:111\nerror: src/dxvk/dxvk_compute.cpp: patch does not apply\nerror: patch failed: src/dxvk/dxvk_device.cpp:22\nerror: src/dxvk/dxvk_device.cpp: patch does not apply\nerror: patch failed: src/dxvk/dxvk_device.h:667\nerror: src/dxvk/dxvk_device.h: patch does not apply\nerror: patch failed: src/dxvk/dxvk_graphics.cpp:1398\nerror: src/dxvk/dxvk_graphics.cpp: patch does not apply\nerror: patch failed: src/dxvk/dxvk_shader.cpp:1644\nerror: src/dxvk/dxvk_shader.cpp: patch does not apply"
+  },
+  {
+    "patch": "0007-deduplicate-state-cache-prewarm.patch",
+    "forward_check": false,
+    "reverse_check": false,
+    "diagnostics": "error: src/dxvk/dxvk_state_cache.cpp: No such file or directory"
+  },
+  {
+    "patch": "0008-selected-android-vulkan-loader.patch",
+    "forward_check": false,
+    "reverse_check": false,
+    "diagnostics": "error: patch failed: src/vulkan/vulkan_loader.cpp:10\nerror: src/vulkan/vulkan_loader.cpp: patch does not apply"
+  },
+  {
+    "patch": "0009-gpl-prewarm-lock.patch",
+    "forward_check": true,
+    "reverse_check": false,
+    "diagnostics": ""
+  },
+  {
+    "patch": "0010-android-game-identity.patch",
+    "forward_check": true,
+    "reverse_check": false,
+    "diagnostics": ""
+  },
+  {
+    "patch": "0011-gpl-auto-fast-linking.patch",
+    "forward_check": true,
+    "reverse_check": false,
+    "diagnostics": ""
+  },
+  {
+    "patch": "0012-worker-flag-atomic.patch",
+    "forward_check": false,
+    "reverse_check": false,
+    "diagnostics": "error: patch failed: src/dxvk/dxvk_graphics.h:639\nerror: src/dxvk/dxvk_graphics.h: patch does not apply\nerror: patch failed: src/dxvk/dxvk_graphics.cpp:1104\nerror: src/dxvk/dxvk_graphics.cpp: patch does not apply"
+  },
+  {
+    "patch": "0013-preserve-existing-android-compatibility.patch",
+    "forward_check": false,
+    "reverse_check": false,
+    "diagnostics": "error: patch failed: src/dxvk/dxvk_context.cpp:6676\nerror: src/dxvk/dxvk_context.cpp: patch does not apply\nerror: patch failed: src/dxvk/dxvk_presenter.cpp:246\nerror: src/dxvk/dxvk_presenter.cpp: patch does not apply"
+  },
+  {
+    "patch": "nightlies-a6xx.patch",
+    "forward_check": true,
+    "diagnostics": ""
+  },
+  {
+    "patch": "nightlies-gplasync.patch",
+    "forward_check": false,
+    "diagnostics": "error: patch failed: src/dxvk/dxvk_graphics.cpp:1420\nerror: src/dxvk/dxvk_graphics.cpp: patch does not apply"
+  }
+]

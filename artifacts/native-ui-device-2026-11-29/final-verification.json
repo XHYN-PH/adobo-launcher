@@ -1,0 +1,49 @@
+{
+  "host": {
+    "passed": true,
+    "source_hashes_match": true,
+    "gpu_validation_layer": false
+  },
+  "stock": {
+    "passed": true,
+    "source_hashes_match": true,
+    "gpu_validation_layer": false
+  },
+  "turnip": {
+    "passed": true,
+    "source_hashes_match": true,
+    "gpu_validation_layer": false
+  },
+  "app_target_android_object_source_matches": true,
+  "libmain_not_relinked": true,
+  "runtime_tests_cmake_pgo_flags_launcher_sdl_preserved": true,
+  "runtime_or_test_source_changed": false,
+  "pgo_manifest_sha256": "a0496c26334549397ca3fbb8e058d92d698d87a5e7c5159ee94c842bd74a64e6",
+  "device_before_after_identical": true,
+  "addons": {
+    "disabled": 73,
+    "enabled": 0
+  },
+  "no_app_process_before_or_after": true,
+  "installed_apk_sha256": "395b3f496ed2098aadab425c8d04df1928979a9b34900678254d90aba77a6af0",
+  "installed_native_libraries_match_unchanged_apk": true,
+  "image_comparison": {
+    "ui.ppm": {
+      "width": 40,
+      "height": 28,
+      "channels": "RGB PPM readback; RGBA oracle checks are in test logs",
+      "stock_turnip_max_byte_difference": 0,
+      "identical_files": true
+    },
+    "ui.ppm.hud.ppm": {
+      "width": 160,
+      "height": 64,
+      "channels": "RGB PPM readback; RGBA oracle checks are in test logs",
+      "stock_turnip_max_byte_difference": 0,
+      "identical_files": true
+    }
+  },
+  "v127_fixture_sources_preserved": true,
+  "source_whitespace_and_local_doc_links_passed": true,
+  "snapshot_files": 29
+}

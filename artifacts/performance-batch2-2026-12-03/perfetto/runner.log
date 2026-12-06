@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/performance-batch2-2026-12-03/perfetto/capture.py", line 20, in <module>
+    r=bench.run('shell','perfetto','--txt','-c','/data/local/tmp/adobo-b2-perfetto.pbtxt','-o',trace,timeout=30)
+  File "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/performance-batch2-2026-12-03/bench.py", line 6, in run
+    def run(*a,check=True,timeout=45):return subprocess.run(adb+list(a),capture_output=True,check=check,timeout=timeout)
+                                             ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['adb', '-s', '10CF9U16AP005KP', 'shell', 'perfetto', '--txt', '-c', '/data/local/tmp/adobo-b2-perfetto.pbtxt', '-o', '/data/misc/perfetto-traces/adobo-b2.perfetto-trace']' returned non-zero exit status 1.

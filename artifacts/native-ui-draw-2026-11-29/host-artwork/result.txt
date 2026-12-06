@@ -1,0 +1,7 @@
+GPU=Intel(R) Iris(R) Xe Graphics (TGL GT2) api=1.4 driver_id=6 requested=system validation=off
+PIXELS rgba=1120 max_error=0 bound=2
+PIXELS rgba=1120 max_error=0 bound=2
+PIXELS rgba=1120 max_error=0 bound=2
+PIXELS rgba=1120 max_error=0 bound=2
+PIXELS rgba=10240 max_error=1 bound=2
+upload-test: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_ui_draw_test.cpp:194: std::vector<uint8_t> artwork_tests(DrawContext &, SamplerCheck &, TextureResources &, TextureBindings &): Assertion `!cpu.stats().textures' failed.

@@ -1,0 +1,42 @@
+{
+  "sdl": {
+    "version": "3.4.20",
+    "commit": "f00dc919ca35b9756316e86c4777392de442f9b2"
+  },
+  "dxvk": {
+    "version": "GPLALL-2.6.9-1",
+    "commit": "e9a8af02fa6412a4cd30d7abb7cc8c99c3c228b4",
+    "submodules": [
+      "9df86f2341616ef1888ae59919feaa6d4fad693d include/native/directx (heads/main)",
+      " 8b246ff75c6615ba4532fe4fde20f1be090c3764 include/spirv (1.5.4.raytracing.fixed-351-g8b246ff)",
+      " 2fa203425eb4af9dfc6b03f97ef72b0b5bcb8350 include/vulkan (v1.4.335)",
+      " 275e6459c7ab1ddd4b125f28d0440716e4888078 subprojects/libdisplay-info (heads/windows)"
+    ]
+  },
+  "ndk": "Pkg.Desc = Android NDK\nPkg.Revision = 27.2.12479018\nPkg.BaseRevision = 27.2.12479018\nPkg.ReleaseName = r27c\n",
+  "android_api": 31,
+  "abi": "arm64-v8a",
+  "vulkan": "DD-Turnip 1.0.0 / system fallback",
+  "default_async": false,
+  "default_gpl": "Auto on Turnip, fast-link capability gated",
+  "mesa_disk_cache": "app-private, 256 MiB",
+  "patches": {
+    "patches/dxvk-gplall/0001-android-arm64-native-build.patch": "57af54b7273d35ce7e7f796eeb8ab8cdb0236d5113f8474a77402ed60a952e7d",
+    "patches/dxvk-gplall/0002-preserve-sdr-swapchain-bit-depth.patch": "b857790e35755ad3e119ab2058fdb5e3881e4ce617f330ef081383f76fcd0604",
+    "patches/dxvk-gplall/0003-portable-builtin-shader-modules.patch": "85e7fa7709e9925c75c67ac44a37d3ad2eb5efa0b990ae13d745cce8eadfce7e",
+    "patches/dxvk-gplall/0004-disable-shadow-samplers-option.patch": "3f74259714682305495df2af754458d49428dd10cfa1cc057adfd59f02b70984",
+    "patches/dxvk-gplall/0005-qualcomm-single-queue-transfer.patch": "36f6f809ce3d48ce5d211920a0142f679d7175d738141315c971c05d248d9d47",
+    "patches/dxvk-gplall/0006-persistent-vulkan-pipeline-cache.patch": "45c246fc3ce610b11a1ef5b11912dd125327897e662e2a903e858c3ec5ab7f18",
+    "patches/dxvk-gplall/0007-deduplicate-state-cache-prewarm.patch": "de05a7cf4ef5636736a61b8744bdeb72d42c0ca4f32dea0dd2e86a78ce3bd775",
+    "patches/dxvk-gplall/0008-selected-android-vulkan-loader.patch": "bce3b93547d542024fb86760874a267d288eef9e75b9e2fa08dfac49b7011afd",
+    "patches/dxvk-gplall/0009-gpl-prewarm-lock.patch": "b37ffe4f5b2b0ce92929d0403a7300bf92574d252e9bc10bcb28b7f897e4f0f2",
+    "patches/dxvk-gplall/0010-android-game-identity.patch": "79b75b4afd093d4aadec89ce2340ba698aa3b27f54c4b284eda19442bf754350",
+    "patches/dxvk-gplall/0011-gpl-auto-fast-linking.patch": "131df7e12f4876527308200ce61b6d2b6a684ecdd92b8a7eee872899839ef16e",
+    "patches/dxvk-gplall/0012-worker-flag-atomic.patch": "a279008e06cbe1faf6a5ff81b50c07a6a437611c849a0dc5c53fb563a859dbb5",
+    "patches/dxvk-gplall/0013-preserve-existing-android-compatibility.patch": "4b79b4c348e78131ea61744169d91599e67e2a230a4dfb4cb4011a89a7239e2b"
+  },
+  "libraries": {
+    "libSDL3.so": "8d68be521020bfded8f6fd06def1652c52cbbdcd749d966c06af73f94c1f352e",
+    "libdxvk_d3d9.so": "d90dc70341aba27ca9502a57a7481c841e97a5d2cda90043d04190c30b14e7a1"
+  }
+}

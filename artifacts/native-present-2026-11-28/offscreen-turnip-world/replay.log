@@ -1,0 +1,10 @@
+mode=replay renderer=native-vulkan driver=turnip warmup=120 attempts_per_class=24
+NATIVE_INPUT file=fixture category=world vertices=729 triangles=128 shader_inputs=4 preview=0
+NATIVE_DEVICE driver=turnip GPU=Turnip Adreno (TM) 750 api=1.4 profile=portable-any-denorm validation=off
+NATIVE_REFERENCE samplerAnisotropy=4 BC_feature=1 anisotropy_feature=1
+NATIVE_TEXTURE id=4 format=827611204 VkFormat=134 BC=native
+NATIVE_TEXTURE id=5 format=36 VkFormat=91 BC=none
+NATIVE_TEXTURE id=6 format=827611204 VkFormat=134 BC=native
+NATIVE_READBACK pixel_pass=1 max_error=2 tolerance=2 coverage=43452
+NATIVE_TEARDOWN created=53 destroyed=53 live=0 allocations=16 draws=1 completed=1
+NATIVE_COMPARE rendered=1 passed=1 max_error=2 tolerance=2 different_bytes=983 coverage=43452 DXVK_calls=0

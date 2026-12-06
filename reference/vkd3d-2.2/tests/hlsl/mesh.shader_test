@@ -1,0 +1,1957 @@
+[require]
+shader model >= 6.5
+mesh-shader
+
+[mesh-shader]
+struct vertex_out
+{
+    float4 position : SV_Position;
+};
+
+    [outputtopology("triangle")]
+    [numthreads(1, 1, 1)]
+void main(out vertices vertex_out verts[4], out indices uint3 indices[2])
+{
+    SetMeshOutputCounts(4, 2);
+
+    verts[0].position = float4(-1.0, -1.0, 0.0, 1.0);
+    verts[1].position = float4(-1.0,  1.0, 0.0, 1.0);
+    verts[2].position = float4( 1.0,  1.0, 0.0, 1.0);
+    verts[3].position = float4( 1.0, -1.0, 0.0, 1.0);
+
+    indices[0] = uint3(0, 1, 3);
+    indices[1] = uint3(1, 2, 3);
+}
+
+[pixel-shader]
+float4 main() : SV_Target
+{
+    return float4(0.0, 1.0, 0.0, 1.0);
+}
+
+[test]
+clear rtv-0 f32(0.0, 0.0, 0.0, 1.0)
+dispatch-mesh 1 1 1
+probe (0, 0, 640, 480) f32(0.0, 1.0, 0.0, 1.0)
+
+[mesh-shader]
+struct vertex_out
+{
+    float4 position : SV_Position;
+};
+
+    [outputtopology("line")]
+    [numthreads(1, 1, 1)]
+void main(out vertices vertex_out verts[4], out indices uint2 indices[2])
+{
+    SetMeshOutputCounts(4, 2);
+
+    verts[0].position = float4(-1.0, -1.0, 0.0, 1.0);
+    verts[1].position = float4(-1.0,  1.0, 0.0, 1.0);
+    verts[2].position = float4( 1.0,  1.0, 0.0, 1.0);
+    verts[3].position = float4( 1.0, -1.0, 0.0, 1.0);
+
+    indices[0] = uint2(0, 2);
+    indices[1] = uint2(1, 3);
+}
+
+[test]
+clear rtv-0 f32(0.0, 0.0, 0.0, 1.0)
+dispatch-mesh 1 1 1
+probe (320, 240) f32(0.0, 1.0, 0.0, 1.0)
+probe (321, 240) f32(0.0, 0.0, 0.0, 1.0)
+probe (320, 241) f32(0.0, 0.0, 0.0, 1.0)
+probe (321, 241) f32(0.0, 1.0, 0.0, 1.0)
+
+% Mismatched primitive size.
+[mesh-shader fail]
+struct vertex_out
+{
+    float4 position : SV_Position;
+};
+
+    [outputtopology("triangle")]
+    [numthreads(1, 1, 1)]
+void main(out vertices vertex_out verts[4], out indices uint2 indices[2])
+{
+    SetMeshOutputCounts(4, 2);
+
+    verts[0].position = float4(-1.0, -1.0, 0.0, 1.0);
+    verts[1].position = float4(-1.0,  1.0, 0.0, 1.0);
+    verts[2].position = float4( 1.0,  1.0, 0.0, 1.0);
+    verts[3].position = float4( 1.0, -1.0, 0.0, 1.0);
+
+    indices[0] = uint2(0, 2);
+    indices[1] = uint2(1, 3);
+}
+
+[mesh-shader fail]
+struct vertex_out
+{
+    float4 position : SV_Position;
+};
+
+    [outputtopology("line")]
+    [numthreads(1, 1, 1)]
+void main(out vertices vertex_out verts[4], out indices uint3 indices[2])
+{
+    SetMeshOutputCounts(4, 2);
+
+    verts[0].position = float4(-1.0, -1.0, 0.0, 1.0);
+    verts[1].position = float4(-1.0,  1.0, 0.0, 1.0);
+    verts[2].position = float4( 1.0,  1.0, 0.0, 1.0);
+    verts[3].position = float4( 1.0, -1.0, 0.0, 1.0);
+
+    indices[0] = uint3(0, 1, 3);
+    indices[1] = uint3(1, 2, 3);
+}
+
+% The SetMeshOutputCounts() call that counts is the first active thread (they don't have to give
+% uniform values)
+[mesh-shader]
+struct vertex_out
+{
+    float4 position : SV_Position;
+};
+
+    [outputtopology("triangle")]
+    [numthreads(1, 1, 1)]
+void main(out vertices vertex_out verts[4], out indices uint3 indices[2], uint index : SV_GroupIndex)
+{
+    uint prim_count = 1;
+    if (index == 0)
+        prim_count = 2;
+    SetMeshOutputCounts(4, prim_count);
+
+    verts[0].position = float4(-1.0, -1.0, 0.0, 1.0);
+    verts[1].position = float4(-1.0,  1.0, 0.0, 1.0);
+    verts[2].position = float4( 1.0,  1.0, 0.0, 1.0);
+    verts[3].position = float4( 1.0, -1.0, 0.0, 1.0);
+
+    indices[0] = uint3(0, 1, 3);
+    indices[1] = uint3(1, 2, 3);
+}
+
+[test]
+clear rtv-0 f32(0.0, 0.0, 0.0, 1.0)
+dispatch-mesh 1 1 1
+probe (0, 0, 640, 480) f32(0.0, 1.0, 0.0, 1.0)
+
+[mesh-shader]
+struct vertex_out
+{
+    float4 position : SV_Position;
+};
+
+static const float4 positions[4] =
+{
+    float4(-1.0, -1.0, 0.0, 1.0),
+    float4(-1.0,  1.0, 0.0, 1.0),
+    float4( 1.0,  1.0, 0.0, 1.0),
+    float4( 1.0, -1.0, 0.0, 1.0),
+};
+
+static const uint3 triangles[2] =
+{
+    uint3(0, 1, 3),
+    uint3(1, 2, 3),
+};
+
+    [outputtopology("triangle")]
+    [numthreads(4, 1, 1)]
+void main(out vertices vertex_out verts[4], out indices uint3 indices[2], uint index : SV_GroupIndex)
+{
+    SetMeshOutputCounts(4, 2);
+    verts[index].position = positions[index];
+    if (index < 2)
+        indices[index] = triangles[index];
+}
+
+[test]
+clear rtv-0 f32(0.0, 0.0, 0.0, 1.0)
+dispatch-mesh 1 1 1
+probe (0, 0, 640, 480) f32(0.0, 1.0, 0.0, 1.0)
+
+% Emit each individual position coordinate in a dedicated thread; this is tough
+% for languages like MSL where vertices and primitives have to be emitted at once,
+% not split in individual components.
+[mesh-shader]
+struct vertex_out
+{
+    float4 position : SV_Position;
+};
+
+static const float4 positions[4] =
+{
+    float4(-1.0, -1.0, 0.0, 1.0),
+    float4(-1.0,  1.0, 0.0, 1.0),
+    float4( 1.0,  1.0, 0.0, 1.0),
+    float4( 1.0, -1.0, 0.0, 1.0),
+};
+
+static const uint3 triangles[2] =
+{
+    uint3(0, 1, 3),
+    uint3(1, 2, 3),
+};
+
+    [outputtopology("triangle")]
+    [numthreads(16, 1, 1)]
+void main(out vertices vertex_out verts[4], out indices uint3 indices[2], uint index : SV_GroupIndex)
+{
+    SetMeshOutputCounts(4, 2);
+
+    const uint vertex_idx = index / 4;
+    const uint coord_idx = index % 4;
+    verts[vertex_idx].position[coord_idx] = positions[vertex_idx][coord_idx];
+
+    if (index < 2)
+        indices[index] = triangles[index];
+}
+
+[test]
+clear rtv-0 f32(0.0, 0.0, 0.0, 1.0)
+dispatch-mesh 1 1 1
+probe (0, 0, 640, 480) f32(0.0, 1.0, 0.0, 1.0)
+
+% The signature is matched by semantic, not by register index as in traditional pipelines.
+[mesh-shader]
+struct vertex_out
+{
+    float4 position : SV_Position;
+    float color0 : COLOR0;
+    float color1 : COLOR1;
+};
+
+struct primitive_out
+{
+    float color2 : COLOR2;
+    float color3 : COLOR3;
+};
+
+    [outputtopology("triangle")]
+    [numthreads(1, 1, 1)]
+void main(out vertices vertex_out verts[4], out indices uint3 indices[2],
+        out primitives primitive_out primitives[2])
+{
+    SetMeshOutputCounts(4, 2);
+
+    verts[0].position = float4(-1.0, -1.0, 0.0, 1.0);
+    verts[1].position = float4(-1.0,  1.0, 0.0, 1.0);
+    verts[2].position = float4( 1.0,  1.0, 0.0, 1.0);
+    verts[3].position = float4( 1.0, -1.0, 0.0, 1.0);
+
+    verts[0].color0 = 0.25;
+    verts[0].color1 = 0.5;
+    verts[1].color0 = 0.25;
+    verts[1].color1 = 0.5;
+    verts[2].color0 = 0.25;
+    verts[2].color1 = 0.5;
+    verts[3].color0 = 0.25;
+    verts[3].color1 = 0.5;
+
+    indices[0] = uint3(0, 1, 3);
+    indices[1] = uint3(1, 2, 3);
+
+    primitives[0].color2 = 0.75;
+    primitives[0].color3 = 1.0;
+    primitives[1].color2 = 0.75;
+    primitives[1].color3 = 1.0;
+}
+
+[pixel-shader]
+float4 main(float color3 : COLOR3, float color2 : COLOR2,
+        float color1 : COLOR1, float color0 : COLOR0) : SV_Target
+{
+    return float4(color0, color1, color2, color3);
+}
+
+[test]
+clear rtv-0 f32(0.0, 0.0, 0.0, 0.0)
+dispatch-mesh 1 1 1
+% On Windows AMD this returns (0.25, 0.5, garbage, garbage); however, if the shader
+% is modified to return color2 or color3 (either individually or together, but
+% without color0 and color1) then 0.75 and 1.0 are returned as appropriate. So
+% this looks like some incorrect low-level simplification in the AMD backend
+% compiler when mixing inputs from vertices and from primitives.
+winbug(amd) probe (0, 0, 640, 480) f32(0.25, 0.5, 0.75, 1.0)
+
+% Mismatched indices and primitives array sizes.
+[mesh-shader fail]
+struct vertex_out
+{
+    float4 position : SV_Position;
+    float color0 : COLOR0;
+    float color1 : COLOR1;
+};
+
+struct primitive_out
+{
+    float color2 : COLOR2;
+    float color3 : COLOR3;
+};
+
+    [outputtopology("triangle")]
+    [numthreads(1, 1, 1)]
+void main(out vertices vertex_out verts[4], out indices uint3 indices[2],
+        out primitives primitive_out primitives[3])
+{
+    SetMeshOutputCounts(4, 2);
+
+    verts[0].position = float4(-1.0, -1.0, 0.0, 1.0);
+    verts[1].position = float4(-1.0,  1.0, 0.0, 1.0);
+    verts[2].position = float4( 1.0,  1.0, 0.0, 1.0);
+    verts[3].position = float4( 1.0, -1.0, 0.0, 1.0);
+
+    verts[0].color0 = 0.25;
+    verts[0].color1 = 0.5;
+    verts[1].color0 = 0.25;
+    verts[1].color1 = 0.5;
+    verts[2].color0 = 0.25;
+    verts[2].color1 = 0.5;
+    verts[3].color0 = 0.25;
+    verts[3].color1 = 0.5;
+
+    indices[0] = uint3(0, 1, 3);
+    indices[1] = uint3(1, 2, 3);
+
+    primitives[0].color2 = 0.75;
+    primitives[0].color3 = 1.0;
+    primitives[1].color2 = 0.75;
+    primitives[1].color3 = 1.0;
+}
+
+% Test which is the provoking vertex.
+[mesh-shader]
+struct vertex_out
+{
+    float4 position : SV_Position;
+    float data : TEXCOORD;
+};
+
+    [outputtopology("triangle")]
+    [numthreads(1, 1, 1)]
+void main(out vertices vertex_out verts[4], out indices uint3 indices[2])
+{
+    SetMeshOutputCounts(4, 2);
+
+    verts[0].position = float4( 1.0,  1.0, 0.0, 1.0);
+    verts[1].position = float4(-1.0,  1.0, 0.0, 1.0);
+    verts[2].position = float4( 1.0, -1.0, 0.0, 1.0);
+    verts[3].position = float4(-1.0, -1.0, 0.0, 1.0);
+
+    verts[0].data = 1.0;
+    verts[1].data = 10.0;
+    verts[2].data = 100.0;
+    verts[3].data = 1000.0;
+
+    indices[0] = uint3(0, 1, 2);
+    indices[1] = uint3(1, 2, 3);
+}
+
+[pixel-shader]
+float4 main(nointerpolation float data : TEXCOORD) : SV_Target
+{
+    return float4(data, 0.0, 0.0, 1.0);
+}
+
+[test]
+clear rtv-0 f32(0.0, 0.0, 0.0, 1.0)
+dispatch-mesh 1 1 1
+probe (20, 10) f32(1.0, 0.0, 0.0, 1.0)
+probe (10, 20) f32(10.0, 0.0, 0.0, 1.0)
+
+[mesh-shader]
+struct vertex_out
+{
+    float4 position : SV_Position;
+    float data : TEXCOORD;
+};
+
+    [outputtopology("triangle")]
+    [numthreads(1, 1, 1)]
+void main(out vertices vertex_out verts[4], out indices uint3 indices[2])
+{
+    SetMeshOutputCounts(4, 2);
+
+    verts[0].position = float4( 1.0,  1.0, 0.0, 1.0);
+    verts[1].position = float4(-1.0,  1.0, 0.0, 1.0);
+    verts[2].position = float4( 1.0, -1.0, 0.0, 1.0);
+    verts[3].position = float4(-1.0, -1.0, 0.0, 1.0);
+
+    verts[0].data = 1.0;
+    verts[1].data = 10.0;
+    verts[2].data = 100.0;
+    verts[3].data = 1000.0;
+
+    indices[0] = uint3(2, 1, 0);
+    indices[1] = uint3(3, 2, 1);
+}
+
+[pixel-shader]
+float4 main(nointerpolation float data : TEXCOORD) : SV_Target
+{
+    return float4(data, 0.0, 0.0, 1.0);
+}
+
+[test]
+clear rtv-0 f32(0.0, 0.0, 0.0, 1.0)
+dispatch-mesh 1 1 1
+probe (20, 10) f32(100.0, 0.0, 0.0, 1.0)
+probe (10, 20) f32(1000.0, 0.0, 0.0, 1.0)
+
+% Simple passthrough, but the payload must exist and have at least a field anyway.
+[amplification-shader]
+struct payload_data
+{
+    uint x;
+};
+
+groupshared struct payload_data p;
+
+    [numthreads(1, 1, 1)]
+void main() {
+    DispatchMesh(1, 1, 1, p);
+}
+
+[mesh-shader]
+struct payload_data
+{
+    uint x;
+};
+
+struct vertex_out
+{
+    float4 position : SV_Position;
+    float4 color : COLOR;
+};
+
+    [outputtopology("triangle")]
+    [numthreads(1, 1, 1)]
+void main(in payload payload_data p, out vertices vertex_out verts[4], out indices uint3 indices[2])
+{
+    SetMeshOutputCounts(4, 2);
+
+    verts[0].position = float4(-1.0, -1.0, 0.0, 1.0);
+    verts[1].position = float4(-1.0,  1.0, 0.0, 1.0);
+    verts[2].position = float4( 1.0,  1.0, 0.0, 1.0);
+    verts[3].position = float4( 1.0, -1.0, 0.0, 1.0);
+
+    verts[0].color = float4(0.25, 0.5, 0.75, 1.0);
+    verts[1].color = float4(0.25, 0.5, 0.75, 1.0);
+    verts[2].color = float4(0.25, 0.5, 0.75, 1.0);
+    verts[3].color = float4(0.25, 0.5, 0.75, 1.0);
+
+    indices[0] = uint3(0, 1, 3);
+    indices[1] = uint3(1, 2, 3);
+}
+
+[pixel-shader]
+float4 main(float4 color : COLOR) : SV_Target
+{
+    return color;
+}
+
+[test]
+clear rtv-0 f32(0.0, 0.0, 0.0, 0.0)
+dispatch-mesh 1 1 1
+probe (0, 0, 640, 480) f32(0.25, 0.5, 0.75, 1.0)
+
+% Pass some actual payload.
+[amplification-shader]
+struct payload_data
+{
+    float4 color;
+};
+
+groupshared struct payload_data p;
+
+    [numthreads(1, 1, 1)]
+void main() {
+    p.color = float4(0.25, 0.5, 0.75, 1.0);
+    DispatchMesh(1, 1, 1, p);
+}
+
+[mesh-shader]
+struct payload_data
+{
+    float4 color;
+};
+
+struct vertex_out
+{
+    float4 position : SV_Position;
+    float4 color : COLOR;
+};
+
+static const float4 positions[4] =
+{
+    float4(-1.0, -1.0, 0.0, 1.0),
+    float4(-1.0,  1.0, 0.0, 1.0),
+    float4( 1.0,  1.0, 0.0, 1.0),
+    float4( 1.0, -1.0, 0.0, 1.0),
+};
+
+static const uint3 triangles[2] =
+{
+    uint3(0, 1, 3),
+    uint3(1, 2, 3),
+};
+
+    [outputtopology("triangle")]
+    [numthreads(4, 1, 1)]
+void main(in payload payload_data p, out vertices vertex_out verts[4],
+        out indices uint3 indices[2], uint index : SV_GroupIndex)
+{
+    SetMeshOutputCounts(4, 2);
+
+    verts[index].position = positions[index];
+    verts[index].color = p.color;
+
+    if (index < 2)
+        indices[index] = triangles[index];
+}
+
+[test]
+clear rtv-0 f32(0.0, 0.0, 0.0, 0.0)
+dispatch-mesh 1 1 1
+probe (0, 0, 640, 480) f32(0.25, 0.5, 0.75, 1.0)
+
+% The DispatchMesh() call that counts is from the first active thread; it also
+% implies a groupshared barrier, so all writes on other threads are collected
+% together.
+[amplification-shader]
+struct payload_data
+{
+    float4 color;
+};
+
+groupshared struct payload_data p;
+
+    [numthreads(4, 1, 1)]
+void main(uint index : SV_GroupIndex) {
+    switch (index)
+    {
+        case 0: p.color.x = 0.25; break;
+        case 1: p.color.y = 0.5; break;
+        case 2: p.color.z = 0.75; break;
+        case 3: p.color.w = 1.0; break;
+    }
+
+    uint x = 1;
+    if (index == 0)
+        x = 2;
+
+    DispatchMesh(x, 1, 1, p);
+}
+
+[mesh-shader]
+struct payload_data
+{
+    float4 color;
+};
+
+struct vertex_out
+{
+    float4 position : SV_Position;
+    float4 color : COLOR;
+};
+
+static const float4 positions[4] =
+{
+    float4(-1.0, -1.0, 0.0, 1.0),
+    float4(-1.0,  1.0, 0.0, 1.0),
+    float4( 1.0,  1.0, 0.0, 1.0),
+    float4( 1.0, -1.0, 0.0, 1.0),
+};
+
+static const uint3 triangles[2] =
+{
+    uint3(0, 1, 3),
+    uint3(1, 2, 3),
+};
+
+    [outputtopology("triangle")]
+    [numthreads(4, 1, 1)]
+void main(in payload payload_data p, out vertices vertex_out verts[4],
+        out indices uint3 indices[2], uint index : SV_GroupIndex, uint3 group_id : SV_GroupID)
+{
+    SetMeshOutputCounts(4, 1);
+
+    verts[index].position = positions[index];
+    verts[index].color = p.color;
+
+    if (index == 0)
+        indices[0] = triangles[group_id.x];
+}
+
+[test]
+clear rtv-0 f32(0.0, 0.0, 0.0, 0.0)
+dispatch-mesh 1 1 1
+probe (0, 0, 640, 480) f32(0.25, 0.5, 0.75, 1.0)
+
+% The payload is just a bag of bytes; the runtime checks that the
+% amplification and mesh shaders agree on its size, but the internal structure
+% doesn't need to match.
+[amplification-shader]
+struct payload_data
+{
+    uint2 color01;
+    uint color23[2];
+};
+
+groupshared struct payload_data p;
+
+    [numthreads(1, 1, 1)]
+void main()
+{
+    p.color01.x = asuint(0.25f);
+    p.color01.y = asuint(0.5f);
+    p.color23[0] = asuint(0.75f);
+    p.color23[1] = asuint(1.0f);
+    DispatchMesh(1, 1, 1, p);
+}
+
+[mesh-shader]
+struct payload_data
+{
+    float4 color;
+};
+
+struct vertex_out
+{
+    float4 position : SV_Position;
+    float4 color : COLOR;
+};
+
+static const float4 positions[4] =
+{
+    float4(-1.0, -1.0, 0.0, 1.0),
+    float4(-1.0,  1.0, 0.0, 1.0),
+    float4( 1.0,  1.0, 0.0, 1.0),
+    float4( 1.0, -1.0, 0.0, 1.0),
+};
+
+static const uint3 triangles[2] =
+{
+    uint3(0, 1, 3),
+    uint3(1, 2, 3),
+};
+
+    [outputtopology("triangle")]
+    [numthreads(4, 1, 1)]
+void main(in payload payload_data p, out vertices vertex_out verts[4],
+        out indices uint3 indices[2], uint index : SV_GroupIndex)
+{
+    SetMeshOutputCounts(4, 2);
+
+    verts[index].position = positions[index];
+    verts[index].color = p.color;
+
+    if (index < 2)
+        indices[index] = triangles[index];
+}
+
+[test]
+clear rtv-0 f32(0.0, 0.0, 0.0, 0.0)
+dispatch-mesh 1 1 1
+probe (0, 0, 640, 480) f32(0.25, 0.5, 0.75, 1.0)
+
+% Test type size and alignment in the amplification shader payload.
+% DXIL doesn't support char, so we put a uint16_t before and after the type to
+% check to observe its size and alignment.
+% Usually we don't care too much about alignment in DXIL, because in most
+% cases where alignment is relevant it is determined by external factors, such
+% as the need to fit or pack components in registers. However, the
+% amplification shader payload behaves more similar to how C structures are
+% laid out on most CPUs: a linear space where fields are allocated
+% incrementally according to their sizes and alignments.
+% The result is that all numeric types have their obvious size and matching
+% alignment. The only exception is bool, which has size and alignment 4.
+% Moreover, vector types have the same alignment as their scalar counterparts.
+% Scalar types are not explicitly tested, because it is assumed they won't
+% have stricter alignment than vector types anyway. In the DXIL bytecode
+% vector types are lowered to scalars.
+% Unfortunately tests in this section crash on AMD GPUs. On the Steam Deck the
+% crash is vary bad and takes down the whole operating system. On other GPUs
+% they just (non deterministically) cause GPU resets.
+
+[require]
+shader model >= 6.5
+mesh-shader
+native-16-bit
+
+[amplification-shader]
+struct payload_data
+{
+    uint16_t before;
+    bool4 test;
+    uint16_t after;
+};
+
+groupshared struct payload_data p;
+
+    [numthreads(1, 1, 1)]
+void main()
+{
+    p.before = 0xabab;
+    p.test.xw = true;
+    p.test.yz = false;
+    p.after = 0xcdcd;
+
+    DispatchMesh(1, 1, 1, p);
+}
+
+[mesh-shader]
+struct payload_data
+{
+    uint16_t data[12];
+};
+
+struct vertex_out
+{
+    float4 position : SV_Position;
+    float4 color : COLOR;
+};
+
+static const float4 positions[4] =
+{
+    float4(-1.0, -1.0, 0.0, 1.0),
+    float4(-1.0,  1.0, 0.0, 1.0),
+    float4( 1.0,  1.0, 0.0, 1.0),
+    float4( 1.0, -1.0, 0.0, 1.0),
+};
+
+static const uint3 triangles[2] =
+{
+    uint3(0, 1, 3),
+    uint3(1, 2, 3),
+};
+
+    [outputtopology("triangle")]
+    [numthreads(4, 1, 1)]
+void main(in payload payload_data p, out vertices vertex_out verts[4],
+        out indices uint3 indices[2], uint index : SV_GroupIndex)
+{
+    if (p.data[0] != 0xabab
+            || p.data[2] != 1
+            || p.data[3] != 0
+            || p.data[4] != 0
+            || p.data[5] != 0
+            || p.data[6] != 0
+            || p.data[7] != 0
+            || p.data[8] != 1
+            || p.data[9] != 0
+            || p.data[10] != 0xcdcd)
+    {
+        return;
+    }
+
+    SetMeshOutputCounts(4, 2);
+
+    verts[index].position = positions[index];
+    verts[index].color = float4(0.25, 0.5, 0.75, 1.0);
+
+    if (index < 2)
+        indices[index] = triangles[index];
+}
+
+[test]
+clear rtv-0 f32(0.0, 0.0, 0.0, 0.0)
+winbug(amd) dispatch-mesh 1 1 1
+winbug(amd) probe (0, 0, 640, 480) f32(0.25, 0.5, 0.75, 1.0)
+
+[amplification-shader]
+struct payload_data
+{
+    uint16_t before;
+    uint16_t4 test;
+    uint16_t after;
+};
+
+groupshared struct payload_data p;
+
+    [numthreads(1, 1, 1)]
+void main()
+{
+    p.before = 0xabab;
+    p.test = 0xe1e2;
+    p.after = 0xcdcd;
+
+    DispatchMesh(1, 1, 1, p);
+}
+
+[mesh-shader]
+struct payload_data
+{
+    uint16_t data[6];
+};
+
+struct vertex_out
+{
+    float4 position : SV_Position;
+    float4 color : COLOR;
+};
+
+static const float4 positions[4] =
+{
+    float4(-1.0, -1.0, 0.0, 1.0),
+    float4(-1.0,  1.0, 0.0, 1.0),
+    float4( 1.0,  1.0, 0.0, 1.0),
+    float4( 1.0, -1.0, 0.0, 1.0),
+};
+
+static const uint3 triangles[2] =
+{
+    uint3(0, 1, 3),
+    uint3(1, 2, 3),
+};
+
+    [outputtopology("triangle")]
+    [numthreads(4, 1, 1)]
+void main(in payload payload_data p, out vertices vertex_out verts[4],
+        out indices uint3 indices[2], uint index : SV_GroupIndex)
+{
+    if (p.data[0] != 0xabab
+            || p.data[1] != 0xe1e2
+            || p.data[2] != 0xe1e2
+            || p.data[3] != 0xe1e2
+            || p.data[4] != 0xe1e2
+            || p.data[5] != 0xcdcd)
+    {
+        return;
+    }
+
+    SetMeshOutputCounts(4, 2);
+
+    verts[index].position = positions[index];
+    verts[index].color = float4(0.25, 0.5, 0.75, 1.0);
+
+    if (index < 2)
+        indices[index] = triangles[index];
+}
+
+[test]
+clear rtv-0 f32(0.0, 0.0, 0.0, 0.0)
+winbug(amd) dispatch-mesh 1 1 1
+winbug(amd) probe (0, 0, 640, 480) f32(0.25, 0.5, 0.75, 1.0)
+
+[amplification-shader]
+struct payload_data
+{
+    uint16_t before;
+    half4 test;
+    uint16_t after;
+};
+
+groupshared struct payload_data p;
+
+    [numthreads(1, 1, 1)]
+void main()
+{
+    p.before = 0xabab;
+    p.test = (half)f16tof32(0xe1e2);
+    p.after = 0xcdcd;
+
+    DispatchMesh(1, 1, 1, p);
+}
+
+[mesh-shader]
+struct payload_data
+{
+    uint16_t data[6];
+};
+
+struct vertex_out
+{
+    float4 position : SV_Position;
+    float4 color : COLOR;
+};
+
+static const float4 positions[4] =
+{
+    float4(-1.0, -1.0, 0.0, 1.0),
+    float4(-1.0,  1.0, 0.0, 1.0),
+    float4( 1.0,  1.0, 0.0, 1.0),
+    float4( 1.0, -1.0, 0.0, 1.0),
+};
+
+static const uint3 triangles[2] =
+{
+    uint3(0, 1, 3),
+    uint3(1, 2, 3),
+};
+
+    [outputtopology("triangle")]
+    [numthreads(4, 1, 1)]
+void main(in payload payload_data p, out vertices vertex_out verts[4],
+        out indices uint3 indices[2], uint index : SV_GroupIndex)
+{
+    if (p.data[0] != 0xabab
+            || p.data[1] != 0xe1e2
+            || p.data[2] != 0xe1e2
+            || p.data[3] != 0xe1e2
+            || p.data[4] != 0xe1e2
+            || p.data[5] != 0xcdcd)
+    {
+        return;
+    }
+
+    SetMeshOutputCounts(4, 2);
+
+    verts[index].position = positions[index];
+    verts[index].color = float4(0.25, 0.5, 0.75, 1.0);
+
+    if (index < 2)
+        indices[index] = triangles[index];
+}
+
+[test]
+clear rtv-0 f32(0.0, 0.0, 0.0, 0.0)
+winbug(amd) dispatch-mesh 1 1 1
+winbug(amd) probe (0, 0, 640, 480) f32(0.25, 0.5, 0.75, 1.0)
+
+[amplification-shader]
+struct payload_data
+{
+    uint16_t before;
+    uint4 test;
+    uint16_t after;
+};
+
+groupshared struct payload_data p;
+
+    [numthreads(1, 1, 1)]
+void main()
+{
+    p.before = 0xabab;
+    p.test = 0xe1e2e3e4;
+    p.after = 0xcdcd;
+
+    DispatchMesh(1, 1, 1, p);
+}
+
+[mesh-shader]
+struct payload_data
+{
+    uint16_t data[12];
+};
+
+struct vertex_out
+{
+    float4 position : SV_Position;
+    float4 color : COLOR;
+};
+
+static const float4 positions[4] =
+{
+    float4(-1.0, -1.0, 0.0, 1.0),
+    float4(-1.0,  1.0, 0.0, 1.0),
+    float4( 1.0,  1.0, 0.0, 1.0),
+    float4( 1.0, -1.0, 0.0, 1.0),
+};
+
+static const uint3 triangles[2] =
+{
+    uint3(0, 1, 3),
+    uint3(1, 2, 3),
+};
+
+    [outputtopology("triangle")]
+    [numthreads(4, 1, 1)]
+void main(in payload payload_data p, out vertices vertex_out verts[4],
+        out indices uint3 indices[2], uint index : SV_GroupIndex)
+{
+    if (p.data[0] != 0xabab
+            || p.data[2] != 0xe3e4
+            || p.data[3] != 0xe1e2
+            || p.data[4] != 0xe3e4
+            || p.data[5] != 0xe1e2
+            || p.data[6] != 0xe3e4
+            || p.data[7] != 0xe1e2
+            || p.data[8] != 0xe3e4
+            || p.data[9] != 0xe1e2
+            || p.data[10] != 0xcdcd)
+    {
+        return;
+    }
+
+    SetMeshOutputCounts(4, 2);
+
+    verts[index].position = positions[index];
+    verts[index].color = float4(0.25, 0.5, 0.75, 1.0);
+
+    if (index < 2)
+        indices[index] = triangles[index];
+}
+
+[test]
+clear rtv-0 f32(0.0, 0.0, 0.0, 0.0)
+winbug(amd) dispatch-mesh 1 1 1
+winbug(amd) probe (0, 0, 640, 480) f32(0.25, 0.5, 0.75, 1.0)
+
+[amplification-shader]
+struct payload_data
+{
+    uint16_t before;
+    float4 test;
+    uint16_t after;
+};
+
+groupshared struct payload_data p;
+
+    [numthreads(1, 1, 1)]
+void main()
+{
+    p.before = 0xabab;
+    p.test = asfloat(0xe1e2e3e4);
+    p.after = 0xcdcd;
+
+    DispatchMesh(1, 1, 1, p);
+}
+
+[mesh-shader]
+struct payload_data
+{
+    uint16_t data[12];
+};
+
+struct vertex_out
+{
+    float4 position : SV_Position;
+    float4 color : COLOR;
+};
+
+static const float4 positions[4] =
+{
+    float4(-1.0, -1.0, 0.0, 1.0),
+    float4(-1.0,  1.0, 0.0, 1.0),
+    float4( 1.0,  1.0, 0.0, 1.0),
+    float4( 1.0, -1.0, 0.0, 1.0),
+};
+
+static const uint3 triangles[2] =
+{
+    uint3(0, 1, 3),
+    uint3(1, 2, 3),
+};
+
+    [outputtopology("triangle")]
+    [numthreads(4, 1, 1)]
+void main(in payload payload_data p, out vertices vertex_out verts[4],
+        out indices uint3 indices[2], uint index : SV_GroupIndex)
+{
+    if (p.data[0] != 0xabab
+            || p.data[2] != 0xe3e4
+            || p.data[3] != 0xe1e2
+            || p.data[4] != 0xe3e4
+            || p.data[5] != 0xe1e2
+            || p.data[6] != 0xe3e4
+            || p.data[7] != 0xe1e2
+            || p.data[8] != 0xe3e4
+            || p.data[9] != 0xe1e2
+            || p.data[10] != 0xcdcd)
+    {
+        return;
+    }
+
+    SetMeshOutputCounts(4, 2);
+
+    verts[index].position = positions[index];
+    verts[index].color = float4(0.25, 0.5, 0.75, 1.0);
+
+    if (index < 2)
+        indices[index] = triangles[index];
+}
+
+[test]
+clear rtv-0 f32(0.0, 0.0, 0.0, 0.0)
+winbug(amd) dispatch-mesh 1 1 1
+winbug(amd) probe (0, 0, 640, 480) f32(0.25, 0.5, 0.75, 1.0)
+
+[require]
+shader model >= 6.5
+mesh-shader
+native-16-bit
+int64
+
+[amplification-shader]
+struct payload_data
+{
+    uint16_t before;
+    uint64_t4 test;
+    uint16_t after;
+};
+
+groupshared struct payload_data p;
+
+    [numthreads(1, 1, 1)]
+void main()
+{
+    p.before = 0xabab;
+    p.test = 0xe1e2e3e4e5e6e7e8;
+    p.after = 0xcdcd;
+
+    DispatchMesh(1, 1, 1, p);
+}
+
+[mesh-shader]
+struct payload_data
+{
+    uint16_t data[24];
+};
+
+struct vertex_out
+{
+    float4 position : SV_Position;
+    float4 color : COLOR;
+};
+
+static const float4 positions[4] =
+{
+    float4(-1.0, -1.0, 0.0, 1.0),
+    float4(-1.0,  1.0, 0.0, 1.0),
+    float4( 1.0,  1.0, 0.0, 1.0),
+    float4( 1.0, -1.0, 0.0, 1.0),
+};
+
+static const uint3 triangles[2] =
+{
+    uint3(0, 1, 3),
+    uint3(1, 2, 3),
+};
+
+    [outputtopology("triangle")]
+    [numthreads(4, 1, 1)]
+void main(in payload payload_data p, out vertices vertex_out verts[4],
+        out indices uint3 indices[2], uint index : SV_GroupIndex)
+{
+    if (p.data[0] != 0xabab
+            || p.data[4] != 0xe7e8
+            || p.data[5] != 0xe5e6
+            || p.data[6] != 0xe3e4
+            || p.data[7] != 0xe1e2
+            || p.data[8] != 0xe7e8
+            || p.data[9] != 0xe5e6
+            || p.data[10] != 0xe3e4
+            || p.data[11] != 0xe1e2
+            || p.data[12] != 0xe7e8
+            || p.data[13] != 0xe5e6
+            || p.data[14] != 0xe3e4
+            || p.data[15] != 0xe1e2
+            || p.data[16] != 0xe7e8
+            || p.data[17] != 0xe5e6
+            || p.data[18] != 0xe3e4
+            || p.data[19] != 0xe1e2
+            || p.data[20] != 0xcdcd)
+    {
+        return;
+    }
+
+    SetMeshOutputCounts(4, 2);
+
+    verts[index].position = positions[index];
+    verts[index].color = float4(0.25, 0.5, 0.75, 1.0);
+
+    if (index < 2)
+        indices[index] = triangles[index];
+}
+
+[test]
+clear rtv-0 f32(0.0, 0.0, 0.0, 0.0)
+winbug(amd) dispatch-mesh 1 1 1
+winbug(amd) probe (0, 0, 640, 480) f32(0.25, 0.5, 0.75, 1.0)
+
+[require]
+shader model >= 6.5
+mesh-shader
+native-16-bit
+float64
+
+[amplification-shader]
+struct payload_data
+{
+    uint16_t before;
+    double4 test;
+    uint16_t after;
+};
+
+groupshared struct payload_data p;
+
+    [numthreads(1, 1, 1)]
+void main()
+{
+    p.before = 0xabab;
+    p.test = asdouble(0xe5e6e7e8, 0xe1e2e3e4);
+    p.after = 0xcdcd;
+
+    DispatchMesh(1, 1, 1, p);
+}
+
+[mesh-shader]
+struct payload_data
+{
+    uint16_t data[24];
+};
+
+struct vertex_out
+{
+    float4 position : SV_Position;
+    float4 color : COLOR;
+};
+
+static const float4 positions[4] =
+{
+    float4(-1.0, -1.0, 0.0, 1.0),
+    float4(-1.0,  1.0, 0.0, 1.0),
+    float4( 1.0,  1.0, 0.0, 1.0),
+    float4( 1.0, -1.0, 0.0, 1.0),
+};
+
+static const uint3 triangles[2] =
+{
+    uint3(0, 1, 3),
+    uint3(1, 2, 3),
+};
+
+    [outputtopology("triangle")]
+    [numthreads(4, 1, 1)]
+void main(in payload payload_data p, out vertices vertex_out verts[4],
+        out indices uint3 indices[2], uint index : SV_GroupIndex)
+{
+    if (p.data[0] != 0xabab
+            || p.data[4] != 0xe7e8
+            || p.data[5] != 0xe5e6
+            || p.data[6] != 0xe3e4
+            || p.data[7] != 0xe1e2
+            || p.data[8] != 0xe7e8
+            || p.data[9] != 0xe5e6
+            || p.data[10] != 0xe3e4
+            || p.data[11] != 0xe1e2
+            || p.data[12] != 0xe7e8
+            || p.data[13] != 0xe5e6
+            || p.data[14] != 0xe3e4
+            || p.data[15] != 0xe1e2
+            || p.data[16] != 0xe7e8
+            || p.data[17] != 0xe5e6
+            || p.data[18] != 0xe3e4
+            || p.data[19] != 0xe1e2
+            || p.data[20] != 0xcdcd)
+    {
+        return;
+    }
+
+    SetMeshOutputCounts(4, 2);
+
+    verts[index].position = positions[index];
+    verts[index].color = float4(0.25, 0.5, 0.75, 1.0);
+
+    if (index < 2)
+        indices[index] = triangles[index];
+}
+
+[test]
+clear rtv-0 f32(0.0, 0.0, 0.0, 0.0)
+winbug(amd) dispatch-mesh 1 1 1
+winbug(amd) probe (0, 0, 640, 480) f32(0.25, 0.5, 0.75, 1.0)
+
+[require]
+shader model >= 6.5
+mesh-shader
+native-16-bit
+int64
+
+% Test alignments when structures and arrays are involved; the behaviour is
+% what is probably the common expectation, and the fact that vector types
+% don't have stronger alignment than corresponding scalars is checked again.
+[amplification-shader]
+struct payload_data
+{
+    struct
+    {
+        uint b;
+        struct
+        {
+            uint d;
+            uint64_t e;
+        } c;
+    } a;
+
+    struct
+    {
+        uint16_t g;
+        uint h;
+        uint64_t i;
+        uint16_t j;
+    } f[2];
+
+    uint16_t k;
+
+    struct
+    {
+        uint m;
+        struct
+        {
+            uint o;
+            uint64_t4 p;
+        } n;
+    } l;
+};
+
+groupshared struct payload_data p;
+
+    [numthreads(1, 1, 1)]
+void main()
+{
+    p.a.b = 0xa1a2a3a4;
+    p.a.c.d = 0xb1b2b3b4;
+    p.a.c.e = 0xc1c2c3c4c5c6c7c8;
+
+    p.f[0].g = 0xd1d2;
+    p.f[0].h = 0xe1e2e3e4;
+    p.f[0].i = 0xf1f2f3f4f5f6f7f8;
+    p.f[0].j = 0x1112;
+
+    p.f[1].g = 0xd3d4;
+    p.f[1].h = 0xe5e6e7e8;
+    p.f[1].i = 0xf9fafbfcfdfefff0;
+    p.f[1].j = 0x1314;
+
+    p.k = 0x2122;
+
+    p.l.m = 0x31323334;
+    p.l.n.o = 0x41424344;
+    p.l.n.p = 0x5152535455565758;
+
+    DispatchMesh(1, 1, 1, p);
+}
+
+[mesh-shader]
+struct payload_data
+{
+    uint16_t data[64];
+};
+
+struct vertex_out
+{
+    float4 position : SV_Position;
+    float4 color : COLOR;
+};
+
+static const float4 positions[4] =
+{
+    float4(-1.0, -1.0, 0.0, 1.0),
+    float4(-1.0,  1.0, 0.0, 1.0),
+    float4( 1.0,  1.0, 0.0, 1.0),
+    float4( 1.0, -1.0, 0.0, 1.0),
+};
+
+static const uint3 triangles[2] =
+{
+    uint3(0, 1, 3),
+    uint3(1, 2, 3),
+};
+
+    [outputtopology("triangle")]
+    [numthreads(4, 1, 1)]
+void main(in payload payload_data p, out vertices vertex_out verts[4],
+        out indices uint3 indices[2], uint index : SV_GroupIndex)
+{
+    if (p.data[0] != 0xa3a4
+            || p.data[1] != 0xa1a2
+            || p.data[4] != 0xb3b4
+            || p.data[5] != 0xb1b2
+            || p.data[8] != 0xc7c8
+            || p.data[9] != 0xc5c6
+            || p.data[10] != 0xc3c4
+            || p.data[11] != 0xc1c2
+            || p.data[12] != 0xd1d2
+            || p.data[14] != 0xe3e4
+            || p.data[15] != 0xe1e2
+            || p.data[16] != 0xf7f8
+            || p.data[17] != 0xf5f6
+            || p.data[18] != 0xf3f4
+            || p.data[19] != 0xf1f2
+            || p.data[20] != 0x1112
+            || p.data[24] != 0xd3d4
+            || p.data[26] != 0xe7e8
+            || p.data[27] != 0xe5e6
+            || p.data[28] != 0xfff0
+            || p.data[29] != 0xfdfe
+            || p.data[30] != 0xfbfc
+            || p.data[31] != 0xf9fa
+            || p.data[32] != 0x1314
+            || p.data[36] != 0x2122
+            || p.data[40] != 0x3334
+            || p.data[41] != 0x3132
+            || p.data[44] != 0x4344
+            || p.data[45] != 0x4142
+            || p.data[48] != 0x5758
+            || p.data[49] != 0x5556
+            || p.data[50] != 0x5354
+            || p.data[51] != 0x5152
+            || p.data[52] != 0x5758
+            || p.data[53] != 0x5556
+            || p.data[54] != 0x5354
+            || p.data[55] != 0x5152
+            || p.data[56] != 0x5758
+            || p.data[57] != 0x5556
+            || p.data[58] != 0x5354
+            || p.data[59] != 0x5152
+            || p.data[60] != 0x5758
+            || p.data[61] != 0x5556
+            || p.data[62] != 0x5354
+            || p.data[63] != 0x5152)
+        return;
+
+    SetMeshOutputCounts(4, 2);
+
+    verts[index].position = positions[index];
+    verts[index].color = float4(0.25, 0.5, 0.75, 1.0);
+
+    if (index < 2)
+        indices[index] = triangles[index];
+}
+
+[test]
+clear rtv-0 f32(0.0, 0.0, 0.0, 0.0)
+winbug(amd) dispatch-mesh 1 1 1
+winbug(amd) probe (0, 0, 640, 480) f32(0.25, 0.5, 0.75, 1.0)
+
+[require]
+shader model >= 6.5
+mesh-shader
+
+% Test a more complicated payload structure, with structures and arrays
+% embedded in each other, to test more complicated DXIL getelementptr
+% expressions.
+[amplification-shader]
+struct payload_data
+{
+    float4 color;
+    struct
+    {
+        uint c;
+        struct
+        {
+            float d[2];
+            struct
+            {
+                float f;
+                uint g;
+            } e;
+        } b[4];
+    } a[2][3];
+};
+
+groupshared struct payload_data p;
+
+    [numthreads(2, 3, 4)]
+void main(uint3 id : SV_GroupThreadID)
+{
+    p.color = float4(0.25, 0.5, 0.75, 1.0);
+
+    p.a[id.x][id.y].c = 1;
+    p.a[id.x][id.y].b[id.z].d[0] = 2.0;
+    p.a[id.x][id.y].b[id.z].d[1] = 3.0;
+    p.a[id.x][id.y].b[id.z].e.f = 4.0;
+    p.a[id.x][id.y].b[id.z].e.g = 5;
+
+    DispatchMesh(1, 1, 1, p);
+}
+
+[mesh-shader]
+struct payload_data
+{
+    float4 color;
+    struct
+    {
+        uint c;
+        struct
+        {
+            float d[2];
+            struct
+            {
+                float f;
+                uint g;
+            } e;
+        } b[4];
+    } a[2][3];
+};
+
+struct vertex_out
+{
+    float4 position : SV_Position;
+    float4 color : COLOR;
+};
+
+static const float4 positions[4] =
+{
+    float4(-1.0, -1.0, 0.0, 1.0),
+    float4(-1.0,  1.0, 0.0, 1.0),
+    float4( 1.0,  1.0, 0.0, 1.0),
+    float4( 1.0, -1.0, 0.0, 1.0),
+};
+
+static const uint3 triangles[2] =
+{
+    uint3(0, 1, 3),
+    uint3(1, 2, 3),
+};
+
+groupshared bool bad;
+
+    [outputtopology("triangle")]
+    [numthreads(2, 3, 4)]
+void main(in payload payload_data p, out vertices vertex_out verts[4],
+        out indices uint3 indices[2], uint3 id : SV_GroupThreadID)
+{
+    bad = false;
+
+    GroupMemoryBarrierWithGroupSync();
+
+    if (p.a[id.x][id.y].c != 1
+            || p.a[id.x][id.y].b[id.z].d[0] != 2.0
+            || p.a[id.x][id.y].b[id.z].d[1] != 3.0
+            || p.a[id.x][id.y].b[id.z].e.f != 4.0
+            || p.a[id.x][id.y].b[id.z].e.g != 5)
+        bad = true;
+
+    GroupMemoryBarrierWithGroupSync();
+
+    if (bad)
+        return;
+
+    SetMeshOutputCounts(4, 2);
+
+    verts[id.z].position = positions[id.z];
+    verts[id.z].color = p.color;
+
+    indices[id.x] = triangles[id.x];
+}
+
+[test]
+clear rtv-0 f32(0.0, 0.0, 0.0, 0.0)
+dispatch-mesh 1 1 1
+winbug(amd) probe (0, 0, 640, 480) f32(0.25, 0.5, 0.75, 1.0)
+
+% Test payload and meshlet sizes close to the limits (16KiB and 32KiB
+% respectively); when targeting languages like MSL in which vertices and
+% primitives have to be written at once, a relatively easy approach is to have
+% a group shared shadow variable where vertices and primitives are written,
+% which is emitted as meshlet at the end of the mesh shader execution. This
+% effectively doubles the required amount of workgroup memory, so it's a good
+% test for the downstream implementation.
+[amplification-shader]
+struct payload_data
+{
+    uint data[4096];
+};
+
+groupshared struct payload_data p;
+
+    [numthreads(16, 1, 1)]
+void main(uint index : SV_GroupIndex)
+{
+    for (uint i = 0; i < 4096 / 16; ++i)
+        p.data[index * 4096 / 16 + i] = index * 4096 / 16 + i;
+    DispatchMesh(1, 1, 1, p);
+}
+
+[mesh-shader]
+struct payload_data
+{
+    uint data[4096];
+};
+
+/* Each vertex takes 256 bytes and there are 96 of them, so we use 24KiB for
+ * the meshlet. */
+struct vertex_out
+{
+    float4 position : SV_Position;
+    float4 color[15] : COLOR;
+};
+
+static const float4 positions[4] =
+{
+    float4(-1.0, -1.0, 0.0, 1.0),
+    float4(-1.0,  1.0, 0.0, 1.0),
+    float4( 1.0,  1.0, 0.0, 1.0),
+    float4( 1.0, -1.0, 0.0, 1.0),
+};
+
+static const uint3 triangles[2] =
+{
+    uint3(0, 1, 3),
+    uint3(1, 2, 3),
+};
+
+/* Make it hard for the compiler to optimize payload and meshlet by indexing
+ * them dynamically. */
+uniform int read_idx, write_idx;
+
+    [outputtopology("triangle")]
+    [numthreads(96, 1, 1)]
+void main(in payload payload_data p, out vertices vertex_out verts[96],
+        out indices uint3 indices[48], uint index : SV_GroupIndex)
+{
+    if (p.data[read_idx] != read_idx)
+        return;
+
+    SetMeshOutputCounts(96, 48);
+
+    verts[index].position = positions[index % 4];
+
+    /* When color[0].x is zero, the triangle is discarded; make this happen
+     * for all but two triangles. */
+    for (uint i = 0; i < 15; ++i)
+        verts[index].color[i] = float4(0.0, 1.0, 2.0, 3.0);
+
+    if (index / 4 == write_idx)
+        verts[index].color[0] = float4(0.25, 0.5, 0.75, 1.0);
+
+    if (index < 48)
+        indices[index] = 4 * (index / 2) + triangles[index % 2];
+}
+
+[pixel-shader]
+float4 main(float4 color[15] : COLOR) : SV_Target
+{
+    if (color[0].x == 0.0)
+        discard;
+
+    for (uint i = 1; i < 15; ++i)
+    {
+        if (!all(color[i] == float4(0.0, 1.0, 2.0, 3.0)))
+            return float4(1.0, 1.0, 0.0, 1.0);
+    }
+
+    return color[0];
+}
+
+[test]
+write cbv-0 (0) u32(4095, 23)
+clear rtv-0 f32(1.0, 0.0, 0.0, 0.0)
+dispatch-mesh 1 1 1
+probe (0, 0, 640, 480) f32(0.25, 0.5, 0.75, 1.0)
+
+% DispatchMesh() must be called exactly once. That's nice, because otherwise
+% it might be complicated to know which variable is the real payload.
+[amplification-shader fail]
+struct payload_data
+{
+    float4 color;
+};
+
+groupshared struct payload_data p;
+
+uniform uint idx;
+
+    [numthreads(1, 1, 1)]
+void main(uint index : SV_GroupIndex)
+{
+    p.color = float4(1.0, 1.0, 1.0, 1.0);
+}
+
+[amplification-shader fail]
+struct payload_data
+{
+    float4 color;
+};
+
+groupshared struct payload_data p;
+
+uniform uint idx;
+
+    [numthreads(1, 1, 1)]
+void main(uint index : SV_GroupIndex)
+{
+    p.color = float4(1.0, 1.0, 1.0, 1.0);
+
+    DispatchMesh(1, 1, 1, p);
+    DispatchMesh(1, 1, 1, p);
+}
+
+[amplification-shader fail]
+struct payload_data
+{
+    float4 color;
+};
+
+groupshared struct payload_data p1;
+groupshared struct payload_data p2;
+
+uniform uint idx;
+
+    [numthreads(1, 1, 1)]
+void main(uint index : SV_GroupIndex)
+{
+    p1.color = float4(1.0, 1.0, 1.0, 1.0);
+    p2.color = float4(0.5, 0.5, 0.5, 1.0);
+
+    if (idx == 0)
+        DispatchMesh(1, 1, 1, p1);
+    else
+        DispatchMesh(1, 1, 1, p2);
+}
+
+[require]
+shader model >= 6.6
+mesh-shader
+derivatives-in-mesh-shaders
+
+[sampler-0]
+filter linear linear linear
+address clamp clamp clamp
+
+[srv-0]
+format r32g32b32a32-float
+size (2d, 4, 4)
+levels 3
+
+1.0 1.0 0.0 0.0  2.0 1.0 0.0 0.0  3.0 1.0 0.0 0.0  4.0 1.0 0.0 0.0
+1.0 2.0 0.0 0.0  2.0 2.0 0.0 0.0  3.0 2.0 0.0 0.0  4.0 2.0 0.0 0.0
+1.0 3.0 0.0 0.0  2.0 3.0 0.0 0.0  3.0 3.0 0.0 0.0  4.0 3.0 0.0 0.0
+1.0 4.0 0.0 0.0  2.0 4.0 0.0 0.0  3.0 4.0 0.0 0.0  4.0 4.0 0.0 0.0
+
+0.0 0.0 0.0 0.0  0.0 0.0 0.0 1.0
+0.0 0.0 1.0 0.0  0.0 0.0 1.0 1.0
+
+100.0 100.0 100.0 100.0
+
+[amplification-shader]
+
+[mesh-shader]
+sampler s;
+Texture2D<float4> t;
+
+struct vertex_out
+{
+    float4 position : SV_Position;
+};
+
+struct primitive_out
+{
+    float4 color : COLOR;
+};
+
+    [outputtopology("triangle")]
+    [numthreads(4, 4, 1)]
+void main(out vertices vertex_out verts[64], out indices uint3 indices[32],
+        out primitives primitive_out primitives[32], uint3 id : SV_DispatchThreadID)
+{
+    SetMeshOutputCounts(64, 32);
+
+    float2 pos = (id.xy + 0.5) / 4.0;
+    float4 color = t.Sample(s, pos);
+
+    uint idx = id.x + 4 * id.y;
+
+    verts[4 * idx + 0].position = float4((id.xy + uint2(0, 0)) / 2.0f - 1.0f, 0.0f, 1.0f);
+    verts[4 * idx + 1].position = float4((id.xy + uint2(0, 1)) / 2.0f - 1.0f, 0.0f, 1.0f);
+    verts[4 * idx + 2].position = float4((id.xy + uint2(1, 1)) / 2.0f - 1.0f, 0.0f, 1.0f);
+    verts[4 * idx + 3].position = float4((id.xy + uint2(1, 0)) / 2.0f - 1.0f, 0.0f, 1.0f);
+
+    indices[2 * idx + 0] = uint3(4 * idx + 0, 4 * idx + 1, 4 * idx + 3);
+    indices[2 * idx + 1] = uint3(4 * idx + 1, 4 * idx + 2, 4 * idx + 3);
+
+    primitives[2 * idx + 0].color = color;
+    primitives[2 * idx + 1].color = color;
+}
+
+[pixel-shader]
+float4 main(float4 color : COLOR) : SV_Target
+{
+    return color;
+}
+
+[test]
+dispatch-mesh 1 1 1
+probe (80, 60) f32(1.0, 4.0, 0.0, 0.0)
+probe (240, 60) f32(2.0, 4.0, 0.0, 0.0)
+probe (240, 180) f32(2.0, 3.0, 0.0, 0.0)
+probe (560, 300) f32(4.0, 2.0, 0.0, 0.0)
+
+[mesh-shader]
+sampler s;
+Texture2D<float4> t;
+
+struct vertex_out
+{
+    float4 position : SV_Position;
+};
+
+struct primitive_out
+{
+    float4 color : COLOR;
+};
+
+    [outputtopology("triangle")]
+    [numthreads(2, 2, 1)]
+void main(out vertices vertex_out verts[16], out indices uint3 indices[8],
+        out primitives primitive_out primitives[8], uint3 id : SV_DispatchThreadID)
+{
+    SetMeshOutputCounts(16, 8);
+
+    float2 pos = (id.xy + 0.5) / 2.0;
+    float4 color = t.Sample(s, pos);
+
+    uint idx = id.x + 2 * id.y;
+
+    verts[4 * idx + 0].position = float4((id.xy + uint2(0, 0)) - 1.0f, 0.0f, 1.0f);
+    verts[4 * idx + 1].position = float4((id.xy + uint2(0, 1)) - 1.0f, 0.0f, 1.0f);
+    verts[4 * idx + 2].position = float4((id.xy + uint2(1, 1)) - 1.0f, 0.0f, 1.0f);
+    verts[4 * idx + 3].position = float4((id.xy + uint2(1, 0)) - 1.0f, 0.0f, 1.0f);
+
+    indices[2 * idx + 0] = uint3(4 * idx + 0, 4 * idx + 1, 4 * idx + 3);
+    indices[2 * idx + 1] = uint3(4 * idx + 1, 4 * idx + 2, 4 * idx + 3);
+
+    primitives[2 * idx + 0].color = color;
+    primitives[2 * idx + 1].color = color;
+}
+
+[test]
+dispatch-mesh 1 1 1
+probe (80, 60) f32(0.0, 0.0, 1.0, 0.0)
+probe (400, 60) f32(0.0, 0.0, 1.0, 1.0)
+probe (80, 300) f32(0.0, 0.0, 0.0, 0.0)
+probe (400, 300) f32(0.0, 0.0, 0.0, 1.0)
+
+[amplification-shader]
+sampler s;
+Texture2D<float4> t;
+
+struct payload_data
+{
+    float4 color[4][4];
+};
+
+groupshared struct payload_data p;
+
+    [numthreads(4, 4, 1)]
+void main(uint3 id : SV_DispatchThreadID) {
+    float2 pos = (id.xy + 0.5) / 4.0;
+    p.color[id.x][id.y] = t.Sample(s, pos);
+    DispatchMesh(1, 1, 1, p);
+}
+
+[mesh-shader]
+struct payload_data
+{
+    float4 color[4][4];
+};
+
+struct vertex_out
+{
+    float4 position : SV_Position;
+};
+
+struct primitive_out
+{
+    float4 color : COLOR;
+};
+
+    [outputtopology("triangle")]
+    [numthreads(4, 4, 1)]
+void main(out vertices vertex_out verts[64], out indices uint3 indices[32],
+        out primitives primitive_out primitives[32], uint3 id : SV_DispatchThreadID,
+        in payload payload_data p)
+{
+    SetMeshOutputCounts(64, 32);
+
+    uint idx = id.x + 4 * id.y;
+
+    verts[4 * idx + 0].position = float4((id.xy + uint2(0, 0)) / 2.0f - 1.0f, 0.0f, 1.0f);
+    verts[4 * idx + 1].position = float4((id.xy + uint2(0, 1)) / 2.0f - 1.0f, 0.0f, 1.0f);
+    verts[4 * idx + 2].position = float4((id.xy + uint2(1, 1)) / 2.0f - 1.0f, 0.0f, 1.0f);
+    verts[4 * idx + 3].position = float4((id.xy + uint2(1, 0)) / 2.0f - 1.0f, 0.0f, 1.0f);
+
+    indices[2 * idx + 0] = uint3(4 * idx + 0, 4 * idx + 1, 4 * idx + 3);
+    indices[2 * idx + 1] = uint3(4 * idx + 1, 4 * idx + 2, 4 * idx + 3);
+
+    primitives[2 * idx + 0].color = p.color[id.x][id.y];
+    primitives[2 * idx + 1].color = p.color[id.x][id.y];
+}
+
+[pixel-shader]
+float4 main(float4 color : COLOR) : SV_Target
+{
+    return color;
+}
+
+[test]
+clear rtv-0 f32(0.0, 0.0, 0.0, 0.0)
+dispatch-mesh 1 1 1
+probe (80, 60) f32(1.0, 4.0, 0.0, 0.0)
+probe (240, 60) f32(2.0, 4.0, 0.0, 0.0)
+probe (240, 180) f32(2.0, 3.0, 0.0, 0.0)
+probe (560, 300) f32(4.0, 2.0, 0.0, 0.0)
+
+[amplification-shader]
+sampler s;
+Texture2D<float4> t;
+
+struct payload_data
+{
+    float4 color[2][2];
+};
+
+groupshared struct payload_data p;
+
+    [numthreads(2, 2, 1)]
+void main(uint3 id : SV_DispatchThreadID) {
+    float2 pos = (id.xy + 0.5) / 2.0;
+    p.color[id.x][id.y] = t.Sample(s, pos);
+    DispatchMesh(1, 1, 1, p);
+}
+
+[mesh-shader]
+struct payload_data
+{
+    float4 color[2][2];
+};
+
+struct vertex_out
+{
+    float4 position : SV_Position;
+};
+
+struct primitive_out
+{
+    float4 color : COLOR;
+};
+
+    [outputtopology("triangle")]
+    [numthreads(2, 2, 1)]
+void main(out vertices vertex_out verts[16], out indices uint3 indices[8],
+        out primitives primitive_out primitives[8], uint3 id : SV_DispatchThreadID,
+        in payload payload_data p)
+{
+    SetMeshOutputCounts(16, 8);
+
+    uint idx = id.x + 2 * id.y;
+
+    verts[4 * idx + 0].position = float4((id.xy + uint2(0, 0)) - 1.0f, 0.0f, 1.0f);
+    verts[4 * idx + 1].position = float4((id.xy + uint2(0, 1)) - 1.0f, 0.0f, 1.0f);
+    verts[4 * idx + 2].position = float4((id.xy + uint2(1, 1)) - 1.0f, 0.0f, 1.0f);
+    verts[4 * idx + 3].position = float4((id.xy + uint2(1, 0)) - 1.0f, 0.0f, 1.0f);
+
+    indices[2 * idx + 0] = uint3(4 * idx + 0, 4 * idx + 1, 4 * idx + 3);
+    indices[2 * idx + 1] = uint3(4 * idx + 1, 4 * idx + 2, 4 * idx + 3);
+
+    primitives[2 * idx + 0].color = p.color[id.x][id.y];
+    primitives[2 * idx + 1].color = p.color[id.x][id.y];
+}
+
+[pixel-shader]
+float4 main(float4 color : COLOR) : SV_Target
+{
+    return color;
+}
+
+[test]
+dispatch-mesh 1 1 1
+probe (80, 60) f32(0.0, 0.0, 1.0, 0.0)
+probe (400, 60) f32(0.0, 0.0, 1.0, 1.0)
+probe (80, 300) f32(0.0, 0.0, 0.0, 0.0)
+probe (400, 300) f32(0.0, 0.0, 0.0, 1.0)

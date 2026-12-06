@@ -1,0 +1,58 @@
+{
+  "device": "10CF9U16AP005KP",
+  "resolution": [
+    1600,
+    720
+  ],
+  "backend": "system Vulkan",
+  "map": "c1m1_hotel",
+  "addons_enabled_during_comparison": 0,
+  "scene_commands": [
+    "sv_cheats 1",
+    "god 1",
+    "director_stop",
+    "nb_stop 1",
+    "sb_stop 1",
+    "setpos 518 5631.930176 2911.722900",
+    "setang 0 154.994797 0",
+    "give smg",
+    "slot1",
+    "script_execute codex_cpu_players"
+  ],
+  "frame_sample": "Last five complete 5-second CSV windows after settling, without simpleperf recording",
+  "baseline_apk": "/home/xhyn/Left4Dead2-v75-arm64.apk",
+  "xmm_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cpu-optimization-2026-11-26/Left4Dead2-v76-xmm-arm64.apk",
+  "pgo_apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cpu-optimization-2026-11-26/Left4Dead2-v78-cpu-pgo-arm64.apk",
+  "comparison_limitations": [
+    "One fixed scene, not campaign-wide FPS",
+    "AI frozen; moving-AI run is a separate smoke test",
+    "No emulator baseline was supplied"
+  ],
+  "scene_script": "codex_cpu_players.nut",
+  "scene_script_sha256": "88407bc7360ad77f0873b7755f57228fe0a9054c3828a3767f553a922fb0fe7f",
+  "excluded_pilots": [
+    "baseline-fps: survivors had not yet been positioned",
+    "baseline-fps-final, xmm-fps-final: character identities had different positions",
+    "pgo-v77-fps: superseded by strict floating-point fix",
+    "baseline-by-character: VScript SetOrigin did not reproduce requested positions",
+    "pgo-final-fps: initial spawn logic moved survivors after placement"
+  ],
+  "position_method": "Read survivor identity/entity IDs, then use engine setpos_player; no VScript vector setters",
+  "restore_addons": false,
+  "final_addon_state": "All addons disabled at the owner's request",
+  "position_settle_tolerance": "0.1 units XY; up to 4 units Z for gravity to the sloping roof",
+  "accepted_baseline": "baseline-identity-fixed",
+  "accepted_candidate": "pgo-confirmed-fps",
+  "active_ai_captures": [
+    "active-ai-smoke",
+    "active-ai-warm"
+  ],
+  "final_device_state": {
+    "installed_apk_sha256": "b8d682dd3d0a4d4038c66f8e3a7219824e52cc9984bf5fe5f90fe43f91efaa69",
+    "normal_cmdline_restored": true,
+    "enabled_addons": 0,
+    "addon_entries": 73,
+    "original_addon_backup": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cpu-optimization-2026-11-26/addonlist-before.txt",
+    "game_stopped_after_testing": true
+  }
+}

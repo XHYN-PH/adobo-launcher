@@ -1,0 +1,178 @@
+{
+  "runs": [
+    {
+      "observed_frames": 1438,
+      "p50_ms": 16.951458,
+      "p95_ms": 20.810209,
+      "p99_ms": 22.01651,
+      "max_ms": 70.166511,
+      "over_ms": {
+        "50": 1,
+        "100": 0,
+        "250": 0
+      },
+      "dropped_events": 0,
+      "missing_frame_ids": 0,
+      "slow_frames": [
+        {
+          "frame": 1273,
+          "end_ns": 319280408509037,
+          "interval_ms": 70.166511,
+          "present_ms": 0.708021,
+          "main_thread_kind_max_ms": {},
+          "background_kind_max_ms": {},
+          "covered_main_ms": 0.0,
+          "unattributed_ms": 70.166511
+        }
+      ],
+      "limits": "Host-call intervals only. Nested timings are not added; covered time is their union. Background overlap is correlation, not proof of blocking. Unattributed time can include guest work, pacing, scheduling, uninstrumented I/O or waits. Dropped rows limit coverage.",
+      "policy": 0,
+      "stats": 1,
+      "begin_ns": 319275137783101,
+      "end_ns": 319299174090905,
+      "observed_s": 24.036307804,
+      "active_readback": "B4CONST active policy=0 stats=1",
+      "pid": "32474",
+      "demo": "codexb4_f01c9b7d",
+      "name": "constants-A1",
+      "battery_c_start": 30.3,
+      "battery_c_end": 30.3,
+      "counters": {
+        "calls": 2421760,
+        "same": 850911,
+        "draws": 447433,
+        "uploads": 441613,
+        "bytes": 844902976,
+        "uploads_per_draw": 0.9869924659110973,
+        "bytes_per_draw": 1888.3340656589926,
+        "limits": "Last available cumulative diagnostic samples straddle the frame window by up to5s; not an exact per-frame counter interval."
+      }
+    },
+    {
+      "observed_frames": 1437,
+      "p50_ms": 17.007968,
+      "p95_ms": 20.664636,
+      "p99_ms": 21.876719,
+      "max_ms": 70.983073,
+      "over_ms": {
+        "50": 1,
+        "100": 0,
+        "250": 0
+      },
+      "dropped_events": 0,
+      "missing_frame_ids": 0,
+      "slow_frames": [
+        {
+          "frame": 1301,
+          "end_ns": 319367470803639,
+          "interval_ms": 70.983073,
+          "present_ms": 0.88224,
+          "main_thread_kind_max_ms": {},
+          "background_kind_max_ms": {},
+          "covered_main_ms": 0.0,
+          "unattributed_ms": 70.983073
+        }
+      ],
+      "limits": "Host-call intervals only. Nested timings are not added; covered time is their union. Background overlap is correlation, not proof of blocking. Unattributed time can include guest work, pacing, scheduling, uninstrumented I/O or waits. Dropped rows limit coverage.",
+      "policy": 1,
+      "stats": 1,
+      "begin_ns": 319362631992495,
+      "end_ns": 319386658983267,
+      "observed_s": 24.026990772,
+      "active_readback": "B4CONST active policy=1 stats=1",
+      "pid": "1335",
+      "demo": "codexb4_f01c9b7d",
+      "name": "constants-B1",
+      "battery_c_start": 30.5,
+      "battery_c_end": 30.8,
+      "counters": {
+        "calls": 2400256,
+        "same": 849742,
+        "draws": 440720,
+        "uploads": 417064,
+        "bytes": 781378112,
+        "uploads_per_draw": 0.9463241967689235,
+        "bytes_per_draw": 1772.9581412234525,
+        "limits": "Last available cumulative diagnostic samples straddle the frame window by up to5s; not an exact per-frame counter interval."
+      }
+    },
+    {
+      "observed_frames": 1433,
+      "p50_ms": 16.827813,
+      "p95_ms": 21.17125,
+      "p99_ms": 22.697552,
+      "max_ms": 62.437864,
+      "over_ms": {
+        "50": 1,
+        "100": 0,
+        "250": 0
+      },
+      "dropped_events": 0,
+      "missing_frame_ids": 0,
+      "slow_frames": [
+        {
+          "frame": 1316,
+          "end_ns": 319448906950847,
+          "interval_ms": 62.437864,
+          "present_ms": 0.635937,
+          "main_thread_kind_max_ms": {},
+          "background_kind_max_ms": {},
+          "covered_main_ms": 0.0,
+          "unattributed_ms": 62.437864
+        }
+      ],
+      "limits": "Host-call intervals only. Nested timings are not added; covered time is their union. Background overlap is correlation, not proof of blocking. Unattributed time can include guest work, pacing, scheduling, uninstrumented I/O or waits. Dropped rows limit coverage.",
+      "policy": 1,
+      "stats": 0,
+      "begin_ns": 319444186527516,
+      "end_ns": 319468222378236,
+      "observed_s": 24.03585072,
+      "active_readback": "B4CONST active policy=1 stats=0",
+      "pid": "2753",
+      "demo": "codexb4_f01c9b7d",
+      "name": "constants-B2-no-stats",
+      "battery_c_start": 31.2,
+      "battery_c_end": 31.3
+    },
+    {
+      "observed_frames": 1435,
+      "p50_ms": 16.881146,
+      "p95_ms": 21.778229,
+      "p99_ms": 22.902604,
+      "max_ms": 65.450886,
+      "over_ms": {
+        "50": 1,
+        "100": 0,
+        "250": 0
+      },
+      "dropped_events": 0,
+      "missing_frame_ids": 0,
+      "slow_frames": [
+        {
+          "frame": 1283,
+          "end_ns": 319545802677894,
+          "interval_ms": 65.450886,
+          "present_ms": 0.904948,
+          "main_thread_kind_max_ms": {},
+          "background_kind_max_ms": {},
+          "covered_main_ms": 0.0,
+          "unattributed_ms": 65.450886
+        }
+      ],
+      "limits": "Host-call intervals only. Nested timings are not added; covered time is their union. Background overlap is correlation, not proof of blocking. Unattributed time can include guest work, pacing, scheduling, uninstrumented I/O or waits. Dropped rows limit coverage.",
+      "policy": 0,
+      "stats": 0,
+      "begin_ns": 319540806777167,
+      "end_ns": 319564852729345,
+      "observed_s": 24.045952178,
+      "active_readback": "B4CONST active policy=0 stats=0",
+      "pid": "4006",
+      "demo": "codexb4_f01c9b7d",
+      "name": "constants-A2-no-stats",
+      "battery_c_start": 31.6,
+      "battery_c_end": 31.7
+    }
+  ],
+  "retention": "Unchanged-value helper retained for avoided redundant state/upload work; no FPS or whole-stall gain established.",
+  "limits": "Short stationary client-demo windows; one pair with counters and one counter-off reversed pair. Not combat/thermal/cross-device acceptance."
+}

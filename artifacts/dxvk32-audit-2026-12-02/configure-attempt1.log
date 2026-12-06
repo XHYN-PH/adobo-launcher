@@ -1,0 +1,100 @@
+The Meson build system
+Version: 1.7.2
+Source dir: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/dxvk32-audit-2026-12-02/android-source
+Build dir: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/dxvk32-audit-2026-12-02/build
+Build type: cross build
+Project name: dxvk
+Project version: 3.2.0
+C compiler for the host machine: /home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang (clang 18.0.3 "Android (12470979, +pgo, +bolt, +lto, +mlgo, based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)")
+C linker for the host machine: /home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang ld.lld 18.0.3
+C++ compiler for the host machine: /home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang++ (clang 18.0.3 "Android (12470979, +pgo, +bolt, +lto, +mlgo, based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)")
+C++ linker for the host machine: /home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang++ ld.lld 18.0.3
+C compiler for the build machine: cc (gcc 16.2.1 "cc (GCC) 16.2.1 20260810")
+C linker for the build machine: cc ld.bfd 2.47
+C++ compiler for the build machine: c++ (gcc 16.2.1 "c++ (GCC) 16.2.1 20260810")
+C++ linker for the build machine: c++ ld.bfd 2.47
+Build machine cpu family: x86_64
+Build machine cpu: x86_64
+Host machine cpu family: aarch64
+Host machine cpu: armv8-a
+Target machine cpu family: aarch64
+Target machine cpu: armv8-a
+Found pkg-config: YES (/usr/bin/pkg-config) 3.0.10
+Run-time dependency libdisplay-info found: YES 0.3.0
+Program touch found: YES (/usr/bin/touch)
+Run-time dependency sdl3 found: YES 3.4.20
+Dependency sdl2 skipped: feature native_sdl2 disabled
+Dependency glfw3 skipped: feature native_glfw disabled
+artifacts/dxvk32-audit-2026-12-02/android-source/meson.build:173: WARNING: Project targets '>= 0.58' but uses feature introduced in '0.59.0': feature_option.allowed().
+artifacts/dxvk32-audit-2026-12-02/android-source/meson.build:176: WARNING: Project targets '>= 0.58' but uses feature introduced in '0.59.0': feature_option.allowed().
+
+Executing subproject dxbc-spirv 
+
+dxbc-spirv| Project name: dxbc-spirv
+dxbc-spirv| Project version: 0.1.0
+dxbc-spirv| C++ compiler for the host machine: /home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang++ (clang 18.0.3 "Android (12470979, +pgo, +bolt, +lto, +mlgo, based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)")
+dxbc-spirv| C++ linker for the host machine: /home/xhyn/Android/Sdk/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android31-clang++ ld.lld 18.0.3
+dxbc-spirv| C++ compiler for the build machine: c++ (gcc 16.2.1 "c++ (GCC) 16.2.1 20260810")
+dxbc-spirv| C++ linker for the build machine: c++ ld.bfd 2.47
+dxbc-spirv| Build targets in project: 1
+dxbc-spirv| Subproject dxbc-spirv finished.
+
+Compiler for C++ supports arguments -msse: NO 
+Compiler for C++ supports arguments -msse2: NO 
+Compiler for C++ supports arguments -msse3: NO 
+Compiler for C++ supports arguments -mfpmath=sse: NO 
+Compiler for C++ supports arguments -Wimplicit-fallthrough: YES 
+Compiler for C++ supports arguments -Wno-missing-field-initializers: YES 
+Compiler for C++ supports arguments -Wno-unused-parameter: YES 
+Compiler for C++ supports arguments -Wno-misleading-indentation: YES 
+Compiler for C++ supports arguments -Wno-cast-function-type: YES 
+Compiler for C++ supports arguments -Wno-unused-private-field: YES 
+Compiler for C++ supports arguments -Wno-microsoft-exception-spec: YES 
+Compiler for C++ supports arguments -Wno-extern-c-compat: YES 
+Compiler for C++ supports arguments -Wno-unused-const-variable: YES 
+Compiler for C++ supports arguments -Wno-missing-braces: YES 
+Compiler for C++ supports arguments -DDXVK_WSI_SDL3: YES 
+Compiler for C supports arguments -msse: NO 
+Compiler for C supports arguments -msse2: NO 
+Compiler for C supports arguments -msse3: NO 
+Compiler for C supports arguments -mfpmath=sse: NO 
+Compiler for C supports arguments -Wimplicit-fallthrough: YES 
+Compiler for C supports arguments -Wno-missing-field-initializers: YES 
+Compiler for C supports arguments -Wno-unused-parameter: YES 
+Compiler for C supports arguments -Wno-misleading-indentation: YES 
+Compiler for C supports arguments -Wno-cast-function-type: YES 
+Compiler for C supports arguments -Wno-unused-private-field: YES 
+Compiler for C supports arguments -Wno-microsoft-exception-spec: YES 
+Compiler for C supports arguments -Wno-extern-c-compat: YES 
+Compiler for C supports arguments -Wno-unused-const-variable: YES 
+Compiler for C supports arguments -Wno-missing-braces: YES 
+Compiler for C supports arguments -DDXVK_WSI_SDL3: YES 
+Program glslang found: YES (/usr/bin/glslang)
+Configuring buildenv.h using configuration
+Run-time dependency threads found: YES
+Dependency threads found: YES unknown (cached)
+Build targets in project: 8
+WARNING: Project specifies a minimum meson_version '>= 0.58' but uses features which were added in newer versions:
+ * 0.59.0: {'feature_option.allowed()'}
+
+dxvk 3.2.0
+
+  Subprojects
+    dxbc-spirv    : YES
+
+  User defined options
+    Cross files   : artifacts/dxvk32-audit-2026-12-02/android-arm64.ini
+    buildtype     : release
+    enable_d3d10  : false
+    enable_d3d11  : false
+    enable_d3d8   : false
+    enable_d3d9   : true
+    enable_dxgi   : false
+    native_glfw   : disabled
+    native_sdl2   : disabled
+    native_sdl3   : enabled
+    native_wayland: disabled
+    native_xcb    : disabled
+    prefix        : /home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/dxvk32-audit-2026-12-02/install
+
+Found ninja-1.13.2 at /usr/bin/ninja

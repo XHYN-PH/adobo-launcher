@@ -1,0 +1,364 @@
+ANativeActivity_setWindowFlags
+ANativeActivity_finish
+ngfx::vk::vkDeviceWaitIdle
+ngfx::vk::vkFreeDescriptorSets
+ngfx::vk::vkResetQueryPool
+vkpddi::FrameGenScene()
+ngfx::vk::vkCmdSetDepthCompareOp
+ngfx::vk::vkDestroyPipelineCache
+vkpddi::BufferBinding(unsigned int, VkBuffer_T*&, unsigned long&, unsigned int&)
+ngfx::vk::vkCreateBufferView
+ngfx::vk::vkDestroyDebugUtilsMessengerEXT
+ngfx::SlicePool::GetLocked(unsigned int)
+ngfx::Allocator::TryAllocate(VkMemoryRequirements const&, ngfx::MemUse, unsigned int)
+ngfx::vk::vkDestroySemaphore
+vkpddi::RenderThreadStarted()
+ngfx::vk::vkDestroyFence
+ngfx::vk::vkCmdClearDepthStencilImage
+ngfx::vk::vkGetPipelineCacheData
+vkpddi::ShaderSamplerMask(unsigned int)
+ngfx::vk::vkCreateGraphicsPipelines
+ngfx::SlicePool::GetBig(unsigned long)
+vkpddi::TextureDestroy(unsigned int)
+vkpddi::Blit(unsigned int, int const*, unsigned int, int const*, bool)
+ngfx::vk::vkCmdSetViewportWithCount
+ngfx::Allocator::Allocate(VkMemoryRequirements const&, ngfx::MemUse, bool)
+ngfx::SlicePool::Get(unsigned long)
+ngfx::vk::vkCreatePipelineLayout
+vkpddi::TextureForD3D(unsigned int)
+ngfx::vk::vkCreateComputePipelines
+ngfx::vk::vkAcquireNextImageKHR
+ngfx::Core::FreeReadback(ngfx::Slice const&)
+ngfx::vk::vkCreateRenderPass
+ngfx::vk::vkGetSwapchainImagesKHR
+ngfx::vk::vkGetPhysicalDeviceFormatProperties
+ngfx::Log(char const*, ...)
+ngfx::SlicePool::Init()
+ngfx::BcReport()
+vkpddi::NotePassBreak(bool, unsigned int, unsigned int)
+ngfx::vk::vkCreateShaderModule
+ngfx::vk::vkAllocateDescriptorSets
+vkpddi::OnRenderThread()
+ngfx::vk::vkCmdSetScissorWithCount
+ngfx::vk::vkCmdEndRenderPass
+vkpddi::D3DFormat(unsigned int)
+ngfx::vk::vkCmdWriteTimestamp2
+ngfx::vk::vkGetPhysicalDeviceSurfaceCapabilitiesKHR
+ngfx::vk::vkWaitSemaphores
+vkpddi::FrameIndex()
+ngfx::vk::vkQueueSubmit
+ngfx::Core::Readback(unsigned long)
+ngfx::Core::Submit(VkSemaphore_T*, unsigned int, VkSemaphore_T*)
+ngfx::vk::vkGetFenceStatus
+ngfx::vk::vkCmdDispatch
+ngfx::vk::vkCmdSetRasterizerDiscardEnable
+vkpddi::QueueReserve(void (*)(unsigned char*), unsigned long, void**)
+vkpddi::SecondsSinceStart()
+void std::__ndk1::__split_buffer<ngfx::Core::CmdBuf*, std::__ndk1::allocator<ngfx::Core::CmdBuf*>&>::emplace_front<ngfx::Core::CmdBuf*&>(ngfx::Core::CmdBuf*&)
+ngfx::vk::vkCmdDrawIndirect
+ngfx::Allocator::Init(VkPhysicalDevice_T*)
+ngfx::vk::vkQueueWaitIdle
+ngfx::vk::LoadGlobal()
+ngfx::vk::vkCmdSetDepthTestEnable
+ngfx::g_host
+ngfx::vk::vkGetPhysicalDeviceProperties2
+ngfx::vk::vkDestroyDescriptorPool
+vkpddi::BufferSize(unsigned int, bool*)
+ngfx::vk::vkCmdBlitImage
+ngfx::vk::vkDestroyBufferView
+ngfx::Core::NewDescriptorPool()
+ngfx::vk::vkResetDescriptorPool
+ngfx::vk::vkGetPhysicalDeviceSurfacePresentModesKHR
+ngfx::vk::vkCmdDrawIndexedIndirect
+vkpddi::DeclElements(unsigned int)
+ngfx::vk::vkCreateQueryPool
+ngfx::Heartbeat()
+vkpddi::DebugOff(char const*)
+ngfx::vk::vkFreeMemory
+vkpddi::NullTextureDesc(unsigned int, vkpddi::TextureDesc&)
+vkpddi::g_queuedShadow
+ngfx::vk::vkCmdSetScissor
+ngfx::vk::vkCmdBeginRenderPass
+ngfx::vk::vkCmdBeginDebugUtilsLabelEXT
+vkpddi::ShadowMinTris()
+ngfx::Core::Reclaim()
+ngfx::IsBcVk(VkFormat)
+ngfx::Core::Submit(VkSemaphore_T* const*, unsigned int, unsigned int, VkSemaphore_T* const*, unsigned int)
+DriverPlan::operator=(DriverPlan&&)
+vkpddi::NullDirect3DCreate9(unsigned int, unsigned int)
+ngfx::vk::vkDestroyRenderPass
+ngfx::vk::vkDestroyShaderModule
+ngfx::Core::SavePipelineCache(bool, bool)
+ngfx::vk::LoadInstance(VkInstance_T*)
+ngfx::vk::vkEnumerateInstanceLayerProperties
+vkpddi::TargetScaleXY(float&, float&)
+ngfx::vk::vkGetQueryPoolResults
+ngfx::vk::vkCmdDispatchIndirect
+ngfx::vk::vkCmdSetPrimitiveTopology
+vkpddi::NullSurfaceDesc(unsigned int, vkpddi::TextureDesc&)
+ngfx::vk::vkDestroyFramebuffer
+vkpddi::DrawStats(char*, unsigned long)
+ngfx::vk::vkCmdSetStencilTestEnable
+ngfx::vk::vkEndCommandBuffer
+void std::__ndk1::__split_buffer<ngfx::Core::CmdBuf*, std::__ndk1::allocator<ngfx::Core::CmdBuf*> >::emplace_back<ngfx::Core::CmdBuf*>(ngfx::Core::CmdBuf*&&)
+ngfx::BcConvertedSize(VkFormat, unsigned int, unsigned int, unsigned int)
+ngfx::vk::vkCmdSetDepthBiasEnable
+ngfx::fg::AfterComposite(VkCommandBuffer_T*, VkImage_T*, VkImageLayout, unsigned int, unsigned int, VkFormat)
+ngfx::vk::vkDestroyCommandPool
+vkpddi::ShaderCreate(unsigned int const*, unsigned int)
+ngfx::vk::vkCmdSetStencilWriteMask
+vkpddi::EndScene()
+ngfx::vk::vkUnmapMemory
+ngfx::vk::vkCmdCopyImageToBuffer
+ngfx::vk::vkCreateFence
+ngfx::vk::vkEnumerateInstanceVersion
+ngfx::vk::vkCmdSetCullMode
+vkpddi::TextureUpload(unsigned int, unsigned int, unsigned int, void const*, unsigned int, unsigned int)
+ngfx::vk::vkDestroyDescriptorSetLayout
+ngfx::vk::vkCreateAndroidSurfaceKHR
+ngfx::vk::vkCreateSampler
+ngfx::g_statFrame
+ngfx::vk::vkCreatePipelineCache
+ngfx::SlicePool::AdoptThread(ngfx::SliceThread&)
+ngfx::Core::~Core()
+void std::__ndk1::__split_buffer<ngfx::Core::Retired*, std::__ndk1::allocator<ngfx::Core::Retired*> >::emplace_front<ngfx::Core::Retired*>(ngfx::Core::Retired*&&)
+vkpddi::ReadTarget(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)
+ngfx::Core::Retire(std::__ndk1::function<void ()>)
+ngfx::vk::vkDestroyPipelineLayout
+vkpddi::QueuePresent(void (*)(unsigned char*))
+vkpddi::CreateImage2D(vkpddi::Image&, VkFormat, unsigned int, unsigned int, unsigned int, unsigned int)
+ngfx::vk::vkCmdSetDepthBias
+ngfx::vk::vkCreateSemaphore
+ngfx::fg::Frame(VkCommandBuffer_T*, VkImage_T*, VkImageLayout, unsigned int, unsigned int, VkFormat, bool)
+ngfx::vk::vkCmdSetViewport
+ngfx::vk::vkCmdSetDepthBoundsTestEnable
+vkpddi::LiteSkipped(vkpddi::DrawInputs const&, unsigned int, unsigned int)
+ngfx::vk::vkCmdPipelineBarrier
+ngfx::vk::vkFlushMappedMemoryRanges
+vkpddi::SurfaceForD3D(unsigned int)
+vkpddi::QueueBeginIn(void (*)(unsigned char*), unsigned long, unsigned long, unsigned long, bool&)
+ngfx::vk::vkCreateDebugUtilsMessengerEXT
+void std::__ndk1::__split_buffer<ngfx::Core::Retired*, std::__ndk1::allocator<ngfx::Core::Retired*> >::emplace_back<ngfx::Core::Retired*&>(ngfx::Core::Retired*&)
+void std::__ndk1::__split_buffer<ngfx::SlicePool::Pending*, std::__ndk1::allocator<ngfx::SlicePool::Pending*> >::emplace_front<ngfx::SlicePool::Pending*>(ngfx::SlicePool::Pending*&&)
+vkpddi::Present()
+vkpddi::SurfaceDescribe(unsigned int, char*, unsigned long)
+vkpddi::SurfaceAlive(unsigned int)
+vkpddi::CurrentScissor(VkRect2D&)
+ngfx::vk::vkCreateDescriptorPool
+ngfx::vk::vkCmdSetStencilReference
+void std::__ndk1::__split_buffer<ngfx::Core::DPool*, std::__ndk1::allocator<ngfx::Core::DPool*> >::emplace_front<ngfx::Core::DPool*>(ngfx::Core::DPool*&&)
+ngfx::vk::vkGetPhysicalDeviceImageFormatProperties
+ngfx::BcInit(bool)
+ngfx::Core::Init(bool)
+vkpddi::QueueDraw(vkpddi::DrawInputs const&, bool, unsigned int, unsigned int, int, unsigned int)
+vkpddi::ShaderInfo(unsigned int, vkpddi::ShaderView&)
+void std::__ndk1::__split_buffer<ngfx::Core::DPool*, std::__ndk1::allocator<ngfx::Core::DPool*> >::emplace_back<ngfx::Core::DPool*>(ngfx::Core::DPool*&&)
+ngfx::vk::vkCmdEndQuery
+vkpddi::BeginScene()
+vkpddi::DeclCreate(void const*, unsigned int)
+ngfx::Core::NoteDone(unsigned long)
+ngfx::Core::Shutdown()
+vkpddi::g_shadow
+vkpddi::Transition(VkCommandBuffer_T*, vkpddi::Image&, VkImageLayout, unsigned long, unsigned long)
+void std::__ndk1::__split_buffer<ngfx::SlicePool::Pending*, std::__ndk1::allocator<ngfx::SlicePool::Pending*> >::emplace_back<ngfx::SlicePool::Pending*&>(ngfx::SlicePool::Pending*&)
+vkpddi::RunQueuedDraw(unsigned char*)
+ngfx::vk::vkWaitForFences
+vkpddi::NullCurrentFVF()
+void std::__ndk1::__split_buffer<ngfx::Core::DPool*, std::__ndk1::allocator<ngfx::Core::DPool*> >::emplace_back<ngfx::Core::DPool*&>(ngfx::Core::DPool*&)
+ngfx::Core::AllocSet(VkDescriptorSetLayout_T*)
+vkpddi::ShapedResolution(unsigned int&, unsigned int&)
+vkpddi::TargetScale()
+ngfx::vk::vkCmdBindVertexBuffers2
+ngfx::Core::NewCmd(std::__ndk1::deque<ngfx::Core::CmdBuf, std::__ndk1::allocator<ngfx::Core::CmdBuf> >&, VkCommandPool_T*&)
+ngfx::Allocator::Block* std::__ndk1::vector<ngfx::Allocator::Block, std::__ndk1::allocator<ngfx::Allocator::Block> >::__emplace_back_slow_path<ngfx::Allocator::Block>(ngfx::Allocator::Block&&)
+ngfx::vk::vkEnumerateDeviceExtensionProperties
+ngfx::AstcAsRgba8(VkFormat)
+vkpddi::QueueCommit(void*)
+DriverPlan::~DriverPlan()
+ngfx::SlicePool::Report()
+ngfx::vk::vkDestroyImage
+vkpddi::Resize(unsigned int, unsigned int)
+ANativeActivity_onCreate
+ngfx::vk::vkCmdDraw
+ngfx::vk::vkCmdBindVertexBuffers
+ngfx::StartupWatch()
+ngfx::vk::vkCmdPushDescriptorSetKHR
+vkpddi::BoundColor(unsigned int)
+ngfx::Allocator::Free(ngfx::Allocation&)
+vkpddi::Draw(vkpddi::DrawInputs const&, unsigned int, unsigned int, unsigned int)
+vkpddi::CurrentViewport()
+ngfx::vk::vkGetDeviceQueue
+vkpddi::UpscaleScene()
+ngfx::vk::vkCmdEndRendering
+ngfx::vk::vkCmdClearAttachments
+void std::__ndk1::__split_buffer<ngfx::Core::DPool*, std::__ndk1::allocator<ngfx::Core::DPool*>&>::emplace_front<ngfx::Core::DPool*&>(ngfx::Core::DPool*&)
+ngfx::Core::RetireBufferView(VkBufferView_T*)
+ngfx::fg::Enabled()
+ngfx::Allocator::Report()
+ngfx::vk::vkDestroyPipeline
+vkpddi::AfterDraw()
+ngfx::vk::vkResetCommandBuffer
+vkpddi::NullTextureLevel(unsigned int, unsigned int, unsigned int, unsigned int*, unsigned int*)
+ngfx::vk::vkCmdSetStencilOp
+vkpddi::QueueBegin(void (*)(unsigned char*), unsigned long)
+ngfx::Core::CompletedSeq()
+vkpddi::PassSerial()
+ngfx::vk::vkCreateBuffer
+vkpddi::ResourceStats(char*, unsigned long)
+ngfx::vk::vkGetPhysicalDeviceQueueFamilyProperties
+ngfx::vk::vkCmdExecuteCommands
+vkpddi::HitchNowUs()
+ngfx::vk::vkGetImageMemoryRequirements
+vkpddi::Startup(void*, unsigned int, unsigned int)
+ngfx::vk::vkCmdSetStencilCompareMask
+vkpddi::g_rtDumpPs
+vkpddi::DumpTarget(vkpddi::Image&, unsigned int, unsigned int)
+vkpddi::QueuedShadowPass()
+ngfx::vk::vkDestroyImageView
+vkpddi::QueueOn()
+ngfx::vk::vkSetDebugUtilsObjectNameEXT
+vkpddi::ShaderConstRegs(unsigned int)
+ngfx::SlicePool::~SlicePool()
+vkpddi::BackBufferBound()
+ngfx::vk::vkCmdBindPipeline
+ngfx::Core::WaitSeq(unsigned long)
+ngfx::Core::NullFill(VkDescriptorType, int, VkDescriptorImageInfo&, VkDescriptorBufferInfo&, VkBufferView_T*&) const
+ngfx::vk::vkCmdEndDebugUtilsLabelEXT
+ngfx::Core::MakeDummies()
+ngfx::vk::vkQueuePresentKHR
+ngfx::Core::Init(std::__ndk1::function<void (VkCommandBuffer_T*)> const&)
+ngfx::g_ngfxCore
+vkpddi::Ready()
+ngfx::BcDecodes()
+ngfx::vk::vkCmdResolveImage
+ngfx::SliceThread::~SliceThread()
+ngfx::SlicePool::FlushReleases()
+vkpddi::IsBoundTarget(vkpddi::Image const*)
+vkpddi::SurfaceImage(unsigned int)
+vkpddi::QueueEnd(bool)
+ngfx::vk::vkBindImageMemory
+vkpddi::BufferWrite(unsigned int, unsigned int, void const*, unsigned int, unsigned int)
+ngfx::VkErr(VkResult)
+ngfx::vk::LoadDevice(VkDevice_T*)
+ngfx::Core::Diag()
+ngfx::vk::vkGetPhysicalDeviceFormatProperties2
+vkpddi::Clear(unsigned int, unsigned int, float, unsigned int, bool)
+ngfx::vk::vkCmdBeginQuery
+ngfx::vk::vkGetPhysicalDeviceFeatures2
+vkpddi::SetScissor(int, int, int, int)
+ngfx::Core::DoneLoop()
+ngfx::vk::vkFreeCommandBuffers
+ngfx::vk::vkDestroyBuffer
+vkpddi::BufferCreate(unsigned int, bool)
+std::__ndk1::pair<std::__ndk1::__hash_iterator<std::__ndk1::__hash_node<std::__ndk1::__hash_value_type<unsigned int, vkpddi::ShaderUse>, void*>*>, bool> std::__ndk1::__hash_table<std::__ndk1::__hash_value_type<unsigned int, vkpddi::ShaderUse>, std::__ndk1::__unordered_map_hasher<unsigned int, std::__ndk1::__hash_value_type<unsigned int, vkpddi::ShaderUse>, std::__ndk1::hash<unsigned int>, std::__ndk1::equal_to<unsigned int>, true>, std::__ndk1::__unordered_map_equal<unsigned int, std::__ndk1::__hash_value_type<unsigned int, vkpddi::ShaderUse>, std::__ndk1::equal_to<unsigned int>, std::__ndk1::hash<unsigned int>, true>, std::__ndk1::allocator<std::__ndk1::__hash_value_type<unsigned int, vkpddi::ShaderUse> > >::__emplace_unique_key_args<unsigned int, std::__ndk1::piecewise_construct_t const&, std::__ndk1::tuple<unsigned int const&>, std::__ndk1::tuple<> >(unsigned int const&, std::__ndk1::piecewise_construct_t const&, std::__ndk1::tuple<unsigned int const&>&&, std::__ndk1::tuple<>&&)
+ngfx::vk::vkCmdSetPrimitiveRestartEnable
+ngfx::Bc3dStorage(VkFormat)
+ngfx::vk::vkMapMemory
+ngfx::vk::vkCmdBeginRendering
+vkpddi::NullTextureFreed(unsigned int)
+ngfx::vk::vkCmdCopyBuffer
+vkpddi::ShaderUsage(unsigned int)
+ngfx::vk::vkCreateFramebuffer
+vkpddi::OcclusionIssue(unsigned int, bool)
+vkpddi::BufferDestroy(unsigned int)
+void std::__ndk1::__split_buffer<ngfx::SlicePool::Pending*, std::__ndk1::allocator<ngfx::SlicePool::Pending*> >::emplace_back<ngfx::SlicePool::Pending*>(ngfx::SlicePool::Pending*&&)
+vkpddi::TextureCreate(vkpddi::TextureDesc const&)
+ngfx::vk::vkCreateInstance
+ngfx::vk::vkUpdateDescriptorSets
+ngfx::Core::RetireImage(VkImage_T*)
+vkpddi::ShadowPassBound()
+ngfx::vk::vkCreateCommandPool
+ngfx::Core::RetireBuffer(VkBuffer_T*)
+ngfx::SlicePool::Collect(unsigned long)
+ngfx::vk::vkResetFences
+ngfx::Core::Collect()
+ngfx::vk::vkGetPhysicalDeviceSurfaceFormatsKHR
+vkpddi::TextureSurface(unsigned int, unsigned int, unsigned int)
+vkpddi::GpuPassWork(unsigned int, unsigned int)
+ngfx::vk::vkGetDeviceProcAddr
+vkpddi::DrawTraceOn()
+ngfx::vk::vkCmdBlitImage2
+ngfx::SlicePool::Release(ngfx::Slice const&)
+ngfx::vk::vkEnumerateInstanceExtensionProperties
+ngfx::vk::vkCmdPipelineBarrier2
+ngfx::vk::vkCreateImage
+ngfx::vk::vkCmdSetDepthWriteEnable
+ngfx::vk::vkAllocateCommandBuffers
+ngfx::vk::vkCmdFillBuffer
+ngfx::vk::vkGetPhysicalDeviceSurfaceSupportKHR
+vkpddi::QueueChunkSerial()
+ngfx::vk::vkCmdBindDescriptorSets
+ngfx::vk::vkInvalidateMappedMemoryRanges
+void std::__ndk1::__split_buffer<ngfx::Core::Retired*, std::__ndk1::allocator<ngfx::Core::Retired*>&>::emplace_front<ngfx::Core::Retired*&>(ngfx::Core::Retired*&)
+vkpddi::FeedbackCopy(vkpddi::Image&, bool)
+ngfx::vk::vkCreateSwapchainKHR
+ngfx::vk::vkCmdCopyBufferToImage
+ngfx::vk::vkDestroyQueryPool
+ngfx::vk::vkCmdSetBlendConstants
+vkpddi::OcclusionResult(unsigned int, unsigned int*)
+ngfx::BcStorage(VkFormat)
+vkpddi::DrawIndexed(vkpddi::DrawInputs const&, unsigned int, unsigned int, int, unsigned int)
+void std::__ndk1::__split_buffer<ngfx::Core::Retired*, std::__ndk1::allocator<ngfx::Core::Retired*> >::emplace_back<ngfx::Core::Retired*>(ngfx::Core::Retired*&&)
+ngfx::g_debugOff
+ngfx::vk::vkCmdPushConstants
+ngfx::vk::vkDestroySurfaceKHR
+ngfx::vk::vkGetImageSubresourceLayout
+ngfx::vk::vkCmdSetFrontFace
+ngfx::vk::vkCmdDrawIndexed
+ngfx::vk::vkCreateDevice
+g_vkpddiPresentTid
+ngfx::vk::vkDestroyInstance
+ngfx::vk::vkEnumeratePhysicalDevices
+vkpddi::g_hitchUs
+vkpddi::NoteTargetsWritten()
+vkpddi::NullSurfaceFreed(unsigned int)
+vkpddi::ShadowDrawSkipped(unsigned int)
+ngfx::vk::vkGetSemaphoreCounterValue
+vkpddi::g_hitchCount
+ngfx::Core::MemoryReport()
+void std::__ndk1::__split_buffer<ngfx::SlicePool::Pending*, std::__ndk1::allocator<ngfx::SlicePool::Pending*>&>::emplace_front<ngfx::SlicePool::Pending*&>(ngfx::SlicePool::Pending*&)
+void std::__ndk1::__split_buffer<ngfx::Core::CmdBuf*, std::__ndk1::allocator<ngfx::Core::CmdBuf*> >::emplace_front<ngfx::Core::CmdBuf*>(ngfx::Core::CmdBuf*&&)
+ngfx::vk::vkCmdWriteTimestamp
+vkpddi::NullSurfaceLevel(unsigned int, unsigned int*, unsigned int*, unsigned int*)
+ngfx::vk::vkBindBufferMemory
+ngfx::BcConvert(VkFormat, VkFormat, unsigned char const*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned char*)
+ngfx::vk::vkCreateDescriptorSetLayout
+ngfx::vk::vkGetPhysicalDeviceProperties
+ngfx::fg::GameFrame(double)
+ngfx::IsAstc(VkFormat)
+void std::__ndk1::__hash_table<std::__ndk1::__hash_value_type<unsigned int, vkpddi::ShaderUse>, std::__ndk1::__unordered_map_hasher<unsigned int, std::__ndk1::__hash_value_type<unsigned int, vkpddi::ShaderUse>, std::__ndk1::hash<unsigned int>, std::__ndk1::equal_to<unsigned int>, true>, std::__ndk1::__unordered_map_equal<unsigned int, std::__ndk1::__hash_value_type<unsigned int, vkpddi::ShaderUse>, std::__ndk1::equal_to<unsigned int>, std::__ndk1::hash<unsigned int>, true>, std::__ndk1::allocator<std::__ndk1::__hash_value_type<unsigned int, vkpddi::ShaderUse> > >::__do_rehash<true>(unsigned long)
+vkpddi::PassForDraw(vkpddi::PassInfo&)
+vkpddi::NullVolumeLevel(unsigned int, unsigned int, unsigned int*, unsigned int*, unsigned int*, unsigned int*)
+vkpddi::DrawOverlay(VkCommandBuffer_T*, vkpddi::Image&, bool)
+ngfx::vk::vkAllocateMemory
+vkpddi::QueuePresentDone()
+vkpddi::NullMethodIsNop(unsigned int)
+ngfx::vk::vkCmdResetQueryPool
+ngfx::Core::Cmd()
+ngfx::CoreTimes(char*, unsigned long)
+vkpddi::PassBreak()
+vkpddi::SetRenderTargets(unsigned int const*, unsigned int, unsigned int, bool)
+void std::__ndk1::__split_buffer<ngfx::Core::CmdBuf*, std::__ndk1::allocator<ngfx::Core::CmdBuf*> >::emplace_back<ngfx::Core::CmdBuf*&>(ngfx::Core::CmdBuf*&)
+ngfx::Allocator::FindType(unsigned int, ngfx::MemUse) const
+vkpddi::SetViewport(float, float, float, float, float, float)
+ngfx::vk::vkBeginCommandBuffer
+HostVulkanGetInstanceProcAddr()
+ngfx::vk::vkGetPhysicalDeviceMemoryProperties
+ngfx::vk::vkCmdCopyQueryPoolResults
+ngfx::vk::vkDestroySwapchainKHR
+ngfx::Core::Retire(ngfx::Allocation const&)
+ngfx::vk::vkCmdBindIndexBuffer
+ngfx::vk::vkGetBufferMemoryRequirements
+ngfx::vk::vkDestroySampler
+ngfx::vk::vkCmdCopyImage
+ngfx::Core::RetireView(VkImageView_T*)
+ngfx::vk::vkCreateImageView
+ngfx::vk::vkDestroyDevice
+vkpddi::QueueFlush()
+ngfx::vk::vkCmdUpdateBuffer
+OpenDriverPicker(ANativeActivity*, std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > const&, DriverPlan const&)
+ngfx::vk::vkResetCommandPool
+ngfx::vk::vkCmdClearColorImage
+vkpddi::TextureBinding(unsigned int, vkpddi::TextureBind&)
+vkpddi::PotatoMarkTargets(bool)
+vkpddi::GetMode()

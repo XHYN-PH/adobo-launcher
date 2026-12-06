@@ -1,0 +1,10 @@
+mode=capture renderer=dxvk driver=turnip warmup=120 attempts_per_class=64
+CANDIDATE class=opaque frame=3505 vs=fffe0200 ps=ffff0201 zseed=0 primitives=128
+class=opaque attempt=1 frame=3505 primitives=128 shaders=152/223 buffers=3 textures=3 bytes=6191720 coverage=961 different_bytes=0
+SAVED class=opaque crc32=30b27036
+CANDIDATE class=skinned frame=3505 vs=fffe0300 ps=ffff0300 zseed=0 primitives=282
+REJECT class=skinned attempt=1 reason=isolated draw has insufficient visible RGB pixels
+CANDIDATE class=skinned frame=3537 vs=fffe0300 ps=ffff0300 zseed=0 primitives=9262
+class=skinned attempt=2 frame=3537 primitives=9262 shaders=817/625 buffers=4 textures=3 bytes=13514968 coverage=471 different_bytes=0
+SAVED class=skinned crc32=1ef36c71
+CAPTURE_COMPLETE opaque=1 skinned=1 attempts=1/2

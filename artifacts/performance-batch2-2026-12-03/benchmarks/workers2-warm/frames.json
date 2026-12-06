@@ -1,0 +1,69 @@
+{
+  "observed_frames": 1696,
+  "p50_ms": 16.886197,
+  "p95_ms": 21.561406,
+  "p99_ms": 22.649167,
+  "max_ms": 2980.785728,
+  "over_ms": {
+    "50": 3,
+    "100": 3,
+    "250": 2
+  },
+  "dropped_events": 21,
+  "missing_frame_ids": 0,
+  "slow_frames": [
+    {
+      "frame": 424,
+      "end_ns": 213378331974748,
+      "interval_ms": 2980.785728,
+      "present_ms": 4.273125,
+      "main_thread_kind_max_ms": {
+        "shadow_alloc": 1.519896,
+        "present": 4.147291
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 11.949948,
+        "wait_objects": 2980.785728
+      },
+      "covered_main_ms": 7.75776,
+      "unattributed_ms": 2973.027968
+    },
+    {
+      "frame": 451,
+      "end_ns": 213379771836466,
+      "interval_ms": 862.483073,
+      "present_ms": 1.323698,
+      "main_thread_kind_max_ms": {
+        "wait_objects": 0.518229,
+        "draw_call": 6.612812,
+        "present": 1.320781
+      },
+      "background_kind_max_ms": {
+        "vk_fence_wait": 7.240521,
+        "wait_objects": 862.483073
+      },
+      "covered_main_ms": 13.411043,
+      "unattributed_ms": 849.07203
+    },
+    {
+      "frame": 450,
+      "end_ns": 213378909353393,
+      "interval_ms": 135.151302,
+      "present_ms": 1.373802,
+      "main_thread_kind_max_ms": {
+        "present": 1.167447
+      },
+      "background_kind_max_ms": {
+        "wait_objects": 135.151302,
+        "vk_fence_wait": 1.601875
+      },
+      "covered_main_ms": 1.167447,
+      "unattributed_ms": 133.983855
+    }
+  ],
+  "limits": "Host-call intervals only. Nested timings are not added; covered time is their union. Background overlap is correlation, not proof of blocking. Unattributed time can include guest work, pacing, scheduling, uninstrumented I/O or waits. Dropped rows limit coverage.",
+  "begin_ns": 213375351189020,
+  "end_ns": 213407600277341,
+  "observed_s": 32.249088321,
+  "pid": "15168"
+}

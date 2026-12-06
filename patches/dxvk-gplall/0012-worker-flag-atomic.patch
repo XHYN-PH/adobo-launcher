@@ -1,0 +1,40 @@
+--- a/src/dxvk/dxvk_graphics.h
++++ b/src/dxvk/dxvk_graphics.h
+@@ -639,7 +639,7 @@
+     alignas(CACHE_LINE_SIZE)
+     dxvk::mutex                                   m_asyncMutex;
+ 
+-    bool                                          m_async = false;
++    std::atomic<bool>                             m_async = { false };
+ 
+     bool                                          gplAsyncCache;
+ 
+--- a/src/dxvk/dxvk_graphics.cpp
++++ b/src/dxvk/dxvk_graphics.cpp
+@@ -1104,7 +1104,7 @@
+ 
+        if (!instance) {
+         if (useAsync) {
+-          m_async = true;
++          m_async.store(true, std::memory_order_release);
+           lock.unlock();
+ 
+           m_workers->compileGraphicsPipeline(this, state, DxvkPipelinePriority::High);
+@@ -1151,7 +1151,7 @@
+ 
+       // Do not compile if this pipeline can be fast linked. This essentially
+       // disables the state cache for pipelines that do not benefit from it.
+-      if (!gplAsyncCache && !m_async && this->canCreateBasePipeline(state))
++      if (!gplAsyncCache && !m_async.load(std::memory_order_acquire) && this->canCreateBasePipeline(state))
+         return;
+ 
+       // Prevent other threads from adding new instances and check again
+@@ -1430,7 +1430,7 @@
+       entry.first->second.pipeline = handle;
+       entry.first->second.status.store(status, std::memory_order_release);
+ 
+-      m_async = false;
++      m_async.store(false, std::memory_order_release);
+ 
+       return handle;
+     } else {

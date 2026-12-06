@@ -1,0 +1,157 @@
+{
+  "roadmap_items": [
+    4,
+    5
+  ],
+  "device": "V2425A/PD2425, SM8650/Adreno750, Android17",
+  "serial": "10CF9U16AP005KP",
+  "renderer": "SDL3 3.4.20 / DXVK-GPLALL 2.6.9-1 + seven local patches / Qualcomm system Vulkan0.762.49",
+  "async": false,
+  "addons_enabled": 0,
+  "render_resolution": [
+    1600,
+    720
+  ],
+  "cpu_profile_manifest": "artifacts/cpu-optimization-2026-11-26/training/manifest.json",
+  "final_build": {
+    "apk": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cache-scheduling-2026-11-26/Left4Dead2-v86-cache-scheduling-arm64.apk",
+    "sha256": "7635a9eb1bb0ef069d1c3f409d128daf7d856f382062d9de9c8e52406572bf9e",
+    "cpu_profile_manifest": "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/cpu-optimization-2026-11-26/training/manifest.json",
+    "cpu_profile_manifest_sha256": "a0496c26334549397ca3fbb8e058d92d698d87a5e7c5159ee94c842bd74a64e6"
+  },
+  "native_identity": {
+    "renderer_source_stripped_sha256": "742de147c8a05ec4f236000096ae7bff11352018259075508e7de75fc8a2e40c",
+    "renderer_apk_sha256": "742de147c8a05ec4f236000096ae7bff11352018259075508e7de75fc8a2e40c",
+    "main_source_build_id": "c747381206aea44521978743d376e6bb9cc6e85e",
+    "main_apk_build_id": "c747381206aea44521978743d376e6bb9cc6e85e",
+    "no_hard_performance_hint_imports": true
+  },
+  "default_policy": {
+    "hints": false,
+    "affinity": "existing fast guest cluster; temporary affinity override removed"
+  },
+  "smoke": {
+    "resume": {
+      "time": "2026-11-26T02:28:10.408567+00:00",
+      "serial": "10CF9U16AP005KP",
+      "initial_pid": "14136",
+      "final_pid": "14136",
+      "sample_seconds": 10,
+      "same_process_alive": true,
+      "fatal_detected": false,
+      "renderer_error_detected": false
+    },
+    "reset-low": {
+      "time": "2026-11-26T02:28:29.974334+00:00",
+      "serial": "10CF9U16AP005KP",
+      "initial_pid": "14136",
+      "final_pid": "14136",
+      "sample_seconds": 10,
+      "same_process_alive": true,
+      "fatal_detected": false,
+      "renderer_error_detected": false
+    },
+    "reset-restored": {
+      "time": "2026-11-26T02:31:56.273688+00:00",
+      "serial": "10CF9U16AP005KP",
+      "initial_pid": "14136",
+      "final_pid": "14136",
+      "sample_seconds": 10,
+      "same_process_alive": true,
+      "fatal_detected": false,
+      "renderer_error_detected": false
+    },
+    "active-ai-1": {
+      "time": "2026-11-26T02:34:04.180039+00:00",
+      "serial": "10CF9U16AP005KP",
+      "initial_pid": "14136",
+      "final_pid": "14136",
+      "sample_seconds": 30,
+      "same_process_alive": true,
+      "fatal_detected": false,
+      "renderer_error_detected": false
+    },
+    "active-ai-2": {
+      "time": "2026-11-26T02:34:38.263204+00:00",
+      "serial": "10CF9U16AP005KP",
+      "initial_pid": "14136",
+      "final_pid": "14136",
+      "sample_seconds": 30,
+      "same_process_alive": true,
+      "fatal_detected": false,
+      "renderer_error_detected": false
+    },
+    "normal-startup-1": {
+      "time": "2026-11-26T02:37:05.841892+00:00",
+      "serial": "10CF9U16AP005KP",
+      "initial_pid": "17630",
+      "final_pid": "17630",
+      "sample_seconds": 30,
+      "same_process_alive": true,
+      "fatal_detected": false,
+      "renderer_error_detected": false
+    },
+    "normal-startup-2": {
+      "time": "2026-11-26T02:37:18.150425+00:00",
+      "serial": "10CF9U16AP005KP",
+      "initial_pid": "17630",
+      "final_pid": "17630",
+      "sample_seconds": 10,
+      "same_process_alive": true,
+      "fatal_detected": false,
+      "renderer_error_detected": false
+    }
+  },
+  "combat_last12_windows_max_interval_ms": 822.093,
+  "combat_present_failures": 0,
+  "final_cache": [
+    {
+      "file": "cache/l4d2-pipelines/l4d2-v1-20803-1124406273-2150604849-1aa4ba0f435100000000011405430000.vkcache",
+      "binary_bytes": 7403622,
+      "sha256": "3473e4b62ec09507b946264a1908edfca66b221df1be88272309a44c0fee707e",
+      "envelope_and_vulkan_header_valid": true
+    }
+  ],
+  "final_device_state": {
+    "installed_apk_sha256": "7635a9eb1bb0ef069d1c3f409d128daf7d856f382062d9de9c8e52406572bf9e",
+    "normal_cmdline_restored": true,
+    "enabled_addons": 0,
+    "addon_entries": 73,
+    "test_scripts_removed": true,
+    "private_performance_override_removed": true,
+    "legacy_allcores_flag_enabled": false,
+    "game_stopped_after_testing": true,
+    "vulkan_binary_cache_retained": true
+  },
+  "limitations": [
+    "Held static scene is not a matched combat benchmark or campaign-wide FPS result.",
+    "Window p99 means are not a pooled whole-run percentile.",
+    "Pipeline-call durations can overlap and are not elapsed load time or CPU/GPU execution time.",
+    "v84 affinity restore returned success but live mask stayed prime-only; actual masks are retained and the override was removed.",
+    "Native older-Android and other-GPU hardware acceptance remains open.",
+    "Normal startup was observed only through 40 seconds of loading; intro decoder/audio activity is logged, not a complete menu-video acceptance run."
+  ],
+  "source_sha256": {
+    "runtime/entry.c": "6f720febcf014fe38ec84e3c4f5eaae20a62accad6196137a4206a0246fc3363",
+    "runtime/performance.c": "ea0c71684a575a47ae4ea5deda22b3dc8a6923e92d69191d766d1c26e52dcca5",
+    "runtime/performance.h": "be194f0644ea6925436b8209de24ac137b8557c2175ad8fd7cf2442c972950c7",
+    "runtime/frame_work.h": "930f422fdb26cd541805139340d2e69f697b67c25cfc935ee4c286d0da6dcff8",
+    "runtime/platform_sdl.c": "25417450cacfac4cf897f7f1b5a65dd79710fab336c10447b0dedc14cc8325eb",
+    "runtime/shims/kernel32.c": "ed3e7b843c38aa9a1f5399d82b37a4af61f9ffe715173749103354117fd896be",
+    "runtime/d3d9_bridge.cpp": "65121e96202342c5cfd804164b0a23853dd7ce635894bc1360299bf99fc1d7af",
+    "android/app/build.gradle": "e23ec1f66eaf73da3acdf20b53b3ae430408072a63363cebc4f5bb6df409fc08",
+    "android/app/src/main/assets/licenses/renderer-build.json": "8c4ddd6cea66209e3582c7a5685927104ee1b18a0e28c7881bff42068556faa6",
+    "docs/BUILD_GUIDE.md": "f1e658b12ddeceb4738853184e9e28713265cad4bbe91c69e8e7c5c8b2835a3c",
+    "docs/STABILITY_STATUS.md": "f63107a6597f5cb6b18b9a2cfef725e8eafa0ae58c16a4c1245e791e722ee935",
+    "patches/dxvk-gplall/0006-persistent-vulkan-pipeline-cache.patch": "45c246fc3ce610b11a1ef5b11912dd125327897e662e2a903e858c3ec5ab7f18",
+    "patches/dxvk-gplall/0007-deduplicate-state-cache-prewarm.patch": "de05a7cf4ef5636736a61b8744bdeb72d42c0ca4f32dea0dd2e86a78ce3bd775",
+    "tools/tests/pipeline_cache_file_test.cpp": "2d6e130f0298bcb770591e35f9556e3d790ce3a1e95ebe054c77b9ef8de320d1",
+    "tools/tests/pipeline_cache_test.py": "13afca820238dae5db38135e68837305c7a97db24b728227ccde005db5693399",
+    "tools/tests/pipeline_cache_test.cpp": "19b04004ef3b8be90ef27fbff3ebec3afc395bfe67e7736b898b7b3a1b90a911",
+    "tools/tests/state_cache_prewarm_test.py": "6c8e4df76e1978209a4bd65d39b57683c4d77e4a0a41e1b1d01fd627fabcae77",
+    "tools/tests/state_cache_prewarm_test.cpp": "1e2e9651acf2f888ea58a39db17d94e1a1495e68c962fd4c5f80d5c1fd2f0baa",
+    "tools/tests/frame_work_test.c": "c4fe3c52c56685a77881b64a167dc7afedb489fb3d34dd84a0d1ac80e22d4367",
+    "tools/tests/frame_threads_test.c": "1655785987aea205cedd8e667db9c329ba5f6b5846411d9407c43a7f441f72a7",
+    "tools/tests/frame_threads_test.py": "9fdd2137fe4ac5b4b30e3b1fba2ec00404f0cc24311174680bc0ab1894850f11"
+  }
+}

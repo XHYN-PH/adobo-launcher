@@ -1,0 +1,471 @@
+[pixel shader]
+float cond;
+
+float4 main() : sv_target
+{
+    float4 a = {1, 2, 3, 4};
+    float4 b;
+
+    // invalidate a
+    if (cond)
+        a = float4(-1, -2, -3, -4);
+
+    b = a;
+    a.y = 357;
+    return b.y;
+}
+
+[test]
+write cbv-0 (0) f32(0.0)
+draw quad
+probe (0, 0) f32(2.0, 2.0, 2.0, 2.0)
+write cbv-0 (0) f32(1.0)
+draw quad
+probe (0, 0) f32(-2.0, -2.0, -2.0, -2.0)
+
+[pixel-shader]
+float cond;
+
+float4 main() : sv_target
+{
+    float2 r = {1, 2};
+    float2 tmp;
+
+    // invalidate r
+    if (cond)
+        r = float2(10, 20);
+
+    tmp = r;
+    r = tmp;
+    return r.y;
+}
+
+[test]
+write cbv-0 (0) f32(0.0)
+draw quad
+probe (0, 0) f32(2.0, 2.0, 2.0, 2.0)
+write cbv-0 (0) f32(1.0)
+draw quad
+probe (0, 0) f32(20.0, 20.0, 20.0, 20.0)
+
+[pixel-shader]
+float cond;
+
+float4 main() : sv_target
+{
+    float2 r = {3, 4};
+
+    // invalidate r
+    if (cond)
+        r = float2(30, 40);
+
+    r = r;
+    r = float2(1, r.y);
+
+    return float4(r, 0, 0);
+}
+
+[test]
+write cbv-0 (0) f32(0.0)
+draw quad
+probe (0, 0) f32(1.0, 4.0, 0.0, 0.0)
+write cbv-0 (0) f32(1.0)
+draw quad
+probe (0, 0) f32(1.0, 40.0, 0.0, 0.0)
+
+[pixel-shader]
+float x[6];
+float y[3];
+uint4 i;
+
+float4 main() : sv_target
+{
+    float4 r;
+    float z[3][2];
+
+    z[0][0] = x[0];
+    z[1][0] = x[1];
+    z[2][0] = x[2];
+    z[0][1] = x[1];
+    z[1][1] = x[3];
+    z[2][1] = x[5];
+
+    r.x = z[i.x][0];
+    r.y = z[i.y][1];
+
+    z[0][1] = y[2];
+    z[1][1] = y[1];
+    z[2][1] = y[0];
+
+    r.z = z[i.z][1];
+
+    z[2][0] = x[1];
+    z[2][1] = x[5];
+
+    r.w = z[2][i.w];
+
+    return r;
+}
+
+[test]
+write cbv-0  (0) f32( 1.0)
+write cbv-0  (4) f32( 2.0)
+write cbv-0  (8) f32( 3.0)
+write cbv-0 (12) f32( 4.0)
+write cbv-0 (16) f32( 5.0)
+write cbv-0 (20) f32( 6.0)
+write cbv-0 (24) f32(-1.0)
+write cbv-0 (28) f32(-2.0)
+write cbv-0 (32) f32(-3.0)
+if(sm<4)  write cbv-0 (36) f32(0, 1, 2, 0)
+if(sm>=4) write cbv-0 (36) u32(0, 1, 2, 0)
+draw quad
+probe (0, 0) f32(1.0, 4.0, -1.0, 2.0)
+if(sm<4)  write cbv-0 (36) f32(2, 0, 1, 1)
+if(sm>=4) write cbv-0 (36) u32(2, 0, 1, 1)
+draw quad
+probe (0, 0) f32(3.0, 2.0, -2.0, 6.0)
+
+[pixel-shader]
+float x[4];
+uint4 i;
+
+float4 main() : sv_target
+{
+    float y[2][2];
+
+    y[0][0] = x[0 + 2*0];
+    y[0][1] = x[0 + 2*1];
+    y[1][0] = x[1 + 2*0];
+    y[1][1] = x[1 + 2*1];
+
+    return y[i.x][i.y];
+}
+
+[test]
+write cbv-0  (0) f32(1.0)
+write cbv-0  (4) f32(2.0)
+write cbv-0  (8) f32(3.0)
+write cbv-0 (12) f32(4.0)
+if(sm<4)  write cbv-0 (16) f32(0, 1, 0, 0)
+if(sm>=4) write cbv-0 (16) u32(0, 1, 0, 0)
+draw quad
+probe (0, 0) f32(3.0, 3.0, 3.0, 3.0)
+if(sm<4)  write cbv-0 (16) f32(1, 1, 0, 0)
+if(sm>=4) write cbv-0 (16) u32(1, 1, 0, 0)
+draw quad
+probe (0, 0) f32(4.0, 4.0, 4.0, 4.0)
+
+% Copy-prop is currently unable to propagate the following,
+% as structs don't yet support dynamic indexing.
+[pixel-shader]
+struct s
+{
+    float4 a, b;
+};
+
+struct s x;
+uint4 i;
+
+float4 main() : sv_target
+{
+    float4 y[2] = {x.a, x.b};
+    return y[i.x];
+}
+
+[test]
+write cbv-0 (0) f32(2.0, 2.0, 2.0, 2.0)
+write cbv-0 (4) f32(3.0, 3.0, 3.0, 3.0)
+if(sm<4)  write cbv-0 (8) f32(0, 0, 0, 0)
+if(sm>=4) write cbv-0 (8) u32(0, 0, 0, 0)
+draw quad
+probe (0, 0) f32(2.0, 2.0, 2.0, 2.0)
+if(sm<4)  write cbv-0 (8) f32(1, 0, 0, 0)
+if(sm>=4) write cbv-0 (8) u32(1, 0, 0, 0)
+draw quad
+probe (0, 0) f32(3.0, 3.0, 3.0, 3.0)
+
+% OOB indexes are illegal, but sm < 6 allows them in dead code.
+% We need copy-prop to know if the code is dead.
+% This means copy-prop needs to be able to handle OOB indexes.
+[pixel-shader fail(sm>=6)]
+float4 main() : sv_target
+{
+    static float4 arr[4];
+    bool x = false;
+
+    if (x)
+    {
+        arr[100] = 0;
+        return arr[100];
+    }
+
+    return 0;
+}
+
+[pixel shader]
+float a;
+
+float4 main() : sv_target
+{
+    float arr[2][2] = {1, 2, 3, 4};
+
+    if (a > 0)
+        arr[1][1] = 5;
+
+    return float4(arr[0][0], arr[0][1], arr[1][0], arr[1][1]);
+}
+
+[test]
+write cbv-0 (0) f32(11.0)
+draw quad
+probe (0, 0) f32(1, 2, 3, 5)
+
+% Copy-prop should not propagate a non-constant index into a vector,
+% as the latter may be lowered to a dot product, which reads the other
+% components such as inf or nan.
+
+[pixel-shader]
+float4 v;
+uint i;
+
+float4 main() : sv_target
+{
+    float a[2] = {v[0], v[1]};
+    return a[i];
+}
+
+[test]
+write cbv-0 (0) f32(1.0, 2.0, inf, 0.0)
+if(sm<4)  write cbv-0 (4) f32(0)
+if(sm>=4) write cbv-0 (4) u32(0)
+draw quad
+probe (0, 0) f32(1.0, 1.0, 1.0, 1.0)
+if(sm<4)  write cbv-0 (4) f32(1)
+if(sm>=4) write cbv-0 (4) u32(1)
+draw quad
+probe (0, 0) f32(2.0, 2.0, 2.0, 2.0)
+
+[pixel-shader]
+row_major float2x3 m;
+uint i;
+
+float4 main() : sv_target
+{
+    float a[2] = {m[0][0], m[1][0]};
+    float b[2] = {m[0][0], m[0][1]};
+    return float4(a[i], b[i], 0, 0);
+}
+
+[test]
+write cbv-0 (0) f32(1.0, 2.0, inf, 0.0)
+write cbv-0 (4) f32(3.0, 4.0, inf, 0.0)
+if(sm<4)  write cbv-0 (8) f32(0)
+if(sm>=4) write cbv-0 (7) u32(0)
+draw quad
+probe (0, 0) f32(1.0, 1.0, 0.0, 0.0)
+if(sm<4)  write cbv-0 (8) f32(1)
+if(sm>=4) write cbv-0 (7) u32(1)
+draw quad
+probe (0, 0) f32(3.0, 2.0, 0.0, 0.0)
+
+[pixel-shader]
+column_major float3x2 m;
+uint i;
+
+float4 main() : sv_target
+{
+    float a[2] = {m[0][0], m[1][0]};
+    float b[2] = {m[0][0], m[0][1]};
+    return float4(a[i], b[i], 0, 0);
+}
+
+[test]
+write cbv-0 (0) f32(1.0, 3.0, inf, 0.0)
+write cbv-0 (4) f32(2.0, 4.0, inf, 0.0)
+if(sm<4)  write cbv-0 (8) f32(0)
+if(sm>=4) write cbv-0 (7) u32(0)
+draw quad
+probe (0, 0) f32(1.0, 1.0, 0.0, 0.0)
+if(sm<4)  write cbv-0 (8) f32(1)
+if(sm>=4) write cbv-0 (7) u32(1)
+draw quad
+probe (0, 0) f32(3.0, 2.0, 0.0, 0.0)
+
+% Write to the source between a load and a later swizzle of the load.
+[pixel-shader fail(sm<4) todo(sm<4)]
+uint i;
+
+float4 main() : sv_target
+{
+    float x[2] = {0, 0};
+    x[i] = 1;
+    float2 a[2] = {{x[0], 0}, {x[1], 0}};
+
+    float2 r = a[i];
+    x[i] = 5;
+
+    return float4(r.x, x[0], x[1], 0);
+}
+
+[test]
+write cbv-0 (0) u32(0)
+draw quad
+probe (0, 0) f32(1.0, 5.0, 0.0, 0.0)
+write cbv-0 (0) u32(1)
+draw quad
+probe (0, 0) f32(1.0, 0.0, 5.0, 0.0)
+
+% Copy-prop of non-constant derefs must not create a load from a variable that
+% has been written since the propagated value was read.
+
+[pixel-shader fail(sm<4) todo(sm<4)]
+float x[2];
+uint i;
+
+float4 main() : sv_target
+{
+    float a[2] = x;
+    a[i]++;
+    a = a;
+    return a[i];
+}
+
+[test]
+write cbv-0 (0) f32(1.0)
+write cbv-0 (4) f32(5.0)
+write cbv-0 (5) u32(0)
+draw quad
+probe (0, 0) f32(2.0, 2.0, 2.0, 2.0)
+write cbv-0 (5) u32(1)
+draw quad
+probe (0, 0) f32(6.0, 6.0, 6.0, 6.0)
+
+% Calling f(inout b) twice creates a self-copy for b after folding.
+[pixel-shader fail(sm<4) todo(sm<4)]
+float x[2];
+uint i;
+
+void f(inout float b[2])
+{
+    b[i]++;
+}
+
+float4 main() : sv_target
+{
+    float a[2] = x;
+    f(a);
+    f(a);
+    return a[i];
+}
+
+[test]
+write cbv-0 (0) f32(1.0)
+write cbv-0 (4) f32(5.0)
+write cbv-0 (5) u32(0)
+draw quad
+probe (0, 0) f32(3.0, 3.0, 3.0, 3.0)
+write cbv-0 (5) u32(1)
+draw quad
+probe (0, 0) f32(7.0, 7.0, 7.0, 7.0)
+
+[pixel-shader fail(sm<4) todo(sm<4)]
+float x[2];
+uint i;
+
+float4 main() : sv_target
+{
+    float a[2] = x;
+    a[i]++;
+
+    float t = a[0];
+    a[0] = a[1];
+    a[1] = t;
+
+    return a[i];
+}
+
+[test]
+write cbv-0 (0) f32(1.0)
+write cbv-0 (4) f32(5.0)
+write cbv-0 (5) u32(0)
+draw quad
+probe (0, 0) f32(5.0, 5.0, 5.0, 5.0)
+write cbv-0 (5) u32(1)
+draw quad
+probe (0, 0) f32(1.0, 1.0, 1.0, 1.0)
+
+[pixel-shader fail(sm<4) todo(sm<4)]
+float x[2], y[2];
+uint i;
+
+float4 main() : sv_target
+{
+    float a[2] = x;
+    float b[2] = y;
+    a[i]++;
+    b[i]++;
+
+    float t[2] = a;
+    a = b;
+    b = t;
+
+    return a[i];
+}
+
+[test]
+write cbv-0  (0) f32(1.0)
+write cbv-0  (4) f32(5.0)
+write cbv-0  (8) f32(10.0)
+write cbv-0 (12) f32(20.0)
+write cbv-0 (13) u32(0)
+draw quad
+winbug(amd & sm>=6) probe (0, 0) f32(11.0, 11.0, 11.0, 11.0)
+write cbv-0 (13) u32(1)
+draw quad
+winbug(amd & sm>=6) probe (0, 0) f32(21.0, 21.0, 21.0, 21.0)
+
+[pixel-shader fail(sm<4) todo(sm<4)]
+float x[2][2];
+uint i;
+
+float4 main() : sv_target
+{
+    float a[2][2] = x;
+    a[i][i]++;
+
+    a[0][0] = a[0][0];
+    float t = a[0][1];
+    a[0][1] = a[1][0];
+    a[1][0] = t;
+
+    return a[i][0];
+}
+
+[test]
+write cbv-0  (0) f32(1.0)
+write cbv-0  (4) f32(5.0)
+write cbv-0  (8) f32(7.0)
+write cbv-0 (12) f32(9.0)
+write cbv-0 (13) u32(0)
+draw quad
+probe (0, 0) f32(2.0, 2.0, 2.0, 2.0)
+write cbv-0 (13) u32(1)
+draw quad
+probe (0, 0) f32(5.0, 5.0, 5.0, 5.0)
+
+[require]
+shader model < 5.1
+options: backcompat
+
+[pixel-shader]
+sampler s;
+Texture2D t1, t2;
+
+float4 main() : sv_target
+{
+    Texture2D t = t1;
+    t1 = t2;
+    t2 = t;
+    return t1.Sample(s, float2(0, 0)) + t2.Sample(s, float2(0, 0));
+}

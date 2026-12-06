@@ -1,0 +1,199 @@
+{
+  "returncode": 1,
+  "executed_all_with_resource_roundtrip": true,
+  "numeric_pass": false,
+  "bound": 2,
+  "sanitizers": "ASan/UBSan, uninstrumented driver",
+  "sanitizer_clean": true,
+  "gpu_validation_layer": false,
+  "video_driver": "offscreen",
+  "icd": "/usr/share/vulkan/icd.d/intel_icd.json",
+  "baseline": "artifacts/native-menu-draws-2026-11-29/host-gpu/final-source/result.json",
+  "baseline_outputs_match": true,
+  "rows": [
+    {
+      "fixture": "artifacts/native-menu-draws-2026-11-29/system-capture/native_menu_20261129_b/menu-000.l4draw",
+      "max_error": 1,
+      "different_bytes": 29336,
+      "coverage": 1149681,
+      "rgba_fnv": "395aa5abbb781bb8",
+      "pixel_pass": true,
+      "sha256": "870c347d6448a78b5f0e2da0d4bc5f540b7551421d87cd62c06daa54b8c42913",
+      "baseline_output_match": true
+    },
+    {
+      "fixture": "artifacts/native-menu-draws-2026-11-29/system-capture/native_menu_20261129_b/menu-001.l4draw",
+      "max_error": 1,
+      "different_bytes": 3770,
+      "coverage": 41530,
+      "rgba_fnv": "f0595fb2c5aaae95",
+      "pixel_pass": true,
+      "sha256": "0277737991016242b7a45572d02e372b1d1500227183233d2c36ecae9ec26d62",
+      "baseline_output_match": true
+    },
+    {
+      "fixture": "artifacts/native-menu-draws-2026-11-29/system-capture/native_menu_20261129_b/menu-002.l4draw",
+      "max_error": 3,
+      "different_bytes": 25314,
+      "coverage": 52326,
+      "rgba_fnv": "a83451a69d707a23",
+      "pixel_pass": false,
+      "sha256": "42bb6a6f752b23f951b434c1dcf71abc270c4ce5c4cc11fb4b264b1522042e96",
+      "baseline_output_match": true
+    },
+    {
+      "fixture": "artifacts/native-menu-draws-2026-11-29/system-capture/native_menu_20261129_b/menu-003.l4draw",
+      "max_error": 4,
+      "different_bytes": 12885,
+      "coverage": 25814,
+      "rgba_fnv": "22407515bf136542",
+      "pixel_pass": false,
+      "sha256": "a69f05183ce7e455b05cec1830a0b0c45102537afe425aa5c87c2d1d2cb71b08",
+      "baseline_output_match": true
+    },
+    {
+      "fixture": "artifacts/native-menu-draws-2026-11-29/system-capture/native_menu_20261129_b/menu-004.l4draw",
+      "max_error": 2,
+      "different_bytes": 6531,
+      "coverage": 16522,
+      "rgba_fnv": "b3a43f9422e2622f",
+      "pixel_pass": true,
+      "sha256": "146256ad32e2a286e7b9ff832929fa1d3eb88432a423c0b4d2b56719b946abd1",
+      "baseline_output_match": true
+    },
+    {
+      "fixture": "artifacts/native-menu-draws-2026-11-29/system-capture/native_menu_20261129_b/menu-005.l4draw",
+      "max_error": 1,
+      "different_bytes": 165,
+      "coverage": 721,
+      "rgba_fnv": "3d16bf133f0b2226",
+      "pixel_pass": true,
+      "sha256": "2d5f2e019e102cc93f162efdcef45038ab6b3cdd38b5494260479e080b961fb8",
+      "baseline_output_match": true
+    },
+    {
+      "fixture": "artifacts/native-menu-draws-2026-11-29/system-capture/native_menu_20261129_b/menu-006.l4draw",
+      "max_error": 2,
+      "different_bytes": 7134,
+      "coverage": 16379,
+      "rgba_fnv": "0d9c71ebf7f6b82b",
+      "pixel_pass": true,
+      "sha256": "3d884d2fa311374ae0e33917411ad17d1304ff0a796dcc7524ebc43bca985cd3",
+      "baseline_output_match": true
+    },
+    {
+      "fixture": "artifacts/native-menu-draws-2026-11-29/system-capture/native_menu_20261129_b/menu-007.l4draw",
+      "max_error": 2,
+      "different_bytes": 7325,
+      "coverage": 16614,
+      "rgba_fnv": "5008d00e9be1f4d8",
+      "pixel_pass": true,
+      "sha256": "73ce56d90c5ff98397adef2f687875c78673223c9570b28cd19efd09bbfb1ade",
+      "baseline_output_match": true
+    },
+    {
+      "fixture": "artifacts/native-menu-draws-2026-11-29/turnip-capture/native_menu_20261129_a/menu-000.l4draw",
+      "max_error": 1,
+      "different_bytes": 24495,
+      "coverage": 1149680,
+      "rgba_fnv": "6f07b4ad1352352c",
+      "pixel_pass": true,
+      "sha256": "8602c37b3e5135c08a774169de2fcda010bbbb98823145920d858596725016d6",
+      "baseline_output_match": true
+    },
+    {
+      "fixture": "artifacts/native-menu-draws-2026-11-29/turnip-capture/native_menu_20261129_a/menu-001.l4draw",
+      "max_error": 1,
+      "different_bytes": 3372,
+      "coverage": 41530,
+      "rgba_fnv": "f0595fb2c5aaae95",
+      "pixel_pass": true,
+      "sha256": "0277737991016242b7a45572d02e372b1d1500227183233d2c36ecae9ec26d62",
+      "baseline_output_match": true
+    },
+    {
+      "fixture": "artifacts/native-menu-draws-2026-11-29/turnip-capture/native_menu_20261129_a/menu-002.l4draw",
+      "max_error": 2,
+      "different_bytes": 23816,
+      "coverage": 52326,
+      "rgba_fnv": "a83451a69d707a23",
+      "pixel_pass": true,
+      "sha256": "42bb6a6f752b23f951b434c1dcf71abc270c4ce5c4cc11fb4b264b1522042e96",
+      "baseline_output_match": true
+    },
+    {
+      "fixture": "artifacts/native-menu-draws-2026-11-29/turnip-capture/native_menu_20261129_a/menu-003.l4draw",
+      "max_error": 4,
+      "different_bytes": 11001,
+      "coverage": 25814,
+      "rgba_fnv": "22407515bf136542",
+      "pixel_pass": false,
+      "sha256": "a69f05183ce7e455b05cec1830a0b0c45102537afe425aa5c87c2d1d2cb71b08",
+      "baseline_output_match": true
+    },
+    {
+      "fixture": "artifacts/native-menu-draws-2026-11-29/turnip-capture/native_menu_20261129_a/menu-004.l4draw",
+      "max_error": 2,
+      "different_bytes": 6340,
+      "coverage": 16522,
+      "rgba_fnv": "b3a43f9422e2622f",
+      "pixel_pass": true,
+      "sha256": "146256ad32e2a286e7b9ff832929fa1d3eb88432a423c0b4d2b56719b946abd1",
+      "baseline_output_match": true
+    },
+    {
+      "fixture": "artifacts/native-menu-draws-2026-11-29/turnip-capture/native_menu_20261129_a/menu-005.l4draw",
+      "max_error": 1,
+      "different_bytes": 165,
+      "coverage": 721,
+      "rgba_fnv": "3d16bf133f0b2226",
+      "pixel_pass": true,
+      "sha256": "2d5f2e019e102cc93f162efdcef45038ab6b3cdd38b5494260479e080b961fb8",
+      "baseline_output_match": true
+    },
+    {
+      "fixture": "artifacts/native-menu-draws-2026-11-29/turnip-capture/native_menu_20261129_a/menu-006.l4draw",
+      "max_error": 2,
+      "different_bytes": 6747,
+      "coverage": 16379,
+      "rgba_fnv": "0d9c71ebf7f6b82b",
+      "pixel_pass": true,
+      "sha256": "3d884d2fa311374ae0e33917411ad17d1304ff0a796dcc7524ebc43bca985cd3",
+      "baseline_output_match": true
+    },
+    {
+      "fixture": "artifacts/native-menu-draws-2026-11-29/turnip-capture/native_menu_20261129_a/menu-007.l4draw",
+      "max_error": 2,
+      "different_bytes": 7015,
+      "coverage": 16614,
+      "rgba_fnv": "5008d00e9be1f4d8",
+      "pixel_pass": true,
+      "sha256": "73ce56d90c5ff98397adef2f687875c78673223c9570b28cd19efd09bbfb1ade",
+      "baseline_output_match": true
+    }
+  ],
+  "sources": {
+    "runtime/renderers/native_vulkan/context.cpp": "09275b2bcf2e9dbb670cfae47a43c11039f6e98727af42d5f10675ef11ac8b6d",
+    "runtime/renderers/native_vulkan/fixture_present.cpp": "4836bc3531c92e1f9d1c38ee466a79ae206448f0af40f5e34f9696e83af1ca59",
+    "runtime/renderers/native_vulkan/texture_resources.cpp": "67163fb2677eddba1dc9c78f42a91ea196e0eedc122630bd37ad76974efa3bf2",
+    "runtime/renderers/native_vulkan/ui_state.cpp": "9039039c32995d1c5430e5ce3173e0f2c84f1139e292e1c868ca629ceaf1ebc8",
+    "runtime/renderers/native_vulkan/device_state.cpp": "2347b0ef4e79fdc063c2739da3d0021136593e257da181d43059e2eebc1ba247",
+    "runtime/renderers/native_vulkan/object_resources.cpp": "803a0e96a89fd7c9544c5a4f8722d2b318bee4831127e68dd7b776e2c73dec7b",
+    "runtime/renderers/native_vulkan/object_resources.h": "db0914581a83b3a5a5e53acc715af99dea1827216ecfed536216bc5a5bb82a5f",
+    "runtime/renderers/native_vulkan/device_state.h": "b81d7e861e0f3f633d29950e0d639aadd7603c1953c26b00c85ad1added45488",
+    "runtime/renderers/native_vulkan/fixture.cpp": "81677dcb952c9857f942866622fe5e6185e67836ec590102b596a5a375a4357a",
+    "runtime/renderers/native_vulkan/fixture_data.h": "359ba55afe0e84700566b81485d48a4b646115d46806bd2de1c747f16633f6ac",
+    "runtime/renderers/native_vulkan/fixture_pipeline.h": "856bfd270f192c8045be42e652debd21d315adb67e6dad48676480b27bba9c4a",
+    "tools/tests/native_object_fixture.h": "0be9d65ae98305f902c823e4b80330bfed080912270efd95ae6205948c3adc45",
+    "tools/tests/native_object_gpu_test.py": "d315ddc91b37ab70a5e8241d5d76b5fd804ef46489dfe7bc90e51f9dfbe64a2b",
+    "tools/tests/native_fixture_gpu_test.cpp": "377206eb194fb6d39eba3b93196a6f6db83485815c09b7dd87f4797a0bb02077",
+    "tools/tests/d3d9_test_device.py": "6a261506229f94b84cc8d8970e312aa3c277212e7223190e76c2488a8d84c4ce",
+    "runtime/draw_fixture.h": "e0a98a4bda473cb0e56cefb2b920cbb0c79ade0a391a2d8d0db3192f5f9da908",
+    "runtime/d3d9_bcemu.cpp": "a45e9100e72f810e371e7b3b9f041b98467f820742c74c5d6f69e602185f7287",
+    "runtime/renderers/native_vulkan/shader_compiler.h": "31242b1eff74f58aca1e467de67940a6b3e760baecbafb12dfedf4ee5af08793",
+    "runtime/renderers/native_vulkan/shader_compiler.cpp": "5c327984eb3a13571782d0d747b3b29fd0cc2d8291d1441c6606c9621df666cf",
+    "runtime/renderers/native_vulkan/fixture_shader.h": "746d73c2ed92a173b0a90208696dd510ebffa973b22eb647a699766ac68df34e"
+  },
+  "runtime_compiler_library_sha256": "9d95e6114f33c4d98af29ade799a6341053473c2302f9b6c809436cbc59bb73e",
+  "all_runtime_compiles_byte_exact": true
+}

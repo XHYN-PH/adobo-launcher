@@ -1,0 +1,30 @@
+
+artifacts/cache-oom-profile-2026-12-03/system-symbols/libc.so:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+00000000000c7888 <rewinddir>:
+   c7888: d503233f     	paciasp
+   c788c: a9be7bfd     	stp	x29, x30, [sp, #-0x20]!
+   c7890: f9000bf3     	str	x19, [sp, #0x10]
+   c7894: 910003fd     	mov	x29, sp
+   c7898: b40001e0     	cbz	x0, 0xc78d4 <rewinddir+0x4c>
+   c789c: aa0003f3     	mov	x19, x0
+   c78a0: 91006000     	add	x0, x0, #0x18
+   c78a4: 9401c8ab     	bl	0x139b50 <pthread_mutex_lock@plt>
+   c78a8: b9400260     	ldr	w0, [x19]
+   c78ac: aa1f03e1     	mov	x1, xzr
+   c78b0: 2a1f03e2     	mov	w2, wzr
+   c78b4: 9401cc4f     	bl	0x13a9f0 <lseek@plt>
+   c78b8: f900067f     	str	xzr, [x19, #0x8]
+   c78bc: 91006260     	add	x0, x19, #0x18
+   c78c0: f908567f     	str	xzr, [x19, #0x10a8]
+   c78c4: f9400bf3     	ldr	x19, [sp, #0x10]
+   c78c8: a8c27bfd     	ldp	x29, x30, [sp], #0x20
+   c78cc: d50323bf     	autiasp
+   c78d0: 1401c8a6     	b	0x139b68 <pthread_mutex_unlock@plt>
+   c78d4: d503201f     	nop
+   c78d8: 30acc060     	adr	x0, 0x210e5 <base32hex+0x21d9>
+   c78dc: 90fffb01     	adrp	x1, 0x27000 <base32hex+0x80f4>
+   c78e0: 91119021     	add	x1, x1, #0x464
+   c78e4: 97fffeb7     	bl	0xc73c0 <_Z15__fortify_fatalPKcz>

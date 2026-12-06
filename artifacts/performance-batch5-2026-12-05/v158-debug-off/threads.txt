@@ -1,0 +1,58 @@
+USER           PID   TID  PPID        VSZ    RSS WCHAN            ADDR S CMD            
+u0_a337       6786  6786 13525   20645940 686712 do_epoll_wait       0 S SDLActivity
+u0_a337       6786  6802 13525   20645940 686712 do_sigtimedwait     0 S Signal Catcher
+u0_a337       6786  6803 13525   20645940 686712 pipe_read           0 S perfetto_hprof_
+u0_a337       6786  6804 13525   20645940 686712 do_sys_poll         0 S ADB-JDWP Connec
+u0_a337       6786  6805 13525   20645940 686712 futex_wait_queue    0 S Jit thread pool
+u0_a337       6786  6806 13525   20645940 686712 futex_wait_queue    0 S HeapTaskDaemon
+u0_a337       6786  6807 13525   20645940 686712 futex_wait_queue    0 S ReferenceQueueD
+u0_a337       6786  6808 13525   20645940 686712 futex_wait_queue    0 S FinalizerDaemon
+u0_a337       6786  6811 13525   20645940 686712 futex_wait_queue    0 S FinalizerWatchd
+u0_a337       6786  6812 13525   20645940 686712 binder_thread_read  0 S binder:6786_1
+u0_a337       6786  6813 13525   20645940 686712 binder_thread_read  0 S binder:6786_2
+u0_a337       6786  6814 13525   20645940 686712 do_epoll_wait       0 S .PerfHintThread
+u0_a337       6786  6817 13525   20645940 686712 futex_wait_queue    0 S Profile Saver
+u0_a337       6786  6818 13525   20645940 686712 binder_thread_read  0 S binder:6786_3
+u0_a337       6786  6819 13525   20645940 686712 do_epoll_wait       0 S AppEventListene
+u0_a337       6786  6820 13525   20645940 686712 do_epoll_wait       0 S RenderThread
+u0_a337       6786  6821 13525   20645940 686712 do_sys_poll         0 S TracingMuxer
+u0_a337       6786  6826 13525   20645940 686712 do_epoll_wait       0 S event-thread
+u0_a337       6786  6827 13525   20645940 686712 do_epoll_wait       0 S support-thread
+u0_a337       6786  6828 13525   20645940 686712 do_epoll_wait       0 S adobo-telemetry
+u0_a337       6786  6831 13525   20645940 686712 binder_thread_read  0 S binder:6786_4
+u0_a337       6786  6832 13525   20645940 686712 futex_wait_queue    0 S process reaper
+u0_a337       6786  6835 13525   20645940 686712 futex_wait_queue    0 S ProtoLogBackgro
+u0_a337       6786  6836 13525   20645940 686712 futex_wait_queue    0 S hwuiTask0
+u0_a337       6786  6837 13525   20645940 686712 futex_wait_queue    0 S hwuiTask1
+u0_a337       6786  6840 13525   20645940 686712 do_epoll_wait       0 S NavDrawThread
+u0_a337       6786  6842 13525   20645940 686712 0                   0 R SDLThread
+u0_a337       6786  6843 13525   20645940 686712 do_epoll_wait       0 S SurfaceSyncGrou
+u0_a337       6786  6844 13525   20645940 686712 futex_wait_queue    0 S RenderThread
+u0_a337       6786  6845 13525   20645940 686712 futex_wait_queue    0 S HWC release
+u0_a337       6786  6847 13525   20645940 686712 futex_wait_queue    0 S VAPTFence
+u0_a337       6786  6848 13525   20645940 686712 futex_wait_queue    0 S GPU completion
+u0_a337       6786  6849 13525   20645940 686712 do_epoll_wait       0 S TouchMotionHand
+u0_a337       6786  6861 13525   20645940 686712 do_epoll_wait       0 S InsetsAnimation
+u0_a337       6786  6881 13525   20645940 686712 do_epoll_wait       0 S InteractionJank
+u0_a337       6786  6894 13525   20645940 686712 futex_wait_queue    0 S binder:6786_2
+u0_a337       6786  6902 13525   20645940 686712 futex_wait_queue    0 S SDLThread
+u0_a337       6786  6903 13525   20645940 686712 futex_wait_queue    0 S SDLThread
+u0_a337       6786  6904 13525   20645940 686712 futex_wait_queue    0 S SDLThread
+u0_a337       6786  6905 13525   20645940 686712 futex_wait_queue    0 S SDLThread
+u0_a337       6786  6906 13525   20645940 686712 futex_wait_queue    0 S com.xhy:disk$0
+u0_a337       6786  6907 13525   20645940 686712 futex_wait_queue    0 S com.xhy:disk$1
+u0_a337       6786  6908 13525   20645940 686712 futex_wait_queue    0 S com.xhy:disk$2
+u0_a337       6786  6909 13525   20645940 686712 futex_wait_queue    0 S com.xhy:disk$3
+u0_a337       6786  6912 13525   20645940 686712 futex_wait_queue    0 S dxvk-cache-save
+u0_a337       6786  6913 13525   20645940 686712 futex_wait_queue    0 S dxvk-submit
+u0_a337       6786  6914 13525   20645940 686712 futex_wait_queue    0 S dxvk-queue
+u0_a337       6786  6915 13525   20645940 686712 futex_wait_queue    0 S dxvk-cs
+u0_a337       6786  6916 13525   20645940 686712 futex_wait_queue    0 S dxvk-shader-l
+u0_a337       6786  6917 13525   20645940 686712 futex_wait_queue    0 S dxvk-shader-n
+u0_a337       6786  6918 13525   20645940 686712 futex_wait_queue    0 S dxvk-shader-h
+u0_a337       6786  6919 13525   20645940 686712 futex_wait_queue    0 S dxvk-shader-h
+u0_a337       6786  6923 13525   20645940 686712 futex_wait_queue    0 S dxvk-worker
+u0_a337       6786  6927 13525   20645940 686712 futex_wait_queue    0 S SDLThread
+u0_a337       6786  7025 13525   20645940 686712 futex_wait_queue    0 S AudioTrack
+u0_a337       6786  7026 13525   20645940 686712 futex_wait_queue    0 S SDLAudioP15
+u0_a337       6786  7094 13525   20645940 686712 futex_wait_queue    0 S SDLThread

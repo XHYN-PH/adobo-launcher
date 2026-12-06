@@ -1,0 +1,13 @@
+buffer-test: /home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_target_test.cpp:49: void targets_contracts(): Assertion `bindings.set_depth(d)==D3D_OK' failed.
+
+Traceback (most recent call last):
+  File "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_buffer_upload_test.py", line 24, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/native_buffer_upload_test.py", line 19, in main
+    r=subprocess.run([str(exe)],capture_output=True,text=True,timeout=60);log=r.stdout+r.stderr;(out/'result.txt').write_text(log);print(log);r.check_returncode();assert 'AddressSanitizer' not in log and 'runtime error:' not in log
+                                                                                                                                              ~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/subprocess.py", line 509, in check_returncode
+    raise CalledProcessError(self.returncode, self.args, self.stdout,
+                             self.stderr)
+subprocess.CalledProcessError: Command '['/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/native-render-targets-2026-11-30/contracts-final/buffer-test']' died with <Signals.SIGABRT: 6>.

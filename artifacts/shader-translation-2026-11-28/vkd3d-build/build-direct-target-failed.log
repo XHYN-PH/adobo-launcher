@@ -1,0 +1,26 @@
+  BISON    libs/vkd3d-shader/hlsl.tab.c
+  FLEX     libs/vkd3d-shader/hlsl.yy.c
+  BISON    libs/vkd3d-shader/preproc.tab.c
+  FLEX     libs/vkd3d-shader/preproc.yy.c
+  CC       programs/vkd3d-compiler/vkd3d_compiler-main.o
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-checksum.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-d3d_asm.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-d3dbc.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-dxbc.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-dxil.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-fx.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-glsl.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-hlsl.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-hlsl_codegen.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-hlsl_constant_ops.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-ir.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-msl.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-spirv.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-tpf.lo
+  CC       libs/vkd3d-shader/libvkd3d_shader_la-vkd3d_shader_main.lo
+../../../reference/vkd3d-2.2/libs/vkd3d-shader/vkd3d_shader_main.c:20:10: fatal error: 'vkd3d_version.h' file not found
+   20 | #include "vkd3d_version.h"
+      |          ^~~~~~~~~~~~~~~~~
+1 error generated.
+make: *** [Makefile:2131: libs/vkd3d-shader/libvkd3d_shader_la-vkd3d_shader_main.lo] Error 1
+make: *** Waiting for unfinished jobs....

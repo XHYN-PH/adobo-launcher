@@ -1,0 +1,4 @@
+CONTRACTS updates=10005 copied_bytes=40532 allocations=3 submits=10003 retired=10003; 10000 allocation-free write/prepare/submit/retire cycles, busy leases, aligned flush/retry, queue OOM retry and DEFAULT lifetime passed
+FAILURES Vulkan_creation_points=12 Cpp_allocation_rollbacks=7 budget_rollback=1; all handles balanced
+DEVICE_LOST mocked submission quarantine retains all seven native handles while releasing CPU ownership
+Native buffer upload contracts passed; mocked Vulkan, actual CPU COM producers

@@ -1,0 +1,66 @@
+--- a/src/d3d9/d3d9_state.h
++++ b/src/d3d9/d3d9_state.h
+@@ -317,6 +317,49 @@
+   using D3D9CapturableState = D3D9State<dynamic_item>;
+   using D3D9DeviceState = D3D9State<static_item>;
+ 
++  // Compare the effective stored representation, including float emulation and
++  // packed BOOL normalization. Bounds and state-block recording belong to the caller.
++  template <
++    DxsoProgramType  ProgramType,
++    D3D9ConstantType ConstantType,
++    typename         T,
++    typename         StateType>
++  bool StateConstantsEqual(
++    const StateType*           pState,
++          UINT                 StartRegister,
++    const T*                   pConstantData,
++          UINT                 Count,
++          bool                 FloatEmu) {
++    auto EqualHelper = [&] (const auto& set) {
++      if constexpr (ConstantType == D3D9ConstantType::Float) {
++        if (!FloatEmu)
++          return std::memcmp(set->fConsts[StartRegister].data,
++            pConstantData, Count * sizeof(Vector4)) == 0;
++        for (UINT i = 0; i < Count; i++) {
++          const Vector4 value = replaceNaN(pConstantData + i * 4);
++          if (std::memcmp(set->fConsts[StartRegister + i].data,
++              value.data, sizeof(value)))
++            return false;
++        }
++        return true;
++      } else if constexpr (ConstantType == D3D9ConstantType::Int) {
++        return std::memcmp(set->iConsts[StartRegister].data,
++          pConstantData, Count * sizeof(Vector4i)) == 0;
++      } else {
++        for (UINT i = 0; i < Count; i++) {
++          const uint32_t index = StartRegister + i;
++          const bool value = (set->bConsts[index / 32] >> (index % 32)) & 1;
++          if (value != bool(pConstantData[i]))
++            return false;
++        }
++        return true;
++      }
++    };
++    return ProgramType == DxsoProgramTypes::VertexShader
++      ? EqualHelper(pState->vsConsts)
++      : EqualHelper(pState->psConsts);
++  }
++
+   template <
+     DxsoProgramType  ProgramType,
+     D3D9ConstantType ConstantType,
+--- a/src/d3d9/d3d9_device.cpp
++++ b/src/d3d9/d3d9_device.cpp
+@@ -8144,6 +8144,11 @@
+         Count);
+ 
+     D3D9ConstantSets& constSet = m_consts[ProgramType];
++
++    if (StateConstantsEqual<ProgramType, ConstantType, T>(
++          &m_state, StartRegister, pConstantData, Count,
++          m_d3d9Options.d3d9FloatEmulation == D3D9FloatEmulation::Enabled))
++      return D3D_OK;
+ 
+     if constexpr (ConstantType == D3D9ConstantType::Float) {
+       constSet.maxChangedConstF = std::max(constSet.maxChangedConstF, StartRegister + Count);

@@ -1,0 +1,249 @@
+    244 Android
+    290 12077973
+    bdd __cxa_finalize
+    bec __cxa_atexit
+    bf9 __register_atfork
+    c0b init_hook_param
+    c1b init_gsl
+    c24 hook_android_dlopen_ext
+    c3c __android_log_print
+    c50 strstr
+    c57 android_dlopen_ext
+    c6a android_create_namespace
+    c83 android_link_namespaces
+    c9b linkernsbypass_namespace_dlopen
+    cbb dlsym
+    cc1 dlerror
+    cc9 __stack_chk_fail
+    cda hook_android_load_sphal_library
+    cfa android_get_exported_namespace
+    d19 hook_fopen
+    d24 strncmp
+    d2c fopen
+    d32 _ZNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED1Ev
+    d79 hook_gsl_memory_alloc_pure_64
+    d97 hook_gsl_memory_free_pure
+    db1 __open_2
+    dba ioctl
+    dc0 strlen
+    dc7 __cxa_begin_catch
+    dd9 _ZSt9terminatev
+    de9 __cxa_allocate_exception
+    e02 _ZTISt12length_error
+    e17 _ZNSt12length_errorD1Ev
+    e2f __cxa_throw
+    e3b __cxa_free_exception
+    e50 _ZNSt11logic_errorC2EPKc
+    e69 _ZTVSt12length_error
+    e7e _ZNSt20bad_array_new_lengthC1Ev
+    e9e _ZTISt20bad_array_new_length
+    ebb _ZNSt20bad_array_new_lengthD1Ev
+    edb _ZnwmSt11align_val_t
+    ef0 _Znwm
+    ef6 memmove
+    efe __gxx_personality_v0
+    f13 linkernsbypass_load_status
+    f2e android_create_namespace_escape
+    f4e dlopen
+    f55 linkernsbypass_link_namespace_to_default_all_libs
+    f87 __cxa_guard_acquire
+    f9b __cxa_guard_release
+    faf android_link_namespaces_all_libs
+    fd0 __cxa_guard_abort
+    fe2 linkernsbypass_namespace_dlopen_unique
+   1009 elf_soname_patch
+   101a open
+   101f __errno
+   1027 syscall
+   102f __vsnprintf_chk
+   103f getpagesize
+   104b mprotect
+   1054 __system_property_get
+   106a atoi
+   106f stat
+   1074 ftruncate
+   107e mmap
+   1083 __read_chk
+   108e close
+   1094 dl_iterate_phdr
+   10a4 __sF
+   10a9 fprintf
+   10b1 fflush
+   10b8 abort
+   10be memcpy
+   10c5 pthread_rwlock_wrlock
+   10db pthread_rwlock_unlock
+   10f1 malloc
+   10f8 free
+   10fd memset
+   1104 pthread_rwlock_rdlock
+   111a getpid
+   1121 fwrite
+   1128 libdl.so
+   1131 LIBC
+   1136 libc.so
+   113e liblog.so
+   1148 libandroid.so
+   1156 libm.so
+   115e libc++_shared.so
+   116f libhook_impl.so
+   1b20 vulkan.
+   1b28 gsl_memory_alloc_pure
+   1b3e hook_android_load_sphal_library: filename: %s
+   1b6c IOCTL_KGSL_GPUOBJ_FREE failed
+   1b8e libgsl.so
+   1b98 /proc
+   1b9e __loader_android_create_namespace
+   1bc0 libunwind: %s - %s
+   1bd4 DW_EH_PE_funcrel pointer encoding not supported
+   1c0c getSavedFloatRegister
+   1c26 hook_android_dlopen_ext: filename: %s
+   1c4c notgsl.so
+   1c56 __loader_android_get_exported_namespace
+   1c7e libunwind: malformed DW_CFA_def_cfa DWARF unwind, reg too big
+   1cc5 libunwind: malformed DW_CFA_val_offset DWARF unwind, reg (%lu) out of range
+   1d2b CIE version is not 1 or 3
+   1d45 _Unwind_Resume() can't return
+   1d63 libunwind: malformed DW_CFA_def_cfa_sf DWARF unwind, reg too big
+   1da5 Can't binary search on variable length encoded data.
+   1de2 vendor
+   1de9 getULEB128
+   1dfa hook_android_dlopen_ext: loading custom driver: %s%s
+   1e2f /sys
+   1e34 %03u
+   1e39 libunwind: malformed DW_CFA_offset_extended DWARF unwind, reg too big
+   1e83 FDE has zero length
+   1e97 hook_android_dlopen_ext: loading default driver: %s
+   1ecb truncated uleb128 expression
+   1ee8 libunwind: unsupported .eh_frame_hdr version: %u at %lx
+   1f31 hook_android_dlopen_ext: applied libgsl_alloc_hook
+   1f64 unsupported arm64 register
+   1f7f unsupported restore location for register
+   1fa9 getTableEntrySize
+   1fbb libhook_impl.so
+   1fcb hook_android_dlopen_ext: hook failed: failed to load custom driver: %s!
+   2013 %s/%d_patched.so
+   2024 truncated sleb128 expression
+   2041 DW_OP_piece not implemented
+   2067 evaluateExpression
+   207d init_gsl
+   2086 hook_android_dlopen_ext: falling back!
+   20ad unwind_phase2
+   20bb malformed uleb128 expression
+   20d8 unsupported restore location for float register
+   210f hook_android_dlopen_ext: applied libfile_redirect_hook
+   2146 libdl_android.so
+   2157 libunwind: malformed DW_CFA_register DWARF unwind, reg2 too big
+   2198 DW_EH_PE_aligned pointer encoding not supported
+   21c8 getSavedRegister
+   21dd hook_android_dlopen_ext: hook failed: failed to apply libfopen_redirect_hook!
+   222b /proc/self/fd/%d
+   223c getRegister
+   2250 FDE is really a CIE
+   2264 __loader_android_link_namespaces
+   2285 /dev/kgsl-3d0
+   2293 libunwind: malformed DW_CFA_expression DWARF unwind, reg too big
+   22d9 libunwind: malformed DW_CFA_offset_extended_sf DWARF unwind, reg too big
+   232a default
+   2332 unknown pointer encoding
+   234b getSLEB128
+   2356 DW_OP_deref_size with bad size
+   237c libgsl_alloc_hook.so
+   2391 gsl_memory_free_pure
+   23a6 __loader_android_link_namespaces_all_libs
+   23d0 during phase1 personality function said it would stop here, but now in phase2 it did not stop here
+   2433 libunwind: unsupported .eh_frame_hdr at %lx: need at least 4 bytes of data but only got %zd
+   249b hook_impl
+   24a5 IOCTL_KGSL_GPUMEM_GET_INFO failed
+   24c7 setRegister
+   24d7 ld-android.so
+   24e5 libunwind: malformed DW_CFA_restore_extended DWARF unwind, reg too big
+   252d DW_EH_PE_textrel pointer encoding not supported
+   255d DWARF opcode not implemented
+   2585 gsl_memory_alloc_pure_64
+   259e libunwind: malformed DW_CFA_val_expression DWARF unwind, reg too big
+   25fd hook_android_dlopen_ext: hook failed: failed to apply libgsl_alloc_hook!
+   2650 unknown register
+   2661 DW_EH_PE_datarel is invalid with a datarelBase of 0
+   2695 Unknown DWARF encoding for search table.
+   26c2 hook_android_dlopen_ext: hook failed: namespace not supplied!
+   2700 basic_string
+   270d libunwind: malformed DW_CFA_GNU_negative_offset_extended DWARF unwind, reg too big
+   2761 libfile_redirect_hook.so
+   277a ro.build.version.sdk
+   278f libunwind: malformed DW_CFA_register DWARF unwind, reg too big
+   27cf libunwind: malformed DW_CFA_def_cfa_register DWARF unwind, reg too big
+   281b libandroid.so
+   2829 sphal
+   282f default_copy
+   283c _Unwind_Resume
+   284b libunwind: malformed DW_CFA_undefined DWARF unwind, reg too big
+   288f CIE ID is not zero
+   28a2 hook_fopen: %s -> %s
+   28b7 CIE start does not match
+   28d0 init_hook_param
+   28ed hook_fopen: passthrough: %s
+   2909 libunwind: malformed DW_CFA_val_offset_sf DWARF unwind, reg too big
+   294e getEncodedP
+   295a DW_OP_fbreg not implemented
+   2982 vkbgsl.so
+   298c libunwind: malformed DW_CFA_same_value DWARF unwind, reg too big
+   4ec1 zPLR
+   63c2 @9	}
+   7cff *)}@
+   7ef8 )y@y
+   8024 (i*8
+   8f72 @9	{
+   8ff1 1Mzk
+   9a67 4h~@
+   9f15 zjxk	
+   9f25 b@9`
+   9fb4 `1Jz
+   9fc2 	*H}
+   a044 `1Nz
+   a2a7 *i}	
+   a31b <	|	
+   a3dd q@9h
+   a650 `1Nz
+   a787 <	|	
+   aeed 1KzJ
+   af45 %@x(
+   b3d4 M{kx
+   b49b QhN(
+   b4eb ThN+
+   b56d 1Kz)
+   b6ad 1KzJ
+   b772 @9I	
+   b802 @9I	
+   ba4f ThN 
+   ba77 TjN 
+   c043 Tl	@
+   c28b TIC@
+   d079 Android (12027248, based on r522817) clang version 18.0.1 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)
+   d116 Android (12027248, +pgo, +bolt, +lto, +mlgo, based on r522817) clang version 18.0.1 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)
+   d1cd Linker: LLD 18.0.1
+   d1e1 .init_array
+   d1ed .fini_array
+   d1f9 .text
+   d1ff .got
+   d204 .comment
+   d20d .note.android.ident
+   d221 .got.plt
+   d22a .rela.plt
+   d234 .bss
+   d239 .dynstr
+   d241 .eh_frame_hdr
+   d24f .gnu.version_r
+   d25e .data.rel.ro
+   d26b .rela.dyn
+   d275 .gnu.version
+   d282 .dynsym
+   d28a .gnu.hash
+   d294 .relro_padding
+   d2a3 .eh_frame
+   d2ad .gcc_except_table
+   d2bf .note.gnu.build-id
+   d2d2 .dynamic
+   d2db .shstrtab
+   d2e5 .rodata
+   d2ed .data

@@ -1,0 +1,37 @@
+diff --git a/src/vulkan/vulkan_loader.cpp b/src/vulkan/vulkan_loader.cpp
+index 9bf77e3..7c944f0 100644
+--- a/src/vulkan/vulkan_loader.cpp
++++ b/src/vulkan/vulkan_loader.cpp
+@@ -1,4 +1,5 @@
+ #include <tuple>
++#include <cstdlib>
+ 
+ #include "vulkan_loader.h"
+ 
+@@ -10,6 +11,19 @@
+ namespace dxvk::vk {
+ 
+   static std::pair<HMODULE, PFN_vkGetInstanceProcAddr> loadVulkanLibrary() {
++#ifdef __ANDROID__
++    // The host selects one loader for SDL WSI and DXVK. Never silently mix
++    // system dispatch with instances created by an AdrenoTools namespace.
++    if (const char* path = std::getenv("L4D2_VULKAN_LIBRARY"); path && path[0]) {
++      HMODULE library = LoadLibraryA(path);
++      auto proc = library ? GetProcAddress(library, "vkGetInstanceProcAddr") : nullptr;
++      if (proc)
++        return { library, reinterpret_cast<PFN_vkGetInstanceProcAddr>(proc) };
++      if (library) FreeLibrary(library);
++      Logger::err("Vulkan: selected Android loader is unavailable");
++      return { };
++    }
++#endif
+     static const std::array<const char*, 2> dllNames = {{
+ #ifdef _WIN32
+       "winevulkan.dll",
+@@ -107,4 +121,4 @@ namespace dxvk::vk {
+       this->vkDestroyDevice(m_device, nullptr);
+   }
+   
+-}
+\ No newline at end of file
++}

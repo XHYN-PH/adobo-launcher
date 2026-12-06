@@ -1,0 +1,9 @@
+gpl_prewarm_test: artifacts/async-adreno-2026-11-27/gpl-prewarm-old-regression/gpl_prewarm_test.cpp:106: int main(): Assertion `p.m_mutex.try_lock()' failed.
+Traceback (most recent call last):
+  File "/home/xhyn/.gemini/antigravity/scratch/l4d2-android/tools/tests/gpl_prewarm_test.py", line 103, in <module>
+    subprocess.run([str(exe.resolve())], check=True, timeout=15)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/home/xhyn/.gemini/antigravity/scratch/l4d2-android/artifacts/async-adreno-2026-11-27/gpl-prewarm-old-regression/gpl_prewarm_test']' died with <Signals.SIGABRT: 6>.

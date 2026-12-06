@@ -1,0 +1,26 @@
+--- v136/android/app/jni/CMakeLists.txt
+
++++ current/android/app/jni/CMakeLists.txt
+
+@@ -111,7 +111,19 @@
+
+ # namespace. SDL3 and DXVK share the same proxy entry point and instance ABI.
+ add_subdirectory(${PORT_ROOT}/reference/libadrenotools ${CMAKE_CURRENT_BINARY_DIR}/adrenotools)
+ add_library(l4d2_vulkan SHARED ${CMAKE_CURRENT_SOURCE_DIR}/vulkan_proxy.c)
+-foreach(target l4d2_vulkan main_hook hook_impl file_redirect_hook gsl_alloc_hook)
++target_include_directories(l4d2_vulkan PRIVATE
++    ${PORT_ROOT}/reference/dxvk-gplall/include/vulkan/include)
++target_link_libraries(l4d2_vulkan PRIVATE log)
++add_library(l4d2_vkcheck SHARED ${CMAKE_CURRENT_SOURCE_DIR}/vulkan_check.c)
++target_include_directories(l4d2_vkcheck PRIVATE
++    ${PORT_ROOT}/reference/dxvk-gplall/include/vulkan/include
++    ${PORT_ROOT}/reference/libadrenotools/include)
++target_link_libraries(l4d2_vkcheck PRIVATE adrenotools log)
++add_library(l4d2_touchpreview SHARED ${CMAKE_CURRENT_SOURCE_DIR}/touch_preview_jni.cpp)
++target_include_directories(l4d2_touchpreview PRIVATE ${INC_DIRS} ${PORT_ROOT}/runtime/shims)
++target_compile_definitions(l4d2_touchpreview PRIVATE ANDROID __ANDROID__)
++target_link_libraries(l4d2_touchpreview PRIVATE log)
++foreach(target l4d2_vulkan l4d2_vkcheck l4d2_touchpreview main_hook hook_impl file_redirect_hook gsl_alloc_hook)
+     target_link_options(${target} PRIVATE "-Wl,-z,max-page-size=16384" "-Wl,-z,common-page-size=16384")
+ endforeach()
+ target_link_libraries(main PRIVATE adrenotools)
