@@ -79,4 +79,4 @@ files is not a new game-build or cross-device acceptance test.
   its release matched the retained SHA256.
 
 No new APK, gameplay fix, hardware test or performance gain is claimed by this
-preservation publication. The original local project has not been deleted.
+preservation publication. The original local checkout was removed after a fresh backup recheck on December 6, 2026. See the [local cleanup record](../docs/LOCAL_STORAGE_CLEANUP_2026_12_06.md) for the scope and result.
